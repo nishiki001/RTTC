@@ -23,10 +23,13 @@ public final class ModRegistries {
     private ModRegistries() {}
 
     public static void register(IEventBus modBus) {
+        // load the content classes first so their entries are queued before any register is attached
+        ModItems.init();
+        ModCreativeTabs.init();
+        ModWorldgen.init();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
-        ModWorldgen.init();
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

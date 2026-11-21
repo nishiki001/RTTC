@@ -1,0 +1,26 @@
+package io.github.nishiki001.rttc.registry;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+/** The single "RTTC" creative tab: every RTTC item, in progression order. */
+public final class ModCreativeTabs {
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RTTC_TAB = ModRegistries.CREATIVE_TABS.register("rttc",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.rttc"))
+                    .icon(() -> ModItems.FLINT_PICKAXE.get().getDefaultInstance())
+                    .displayItems((params, out) -> {
+                        out.accept(ModItems.FLINT_PICKAXE.get());
+                        out.accept(ModItems.FLINT_AXE.get());
+                        out.accept(ModItems.FLINT_SHOVEL.get());
+                        out.accept(ModItems.FLINT_HOE.get());
+                        out.accept(ModItems.FLINT_SWORD.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {}
+
+    static void init() {}
+}
