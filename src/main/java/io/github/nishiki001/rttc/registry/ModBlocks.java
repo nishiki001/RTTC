@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 /** Blocks (each with a block item registered in {@link ModItems}). */
 public final class ModBlocks {
     public static final DeferredBlock<WorkStumpBlock> WORK_STUMP = ModRegistries.BLOCKS.register("work_stump",
-            () -> new WorkStumpBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).noOcclusion()));
+            () -> new WorkStumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion()));
 
     /** A log in a lit charcoal pit; glows faintly, drops nothing. */
     public static final DeferredBlock<SmoulderingLogPileBlock> SMOULDERING_LOG_PILE = ModRegistries.BLOCKS.register("smouldering_log_pile",

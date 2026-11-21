@@ -1,11 +1,15 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -18,6 +22,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        // ENTRIES
+        tag(ItemTags.PICKAXES).add(ModItems.FLINT_PICKAXE.get());
+        tag(ItemTags.AXES).add(ModItems.FLINT_AXE.get());
+        tag(ItemTags.SHOVELS).add(ModItems.FLINT_SHOVEL.get());
+        tag(ItemTags.HOES).add(ModItems.FLINT_HOE.get());
+        tag(ItemTags.SWORDS).add(ModItems.FLINT_SWORD.get());
+        tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
+        tag(ModTags.BLOOMERY_FUEL).addTag(ItemTags.COALS);
     }
 }

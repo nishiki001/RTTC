@@ -1,0 +1,23 @@
+{
+  "block.rttc.bloomery": "Bloomery",
+  "block.rttc.charcoal_pile": "Charcoal Pile",
+  "block.rttc.smouldering_log_pile": "Smouldering Log Pile",
+  "block.rttc.work_stump": "Work Stump",
+  "generator.rttc.classic": "Classic",
+  "item.rttc.flint_axe": "Flint Axe",
+  "item.rttc.flint_hoe": "Flint Hoe",
+  "item.rttc.flint_pickaxe": "Flint Pickaxe",
+  "item.rttc.flint_shovel": "Flint Shovel",
+  "item.rttc.flint_sword": "Flint Sword",
+  "itemGroup.rttc": "RTTC",
+  "message.rttc.bloomery.already_lit": "The bloomery is already burning.",
+  "message.rttc.bloomery.full": "The bloomery is full.",
+  "message.rttc.bloomery.need_fuel": "Needs as much fuel as ore (%s ore, %s fuel).",
+  "message.rttc.bloomery.no_ore": "Put raw iron or iron ore in first.",
+  "message.rttc.bloomery.status": "Ore %s · fuel %s · iron %s",
+  "message.rttc.bloomery.status_lit": "Burning · ore %s · fuel %s · iron %s",
+  "message.rttc.bloomery.take_ingots": "Take the iron out first.",
+  "message.rttc.charcoal_pit.gap": "The pile needs cover at %s, %s, %s.",
+  "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs).",
+  "message.rttc.charcoal_pit.too_big": "Too many logs for one pit (max %s)."
+}

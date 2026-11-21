@@ -13,6 +13,12 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        // ENTRIES
+        withExistingParent("flint_pickaxe", mcLoc("item/handheld")).texture("layer0", modLoc("item/flint_pickaxe"));
+        withExistingParent("flint_axe", mcLoc("item/handheld")).texture("layer0", modLoc("item/flint_axe"));
+        withExistingParent("flint_shovel", mcLoc("item/handheld")).texture("layer0", modLoc("item/flint_shovel"));
+        withExistingParent("flint_hoe", mcLoc("item/handheld")).texture("layer0", modLoc("item/flint_hoe"));
+        withExistingParent("flint_sword", mcLoc("item/handheld")).texture("layer0", modLoc("item/flint_sword"));
+        withExistingParent("work_stump", modLoc("block/work_stump"));
+        withExistingParent("bloomery", modLoc("block/bloomery"));
     }
 }
