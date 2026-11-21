@@ -24,7 +24,7 @@
       carver caves only, curated structures. See "M2 plan" below. Steps: [x] 0 plan  [x] 1 Java  [x] 2 core data +
       spike  [x] 3 G1 biomes  [x] 4 G2 tags  [x] 5 review. **Code-complete; awaiting Anton's in-game check (list below).**
 - [ ] **M3 Stone age**: flint tools, work stump, charcoal pit, bloomery. See "M3 plan" below. Steps: [x] 0 plan
-      [x] 1 tools/overrides  [x] 3 stump  [x] 4 charcoal pit  [x] 5 bloomery  [ ] 2 datagen (moved after the blocks)  [ ] 6 art/tests/review
+      [x] 1 tools/overrides  [x] 3 stump  [x] 4 charcoal pit  [x] 5 bloomery  [x] 2 datagen (moved after the blocks)  [ ] 6 art/tests/review
 - [ ] M4 Steam: boilers, engines, shafts; first visible-item pipes
 - [ ] M5 Rails and carts as main logistics; tunnel bore
 - [ ] M6 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle

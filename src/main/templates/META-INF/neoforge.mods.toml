@@ -74,7 +74,9 @@ config="${mod_id}.mixins.json"
     # An ordering relationship for the dependency.
     # BEFORE - This mod is loaded BEFORE the dependency
     # AFTER - This mod is loaded AFTER the dependency
-    ordering="NONE"
+    # RTTC: AFTER, so our data pack sits above NeoForge's. NeoForge ships its own copies of some vanilla recipes
+    # (e.g. wooden tools); ours must win to disable them.
+    ordering="AFTER"
     # Side this dependency is applied on - BOTH, CLIENT, or SERVER
     side="BOTH"
 

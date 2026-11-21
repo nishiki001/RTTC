@@ -128,3 +128,11 @@
   pit is a classic log pile covered with dirt-like blocks, lit at a vent face; the work stump only splits logs
   (6 planks per log). These rules are global, not Classic-only. The furnace's log → charcoal recipe stays. Gravel
   drops flint at [0.33, 0.5, 0.75, 1.0] by fortune level so the opening isn't a grind.
+- 2026-11-21: RTTC loads AFTER neoforge (`ordering="AFTER"` in neoforge.mods.toml). NeoForge's own data pack ships
+  copies of some vanilla recipes (e.g. wooden tools, tag-ified), and child packs in `mod_data` follow mod load order:
+  our `neoforge:false` overrides were below NeoForge's copies and lost, so wooden tools stayed craftable. Found by the
+  M3 GameTest (`StoneAgeTests.recipesMatchTheStoneAge`), which now checks every disabled recipe.
+- 2026-11-21: GameTests live next to the content (`content/stoneage/StoneAgeTests`) and use the empty template
+  `data/rttc/structure/empty.nbt` (made by scripts/dev/empty_structure.py). Run with `./gradlew runGameTestServer`.
+  Block/registry changes always get a boot check, because `./gradlew build` never instantiates blocks: the stump's
+  `ofFullCopy(OAK_LOG)` crashed at registration while the build passed.
