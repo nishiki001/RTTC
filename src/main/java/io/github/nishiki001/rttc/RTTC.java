@@ -1,11 +1,13 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(RTTC.MODID)
@@ -15,6 +17,7 @@ public final class RTTC {
 
     public RTTC(IEventBus modBus, ModContainer container) {
         ModRegistries.register(modBus);
+        NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
     }
 
     public static ResourceLocation id(String path) {

@@ -17,6 +17,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FLINT_SHOVEL.get());
                         out.accept(ModItems.FLINT_HOE.get());
                         out.accept(ModItems.FLINT_SWORD.get());
+                        out.accept(ModItems.WORK_STUMP.get());
                     })
                     .build());
 
