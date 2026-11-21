@@ -123,3 +123,8 @@
 - 2026-11-21: M1 and M2 accepted by Anton after in-game review. The dirt band on grass block sides stays the modern
   texture, and the water (#738EFF, ~31 short in blue vs Alpha) is accepted as is. No own water texture is planned.
   Next milestone: M3 stone age.
+- 2026-11-21: M3 stone age (Anton): punching logs stays, but flint tools replace wooden tools (wooden tool recipes
+  off); the bloomery is the only early iron (furnace/blast iron recipes off) and gives ingots directly; the charcoal
+  pit is a classic log pile covered with dirt-like blocks, lit at a vent face; the work stump only splits logs
+  (6 planks per log). These rules are global, not Classic-only. The furnace's log → charcoal recipe stays. Gravel
+  drops flint at [0.33, 0.5, 0.75, 1.0] by fortune level so the opening isn't a grind.
