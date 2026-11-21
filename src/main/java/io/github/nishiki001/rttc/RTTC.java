@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
+import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -17,6 +18,7 @@ public final class RTTC {
 
     public RTTC(IEventBus modBus, ModContainer container) {
         ModRegistries.register(modBus);
+        modBus.addListener(RTTCDataGen::gather);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
     }
 
