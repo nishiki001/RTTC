@@ -24,17 +24,28 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * The classic charcoal pit: stack logs, cover every outside face with dirt-like blocks (or sand, gravel, clay, stone),
  * leave one face open as the vent, and light the log behind it with flint and steel (or a fire charge).
  * All connected logs then smoulder into charcoal piles. Lighting a log that is not part of a covered pile behaves
- * like vanilla, except when the pile is clearly meant as a pit (some cover), where it explains the gap instead.
+ * like vanilla; only a pile that is already at least 75% covered gets an explanation of the gap instead of fire.
  */
 public final class CharcoalPit {
     public static final int MAX_LOGS = 64;
 
     private CharcoalPit() {}
 
-    /** Result of checking a pile; {@code gap} is the first uncovered outside position, if any. */
-    public record Check(Set<BlockPos> logs, BlockPos gap, boolean tooBig, boolean anyCover) {
+    /** Share of outer faces that must already be covered before we treat a pile as a pit attempt. */
+    public static final double INTENT_COVERED = 0.75;
+
+    /**
+     * Result of checking a pile. {@code gap} is the first uncovered outside position, if any; {@code covered} is the
+     * share of outer faces (vent excluded) that are covered.
+     */
+    public record Check(Set<BlockPos> logs, BlockPos gap, boolean tooBig, double covered) {
         public boolean ok() {
             return !tooBig && gap == null && !logs.isEmpty();
+        }
+
+        /** Clearly meant as a pit (mostly covered) but not quite finished: explain the gap instead of setting fire. */
+        public boolean looksLikePit() {
+            return !tooBig && covered >= INTENT_COVERED;
         }
     }
 
@@ -47,9 +58,9 @@ public final class CharcoalPit {
             BlockPos p = queue.poll();
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
-                if (!logs.contains(n) && level.getBlockState(n).is(BlockTags.LOGS_THAT_BURN)) {
+                if (!logs.contains(n) && level.isLoaded(n) && level.getBlockState(n).is(BlockTags.LOGS_THAT_BURN)) {
                     if (logs.size() >= MAX_LOGS) {
-                        return new Check(logs, null, true, false);
+                        return new Check(logs, null, true, 0);
                     }
                     logs.add(n);
                     queue.add(n);
@@ -57,21 +68,22 @@ public final class CharcoalPit {
             }
         }
         BlockPos gap = null;
-        boolean anyCover = false;
+        int faces = 0, covered = 0;
         for (BlockPos p : logs) {
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
                 if (logs.contains(n) || (p.equals(start) && d == vent)) {
                     continue;
                 }
-                if (level.getBlockState(n).is(ModTags.CHARCOAL_PIT_COVER)) {
-                    anyCover = true;
+                faces++;
+                if (level.isLoaded(n) && level.getBlockState(n).is(ModTags.CHARCOAL_PIT_COVER)) {
+                    covered++;
                 } else if (gap == null) {
                     gap = n;
                 }
             }
         }
-        return new Check(logs, gap, false, anyCover);
+        return new Check(logs, gap, false, faces == 0 ? 1 : covered / (double) faces);
     }
 
     /** Turns every log of a checked pile into a smouldering pile. */
@@ -95,20 +107,22 @@ public final class CharcoalPit {
         if (face == null || !level.getBlockState(pos).is(BlockTags.LOGS_THAT_BURN)) {
             return;
         }
-        Check check = check(level, pos, face);
         Player player = event.getEntity();
+        // the vent must be open, and the player must be allowed to use items here (spawn protection, adventure mode)
+        if (!level.getBlockState(pos.relative(face)).canBeReplaced() || !player.mayUseItemAt(pos.relative(face), face, stack)) {
+            return;
+        }
+        Check check = check(level, pos, face);
         if (!check.ok()) {
-            if (check.anyCover() || check.tooBig()) { // clearly meant as a pit: explain instead of setting fire
+            if (check.looksLikePit()) { // mostly covered: explain the gap instead of setting fire
                 if (!level.isClientSide) {
-                    player.displayClientMessage(check.tooBig()
-                            ? Component.translatable("message.rttc.charcoal_pit.too_big", MAX_LOGS)
-                            : Component.translatable("message.rttc.charcoal_pit.gap",
-                                    check.gap().getX(), check.gap().getY(), check.gap().getZ()), true);
+                    player.displayClientMessage(Component.translatable("message.rttc.charcoal_pit.gap",
+                            check.gap().getX(), check.gap().getY(), check.gap().getZ()), true);
                 }
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
             }
-            return;
+            return; // a tree, a cabin, a lone log or a huge pile: vanilla behaviour (fire)
         }
         if (!level.isClientSide) {
             ignite(level, check.logs());

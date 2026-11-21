@@ -31,17 +31,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Bloomery: RTTC's only early source of iron. No GUI, used like a campfire:
- * right-click with ore or fuel to load (sneak: a whole stack), flint and steel to light, empty hand to take ingots.
+ * right-click with ore or fuel to load as much as fits, flint and steel to light, empty hand to take ingots.
  * Each ore plus one fuel becomes one iron ingot after {@link BloomeryBlockEntity#TICKS_PER_ORE} ticks.
  */
 public class BloomeryBlock extends BaseEntityBlock {
     public static final MapCodec<BloomeryBlock> CODEC = simpleCodec(BloomeryBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     public BloomeryBlock(Properties properties) {
         super(properties);
@@ -77,7 +78,9 @@ public class BloomeryBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.BLOOMERY.get(), BloomeryBlockEntity::serverTick);
+        // only tick while lit; the ticker is re-evaluated whenever the LIT state changes
+        return level.isClientSide || !state.getValue(LIT) ? null
+                : createTickerHelper(type, ModBlockEntities.BLOOMERY.get(), BloomeryBlockEntity::serverTick);
     }
 
     @Override
@@ -101,7 +104,7 @@ public class BloomeryBlock extends BaseEntityBlock {
         boolean ore = stack.is(ModTags.BLOOMERY_ORES);
         if (ore || stack.is(ModTags.BLOOMERY_FUEL)) {
             if (!level.isClientSide) {
-                int want = player.isShiftKeyDown() ? stack.getCount() : 1;
+                int want = stack.getCount(); // as much as fits (sneaking skips block use, so no sneak variant)
                 int added = ore ? bloomery.addOre(want) : bloomery.addFuel(want);
                 if (added == 0) {
                     player.displayClientMessage(Component.translatable("message.rttc.bloomery.full"), true);

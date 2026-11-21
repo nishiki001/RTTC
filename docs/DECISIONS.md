@@ -136,3 +136,11 @@
   `data/rttc/structure/empty.nbt` (made by scripts/dev/empty_structure.py). Run with `./gradlew runGameTestServer`.
   Block/registry changes always get a boot check, because `./gradlew build` never instantiates blocks: the stump's
   `ofFullCopy(OAK_LOG)` crashed at registration while the build passed.
+- 2026-11-21: M3 review fixes.
+  - Charcoal pit: only a pile that is already ≥75% covered, with an open vent face, counts as a pit attempt and gets
+    a "needs cover at x,y,z" hint. Trees, cabins, lone logs and piles over 64 logs keep vanilla flint-and-steel fire.
+    The player must be allowed to use items there (spawn protection/adventure); unloaded chunks are never loaded.
+  - Bloomery: right-click inserts as much ore/fuel as fits (sneak+item skips block use in vanilla, so no sneak
+    variant); it only ticks while lit and pauses at 64 finished ingots; output and drops are split into ≤64 stacks.
+  - Work stump: creative mode keeps its log.
+  - Smouldering log pile and charcoal pile intentionally have no item form (world-only blocks).

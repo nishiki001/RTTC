@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
@@ -22,10 +23,10 @@ public final class ModItems {
     public static final DeferredItem<SwordItem> FLINT_SWORD = ModRegistries.ITEMS.register("flint_sword",
             () -> new SwordItem(FlintTier.FLINT, new Item.Properties().attributes(SwordItem.createAttributes(FlintTier.FLINT, 3, -2.4F))));
 
-    public static final DeferredItem<net.minecraft.world.item.BlockItem> WORK_STUMP =
+    public static final DeferredItem<BlockItem> WORK_STUMP =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WORK_STUMP);
 
-    public static final DeferredItem<net.minecraft.world.item.BlockItem> BLOOMERY =
+    public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
 
     private ModItems() {}

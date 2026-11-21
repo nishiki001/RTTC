@@ -53,6 +53,18 @@ public final class StoneAgeTests {
         h.succeed();
     }
 
+    /** A lone log standing on grass (like a tree trunk) is not a pit attempt, so vanilla fire stays possible. */
+    @GameTest(template = EMPTY)
+    public static void charcoalPitIgnoresLoneLogOnGrass(GameTestHelper h) {
+        BlockPos log = new BlockPos(3, 2, 3);
+        h.setBlock(log.below(), Blocks.GRASS_BLOCK);
+        h.setBlock(log, Blocks.OAK_LOG);
+        CharcoalPit.Check check = CharcoalPit.check(h.getLevel(), h.absolutePos(log), Direction.NORTH);
+        h.assertFalse(check.ok(), "a lone log must not light as a pit");
+        h.assertFalse(check.looksLikePit(), "a lone log on grass must not look like a pit (covered=" + check.covered() + ")");
+        h.succeed();
+    }
+
     private static void buildCoveredPile(GameTestHelper h, BlockPos a, BlockPos b) {
         for (int x = a.getX() - 1; x <= b.getX() + 1; x++) {
             for (int y = a.getY() - 1; y <= a.getY() + 1; y++) {

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.stoneage;
 
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -50,7 +51,7 @@ public class SmoulderingLogPileBlock extends Block {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         // smoke out of any open face (the vent, or a gap the player opened)
-        for (var dir : net.minecraft.core.Direction.values()) {
+        for (Direction dir : Direction.values()) {
             BlockPos side = pos.relative(dir);
             if (random.nextInt(3) == 0 && level.getBlockState(side).isAir()) {
                 level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,

@@ -18,6 +18,5 @@
   "message.rttc.bloomery.status_lit": "Burning · ore %s · fuel %s · iron %s",
   "message.rttc.bloomery.take_ingots": "Take the iron out first.",
   "message.rttc.charcoal_pit.gap": "The pile needs cover at %s, %s, %s.",
-  "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs).",
-  "message.rttc.charcoal_pit.too_big": "Too many logs for one pit (max %s)."
+  "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs)."
 }

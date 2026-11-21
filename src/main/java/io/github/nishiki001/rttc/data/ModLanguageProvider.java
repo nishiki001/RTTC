@@ -25,7 +25,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.bloomery", "Bloomery");
         add("message.rttc.charcoal_pit.lit", "The charcoal pit is smouldering (%s logs).");
         add("message.rttc.charcoal_pit.gap", "The pile needs cover at %s, %s, %s.");
-        add("message.rttc.charcoal_pit.too_big", "Too many logs for one pit (max %s).");
         add("message.rttc.bloomery.full", "The bloomery is full.");
         add("message.rttc.bloomery.already_lit", "The bloomery is already burning.");
         add("message.rttc.bloomery.no_ore", "Put raw iron or iron ore in first.");

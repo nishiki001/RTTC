@@ -64,7 +64,10 @@ public class WorkStumpBlock extends BaseEntityBlock {
         }
         if (stump.isEmpty() && stack.is(ItemTags.LOGS)) {
             if (!level.isClientSide) {
-                stump.setLog(stack.split(1));
+                stump.setLog(stack.copyWithCount(1));
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

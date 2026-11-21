@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class BloomeryBlockEntity extends BlockEntity {
     public static final int CAPACITY = 8;
     public static final int TICKS_PER_ORE = 300; // 15 s
+    /** Finished iron waiting to be taken; the bloomery pauses when it is full. */
+    public static final int MAX_INGOTS = 64;
     private int ore;
     private int fuel;
     private int ingots;
@@ -55,7 +57,7 @@ public class BloomeryBlockEntity extends BlockEntity {
         if (this.fuel < this.ore) {
             return Component.translatable("message.rttc.bloomery.need_fuel", this.ore, this.fuel);
         }
-        if (this.ingots + this.ore > CAPACITY * 2) {
+        if (this.ingots >= MAX_INGOTS) {
             return Component.translatable("message.rttc.bloomery.take_ingots");
         }
         setLit(true);
@@ -68,10 +70,13 @@ public class BloomeryBlockEntity extends BlockEntity {
     }
 
     public ItemStack takeIngots() {
-        ItemStack out = this.ingots > 0 ? new ItemStack(Items.IRON_INGOT, this.ingots) : ItemStack.EMPTY;
-        this.ingots = 0;
+        int n = Math.min(this.ingots, Items.IRON_INGOT.getDefaultMaxStackSize());
+        if (n <= 0) {
+            return ItemStack.EMPTY;
+        }
+        this.ingots -= n;
         setChanged();
-        return out;
+        return new ItemStack(Items.IRON_INGOT, n);
     }
 
     public boolean isLit() {
@@ -92,23 +97,33 @@ public class BloomeryBlockEntity extends BlockEntity {
         if (!state.getValue(BloomeryBlock.LIT)) {
             return;
         }
+        if (be.ore <= 0 || be.fuel <= 0 || be.ingots >= MAX_INGOTS) {
+            be.setLit(false); // nothing to do, or the output is full
+            return;
+        }
         if (++be.progress >= TICKS_PER_ORE) {
             be.progress = 0;
             be.ore--;
             be.fuel--;
             be.ingots++;
+            be.setChanged(); // progress itself is saved too, but it doesn't need the chunk marked dirty every tick
             if (be.ore <= 0 || be.fuel <= 0) {
                 be.setLit(false);
             }
         }
-        be.setChanged();
     }
 
     public void dropContents(Level level, BlockPos pos) {
-        if (this.ore > 0) Block.popResource(level, pos, new ItemStack(Items.RAW_IRON, this.ore));
-        if (this.fuel > 0) Block.popResource(level, pos, new ItemStack(Items.CHARCOAL, this.fuel));
-        if (this.ingots > 0) Block.popResource(level, pos, new ItemStack(Items.IRON_INGOT, this.ingots));
+        pop(level, pos, Items.RAW_IRON, this.ore);
+        pop(level, pos, Items.CHARCOAL, this.fuel);
+        pop(level, pos, Items.IRON_INGOT, this.ingots);
         this.ore = this.fuel = this.ingots = 0;
+    }
+
+    private static void pop(Level level, BlockPos pos, net.minecraft.world.item.Item item, int count) {
+        for (int left = count; left > 0; left -= item.getDefaultMaxStackSize()) {
+            Block.popResource(level, pos, new ItemStack(item, Math.min(left, item.getDefaultMaxStackSize())));
+        }
     }
 
     public int ore() { return this.ore; }
