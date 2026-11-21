@@ -1,8 +1,8 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M3 Stone age** (plan approved 2026-11-21, see "M3 plan" below): step 5, bloomery. Datagen (step 2) runs after the
-   blocks so Gemini fills everything in one pass.
+1. **M3 Stone age** (plan approved 2026-11-21, see "M3 plan" below): step 2, datagen skeleton + Gemini entries + runData
+   (art is in place, since datagen checks that textures exist), then GameTests and review.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -24,7 +24,7 @@
       carver caves only, curated structures. See "M2 plan" below. Steps: [x] 0 plan  [x] 1 Java  [x] 2 core data +
       spike  [x] 3 G1 biomes  [x] 4 G2 tags  [x] 5 review. **Code-complete; awaiting Anton's in-game check (list below).**
 - [ ] **M3 Stone age**: flint tools, work stump, charcoal pit, bloomery. See "M3 plan" below. Steps: [x] 0 plan
-      [x] 1 tools/overrides  [x] 3 stump  [x] 4 charcoal pit  [ ] 5 bloomery  [ ] 2 datagen (moved after the blocks)  [ ] 6 art/tests/review
+      [x] 1 tools/overrides  [x] 3 stump  [x] 4 charcoal pit  [x] 5 bloomery  [ ] 2 datagen (moved after the blocks)  [ ] 6 art/tests/review
 - [ ] M4 Steam: boilers, engines, shafts; first visible-item pipes
 - [ ] M5 Rails and carts as main logistics; tunnel bore
 - [ ] M6 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle

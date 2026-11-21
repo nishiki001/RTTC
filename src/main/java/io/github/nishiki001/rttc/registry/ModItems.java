@@ -25,6 +25,9 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> WORK_STUMP =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WORK_STUMP);
 
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> BLOOMERY =
+            ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
+
     private ModItems() {}
 
     static void init() {}
