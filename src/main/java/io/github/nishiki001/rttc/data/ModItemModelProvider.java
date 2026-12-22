@@ -25,6 +25,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ADOBE_BRICK.get());
         basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
+        basicItem(ModItems.TANNING_AGENT.get());
         basicItem(ModItems.FLAX_SEEDS.get());
         basicItem(ModItems.RICE.get());
         basicItem(ModItems.RICE_BREAD.get());
@@ -48,6 +49,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 case "water_wheel" -> "water_wheel_rotor";
                 case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
+                case "agitated_vat" -> "agitated_vat_item";
                 default -> name;
             }));
         }

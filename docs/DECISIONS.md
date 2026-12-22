@@ -305,3 +305,6 @@
   Chests'. They use vanilla's chest model, lid and renderer, and stay single. At most 7 rows, or the screen is higher than the smallest window.
 - 2026-12-23: Flax and rice (Anton). Rice is two blocks: the lower one contains its water like seagrass and stays, the ears above are the harvest. Hoes till
   under exactly one block of water through NeoForge's tool event, because vanilla only tills under air. Both seeds come from grass (6% each).
+- 2026-12-23: Agitated vat (Anton's design). 10 minutes at 1 rad/s, 200 Nm only while sealed. Without power for 3 s the batch starts over and nothing is
+  lost (our default, Anton was asked); if part of the network isn't loaded it only waits (`KineticNetwork.isComplete`, from Gemini's review).
+  It uses NeoForge's `ItemStackHandler` and `FluidTank`, not `ProcessorBlockEntity`, because it has several inputs, water and no ejecting.

@@ -16,6 +16,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -142,5 +143,27 @@ public final class FarmingTests {
         }
         h.assertTrue(flax > 20 && flax < 130 && rice > 20 && rice < 130, "about 60 of 1000 each, got " + flax + " and " + rice);
         h.succeed();
+    }
+
+    /** Its second half goes after the first and must not count again, above all not after shears took the first. */
+    @GameTest(template = EMPTY)
+    public static void tallGrassDropsSeedsOnce(GameTestHelper h) {
+        h.setBlock(GROUND, Blocks.GRASS_BLOCK);
+        DoublePlantBlock.placeAt(h.getLevel(), Blocks.TALL_GRASS.defaultBlockState(), h.absolutePos(WATER), Block.UPDATE_CLIENTS);
+        BlockState lower = h.getBlockState(WATER);
+        h.assertTrue(seeds(h, lower) > 40, "both kinds together should be about 120 of 1000");
+        h.setBlock(WATER.above(), Blocks.AIR.defaultBlockState());
+        h.assertTrue(seeds(h, lower) == 0, "half a plant should give none");
+        h.succeed();
+    }
+
+    /** Of 1000 tries. */
+    private static int seeds(GameTestHelper h, BlockState grass) {
+        int seeds = 0;
+        for (int i = 0; i < 1000; i++) {
+            seeds += (int) Block.getDrops(grass, h.getLevel(), h.absolutePos(WATER), null).stream()
+                    .filter(s -> s.is(ModItems.FLAX_SEEDS.get()) || s.is(ModItems.RICE.get())).count();
+        }
+        return seeds;
     }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:milling",
+  "ingredient": {
+    "tag": "minecraft:logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:tanning_agent"
+  }
+}

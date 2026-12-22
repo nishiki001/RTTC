@@ -58,6 +58,8 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
+    /** Ground bark; turns rotten flesh into leather. */
+    public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",
             () -> new ItemNameBlockItem(ModBlocks.FLAX.get(), new Item.Properties()));
     /** Its own seed. */
@@ -87,6 +89,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MILLSTONE));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AGITATED_VAT));
         return List.copyOf(items);
     }
 

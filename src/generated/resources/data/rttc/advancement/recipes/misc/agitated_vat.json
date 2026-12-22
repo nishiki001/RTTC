@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tanning_agent": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:tanning_agent"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:agitated_vat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tanning_agent"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:agitated_vat"
+    ]
+  }
+}

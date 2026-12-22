@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
+import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
@@ -77,6 +78,9 @@ public final class ModBlocks {
             () -> new BellowsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = ModRegistries.BLOCKS.register("millstone",
             () -> new MillstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5F, 6.0F).pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<AgitatedVatBlock> AGITATED_VAT = ModRegistries.BLOCKS.register("agitated_vat",
+            () -> new AgitatedVatBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));

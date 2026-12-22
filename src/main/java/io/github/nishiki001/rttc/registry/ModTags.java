@@ -19,6 +19,9 @@ public final class ModTags {
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
 
+    /** What goes into the water of an agitated vat, one for each bucket. */
+    public static final TagKey<Item> TANNING_AGENTS = TagKey.create(Registries.ITEM, RTTC.id("tanning_agents"));
+
     /** What hammers ingots into plates; it must come back from the crafting grid by itself. */
     public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, RTTC.id("hammers"));
     public static final TagKey<Item> IRON_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/iron"));

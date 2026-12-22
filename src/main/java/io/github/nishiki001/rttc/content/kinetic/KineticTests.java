@@ -725,7 +725,7 @@ public final class KineticTests {
         shaft(h, 2, KineticMaterial.WOOD);
         h.setBlock(at(3), ModBlocks.MILLSTONE.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.EAST));
         MillstoneBlockEntity millstone = h.getBlockEntity(at(3));
-        h.assertTrue(!millstone.accepts(new ItemStack(Items.OAK_LOG)) && millstone.accepts(new ItemStack(Items.BONE)), "logs are for the saw");
+        h.assertTrue(!millstone.accepts(new ItemStack(Items.OAK_PLANKS)) && millstone.accepts(new ItemStack(Items.BONE)), "planks can't be ground");
         millstone.insert(new ItemStack(Items.BONE, 2));
         h.setBlock(at(4), Blocks.CHEST);
         h.succeedWhen(() -> {
@@ -741,6 +741,9 @@ public final class KineticTests {
         for (var holder : recipes.getAllRecipesFor(ModRecipes.MILLING.get())) {
             ItemStack input = holder.value().getIngredients().getFirst().getItems()[0];
             ItemStack milled = holder.value().getResultItem(h.getLevel().registryAccess());
+            if (input.is(ItemTags.LOGS)) {
+                continue; // tanning agent, which isn't crafted
+            }
             var crafting = CraftingInput.of(1, 1, List.of(input));
             var crafted = recipes.getRecipeFor(RecipeType.CRAFTING, crafting, h.getLevel());
             if (crafted.isPresent()) {

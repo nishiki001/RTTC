@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "sealed=false,turning=false": {
+      "model": "rttc:block/agitated_vat"
+    },
+    "sealed=false,turning=true": {
+      "model": "rttc:block/agitated_vat"
+    },
+    "sealed=true,turning=false": {
+      "model": "rttc:block/agitated_vat_sealed"
+    },
+    "sealed=true,turning=true": {
+      "model": "rttc:block/agitated_vat_sealed"
+    }
+  }
+}

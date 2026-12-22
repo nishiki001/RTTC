@@ -35,7 +35,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui));
+        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui), new TanningCategory(gui));
         MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
 
@@ -44,6 +44,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(MultiblockCategory.TYPE, MultiblockCategory.pages());
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
+        registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));
@@ -53,6 +54,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get());
         registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get());
+        registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
     }
 

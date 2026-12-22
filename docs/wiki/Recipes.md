@@ -94,6 +94,16 @@ The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, a block of 
 
 What the millstone grinds is listed under [Water Power](Water-Power.md#millstone).
 
+**Agitated Vat**
+
+| | | |
+|---|---|---|
+| Wooden Siding | | Wooden Siding |
+| Wooden Siding | Iron Plate | Wooden Siding |
+| Wooden Siding | Wooden Shaft | Wooden Siding |
+
+The [vat](Leather.md) makes leather from rotten flesh.
+
 **Iron Hammer**
 
 | | | |

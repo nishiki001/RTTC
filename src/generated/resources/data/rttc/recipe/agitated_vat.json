@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    },
+    "W": {
+      "item": "rttc:siding"
+    }
+  },
+  "pattern": [
+    "W W",
+    "WIW",
+    "WSW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:agitated_vat"
+  }
+}

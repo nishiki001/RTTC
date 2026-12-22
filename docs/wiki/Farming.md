@@ -5,7 +5,7 @@ Two crops besides Minecraft's own. **Flax Seeds** and **Rice** both drop from gr
 ## Flax
 
 Gives string without spiders. Hoe the ground near water and plant the seeds, like wheat. It is ripe when it has blue flowers: then you get
-1 string and up to 3 seeds.
+1 string and 1 to 4 seeds.
 
 ## Rice
 

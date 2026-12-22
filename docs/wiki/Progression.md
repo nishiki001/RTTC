@@ -39,6 +39,7 @@ stage is water and wind.
 
 3. **Bellows and an Air Hatch.** 3 leather and 4 iron bars. They make the bloomery twice as fast.
 4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It needs two water wheels.
+   It also grinds logs into tanning agent, and with that an [agitated vat](Leather.md) makes leather from rotten flesh, if you have no cows.
 5. **Windmill.** Wood, wool and siding from the saw. Machines on it work twice as fast, and high up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
    puzzle, and thunderstorms break wooden shafts.
 

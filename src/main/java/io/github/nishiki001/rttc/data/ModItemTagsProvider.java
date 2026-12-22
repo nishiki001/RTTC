@@ -41,6 +41,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.CHICKEN_FOOD).add(ModItems.FLAX_SEEDS.get(), ModItems.RICE.get());
         tag(Tags.Items.CROPS).add(ModItems.RICE.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.RICE_BREAD.get());
+        tag(ModTags.TANNING_AGENTS).add(ModItems.TANNING_AGENT.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(Tags.Blocks.ORES, Tags.Items.ORES);

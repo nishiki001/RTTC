@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -55,6 +56,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         saw();
         millstone();
         bellows();
+        agitatedVat();
     }
 
     /** Which of the textures each age shows. */
@@ -263,6 +265,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation side = modLoc("block/millstone_side" + suffix);
         return models().cube(name, side, modLoc("block/millstone_top" + suffix), modLoc("block/millstone_front"), side, side, side)
                 .texture("particle", mcLoc("block/stone"));
+    }
+
+    /** The renderer draws the propeller and what is in it. */
+    private void agitatedVat() {
+        ModelFile open = vatModel("agitated_vat").end();
+        ModelFile sealed = vatModel("agitated_vat_sealed").end()
+                .element().from(2, 13, 2).to(14, 15, 14).allFaces((face, builder) -> builder.texture("#planks")).end()
+                .element().from(7, 15, 4).to(9, 17, 12).allFaces((face, builder) -> builder.uvs(0, 0, 8, 2).texture("#iron")).end();
+        getVariantBuilder(ModBlocks.AGITATED_VAT.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(AgitatedVatBlock.SEALED) ? sealed : open).build());
+        propeller(models().withExistingParent("agitated_vat_propeller", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#iron"));
+        propeller(vatModel("agitated_vat_item").end());
+    }
+
+    private static void propeller(BlockModelBuilder model) {
+        model.element().from(7, 2, 7).to(9, 7, 9).allFaces((face, builder) -> builder.uvs(0, 0, 2, 5).texture("#iron")).end()
+                .element().from(3, 4, 7).to(13, 5, 9).allFaces((face, builder) -> builder.uvs(0, 0, 10, 2).texture("#iron")).end()
+                .element().from(7, 3, 3).to(9, 4, 13).allFaces((face, builder) -> builder.uvs(0, 0, 10, 2).texture("#iron")).end();
+    }
+
+    private BlockModelBuilder.ElementBuilder vatModel(String name) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("side", modLoc("block/agitated_vat_side"))
+                .texture("planks", modLoc("block/agitated_vat_planks")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#planks");
+        int[][] boxes = {{0, 2, 0, 16, 16, 2}, {0, 2, 14, 16, 16, 16}, {0, 2, 2, 2, 16, 14}, {14, 2, 2, 16, 16, 14}};
+        for (int[] b : boxes) {
+            model.element().from(b[0], b[1], b[2]).to(b[3], b[4], b[5])
+                    .allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.Y ? "#planks" : "#side")).end();
+        }
+        return model.element().from(0, 0, 0).to(16, 2, 16).allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.Y ? "#planks" : "#side"));
     }
 
     /** The nozzle points north. The renderer draws the leather and the upper board. */

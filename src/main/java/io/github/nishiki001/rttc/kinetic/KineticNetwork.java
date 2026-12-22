@@ -148,6 +148,11 @@ public final class KineticNetwork {
         return this.tooLong;
     }
 
+    /** Whether none of it may lie in chunks that aren't loaded. */
+    public boolean isComplete() {
+        return this.unloadedChunks.isEmpty();
+    }
+
     public int size() {
         return this.parts.size();
     }

@@ -29,6 +29,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
+| Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
@@ -81,6 +82,7 @@ It gives twice the bone meal, dye, sugar and blaze powder you get by hand, and 3
 | Cobblestone | 1 Gravel |
 | Gravel | 1 Sand |
 | Blaze Rod | 4 Blaze Powder |
+| Any log or stem | 1 Tanning Agent, for [leather](Leather.md) |
 
 It takes items and gives them out just like the saw.
 

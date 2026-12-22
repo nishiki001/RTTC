@@ -56,6 +56,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.millstone", "Millstone");
         add("item.rttc.siding", "Wooden Siding");
         add("item.rttc.flour", "Flour");
+        add("block.rttc.agitated_vat", "Agitated Vat");
+        add("item.rttc.tanning_agent", "Tanning Agent");
+        add("message.rttc.agitated_vat.open", "%s / %s buckets of water, %s tanning agent, %s rotten flesh");
+        add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Sneak and right-click with empty hands to seal it");
+        add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
+        add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.flax", "Flax");
         add("item.rttc.flax_seeds", "Flax Seeds");
         add("block.rttc.rice", "Rice");

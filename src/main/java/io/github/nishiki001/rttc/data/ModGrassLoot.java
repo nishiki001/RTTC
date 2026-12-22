@@ -2,11 +2,15 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
+import net.minecraft.advancements.critereon.BlockPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.LocationPredicate;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -15,10 +19,16 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
@@ -51,12 +61,26 @@ final class ModGrassLoot {
 
         @Override
         protected void start() {
-            for (Block grass : new Block[] {Blocks.SHORT_GRASS, Blocks.TALL_GRASS}) {
-                add("seeds_from_" + BuiltInRegistries.BLOCK.getKey(grass).getPath(),
-                        new AddTableLootModifier(new LootItemCondition[] {
-                                LootTableIdCondition.builder(grass.getLootTable().location()).build(),
-                                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))).build()}, SEEDS));
-            }
+            seeds("seeds_from_short_grass", Blocks.SHORT_GRASS);
+            seeds("seeds_from_tall_grass", Blocks.TALL_GRASS, AnyOfCondition.anyOf(whole(DoubleBlockHalf.LOWER, 1), whole(DoubleBlockHalf.UPPER, -1)).build());
+        }
+
+        private void seeds(String name, Block grass, LootItemCondition... more) {
+            LootItemCondition[] conditions = Arrays.copyOf(more, more.length + 2);
+            conditions[more.length] = LootTableIdCondition.builder(grass.getLootTable().location()).build();
+            conditions[more.length + 1] = InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))).build();
+            add(name, new AddTableLootModifier(conditions, SEEDS));
+        }
+
+        /** Both halves of tall grass roll their loot, one after the other. Like vanilla, only the one that goes while the other still stands counts. */
+        private static LootItemCondition.Builder whole(DoubleBlockHalf half, int other) {
+            return AllOfCondition.allOf(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.TALL_GRASS).setProperties(half(half)),
+                    LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(Blocks.TALL_GRASS)
+                            .setProperties(half(half.getOtherHalf()))), new BlockPos(0, other, 0)));
+        }
+
+        private static StatePropertiesPredicate.Builder half(DoubleBlockHalf half) {
+            return StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, half);
         }
     }
 }

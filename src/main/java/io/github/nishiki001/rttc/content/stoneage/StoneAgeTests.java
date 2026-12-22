@@ -144,7 +144,7 @@ public final class StoneAgeTests {
         h.succeed();
     }
 
-    /** 3 raw iron and 4 charcoal, lit through the menu: 3 ingots after 3 x 30 s, then it goes out with 1 charcoal left. */
+    /** 3 raw iron and 4 charcoal, lit through the menu: 3 ingots after 3 x 60 s, then it goes out with 1 charcoal left. */
     @GameTest(template = EMPTY, timeoutTicks = 3 * BloomeryBlockEntity.TICKS_PER_ORE + 100)
     public static void bloomerySmeltsIron(GameTestHelper h) {
         BloomeryBlockEntity be = buildBloomery(h);
