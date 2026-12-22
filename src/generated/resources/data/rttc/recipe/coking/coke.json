@@ -1,0 +1,11 @@
+{
+  "type": "rttc:coking",
+  "creosote": 250,
+  "ingredient": {
+    "item": "minecraft:coal"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:coke"
+  }
+}

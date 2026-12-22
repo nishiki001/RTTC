@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "rttc:fire_bricks"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "FPF",
+    "F F",
+    "FPF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:coke_oven"
+  }
+}

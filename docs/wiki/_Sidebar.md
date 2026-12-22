@@ -4,6 +4,7 @@
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
 - [Steam](Steam.md)
+- [Coke and Steel](Coke-and-Steel.md)
 - [Pipes](Pipes.md)
 - [Tanks](Tanks.md)
 - [Farming](Farming.md)

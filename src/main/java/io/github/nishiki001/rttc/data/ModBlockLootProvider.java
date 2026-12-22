@@ -16,6 +16,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -64,6 +65,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUID_HATCH.get());
         add(ModBlocks.STEAM_BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.STEAM_CRUCIBLE.get(), this::createNameableBlockEntityTable);
+        dropSelf(ModBlocks.FIRE_BRICKS.get());
+        dropSelf(ModBlocks.COKE_OVEN.get());
+        dropSelf(ModBlocks.TREATED_PLANKS.get());
+        dropSelf(ModBlocks.TREATED_STAIRS.get());
+        add(ModBlocks.TREATED_SLAB.get(), this::createSlabItemTable);
         dropSelf(ModBlocks.PUMP.get());
         ModBlocks.TANKS.values().forEach(b -> add(b.get(), LootTable.lootTable().withPool(applyExplosionCondition(b,
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(b).apply(CopyComponentsFunction
@@ -85,6 +91,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return ModRegistries.BLOCKS.getEntries().stream().map(h -> (Block) h.get()).toList();
+        return ModRegistries.BLOCKS.getEntries().stream().map(h -> (Block) h.get()).filter(b -> !(b instanceof LiquidBlock)).toList();
     }
 }

@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
+import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
@@ -41,6 +42,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("alloying", () -> RecipeType.simple(RTTC.id("alloying")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AlloyingRecipe>> ALLOYING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("alloying", AlloyingRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CokingRecipe>> COKING =
+            ModRegistries.RECIPE_TYPES.register("coking", () -> RecipeType.simple(RTTC.id("coking")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CokingRecipe>> COKING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("coking", CokingRecipe.Serializer::new);
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

@@ -1,0 +1,10 @@
+{
+  "values": {
+    "rttc:coke": {
+      "burn_time": 3200
+    },
+    "rttc:creosote_bucket": {
+      "burn_time": 4800
+    }
+  }
+}

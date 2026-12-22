@@ -72,6 +72,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
         add("block.rttc.steam_bloomery", "Steam Bloomery");
+        add("block.rttc.fire_bricks", "Fire Bricks");
+        add("block.rttc.coke_oven", "Coke Oven");
+        add("item.rttc.coke", "Coke");
+        add("item.rttc.creosote_bucket", "Creosote Bucket");
+        add("block.rttc.creosote", "Creosote");
+        add("fluid_type.rttc.creosote", "Creosote");
+        add("block.rttc.treated_planks", "Treated Planks");
+        add("block.rttc.treated_stairs", "Treated Stairs");
+        add("block.rttc.treated_slab", "Treated Slab");
+        add("message.rttc.coke_oven.empty", "Needs coal. Creosote: %s / %s buckets");
+        add("message.rttc.coke_oven.working", "%s%% done, %s %s left. Creosote: %s / %s buckets");
+        add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
         add("block.rttc.stone_pipe", "Stone Pipe");

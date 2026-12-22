@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "rttc:block/treated_planks",
+    "side": "rttc:block/treated_planks",
+    "top": "rttc:block/treated_planks"
+  }
+}

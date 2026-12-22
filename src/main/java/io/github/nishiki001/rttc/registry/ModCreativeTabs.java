@@ -46,6 +46,13 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CRUCIBLE.get());
                         out.accept(ModItems.CRUCIBLE_LINING.get());
                         out.accept(ModItems.BRONZE_INGOT.get());
+                        out.accept(ModItems.FIRE_BRICKS.get());
+                        out.accept(ModItems.COKE_OVEN.get());
+                        out.accept(ModItems.COKE.get());
+                        out.accept(ModItems.CREOSOTE_BUCKET.get());
+                        out.accept(ModItems.TREATED_PLANKS.get());
+                        out.accept(ModItems.TREATED_STAIRS.get());
+                        out.accept(ModItems.TREATED_SLAB.get());
                         out.accept(ModItems.COPPER_PLATE.get());
                         out.accept(ModItems.BRONZE_PLATE.get());
                         ModItems.METAL_CHESTS.forEach(out::accept);

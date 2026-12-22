@@ -61,6 +61,22 @@ public final class RTTCClient {
                 return getStillTexture();
             }
         }, ModFluids.STEAM_TYPE));
+        modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() { // water, but dark and thick
+            @Override
+            public ResourceLocation getStillTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public int getTintColor() {
+                return 0xFF6B4220;
+            }
+        }, ModFluids.CREOSOTE_TYPE));
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {

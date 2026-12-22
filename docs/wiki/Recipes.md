@@ -230,3 +230,25 @@ A wooden chest has 27 slots, a double one 54. Hoppers and comparators work with 
 | Raw iron or iron ore → iron ingot in a furnace or blast furnace | Removed. Use the [bloomery](Bloomery.md) |
 
 Everything else is normal Minecraft, including log → charcoal in a furnace.
+
+## Coke and steel
+
+**Fire Bricks:** smelt an Adobe Bricks block.
+
+**Coke Oven**
+
+| | | |
+|---|---|---|
+| Fire Bricks | Iron Plate | Fire Bricks |
+| Fire Bricks | | Fire Bricks |
+| Fire Bricks | Iron Plate | Fire Bricks |
+
+**Treated Planks** (8)
+
+| | | |
+|---|---|---|
+| Planks | Planks | Planks |
+| Planks | Creosote Bucket | Planks |
+| Planks | Planks | Planks |
+
+You get the bucket back. Stairs and slabs are made like other wooden ones.

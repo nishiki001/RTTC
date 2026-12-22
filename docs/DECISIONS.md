@@ -350,3 +350,6 @@
   cobblestone. It scans one layer (225 blocks) each time it gets a block deeper, never in between. Its bottom is the first block that can't be broken.
 - 2026-12-23: The trip hammer is a multiblock (frame of bronze casing, one block thick) with a big visible head; 2 s instead of 3 s because it costs more.
   Machines without a screen use `MultiblockFeedback.check` when clicked.
+- 2026-12-23: Coke oven: no screen, no fuel, one front, creosote out of a fluid hatch on top. When its tank is full it goes on and the rest is lost, because an oven
+  that stops because of its waste is a chore. Hatches now also let fluids out; what they allow is up to the machine (`TankAccess`). Fire bricks are adobe blocks
+  smelted once more, so there is no new brick item. Coke doesn't burn in charcoal hearths.

@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
+import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -113,6 +114,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         output.accept(RTTC.id("alloying/bronze_ingot"), new AlloyingRecipe(SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
                 SizedIngredient.of(ModTags.TIN_INGOTS, 1), new ItemStack(ModItems.BRONZE_INGOT.get(), 2)), null);
+        coking(output);
         for (KineticMaterial material : KineticMaterial.values()) {
             var shaft = ModBlocks.SHAFTS.get(material).get();
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, shaft, 4)
@@ -339,6 +341,25 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', plates).define('C', smaller)
                 .unlockedBy("has_plate", has(plates))
                 .save(output);
+    }
+
+    private static void coking(RecipeOutput output) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.FIRE_BRICKS, 0.1F, 200)
+                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS)).save(output);
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(ModItems.ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.FIRE_BRICKS, 0.1F, 100)
+                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS)).save(output, RTTC.id("fire_bricks_from_blasting"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COKE_OVEN)
+                .pattern("FPF").pattern("F F").pattern("FPF")
+                .define('F', ModItems.FIRE_BRICKS).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_fire_bricks", has(ModItems.FIRE_BRICKS)).save(output);
+        output.accept(RTTC.id("coking/coke"), new CokingRecipe(Ingredient.of(Items.COAL), new ItemStack(ModItems.COKE.get()), 250), null);
+        output.accept(RTTC.id("coking/charcoal"), new CokingRecipe(Ingredient.of(ItemTags.LOGS_THAT_BURN), new ItemStack(Items.CHARCOAL), 100), null);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.TREATED_PLANKS, 8)
+                .pattern("PPP").pattern("PCP").pattern("PPP")
+                .define('P', ItemTags.PLANKS).define('C', ModItems.CREOSOTE_BUCKET)
+                .unlockedBy("has_creosote", has(ModItems.CREOSOTE_BUCKET)).save(output);
+        stairBuilder(ModItems.TREATED_STAIRS, Ingredient.of(ModItems.TREATED_PLANKS)).unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.TREATED_SLAB, ModItems.TREATED_PLANKS);
     }
 
     /** By hand it is 4 planks, or 2 for bamboo. */

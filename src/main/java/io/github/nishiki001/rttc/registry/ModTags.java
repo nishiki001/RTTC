@@ -16,7 +16,7 @@ public final class ModTags {
     /** What the bloomery and crucible burn (charcoal). */
     public static final TagKey<Item> HEARTH_FUEL = TagKey.create(Registries.ITEM, RTTC.id("hearth_fuel"));
 
-    /** What a boiler burns (coal, charcoal, blocks of coal). */
+    /** What a boiler burns (coal, charcoal, coke, blocks of coal). */
     public static final TagKey<Item> BOILER_FUEL = TagKey.create(Registries.ITEM, RTTC.id("boiler_fuel"));
 
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
@@ -37,6 +37,8 @@ public final class ModTags {
     public static final TagKey<Item> RAW_TIN = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/tin"));
     public static final TagKey<Item> TIN_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/tin"));
     public static final TagKey<Item> BRONZE_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/bronze"));
+
+    public static final TagKey<Item> COKE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "coal_coke"));
 
     private ModTags() {}
 }

@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
+import io.github.nishiki001.rttc.content.steel.CokeOvenBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
@@ -42,8 +43,12 @@ import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -120,6 +125,19 @@ public final class ModBlocks {
     public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
     public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 
+    /** Adobe bricks fired a second time: the walls of what gets hotter than a bloomery. */
+    public static final DeferredBlock<Block> FIRE_BRICKS = ModRegistries.BLOCKS.register("fire_bricks",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ)));
+    public static final DeferredBlock<CokeOvenBlock> COKE_OVEN = ModRegistries.BLOCKS.register("coke_oven",
+            () -> new CokeOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(CokeOvenBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<LiquidBlock> CREOSOTE = ModRegistries.BLOCKS.register("creosote",
+            () -> new LiquidBlock(ModFluids.CREOSOTE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_BROWN)));
+    /** Wood soaked in creosote doesn't burn. */
+    public static final DeferredBlock<Block> TREATED_PLANKS = ModRegistries.BLOCKS.register("treated_planks", () -> new Block(treatedWood()));
+    public static final DeferredBlock<StairBlock> TREATED_STAIRS = ModRegistries.BLOCKS.register("treated_stairs",
+            () -> new StairBlock(TREATED_PLANKS.get().defaultBlockState(), treatedWood()));
+    public static final DeferredBlock<SlabBlock> TREATED_SLAB = ModRegistries.BLOCKS.register("treated_slab", () -> new SlabBlock(treatedWood()));
+
     public static final Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> ITEM_PIPES = itemPipes();
     /** Takes things out of inventories and tanks. */
     public static final DeferredBlock<ActuatorBlock> ACTUATOR = ModRegistries.BLOCKS.register("mechanical_actuator",
@@ -152,6 +170,10 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties pipe() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties treatedWood() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.5F, 6.0F).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS);
     }
 
     private static BlockBehaviour.Properties steamMachine() {

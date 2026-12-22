@@ -12,9 +12,11 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -67,6 +69,16 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
+    public static final DeferredItem<BlockItem> FIRE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FIRE_BRICKS);
+    public static final DeferredItem<BlockItem> COKE_OVEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COKE_OVEN);
+    /** Burns twice as long as coal, see ModDataMapProvider, and makes steel. */
+    public static final DeferredItem<Item> COKE = ModRegistries.ITEMS.registerSimpleItem("coke");
+    public static final DeferredItem<BucketItem> CREOSOTE_BUCKET = ModRegistries.ITEMS.register("creosote_bucket",
+            () -> new BucketItem(ModFluids.CREOSOTE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<BlockItem> TREATED_PLANKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_PLANKS);
+    public static final DeferredItem<BlockItem> TREATED_STAIRS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_STAIRS);
+    public static final DeferredItem<BlockItem> TREATED_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_SLAB);
+
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",

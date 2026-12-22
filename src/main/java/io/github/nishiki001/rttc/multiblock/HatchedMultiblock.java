@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** For the controller's block entity of a multiblock with {@link FluidHatchBlock fluid hatches}. */
 public interface HatchedMultiblock {
-    /** Where fluids go that come in through the hatch at this place, or null if that isn't one of its hatches. */
+    /** What fluids go into or come out of through the hatch at this place, or null if that isn't one of its hatches. */
     @Nullable
     IFluidHandler tankBehind(BlockPos hatch);
 }

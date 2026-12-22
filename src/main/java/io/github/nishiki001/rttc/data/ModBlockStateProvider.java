@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
+import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Arrays;
 import net.minecraft.core.Direction;
@@ -77,6 +78,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
+        simpleBlock(ModBlocks.FIRE_BRICKS.get());
+        cokeOven();
+        simpleBlock(ModBlocks.CREOSOTE.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModBlocks.TREATED_PLANKS.get());
+        stairsBlock(ModBlocks.TREATED_STAIRS.get(), modLoc("block/treated_planks"));
+        slabBlock(ModBlocks.TREATED_SLAB.get(), modLoc("block/treated_planks"), modLoc("block/treated_planks"));
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
@@ -94,6 +101,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private BlockModelBuilder hearth(String name, String front, String walls) {
         return models().orientable(name, modLoc("block/" + walls), modLoc("block/" + front), modLoc("block/" + walls));
+    }
+
+    private void cokeOven() {
+        ModelFile off = hearth("coke_oven", "coke_oven_front", "fire_bricks"), on = hearth("coke_oven_on", "coke_oven_front_on", "fire_bricks");
+        horizontalBlock(ModBlocks.COKE_OVEN.get(), state -> state.getValue(FireboxBlock.LIT) ? on : off);
     }
 
     private void bloomery(Block block, String name, String walls) {

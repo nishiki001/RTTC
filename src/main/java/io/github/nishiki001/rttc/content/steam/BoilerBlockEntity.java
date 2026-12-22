@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
-import io.github.nishiki001.rttc.content.fluid.FillOnly;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -94,7 +94,7 @@ public class BoilerBlockEntity extends BlockEntity {
                 setChanged();
             }
         };
-        this.water = new FillOnly(this.tank);
+        this.water = TankAccess.fillOnly(this.tank);
     }
 
     /** Whether nothing is missing of it. Only asked when it has something to do. */

@@ -4,10 +4,14 @@ import java.util.function.Supplier;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** What pipes see of a machine's own tank: they can fill it, not empty it. The supplier is asked every time. */
-public record FillOnly(Supplier<IFluidHandler> tank) implements IFluidHandler {
-    public FillOnly(IFluidHandler tank) {
-        this(() -> tank);
+/** What the outside may do with a machine's own tank. The supplier is asked every time. */
+public record TankAccess(Supplier<IFluidHandler> tank, boolean canFill, boolean canDrain) implements IFluidHandler {
+    public static TankAccess fillOnly(IFluidHandler tank) {
+        return new TankAccess(() -> tank, true, false);
+    }
+
+    public static TankAccess drainOnly(IFluidHandler tank) {
+        return new TankAccess(() -> tank, false, true);
     }
 
     @Override
@@ -27,21 +31,21 @@ public record FillOnly(Supplier<IFluidHandler> tank) implements IFluidHandler {
 
     @Override
     public boolean isFluidValid(int slot, FluidStack fluid) {
-        return this.tank.get().isFluidValid(slot, fluid);
+        return this.canFill && this.tank.get().isFluidValid(slot, fluid);
     }
 
     @Override
     public int fill(FluidStack fluid, FluidAction action) {
-        return this.tank.get().fill(fluid, action);
+        return this.canFill ? this.tank.get().fill(fluid, action) : 0;
     }
 
     @Override
     public FluidStack drain(FluidStack fluid, FluidAction action) {
-        return FluidStack.EMPTY;
+        return this.canDrain ? this.tank.get().drain(fluid, action) : FluidStack.EMPTY;
     }
 
     @Override
     public FluidStack drain(int amount, FluidAction action) {
-        return FluidStack.EMPTY;
+        return this.canDrain ? this.tank.get().drain(amount, action) : FluidStack.EMPTY;
     }
 }

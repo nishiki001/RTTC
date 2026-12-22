@@ -1,0 +1,33 @@
+# Coke and Steel
+
+## Fire Bricks
+
+Adobe Bricks **fired a second time**: put the blocks into a furnace, one gives one. They are the walls of everything that gets hotter than a bloomery.
+
+## Coke Oven
+
+Bakes coal into **coke**, which burns twice as long as coal. It needs no fuel and no power, only a [Fluid Hatch](Steam.md#large-boiler), so you need bronze first.
+
+You need **24 Fire Bricks blocks, 1 Fluid Hatch and 1 Coke Oven block** ([recipes](Recipes.md#coke-and-steel)). `F` is Fire Bricks, `H` the Fluid Hatch, `O` the Coke
+Oven block, `.` stays empty.
+
+| Layer 1 (ground) | Layer 2 | Layer 3 (top) |
+|---|---|---|
+| `F F F` | `F F F` | `F F F` |
+| `F F F` | `F . F` | `F H F` |
+| `F O F` | `F F F` | `F F F` |
+
+| In | Out | Creosote |
+|---|---|---|
+| Coal | Coke | 250 mB |
+| Log | Charcoal | 100 mB |
+
+- One takes **30 seconds**. Several ovens side by side are worth their bricks.
+- **By hand:** right-click the front with coal or logs, with an empty hand to take out what is done, and with a bucket for the creosote.
+- **With machines:** hoppers and [pipes](Pipes.md) bring coal to the front. A [Mechanical Actuator](Pipes.md#mechanical-actuator) takes out the coke at the front or from below, and the creosote at the hatch on top.
+- It holds 8 buckets of creosote. When it is full, it goes on, and the rest burns off.
+- With an empty hand it also shows what is missing, or how it is doing.
+
+## Creosote
+
+Dark oil. 1 bucket and 8 planks make 8 **Treated Planks**, which never burn. There are stairs and slabs of them too. A bucket of creosote also burns as long as 3 coal in a furnace.

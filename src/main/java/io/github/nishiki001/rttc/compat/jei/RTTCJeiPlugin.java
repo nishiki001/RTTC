@@ -39,7 +39,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui), new TanningCategory(gui));
+        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui), new TanningCategory(gui),
+                new CokingCategory(gui));
         MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
 
@@ -49,6 +50,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
+        registration.addRecipes(CokingCategory.type(), CokingCategory.recipes());
         registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), Component.translatable("jei.rttc.fluid_pipe"));
         ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), Component.translatable("jei.rttc." + pipe.getId().getPath())));
         registration.addItemStackInfo(new ItemStack(ModBlocks.DRILL.get()), Component.translatable("jei.rttc.drill"));
@@ -63,6 +65,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get(), ModBlocks.STEAM_BLOOMERY.get());
         registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_CRUCIBLE.get());
+        registration.addRecipeCatalysts(CokingCategory.type(), ModBlocks.COKE_OVEN.get());
         registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
     }
