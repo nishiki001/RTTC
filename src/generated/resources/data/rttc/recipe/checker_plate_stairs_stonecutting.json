@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:checker_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:checker_plate_stairs"
+  }
+}

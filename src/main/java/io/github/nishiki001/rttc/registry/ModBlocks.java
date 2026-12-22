@@ -19,6 +19,9 @@ import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
+import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
+import io.github.nishiki001.rttc.content.factory.ShutterBlock;
+import io.github.nishiki001.rttc.content.factory.SteelBeamBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -77,12 +80,15 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.Stream;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -266,6 +272,30 @@ public final class ModBlocks {
                     electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<ElectricMachineBlock> PLATE_PRESS = ModRegistries.BLOCKS.register("plate_press",
             () -> new ElectricMachineBlock(PlatePressBlockEntity::new, () -> SoundEvents.PISTON_EXTEND, electricMachine()));
+
+    // for the looks of a factory
+    public static final DeferredBlock<SteelBeamBlock> STEEL_BEAM = ModRegistries.BLOCKS.register("steel_beam", () -> new SteelBeamBlock(sheetMetal().noOcclusion()));
+    public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));
+    public static final DeferredBlock<ShutterBlock> SHUTTER = ModRegistries.BLOCKS.register("roller_shutter",
+            () -> new ShutterBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<IronBarsBlock> CHAIN_LINK_FENCE = ModRegistries.BLOCKS.register("chain_link_fence", () -> new IronBarsBlock(sheetMetal().noOcclusion()));
+    public static final DeferredBlock<TransparentBlock> FACTORY_WINDOW = ModRegistries.BLOCKS.register("factory_window",
+            () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 3)));
+    public static final DeferredBlock<Block> HAZARD_BLOCK = ModRegistries.BLOCKS.register("hazard_block", () -> new Block(sheetMetal().mapColor(MapColor.COLOR_YELLOW)));
+    /** A block, its stairs and its slab. */
+    public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();
+
+    public record Cut(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab) {}
+
+    private static Cut cut(String name) {
+        DeferredBlock<Block> block = ModRegistries.BLOCKS.register(name, () -> new Block(sheetMetal()));
+        return new Cut(block, ModRegistries.BLOCKS.register(name + "_stairs", () -> new StairBlock(block.get().defaultBlockState(), sheetMetal())),
+                ModRegistries.BLOCKS.register(name + "_slab", () -> new SlabBlock(sheetMetal())));
+    }
+
+    private static BlockBehaviour.Properties sheetMetal() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2, 6).sound(SoundType.METAL).requiresCorrectToolForDrops();
+    }
 
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));

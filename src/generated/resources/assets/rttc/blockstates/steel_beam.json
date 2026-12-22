@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rttc:block/steel_beam",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "rttc:block/steel_beam"
+    },
+    "axis=z": {
+      "model": "rttc:block/steel_beam",
+      "x": 90
+    }
+  }
+}

@@ -22,6 +22,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator, quarry and more
 - **[Nuclear Power](Nuclear.md)**: a reactor you lay out yourself, and the steam turbine
 - **[Oil](Oil.md)**: black fountains, how to pump them dry, and what to do with diesel and tar
+- **[Factory Blocks](Factory.md)**: beams, catwalks, roller shutters and more, for the looks
 - **[Explosives](Explosives.md)**: dynamite, industrial TNT and the nuke
 - **[Crucible](Crucible.md)**: bronze from copper and tin
 - **[Classic World](Classic-World.md)**: the old-style world type

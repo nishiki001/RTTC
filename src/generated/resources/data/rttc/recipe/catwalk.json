@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "PPP"
+  ],
+  "result": {
+    "count": 12,
+    "id": "rttc:catwalk"
+  }
+}

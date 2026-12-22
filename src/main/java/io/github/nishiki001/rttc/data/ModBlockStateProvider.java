@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
+import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
+import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
@@ -161,6 +163,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         simpleBlock(ModBlocks.REACTOR_CASING.get());
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
+        factory();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
@@ -952,5 +955,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     }
                     builder.texture("#leather");
                 }).end();
+    }
+
+    private void factory() {
+        simpleBlock(ModBlocks.HAZARD_BLOCK.get());
+        simpleBlock(ModBlocks.FACTORY_WINDOW.get(), models().cubeAll("factory_window", modLoc("block/factory_window")).renderType("cutout"));
+        paneBlockWithRenderType(ModBlocks.CHAIN_LINK_FENCE.get(), modLoc("block/chain_link_fence"), modLoc("block/corrugated_iron"), "cutout_mipped");
+        for (ModBlocks.Cut sheet : ModBlocks.SHEETS) {
+            ResourceLocation texture = blockTexture(sheet.block().get());
+            simpleBlock(sheet.block().get());
+            stairsBlock(sheet.stairs().get(), texture);
+            slabBlock(sheet.slab().get(), texture, texture);
+        }
+        BlockModelBuilder beam = part("steel_beam", "steel_beam");
+        box(beam, "#metal", 0, 0, 0, 16, 16, 3);
+        box(beam, "#metal", 0, 0, 13, 16, 16, 16);
+        box(beam, "#metal", 6, 0, 3, 10, 16, 13);
+        axisBlock(ModBlocks.STEEL_BEAM.get(), beam, beam);
+
+        BlockModelBuilder floor = part("catwalk_floor", "catwalk").renderType("cutout"), rail = part("catwalk_railing", "catwalk_railing").renderType("cutout");
+        box(floor, "#metal", 0, 0, 0, 16, 2, 16);
+        box(rail, "#metal", 0, 2, 0, 16, 16, 1);
+        BlockModelBuilder both = part("catwalk", "catwalk").texture("rail", modLoc("block/catwalk_railing")).renderType("cutout");
+        box(both, "#metal", 0, 0, 0, 16, 2, 16);
+        box(both, "#rail", 0, 2, 0, 16, 16, 1);
+        box(both, "#rail", 0, 2, 15, 16, 16, 16);
+        var catwalk = getMultipartBuilder(ModBlocks.CATWALK.get()).part().modelFile(floor).addModel().end();
+        CatwalkBlock.SIDES.forEach((side, property) -> catwalk.part().modelFile(rail).rotationY((int) side.getOpposite().toYRot()).addModel().condition(property, CatwalkBlock.Side.RAILING).end());
+
+        BlockModelBuilder plate = part("roller_shutter", "roller_shutter"), top = part("roller_shutter_top", "roller_shutter"), roll = part("roller_shutter_roll", "roller_shutter");
+        ModelFile open = models().getBuilder("roller_shutter_open").texture("particle", modLoc("block/roller_shutter"));
+        box(plate, "#metal", 0, 0, 7, 16, 16, 9);
+        box(top, "#metal", 0, 0, 7, 16, 8, 9);
+        box(top, "#metal", 0, 8, 4, 16, 16, 12);
+        box(roll, "#metal", 0, 8, 4, 16, 16, 12);
+        getVariantBuilder(ModBlocks.SHUTTER.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(ShutterBlock.TOP) ? state.getValue(ShutterBlock.OPEN) ? roll : top : state.getValue(ShutterBlock.OPEN) ? open : plate)
+                .rotationY(state.getValue(ShutterBlock.AXIS) == Direction.Axis.X ? 90 : 0).build(), ShutterBlock.POWERED);
     }
 }

@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "axis=x,open=false,top=false": {
+      "model": "rttc:block/roller_shutter",
+      "y": 90
+    },
+    "axis=x,open=false,top=true": {
+      "model": "rttc:block/roller_shutter_top",
+      "y": 90
+    },
+    "axis=x,open=true,top=false": {
+      "model": "rttc:block/roller_shutter_open",
+      "y": 90
+    },
+    "axis=x,open=true,top=true": {
+      "model": "rttc:block/roller_shutter_roll",
+      "y": 90
+    },
+    "axis=z,open=false,top=false": {
+      "model": "rttc:block/roller_shutter"
+    },
+    "axis=z,open=false,top=true": {
+      "model": "rttc:block/roller_shutter_top"
+    },
+    "axis=z,open=true,top=false": {
+      "model": "rttc:block/roller_shutter_open"
+    },
+    "axis=z,open=true,top=true": {
+      "model": "rttc:block/roller_shutter_roll"
+    }
+  }
+}

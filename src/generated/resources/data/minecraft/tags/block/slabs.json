@@ -1,5 +1,8 @@
 {
   "values": [
+    "rttc:checker_plate_slab",
+    "rttc:corrugated_iron_slab",
+    "rttc:rusty_corrugated_iron_slab",
     "rttc:asphalt_slab"
   ]
 }

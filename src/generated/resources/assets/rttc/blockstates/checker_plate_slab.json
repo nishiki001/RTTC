@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/checker_plate_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/checker_plate"
+    },
+    "type=top": {
+      "model": "rttc:block/checker_plate_slab_top"
+    }
+  }
+}

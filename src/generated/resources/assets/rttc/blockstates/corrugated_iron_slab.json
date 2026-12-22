@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/corrugated_iron_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/corrugated_iron"
+    },
+    "type=top": {
+      "model": "rttc:block/corrugated_iron_slab_top"
+    }
+  }
+}

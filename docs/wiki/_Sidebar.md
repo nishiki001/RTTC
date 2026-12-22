@@ -19,4 +19,5 @@
 - [Oil](Oil.md)
 - [Explosives](Explosives.md)
 - [Nuclear Power](Nuclear.md)
+- [Factory Blocks](Factory.md)
 - [Classic World](Classic-World.md)

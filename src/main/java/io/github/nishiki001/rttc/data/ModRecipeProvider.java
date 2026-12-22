@@ -44,6 +44,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -467,6 +468,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT, 8)
                 .pattern("GGG").pattern("GTG").pattern("GGG").define('G', Items.GRAVEL).define('T', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT_SLAB, ModItems.ASPHALT);
+        factory(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DIESEL_LOCOMOTIVE)
                 .pattern("PPK").pattern("SMS").define('P', Items.PISTON).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER)).define('S', ModTags.STEEL_PLATES).define('M', Items.MINECART)
                 .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
@@ -691,5 +693,34 @@ public class ModRecipeProvider extends RecipeProvider {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, MillingRecipe::new, Ingredient.of(from), to, count)
                 .unlockedBy("has_input", has(from))
                 .save(output, RTTC.id("milling/" + getItemName(from)));
+    }
+
+    private static void factory(RecipeOutput output) {
+        Block checker = ModBlocks.SHEETS.get(0).block().get(), corrugated = ModBlocks.SHEETS.get(1).block().get(), rusty = ModBlocks.SHEETS.get(2).block().get();
+        building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        building(ModBlocks.SHUTTER, 6).pattern("CCC").pattern("CCC").pattern(" R ").define('C', corrugated).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_sheet", has(corrugated)).save(output);
+        building(ModBlocks.CHAIN_LINK_FENCE, 8).pattern("N N").pattern(" N ").pattern("N N").define('N', Tags.Items.NUGGETS_IRON).unlockedBy("has_nugget", has(Tags.Items.NUGGETS_IRON)).save(output);
+        building(ModBlocks.FACTORY_WINDOW, 8).pattern("PGP").pattern("GGG").pattern("PGP").define('P', ModTags.STEEL_PLATES).define('G', Items.GLASS).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        building(checker, 8).pattern("PP").pattern("PP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        building(corrugated, 8).pattern("P P").pattern("P P").define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        building(rusty, 8).pattern("CCC").pattern("CWC").pattern("CCC").define('C', corrugated).define('W', Items.WATER_BUCKET).unlockedBy("has_sheet", has(corrugated)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HAZARD_BLOCK, 8).requires(ModTags.IRON_PLATES).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLACK)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        for (ModBlocks.Cut sheet : ModBlocks.SHEETS) {
+            stairBuilder(sheet.stairs(), Ingredient.of(sheet.block())).unlockedBy("has_sheet", has(sheet.block())).save(output);
+            slab(output, RecipeCategory.BUILDING_BLOCKS, sheet.slab(), sheet.block());
+            cut(output, sheet.block(), sheet.stairs(), 1);
+            cut(output, sheet.block(), sheet.slab(), 2);
+        }
+    }
+
+    private static ShapedRecipeBuilder building(ItemLike result, int count) {
+        return ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result, count);
+    }
+
+    private static void cut(RecipeOutput output, ItemLike from, ItemLike to, int count) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(from), RecipeCategory.BUILDING_BLOCKS, to, count).unlockedBy("has_block", has(from))
+                .save(output, RTTC.id(getItemName(to) + "_stonecutting"));
     }
 }

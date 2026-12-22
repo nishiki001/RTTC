@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/catwalk_floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/catwalk_railing"
+      },
+      "when": {
+        "north": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/catwalk_railing",
+        "y": 90
+      },
+      "when": {
+        "east": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/catwalk_railing",
+        "y": 180
+      },
+      "when": {
+        "south": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/catwalk_railing",
+        "y": 270
+      },
+      "when": {
+        "west": "railing"
+      }
+    }
+  ]
+}

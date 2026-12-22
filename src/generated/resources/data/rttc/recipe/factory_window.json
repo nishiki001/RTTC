@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "GGG",
+    "PGP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:factory_window"
+  }
+}

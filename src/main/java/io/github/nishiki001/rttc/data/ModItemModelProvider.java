@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -75,6 +76,17 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.MANUAL.get());
         ModItems.DYNAMITES.forEach(item -> basicItem(item.get()));
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
+        simpleBlockItem(ModBlocks.CATWALK.get());
+        for (var item : ModItems.FACTORY) {
+            Block block = item.get().getBlock();
+            if (block == ModBlocks.CHAIN_LINK_FENCE.get()) {
+                withExistingParent("chain_link_fence", mcLoc("item/generated")).texture("layer0", modLoc("block/chain_link_fence"));
+            } else if (block == ModBlocks.SHUTTER.get()) {
+                withExistingParent("roller_shutter", modLoc("block/roller_shutter_top"));
+            } else {
+                simpleBlockItem(block);
+            }
+        }
         ModItems.REINFORCED.forEach(item -> simpleBlockItem(item.get().getBlock()));
         ModItems.ELECTRIC.stream().filter(item -> item.get().getBlock() != ModBlocks.LANDMARK.get()).forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("landmark", "item/generated").texture("layer0", modLoc("block/landmark"));

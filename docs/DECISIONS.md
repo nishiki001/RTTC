@@ -424,3 +424,4 @@
 - 2026-12-23: The manual shows `docs/wiki` itself: the build copies the pages into the assets, `Manual` reads the bit of Markdown they use, and `ManualTests` checks every link and that recipe tables name real items. No Patchouli: it needs its own copy of every text.
   The first manual is the reward of the root advancement (vanilla's own way).
 - 2026-12-23: A nuke that is saved halfway keeps all its rays, and asks the explosion events also for its fire and for whom it hurts.
+- 2026-12-23: The big gate is a roller shutter, not a 3x3 sliding door: every block of it only has a state (open, top), so nothing moves, and a gate can have any size. One signal anywhere opens all of it.

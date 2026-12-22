@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
+import io.github.nishiki001.rttc.content.factory.CatwalkItem;
 import io.github.nishiki001.rttc.content.fluid.TankItem;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.gear.BatteryItem;
@@ -154,6 +155,12 @@ public final class ModItems {
     /** Everything around the reactor that isn't a block. */
     public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+
+    public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
+    /** The other factory blocks. */
+    public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(
+            Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.SHUTTER, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
+            ModBlocks.SHEETS.stream().flatMap(sheet -> Stream.of(sheet.block(), sheet.stairs(), sheet.slab()))).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));

@@ -18,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -82,6 +83,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.TREATED_SLAB.get(), this::createSlabItemTable);
         add(ModBlocks.ASPHALT_SLAB.get(), this::createSlabItemTable);
         dropSelf(ModBlocks.ASPHALT.get());
+        dropSelf(ModBlocks.CATWALK.get());
+        for (var item : ModItems.FACTORY) {
+            Block block = item.get().getBlock();
+            add(block, block instanceof SlabBlock ? createSlabItemTable(block) : createSingleItemTable(block));
+        }
         dropSelf(ModBlocks.PUMP.get());
         ModBlocks.TANKS.values().forEach(b -> dropWith(b.get(), ModDataComponents.FLUID.get()));
         dropSelf(ModBlocks.COPPER_CABLE.get());

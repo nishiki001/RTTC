@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import java.util.Locale;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -315,6 +316,20 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.dynamite", "Dynamite");
         add("block.rttc.industrial_tnt", "Industrial TNT");
         add("block.rttc.nuke", "Nuke");
+        add("block.rttc.steel_beam", "Steel Beam");
+        add("block.rttc.catwalk", "Catwalk");
+        add("block.rttc.roller_shutter", "Roller Shutter");
+        add("block.rttc.chain_link_fence", "Chain Link Fence");
+        add("block.rttc.factory_window", "Factory Window");
+        add("block.rttc.hazard_block", "Hazard Block");
+        for (String sheet : new String[] {"Checker Plate", "Corrugated Iron", "Rusty Corrugated Iron"}) {
+            String key = "block.rttc." + sheet.toLowerCase(Locale.ROOT).replace(' ', '_');
+            add(key, sheet);
+            add(key + "_stairs", sheet + " Stairs");
+            add(key + "_slab", sheet + " Slab");
+        }
+        add("jei.rttc.catwalk", "Gets railings by itself. Right-click an edge with an empty hand to open the railing there. If you stand on a catwalk, the next one goes on ahead of you.");
+        add("jei.rttc.roller_shutter", "Shutters that touch each other in one wall are one gate, as big as you like. It opens by hand or with a redstone signal.");
         add("entity.rttc.primed_charge", "Lit Explosive");
         add("entity.rttc.nuke_blast", "Nuclear Blast");
         add("jei.rttc.dynamite", "Throw it: it goes off after 3 seconds and makes a hole about 5 blocks wide, also in stone. Everything it breaks drops.");

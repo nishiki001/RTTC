@@ -678,3 +678,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Uranium Ingot | Industrial TNT | Uranium Ingot |
 | Circuit | Machine Casing | Circuit |
 | Uranium Ingot | Industrial TNT | Uranium Ingot |
+
+## Factory blocks
+
+On their [own page](Factory.md).

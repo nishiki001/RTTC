@@ -1,0 +1,101 @@
+package io.github.nishiki001.rttc.content.factory;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class FactoryTests {
+    private static final String EMPTY = "empty";
+
+    private FactoryTests() {}
+
+    private static void use(GameTestHelper h, Player player, BlockPos pos, Direction edge) {
+        BlockPos at = h.absolutePos(pos);
+        Direction side = h.getTestRotation().rotate(edge);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at).relative(side, 0.45), Direction.UP, at, false);
+        h.getLevel().getBlockState(at).useWithoutItem(h.getLevel(), player, hit);
+    }
+
+    private static CatwalkBlock.Side side(GameTestHelper h, BlockPos pos, Direction side) {
+        return h.getBlockState(pos).getValue(CatwalkBlock.SIDES.get(h.getTestRotation().rotate(side)));
+    }
+
+    @GameTest(template = EMPTY)
+    public static void catwalkHasRailings(GameTestHelper h) {
+        BlockPos one = new BlockPos(2, 3, 2), two = one.east();
+        Player player = h.makeMockPlayer(GameType.CREATIVE);
+        h.setBlock(one, ModBlocks.CATWALK.get());
+        h.setBlock(two, ModBlocks.CATWALK.get());
+        h.setBlock(one.north(), Blocks.STONE);
+        h.assertTrue(side(h, one, Direction.EAST) == CatwalkBlock.Side.NONE && side(h, two, Direction.WEST) == CatwalkBlock.Side.NONE, "none between two");
+        h.assertTrue(side(h, one, Direction.NORTH) == CatwalkBlock.Side.NONE && side(h, one, Direction.SOUTH) == CatwalkBlock.Side.RAILING, "none at a wall, one at the drop");
+        use(h, player, one, Direction.SOUTH);
+        h.setBlock(one.south(), Blocks.STONE);
+        h.setBlock(one.south(), Blocks.AIR);
+        h.assertTrue(side(h, one, Direction.SOUTH) == CatwalkBlock.Side.OPEN, "what is open should stay open");
+        use(h, player, one, Direction.SOUTH);
+        h.assertTrue(side(h, one, Direction.SOUTH) == CatwalkBlock.Side.RAILING, "and close again");
+        h.setBlock(two, Blocks.AIR);
+        h.assertTrue(side(h, one, Direction.EAST) == CatwalkBlock.Side.RAILING, "a railing when the next one is gone");
+        BlockState state = h.getBlockState(one);
+        h.assertTrue(state.rotate(h.getLevel(), h.absolutePos(one), Rotation.CLOCKWISE_90).rotate(h.getLevel(), h.absolutePos(one), Rotation.COUNTERCLOCKWISE_90) == state, "should turn");
+        h.succeed();
+    }
+
+    /** From on top it goes on ahead, although one looks at the inside of the railing. */
+    @GameTest(template = EMPTY)
+    public static void catwalkIsBuiltAhead(GameTestHelper h) {
+        BlockPos one = new BlockPos(3, 3, 3), at = h.absolutePos(one);
+        h.setBlock(one, ModBlocks.CATWALK.get());
+        Player player = h.makeMockPlayer(GameType.CREATIVE);
+        player.moveTo(at.getX() + 0.5, at.getY() + 0.125, at.getZ() + 0.5, 0, 40);
+        ItemStack stack = new ItemStack(ModBlocks.CATWALK.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        Direction ahead = player.getDirection();
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at).relative(ahead, 0.44), ahead.getOpposite(), at, false);
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        h.assertTrue(h.getLevel().getBlockState(at.relative(ahead)).is(ModBlocks.CATWALK.get()), "should be ahead");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void shutterOpensAsOne(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.CREATIVE);
+        BlockState shutter = ModBlocks.SHUTTER.get().defaultBlockState().rotate(h.getLevel(), h.absolutePos(BlockPos.ZERO), h.getTestRotation());
+        BlockPos corner = new BlockPos(1, 1, 3), far = new BlockPos(4, 3, 3), other = corner.south();
+        BlockPos.betweenClosed(corner, far).forEach(pos -> h.setBlock(pos, shutter));
+        h.setBlock(other, shutter);
+        h.assertTrue(h.getBlockState(far).getValue(ShutterBlock.TOP) && !h.getBlockState(corner).getValue(ShutterBlock.TOP), "the roll is at the top");
+        use(h, player, corner, Direction.EAST);
+        h.assertTrue(h.getBlockState(far).getValue(ShutterBlock.OPEN) && !h.getBlockState(other).getValue(ShutterBlock.OPEN), "the whole gate, but not the one behind it");
+        h.assertTrue(h.getBlockState(corner).getCollisionShape(h.getLevel(), h.absolutePos(corner)).isEmpty(), "one can walk through");
+        use(h, player, far, Direction.EAST);
+        h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "should close");
+        h.setBlock(corner.west(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(far.above(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(ShutterBlock.OPEN), "a signal opens it");
+        h.setBlock(corner.west(), Blocks.AIR);
+        h.assertTrue(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "the other signal is still there");
+        h.setBlock(far.above(), Blocks.AIR);
+        h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN) || h.getBlockState(far).getValue(ShutterBlock.OPEN), "no signal closes it");
+        h.succeed();
+    }
+}
