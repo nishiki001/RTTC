@@ -5,7 +5,11 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import org.jetbrains.annotations.Nullable;
@@ -25,8 +29,15 @@ public final class Neighbours<T> {
     @Nullable
     public T at(ServerLevel level, Direction side) {
         BlockPos pos = this.owner.getBlockPos().relative(side);
-        if (KineticNetworks.loadedChunk(level, pos) == null) {
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+        if (chunk == null) {
             return null;
+        }
+        BlockState state = chunk.getBlockState(pos);
+        if (state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            // the cache would keep the other half after its chunk was loaded again: NeoForge only clears it for the chunk of this half
+            return KineticNetworks.loadedChunk(level, pos.relative(ChestBlock.getConnectedDirection(state))) == null ? null
+                    : level.getCapability(this.capability, pos, state, null, side.getOpposite());
         }
         BlockCapabilityCache<T, Direction> cache = this.caches.get(side);
         if (cache == null) {

@@ -16,10 +16,12 @@ import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -108,6 +110,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.fuel);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRILL.get(), // holds nothing, but pipes connect to its opening
+                (drill, side) -> side == drill.getBlockState().getValue(FacingMachineBlock.FACING) ? EmptyItemHandler.INSTANCE : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
     }
 

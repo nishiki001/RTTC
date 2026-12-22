@@ -30,13 +30,15 @@ The mod must be fast, free of bugs and uniform.
 - `registry/`: `ModRegistries` holds all DeferredRegisters. Content goes in `ModBlocks`, `ModItems`, etc.
 - `client/`: client-only code (`RTTCClient` is a `dist = CLIENT` @Mod). Common code never imports from here.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
-- `content/<stage>/`: gameplay by stage (`stoneage/`, `kinetic/`), with its GameTests next to it.
+- `content/<stage>/`: gameplay by stage or topic (`stoneage/`, `kinetic/`, `steam/`, `pipe/`, ...), with its GameTests next to it.
 - `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
   controller's block implements `MultiblockController`, which also gives it a 3D page in JEI.
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
 - `kinetic/`: the shared power system. Shafts and the like extend `TransmissionBlock` and come in every `KineticMaterial`; a source
   is a `KineticMachine`, and one with something big turning around it extends `RotorBlock`; a machine that turns one item into another extends `ProcessorBlock` and `ProcessorBlockEntity`.
+  Shared helpers there: `Neighbours` (inventories and tanks next to a block), `Ejector` (output at the front), `MachineFilling` (right-click with items),
+  `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.

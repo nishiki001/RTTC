@@ -79,7 +79,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.drill.depth", "%s blocks deep");
         add("message.rttc.drill.done", "Finished, %s blocks deep");
         add("gui.rttc.crucible.refining", "Hot enough to lose nothing");
-        add("jei.rttc.crucible.steam", "With a steam blower: %s, twice as fast");
+        add("jei.rttc.crucible.steam", "Steam blower: %s in %s s");
         add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
         add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
         add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");

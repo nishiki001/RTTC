@@ -53,7 +53,8 @@ final class AlloyingCategory extends AbstractRecipeCategory<RecipeHolder<Alloyin
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<AlloyingRecipe> recipe, IFocusGroup focuses) {
         builder.addText(Component.translatable("jei.rttc.crucible", CrucibleBlockEntity.TICKS_PER_ALLOY / 20, CrucibleBlockEntity.MELTING), WIDTH, 10)
                 .setPosition(0, 46).setColor(0xFF808080);
-        builder.addText(Component.translatable("jei.rttc.crucible.steam", recipe.value().first().count() + recipe.value().second().count()), WIDTH, 10)
+        builder.addText(Component.translatable("jei.rttc.crucible.steam", recipe.value().first().count() + recipe.value().second().count(),
+                CrucibleBlockEntity.TICKS_PER_ALLOY / 40), WIDTH, 10)
                 .setPosition(0, 57).setColor(0xFF808080);
     }
 

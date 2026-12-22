@@ -128,7 +128,7 @@
   "jei.rttc.bloomery.lighter": "Click the flame icon with this to light it",
   "jei.rttc.bloomery.time": "%s s",
   "jei.rttc.crucible": "%s s at %s °C",
-  "jei.rttc.crucible.steam": "With a steam blower: %s, twice as fast",
+  "jei.rttc.crucible.steam": "Steam blower: %s in %s s",
   "jei.rttc.extractor_pipe": "Pulls items out of the inventories next to it and into pipes, 8 a second. A redstone signal stops it.",
   "jei.rttc.flax": "Sometimes drops from grass. Plant the seeds on farmland. Ripe flax gives string.",
   "jei.rttc.item_pipe": "Carries items into the first inventory with room. Connects to everything that has an inventory.",

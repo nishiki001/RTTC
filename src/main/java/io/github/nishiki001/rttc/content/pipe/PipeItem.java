@@ -18,10 +18,15 @@ public final class PipeItem {
     @Nullable
     Direction to;
     int progress;
+    /** How often it had to turn round, in all pipes together. Each time it waits longer. */
+    int turns;
+    /** The inventory at {@link #from} had no room for it, so it may try that one again. */
+    boolean refused;
 
-    PipeItem(ItemStack stack, Direction from) {
+    PipeItem(ItemStack stack, Direction from, int turns) {
         this.stack = stack;
         this.from = from;
+        this.turns = turns;
     }
 
     public ItemStack stack() {
@@ -45,13 +50,16 @@ public final class PipeItem {
         tag.putByte("from", (byte) this.from.get3DDataValue());
         tag.putByte("to", (byte) (this.to == null ? -1 : this.to.get3DDataValue()));
         tag.putByte("progress", (byte) this.progress);
+        tag.putInt("turns", this.turns);
+        tag.putBoolean("refused", this.refused);
         return tag;
     }
 
     static PipeItem load(ItemStack stack, CompoundTag tag) {
-        PipeItem item = new PipeItem(stack, Direction.from3DDataValue(tag.getByte("from")));
+        PipeItem item = new PipeItem(stack, Direction.from3DDataValue(tag.getByte("from")), tag.getInt("turns"));
         item.to = tag.getByte("to") < 0 ? null : Direction.from3DDataValue(tag.getByte("to"));
         item.progress = tag.getByte("progress");
+        item.refused = tag.getBoolean("refused");
         return item;
     }
 }

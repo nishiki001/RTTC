@@ -13,7 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -132,5 +135,39 @@ public final class PipeTests {
             h.assertTrue(loaded.items().size() == pipe.items().size(), "should be saved");
             h.succeed();
         });
+    }
+
+    /** What a chest had no room for goes in later, even if there is only one pipe and nowhere else to go. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void refusedItemsTryAgain(GameTestHelper h) {
+        h.setBlock(GOAL, Blocks.BARREL);
+        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPE.get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
+        for (int slot = 0; slot < 27; slot++) {
+            container(h, GOAL).setItem(slot, new ItemStack(Items.COBBLESTONE, slot == 0 ? 61 : 64));
+        }
+        ItemPipeBlockEntity pipe = h.getBlockEntity(GOAL.west());
+        ItemStack rest = pipe.entrance(Direction.WEST).insertItem(0, new ItemStack(Items.COBBLESTONE, 100), false);
+        h.assertTrue(rest.getCount() == 36 && pipe.items().size() == 1, "should take one stack at a time");
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(pipe.items().size() == 1 && pipe.items().getFirst().stack().getCount() == 61, "the rest should wait");
+            container(h, GOAL).setItem(3, ItemStack.EMPTY);
+        });
+        h.runAfterDelay(61, () -> h.succeedWhen(() -> h.assertTrue(pipe.items().isEmpty() && container(h, GOAL).getItem(3).getCount() == 61, "should go in now")));
+    }
+
+    /** Both halves of a double chest can be filled through one of them. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void pipesFillDoubleChests(GameTestHelper h) {
+        BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST);
+        h.setBlock(GOAL, chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
+        h.setBlock(GOAL.relative(ChestBlock.getConnectedDirection(h.getBlockState(GOAL))), chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
+        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPE.get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
+        BlockPos other = GOAL.relative(ChestBlock.getConnectedDirection(h.getBlockState(GOAL)));
+        for (int slot = 0; slot < 27; slot++) {
+            container(h, GOAL).setItem(slot, new ItemStack(Items.DIRT, 64));
+        }
+        ItemPipeBlockEntity pipe = h.getBlockEntity(GOAL.west());
+        pipe.entrance(Direction.WEST).insertItem(0, new ItemStack(Items.COBBLESTONE, 5), false);
+        h.succeedWhen(() -> h.assertTrue(container(h, other).countItem(Items.COBBLESTONE) == 5, "should go into the other half"));
     }
 }

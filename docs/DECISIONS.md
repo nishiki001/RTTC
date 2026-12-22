@@ -319,6 +319,7 @@
 - 2026-12-23: The pump never uses up water: one source block is enough, like an infinite spring in vanilla.
 - 2026-12-23: Item pipes: nearest inventory with room first, dead ends turn items round, nothing ever spills. The draft had items spilling at open
   ends like early BuildCraft; that only makes lag and lost items. Pipes ask each other directly, everything else goes through `ItemHandler`.
-  Only a new route is sent to players, as a block entity packet without a block update.
+  Only a new route is sent to players, as a block entity packet without a block update. Items that turn round wait longer each time (8 to 128 ticks),
+  or a full line would send them to and fro, with a packet each time. Double chests aren't cached, see `Neighbours`.
 - 2026-12-23: Advancements: one tab along the progression, with vanilla's triggers (item in the inventory, block placed). Only "finished multiblock"
   is our own trigger, fired when a player opens a complete one. Title and text sit next to each entry in `ModAdvancements`.
