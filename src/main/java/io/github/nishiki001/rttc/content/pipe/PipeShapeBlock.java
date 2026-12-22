@@ -16,13 +16,9 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 abstract class PipeShapeBlock extends PipeBlock {
     private final BlockCapability<?, Direction> capability;
 
-    /** An extractor also takes things out of what it touches. */
-    final boolean extractor;
-
-    PipeShapeBlock(BlockCapability<?, Direction> capability, boolean extractor, Properties properties) {
+    PipeShapeBlock(BlockCapability<?, Direction> capability, Properties properties) {
         super(4 / 16F, properties);
         this.capability = capability;
-        this.extractor = extractor;
         BlockState state = this.stateDefinition.any();
         for (Direction side : Direction.values()) {
             state = state.setValue(PROPERTY_BY_DIRECTION.get(side), false);
@@ -50,11 +46,16 @@ abstract class PipeShapeBlock extends PipeBlock {
         return accessor instanceof Level level ? state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(level, nextState, next, side)) : state;
     }
 
-    /** Whether it is a pipe of the same kind. */
+    /** Whether it is a pipe for the same things. */
     protected abstract boolean isPipe(Block block);
 
+    /** Whether it connects to that pipe. */
+    protected boolean joins(Block pipe) {
+        return true;
+    }
+
     private boolean connects(Level level, BlockState nextState, BlockPos next, Direction side) {
-        return isPipe(nextState.getBlock()) || level.getCapability(this.capability, next, side.getOpposite()) != null;
+        return isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) : level.getCapability(this.capability, next, side.getOpposite()) != null;
     }
 
     static boolean isConnected(BlockState state, Direction side) {

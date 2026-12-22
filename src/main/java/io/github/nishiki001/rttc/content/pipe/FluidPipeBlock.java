@@ -13,14 +13,10 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Hands fluids on, see {@link FluidNetwork}. Pumps and boilers push into it; a {@link FluidExtractorBlock} also empties tanks. */
+/** Hands fluids on, see {@link FluidNetwork}. Pumps, boilers and actuators push into it. */
 public class FluidPipeBlock extends PipeShapeBlock {
     public FluidPipeBlock(Properties properties) {
-        this(false, properties);
-    }
-
-    protected FluidPipeBlock(boolean extractor, Properties properties) {
-        super(Capabilities.FluidHandler.BLOCK, extractor, properties);
+        super(Capabilities.FluidHandler.BLOCK, properties);
     }
 
     @Override

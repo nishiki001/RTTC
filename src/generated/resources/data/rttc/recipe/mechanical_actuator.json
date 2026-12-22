@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    }
+  },
+  "pattern": [
+    "PHP",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mechanical_actuator"
+  }
+}

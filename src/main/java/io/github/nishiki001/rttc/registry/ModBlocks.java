@@ -1,9 +1,5 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
-import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
-import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
@@ -17,12 +13,18 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
-import io.github.nishiki001.rttc.content.pipe.FluidExtractorBlock;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
+import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
+import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
@@ -34,6 +36,7 @@ import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
+import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -117,13 +120,12 @@ public final class ModBlocks {
     public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
     public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 
-    public static final DeferredBlock<ItemPipeBlock> ITEM_PIPE = ModRegistries.BLOCKS.register("item_pipe", () -> new ItemPipeBlock(false, pipe()));
-    /** Pulls items out of the inventories next to it, unless it has a redstone signal. */
-    public static final DeferredBlock<ItemPipeBlock> EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("extractor_pipe", () -> new ItemPipeBlock(true, pipe()));
+    public static final Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> ITEM_PIPES = itemPipes();
+    /** Takes things out of inventories and tanks. */
+    public static final DeferredBlock<ActuatorBlock> ACTUATOR = ModRegistries.BLOCKS.register("mechanical_actuator",
+            () -> new ActuatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
-    public static final DeferredBlock<FluidExtractorBlock> FLUID_EXTRACTOR_PIPE =
-            ModRegistries.BLOCKS.register("fluid_extractor_pipe", () -> new FluidExtractorBlock(pipe()));
 
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -135,6 +137,18 @@ public final class ModBlocks {
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
     public static final Map<TankMaterial, DeferredBlock<TankBlock>> TANKS = tanks();
+
+    private static Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> itemPipes() {
+        Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> pipes = new EnumMap<>(PipeMaterial.class);
+        for (PipeMaterial material : PipeMaterial.values()) {
+            pipes.put(material, ModRegistries.BLOCKS.register(material.id, () -> switch (material) {
+                case IRON -> new OneWayPipeBlock(pipe());
+                case DIAMOND -> new SortingPipeBlock(pipe());
+                default -> new ItemPipeBlock(material, pipe());
+            }));
+        }
+        return pipes;
+    }
 
     private static BlockBehaviour.Properties pipe() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);

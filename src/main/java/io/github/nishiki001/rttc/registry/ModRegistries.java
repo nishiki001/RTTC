@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
+import java.util.List;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -57,6 +58,10 @@ public final class ModRegistries {
         ModFluids.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
+        for (DeferredRegister<?> register : List.of(BLOCKS, ITEMS)) { // the extractor pipes are gone: worlds that had them get the plain ones
+            register.addAlias(RTTC.id("extractor_pipe"), RTTC.id("item_pipe"));
+            register.addAlias(RTTC.id("fluid_extractor_pipe"), RTTC.id("fluid_pipe"));
+        }
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);

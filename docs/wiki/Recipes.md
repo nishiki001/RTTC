@@ -148,10 +148,19 @@ The [vat](Leather.md) makes leather from rotten flesh.
 
 | Makes | From |
 |---|---|
-| 8 Item Pipes | Bronze Plate, Glass, Bronze Plate in a row |
-| 1 Extractor Pipe | Item Pipe, Iron Plate and Redstone Dust, anywhere in the grid |
+| 8 Stone Pipes | Cobblestone, Glass, Cobblestone in a row |
+| 8 Bronze Pipes | Bronze Plate, Glass, Bronze Plate in a row |
+| 8 Iron Pipes | Iron Plate, Glass, Iron Plate in a row |
+| 8 Golden Pipes | Gold Ingot, Glass, Gold Ingot in a row |
+| 8 Diamond Pipes | Diamond, Glass, Diamond in a row |
 | 8 Fluid Pipes | Copper Plate, Glass, Copper Plate in a row |
-| 1 Fluid Extractor Pipe | Fluid Pipe, Iron Plate and Redstone Dust, anywhere in the grid |
+
+Mechanical Actuator:
+
+| | | |
+|---|---|---|
+| Iron Plate | Hopper | Iron Plate |
+| Iron Plate | Wooden Shaft | Iron Plate |
 
 **[Tanks](Tanks.md)**: their page has the recipes.
 

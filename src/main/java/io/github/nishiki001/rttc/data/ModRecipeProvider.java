@@ -1,11 +1,5 @@
 package io.github.nishiki001.rttc.data;
 
-import org.jetbrains.annotations.Nullable;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.Advancement;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -13,6 +7,7 @@ import io.github.nishiki001.rttc.content.fluid.TankUpgradeRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -20,6 +15,8 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -36,9 +33,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import org.jetbrains.annotations.Nullable;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
 public class ModRecipeProvider extends RecipeProvider {
@@ -222,8 +223,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.STORAGE_BLOCKS_IRON)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
-        pipes(output, ModItems.ITEM_PIPE, ModItems.EXTRACTOR_PIPE, ModTags.BRONZE_PLATES);
-        pipes(output, ModItems.FLUID_PIPE, ModItems.FLUID_EXTRACTOR_PIPE, ModTags.COPPER_PLATES);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.STONE), Tags.Items.COBBLESTONES);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE), ModTags.BRONZE_PLATES);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.IRON), ModTags.IRON_PLATES);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.GOLD), Tags.Items.INGOTS_GOLD);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND);
+        pipes(output, ModItems.FLUID_PIPE, ModTags.COPPER_PLATES);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACTUATOR)
+                .pattern("PHP").pattern("PSP")
+                .define('P', ModTags.IRON_PLATES).define('H', Items.HOPPER).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES))
+                .save(output);
         hammering(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         hammering(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         hammering(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -295,15 +305,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
-    private static void pipes(RecipeOutput output, ItemLike pipe, ItemLike extractor, TagKey<Item> plates) {
+    private static void pipes(RecipeOutput output, ItemLike pipe, TagKey<Item> material) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, pipe, 8)
                 .pattern("PGP")
-                .define('P', plates).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
-                .unlockedBy("has_plate", has(plates))
-                .save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, extractor)
-                .requires(pipe).requires(ModTags.IRON_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
-                .unlockedBy("has_pipe", has(pipe))
+                .define('P', material).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_material", has(material))
                 .save(output);
     }
 

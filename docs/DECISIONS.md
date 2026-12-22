@@ -343,3 +343,6 @@
   bronze-encased adobe bricks; plain bronze casing is only for the large boiler.
 - 2026-12-23: Boilers push steam into tanks only above half pressure; "machines first" within one push wasn't enough, a tank still emptied the boiler. Blocks
   with a capability but no block entity (fluid pipes) must call `invalidateCapabilities` when they come and go, as vanilla's composter does.
+- 2026-12-23: No extractor pipes any more (Anton). The mechanical actuator pulls items and fluids and needs a shaft; the player sets the force in steps of two,
+  because taking "whatever power is left" would make two of them fight over it. Pipe materials stand for functions: stone slow, bronze plain, gold fast, iron
+  one way, diamond sorts. A sorted item never goes elsewhere, even if its goal is full. Old worlds get plain pipes for extractors through registry aliases.

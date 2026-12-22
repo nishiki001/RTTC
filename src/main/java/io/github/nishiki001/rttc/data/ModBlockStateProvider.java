@@ -5,6 +5,9 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
+import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
@@ -12,6 +15,7 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.Arrays;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -73,10 +77,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
-        pipe(ModBlocks.ITEM_PIPE.get(), "item_pipe");
-        pipe(ModBlocks.EXTRACTOR_PIPE.get(), "extractor_pipe");
+        ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
+        actuator();
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
-        pipe(ModBlocks.FLUID_EXTRACTOR_PIPE.get(), "fluid_extractor_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
     }
@@ -362,17 +365,54 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** An arm to each side that is connected, and a pane on the others. All faces can also be seen from inside, through the glass. */
     private void pipe(Block block, String name) {
         ResourceLocation texture = modLoc("block/" + name);
-        BlockModelBuilder arm = pipeModel(name + "_arm", texture), end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);
+        BlockModelBuilder end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);
         pane(end, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
-        pipeSides(arm, 0, 4);
         pipeSides(item, 0, 16);
         MultiPartBlockStateBuilder pipe = getMultipartBuilder(block);
         for (Direction side : Direction.values()) {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
             BooleanProperty connected = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
-            pipe.part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(connected, true).end()
-                    .part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false).end();
+            pipe.part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false).end();
+            if (block instanceof OneWayPipeBlock) {
+                Direction[] others = Arrays.stream(Direction.values()).filter(d -> d != side).toArray(Direction[]::new);
+                pipe.part().modelFile(pipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
+                        .part().modelFile(pipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
+            } else {
+                String arm = block instanceof SortingPipeBlock ? name + "_" + side.getSerializedName() : name;
+                pipe.part().modelFile(pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
+            }
         }
+    }
+
+    private BlockModelBuilder pipeArm(String texture) {
+        BlockModelBuilder arm = pipeModel(texture + "_arm", modLoc("block/" + texture));
+        pipeSides(arm, 0, 4);
+        return arm;
+    }
+
+    private void actuator() {
+        BlockModelBuilder body = actuatorBody("mechanical_actuator");
+        collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
+        collar(actuatorBody("mechanical_actuator_item"));
+        getVariantBuilder(ModBlocks.ACTUATOR.get()).forAllStates(state -> {
+            Direction facing = state.getValue(ActuatorBlock.FACING);
+            return ConfiguredModel.builder().modelFile(body).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
+                    .rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
+        });
+    }
+
+    /** Facing north: the mouth, and behind it the box with the crank. */
+    private BlockModelBuilder actuatorBody(String name) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#side").texture("side", modLoc("block/actuator_side"))
+                .texture("end", modLoc("block/actuator_end"));
+        model.element().from(0, 0, 6).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.Z ? "#end" : "#side")).end();
+        box(model, "#end", 3, 3, 0, 13, 13, 6);
+        return model;
+    }
+
+    private static void collar(BlockModelBuilder model) {
+        model.texture("iron", ResourceLocation.withDefaultNamespace("block/iron_block"));
+        box(model, "#iron", 1, 1, 1, 15, 15, 3);
     }
 
     private BlockModelBuilder pipeModel(String name, ResourceLocation texture) {

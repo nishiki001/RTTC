@@ -79,8 +79,8 @@ def with_opening(colour, x0, y0, x1, y1):
 
 with_opening(lambda x, y: shade(IRON, 0), 3, 5, 12, 11).save(OUT / "drill_front.png", optimize=True)
 with_opening(lambda x, y: (44, 84, 200) if y > 6 and (x + y) % 5 else (96, 140, 236) if y > 5 else (30, 34, 48), 5, 3, 10, 12).save(OUT / "pump_side.png", optimize=True)
-def pipe(extractor, metal=BRONZE_BLOCK):
-    """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in bronze frames around glass."""
+def pipe(metal, sleeve=None):
+    """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in metal frames around glass. A sleeve fills the arms."""
     im = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
@@ -93,18 +93,47 @@ def pipe(extractor, metal=BRONZE_BLOCK):
             if edge or rim:
                 level = 0.85 if x == 4 or y == 4 else 0.5 if core else 0.65
                 im.putpixel((x, y), (*shade(metal, level), 255))
-            elif core and extractor:
-                hole = 6 <= x < 10 and 6 <= y < 10
-                im.putpixel((x, y), (*(shade(IRON, 0.02) if hole else shade(IRON, 0.75 if x + y < 15 else 0.45)), 255))
+            elif sleeve and not core:
+                im.putpixel((x, y), (*sleeve, 255))
             elif core and (x, y) in ((6, 8), (7, 7), (8, 6)):
                 im.putpixel((x, y), (232, 244, 250, 255))  # a glint
     return im
 
 
-pipe(False).save(OUT / "item_pipe.png", optimize=True)
-pipe(True).save(OUT / "extractor_pipe.png", optimize=True)
-pipe(False, COPPER).save(OUT / "fluid_pipe.png", optimize=True)
-pipe(True, COPPER).save(OUT / "fluid_extractor_pipe.png", optimize=True)
+STONE = [(52, 52, 52), (88, 88, 88), (116, 116, 116), (136, 136, 136), (160, 160, 160), (184, 184, 184)]
+GOLD = [(100, 56, 8), (176, 116, 20), (220, 168, 36), (246, 212, 60), (255, 240, 120), (255, 252, 200)]
+DIAMOND = [(12, 76, 74), (28, 128, 124), (52, 184, 176), (110, 226, 216), (190, 250, 244), (230, 255, 252)]
+for name, metal in (("stone", STONE), ("item", BRONZE_BLOCK), ("iron", IRON), ("golden", GOLD), ("diamond", DIAMOND), ("fluid", COPPER)):
+    pipe(metal).save(OUT / f"{name}_pipe.png", optimize=True)
+pipe(IRON, shade(IRON, 0.45)).save(OUT / "iron_pipe_out.png", optimize=True)  # the way out
+for side, colour in (("down", 0x3C3C40), ("up", 0xE8E8E8), ("north", 0x3C64D2), ("south", 0xC83232), ("west", 0x3CA03C), ("east", 0xE6C832)):  # as in SortingPipeScreen
+    pipe(DIAMOND, (colour >> 16, colour >> 8 & 255, colour & 255)).save(OUT / f"diamond_pipe_{side}.png", optimize=True)
+
+
+def plate(inner):
+    """An iron plate with a dark edge; inner says how bright what is set into it is, or None."""
+    im = tinted(vanilla("iron_block"), IRON, 0.42, 0.62)
+    for y in range(16):
+        for x in range(16):
+            edge = min(x, y, 15 - x, 15 - y)
+            level = inner(x, y) if edge else 0.68 if x == 0 or y == 0 else 0.2
+            if level is not None:
+                im.putpixel((x, y), (*shade(IRON, level), 255))
+    return im
+
+
+def socket(x, y):
+    r = math.hypot(x - 7.5, y - 7.5)
+    return 0.02 if r < 2.6 else 0.8 if r < 4 and x + y < 15 else 0.25 if r < 4 else None
+
+
+def opening(x, y):
+    ring = max(abs(x - 7.5), abs(y - 7.5))
+    return 0.0 if ring < 3 else 0.12 if ring < 4 else 0.85 if ring < 5 and x + y < 15 else 0.3 if ring < 5 else None
+
+
+plate(socket).save(OUT / "actuator_side.png", optimize=True)
+plate(opening).save(OUT / "actuator_end.png", optimize=True)
 cloud = Image.new("RGBA", (16, 16))  # soft white blots that tile
 for y in range(16):
     for x in range(16):

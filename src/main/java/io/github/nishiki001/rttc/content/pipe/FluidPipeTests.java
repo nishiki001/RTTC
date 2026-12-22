@@ -91,25 +91,6 @@ public final class FluidPipeTests {
         h.succeed();
     }
 
-    /** From tank to tank, never back, and not with a redstone signal. */
-    @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void fluidExtractorEmptiesTanks(GameTestHelper h) {
-        TankBlockEntity from = tank(h, FIRST), to = tank(h, FIRST.east(3));
-        from.tank.setFluid(new FluidStack(Fluids.WATER, 1700));
-        h.setBlock(FIRST.east().above(), Blocks.REDSTONE_BLOCK);
-        place(h, FIRST.east(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
-        place(h, FIRST.east(2), ModBlocks.FLUID_PIPE.get());
-        h.onEachTick(() -> h.assertTrue(from.tank.getFluidAmount() + to.tank.getFluidAmount() == 1700, "nothing may be lost or doubled"));
-        h.runAfterDelay(30, () -> {
-            h.assertTrue(to.tank.isEmpty(), "the signal should stop it");
-            h.setBlock(FIRST.east().above(), Blocks.AIR);
-        });
-        h.runAfterDelay(100, () -> {
-            h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything, got " + to.tank.getFluidAmount());
-            h.succeed();
-        });
-    }
-
     @GameTest(template = EMPTY)
     public static void machinesComeBeforeTanks(GameTestHelper h) {
         row(h, 3);

@@ -8,8 +8,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** A stack on its way through one pipe: from a side to the middle, and from there to another side. */
 public final class PipeItem {
-    /** In ticks. */
-    public static final int MIDDLE = 5, END = 10;
+    /** A multiple of every {@link PipeMaterial#speed}. */
+    public static final int MIDDLE = 10, END = 20;
 
     ItemStack stack;
     /** The side it came in at. */
@@ -33,14 +33,23 @@ public final class PipeItem {
         return this.stack;
     }
 
+    private int stop() {
+        return this.to == null || this.progress < MIDDLE ? MIDDLE : END;
+    }
+
+    /** One tick; always stops in the middle, where it may get another way. */
+    void advance(int speed) {
+        this.progress = Math.min(stop(), this.progress + speed);
+    }
+
     /** The side it is closer to, for the renderer. */
     public Direction side() {
         return this.to == null || this.progress < MIDDLE ? this.from : this.to;
     }
 
     /** How far it is from the middle, from 0 to 1, for the renderer. */
-    public float distance(float partialTick) {
-        float at = Math.min(this.to == null ? MIDDLE : END, this.progress + partialTick);
+    public float distance(int speed, float partialTick) {
+        float at = Math.min(stop(), this.progress + speed * partialTick);
         return Math.abs(at - MIDDLE) / MIDDLE;
     }
 

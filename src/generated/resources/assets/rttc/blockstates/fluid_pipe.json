@@ -2,15 +2,6 @@
   "multipart": [
     {
       "apply": {
-        "model": "rttc:block/fluid_pipe_arm",
-        "x": 90
-      },
-      "when": {
-        "down": "true"
-      }
-    },
-    {
-      "apply": {
         "model": "rttc:block/fluid_pipe_end",
         "x": 90
       },
@@ -21,10 +12,10 @@
     {
       "apply": {
         "model": "rttc:block/fluid_pipe_arm",
-        "x": 270
+        "x": 90
       },
       "when": {
-        "up": "true"
+        "down": "true"
       }
     },
     {
@@ -38,10 +29,11 @@
     },
     {
       "apply": {
-        "model": "rttc:block/fluid_pipe_arm"
+        "model": "rttc:block/fluid_pipe_arm",
+        "x": 270
       },
       "when": {
-        "north": "true"
+        "up": "true"
       }
     },
     {
@@ -54,11 +46,10 @@
     },
     {
       "apply": {
-        "model": "rttc:block/fluid_pipe_arm",
-        "y": 180
+        "model": "rttc:block/fluid_pipe_arm"
       },
       "when": {
-        "south": "true"
+        "north": "true"
       }
     },
     {
@@ -73,10 +64,10 @@
     {
       "apply": {
         "model": "rttc:block/fluid_pipe_arm",
-        "y": 270
+        "y": 180
       },
       "when": {
-        "west": "true"
+        "south": "true"
       }
     },
     {
@@ -91,10 +82,10 @@
     {
       "apply": {
         "model": "rttc:block/fluid_pipe_arm",
-        "y": 90
+        "y": 270
       },
       "when": {
-        "east": "true"
+        "west": "true"
       }
     },
     {
@@ -104,6 +95,15 @@
       },
       "when": {
         "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/fluid_pipe_arm",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
       }
     }
   ]

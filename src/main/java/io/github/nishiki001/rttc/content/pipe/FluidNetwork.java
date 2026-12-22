@@ -35,16 +35,13 @@ final class FluidNetwork extends BlockNetwork {
         return PipeShapeBlock.isConnected(part, side);
     }
 
-    /** An extractor doesn't put anything into what it empties. */
     @Override
     protected void foundEnd(BlockPos pos, BlockState part, Direction side) {
-        if (!((FluidPipeBlock) part.getBlock()).extractor) {
-            BlockPos end = pos.relative(side);
-            this.ends.computeIfAbsent(end, p -> BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, this.level, p, side.getOpposite(),
-                    this::isCurrent, () -> {}));
-            if (loadedState(end).getBlock() instanceof TankBlock) {
-                this.storage.add(end);
-            }
+        BlockPos end = pos.relative(side);
+        this.ends.computeIfAbsent(end, p -> BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, this.level, p, side.getOpposite(),
+                this::isCurrent, () -> {}));
+        if (loadedState(end).getBlock() instanceof TankBlock) {
+            this.storage.add(end);
         }
     }
 

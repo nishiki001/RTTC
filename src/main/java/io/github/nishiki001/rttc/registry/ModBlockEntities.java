@@ -1,9 +1,5 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.steam.LargeBoilerBlockEntity;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
-import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
-import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
@@ -12,17 +8,25 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
-import io.github.nishiki001.rttc.content.pipe.FluidExtractorBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
+import io.github.nishiki001.rttc.content.steam.LargeBoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.PumpBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -111,7 +115,16 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemPipeBlockEntity>> ITEM_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("item_pipe",
-                    () -> BlockEntityType.Builder.of(ItemPipeBlockEntity::new, ModBlocks.ITEM_PIPE.get(), ModBlocks.EXTRACTOR_PIPE.get()).build(null));
+                    () -> BlockEntityType.Builder.of(ItemPipeBlockEntity::new,
+                            ModBlocks.ITEM_PIPES.values().stream().map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock)).toArray(Block[]::new)).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingPipeBlockEntity>> SORTING_PIPE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("sorting_pipe",
+                    () -> BlockEntityType.Builder.of(SortingPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ActuatorBlockEntity>> ACTUATOR =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("mechanical_actuator",
+                    () -> BlockEntityType.Builder.of(ActuatorBlockEntity::new, ModBlocks.ACTUATOR.get()).build(null));
     /** All metal chests share it. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalChestBlockEntity>> METAL_CHEST =
@@ -119,9 +132,6 @@ public final class ModBlockEntities {
                     ModBlocks.METAL_CHESTS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorBlockEntity>> FLUID_EXTRACTOR =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_extractor",
-                    () -> BlockEntityType.Builder.of(FluidExtractorBlockEntity::new, ModBlocks.FLUID_EXTRACTOR_PIPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TankBlockEntity>> TANK =
             ModRegistries.BLOCK_ENTITY_TYPES.register("tank", () -> BlockEntityType.Builder.of(TankBlockEntity::new,
                     ModBlocks.TANKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
@@ -147,11 +157,16 @@ public final class ModBlockEntities {
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
-                ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
+                ModBlocks.FLUID_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRILL.get(), // holds nothing, but pipes connect to its opening
                 (drill, side) -> side == drill.getBlockState().getValue(FacingMachineBlock.FACING) ? EmptyItemHandler.INSTANCE : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end
+                (actuator, side) -> side == actuator.getBlockState().getValue(ActuatorBlock.FACING).getOpposite() ? EmptyItemHandler.INSTANCE : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ACTUATOR.get(),
+                (actuator, side) -> side == actuator.getBlockState().getValue(ActuatorBlock.FACING).getOpposite() ? EmptyFluidHandler.INSTANCE : null);
     }
 
     private ModBlockEntities() {}

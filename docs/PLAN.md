@@ -23,7 +23,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 1. [x] Numbers: vat 1 leather a bucket and its lid comes off without power; crucible 40 s, 2 bronze.
 2. [x] Tanks: clear cubes that show their fluid and keep it when broken: glass, copper, iron, bronze, diamond (16 to 256 buckets).
 3. [x] Steam is a real fluid. **Fluid pipes** hold nothing and never tick: a network of them (flood fill shared with the shafts) hands what is pushed in to
-   everything at its ends, evenly. Pumps push, boilers push steam out of their **top**, an extractor fluid pipe empties tanks. Machines that touch a
+   everything at its ends, evenly. Pumps push, boilers push steam out of their **top**, a mechanical actuator empties tanks. Machines that touch a
    boiler still need no pipe. The boiler starts giving at half and stops when empty, so an overloaded one stops everybody.
 4. [x] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where
    charcoal and steam blend; faster, less charcoal. Crucible: 3 bronze instead of 2, a bit less charcoal. The steam blower goes, they do its job.
@@ -37,7 +37,7 @@ Anton's feedback, first:
 2. [x] Vat: plain oak planks, much lighter; metal bands 1-2 pixels thin; a stirrer inside that visibly turns, of iron.
 3. [x] Hammer item: option number 3 (symmetric head). Rice ball: a plain triangle, no seaweed. Tanks: simpler, thinner borders, less modern.
 4. [x] Steam Bloomery and Steam Crucible are *upgrades*: their base layer is **bronze-encased adobe bricks**, a new block, with their own controllers.
-5. [ ] Pipes: no extractor pipe; a **mechanical actuator** driven by a shaft pulls things out, and more power means more. Pipe materials each have a function, as in
+5. [x] Pipes: no extractor pipe; a **mechanical actuator** driven by a shaft pulls things out, and more power means more. Pipe materials each have a function, as in
    BuildCraft. Gates that work by themselves come with electricity.
 6. [ ] Drill: Anton doesn't see how it works or what it is for. Make it useful and explain itself.
 7. [ ] Trip hammer as a multiblock: Anton isn't sure but leans to it. Bronze's colour stays as it is.

@@ -48,8 +48,9 @@ public class ModItemModelProvider extends ItemModelProvider {
                 "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
-        for (String pipe : List.of("item_pipe", "extractor_pipe", "fluid_pipe", "fluid_extractor_pipe")) {
-            withExistingParent(pipe, modLoc("block/" + pipe + "_item"));
+        withExistingParent("fluid_pipe", modLoc("block/fluid_pipe_item"));
+        for (var pipe : ModItems.ITEM_PIPES) {
+            withExistingParent(pipe.getId().getPath(), modLoc("block/" + pipe.getId().getPath() + "_item"));
         }
         for (var item : ModItems.KINETIC) {
             String name = item.getId().getPath();
@@ -58,7 +59,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
                 case "agitated_vat" -> "agitated_vat_item";
-                case "steam_engine", "trip_hammer" -> name + "_item";
+                case "steam_engine", "trip_hammer", "mechanical_actuator" -> name + "_item";
                 default -> name;
             }));
         }

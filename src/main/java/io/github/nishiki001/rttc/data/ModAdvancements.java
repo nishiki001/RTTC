@@ -69,7 +69,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("steam_crucible", "boiler", ModBlocks.STEAM_CRUCIBLE, MultiblockTrigger.finished(ModBlocks.STEAM_CRUCIBLE.get()), "Nothing Wasted", "Build a whole steam crucible, which makes 3 bronze instead of 2"),
                 task("pump", "steam_engine", ModBlocks.PUMP, placed(ModBlocks.PUMP.get()), "Never Carry a Bucket", "Set up a pump to fill the boiler"),
                 goal("drill", "steam_engine", ModBlocks.DRILL, placed(ModBlocks.DRILL.get()), "Boring Work", "Let a steam drill dig for you"),
-                task("pipes", "bronze", ModItems.EXTRACTOR_PIPE, has(ModItems.EXTRACTOR_PIPE), "A Series of Tubes", "Make an extractor pipe to move items around"));
+                task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator to pull things out of a chest or tank"),
+                task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));
     }
 
     static void translations(BiConsumer<String, String> output) {

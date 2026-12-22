@@ -33,6 +33,7 @@ public final class RTTCClient {
             e.register(ModMenus.CRUCIBLE.get(), CrucibleScreen::new);
             e.register(ModMenus.STEAM_BLOOMERY.get(), BloomeryScreen::steam);
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
+            e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
@@ -44,6 +45,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRILL.get(), DrillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SORTING_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TANK.get(), TankRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
         });
@@ -70,6 +73,7 @@ public final class RTTCClient {
             e.register(AgitatedVatRenderer.CRANK);
             e.register(SteamRenderers.FLYWHEEL);
             e.register(SteamRenderers.HAMMER_HEAD);
+            e.register(SteamRenderers.COLLAR);
             e.register(DrillRenderer.ROD);
             e.register(DrillRenderer.BIT);
         });

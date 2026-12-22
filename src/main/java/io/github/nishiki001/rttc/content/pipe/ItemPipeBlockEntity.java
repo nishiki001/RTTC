@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -33,8 +34,6 @@ import org.jetbrains.annotations.Nullable;
 public class ItemPipeBlockEntity extends BlockEntity {
     /** Stacks in one pipe. */
     public static final int CAPACITY = 8;
-    /** An extractor takes this many at once, this often in ticks. */
-    public static final int PULLED = 8, PULL_INTERVAL = 20;
     private static final int RETRY_INTERVAL = 8;
     private static final int MAX_BACKOFF = 4; // doublings, so 128 ticks
 
@@ -42,18 +41,30 @@ public class ItemPipeBlockEntity extends BlockEntity {
     private final List<PipeItem> items = new ArrayList<>();
     private boolean changed;
     private long lastTick;
-    private int pullFrom; // the side an extractor looks at first
 
     public ItemPipeBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.ITEM_PIPE.get(), pos, state);
+        this(ModBlockEntities.ITEM_PIPE.get(), pos, state);
+    }
+
+    protected ItemPipeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Whether such items may leave at that side. */
+    protected boolean lets(Direction side, ItemStack stack) {
+        return !(getBlockState().getBlock() instanceof OneWayPipeBlock) || side == getBlockState().getValue(OneWayPipeBlock.OUT);
+    }
+
+    private boolean canEnter(Direction side) {
+        return hasRoom() && !(getBlockState().getBlock() instanceof OneWayPipeBlock && side == getBlockState().getValue(OneWayPipeBlock.OUT));
+    }
+
+    public int speed() {
+        return ((ItemPipeBlock) getBlockState().getBlock()).material.speed;
     }
 
     public List<PipeItem> items() {
         return this.items;
-    }
-
-    private boolean isExtractor() {
-        return getBlockState().getBlock() instanceof ItemPipeBlock pipe && pipe.extractor;
     }
 
     private boolean hasRoom() {
@@ -79,9 +90,6 @@ public class ItemPipeBlockEntity extends BlockEntity {
     void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         this.lastTick = level.getGameTime();
-        if (isExtractor() && every(level, PULL_INTERVAL) && this.items.isEmpty() && !level.hasNeighborSignal(this.worldPosition)) {
-            pull(level);
-        }
         for (int i = this.items.size() - 1; i >= 0; i--) {
             if (i < this.items.size()) { // an inventory may do anything when something comes in, even break this pipe
                 move(level, this.items.get(i));
@@ -119,7 +127,8 @@ public class ItemPipeBlockEntity extends BlockEntity {
                 item.turns += way == item.from ? 1 : 0;
             }
         }
-        if (++item.progress < PipeItem.END) {
+        item.advance(speed());
+        if (item.progress < PipeItem.END) {
             return;
         }
         this.items.remove(item); // first, so that it can't be in two places
@@ -168,14 +177,14 @@ public class ItemPipeBlockEntity extends BlockEntity {
     }
 
     private boolean takes(ServerLevel level, Direction side, ItemStack stack) {
-        if (!ItemPipeBlock.isConnected(getBlockState(), side)) {
+        if (!ItemPipeBlock.isConnected(getBlockState(), side) || !lets(side, stack)) {
             return false;
         }
         ItemPipeBlockEntity pipe = pipe(level, side);
         if (pipe != null) {
-            return pipe.hasRoom();
+            return pipe.canEnter(side.getOpposite());
         }
-        IItemHandler inventory = isExtractor() ? null : this.inventories.at(level, side); // or it would put back what it took
+        IItemHandler inventory = this.inventories.at(level, side);
         return inventory != null && ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), true).getCount() < stack.getCount();
     }
 
@@ -185,23 +194,6 @@ public class ItemPipeBlockEntity extends BlockEntity {
         LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
         return chunk != null && level.shouldTickBlocksAt(pos) && chunk.getBlockState(pos).getBlock() instanceof ItemPipeBlock && chunk.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe
                 ? pipe : null;
-    }
-
-    /** From one inventory each time, taking turns. */
-    private void pull(ServerLevel level) {
-        Direction[] sides = Direction.values();
-        for (int i = 0; i < sides.length; i++) {
-            Direction side = sides[(this.pullFrom + i) % sides.length];
-            IItemHandler inventory = ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null ? this.inventories.at(level, side) : null;
-            for (int slot = 0; inventory != null && slot < inventory.getSlots(); slot++) {
-                ItemStack pulled = inventory.extractItem(slot, PULLED, false);
-                if (!pulled.isEmpty()) {
-                    this.pullFrom = (side.ordinal() + 1) % sides.length;
-                    accept(level, pulled, side, 0); // it is empty, so there is room
-                    return;
-                }
-            }
-        }
     }
 
     /** For hoppers and machines, which can only put things in. */
@@ -220,7 +212,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
             @Override
             public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                if (stack.isEmpty() || !(level instanceof ServerLevel server) || !hasRoom() || isRemoved()
+                if (stack.isEmpty() || !(level instanceof ServerLevel server) || !canEnter(side) || isRemoved()
                         || !server.shouldTickBlocksAt(worldPosition)) { // where it stands still, it would only fill up
                     return stack;
                 }
@@ -255,15 +247,17 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
     void clientTick() {
         for (PipeItem item : this.items) {
-            if (item.progress < (item.to == null ? PipeItem.MIDDLE : PipeItem.END)) {
-                item.progress++;
-            }
+            item.advance(speed());
         }
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        saveItems(tag, registries);
+    }
+
+    private void saveItems(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         this.items.forEach(i -> list.add(i.save(registries)));
         tag.put("items", list);
@@ -281,7 +275,9 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+        CompoundTag tag = new CompoundTag();
+        saveItems(tag, registries);
+        return tag;
     }
 
     @Override

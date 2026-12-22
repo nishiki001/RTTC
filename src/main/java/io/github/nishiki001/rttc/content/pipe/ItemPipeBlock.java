@@ -14,15 +14,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import org.jetbrains.annotations.Nullable;
 
-/** Carries items, which can be seen in it. Connects to other pipes and to everything with an inventory. An extractor also pulls items out. */
+/** Carries items, which can be seen in it. Connects to other pipes and to everything with an inventory. */
 public class ItemPipeBlock extends PipeShapeBlock implements EntityBlock {
-    public ItemPipeBlock(boolean extractor, Properties properties) {
-        super(Capabilities.ItemHandler.BLOCK, extractor, properties);
+    public final PipeMaterial material;
+
+    public ItemPipeBlock(PipeMaterial material, Properties properties) {
+        super(Capabilities.ItemHandler.BLOCK, properties);
+        this.material = material;
     }
 
     @Override
     protected MapCodec<? extends PipeBlock> codec() {
-        return simpleCodec(properties -> new ItemPipeBlock(this.extractor, properties));
+        return simpleCodec(properties -> new ItemPipeBlock(this.material, properties));
     }
 
     @Override
@@ -31,14 +34,23 @@ public class ItemPipeBlock extends PipeShapeBlock implements EntityBlock {
     }
 
     @Override
+    protected boolean joins(Block pipe) {
+        return this.material.connects(((ItemPipeBlock) pipe).material);
+    }
+
+    protected BlockEntityType<? extends ItemPipeBlockEntity> type() {
+        return ModBlockEntities.ITEM_PIPE.get();
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new ItemPipeBlockEntity(pos, state);
+        return type().create(pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != ModBlockEntities.ITEM_PIPE.get()) {
+        if (type != type()) {
             return null;
         }
         return level.isClientSide ? (l, pos, s, be) -> ((ItemPipeBlockEntity) be).clientTick() : (l, pos, s, be) -> ((ItemPipeBlockEntity) be).serverTick();

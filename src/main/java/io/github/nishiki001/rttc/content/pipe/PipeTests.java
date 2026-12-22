@@ -1,41 +1,56 @@
 package io.github.nishiki001.rttc.content.pipe;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class PipeTests {
     private static final String EMPTY = "empty";
-    /** Source, extractor, three pipes and a goal in a row. */
-    private static final BlockPos SOURCE = new BlockPos(1, 2, 2), EXTRACTOR = SOURCE.east(), PIPE = EXTRACTOR.east(), GOAL = PIPE.east(3);
+    /** Source, actuator, three pipes and a goal in a row. */
+    private static final BlockPos SOURCE = new BlockPos(1, 2, 2), ACTUATOR = SOURCE.east(), PIPE = ACTUATOR.east(), GOAL = PIPE.east(3);
 
     private PipeTests() {}
 
     /** The neighbours first, or the pipes would only connect later. */
     private static void line(GameTestHelper h, Block goal) {
         h.setBlock(SOURCE, Blocks.BARREL);
-        h.setBlock(EXTRACTOR, ModBlocks.EXTRACTOR_PIPE.get());
+        actuator(h);
         for (int i = 0; i < 3; i++) {
-            h.setBlock(PIPE.east(i), ModBlocks.ITEM_PIPE.get());
+            h.setBlock(PIPE.east(i), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get());
         }
         h.setBlock(GOAL, goal);
         for (BlockPos pos = SOURCE; pos.getX() <= GOAL.getX(); pos = pos.east()) { // what a player's placing does by itself
@@ -44,12 +59,25 @@ public final class PipeTests {
         }
     }
 
+    /** With a steam engine behind it: a stroke every half second. */
+    private static ActuatorBlockEntity actuator(GameTestHelper h) {
+        BlockPos engine = ACTUATOR.south(), boiler = engine.south();
+        h.setBlock(ACTUATOR, ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.WEST));
+        h.setBlock(boiler, ModBlocks.BOILER.get());
+        BlockEntity full = h.getBlockEntity(boiler);
+        CompoundTag tag = full.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("steam", BoilerBlockEntity.FULL);
+        full.loadWithComponents(tag, h.getLevel().registryAccess());
+        h.setBlock(engine, ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        return h.getBlockEntity(ACTUATOR);
+    }
+
     private static Container container(GameTestHelper h, BlockPos pos) {
         return h.getBlockEntity(pos);
     }
 
     private static int inPipes(GameTestHelper h) {
-        return Stream.of(EXTRACTOR, PIPE, PIPE.east(), PIPE.east(2)).filter(p -> h.getBlockState(p).getBlock() instanceof ItemPipeBlock)
+        return Stream.of(PIPE, PIPE.east(), PIPE.east(2)).filter(p -> h.getBlockState(p).getBlock() instanceof ItemPipeBlock)
                 .flatMap(p -> h.<ItemPipeBlockEntity>getBlockEntity(p).items().stream()).mapToInt(i -> i.stack().getCount()).sum();
     }
 
@@ -97,10 +125,10 @@ public final class PipeTests {
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void hopperFeedsPipesPastASaw(GameTestHelper h) {
         line(h, Blocks.BARREL);
-        h.setBlock(SOURCE, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
+        h.setBlock(ACTUATOR, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
         h.setBlock(PIPE.below(), ModBlocks.SAW.get());
-        container(h, SOURCE).setItem(0, new ItemStack(Items.COBBLESTONE, 3));
-        container(h, SOURCE).setItem(1, new ItemStack(Items.OAK_LOG, 2));
+        container(h, ACTUATOR).setItem(0, new ItemStack(Items.COBBLESTONE, 3));
+        container(h, ACTUATOR).setItem(1, new ItemStack(Items.OAK_LOG, 2));
         h.succeedWhen(() -> {
             h.assertTrue(container(h, GOAL).countItem(Items.COBBLESTONE) == 3, "cobblestone should pass");
             h.assertTrue(h.getBlockState(PIPE).getValue(ItemPipeBlock.DOWN), "should connect to the saw");
@@ -109,13 +137,13 @@ public final class PipeTests {
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void redstoneStopsTheExtractor(GameTestHelper h) {
+    public static void redstoneStopsTheActuator(GameTestHelper h) {
         line(h, Blocks.BARREL);
-        h.setBlock(EXTRACTOR.above(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(ACTUATOR.above(), Blocks.REDSTONE_BLOCK);
         container(h, SOURCE).setItem(0, new ItemStack(Items.COBBLESTONE, 8));
         h.runAfterDelay(60, () -> {
             h.assertTrue(container(h, SOURCE).countItem(Items.COBBLESTONE) == 8, "should wait");
-            h.setBlock(EXTRACTOR.above(), Blocks.AIR);
+            h.setBlock(ACTUATOR.above(), Blocks.AIR);
         });
         h.runAfterDelay(62, () -> h.succeedWhen(() -> h.assertTrue(container(h, GOAL).countItem(Items.COBBLESTONE) == 8, "should go on")));
     }
@@ -129,7 +157,7 @@ public final class PipeTests {
         }
         h.runAfterDelay(400, () -> {
             h.assertTrue(container(h, SOURCE).countItem(Items.COBBLESTONE) + inPipes(h) == 27 * 64, "items were lost or doubled");
-            h.assertTrue(inPipes(h) <= 4 * ItemPipeBlockEntity.CAPACITY * ItemPipeBlockEntity.PULLED, "too many in the pipes: " + inPipes(h));
+            h.assertTrue(inPipes(h) <= 3 * ItemPipeBlockEntity.CAPACITY * ActuatorBlockEntity.ITEMS, "too many in the pipes: " + inPipes(h));
             ItemPipeBlockEntity pipe = h.getBlockEntity(PIPE), loaded = new ItemPipeBlockEntity(pipe.getBlockPos(), pipe.getBlockState());
             loaded.loadWithComponents(pipe.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
             h.assertTrue(loaded.items().size() == pipe.items().size(), "should be saved");
@@ -141,7 +169,7 @@ public final class PipeTests {
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void refusedItemsTryAgain(GameTestHelper h) {
         h.setBlock(GOAL, Blocks.BARREL);
-        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPE.get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
+        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
         for (int slot = 0; slot < 27; slot++) {
             container(h, GOAL).setItem(slot, new ItemStack(Items.COBBLESTONE, slot == 0 ? 61 : 64));
         }
@@ -161,7 +189,7 @@ public final class PipeTests {
         BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST);
         h.setBlock(GOAL, chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
         h.setBlock(GOAL.relative(ChestBlock.getConnectedDirection(h.getBlockState(GOAL))), chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
-        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPE.get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
+        h.setBlock(GOAL.west(), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get().defaultBlockState().setValue(ItemPipeBlock.EAST, true));
         BlockPos other = GOAL.relative(ChestBlock.getConnectedDirection(h.getBlockState(GOAL)));
         for (int slot = 0; slot < 27; slot++) {
             container(h, GOAL).setItem(slot, new ItemStack(Items.DIRT, 64));
@@ -169,5 +197,140 @@ public final class PipeTests {
         ItemPipeBlockEntity pipe = h.getBlockEntity(GOAL.west());
         pipe.entrance(Direction.WEST).insertItem(0, new ItemStack(Items.COBBLESTONE, 5), false);
         h.succeedWhen(() -> h.assertTrue(container(h, other).countItem(Items.COBBLESTONE) == 5, "should go into the other half"));
+    }
+
+    /** Straight from barrel to barrel. More force moves more, and too much for the engine stalls it. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void moreForceMovesMore(GameTestHelper h) {
+        h.setBlock(SOURCE, Blocks.BARREL);
+        h.setBlock(PIPE, Blocks.BARREL);
+        for (int slot = 0; slot < 27; slot++) {
+            container(h, SOURCE).setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+        }
+        ActuatorBlockEntity actuator = actuator(h);
+        for (int i = 0; i < 3; i++) {
+            actuator.nextForce();
+        }
+        int[] moved = new int[2];
+        h.runAfterDelay(30, () -> moved[0] = container(h, PIPE).countItem(Items.COBBLESTONE));
+        h.runAfterDelay(70, () -> { // four strokes later
+            int more = container(h, PIPE).countItem(Items.COBBLESTONE) - moved[0];
+            h.assertTrue(actuator.power() == 1600 && more == 4 * 32, "four strokes of 32 items, moved " + more);
+            actuator.nextForce();
+        });
+        h.runAfterDelay(90, () -> moved[1] = container(h, PIPE).countItem(Items.COBBLESTONE));
+        h.runAfterDelay(130, () -> {
+            h.assertTrue(KineticNetworks.at(h.getLevel(), h.absolutePos(ACTUATOR)).isStalled(), "3200 Nm is too much for one engine");
+            h.assertTrue(container(h, PIPE).countItem(Items.COBBLESTONE) == moved[1], "should stand still");
+            container(h, SOURCE).clearContent();
+        });
+        h.runAfterDelay(150, () -> {
+            h.assertTrue(actuator.demand() == 0, "nothing to move, so it needs nothing");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void actuatorEmptiesTanks(GameTestHelper h) {
+        h.setBlock(SOURCE, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        h.setBlock(PIPE, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        TankBlockEntity from = h.getBlockEntity(SOURCE), to = h.getBlockEntity(PIPE);
+        from.tank.setFluid(new FluidStack(Fluids.WATER, 1700));
+        actuator(h);
+        h.onEachTick(() -> h.assertTrue(from.tank.getFluidAmount() + to.tank.getFluidAmount() == 1700, "nothing may be lost or doubled"));
+        h.succeedWhen(() -> h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything"));
+    }
+
+    private static final BlockPos MIDDLE = new BlockPos(4, 2, 4);
+
+    /** A pipe with a barrel at all four sides. */
+    private static ItemPipeBlockEntity cross(GameTestHelper h, PipeMaterial material) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            h.setBlock(MIDDLE.relative(side), Blocks.BARREL);
+        }
+        BlockPos at = h.absolutePos(MIDDLE);
+        h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(ModBlocks.ITEM_PIPES.get(material).get().defaultBlockState(), h.getLevel(), at));
+        return h.getBlockEntity(MIDDLE);
+    }
+
+    private static ItemStack put(ItemPipeBlockEntity pipe, Direction side, ItemStack stack) {
+        IItemHandler entrance = pipe.entrance(side);
+        return entrance.insertItem(0, stack, false);
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void ironPipesHaveOneWayOut(GameTestHelper h) {
+        cross(h, PipeMaterial.IRON);
+        h.setBlock(MIDDLE, h.getBlockState(MIDDLE).setValue(OneWayPipeBlock.OUT, Direction.EAST));
+        ItemPipeBlockEntity pipe = h.getBlockEntity(MIDDLE);
+        h.assertTrue(put(pipe, Direction.EAST, new ItemStack(Items.COBBLESTONE)).getCount() == 1, "nothing goes in where it goes out");
+        for (Direction side : new Direction[] {Direction.WEST, Direction.NORTH, Direction.UP}) {
+            h.assertTrue(put(pipe, side, new ItemStack(Items.COBBLESTONE, 5)).isEmpty(), "should go in at the " + side);
+        }
+        h.succeedWhen(() -> h.assertTrue(container(h, MIDDLE.east()).countItem(Items.COBBLESTONE) == 15, "all of it should go east"));
+    }
+
+    /** Cobblestone north, coal north and south, the rest where no row is filled. A full goal doesn't send things elsewhere. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void diamondPipesSort(GameTestHelper h) {
+        SortingPipeBlockEntity pipe = (SortingPipeBlockEntity) cross(h, PipeMaterial.DIAMOND);
+        int north = Direction.NORTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, south = Direction.SOUTH.ordinal() * SortingPipeBlockEntity.PER_SIDE;
+        pipe.wanted.setItem(north + 3, new ItemStack(Items.COBBLESTONE));
+        pipe.wanted.setItem(south, new ItemStack(Items.COAL));
+        pipe.loadWithComponents(pipe.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess()); // it must remember
+        for (int i = 0; i < 2; i++) {
+            put(pipe, Direction.UP, new ItemStack(Items.COBBLESTONE, 7));
+            put(pipe, Direction.UP, new ItemStack(Items.COAL, 5));
+            put(pipe, Direction.UP, new ItemStack(Items.DIRT, 3));
+        }
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(container(h, MIDDLE.north()).countItem(Items.COBBLESTONE) == 14, "cobblestone goes north");
+            h.assertTrue(container(h, MIDDLE.south()).countItem(Items.COAL) == 10, "coal goes south");
+            h.assertTrue(container(h, MIDDLE.east()).countItem(Items.DIRT) + container(h, MIDDLE.west()).countItem(Items.DIRT) == 6, "dirt goes to the others");
+            for (int slot = 0; slot < 27; slot++) {
+                container(h, MIDDLE.north()).setItem(slot, new ItemStack(Items.DIRT, 64));
+            }
+            put(pipe, Direction.UP, new ItemStack(Items.COBBLESTONE, 9));
+        });
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(pipe.items().size() == 1, "should wait for its own goal");
+            h.assertTrue(pipe.getUpdateTag(h.getLevel().registryAccess()).size() == 1, "clients only need the items");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void stoneAndBronzeStayApart(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        PipeMaterial[] row = {PipeMaterial.STONE, PipeMaterial.BRONZE, PipeMaterial.GOLD, PipeMaterial.STONE, PipeMaterial.STONE};
+        for (int i = 0; i < row.length; i++) {
+            BlockPos at = h.absolutePos(SOURCE.east(i));
+            level.setBlockAndUpdate(at, Block.updateFromNeighbourShapes(ModBlocks.ITEM_PIPES.get(row[i]).get().defaultBlockState(), level, at));
+        }
+        boolean[] joined = {false, true, true, true};
+        for (int i = 0; i < joined.length; i++) {
+            h.assertBlockProperty(SOURCE.east(i), ItemPipeBlock.EAST, joined[i]);
+            h.assertBlockProperty(SOURCE.east(i + 1), ItemPipeBlock.WEST, joined[i]);
+        }
+        h.succeed();
+    }
+
+    /** The screen only keeps pictures: the item stays in the player's hand. */
+    @GameTest(template = EMPTY)
+    public static void sortingScreenTakesNothing(GameTestHelper h) {
+        SortingPipeBlockEntity pipe = (SortingPipeBlockEntity) cross(h, PipeMaterial.DIAMOND);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        SortingPipeMenu menu = (SortingPipeMenu) pipe.createMenu(1, player.getInventory(), player);
+        menu.setCarried(new ItemStack(Items.COAL, 12));
+        menu.clicked(4, 0, ClickType.PICKUP, player);
+        h.assertTrue(menu.getCarried().getCount() == 12 && pipe.wanted.getItem(4).is(Items.COAL), "should copy it");
+        menu.setCarried(ItemStack.EMPTY);
+        for (ClickType type : new ClickType[] {ClickType.SWAP, ClickType.THROW, ClickType.PICKUP_ALL, ClickType.CLONE}) {
+            menu.clicked(4, 0, type, player);
+        }
+        h.assertTrue(menu.getCarried().isEmpty() && player.getInventory().isEmpty() && pipe.wanted.getItem(4).is(Items.COAL), "nothing may come out");
+        menu.clicked(4, 0, ClickType.PICKUP, player);
+        h.assertTrue(menu.getCarried().isEmpty() && pipe.wanted.isEmpty(), "an empty hand clears it");
+        h.succeed();
     }
 }

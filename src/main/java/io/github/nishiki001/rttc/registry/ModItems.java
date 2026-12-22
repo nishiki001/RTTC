@@ -59,15 +59,14 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
-    public static final DeferredItem<BlockItem> ITEM_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ITEM_PIPE);
-    public static final DeferredItem<BlockItem> EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXTRACTOR_PIPE);
+    public static final List<DeferredItem<BlockItem>> ITEM_PIPES =
+            ModBlocks.ITEM_PIPES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> BRONZE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BRONZE_CASING);
     public static final DeferredItem<BlockItem> ENCASED_ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENCASED_ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> FLUID_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_HATCH);
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
-    public static final DeferredItem<BlockItem> FLUID_EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_EXTRACTOR_PIPE);
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",
@@ -102,6 +101,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MILLSTONE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AGITATED_VAT));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACTUATOR));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));

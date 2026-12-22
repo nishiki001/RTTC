@@ -49,10 +49,9 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
-        registration.addItemStackInfo(new ItemStack(ModItems.ITEM_PIPE.get()), Component.translatable("jei.rttc.item_pipe"));
-        registration.addItemStackInfo(new ItemStack(ModItems.EXTRACTOR_PIPE.get()), Component.translatable("jei.rttc.extractor_pipe"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), Component.translatable("jei.rttc.fluid_pipe"));
-        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_EXTRACTOR_PIPE.get()), Component.translatable("jei.rttc.fluid_extractor_pipe"));
+        ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), Component.translatable("jei.rttc." + pipe.getId().getPath())));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));

@@ -21,9 +21,10 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
 
     @Override
     public void render(ItemPipeBlockEntity pipe, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        int speed = pipe.speed();
         for (PipeItem item : pipe.items()) {
             Direction side = item.side();
-            float distance = 0.5F * item.distance(partialTick);
+            float distance = 0.5F * item.distance(speed, partialTick);
             pose.pushPose();
             pose.translate(0.5F + side.getStepX() * distance, 0.5F + side.getStepY() * distance, 0.5F + side.getStepZ() * distance);
             pose.scale(SCALE, SCALE, SCALE);

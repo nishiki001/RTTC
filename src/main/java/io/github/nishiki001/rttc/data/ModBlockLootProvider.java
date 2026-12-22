@@ -69,10 +69,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(b).apply(CopyComponentsFunction
                         .copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(ModDataComponents.FLUID.get())))))));
         dropSelf(ModBlocks.DRILL.get());
-        dropSelf(ModBlocks.ITEM_PIPE.get());
-        dropSelf(ModBlocks.EXTRACTOR_PIPE.get());
+        ModBlocks.ITEM_PIPES.values().forEach(pipe -> dropSelf(pipe.get()));
+        dropSelf(ModBlocks.ACTUATOR.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
-        dropSelf(ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         dropSelf(ModBlocks.CRUCIBLE_LINING.get());
