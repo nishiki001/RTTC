@@ -48,6 +48,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
+        ModBlocks.TANKS.values().forEach(tank -> simpleBlock(tank.get(),
+                models().cubeAll(tank.getId().getPath(), blockTexture(tank.get())).renderType("cutout")));
         ModBlocks.METAL_CHESTS.forEach((metal, block) -> // drawn by its renderer
                 simpleBlock(block.get(), models().getBuilder(metal.id()).texture("particle", modLoc("block/" + metal.id()))));
         horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front"));

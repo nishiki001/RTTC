@@ -1,0 +1,21 @@
+{
+  "type": "rttc:tank_upgrade",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "T": {
+      "item": "rttc:glass_tank"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:copper_tank"
+  }
+}

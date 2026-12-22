@@ -2,8 +2,9 @@
 
 ## Next up (for local Claude Code)
 1. Anton tries out the night of 2026-12-23 (list below): pace of the steam stage, looks, sounds.
-2. **M6 rails**: settle the design with Anton first.
-3. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
+2. Steam, second half (below).
+3. **M6 rails**: settle the design with Anton first.
+4. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
 ## Overnight 2026-12-23 (asked for by Anton; each step reviewed, tested, in the wiki and committed on its own)
@@ -17,6 +18,18 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
    the batch starts over (default, not confirmed: ingredients are kept, 4 flesh a bucket -> 4 leather).
 6. [x] M5 steam: boiler, engine, trip hammer, pump, drill, item pipes, steam upgrades for bloomery and crucible.
 7. [x] Advancements for the whole progression: flint tools, fire starter, bloomery, first iron, ... up to steam.
+
+## Steam, second half (Anton, 2026-12-23; design checked with Gemini Neon)
+1. [x] Numbers: vat 1 leather a bucket and its lid comes off without power; crucible 40 s, 2 bronze.
+2. [x] Tanks: clear cubes that show their fluid and keep it when broken: glass, copper, iron, bronze, diamond (16 to 256 buckets).
+3. [ ] Steam is a real fluid. **Fluid pipes** hold nothing and never tick: a network of them (flood fill shared with the shafts) hands what is pushed in to
+   everything at its ends, evenly. Pumps push, boilers push steam out of their **top**, an extractor fluid pipe empties tanks. Machines that touch a
+   boiler still need no pipe. The boiler starts giving at half and stops when empty, so an overloaded one stops everybody.
+4. [ ] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where
+   charcoal and steam blend; faster, less charcoal. Crucible: 3 bronze instead of 2, a bit less charcoal. The steam blower goes, they do its job.
+5. [ ] **Large boiler**, 3x3x3 of bronze casing: many engines, less coal for each. A second tier when there is steel.
+Open: steam hammer as a multiblock (the trip hammer is one block now); ores with a 50% chance of a second one (Anton isn't sure; or leave it to
+the macerator in M7). Not wanted: steam compressors and extractors.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

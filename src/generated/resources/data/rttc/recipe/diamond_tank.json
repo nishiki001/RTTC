@@ -1,0 +1,21 @@
+{
+  "type": "rttc:tank_upgrade",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:gems/diamond"
+    },
+    "T": {
+      "item": "rttc:bronze_tank"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:diamond_tank"
+  }
+}

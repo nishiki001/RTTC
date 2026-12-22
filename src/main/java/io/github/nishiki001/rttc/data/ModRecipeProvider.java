@@ -1,7 +1,15 @@
 package io.github.nishiki001.rttc.data;
 
+import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Advancement;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.fluid.TankUpgradeRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
@@ -213,6 +221,15 @@ public class ModRecipeProvider extends RecipeProvider {
         plate(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         plate(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         plate(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TANKS.get(TankMaterial.GLASS).get())
+                .pattern("GGG").pattern("GPG").pattern("GGG")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.COPPER_PLATES)
+                .unlockedBy("has_plate", has(ModTags.COPPER_PLATES))
+                .save(output);
+        tank(output, TankMaterial.COPPER, ModTags.COPPER_PLATES, TankMaterial.GLASS);
+        tank(output, TankMaterial.IRON, ModTags.IRON_PLATES, TankMaterial.COPPER);
+        tank(output, TankMaterial.BRONZE, ModTags.BRONZE_PLATES, TankMaterial.IRON);
+        tank(output, TankMaterial.DIAMOND, Tags.Items.GEMS_DIAMOND, TankMaterial.BRONZE);
         metalChest(output, ChestMetal.COPPER, ModTags.COPPER_PLATES, Ingredient.of(Tags.Items.CHESTS_WOODEN));
         metalChest(output, ChestMetal.IRON, ModTags.IRON_PLATES, Ingredient.of(ModBlocks.METAL_CHESTS.get(ChestMetal.COPPER)));
         metalChest(output, ChestMetal.BRONZE, ModTags.BRONZE_PLATES, Ingredient.of(ModBlocks.METAL_CHESTS.get(ChestMetal.IRON)));
@@ -259,6 +276,25 @@ public class ModRecipeProvider extends RecipeProvider {
     private static void hammering(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, HammeringRecipe::new, Ingredient.of(ingots), plate, 2)
                 .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("hammering/" + getItemName(plate)));
+    }
+
+    /** Four plates around the next smaller tank, which keeps its fluid. */
+    private static void tank(RecipeOutput output, TankMaterial material, TagKey<Item> plates, TankMaterial smaller) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TANKS.get(material))
+                .pattern(" P ").pattern("PTP").pattern(" P ")
+                .define('P', plates).define('T', ModBlocks.TANKS.get(smaller))
+                .unlockedBy("has_tank", has(ModBlocks.TANKS.get(smaller)))
+                .save(new RecipeOutput() {
+                    @Override
+                    public void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions) {
+                        output.accept(id, new TankUpgradeRecipe((ShapedRecipe) recipe), advancement, conditions);
+                    }
+
+                    @Override
+                    public Advancement.Builder advancement() {
+                        return output.advancement();
+                    }
+                });
     }
 
     /** Four plates around the next smaller chest. */

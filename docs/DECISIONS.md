@@ -328,3 +328,5 @@
   the first only saves an owner of a steam blower a little steam, the second is Anton's rule (a clutch switches them off).
 - 2026-12-23 (Anton): Vat: 1 bucket + 1 tanning agent + 1 flesh = 1 leather, 4 a batch. Without power the lid comes off, contents stay. Crucible: 40 s,
   and 2 bronze from 3 copper + 1 tin; steam gives 3.
+- 2026-12-23: Tanks don't join into bigger ones: bigger materials do that job. The upgrade recipe is our own type, because a plain shaped recipe would
+  lose the fluid. A tank tells players about its fluid only in 64 steps.

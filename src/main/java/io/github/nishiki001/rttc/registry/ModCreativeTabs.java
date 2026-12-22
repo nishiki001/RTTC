@@ -44,6 +44,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.COPPER_PLATE.get());
                         out.accept(ModItems.BRONZE_PLATE.get());
                         ModItems.METAL_CHESTS.forEach(out::accept);
+                        ModItems.TANKS.forEach(out::accept);
                     })
                     .build());
 

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import net.minecraft.data.PackOutput;
@@ -100,6 +101,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.iron_plate", "Iron Plate");
         add("item.rttc.copper_plate", "Copper Plate");
         add("item.rttc.bronze_plate", "Bronze Plate");
+        for (TankMaterial material : TankMaterial.values()) {
+            add("block.rttc." + material.prefix + "_tank", material.englishName + " Tank");
+        }
+        add("message.rttc.tank.empty", "Empty, holds %s buckets");
+        add("message.rttc.tank.fluid", "%s / %s buckets of %s");
         for (ChestMetal metal : ChestMetal.values()) {
             add("block.rttc." + metal.id(), metal.englishName + " Chest");
         }

@@ -5,6 +5,7 @@
 - [Bloomery](Bloomery.md)
 - [Steam](Steam.md)
 - [Pipes](Pipes.md)
+- [Tanks](Tanks.md)
 - [Farming](Farming.md)
 - [Leather](Leather.md)
 - [Water Power](Water-Power.md)

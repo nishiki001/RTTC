@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.fluid.TankItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
@@ -76,6 +77,8 @@ public final class ModItems {
     /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */
     public static final List<DeferredItem<BlockItem>> KINETIC = kinetic();
 
+    public static final List<DeferredItem<TankItem>> TANKS = ModBlocks.TANKS.values().stream()
+            .map(b -> ModRegistries.ITEMS.registerItem(b.getId().getPath(), p -> new TankItem(b.get(), p))).toList();
     public static final List<DeferredItem<BlockItem>> METAL_CHESTS =
             ModBlocks.METAL_CHESTS.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 

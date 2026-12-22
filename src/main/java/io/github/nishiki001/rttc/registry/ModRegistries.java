@@ -34,6 +34,8 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, RTTC.MODID);
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGER_TYPES = DeferredRegister.create(Registries.TRIGGER_TYPE, RTTC.MODID);
 
     private ModRegistries() {}
@@ -47,6 +49,7 @@ public final class ModRegistries {
         ModRecipes.init();
         ModAttachments.init();
         ModTriggers.init();
+        ModDataComponents.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
         BLOCKS.register(modBus);
@@ -58,6 +61,7 @@ public final class ModRegistries {
         RECIPE_SERIALIZERS.register(modBus);
         ATTACHMENT_TYPES.register(modBus);
         TRIGGER_TYPES.register(modBus);
+        DATA_COMPONENTS.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

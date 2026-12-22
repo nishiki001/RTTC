@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
+import io.github.nishiki001.rttc.content.fluid.TankBlock;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
@@ -114,6 +116,7 @@ public final class ModBlocks {
             () -> new RiceEarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
+    public static final Map<TankMaterial, DeferredBlock<TankBlock>> TANKS = tanks();
 
     private static BlockBehaviour.Properties pipe() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
@@ -121,6 +124,17 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties steamMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
+
+    private static Map<TankMaterial, DeferredBlock<TankBlock>> tanks() {
+        Map<TankMaterial, DeferredBlock<TankBlock>> tanks = new EnumMap<>(TankMaterial.class);
+        for (TankMaterial material : TankMaterial.values()) {
+            tanks.put(material, ModRegistries.BLOCKS.register(material.prefix + "_tank", () -> new TankBlock(material,
+                    BlockBehaviour.Properties.of().mapColor(material.color).strength(0.8F, 3.0F).sound(SoundType.GLASS).noOcclusion()
+                            .isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false)
+                            .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false))));
+        }
+        return tanks;
     }
 
     private static Map<ChestMetal, DeferredBlock<MetalChestBlock>> metalChests() {
