@@ -123,3 +123,23 @@ front("furnace_front").save(OUT / "boiler_front.png", optimize=True)
 front("furnace_front_on").save(OUT / "boiler_front_on.png", optimize=True)
 top().save(OUT / "boiler_top.png", optimize=True)
 flywheel().save(OUT / "flywheel.png", optimize=True)
+
+
+def from_adobe(name):
+    """The mouth of an adobe hearth, in bronze: everything on it that isn't brick."""
+    im, front, bricks = casing(), Image.open(OUT / f"{name}.png").convert("RGBA"), Image.open(OUT / "adobe_bricks.png").convert("RGBA")
+    for y in range(16):
+        for x in range(16):
+            if front.getpixel((x, y)) != bricks.getpixel((x, y)):
+                im.putpixel((x, y), front.getpixel((x, y)))
+    return im
+
+
+for hearth in ("bloomery_front", "bloomery_front_on", "crucible_front", "crucible_front_on"):
+    from_adobe(hearth).save(OUT / f"steam_{hearth}.png", optimize=True)
+hatch = casing()  # a copper ring, where the copper pipes connect
+for y in range(4, 12):
+    for x in range(4, 12):
+        rim = x in (4, 11) or y in (4, 11)
+        hatch.putpixel((x, y), (*(shade(COPPER, 0.85 if x == 4 or y == 4 else 0.5) if rim else shade(IRON, 0.05 if (x + y) % 3 else 0.3)), 255))
+hatch.save(OUT / "fluid_hatch.png", optimize=True)

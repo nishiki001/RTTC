@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.compat.jei;
 
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.client.HearthScreen;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
@@ -53,8 +54,8 @@ final class AlloyingCategory extends AbstractRecipeCategory<RecipeHolder<Alloyin
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<AlloyingRecipe> recipe, IFocusGroup focuses) {
         builder.addText(Component.translatable("jei.rttc.crucible", CrucibleBlockEntity.TICKS_PER_ALLOY / 20, CrucibleBlockEntity.MELTING), WIDTH, 10)
                 .setPosition(0, 46).setColor(0xFF808080);
-        builder.addText(Component.translatable("jei.rttc.crucible.steam", recipe.value().result().getCount() + 1,
-                CrucibleBlockEntity.TICKS_PER_ALLOY / 40), WIDTH, 10)
+        builder.addText(Component.translatable("jei.rttc.crucible.steam", recipe.value().refined().getCount(),
+                SteamCrucibleBlockEntity.TICKS_WITH_STEAM / 20), WIDTH, 10)
                 .setPosition(0, 57).setColor(0xFF808080);
     }
 

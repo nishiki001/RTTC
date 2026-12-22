@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "rttc:bellows"
+    "H": {
+      "item": "rttc:crucible"
     },
     "P": {
       "tag": "c:plates/bronze"
@@ -11,11 +11,11 @@
   },
   "pattern": [
     " P ",
-    "PBP",
+    "PHP",
     " P "
   ],
   "result": {
     "count": 1,
-    "id": "rttc:steam_blower"
+    "id": "rttc:steam_crucible"
   }
 }

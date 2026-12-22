@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.hearth;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraft.server.level.ServerLevel;
+import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
+import io.github.nishiki001.rttc.content.steam.SteamSupply;
 import io.github.nishiki001.rttc.kinetic.Stokable;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -29,11 +33,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * Inventory and fire of a {@link HearthBlock}. The slots are the inputs, then charcoal, then the output. Charcoal moves into the fuel bar
  * whenever there is room. A machine says what its inputs become and what a tick of fire does.
  */
-public abstract class HearthBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Stokable {
+public abstract class HearthBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Stokable, HatchedMultiblock {
     /** Why it can't be lit. */
     public enum Problem { NONE, ALREADY_LIT, NO_INPUT, NO_FUEL, OUTPUT_FULL }
 
-    public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_PROBLEM = 2, DATA_HEAT = 3, DATA_COUNT = 4;
+    public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_PROBLEM = 2, DATA_HEAT = 3, DATA_STEAM = 4, DATA_COUNT = 5;
     public static final int TICKS_PER_CHARCOAL = 1200; // 1 min
     /** The fuel bar holds this many charcoal. */
     public static final int MAX_CHARCOAL = 16;
@@ -46,7 +50,9 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     private int progress;
     private long lastTick;
     private int bellows; // that blew since the last tick
-    private boolean blasted; // by steam, since the last tick
+    /** Only in those that run on steam. It comes through the hatch behind the controller, or from a boiler against that hatch. */
+    @Nullable
+    private final SteamSupply steam;
     private final MultiblockWatch watch;
     protected final ContainerData data = new ContainerData() {
         @Override
@@ -55,6 +61,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
                 case DATA_FUEL -> fuel;
                 case DATA_PROGRESS -> progress;
                 case DATA_PROBLEM -> problem().ordinal();
+                case DATA_STEAM -> hasSteam() ? 1 : 0;
                 default -> heat();
             };
         }
@@ -69,7 +76,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     };
 
     /** ticks of work for one result. */
-    protected HearthBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int inputs, int ticks) {
+    protected HearthBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int inputs, int ticks, boolean steam) {
         super(type, pos, state);
         this.inputs = inputs;
         this.ticks = ticks;
@@ -77,6 +84,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         this.outputSlots = new int[] {inputs + 1};
         this.items = NonNullList.withSize(inputs + 2, ItemStack.EMPTY);
         this.watch = new MultiblockWatch(pattern());
+        this.steam = steam ? new SteamSupply(this) : null;
     }
 
     /** What the inputs become, or nothing. */
@@ -89,7 +97,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     protected abstract boolean acceptsInput(int slot, ItemStack stack);
 
     /** Every tick while lit. Calls {@link #burn}. */
-    protected abstract void tickLit(int bellows, boolean steam);
+    protected abstract void tickLit(int bellows);
 
     /** Every tick while not lit: must cost next to nothing. */
     protected void tickUnlit() {}
@@ -109,8 +117,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         }
         int blowing = this.bellows;
         this.bellows = 0;
-        boolean steam = this.blasted;
-        this.blasted = false;
         if (!isLit()) {
             tickUnlit();
             return;
@@ -122,20 +128,44 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
                 setLit(false);
             }
             case FORMED -> {
-                tickLit(blowing, steam);
+                tickLit(blowing);
                 this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             }
         }
     }
 
-    /** Burns one tick of charcoal, and does one tick of work if it is hot enough. */
-    protected final void burn(boolean works) {
+    private BlockPos hatch() {
+        return this.worldPosition.relative(getBlockState().getValue(HearthBlock.FACING).getOpposite(), 2);
+    }
+
+    @Nullable
+    @Override
+    public IFluidHandler tankBehind(BlockPos hatch) {
+        return this.steam != null && hatch.equals(hatch()) ? this.steam.inlet : null;
+    }
+
+    private boolean hasSteam() {
+        if (this.steam == null || !(this.level instanceof ServerLevel server)) {
+            return false;
+        }
+        this.steam.look(server, hatch().relative(getBlockState().getValue(HearthBlock.FACING).getOpposite()));
+        return this.steam.isRunning();
+    }
+
+    /** One tick's worth of steam, if there is any. */
+    protected final boolean useSteam() {
+        return hasSteam() && this.steam.use();
+    }
+
+    /** Burns one tick of charcoal, and does this many ticks of work. */
+    protected final void burn(int work) {
         if (blocker() != Problem.NONE) {
             setLit(false);
             return;
         }
         this.fuel--;
-        if (works && ++this.progress >= this.ticks) {
+        this.progress += work;
+        if (this.progress >= this.ticks) {
             this.progress = 0;
             ItemStack made = result().copy(), output = this.items.get(this.inputs + 1);
             consume();
@@ -208,11 +238,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         this.bellows++;
     }
 
-    @Override
-    public void blast() {
-        this.blasted = true;
-    }
-
     /** The charcoal still in the fuel bar; a started one is lost. The slots are dropped by the block. */
     void dropFuel(Level level, BlockPos pos) {
         if (this.fuel >= TICKS_PER_CHARCOAL) {
@@ -274,6 +299,9 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putInt("burn", this.fuel);
         tag.putInt("progress", this.progress);
+        if (this.steam != null) {
+            this.steam.save(tag, registries);
+        }
     }
 
     @Override
@@ -283,5 +311,8 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         ContainerHelper.loadAllItems(tag, this.items, registries);
         this.fuel = tag.getInt("burn");
         this.progress = tag.getInt("progress");
+        if (this.steam != null) {
+            this.steam.load(tag, registries);
+        }
     }
 }

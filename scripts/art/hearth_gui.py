@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The screens of the bloomery and crucible: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
+"""The screens of the bloomery and crucible and their steam versions: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
 
 A panel of the adobe block's own bricks, softened so that slots and text stay readable. On it an adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
-match HearthMenu, HearthScreen and CrucibleScreen. Deterministic. Run adobe.py first. Usage: scripts/art/hearth_gui.py
+match HearthMenu, HearthScreen and CrucibleScreen. Deterministic. Run adobe.py and steam.py first. Usage: scripts/art/hearth_gui.py
 """
 import json
 import random
@@ -15,6 +15,7 @@ from adobe_colours import FIRED
 GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
 W, H = 200, 208
 FUEL, ARROW, FLAME = (21, 21, 22, 58), (87, 35, 52, 25), (101, 70, 24, 24)  # x, y, width, height
+MIX = (50, 76, 46, 13)  # the small arrow from the charcoal to the fire
 HEAT, MELTS = (181, 21, 8, 58), (1000 - 20) / (1400 - 20)  # the thermometer, and how far up metal melts
 # the panel and its slots: vanilla's greys, but in clay
 PANEL, SLOT, WHITE, SHADE, DARK = (212, 196, 163), (150, 132, 104), (246, 240, 226), (112, 94, 69), (70, 57, 41)
@@ -37,15 +38,15 @@ def box(d, x, y, w, h, fill, top, bottom):
     d.line((x + 1, y + h - 1, x + w - 1, y + h - 1), fill=bottom)
 
 
-def arrow_rows():
+def arrow_rows(shape):
     """For every row of the arrow, the x where it ends (exclusive), and whether it has a shaft."""
-    _, _, w, h = ARROW
+    _, _, w, h = shape
     middle, head = h // 2, h // 2 + 1
-    return [(w - abs(y - middle) - 1, abs(y - middle) <= 6, w - head - 1) for y in range(h)]
+    return [(w - abs(y - middle) - 1, abs(y - middle) <= h // 4, w - head - 1) for y in range(h)]
 
 
-def in_arrow(x, y, inset=0):
-    rows = arrow_rows()
+def in_arrow(x, y, inset=0, shape=ARROW):
+    rows = arrow_rows(shape)
 
     def inside(px, py):
         if not (0 <= py < len(rows)):
@@ -88,17 +89,17 @@ def thermometer(rng):
     return im
 
 
-def background(rng, inputs, heat=False):
+def background(rng, inputs, heat=False, block=BLOCK, strength=0.55):
     im = Image.new("RGBA", (256, 256))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, W - 1, H - 1), 3, fill=(0, 0, 0))
     d.rounded_rectangle((1, 1, W - 2, H - 2), 2, fill=WHITE)
     d.rounded_rectangle((3, 3, W - 2, H - 2), 2, fill=SHADE)
-    bricks = Image.open(BLOCK).convert("RGB")
+    bricks = Image.open(block).convert("RGB")
     for y in range(3, H - 3):
         for x in range(3, W - 3):
             brick = bricks.getpixel(((x - 4) % 16, (y - 1) % 16))
-            im.putpixel((x, y), (*(round(p + (b - p) * 0.55) for p, b in zip(PANEL, brick)), 255))
+            im.putpixel((x, y), (*(round(p + (b - p) * strength) for p, b in zip(PANEL, brick)), 255))
     slots = inputs + [(24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
     for x, y in slots:
         box(d, x - 1, y - 1, 18, 18, SLOT, DARK, WHITE)
@@ -110,16 +111,16 @@ def background(rng, inputs, heat=False):
     return im
 
 
-def channel(rng):
+def channel(rng, shape=ARROW):
     """Empty: a clay rim around a sooty bed."""
-    _, _, w, h = ARROW
+    _, _, w, h = shape
     im = Image.new("RGBA", (w, h))
     for y in range(h):
         for x in range(w):
-            if in_arrow(x, y, 2):
+            if in_arrow(x, y, 2, shape):
                 im.putpixel((x, y), (*shade(SOOT, rng.random()), 255))
-            elif in_arrow(x, y):
-                rim = CLAY[0] if not in_arrow(x, y, 1) else shade(CLAY[1:], 0.6 + rng.uniform(-0.3, 0.3))
+            elif in_arrow(x, y, 0, shape):
+                rim = CLAY[0] if not in_arrow(x, y, 1, shape) else shade(CLAY[1:], 0.6 + rng.uniform(-0.3, 0.3))
                 im.putpixel((x, y), (*rim, 255))
     return im
 
@@ -166,6 +167,24 @@ def molten(rng, frames=8):
     return im
 
 
+def mix(rng, frames=8):
+    """White puffs drift over embers, which glow brighter towards the fire."""
+    _, _, w, h = MIX
+    noise = [[rng.random() for _ in range(16)] for _ in range(h)]
+    empty = channel(random.Random(4), MIX)
+    im = Image.new("RGBA", (w, h * frames))
+    for f in range(frames):
+        im.paste(empty, (0, f * h))
+        for y in range(h):
+            for x in range(w):
+                if in_arrow(x, y, 2, MIX):
+                    at = (x - 2 * f) % 16
+                    puff = (noise[y][at] + noise[y][(at + 1) % 16] + noise[(y + 1) % h][at]) / 3
+                    ember = shade(GLOW, x / w * 0.75 + noise[y][x % 16] * 0.25)
+                    im.putpixel((x, y + f * h), (*((226, 232, 236) if puff > 0.62 else (178, 184, 188) if puff > 0.54 else ember), 255))
+    return im
+
+
 FLAMES = (
     ("......#.........", "......##........", ".....###...#....", "....####...##...", "....#####..##...", "...######.###...",
      "..####o######...", "..###ooo#####.#.", ".####ooo##o####.", ".###oooo#ooo###.", ".###ooiooooo###.", ".###oiiioioo###.",
@@ -201,6 +220,11 @@ def save(name, im, frames=1, frametime=0, height=0, interpolate=False):
 hot = (GLOW[2], GLOW[3], GLOW[5])
 save("bloomery", background(random.Random(1), [(62, 40)]))
 save("crucible", background(random.Random(1), [(62, 31), (62, 49)], heat=True))
+BRONZE = BLOCK.with_name("bronze_casing.png")
+save("steam_bloomery", background(random.Random(1), [(62, 40)], block=BRONZE, strength=0.4))
+save("steam_crucible", background(random.Random(1), [(62, 31), (62, 49)], heat=True, block=BRONZE, strength=0.4))
+save("sprites/hearth/mix_channel", channel(random.Random(4), MIX))
+save("sprites/hearth/mix", mix(random.Random(6)), 8, 3, MIX[3])
 save("sprites/hearth/heat", thermometer(random.Random(5)))
 save("sprites/hearth/fuel", charcoal(random.Random(2), 1))
 save("sprites/hearth/fuel_lit", charcoal(random.Random(2), 4), 4, 10, FUEL[3], True)

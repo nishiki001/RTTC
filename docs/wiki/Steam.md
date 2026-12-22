@@ -29,21 +29,47 @@ Don't connect an engine to water wheels or windmills: they turn at different spe
 Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes
 3 seconds. Ingots go in at the top, by hand or by hopper, and plates come out at the front.
 
-## Steam Blower
+## Steam Bloomery
 
-A better pair of bellows, without shafts. Put it between an [Air Hatch](Recipes.md) and a boiler: the nozzle points at the grate, the back touches the
-boiler. It uses steam only while the fire burns.
+A [bloomery](Bloomery.md) on a base of bronze. Steam blows into the charcoal, which then burns much hotter.
 
-| Fire | With bellows | With a steam blower |
+| | Bloomery | With bellows | Steam Bloomery |
+|---|---|---|---|
+| One ingot takes | 60 seconds | 30 seconds | **15 seconds** |
+| One charcoal makes | 1 ingot | 1 ingot | **2 ingots** |
+
+You need **7 Bronze Casings, 1 Fluid Hatch, 20 Adobe Bricks blocks and 1 Steam Bloomery block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `H` the
+Fluid Hatch, `A` Adobe Bricks, `B` the Steam Bloomery block, `.` stays empty.
+
+| Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
 |---|---|---|
-| [Bloomery](Bloomery.md) | An ingot in 30 seconds | An ingot in 15 seconds |
-| [Crucible](Crucible.md) | 1200 °C: 2 bronze in 40 seconds | 1400 °C: **3 bronze** in 20 seconds, from the same metal |
+| `C H C` | `A A A` | `. A .` |
+| `C C C` | `A . A` | `A . A` |
+| `C B C` | `A A A` | `. A .` |
 
-One blower is enough. It doesn't save charcoal in the bloomery.
+The steam comes in at the **Fluid Hatch in the middle of the back**: put a boiler against it from behind, or lead a [fluid pipe](Pipes.md#fluid-pipes) to it.
+Otherwise it works like the plain one: raw iron, charcoal, and a click on the flame icon. The small arrow in its screen shows charcoal and steam blending.
+Without steam it still works, but only as well as a plain bloomery. It has no place for bellows.
+
+## Steam Crucible
+
+A [crucible](Crucible.md) of bronze. The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
+seconds instead of 2 bronze every 40. A charcoal still burns for a minute, so each bronze takes less of it. It needs no bellows.
+
+You need **15 Bronze Casings, 1 Fluid Hatch, 1 Crucible Lining and 1 Steam Crucible block**. `L` is the lining, `B` the Steam Crucible block. The space above the
+lining stays empty.
+
+| Layer 1 (ground) | Layer 2 (top) |
+|---|---|
+| `C H C` | `C C C` |
+| `C C C` | `C L C` |
+| `C B C` | `C C C` |
+
+Steam comes in at the back here too. Without it, the metal doesn't melt. Both use as much steam as one engine, and only while they burn.
 
 ## Pump
 
-Stands **on top of a water source block** and fills what is next to it or above it: boilers and [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
+Stands **on top of a water source block** and fills what is next to it or above it: boilers, [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
 isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 
 ## Steam Drill

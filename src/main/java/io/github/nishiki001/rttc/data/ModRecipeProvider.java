@@ -190,11 +190,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES).define('H', ModTags.HAMMERS).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_BLOWER.get())
-                .pattern(" P ").pattern("PBP").pattern(" P ")
-                .define('P', ModTags.BRONZE_PLATES).define('B', ModBlocks.BELLOWS.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.BRONZE_CASING, 4)
+                .pattern("PP").pattern("PP")
+                .define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_HATCH)
+                .requires(ModItems.BRONZE_CASING).requires(ModItems.FLUID_PIPE)
+                .unlockedBy("has_casing", has(ModItems.BRONZE_CASING))
+                .save(output);
+        steamHearth(output, ModItems.STEAM_BLOOMERY, ModItems.BLOOMERY);
+        steamHearth(output, ModItems.STEAM_CRUCIBLE, ModItems.CRUCIBLE);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PUMP.get())
                 .pattern("PSP").pattern("PTP").pattern("PBP")
                 .define('P', ModTags.BRONZE_PLATES).define('S', bronzeShaft).define('T', Items.PISTON).define('B', Items.BUCKET)
@@ -269,6 +275,14 @@ public class ModRecipeProvider extends RecipeProvider {
     private static void hammering(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, HammeringRecipe::new, Ingredient.of(ingots), plate, 2)
                 .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("hammering/" + getItemName(plate)));
+    }
+
+    private static void steamHearth(RecipeOutput output, ItemLike result, ItemLike hearth) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result)
+                .pattern(" P ").pattern("PHP").pattern(" P ")
+                .define('P', ModTags.BRONZE_PLATES).define('H', hearth)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
     }
 
     private static void pipes(RecipeOutput output, ItemLike pipe, ItemLike extractor, TagKey<Item> plates) {

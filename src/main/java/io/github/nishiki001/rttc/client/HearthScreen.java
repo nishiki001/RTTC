@@ -22,18 +22,23 @@ public abstract class HearthScreen<M extends HearthMenu> extends AbstractContain
             FLAME_LIT = RTTC.id("hearth/flame_lit");
     private static final int FUEL_X = 21, FUEL_Y = 21, FUEL_W = 22, FUEL_H = 58;
     public static final int ARROW_X = 87, ARROW_Y = 35, ARROW_W = 52, ARROW_H = 25;
+    /** Charcoal and steam that blend on their way to the fire. */
+    private static final ResourceLocation MIX_CHANNEL = RTTC.id("hearth/mix_channel"), MIX = RTTC.id("hearth/mix");
+    private static final int MIX_X = 50, MIX_Y = 76, MIX_W = 46, MIX_H = 13;
     private static final int FLAME_X = 101, FLAME_Y = 70, FLAME_SIZE = 24;
 
     private final ResourceLocation texture;
     private final int ticks;
     private final Component noInput;
+    protected final boolean steam;
 
-    /** ticks for one result; noInput says what to put in. */
-    protected HearthScreen(M menu, Inventory inventory, Component title, ResourceLocation texture, int ticks, Component noInput) {
+    /** ticks for one result; noInput says what to put in; steam is for those that run on it. */
+    protected HearthScreen(M menu, Inventory inventory, Component title, ResourceLocation texture, int ticks, Component noInput, boolean steam) {
         super(menu, inventory, title);
         this.texture = texture;
         this.ticks = ticks;
         this.noInput = noInput;
+        this.steam = steam;
         this.imageWidth = 200;
         this.imageHeight = 208;
         this.inventoryLabelX = 20;
@@ -61,6 +66,9 @@ public abstract class HearthScreen<M extends HearthMenu> extends AbstractContain
         } else if (isHovering(FUEL_X, FUEL_Y, FUEL_W, FUEL_H, mouseX, mouseY)) {
             int charcoal = Mth.positiveCeilDiv(this.menu.fuel(), HearthBlockEntity.TICKS_PER_CHARCOAL);
             g.renderTooltip(this.font, Component.translatable("gui.rttc.hearth.fuel", charcoal, HearthBlockEntity.MAX_CHARCOAL), mouseX, mouseY);
+        } else if (this.steam && isHovering(MIX_X, MIX_Y, MIX_W, MIX_H, mouseX, mouseY)) {
+            g.renderTooltip(this.font, Component.translatable(!this.menu.steam() ? "gui.rttc.hearth.no_steam"
+                    : this.menu.lit() ? "gui.rttc.hearth.steam" : "gui.rttc.hearth.steam_ready"), mouseX, mouseY);
         }
     }
 
@@ -71,6 +79,9 @@ public abstract class HearthScreen<M extends HearthMenu> extends AbstractContain
         int fuel = Mth.positiveCeilDiv(this.menu.fuel() * FUEL_H, HearthBlockEntity.MAX_FUEL);
         drawBar(g, this.menu.lit() ? FUEL_LIT : FUEL, FUEL_X, FUEL_Y, FUEL_W, FUEL_H, fuel);
         drawArrow(g, x + ARROW_X, y + ARROW_Y, this.menu.progress() / (float) this.ticks);
+        if (this.steam) {
+            g.blitSprite(this.menu.lit() && this.menu.steam() ? MIX : MIX_CHANNEL, x + MIX_X, y + MIX_Y, MIX_W, MIX_H);
+        }
         ResourceLocation flame = this.menu.lit() ? FLAME_LIT : this.menu.problem() == HearthBlockEntity.Problem.NONE ? FLAME_READY : FLAME_COLD;
         g.blitSprite(flame, x + FLAME_X, y + FLAME_Y, FLAME_SIZE, FLAME_SIZE);
     }

@@ -42,9 +42,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.TIN_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_TIN_ORE.get());
-        ModelFile bloomeryOff = hearth("bloomery", "bloomery_front"), bloomeryOn = hearth("bloomery_on", "bloomery_front_on");
-        horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(HearthBlock.LIT) ? bloomeryOn : bloomeryOff);
-        crucible();
+        bloomery(ModBlocks.BLOOMERY.get(), "bloomery", "adobe_bricks");
+        bloomery(ModBlocks.STEAM_BLOOMERY.get(), "steam_bloomery", "bronze_casing");
+        crucible(ModBlocks.CRUCIBLE.get(), "crucible", "adobe_bricks");
+        crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "bronze_casing");
+        crucibleLining();
         crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
@@ -52,7 +54,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 models().cubeAll(tank.getId().getPath(), blockTexture(tank.get())).renderType("cutout")));
         ModBlocks.METAL_CHESTS.forEach((metal, block) -> // drawn by its renderer
                 simpleBlock(block.get(), models().getBuilder(metal.id()).texture("particle", modLoc("block/" + metal.id()))));
-        horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front"));
+        horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front", "adobe_bricks"));
         for (KineticMaterial material : KineticMaterial.values()) {
             shaft(material);
             gearbox(material);
@@ -67,7 +69,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         boiler();
         steamEngine();
         tripHammer();
-        steamBlower();
+        simpleBlock(ModBlocks.BRONZE_CASING.get());
+        simpleBlock(ModBlocks.FLUID_HATCH.get());
         pipe(ModBlocks.ITEM_PIPE.get(), "item_pipe");
         pipe(ModBlocks.EXTRACTOR_PIPE.get(), "extractor_pipe");
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
@@ -84,21 +87,28 @@ public class ModBlockStateProvider extends BlockStateProvider {
         });
     }
 
-    private BlockModelBuilder hearth(String name, String front) {
-        return models().orientable(name, modLoc("block/adobe_bricks"), modLoc("block/" + front), modLoc("block/adobe_bricks"));
+    private BlockModelBuilder hearth(String name, String front, String walls) {
+        return models().orientable(name, modLoc("block/" + walls), modLoc("block/" + front), modLoc("block/" + walls));
+    }
+
+    private void bloomery(Block block, String name, String walls) {
+        ModelFile off = hearth(name, name + "_front", walls), on = hearth(name + "_on", name + "_front_on", walls);
+        horizontalBlock(block, state -> state.getValue(HearthBlock.LIT) ? on : off);
     }
 
     /** While hot, the controller's model also has the molten metal in the lining, one block behind and above it. */
-    private void crucible() {
-        ModelFile off = hearth("crucible", "crucible_front"), on = hearth("crucible_on", "crucible_front_on");
-        BlockModelBuilder hot = models().withExistingParent("crucible_hot", mcLoc("block/block"))
-                .texture("bricks", modLoc("block/adobe_bricks")).texture("particle", "#bricks").texture("front", modLoc("block/crucible_front_on"))
+    private void crucible(Block block, String name, String walls) {
+        ModelFile off = hearth(name, name + "_front", walls), on = hearth(name + "_on", name + "_front_on", walls);
+        BlockModelBuilder hot = models().withExistingParent(name + "_hot", mcLoc("block/block"))
+                .texture("walls", modLoc("block/" + walls)).texture("particle", "#walls").texture("front", modLoc("block/" + name + "_front_on"))
                 .texture("metal", mcLoc("block/lava_still"));
         hot.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) ->
-                builder.texture(face == Direction.NORTH ? "#front" : "#bricks").cullface(face)).end();
+                builder.texture(face == Direction.NORTH ? "#front" : "#walls").cullface(face)).end();
         hot.element().from(2, 28, 18).to(14, 28, 30).shade(false).face(Direction.UP).uvs(2, 2, 14, 14).texture("#metal").emissivity(15, 15).end().end();
-        horizontalBlock(ModBlocks.CRUCIBLE.get(), state -> !state.getValue(HearthBlock.LIT) ? off : state.getValue(CrucibleBlock.HOT) ? hot : on);
+        horizontalBlock(block, state -> !state.getValue(HearthBlock.LIT) ? off : state.getValue(CrucibleBlock.HOT) ? hot : on);
+    }
 
+    private void crucibleLining() {
         BlockModelBuilder lining = models().withExistingParent("crucible_lining", mcLoc("block/block")).texture("iron", modLoc("block/crucible_lining"))
                 .texture("particle", "#iron");
         int[][] boxes = {{0, 0, 0, 16, 2, 16}, {0, 2, 0, 16, 16, 2}, {0, 2, 14, 16, 16, 16}, {0, 2, 2, 2, 16, 14}, {14, 2, 2, 16, 16, 14}};
@@ -377,16 +387,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private static void pane(BlockModelBuilder model, Direction.Axis axis, float x1, float y1, float z1, float x2, float y2, float z2) {
         model.element().from(x1, y1, z1).to(x2, y2, z2).face(Direction.get(Direction.AxisDirection.POSITIVE, axis)).texture("#pipe").end()
                 .face(Direction.get(Direction.AxisDirection.NEGATIVE, axis)).texture("#pipe").end().end();
-    }
-
-    /** The nozzle points north. */
-    private void steamBlower() {
-        BlockModelBuilder model = models().withExistingParent("steam_blower", mcLoc("block/block")).texture("particle", "#casing")
-                .texture("casing", modLoc("block/bronze_casing")).texture("nozzle", modLoc("block/bellows_nozzle"));
-        box(model, "#casing", 0, 0, 6, 16, 16, 16);
-        box(model, "#casing", 3, 3, 3, 13, 13, 6);
-        box(model, "#nozzle", 5, 5, 0, 11, 11, 3);
-        horizontalBlock(ModBlocks.STEAM_BLOWER.get(), state -> model);
     }
 
     /** The renderer draws the rods and the bit. */

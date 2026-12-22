@@ -25,6 +25,10 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.HAMMER.get());
                         out.accept(ModItems.IRON_PLATE.get());
                         ModItems.KINETIC.forEach(out::accept);
+                        out.accept(ModItems.STEAM_BLOOMERY.get());
+                        out.accept(ModItems.STEAM_CRUCIBLE.get());
+                        out.accept(ModItems.BRONZE_CASING.get());
+                        out.accept(ModItems.FLUID_HATCH.get());
                         out.accept(ModItems.SIDING.get());
                         out.accept(ModItems.FLOUR.get());
                         out.accept(ModItems.ITEM_PIPE.get());

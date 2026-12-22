@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.compat.jei;
 
+import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.HearthScreen;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
@@ -24,7 +25,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 /** What the bloomery does: ore and charcoal become iron. */
 final class BloomeryCategory extends AbstractRecipeCategory<BloomeryCategory.Smelting> {
     static final RecipeType<Smelting> TYPE = RecipeType.create(RTTC.MODID, "bloomery", Smelting.class);
-    private static final int WIDTH = 130, HEIGHT = 58;
+    private static final int WIDTH = 130, HEIGHT = 68;
     private static final int ARROW_X = 32, ARROW_Y = 2;
     private static final int MILLIS = BloomeryBlockEntity.TICKS_PER_ORE * 50;
 
@@ -53,6 +54,8 @@ final class BloomeryCategory extends AbstractRecipeCategory<BloomeryCategory.Sme
     public void createRecipeExtras(IRecipeExtrasBuilder builder, Smelting recipe, IFocusGroup focuses) {
         builder.addText(Component.translatable("jei.rttc.bloomery.time", BloomeryBlockEntity.TICKS_PER_ORE / 20), 40, 10)
                 .setPosition(88, 39).setColor(0xFF808080);
+        builder.addText(Component.translatable("jei.rttc.bloomery.steam", SteamBloomeryBlockEntity.TICKS_WITH_STEAM / 20), WIDTH, 10)
+                .setPosition(0, 57).setColor(0xFF808080);
     }
 
     @Override

@@ -67,7 +67,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.boiler", "Boiler");
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.trip_hammer", "Trip Hammer");
-        add("block.rttc.steam_blower", "Steam Blower");
+        add("block.rttc.bronze_casing", "Bronze Casing");
+        add("block.rttc.fluid_hatch", "Fluid Hatch");
+        add("block.rttc.steam_bloomery", "Steam Bloomery");
+        add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
         add("block.rttc.item_pipe", "Item Pipe");
         add("block.rttc.extractor_pipe", "Extractor Pipe");
@@ -79,13 +82,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.item_pipe", "Carries items into the first inventory with room. Connects to everything that has an inventory.");
         add("jei.rttc.extractor_pipe", "Pulls items out of the inventories next to it and into pipes, 8 a second. A redstone signal stops it.");
         add("block.rttc.drill", "Steam Drill");
-        add("message.rttc.steam_blower.blowing", "Blowing");
         add("message.rttc.pump.no_water", "It must stand on a water source");
         add("message.rttc.pump.no_room", "Nothing next to it has room for water");
         add("message.rttc.drill.depth", "%s blocks deep");
         add("message.rttc.drill.done", "Finished, %s blocks deep");
-        add("gui.rttc.crucible.refining", "Hot enough to lose nothing");
-        add("jei.rttc.crucible.steam", "Steam blower: %s in %s s");
+        add("gui.rttc.hearth.steam", "Steam blows into the charcoal");
+        add("gui.rttc.hearth.steam_ready", "Steam is ready");
+        add("gui.rttc.hearth.no_steam", "No steam. It comes in through the fluid hatch at the back");
+        add("gui.rttc.crucible.steam", "It takes a fire and steam");
+        add("jei.rttc.crucible.steam", "Steam Crucible: %s in %s s");
         add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
         add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
         add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
@@ -152,5 +157,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");
         add("jei.rttc.crucible", "%s s at %s \u00b0C");
         add("jei.rttc.bloomery.time", "%s s");
+        add("jei.rttc.bloomery.steam", "Steam: %s s, half the charcoal");
     }
 }

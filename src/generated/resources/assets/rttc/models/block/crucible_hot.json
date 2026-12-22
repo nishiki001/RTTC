@@ -5,11 +5,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#bricks"
+          "texture": "#walls"
         },
         "east": {
           "cullface": "east",
-          "texture": "#bricks"
+          "texture": "#walls"
         },
         "north": {
           "cullface": "north",
@@ -17,15 +17,15 @@
         },
         "south": {
           "cullface": "south",
-          "texture": "#bricks"
+          "texture": "#walls"
         },
         "up": {
           "cullface": "up",
-          "texture": "#bricks"
+          "texture": "#walls"
         },
         "west": {
           "cullface": "west",
-          "texture": "#bricks"
+          "texture": "#walls"
         }
       },
       "from": [
@@ -69,9 +69,9 @@
     }
   ],
   "textures": {
-    "bricks": "rttc:block/adobe_bricks",
     "front": "rttc:block/crucible_front_on",
     "metal": "minecraft:block/lava_still",
-    "particle": "#bricks"
+    "particle": "#walls",
+    "walls": "rttc:block/adobe_bricks"
   }
 }

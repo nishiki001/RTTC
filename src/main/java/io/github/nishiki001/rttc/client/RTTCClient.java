@@ -31,6 +31,8 @@ public final class RTTCClient {
         modBus.addListener(RegisterMenuScreensEvent.class, e -> {
             e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new);
             e.register(ModMenus.CRUCIBLE.get(), CrucibleScreen::new);
+            e.register(ModMenus.STEAM_BLOOMERY.get(), BloomeryScreen::steam);
+            e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {

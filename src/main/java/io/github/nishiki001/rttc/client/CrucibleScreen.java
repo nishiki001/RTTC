@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
@@ -16,8 +17,15 @@ public class CrucibleScreen extends HearthScreen<CrucibleMenu> {
     private static final int HEAT_X = 181, HEAT_Y = 21, HEAT_W = 8, HEAT_H = 58;
 
     public CrucibleScreen(CrucibleMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, RTTC.id("textures/gui/crucible.png"), CrucibleBlockEntity.TICKS_PER_ALLOY,
-                Component.translatable("gui.rttc.crucible.no_input"));
+        this(menu, inventory, title, "crucible", CrucibleBlockEntity.TICKS_PER_ALLOY, false);
+    }
+
+    public static CrucibleScreen steam(CrucibleMenu menu, Inventory inventory, Component title) {
+        return new CrucibleScreen(menu, inventory, title, "steam_crucible", SteamCrucibleBlockEntity.TICKS_WITH_STEAM, true);
+    }
+
+    private CrucibleScreen(CrucibleMenu menu, Inventory inventory, Component title, String texture, int ticks, boolean steam) {
+        super(menu, inventory, title, RTTC.id("textures/gui/" + texture + ".png"), ticks, Component.translatable("gui.rttc.crucible.no_input"), steam);
     }
 
     @Override
@@ -32,10 +40,10 @@ public class CrucibleScreen extends HearthScreen<CrucibleMenu> {
         super.render(g, mouseX, mouseY, partialTick);
         if (isHovering(HEAT_X, HEAT_Y, HEAT_W, HEAT_H, mouseX, mouseY)) {
             Component heat = Component.translatable("gui.rttc.crucible.heat", this.menu.heat());
-            g.renderComponentTooltip(this.font, this.menu.heat() >= CrucibleBlockEntity.REFINING ? List.of(heat,
-                    Component.translatable("gui.rttc.crucible.refining").withStyle(ChatFormatting.GRAY)) : this.menu.heat() >= CrucibleBlockEntity.MELTING ? List.of(heat) : List.of(heat,
+            g.renderComponentTooltip(this.font, this.menu.heat() >= CrucibleBlockEntity.MELTING ? List.of(heat) : List.of(heat,
                     Component.translatable("gui.rttc.crucible.too_cold", CrucibleBlockEntity.MELTING).withStyle(ChatFormatting.GRAY),
-                    Component.translatable("gui.rttc.crucible.bellows", CrucibleBlockEntity.BELLOWS_SPEED).withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
+                    (this.steam ? Component.translatable("gui.rttc.crucible.steam")
+                            : Component.translatable("gui.rttc.crucible.bellows", CrucibleBlockEntity.BELLOWS_SPEED)).withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
         }
     }
 }

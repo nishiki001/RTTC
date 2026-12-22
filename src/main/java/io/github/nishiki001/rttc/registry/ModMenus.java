@@ -13,10 +13,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /** Menu types. Their screens are registered in the client entry point. */
 public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<BloomeryMenu>> BLOOMERY =
-            ModRegistries.MENU_TYPES.register("bloomery", () -> new MenuType<>(BloomeryMenu::new, FeatureFlags.VANILLA_SET));
+            ModRegistries.MENU_TYPES.register("bloomery", () -> new MenuType<>((id, inventory) -> new BloomeryMenu(ModMenus.BLOOMERY.get(), id, inventory), FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<BloomeryMenu>> STEAM_BLOOMERY = ModRegistries.MENU_TYPES.register("steam_bloomery",
+            () -> new MenuType<>((id, inventory) -> new BloomeryMenu(ModMenus.STEAM_BLOOMERY.get(), id, inventory), FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> CRUCIBLE =
-            ModRegistries.MENU_TYPES.register("crucible", () -> new MenuType<>(CrucibleMenu::new, FeatureFlags.VANILLA_SET));
+            ModRegistries.MENU_TYPES.register("crucible", () -> new MenuType<>((id, inventory) -> new CrucibleMenu(ModMenus.CRUCIBLE.get(), id, inventory), FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> STEAM_CRUCIBLE = ModRegistries.MENU_TYPES.register("steam_crucible",
+            () -> new MenuType<>((id, inventory) -> new CrucibleMenu(ModMenus.STEAM_CRUCIBLE.get(), id, inventory), FeatureFlags.VANILLA_SET));
 
     public static final Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> METAL_CHESTS = metalChests();
 

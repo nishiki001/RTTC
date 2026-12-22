@@ -1,12 +1,12 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
+import io.github.nishiki001.rttc.hearth.HearthBlock;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
-import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
-import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -183,66 +183,91 @@ public final class SteamTests {
         });
     }
 
-    /** Fire, hatch, blower and boiler in a row: hotter than bellows can, and one more bronze. */
-    @GameTest(template = EMPTY, timeoutTicks = 600)
-    public static void steamBlowerBlastsTheCrucible(GameTestHelper h) {
-        BlockPos controller = new BlockPos(4, 2, 1), hatch = controller.offset(-1, 0, 1);
-        CrucibleBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
+    private static final BlockPos CONTROLLER = new BlockPos(4, 2, 1), HATCH = CONTROLLER.south(2);
+
+    private static <T extends HearthBlockEntity> T hearth(GameTestHelper h, HearthBlock controller, ItemStack... slots) {
+        controller.multiblock().forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
             if (part.block() != null) {
                 h.setBlock(pos, part.block().get());
             }
         });
-        h.setBlock(controller, ModBlocks.CRUCIBLE.get());
-        CrucibleBlockEntity crucible = h.getBlockEntity(controller);
-        crucible.setItem(CrucibleBlockEntity.METAL_1, new ItemStack(Items.COPPER_INGOT, 3));
-        crucible.setItem(CrucibleBlockEntity.METAL_2, new ItemStack(ModItems.TIN_INGOT.get()));
-        crucible.setItem(CrucibleBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 2));
-        set(h, crucible, "heat", CrucibleBlockEntity.REFINING);
-        SteamBlowerBlockEntity blower = blower(h, hatch);
+        h.setBlock(CONTROLLER, controller);
+        T hearth = h.getBlockEntity(CONTROLLER);
+        for (int i = 0; i < slots.length; i++) {
+            hearth.setItem(i, slots[i]);
+        }
+        return hearth;
+    }
+
+    private static int pushSteam(GameTestHelper h, int amount) {
+        return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH)
+                .fill(new FluidStack(ModFluids.STEAM, amount), IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    /** From a boiler through a pipe and the hatch: 15 s an ingot, and two from one charcoal. */
+    @GameTest(template = EMPTY, timeoutTicks = 800)
+    public static void steamBloomeryIsFasterAndSavesCharcoal(GameTestHelper h) {
+        SteamBloomeryBlockEntity bloomery = hearth(h, ModBlocks.STEAM_BLOOMERY.get(), new ItemStack(Items.RAW_IRON, 3), new ItemStack(Items.CHARCOAL));
+        BlockPos boiler = HATCH.offset(-2, 0, 1);
+        h.setBlock(boiler, ModBlocks.BOILER.get());
+        set(h, h.getBlockEntity(boiler), "steam", BoilerBlockEntity.FULL);
+        BlockPos[] pipes = {boiler.above(), boiler.above().east(), boiler.above().east(2), boiler.east(2)};
+        for (int pass = 0; pass < 2; pass++) { // the second time they connect to each other
+            for (BlockPos pipe : pipes) {
+                BlockPos at = h.absolutePos(pipe);
+                h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), at));
+            }
+        }
+        h.runAfterDelay(20, () -> bloomery.setLit(true));
+        h.runAfterDelay(30 + SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () ->
+                h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 1, "should have made one ingot"));
+        h.runAfterDelay(40 + 2 * SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () -> {
+            h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 2, "should have made two, got " + bloomery.getItem(BloomeryBlockEntity.OUTPUT));
+            h.assertFalse(bloomery.isLit(), "the charcoal should be used up");
+            h.succeed();
+        });
+    }
+
+    /** Without steam it is a plain bloomery. The hatch takes only steam, and nothing once the controller is gone. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void steamBloomeryWorksWithoutSteam(GameTestHelper h) {
+        SteamBloomeryBlockEntity bloomery = hearth(h, ModBlocks.STEAM_BLOOMERY.get(), new ItemStack(Items.RAW_IRON), new ItemStack(Items.CHARCOAL));
+        h.assertTrue(bloomery.isFormed(), "should be complete");
+        h.runAfterDelay(5, () -> bloomery.setLit(true));
+        h.runAfterDelay(105, () -> {
+            int progress = get(h, bloomery, "progress");
+            h.assertTrue(progress >= 99 && progress <= 101, "should be as slow as a plain one, got " + progress);
+            IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
+            h.assertTrue(hatch.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "should take no water");
+            h.assertTrue(pushSteam(h, 1000) == 200, "should take some steam");
+            h.assertTrue(hatch.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "should not give it back");
+            h.destroyBlock(CONTROLLER);
+            h.assertTrue(pushSteam(h, 1000) == 0, "nobody is there to take it");
+            h.succeed();
+        });
+    }
+
+    /** A boiler against the hatch needs no pipe. Hot without bellows, and one more bronze. */
+    @GameTest(template = EMPTY, timeoutTicks = 700)
+    public static void steamCrucibleLosesNothing(GameTestHelper h) {
+        SteamCrucibleBlockEntity crucible = hearth(h, ModBlocks.STEAM_CRUCIBLE.get(), new ItemStack(Items.COPPER_INGOT, 3),
+                new ItemStack(ModItems.TIN_INGOT.get()), new ItemStack(Items.CHARCOAL, 2));
+        set(h, crucible, "heat", CrucibleBlockEntity.MELTING - 100);
         h.runAfterDelay(5, () -> {
-            h.assertBlockProperty(hatch.west(), SteamBlowerBlock.BLOWING, false);
             h.assertTrue(crucible.canLight(), "should be ready, but: " + crucible.problem());
             crucible.setLit(true);
         });
-        h.runAfterDelay(50, () -> {
-            h.assertBlockProperty(hatch.west(), SteamBlowerBlock.BLOWING, true);
-            h.assertTrue(crucible.heat() > CrucibleBlockEntity.REFINING, "should get hotter than with bellows, got " + crucible.heat());
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(crucible.heat() < CrucibleBlockEntity.MELTING - 100 && get(h, crucible, "progress") == 0, "should cool down without steam");
+            h.setBlock(HATCH.south(), ModBlocks.BOILER.get());
+            set(h, h.getBlockEntity(HATCH.south()), "steam", BoilerBlockEntity.FULL);
         });
-        h.runAfterDelay(20 + CrucibleBlockEntity.TICKS_PER_ALLOY / 2, () -> {
+        h.runAfterDelay(140 + SteamCrucibleBlockEntity.TICKS_WITH_STEAM, () -> {
             h.assertTrue(crucible.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 3, "should be one more, got " + crucible.getItem(CrucibleBlockEntity.OUTPUT));
+            h.assertTrue(crucible.heat() > 1200, "should get hotter than with bellows, got " + crucible.heat());
             h.assertFalse(crucible.isLit(), "should go out");
             h.succeed();
         });
-    }
-
-    /** 15 s an ingot instead of 60, for just as much charcoal. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void steamBlowerSpeedsUpTheBloomery(GameTestHelper h) {
-        BlockPos controller = new BlockPos(4, 2, 1), hatch = controller.offset(-1, 0, 1);
-        BloomeryBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
-            if (part.block() != null) {
-                h.setBlock(pos, part.block().get());
-            }
-        });
-        h.setBlock(controller, ModBlocks.BLOOMERY.get());
-        BloomeryBlockEntity bloomery = h.getBlockEntity(controller);
-        bloomery.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 2));
-        bloomery.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL));
-        blower(h, hatch);
-        h.runAfterDelay(5, () -> bloomery.setLit(true));
-        h.runAfterDelay(30 + BloomeryBlockEntity.TICKS_PER_ORE / 4, () -> {
-            h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 1, "should have made an ingot");
-            h.assertFalse(bloomery.isLit(), "one charcoal is one ingot, also with steam");
-            h.succeed();
-        });
-    }
-
-    private static SteamBlowerBlockEntity blower(GameTestHelper h, BlockPos hatch) {
-        h.setBlock(hatch, ModBlocks.AIR_HATCH.get().defaultBlockState().setValue(AirHatchBlock.FACING, Direction.WEST));
-        h.setBlock(hatch.west(), ModBlocks.STEAM_BLOWER.get().defaultBlockState().setValue(SteamBlowerBlock.FACING, Direction.EAST));
-        h.setBlock(hatch.west(2), ModBlocks.BOILER.get());
-        set(h, h.getBlockEntity(hatch.west(2)), "steam", BoilerBlockEntity.FULL);
-        return h.getBlockEntity(hatch.west());
     }
 
     /** From one source block, which stays; it stops when the boiler is full. */

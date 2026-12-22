@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.content.fluid.FillOnly;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;

@@ -32,8 +32,8 @@ The mod must be fast, free of bugs and uniform.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
 - `content/<stage>/`: gameplay by stage or topic (`stoneage/`, `kinetic/`, `steam/`, `pipe/`, ...), with its GameTests next to it.
 - `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
-  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI.
-- `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
+  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI. Pipes connect to a `FluidHatchBlock`.
+- `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
 - `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts and fluid pipes use it.
 - `kinetic/`: the shared power system. Shafts and the like extend `TransmissionBlock` and come in every `KineticMaterial`; a source

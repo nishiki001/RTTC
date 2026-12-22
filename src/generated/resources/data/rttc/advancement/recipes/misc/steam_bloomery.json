@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:steam_blower"
+        "recipe": "rttc:steam_bloomery"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "rttc:steam_blower"
+      "rttc:steam_bloomery"
     ]
   }
 }

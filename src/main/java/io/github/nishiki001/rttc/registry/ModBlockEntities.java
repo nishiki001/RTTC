@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
@@ -14,7 +17,6 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.PumpBlockEntity;
-import io.github.nishiki001.rttc.content.steam.SteamBlowerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
@@ -82,9 +84,17 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("trip_hammer",
                     () -> BlockEntityType.Builder.of(TripHammerBlockEntity::new, ModBlocks.TRIP_HAMMER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBlowerBlockEntity>> STEAM_BLOWER =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("steam_blower",
-                    () -> BlockEntityType.Builder.of(SteamBlowerBlockEntity::new, ModBlocks.STEAM_BLOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBloomeryBlockEntity>> STEAM_BLOOMERY =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("steam_bloomery",
+                    () -> BlockEntityType.Builder.of(SteamBloomeryBlockEntity::new, ModBlocks.STEAM_BLOOMERY.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamCrucibleBlockEntity>> STEAM_CRUCIBLE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("steam_crucible",
+                    () -> BlockEntityType.Builder.of(SteamCrucibleBlockEntity::new, ModBlocks.STEAM_CRUCIBLE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidHatchBlockEntity>> FLUID_HATCH =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_hatch",
+                    () -> BlockEntityType.Builder.of(FluidHatchBlockEntity::new, ModBlocks.FLUID_HATCH.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
             ModRegistries.BLOCK_ENTITY_TYPES.register("pump",
@@ -115,6 +125,9 @@ public final class ModBlockEntities {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOOMERY.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRUCIBLE.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_BLOOMERY.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_CRUCIBLE.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_HATCH.get(), (hatch, side) -> hatch.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SAW.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILLSTONE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, METAL_CHEST.get(), (chest, side) -> new InvWrapper(chest));

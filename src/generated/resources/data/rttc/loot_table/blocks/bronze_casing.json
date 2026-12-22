@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:steam_blower"
+          "name": "rttc:bronze_casing"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/steam_blower"
+  "random_sequence": "rttc:blocks/bronze_casing"
 }

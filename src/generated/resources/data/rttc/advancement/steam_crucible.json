@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:boiler",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:steam_crucible"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.steam_crucible.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:steam_crucible"
+    },
+    "title": {
+      "translate": "advancements.rttc.steam_crucible.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

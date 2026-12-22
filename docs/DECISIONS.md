@@ -333,3 +333,7 @@
 - 2026-12-23: Fluid pipes hold nothing and have no block entity; pumps, boilers and extractors push through them. The flood fill for shafts moved to
   `network/` and both use it. Machines are served before tanks, or a tank on a steam line would starve the engines. Boilers push only out of the top, so
   that water pipes at the sides never get steam.
+- 2026-12-23: Steam Bloomery and Steam Crucible extend the plain ones and share their screens, with a second small arrow for charcoal and steam. Bloomery: 15 s
+  and half the charcoal an ingot; crucible: 3 bronze in 25 s. The steam blower is gone, they do its job. A `FluidHatchBlock` never ticks: it hands fluids to the
+  controller, which implements `HatchedMultiblock`. It has one fixed place in the shape, so a finished multiblock always has its inlet. One plate a bronze casing,
+  so that the big shapes stay casual.

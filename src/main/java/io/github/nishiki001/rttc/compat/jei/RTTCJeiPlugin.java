@@ -60,8 +60,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get());
-        registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get());
+        registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get(), ModBlocks.STEAM_BLOOMERY.get());
+        registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_CRUCIBLE.get());
         registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
     }

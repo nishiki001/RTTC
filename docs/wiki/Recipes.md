@@ -155,7 +155,11 @@ The [vat](Leather.md) makes leather from rotten flesh.
 
 **[Tanks](Tanks.md)**: their page has the recipes.
 
-**Steam Blower:** Bellows with 4 Bronze Plates around them, one on each side.
+**4 Bronze Casings:** 4 Bronze Plates in a square.
+
+**Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
+
+**Steam Bloomery, Steam Crucible:** the plain Bloomery or Crucible block with 4 Bronze Plates around it, one on each side.
 
 What these machines do is on the page [Steam](Steam.md).
 

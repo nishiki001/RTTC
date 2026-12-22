@@ -58,7 +58,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
-        dropSelf(ModBlocks.STEAM_BLOWER.get());
+        dropSelf(ModBlocks.BRONZE_CASING.get());
+        dropSelf(ModBlocks.FLUID_HATCH.get());
+        add(ModBlocks.STEAM_BLOOMERY.get(), this::createNameableBlockEntityTable);
+        add(ModBlocks.STEAM_CRUCIBLE.get(), this::createNameableBlockEntityTable);
         dropSelf(ModBlocks.PUMP.get());
         ModBlocks.TANKS.values().forEach(b -> add(b.get(), LootTable.lootTable().withPool(applyExplosionCondition(b,
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(b).apply(CopyComponentsFunction

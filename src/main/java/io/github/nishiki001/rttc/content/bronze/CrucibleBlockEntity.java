@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.bronze;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import io.github.nishiki001.rttc.registry.ModMenus;
 import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
@@ -15,25 +17,37 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Makes an {@link AlloyingRecipe}. The fire slowly gets as hot as its bellows allow, and only two of them make metal melt.
- * A steam blower makes it so hot that nothing is lost, and twice as fast. When they stop,
- * for example in a lull, it stays hot for a while; when it has cooled down, the work waits.
+ * When they stop, for example in a lull, it stays hot for a while; when it has cooled down, the work waits.
  */
 public class CrucibleBlockEntity extends HearthBlockEntity {
     public static final int METAL_1 = 0, METAL_2 = 1, FUEL = 2, OUTPUT = 3, SLOTS = 4;
     public static final int TICKS_PER_ALLOY = 800; // 40 s
     /** The bellows must be this fast, in rad/s. */
     public static final int BELLOWS_SPEED = 2;
-    /** In °C. */
-    public static final int COLD = 20, MELTING = 1000, REFINING = 1300, MAX_HEAT = 1400;
+    /** In °C. The thermometer goes up to MAX_HEAT, which takes steam. */
+    public static final int COLD = 20, MELTING = 1000, MAX_HEAT = 1400;
     /** How hot it gets without bellows, with one and with two. */
-    private static final int[] HEAT = {600, 800, 1200};
+    protected static final int[] HEAT = {600, 800, 1200};
     private static final int HEATING = 2, COOLING = 1; // °C a tick
 
     private final RecipeManager.CachedCheck<AlloyingRecipe.Input, AlloyingRecipe> recipes = RecipeManager.createCheck(ModRecipes.ALLOYING.get());
     private int heat = COLD;
 
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.CRUCIBLE.get(), pos, state, 2, TICKS_PER_ALLOY);
+        this(ModBlockEntities.CRUCIBLE.get(), pos, state, TICKS_PER_ALLOY, false);
+    }
+
+    protected CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int ticks, boolean steam) {
+        super(type, pos, state, 2, ticks, steam);
+    }
+
+    protected ItemStack result(AlloyingRecipe recipe) {
+        return recipe.result();
+    }
+
+    /** How hot this tick of fire can make it, in the end. */
+    protected int hottest(int bellows) {
+        return HEAT[Math.min(bellows, HEAT.length - 1)];
     }
 
     private AlloyingRecipe.Input input() {
@@ -46,7 +60,7 @@ public class CrucibleBlockEntity extends HearthBlockEntity {
         if (this.level == null || input.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        return this.recipes.getRecipeFor(input, this.level).map(r -> this.heat >= REFINING ? r.value().refined() : r.value().result()).orElse(ItemStack.EMPTY);
+        return this.recipes.getRecipeFor(input, this.level).map(r -> result(r.value())).orElse(ItemStack.EMPTY);
     }
 
     @Override
@@ -61,13 +75,10 @@ public class CrucibleBlockEntity extends HearthBlockEntity {
     }
 
     @Override
-    protected void tickLit(int bellows, boolean steam) {
-        int target = steam ? MAX_HEAT : HEAT[Math.min(bellows, HEAT.length - 1)];
+    protected void tickLit(int bellows) {
+        int target = hottest(bellows);
         this.heat = this.heat < target ? Math.min(target, this.heat + HEATING) : Math.max(target, this.heat - COOLING);
-        burn(this.heat >= MELTING);
-        if (this.heat >= REFINING && isLit()) {
-            burn(true);
-        }
+        burn(this.heat >= MELTING ? 1 : 0);
         showHeat();
     }
 
@@ -99,7 +110,7 @@ public class CrucibleBlockEntity extends HearthBlockEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-        return new CrucibleMenu(containerId, inventory, this, this.data);
+        return new CrucibleMenu(ModMenus.CRUCIBLE.get(), containerId, inventory, this, this.data);
     }
 
     @Override

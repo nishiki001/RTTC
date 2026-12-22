@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
+import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
+import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
@@ -19,7 +22,6 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
-import io.github.nishiki001.rttc.content.steam.SteamBlowerBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
@@ -100,8 +102,13 @@ public final class ModBlocks {
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));
 
-    public static final DeferredBlock<SteamBlowerBlock> STEAM_BLOWER = ModRegistries.BLOCKS.register("steam_blower",
-            () -> new SteamBlowerBlock(steamMachine().noOcclusion()));
+    /** The walls of steam multiblocks. */
+    public static final DeferredBlock<Block> BRONZE_CASING = ModRegistries.BLOCKS.register("bronze_casing", () -> new Block(steamMachine()));
+    public static final DeferredBlock<FluidHatchBlock> FLUID_HATCH = ModRegistries.BLOCKS.register("fluid_hatch", () -> new FluidHatchBlock(steamMachine()));
+    public static final DeferredBlock<SteamBloomeryBlock> STEAM_BLOOMERY = ModRegistries.BLOCKS.register("steam_bloomery",
+            () -> new SteamBloomeryBlock(steamMachine().lightLevel(s -> s.getValue(SteamBloomeryBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<SteamCrucibleBlock> STEAM_CRUCIBLE = ModRegistries.BLOCKS.register("steam_crucible",
+            () -> new SteamCrucibleBlock(steamMachine().lightLevel(s -> s.getValue(SteamCrucibleBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
     public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 

@@ -25,7 +25,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 3. [x] Steam is a real fluid. **Fluid pipes** hold nothing and never tick: a network of them (flood fill shared with the shafts) hands what is pushed in to
    everything at its ends, evenly. Pumps push, boilers push steam out of their **top**, an extractor fluid pipe empties tanks. Machines that touch a
    boiler still need no pipe. The boiler starts giving at half and stops when empty, so an overloaded one stops everybody.
-4. [ ] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where
+4. [x] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where
    charcoal and steam blend; faster, less charcoal. Crucible: 3 bronze instead of 2, a bit less charcoal. The steam blower goes, they do its job.
 5. [ ] **Large boiler**, 3x3x3 of bronze casing: many engines, less coal for each. A second tier when there is steel.
 Open: steam hammer as a multiblock (the trip hammer is one block now); ores with a 50% chance of a second one (Anton isn't sure; or leave it to

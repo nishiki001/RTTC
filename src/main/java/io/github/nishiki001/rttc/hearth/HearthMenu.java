@@ -59,6 +59,11 @@ public abstract class HearthMenu extends AbstractContainerMenu {
         return this.data.get(HearthBlockEntity.DATA_HEAT);
     }
 
+    /** Whether there is steam to blow into the charcoal. */
+    public boolean steam() {
+        return this.data.get(HearthBlockEntity.DATA_STEAM) != 0;
+    }
+
     public HearthBlockEntity.Problem problem() {
         return HearthBlockEntity.Problem.values()[this.data.get(HearthBlockEntity.DATA_PROBLEM)];
     }
