@@ -127,6 +127,14 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Iron Plate | Iron Plate | Iron Plate |
 | Treated Planks | Iron Shaft | Treated Planks |
 
+**Winch**
+
+| | | |
+|---|---|---|
+| Treated Planks | Iron Shaft | Treated Planks |
+| String | String | String |
+| Treated Planks | Iron Plate | Treated Planks |
+
 **Fan**
 
 | | | |

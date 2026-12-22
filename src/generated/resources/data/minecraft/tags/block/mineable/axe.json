@@ -11,6 +11,7 @@
     "rttc:bellows",
     "rttc:agitated_vat",
     "rttc:conveyor_belt",
-    "rttc:fan"
+    "rttc:fan",
+    "rttc:winch"
   ]
 }

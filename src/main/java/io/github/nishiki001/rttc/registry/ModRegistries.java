@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.RTTC;
 import java.util.List;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -27,6 +28,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RTTC.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RTTC.MODID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, RTTC.MODID);
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, RTTC.MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, RTTC.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
@@ -50,6 +52,7 @@ public final class ModRegistries {
         ModBlocks.init();
         ModItems.init();
         ModBlockEntities.init();
+        ModEntities.init();
         ModMenus.init();
         ModRecipes.init();
         ModAttachments.init();
@@ -66,6 +69,7 @@ public final class ModRegistries {
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);
+        ENTITY_TYPES.register(modBus);
         MENU_TYPES.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);

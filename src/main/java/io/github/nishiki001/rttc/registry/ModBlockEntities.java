@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
+import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
@@ -103,6 +104,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FanBlockEntity>> FAN =
             ModRegistries.BLOCK_ENTITY_TYPES.register("fan", () -> BlockEntityType.Builder.of(FanBlockEntity::new, ModBlocks.FAN.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WinchBlockEntity>> WINCH =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("winch", () -> BlockEntityType.Builder.of(WinchBlockEntity::new, ModBlocks.WINCH.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StampMillBlockEntity>> STAMP_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("stamp_mill", () -> BlockEntityType.Builder.of(StampMillBlockEntity::new, ModBlocks.STAMP_MILL.get()).build(null));

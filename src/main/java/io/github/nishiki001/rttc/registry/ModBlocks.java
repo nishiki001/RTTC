@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.lift.WinchBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
@@ -151,6 +152,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SlabBlock> TREATED_SLAB = ModRegistries.BLOCKS.register("treated_slab", () -> new SlabBlock(treatedWood()));
 
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 

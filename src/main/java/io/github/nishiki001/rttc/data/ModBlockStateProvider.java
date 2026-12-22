@@ -92,6 +92,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
         fan();
+        winch();
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
@@ -473,6 +474,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
         collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
         collar(actuatorBody("mechanical_actuator_item"));
         directional(ModBlocks.ACTUATOR.get(), body);
+    }
+
+    /** A drum of rope in a wooden box; and the cage that hangs on it, which an entity renderer draws. */
+    private void winch() {
+        BlockModelBuilder model = part("winch", "treated_planks").texture("rope", modLoc("block/rope")).texture("iron", mcLoc("block/iron_block"));
+        box(model, "#metal", 0, 12, 0, 16, 16, 16);
+        box(model, "#metal", 0, 0, 0, 2, 12, 16);
+        box(model, "#metal", 14, 0, 0, 16, 12, 16);
+        box(model, "#rope", 2, 3, 4, 14, 11, 12);
+        box(model, "#rope", 7.25F, 0, 7.25F, 8.75F, 3, 8.75F);
+        box(model, "#iron", 2, 5, 0, 14, 7, 2);
+        box(model, "#iron", 2, 5, 14, 14, 7, 16);
+        simpleBlock(ModBlocks.WINCH.get(), model);
+        box(part("lift_rope", "rope"), "#metal", 7.25F, 0, 7.25F, 8.75F, 16, 8.75F);
+        BlockModelBuilder cage = part("lift_cage", "treated_planks").texture("iron", mcLoc("block/iron_block"));
+        box(cage, "#metal", 0.5F, 0, 0.5F, 15.5F, 1, 15.5F);
+        for (float x : new float[] {0.5F, 14}) {
+            for (float z : new float[] {0.5F, 14}) {
+                largeBox(cage, "#metal", x, 1, z, x + 1.5F, 31, z + 1.5F);
+            }
+            largeBox(cage, "#iron", x + 0.25F, 14, 2, x + 1.25F, 15, 14); // rails at two sides
+        }
+        largeBox(cage, "#metal", 0.5F, 31, 0.5F, 15.5F, 32, 15.5F);
     }
 
     private void fan() {

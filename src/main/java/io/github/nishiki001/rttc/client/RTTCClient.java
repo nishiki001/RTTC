@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.client;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModMenus;
@@ -43,6 +44,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
+            e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STAMP_MILL.get(), StampMillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BEAM_ENGINE.get(), BeamEngineRenderer::new);
@@ -95,6 +97,8 @@ public final class RTTCClient {
             e.register(SteamRenderers.HAMMER_HEAD);
             e.register(SteamRenderers.COLLAR);
             e.register(FanRenderer.BLADES);
+            e.register(LiftCageRenderer.CAGE);
+            e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);
             e.register(StampMillRenderer.CAMS);
             e.register(BeamEngineRenderer.BEAM);

@@ -6,7 +6,7 @@
 - [Steam](Steam.md)
 - [Coke and Steel](Coke-and-Steel.md)
 - [Pipes](Pipes.md)
-- [Belts and Fans](Conveyor-Belts.md)
+- [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Tanks](Tanks.md)
 - [Farming](Farming.md)
 - [Leather](Leather.md)

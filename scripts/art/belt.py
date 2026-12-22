@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The conveyor belt: leather with seams that run north, between treated planks. Run creosote.py first. Usage: scripts/art/belt.py <programmer_art.zip>"""
+"""The conveyor belt: leather with seams that run north, between treated planks; and the rope of the winch. Run creosote.py first. Usage: scripts/art/belt.py <programmer_art.zip>"""
 import json
 import sys
 import zipfile
@@ -58,3 +58,10 @@ for name, step, frametime in (("slow", 1, 1), ("medium", 2, 1), ("fast", 4, 1)):
     Path(f"{path}.mcmeta").write_text(json.dumps({"animation": {"frametime": frametime}}) + "\n")
 side().save(OUT / "conveyor_belt_side.png", optimize=True)
 end().save(OUT / "conveyor_belt_end.png", optimize=True)
+
+HEMP = [(92, 70, 38), (130, 102, 58), (166, 134, 82), (196, 164, 108), (218, 190, 138)]
+rope = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        rope.putpixel((x, y), (*shade(HEMP, (0.05, 0.55, 0.95, 0.6)[(x + y) % 4]), 255))
+rope.save(OUT / "rope.png", optimize=True)

@@ -28,3 +28,18 @@ Blows away items, animals, monsters and you. It is made of 4 Treated Planks, 4 I
 - It blows **3 blocks far for every rad/s**: 3 with a water wheel, 6 with a windmill, 12 with a steam engine. Solid blocks stop the air, bars and fences don't.
 - Pointing **up** at 2 rad/s or more it lifts what is above it, and nobody gets hurt coming down into its air. A water wheel is too slow for that.
 - Sneak to resist.
+
+## Lift
+
+A cage on a rope that takes you down into your mine and up again. All it needs is a **Winch**: 4 Treated Planks, 3 String, an Iron Plate and an Iron Shaft
+([recipe](Recipes.md#shafts-and-machines)).
+
+1. Dig a shaft, 1 block wide, straight down. It can be up to 100 blocks deep.
+2. Put the winch over it, with **2 empty blocks** between it and the floor you want to get in from. The cage appears by itself.
+3. Lead a shaft with **400 Nm** to the winch, from a side or from above. It only needs the power while the cage moves.
+
+- **Right-click the cage** to get in. It goes to the other end right away. **Sneak** to get out, also halfway if you want to.
+- It **comes to you** when you wait next to the shaft at the other end and nobody is at the cage.
+- 2 blocks per second for every rad/s: 4 with a windmill, 8 with a steam engine.
+- It has room for two. Without power it hangs still; it never falls.
+- Water, lava or a block in the shaft is the end of the line.

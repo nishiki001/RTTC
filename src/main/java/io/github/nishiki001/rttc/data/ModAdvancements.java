@@ -73,6 +73,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("steel", "coke_oven", ModItems.STEEL_INGOT, has(ModTags.STEEL_INGOTS), "Nerves of Steel", "Build a blast furnace and make steel from iron and coke"),
                 goal("beam_engine", "steel", ModBlocks.BEAM_ENGINE, MultiblockTrigger.finished(ModBlocks.BEAM_ENGINE.get()), "Industrial Revolution", "Build a whole beam engine, as strong as eight steam engines"),
                 task("stamp_mill", "coke_oven", ModBlocks.STAMP_MILL, MultiblockTrigger.finished(ModBlocks.STAMP_MILL.get()), "Stamp of Approval", "Build a whole stamp mill and look how it is doing. It makes 3 crushed ores from 2 raw ones"),
+                task("winch", "coke_oven", ModBlocks.WINCH, placed(ModBlocks.WINCH.get()), "Going Down", "Hang a winch over a mine shaft and ride its cage"),
                 task("conveyor_belt", "coke_oven", ModBlocks.CONVEYOR_BELT, placed(ModBlocks.CONVEYOR_BELT.get()), "Assembly Line", "Lay a conveyor belt and turn it with a shaft"),
                 task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator to pull things out of a chest or tank"),
                 task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));

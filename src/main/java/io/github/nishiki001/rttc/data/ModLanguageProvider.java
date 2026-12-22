@@ -85,6 +85,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("block.rttc.winch", "Winch");
+        add("entity.rttc.lift_cage", "Lift");
+        add("message.rttc.winch.no_room", "The cage needs %s empty blocks under the winch");
+        add("jei.rttc.winch", "Hangs a cage into the shaft below it, up to 100 blocks deep. Right-click the cage to ride to the other end, sneak to get out. It comes when you wait at the other end. Needs 400 Nm while it moves; a faster shaft makes a faster lift.");
         add("jei.rttc.fan", "Blows items, animals, monsters and you away, 3 blocks far for every rad/s of its shaft. Pointing up at 2 rad/s or more it lifts them. Needs 300 Nm. Sneak to resist.");
         add("jei.rttc.conveyor_belt", "Carries items, animals and you. Items go into the chest or machine at its end. Turn one belt with a shaft from the side or below: belts pass the power on, and each needs 10 Nm. A faster shaft makes a faster belt. Sneak to stand still.");
         add("block.rttc.treated_planks", "Treated Planks");
