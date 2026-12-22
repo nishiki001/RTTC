@@ -356,7 +356,7 @@
   "jei.rttc.fan": "Blows items, animals, monsters and you away, 3 blocks far for every rad/s of its shaft. Pointing up at 2 rad/s or more it lifts them. Needs 300 Nm. Sneak to resist.",
   "jei.rttc.flax": "Sometimes drops from grass. Plant the seeds on farmland. Ripe flax gives string.",
   "jei.rttc.fluid_pipe": "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.",
-  "jei.rttc.force_field_projector": "Keeps monsters out of everything within 16 blocks, and stops what they shoot. Explosions outside don't break blocks inside. Monsters with a name may stay. Takes 40 kW with 1000 V all the time; a redstone signal turns it off.",
+  "jei.rttc.force_field_projector": "Keeps monsters out of everything within 16 blocks with shocks, and stops what they shoot. Explosions outside don't break blocks inside. Monsters with a name may stay. Takes 40 kW with 1000 V all the time; a redstone signal turns it off.",
   "jei.rttc.fuel_rod": "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.",
   "jei.rttc.golden_pipe": "Carries items 5 blocks a second.",
   "jei.rttc.harvester": "Hangs over the middle of a 9x9 field, one block above the plants. Cuts what is ripe, plants it again and puts the rest out at its front. Needs 500 Nm; a faster shaft makes it faster.",

@@ -65,7 +65,7 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
-            return index == DATA_PROGRESS ? WorkbenchBlockEntity.this.progress : WorkbenchBlockEntity.this.status.ordinal();
+            return index == DATA_PROGRESS ? WorkbenchBlockEntity.this.progress : (problem() != null ? Status.BLOCKED : WorkbenchBlockEntity.this.status).ordinal();
         }
 
         @Override
@@ -88,9 +88,6 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
 
     @Override
     protected void work(ServerLevel level) {
-        if (this.changed) {
-            look(level);
-        }
         if (!this.ready) {
             this.progress = 0;
             this.status = this.preview.isEmpty() ? Status.NO_RECIPE : Status.MISSING;
@@ -103,13 +100,14 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
         if (this.progress >= WORK) {
             this.progress = 0;
             craft(level);
-            if (problem() != null) {
-                this.status = Status.BLOCKED;
-            }
         }
     }
 
-    private void look(ServerLevel level) {
+    @Override
+    protected void look(ServerLevel level) {
+        if (!this.changed) {
+            return;
+        }
         this.changed = false;
         CraftingInput pattern = CraftingInput.of(PatternGrid.WIDTH, PatternGrid.WIDTH, this.grid.memory.getItems());
         this.preview.setItem(0, this.recipes.getRecipeFor(pattern, level).map(r -> r.value().assemble(pattern, level.registryAccess())).orElse(ItemStack.EMPTY));
@@ -157,6 +155,7 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        this.changed = true; // the recipes may be others since a reload
         return new WorkbenchMenu(id, inventory, this.grid, this.preview, this.data);
     }
 

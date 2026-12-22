@@ -78,7 +78,7 @@ public final class WorkbenchTests {
     public static void workbenchKeepsTools(GameTestHelper h) {
         h.setBlock(CHEST, Blocks.CHEST);
         WorkbenchBlockEntity workbench = workbench(h);
-        ItemStack hammer = new ItemStack(ModItems.HAMMER.get());
+        ItemStack hammer = new ItemStack(ModItems.HAMMER.get()), fresh = hammer.copy();
         hammer.setDamageValue(hammer.getMaxDamage() - 2);
         workbench.grid.setItem(3, hammer);
         workbench.grid.setItem(4, new ItemStack(Items.IRON_INGOT, 3));
@@ -88,6 +88,7 @@ public final class WorkbenchTests {
         h.runAfterDelay(120, () -> {
             h.assertTrue(chest.countItem(ModItems.IRON_PLATE.get()) == 2, "should make plates until the hammer breaks, made " + chest.countItem(ModItems.IRON_PLATE.get()));
             h.assertTrue(workbench.grid.getItem(3).isEmpty() && workbench.grid.getItem(4).getCount() == 1, "the hammer should be used up");
+            h.assertTrue(workbench.grid.insertItem(0, fresh, false).isEmpty() && workbench.grid.getItem(3).is(ModItems.HAMMER.get()), "a new one should take its place");
             for (int i = 0; i < PatternGrid.SIZE; i++) {
                 workbench.grid.setItem(i, ItemStack.EMPTY);
                 workbench.grid.forget(i);
@@ -115,13 +116,17 @@ public final class WorkbenchTests {
         turn(h);
         h.runAfterDelay(100, () -> {
             h.assertTrue(workbench.problem() != null && workbench.demand() == 0 && workbench.grid.getItem(0).getCount() == 2, "should wait after the first");
+            workbench.grid.setItem(0, new ItemStack(Items.GOLD_BLOCK, 2));
+            h.runAfterDelay(2, () -> h.assertTrue(workbench.preview.getItem(0).is(Items.GOLD_INGOT), "should show the new recipe even while it waits"));
+        });
+        h.runAfterDelay(105, () -> {
             var registries = h.getLevel().registryAccess();
             WorkbenchBlockEntity loaded = new WorkbenchBlockEntity(workbench.getBlockPos(), workbench.getBlockState());
             loaded.loadWithComponents(workbench.saveWithoutMetadata(registries), registries);
-            h.assertTrue(loaded.problem() != null && loaded.grid.getItem(0).getCount() == 2 && loaded.grid.remembers(new ItemStack(Items.IRON_BLOCK)), "should be the same after loading");
+            h.assertTrue(loaded.problem() != null && loaded.grid.getItem(0).getCount() == 2 && loaded.grid.remembers(new ItemStack(Items.GOLD_BLOCK)), "should be the same after loading");
             h.setBlock(AT, Blocks.AIR);
             h.assertItemEntityCountIs(Items.IRON_INGOT, AT, 2, 9);
-            h.assertItemEntityCountIs(Items.IRON_BLOCK, AT, 2, 2);
+            h.assertItemEntityCountIs(Items.GOLD_BLOCK, AT, 2, 2);
             h.succeed();
         });
     }

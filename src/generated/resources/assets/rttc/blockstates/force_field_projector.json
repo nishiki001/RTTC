@@ -1,9 +1,15 @@
 {
   "variants": {
-    "lit=false": {
+    "lit=false,powered=false": {
       "model": "rttc:block/force_field_projector"
     },
-    "lit=true": {
+    "lit=false,powered=true": {
+      "model": "rttc:block/force_field_projector"
+    },
+    "lit=true,powered=false": {
+      "model": "rttc:block/force_field_projector_on"
+    },
+    "lit=true,powered=true": {
       "model": "rttc:block/force_field_projector_on"
     }
   }

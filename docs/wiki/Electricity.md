@@ -88,16 +88,16 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 
 - A jump takes **50 kJ, and 5 kJ more for every 100 blocks**, but never more than 500 kJ. To another dimension it is always 500 kJ. Only the one you leave from pays.
 - It takes 1000 V and charges with up to 50 kW, so the longest jump needs 10 seconds. It is lit when it has enough. Right-click it to see where it leads.
-- Everything that stands or lies on it goes along for the same price. With a redstone signal it also sends animals and items without you.
-- Step off before you want to go back. The other one needs two free blocks above it.
+- Every player, animal and item on it goes along for the same price. With a redstone signal it also sends animals and items without you.
+- Get off your horse or out of the boat first. Step off before you want to go back. The other one needs two free blocks above it.
 
 ### Force Field Projector
 
-**Keeps monsters out of everything within 16 blocks**, in a ball around it. Those that are inside get thrown out, no new ones appear, and arrows and fireballs from monsters vanish.
+**Keeps monsters out of everything within 16 blocks**, in a ball around it. Those that are inside get thrown out, and a shock every second until they are. No new ones appear, and what monsters shoot in soon vanishes.
 
 - **Explosions outside don't break blocks inside.** Against one inside, a creeper at your feet or your own reactor, it doesn't help.
 - It takes **40 kW with 1000 V** all the time. A redstone signal turns it off.
-- Monsters with a name tag may stay, and bosses don't care.
+- Monsters with a name tag may stay, and bosses don't care. Zombie villagers are monsters too: name one that you want to cure.
 
 ## Building it
 

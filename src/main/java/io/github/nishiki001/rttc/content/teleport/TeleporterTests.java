@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -43,8 +44,11 @@ public final class TeleporterTests {
         from.energy.set(200_000);
         to.energy.set(200_000);
         h.runAfterDelay(10, () -> {
+            h.setBlock(A.south(), Blocks.STONE);
+            var leaning = h.spawnWithNoFreeWill(EntityType.PIG, new Vec3(A.getX() + 0.5, A.getY() + 1, A.getZ() + 1.2));
             var pig = h.spawnWithNoFreeWill(EntityType.PIG, A.above());
             h.runAfterDelay(60, () -> {
+                h.assertTrue(leaning.blockPosition().equals(h.absolutePos(A.south().above())), "who stands next to it should stay");
                 h.assertTrue(pig.blockPosition().equals(h.absolutePos(B.above())), "the pig should stand on the other one, is at " + h.relativePos(pig.blockPosition()));
                 int cost = TeleporterBlockEntity.cost(to.target(), from.target());
                 h.assertTrue(from.energy.energy() == 200_000 - cost && to.energy.energy() == 200_000, "only the first one should pay, and once");

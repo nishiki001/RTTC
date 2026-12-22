@@ -43,11 +43,22 @@ public class PatternGrid extends SimpleContainer implements IItemHandler {
     }
 
     boolean remembers(ItemStack stack) {
-        return this.memory.hasAnyMatching(s -> ItemStack.isSameItemSameComponents(s, stack));
+        return this.memory.hasAnyMatching(s -> isSame(s, stack));
     }
 
     private boolean belongs(int slot, ItemStack stack) {
-        return ItemStack.isSameItemSameComponents(stack, this.memory.getItem(slot));
+        return isSame(stack, this.memory.getItem(slot));
+    }
+
+    /** One tool is as good as another, however much it has been used. */
+    private static boolean isSame(ItemStack a, ItemStack b) {
+        return ItemStack.isSameItemSameComponents(a, b) || ItemStack.isSameItem(a, b) && a.isDamageableItem() && ItemStack.isSameItemSameComponents(unused(a), unused(b));
+    }
+
+    private static ItemStack unused(ItemStack stack) {
+        ItemStack unused = stack.copy();
+        unused.setDamageValue(0);
+        return unused;
     }
 
     /** Spreads it evenly over the places where it belongs. Returns what has no room; the given stack stays as it is. */

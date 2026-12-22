@@ -34,6 +34,9 @@ public abstract class GathererBlockEntity extends BlockEntity implements Kinetic
         return getBlockState().getValue(FacingMachineBlock.FACING);
     }
 
+    /** Every tick, also while it waits. */
+    protected void look(ServerLevel level) {}
+
     /** Only while there is room for more. */
     protected abstract void work(ServerLevel level);
 
@@ -51,6 +54,7 @@ public abstract class GathererBlockEntity extends BlockEntity implements Kinetic
     public final void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         this.lastTick = level.getGameTime();
+        look(level);
         if (this.output.isEmpty()) {
             work(level);
         } else {

@@ -88,7 +88,7 @@ public class TeleporterBlockEntity extends ElectricBlockEntity {
             this.countdown = 0;
             return;
         }
-        List<Entity> there = level.getEntitiesOfClass(Entity.class, new AABB(this.worldPosition.above()), TeleporterBlockEntity::canGo);
+        List<Entity> there = level.getEntitiesOfClass(Entity.class, new AABB(this.worldPosition.above()), this::canGo);
         if (there.isEmpty()) {
             this.ready = true;
             this.countdown = 0;
@@ -105,9 +105,9 @@ public class TeleporterBlockEntity extends ElectricBlockEntity {
         }
     }
 
-    /** Minecarts belong to trains, and riders to what they ride. */
-    private static boolean canGo(Entity entity) {
-        return entity.isAlive() && !entity.isSpectator() && !entity.isPassenger() && !entity.isVehicle() && (entity instanceof LivingEntity || entity instanceof ItemEntity);
+    /** Not who only leans over from next to it. Minecarts belong to trains, and riders to what they ride. */
+    private boolean canGo(Entity entity) {
+        return entity.blockPosition().equals(this.worldPosition.above()) && entity.isAlive() && !entity.isSpectator() && !entity.isPassenger() && !entity.isVehicle() && (entity instanceof LivingEntity || entity instanceof ItemEntity);
     }
 
     private void jump(ServerLevel level, List<Entity> there) {
@@ -115,7 +115,8 @@ public class TeleporterBlockEntity extends ElectricBlockEntity {
         ServerLevel other = level.getServer().getLevel(this.target.dimension());
         BlockPos to = this.target.pos();
         // loads the place, as a portal does
-        if (other == null || !(other.getBlockEntity(to) instanceof TeleporterBlockEntity receiver)) {
+        if (other == null || !(other.getBlockEntity(to) instanceof TeleporterBlockEntity receiver) || !here().equals(receiver.target)) { // or it has been replaced since
+            setTarget(null);
             tell(there, "message.rttc.teleporter.gone");
             return;
         }

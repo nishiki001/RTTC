@@ -193,7 +193,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.projector.on", "The force field is up");
         add("message.rttc.projector.off", "Turned off by redstone");
         add("message.rttc.projector.no_power", "Not enough electricity: it needs 40 kW with 1000 V");
-        add("jei.rttc.force_field_projector", "Keeps monsters out of everything within 16 blocks, and stops what they shoot. Explosions outside don't break blocks inside. Monsters with a name may stay. Takes 40 kW with 1000 V all the time; a redstone signal turns it off.");
+        add("jei.rttc.force_field_projector", "Keeps monsters out of everything within 16 blocks with shocks, and stops what they shoot. Explosions outside don't break blocks inside. Monsters with a name may stay. Takes 40 kW with 1000 V all the time; a redstone signal turns it off.");
         add("block.rttc.electric_motor", "Electric Motor");
         add("block.rttc.quarry", "Quarry");
         add("block.rttc.landmark", "Landmark");

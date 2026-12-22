@@ -42,24 +42,25 @@ public class ProjectorBlockEntity extends ElectricBlockEntity {
     @Override
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
-        boolean lit = getBlockState().getValue(ProjectorBlock.LIT), wanted = !level.hasNeighborSignal(this.worldPosition);
+        boolean lit = getBlockState().getValue(ProjectorBlock.LIT), wanted = !getBlockState().getValue(ProjectorBlock.POWERED);
         this.energy.setOpen(wanted);
         boolean on = wanted && this.energy.energy() >= (lit ? PER_TICK : this.energy.capacity / 2); // or it would flicker
         if (on != lit) {
+            ForceFields.set(level, this.worldPosition, on);
             level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(ProjectorBlock.LIT, on));
             level.playSound(null, this.worldPosition, on ? SoundEvents.BEACON_ACTIVATE : SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1, 1.2F);
         }
-        ForceFields.set(level, this.worldPosition, on);
         if (on) {
             this.energy.use(PER_TICK);
             level.blockEntityChanged(this.worldPosition);
-            if (level.getGameTime() % LOOK_INTERVAL == 0) {
-                throwOut(level);
+            long time = level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
+            if (time % LOOK_INTERVAL == 0) {
+                throwOut(level, time % HURT_INTERVAL == 0);
             }
         }
     }
 
-    private void throwOut(ServerLevel level) {
+    private void throwOut(ServerLevel level, boolean hurt) {
         Vec3 middle = Vec3.atCenterOf(this.worldPosition);
         for (Entity entity : level.getEntitiesOfClass(Entity.class, new AABB(this.worldPosition).inflate(ForceFields.RADIUS), e -> isUnwanted(e) && ForceFields.covers(this.worldPosition, e.position()))) {
             if (entity instanceof Projectile) {
@@ -71,7 +72,7 @@ public class ProjectorBlockEntity extends ElectricBlockEntity {
             out = out.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : out.normalize();
             entity.setDeltaMovement(out.x * PUSH, Math.max(entity.getDeltaMovement().y, 0.1), out.z * PUSH);
             entity.hurtMarked = true;
-            if (level.getGameTime() % HURT_INTERVAL == 0) { // for those behind a wall
+            if (hurt) { // for those behind a wall
                 entity.hurt(level.damageSources().source(CableBlock.SHOCK), DAMAGE);
             }
         }
@@ -84,6 +85,14 @@ public class ProjectorBlockEntity extends ElectricBlockEntity {
     }
 
     @Override
+    public void onLoad() {
+        super.onLoad();
+        if (this.level instanceof ServerLevel && getBlockState().getValue(ProjectorBlock.LIT)) {
+            ForceFields.set(this.level, this.worldPosition, true);
+        }
+    }
+
+    @Override
     public void setRemoved() { // also when the chunk unloads
         if (this.level instanceof ServerLevel) {
             ForceFields.set(this.level, this.worldPosition, false);
@@ -92,7 +101,7 @@ public class ProjectorBlockEntity extends ElectricBlockEntity {
     }
 
     Component describe() {
-        return Component.translatable("message.rttc.projector." + (getBlockState().getValue(ProjectorBlock.LIT) ? "on" : this.level.hasNeighborSignal(this.worldPosition) ? "off" : "no_power"));
+        return Component.translatable("message.rttc.projector." + (getBlockState().getValue(ProjectorBlock.LIT) ? "on" : getBlockState().getValue(ProjectorBlock.POWERED) ? "off" : "no_power"));
     }
 
     void clientTick() {
