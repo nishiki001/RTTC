@@ -280,3 +280,9 @@
   Windmills find each other through a set on the level that they add themselves to, so nothing scans for them.
 - 2026-12-22: Tin ore generates in every overworld biome, normal and Classic, through one NeoForge biome modifier; 10 veins of 8 per chunk against
   copper's 16 of 10. It smelts in a furnace like copper; only iron needs the bloomery.
+- 2026-12-22: Rotation speed, so that windmills are a step up from water wheels (Anton). A source has a fixed speed: water wheel 1 rad/s, windmill 2.
+  - Machines work as fast as they turn at the same Nm. Bellows only care if the fire asks for a speed (the crucible will want 2).
+  - Sources of different speeds jam. Running at the slowest one's speed would be a trap: adding a wheel for more power would halve it (Gemini).
+  - No gear ratios, or cheap wheels would become fast ones. Materials keep one limit (Nm); top speeds may come with bronze and steam.
+  - Gemini preferred no speed at all and weaker or dearer water wheels. That only makes wheels worse and gives windmills no job of their own.
+  - A windmill takes siding, which only the saw makes (Anton).

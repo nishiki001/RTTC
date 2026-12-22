@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** A source that looks at its surroundings now and then, and is drawn turning. */
 public abstract class RotorBlockEntity extends BlockEntity implements KineticMachine {
     private static final int UPDATE_INTERVAL = 10;
-    private static final float DEGREES_PER_TICK = 3;
+    private static final float DEGREES_PER_TICK = 3; // at 1 rad/s
     private static final float CATCH_UP = 1.5F;
 
     private final int checkInterval;
@@ -47,7 +47,7 @@ public abstract class RotorBlockEntity extends BlockEntity implements KineticMac
         this.lastAngle = this.angle;
         BlockState state = getBlockState();
         if (state.getValue(KineticPart.TURNING)) {
-            float step = state.getValue(KineticPart.REVERSED) ? -DEGREES_PER_TICK : DEGREES_PER_TICK;
+            float step = (state.getValue(KineticPart.REVERSED) ? -DEGREES_PER_TICK : DEGREES_PER_TICK) * speed();
             float clock = this.level.getGameTime() % (long) (360 / DEGREES_PER_TICK) * step;
             float behind = Mth.positiveModulo(clock - this.angle - step + this.symmetry / 2, this.symmetry) - this.symmetry / 2;
             this.angle += step + Mth.clamp(behind, -CATCH_UP, CATCH_UP);

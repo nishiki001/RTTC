@@ -18,6 +18,11 @@ public interface KineticMachine {
         return 0;
     }
 
+    /** How fast a source turns, in rad/s; never changes. Sources of different speeds can't push the same shafts. */
+    default int speed() {
+        return 1;
+    }
+
     /** Power needed right now, in Nm. If all machines together need more than there is, everything stops. */
     default int demand() {
         return 0;

@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "P": {
-      "tag": "minecraft:planks"
+      "item": "rttc:siding"
     },
     "S": {
       "item": "rttc:wooden_shaft"

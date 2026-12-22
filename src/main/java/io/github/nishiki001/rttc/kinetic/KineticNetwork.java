@@ -40,8 +40,8 @@ public final class KineticNetwork {
     boolean valid = true;
 
     private long updated = Long.MIN_VALUE;
-    private int supply, demand;
-    private boolean stuck, turning, reversedX, reversedZ;
+    private int supply, demand, speed;
+    private boolean stuck, mismatched, turning, reversedX, reversedZ;
     private boolean shown; // whether the blocks have been told how they turn
     private long nextEdgeCheck;
     @Nullable
@@ -105,6 +105,11 @@ public final class KineticNetwork {
         return this.turning;
     }
 
+    /** In rad/s: machines do this many ticks of work per tick. 0 while nothing turns. */
+    public int speed() {
+        return isTurning() ? this.speed : 0;
+    }
+
     /** Whether the machines need more power than there is, so that nothing turns. */
     public boolean isStalled() {
         return this.supply > 0 && this.demand > this.supply;
@@ -126,6 +131,11 @@ public final class KineticNetwork {
     /** Whether there is power, but all of it cancels out. */
     public boolean isStuck() {
         return this.stuck;
+    }
+
+    /** Whether sources of different speeds push it, so that nothing turns. */
+    public boolean isMismatched() {
+        return this.mismatched;
     }
 
     public boolean isTooLong() {
@@ -150,8 +160,8 @@ public final class KineticNetwork {
                 return;
             }
         }
-        int made = 0, alongX = 0, alongZ = 0, needed = 0;
-        boolean pushed = false;
+        int made = 0, alongX = 0, alongZ = 0, needed = 0, speed = 0;
+        boolean pushed = false, mismatched = false;
         for (BlockPos pos : this.machines) {
             LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
             if (chunk == null) { // on its way out, before the unload event
@@ -161,7 +171,11 @@ public final class KineticNetwork {
             if (chunk.getBlockEntity(pos) instanceof KineticMachine machine) {
                 int power = machine.supply();
                 int direction = power == 0 ? 0 : machine.direction();
-                pushed |= power > 0;
+                if (power > 0) {
+                    pushed = true;
+                    mismatched |= speed != 0 && speed != machine.speed();
+                    speed = machine.speed();
+                }
                 if (direction == 0) {
                     made += power;
                 } else if (chunk.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X) {
@@ -173,9 +187,11 @@ public final class KineticNetwork {
             }
         }
         made += Math.abs(alongX) + Math.abs(alongZ);
-        this.supply = this.tooLong ? 0 : made;
+        this.supply = this.tooLong || mismatched ? 0 : made;
         this.demand = needed;
         this.stuck = pushed && made == 0;
+        this.mismatched = mismatched;
+        this.speed = speed;
         show(this.supply > 0 && !isStalled(), alongX < 0, alongZ < 0);
         strain(now);
     }

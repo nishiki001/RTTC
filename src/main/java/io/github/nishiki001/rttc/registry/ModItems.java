@@ -49,6 +49,7 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     /** Milled wheat; bakes into bread. */
+    public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
     public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");
     /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */
     public static final List<DeferredItem<BlockItem>> KINETIC = kinetic();

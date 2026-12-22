@@ -23,6 +23,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
+        basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
         basicItem(ModItems.IRON_PLATE.get());
         basicItem(ModItems.RAW_TIN.get());

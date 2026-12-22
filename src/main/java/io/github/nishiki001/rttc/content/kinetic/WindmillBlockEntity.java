@@ -18,6 +18,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
 
 /** Looks now and then at the place its sails sweep and the air in front and behind, and asks {@link Wind} what that is worth. */
 public class WindmillBlockEntity extends RotorBlockEntity {
+    /** Twice a water wheel's, which is what makes it worth the trouble. */
+    public static final int SPEED = 2;
     private static final int CHECK_INTERVAL = 100;
     static final int RADIUS = 4;
     /** Also counts the corners the sails brush past. */
@@ -48,6 +50,11 @@ public class WindmillBlockEntity extends RotorBlockEntity {
     @Override
     public int supply() {
         return this.power;
+    }
+
+    @Override
+    public int speed() {
+        return SPEED;
     }
 
     @Nullable

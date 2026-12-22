@@ -74,7 +74,7 @@ Any planks work. For iron parts, use iron ingots instead of planks and iron shaf
 | 1 Gearbox | 4 Planks in the corners, 4 Shafts on the sides, middle empty |
 | 1 Clutch | Shaft, Planks, Shaft in a row, with Redstone Dust above the Planks |
 | 1 Water Wheel | 8 Planks around a Wooden Shaft |
-| 1 Windmill | Wooden Shaft in the middle, 4 Planks on the sides, 4 Wool of any colour in the corners |
+| 1 Windmill | Wooden Shaft in the middle, 4 Wooden Siding on the sides, 4 Wool of any colour in the corners |
 | 1 Millstone | 8 Stone (smelted cobblestone) around a Wooden Shaft |
 | 1 Bread | 1 Flour, in a furnace or smoker |
 | 1 Tin Ingot | 1 Raw Tin or Tin Ore, in a furnace or blast furnace |
@@ -87,7 +87,7 @@ Any planks work. For iron parts, use iron ingots instead of planks and iron shaf
 | Iron Ingot | Iron Ingot | Iron Ingot |
 | Planks | Wooden Shaft | Planks |
 
-The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, and a block of bamboo into 3.
+The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, a block of bamboo into 3, and a wooden slab into 2 **Wooden Siding**.
 
 What the millstone grinds is listed under [Water Power](Water-Power.md#millstone).
 

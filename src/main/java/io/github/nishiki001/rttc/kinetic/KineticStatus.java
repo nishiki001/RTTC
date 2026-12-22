@@ -39,6 +39,9 @@ public final class KineticStatus {
         if (network.isTooLong()) {
             return Component.translatable("message.rttc.kinetic.too_long", KineticNetwork.MAX_PARTS);
         }
+        if (network.isMismatched()) {
+            return Component.translatable("message.rttc.kinetic.mismatched");
+        }
         if (network.isStuck()) {
             return Component.translatable("message.rttc.kinetic.stuck");
         }
@@ -54,6 +57,6 @@ public final class KineticStatus {
         if (network.supply() == 0) {
             return Component.translatable("message.rttc.kinetic.still");
         }
-        return Component.translatable("message.rttc.kinetic.running", network.demand(), network.supply());
+        return Component.translatable("message.rttc.kinetic.running", network.demand(), network.supply(), network.speed());
     }
 }

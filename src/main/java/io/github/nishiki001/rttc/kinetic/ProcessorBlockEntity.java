@@ -53,7 +53,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     @Nullable
     private BlockCapabilityCache<IItemHandler, Direction> front;
 
-    /** power in Nm; ticks for one item. */
+    /** power in Nm; ticks for one item at 1 rad/s. */
     protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, SoundEvent sound) {
         super(type, pos, state);
         this.recipes = RecipeManager.createCheck(recipes);
@@ -84,8 +84,9 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
             return;
         }
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
-        if (network != null && network.isTurning()) {
-            this.progress++;
+        int speed = network == null ? 0 : network.speed();
+        if (speed > 0) {
+            this.progress += speed;
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             if (this.progress >= this.ticks) {
                 finish((ServerLevel) this.level);

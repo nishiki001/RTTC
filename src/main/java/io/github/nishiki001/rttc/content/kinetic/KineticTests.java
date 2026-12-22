@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
@@ -709,27 +710,46 @@ public final class KineticTests {
             h.setBlock(near, Blocks.AIR);
             makes(h, mill, 1, 1);
 
-            // it goes along with a water wheel, whichever way that turns
-            BlockPos shaft = hub.east(), wheel = hub.east(2);
+            // it is too fast to share shafts with a water wheel
+            BlockPos shaft = hub.east(), end = hub.east(2);
             h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
-            h.setBlock(wheel, ModBlocks.WATER_WHEEL.get());
+            h.setBlock(end, ModBlocks.WATER_WHEEL.get());
             var registries = h.getLevel().registryAccess();
             CompoundTag pushed = new CompoundTag();
             pushed.putBoolean("running", true);
-            pushed.putBoolean("backwards", true);
-            h.getBlockEntity(wheel).loadWithComponents(pushed, registries);
-            KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
-            network.update();
-            h.assertTrue(network.supply() == mill.supply() + WaterWheelBlockEntity.POWER, "should add up, got " + network.supply());
-            for (BlockPos part : List.of(hub, shaft, wheel)) {
-                h.assertBlockProperty(part, KineticPart.TURNING, true);
+            h.getBlockEntity(end).loadWithComponents(pushed, registries);
+            status(h, hub, "message.rttc.kinetic.mismatched");
+            status(h, shaft, "message.rttc.kinetic.mismatched");
+            for (BlockPos part : List.of(hub, shaft, end)) {
+                h.assertBlockProperty(part, KineticPart.TURNING, false);
             }
-            h.assertBlockProperty(hub, KineticPart.REVERSED, true);
+            h.setBlock(end, ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get()); // the wheel is gone, so it turns again
+            KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
+            h.assertTrue(network.speed() == WindmillBlockEntity.SPEED && network.supply() == mill.supply(), "should turn at 2 rad/s, got " + network.speed());
+            h.setBlock(end, Blocks.AIR);
+
             WindmillBlockEntity loaded = new WindmillBlockEntity(mill.getBlockPos(), mill.getBlockState());
             loaded.loadWithComponents(mill.saveWithoutMetadata(registries), registries);
             h.assertTrue(loaded.supply() == mill.supply(), "should still have its power after loading");
-            h.setBlock(wheel, Blocks.AIR);
             h.setBlock(shaft, Blocks.AIR);
+            h.setBlock(hub, Blocks.AIR);
+            h.succeed();
+        });
+    }
+
+    /** What a water wheel takes the whole time for, a windmill does in half of it. */
+    @GameTest(template = EMPTY)
+    public static void windmillWorksTwiceAsFast(GameTestHelper h) {
+        BlockPos hub = new BlockPos(4, Wind.BEST_HEIGHT - h.absolutePos(BlockPos.ZERO).getY(), 4), saw = hub.east();
+        WindmillBlockEntity mill = windmill(h, hub, Direction.Axis.X);
+        h.setBlock(saw, ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.EAST));
+        h.assertTrue(mill.check(h.getLevel()), "everything around should be loaded");
+        SawBlockEntity be = h.getBlockEntity(saw);
+        be.insert(new ItemStack(Items.OAK_SLAB, 4));
+        h.runAfterDelay(SawBlockEntity.TICKS / 2 - 5, () -> h.assertTrue(be.getItem(ProcessorBlockEntity.INPUT).getCount() == 4, "too fast"));
+        h.runAfterDelay(SawBlockEntity.TICKS / 2 + 5, () -> {
+            h.assertTrue(be.getItem(ProcessorBlockEntity.INPUT).getCount() == 3, "one slab should be done, left " + be.getItem(ProcessorBlockEntity.INPUT));
+            h.setBlock(saw, Blocks.AIR);
             h.setBlock(hub, Blocks.AIR);
             h.succeed();
         });
@@ -808,6 +828,12 @@ public final class KineticTests {
 
     private static void turning(GameTestHelper h, int x, boolean turning) {
         h.assertBlockProperty(at(x), KineticPart.TURNING, turning);
+    }
+
+    /** What right-clicking it says. */
+    private static void status(GameTestHelper h, BlockPos pos, String key) {
+        String found = ((TranslatableContents) KineticStatus.describe(h.getLevel(), h.absolutePos(pos)).getContents()).getKey();
+        h.assertTrue(found.equals(key), "status should be " + key + ", is " + found);
     }
 
     private static void problem(GameTestHelper h, BlockPos pos, String key) {

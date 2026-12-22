@@ -1,6 +1,7 @@
 # Water Power
 
-Shafts carry power from a water wheel to machines. Power is measured in **Nm**. It has nothing to do with real newton metres.
+Shafts carry power from a water wheel to machines. Power is measured in **Nm**, and how fast it
+turns in **rad/s**. Neither has much to do with real physics.
 
 ## Your first saw
 
@@ -24,8 +25,8 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 | Shaft | Carries power in a straight line. Can stand in water |
 | Gearbox | Connects all 6 sides: corners, splits and crossings |
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
-| Water Wheel | Makes 200 Nm |
-| Windmill | Makes up to 600 Nm in clear weather, see [Wind Power](Wind-Power.md) |
+| Water Wheel | Makes 200 Nm at 1 rad/s |
+| Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
@@ -45,6 +46,14 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
   wood, five are not.
 - Right-click any part with an empty hand to see how much power is made and used.
 - Up to 512 parts can be connected.
+
+## Speed
+
+- A water wheel turns at **1 rad/s**, a [windmill](Wind-Power.md) at **2 rad/s**. That never changes, and there are no gears.
+- Saws and millstones work as fast as they turn: at 2 rad/s they are **twice as fast**, for the same Nm. The times in this wiki and in
+  JEI are for 1 rad/s.
+- Water wheels and windmills **can't share shafts**: they jam each other and nothing turns. Give each its own line, or part them with an
+  open clutch.
 
 ## Bellows
 

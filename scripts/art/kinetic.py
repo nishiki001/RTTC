@@ -197,3 +197,16 @@ for y in range(16):
         r, g, b, a = flour.getpixel((x, y))
         flour.putpixel((x, y), (round(r * 0.97), round(g * 0.91), round(b * 0.76), a))
 flour.save(OUT.parent / "item" / "flour.png")
+
+# siding: three thin boards, each lapping over the one below
+planks = vanilla("oak_planks").convert("RGBA")
+siding = Image.new("RGBA", (16, 16))
+for board in range(3):
+    top = 2 + 4 * board
+    for y in range(4):
+        for x in range(1, 15):
+            edge = x in (1, 14) or y == 3
+            r, g, b, _ = planks.getpixel((x, 4 * board + min(y, 2)))
+            light = 0.55 if edge else 1.12 if y == 0 else 1
+            siding.putpixel((x, top + y), (*(min(255, round(c * light)) for c in (r, g, b)), 255))
+siding.save(OUT.parent / "item" / "siding.png")

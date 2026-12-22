@@ -38,10 +38,12 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
         }
     }
 
+    private static final int WIDTH = 130;
+
     private final Machine<R> machine;
 
     private ProcessingCategory(IGuiHelper gui, Machine<R> machine) {
-        super(machine.type(), machine.block.get().getName(), gui.createDrawableItemLike(machine.block.get()), 100, 40);
+        super(machine.type(), machine.block.get().getName(), gui.createDrawableItemLike(machine.block.get()), WIDTH, 40);
         this.machine = machine;
     }
 
@@ -52,15 +54,15 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addInputSlot(8, 5).setStandardSlotBackground().addIngredients(recipe.value().getIngredients().getFirst());
-        builder.addOutputSlot(74, 5).setOutputSlotBackground()
+        builder.addInputSlot(23, 5).setStandardSlotBackground().addIngredients(recipe.value().getIngredients().getFirst());
+        builder.addOutputSlot(89, 5).setOutputSlotBackground()
                 .addItemStack(recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()));
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(36, 5);
-        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20, this.machine.power), 100, 10)
+        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(51, 5);
+        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20, this.machine.power), WIDTH, 10)
                 .setPosition(0, 30).setColor(0xFF808080);
     }
 }

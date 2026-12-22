@@ -112,8 +112,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WINDMILL.get())
                 .pattern("WPW").pattern("PSP").pattern("WPW")
-                .define('W', ItemTags.WOOL).define('P', ItemTags.PLANKS).define('S', woodenShaft)
-                .unlockedBy("has_shaft", has(woodenShaft))
+                .define('W', ItemTags.WOOL).define('P', ModItems.SIDING.get()).define('S', woodenShaft)
+                .unlockedBy("has_siding", has(ModItems.SIDING.get()))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BELLOWS.get())
                 .pattern("PPP").pattern("LLL").pattern("PSP")
@@ -150,6 +150,7 @@ public class ModRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 100)
                 .unlockedBy("has_flour", has(ModItems.FLOUR.get())).save(output, RTTC.id("bread_from_smoking_flour"));
 
+        sawing(output, ItemTags.WOODEN_SLABS, ModItems.SIDING.get(), 2);
         sawing(output, ItemTags.OAK_LOGS, Items.OAK_PLANKS, 6);
         sawing(output, ItemTags.SPRUCE_LOGS, Items.SPRUCE_PLANKS, 6);
         sawing(output, ItemTags.BIRCH_LOGS, Items.BIRCH_PLANKS, 6);
@@ -165,10 +166,10 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     /** By hand it is 4 planks, or 2 for bamboo. */
-    private static void sawing(RecipeOutput output, TagKey<Item> logs, Item planks, int count) {
-        new SingleItemRecipeBuilder(RecipeCategory.BUILDING_BLOCKS, SawingRecipe::new, Ingredient.of(logs), planks, count)
-                .unlockedBy("has_log", has(logs))
-                .save(output, RTTC.id("sawing/" + getItemName(planks)));
+    private static void sawing(RecipeOutput output, TagKey<Item> from, Item to, int count) {
+        new SingleItemRecipeBuilder(RecipeCategory.BUILDING_BLOCKS, SawingRecipe::new, Ingredient.of(from), to, count)
+                .unlockedBy("has_wood", has(from))
+                .save(output, RTTC.id("sawing/" + getItemName(to)));
     }
 
     /** Twice what crafting gives, for everything that crafting grinds. */

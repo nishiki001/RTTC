@@ -1,11 +1,12 @@
 # Wind Power
 
-In clear weather a windmill makes up to **600 Nm**, three times a water wheel, but only in the right place. It uses the same shafts as
-[water power](Water-Power.md).
+In clear weather a windmill makes up to **600 Nm**, three times a water wheel, but only in the right place. It also turns
+**twice as fast**, at 2 rad/s, so saws and millstones do twice the work. It uses the same shafts as [water power](Water-Power.md), but
+[not together with water wheels](Water-Power.md#speed).
 
 ## Building one
 
-1. Craft a windmill from 4 wool, 4 planks and a wooden shaft ([recipe](Recipes.md#shafts-and-machines)).
+1. Craft a windmill from 4 wool, 4 wooden siding (a [saw](Water-Power.md) cuts 2 from a wooden slab) and a wooden shaft ([recipe](Recipes.md#shafts-and-machines)).
 2. Place it against the end of a shaft that lies flat. It is one block, but the sails are **9 blocks across**, so the axle must be at
    least 5 blocks above the ground, with nothing in the way all around.
 3. Bring the power down with a gearbox and shafts. A column straight behind the axle takes wind: put it more than
@@ -44,4 +45,4 @@ enough apart are too much for wood even in clear weather.
   they make hardly more than one. 32 blocks apart, they don't disturb each other.
 - It doesn't work in the Nether or the End.
 - Gusts matter for your machines: if the power drops below what they need, [everything stops](Water-Power.md#power) until it picks up.
-- A windmill turns with whatever water wheels are on its line, and never against them.
+- Windmills on the same shafts add up, like water wheels do.

@@ -38,7 +38,7 @@ stage is water and wind.
 
 3. **Bellows.** 3 leather. They make the bloomery twice as fast.
 4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It needs two water wheels.
-5. **Windmill.** Only wood and wool. High up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
+5. **Windmill.** Wood, wool and siding from the saw. Machines on it work twice as fast, and high up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
    puzzle, and thunderstorms break wooden shafts.
 
 [Water Power](Water-Power.md) shows how to build it all. **Tin** is already in the ground, for the bronze that comes next: pale blue ore between y = -16 and 96, most of it around 40, a bit rarer

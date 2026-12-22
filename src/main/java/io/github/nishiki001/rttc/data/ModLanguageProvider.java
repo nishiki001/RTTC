@@ -49,6 +49,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.saw", "Saw");
         add("block.rttc.bellows", "Bellows");
         add("block.rttc.millstone", "Millstone");
+        add("item.rttc.siding", "Wooden Siding");
         add("item.rttc.flour", "Flour");
         add("item.rttc.hammer", "Iron Hammer");
         add("item.rttc.iron_plate", "Iron Plate");
@@ -56,13 +57,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
         add("item.rttc.raw_tin", "Raw Tin");
         add("item.rttc.tin_ingot", "Tin Ingot");
+        add("message.rttc.kinetic.mismatched", "Water wheels and windmills turn at different speeds and jam each other");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
         add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery");
         add("message.rttc.bellows.unlit", "The fire is out");
         add("message.rttc.kinetic.still", "No power");
         add("message.rttc.kinetic.disengaged", "Let go by a redstone signal");
-        add("message.rttc.kinetic.running", "%s / %s Nm used");
+        add("message.rttc.kinetic.running", "%s / %s Nm used, %s rad/s");
         add("message.rttc.kinetic.stalled", "Stalled: the machines need %s Nm, but there are only %s Nm");
         add("message.rttc.kinetic.overload", "Too much power: %s Nm, but the weakest part takes %s Nm!");
         add("message.rttc.kinetic.too_long", "Too many connected parts, the limit is %s");
@@ -76,7 +78,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.water_wheel.blocked", "Something is in the way of the wheel");
         add("message.rttc.water_wheel.too_close", "Too close to another water wheel");
         add("tooltip.rttc.kinetic.limit", "Takes up to %s Nm");
-        add("jei.rttc.kinetic", "%s s at %s Nm");
+        add("jei.rttc.kinetic", "%s s at %s Nm, 1 rad/s");
         add("jei.rttc.multiblock", "Multiblock Structure");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");

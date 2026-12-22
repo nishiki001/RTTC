@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 step 5** (plan below): crucible, bronze. First settle rotation speed (rad/s) with Anton: windmills need a reason to exist.
+1. **M4 step 5** (plan below): crucible, bronze.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -33,7 +33,8 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 ### Content
 - **Power:** one number, called Nm for the sound of it. Sources on a network add up; if the machines need more than there is,
   everything stops (Anton). Saw and millstone always need theirs, because they always turn.
-  First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
+  Speed (Anton) gives windmills their point: water wheels turn at 1 rad/s, windmills at 2, and machines work as fast as they turn. No gears;
+  different speeds jam. First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
 - **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. Only wheels have a direction: opposite ones on the same axis cancel out. The gearbox
   connects all 6 sides.
 - **Materials (Anton):** shafts, gearboxes and clutches come in every `KineticMaterial` and all connect. Each has a limit: wood 800 Nm,
@@ -53,7 +54,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 - **Tin ore** in every world type, only in new chunks.
 - **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
   inside it. Screen: metal slots, charcoal, heat, molten metal. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
-  running, so one water wheel. Bronze is for steam parts, not tools.
+  running at 2 rad/s, so from a windmill. Bronze is for steam parts, not tools.
 
 ### Code (`kinetic/`, shared by every machine)
 - Shafts and gearboxes are plain blocks without block entities and can't be pushed by pistons. Only sources and machines have one.
