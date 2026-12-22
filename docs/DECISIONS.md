@@ -144,3 +144,7 @@
     variant); it only ticks while lit and pauses at 64 finished ingots; output and drops are split into ≤64 stacks.
   - Work stump: creative mode keeps its log.
   - Smouldering log pile and charcoal pile intentionally have no item form (world-only blocks).
+- 2026-12-22: Agent setup refreshed for the Claude 5.6 models. Agent files use model aliases (`haiku`, `sonnet`) plus an
+  explicit `effort`, and Gemini commits carry a version-free `Co-Authored-By: Claude <noreply@anthropic.com>`, so model
+  releases need no edits. Both Gemini paths re-tested with agy 1.6.1 (same models and flags). File modes had flipped to
+  755 across the whole tree, which made git see it as dirty and both Gemini scripts refuse to run; restored to 644.
