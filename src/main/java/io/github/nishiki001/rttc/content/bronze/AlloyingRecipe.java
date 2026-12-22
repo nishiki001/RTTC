@@ -58,9 +58,9 @@ public record AlloyingRecipe(SizedIngredient first, SizedIngredient second, Item
         input.second.shrink(inOrder ? this.second.count() : this.first.count());
     }
 
-    /** As many as went in: what a hotter fire makes of it. */
+    /** One more: what a hotter fire makes of it. */
     ItemStack refined() {
-        return this.result.copyWithCount(this.first.count() + this.second.count());
+        return this.result.copyWithCount(this.result.getCount() + 1);
     }
 
     @Override

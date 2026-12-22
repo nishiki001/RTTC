@@ -326,3 +326,5 @@
 - 2026-12-23: The boiler, not each user, remembers whether there is pressure, so too many users all stop together instead of whoever ticks last.
   Gemini's review also suggested counting how long a melt was above 1300 °C before giving the 4th bronze, and no power for empty machines. Not done:
   the first only saves an owner of a steam blower a little steam, the second is Anton's rule (a clutch switches them off).
+- 2026-12-23 (Anton): Vat: 1 bucket + 1 tanning agent + 1 flesh = 1 leather, 4 a batch. Without power the lid comes off, contents stay. Crucible: 40 s,
+  and 2 bronze from 3 copper + 1 tin; steam gives 3.

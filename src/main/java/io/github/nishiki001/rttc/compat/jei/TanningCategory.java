@@ -6,7 +6,6 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
-import java.util.stream.Stream;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -44,13 +43,11 @@ final class TanningCategory extends AbstractRecipeCategory<RecipeHolder<TanningR
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<TanningRecipe> recipe, IFocusGroup focuses) {
-        int count = AgitatedVatBlockEntity.HIDES_PER_BUCKET;
-        builder.addInputSlot(5, 5).setStandardSlotBackground().addItemStacks(
-                Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(count)).toList());
+        builder.addInputSlot(5, 5).setStandardSlotBackground().addIngredients(recipe.value().getIngredients().getFirst());
         builder.addInputSlot(25, 5).setStandardSlotBackground().addIngredients(Ingredient.of(ModTags.TANNING_AGENTS));
         builder.addInputSlot(45, 5).setStandardSlotBackground().addItemStack(new ItemStack(Items.WATER_BUCKET));
         ItemStack result = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
-        builder.addOutputSlot(109, 5).setOutputSlotBackground().addItemStack(result.copyWithCount(result.getCount() * count));
+        builder.addOutputSlot(109, 5).setOutputSlotBackground().addItemStack(result);
     }
 
     @Override

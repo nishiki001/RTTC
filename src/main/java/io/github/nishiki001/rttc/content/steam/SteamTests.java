@@ -182,8 +182,8 @@ public final class SteamTests {
         });
     }
 
-    /** Fire, hatch, blower and boiler in a row: hotter than bellows can, and all 4 bronze. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
+    /** Fire, hatch, blower and boiler in a row: hotter than bellows can, and one more bronze. */
+    @GameTest(template = EMPTY, timeoutTicks = 600)
     public static void steamBlowerBlastsTheCrucible(GameTestHelper h) {
         BlockPos controller = new BlockPos(4, 2, 1), hatch = controller.offset(-1, 0, 1);
         CrucibleBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
@@ -208,7 +208,7 @@ public final class SteamTests {
             h.assertTrue(crucible.heat() > CrucibleBlockEntity.REFINING, "should get hotter than with bellows, got " + crucible.heat());
         });
         h.runAfterDelay(20 + CrucibleBlockEntity.TICKS_PER_ALLOY / 2, () -> {
-            h.assertTrue(crucible.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 4, "should lose nothing, got " + crucible.getItem(CrucibleBlockEntity.OUTPUT));
+            h.assertTrue(crucible.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 3, "should be one more, got " + crucible.getItem(CrucibleBlockEntity.OUTPUT));
             h.assertFalse(crucible.isLit(), "should go out");
             h.succeed();
         });

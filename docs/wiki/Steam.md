@@ -36,7 +36,7 @@ boiler. It uses steam only while the fire burns.
 | Fire | With bellows | With a steam blower |
 |---|---|---|
 | [Bloomery](Bloomery.md) | An ingot in 30 seconds | An ingot in 15 seconds |
-| [Crucible](Crucible.md) | 1200 °C: 3 bronze in 20 seconds | 1400 °C: **4 bronze** in 10 seconds, from the same metal |
+| [Crucible](Crucible.md) | 1200 °C: 2 bronze in 40 seconds | 1400 °C: **3 bronze** in 20 seconds, from the same metal |
 
 One blower is enough. It doesn't save charcoal in the bloomery.
 

@@ -185,7 +185,7 @@ The hammer makes 1 **Plate** from 2 ingots of iron, copper or bronze, anywhere i
 | Makes | From |
 |---|---|
 | 1 Crucible | 8 Adobe Bricks blocks around an Iron Plate |
-| 3 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
+| 2 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
 
 ## Metal chests
 

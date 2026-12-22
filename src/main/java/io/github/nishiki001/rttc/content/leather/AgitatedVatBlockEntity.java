@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -41,8 +42,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
     public static final int POWER = 200;
     public static final int TICKS = 12000; // 10 min at 1 rad/s
     public static final int BUCKETS = 4;
-    /** What one bucket of water with one tanning agent is good for. */
-    public static final int HIDES_PER_BUCKET = 4;
     public static final int AGENT = 0, HIDES = 1, RESULT = 2, SLOTS = 3;
     /** Ticks without power that are forgiven, for example when a shaft is changed or the world has just loaded. */
     static final int GRACE = 60;
@@ -83,7 +82,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot == AGENT ? BUCKETS : BUCKETS * HIDES_PER_BUCKET;
+            return BUCKETS; // one of each a bucket
         }
 
         @Override
@@ -122,9 +121,9 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
         return this.tank.getFluidAmount() / FluidType.BUCKET_VOLUME;
     }
 
-    /** How many hides the water and tanning agent are enough for, of those that are in it. */
+    /** Each hide needs a bucket of water and a tanning agent. */
     private int batch() {
-        return Math.min(this.items.getStackInSlot(HIDES).getCount(), HIDES_PER_BUCKET * Math.min(water(), this.items.getStackInSlot(AGENT).getCount()));
+        return Math.min(this.items.getStackInSlot(HIDES).getCount(), Math.min(water(), this.items.getStackInSlot(AGENT).getCount()));
     }
 
     boolean canSeal() {
@@ -145,7 +144,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
     }
 
     ItemStack takeResult() {
-        return this.items.extractItem(RESULT, this.items.getSlotLimit(RESULT), false);
+        return this.items.extractItem(RESULT, Item.ABSOLUTE_MAX_STACK_SIZE, false);
     }
 
     void dropContents(Level level, BlockPos pos) {
@@ -185,9 +184,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
         int speed = network == null ? 0 : network.speed();
         if (speed == 0) {
             if (this.progress > 0 && (network == null || network.isComplete()) && ++this.stopped > GRACE) {
-                this.progress = 0;
-                level.playSound(null, this.worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.3F, 0.6F);
-                setChanged();
+                setSealed(false); // the batch is over, but everything stays in it
             }
             return;
         }
@@ -207,10 +204,9 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
         if (made.isEmpty() || hides == 0) { // the recipe is gone since a reload
             return;
         }
-        int buckets = Mth.positiveCeilDiv(hides, HIDES_PER_BUCKET);
         made.setCount(Math.min(made.getMaxStackSize(), made.getCount() * hides));
-        this.tank.setFluid(this.tank.getFluid().copyWithAmount(this.tank.getFluidAmount() - buckets * FluidType.BUCKET_VOLUME));
-        this.items.setStackInSlot(AGENT, less(AGENT, buckets));
+        this.tank.setFluid(this.tank.getFluid().copyWithAmount(this.tank.getFluidAmount() - hides * FluidType.BUCKET_VOLUME));
+        this.items.setStackInSlot(AGENT, less(AGENT, hides));
         this.items.setStackInSlot(HIDES, less(HIDES, hides));
         this.items.setStackInSlot(RESULT, made);
     }

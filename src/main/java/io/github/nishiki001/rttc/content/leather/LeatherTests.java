@@ -80,7 +80,7 @@ public final class LeatherTests {
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void vatMakesLeather(GameTestHelper h) {
         AgitatedVatBlockEntity vat = poweredVat(h);
-        fill(vat, 4, 4, 9);
+        fill(vat, 4, 4, 3);
         h.assertTrue(vat.demand() == 0 && vat.canSeal(), "should need nothing while open");
         vat.setSealed(true);
         h.runAfterDelay(100, () -> {
@@ -90,7 +90,7 @@ public final class LeatherTests {
         });
         h.runAfterDelay(140, () -> {
             h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false);
-            h.assertTrue(vat.items.getStackInSlot(AgitatedVatBlockEntity.RESULT).is(Items.LEATHER) && count(vat, AgitatedVatBlockEntity.RESULT) == 9, "should be 9 leather");
+            h.assertTrue(vat.items.getStackInSlot(AgitatedVatBlockEntity.RESULT).is(Items.LEATHER) && count(vat, AgitatedVatBlockEntity.RESULT) == 3, "should be 3 leather");
             h.assertTrue(count(vat, AgitatedVatBlockEntity.HIDES) == 0 && count(vat, AgitatedVatBlockEntity.AGENT) == 1 && vat.tank.getFluidAmount() == 1000,
                     "should use 3 tanning agents and 3 buckets");
             h.assertFalse(vat.canSeal(), "the leather must come out first");
@@ -98,11 +98,11 @@ public final class LeatherTests {
         });
     }
 
-    /** A moment without power is forgiven, a longer one is not. */
+    /** A moment without power is forgiven. After a longer one the lid comes off, and it is as if it had never been put on. */
     @GameTest(template = EMPTY, timeoutTicks = 500)
     public static void vatStartsOverWithoutPower(GameTestHelper h) {
         AgitatedVatBlockEntity vat = poweredVat(h);
-        fill(vat, 1, 1, 4);
+        fill(vat, 1, 1, 1);
         vat.setSealed(true);
         BlockState shaft = h.getBlockState(SHAFT);
         h.runAfterDelay(100, () -> {
@@ -115,13 +115,10 @@ public final class LeatherTests {
             h.setBlock(SHAFT, Blocks.AIR);
         });
         h.runAfterDelay(170 + AgitatedVatBlockEntity.GRACE, () -> {
-            h.assertTrue(progress(h, vat) == 0, "should start over");
-            h.assertTrue(count(vat, AgitatedVatBlockEntity.HIDES) == 4 && vat.tank.getFluidAmount() == 1000, "nothing should be lost");
-            h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, true);
-            h.setBlock(SHAFT, shaft);
-        });
-        h.runAfterDelay(260, () -> {
-            h.assertTrue(progress(h, vat) > 0, "should begin again by itself");
+            h.assertTrue(progress(h, vat) == 0, "should be back at the start");
+            h.assertTrue(count(vat, AgitatedVatBlockEntity.HIDES) == 1 && vat.tank.getFluidAmount() == 1000, "nothing should be lost");
+            h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false);
+            h.assertTrue(vat.canSeal(), "should be ready for another try");
             h.succeed();
         });
     }
@@ -131,8 +128,8 @@ public final class LeatherTests {
         h.setBlock(VAT, ModBlocks.AGITATED_VAT.get());
         AgitatedVatBlockEntity vat = h.getBlockEntity(VAT);
         fill(vat, 9, 9, 99);
-        h.assertTrue(vat.tank.getFluidAmount() == 4000 && count(vat, AgitatedVatBlockEntity.AGENT) == 4 && count(vat, AgitatedVatBlockEntity.HIDES) == 16,
-                "should take 4 buckets, 4 tanning agents and 16 flesh");
+        h.assertTrue(vat.tank.getFluidAmount() == 4000 && count(vat, AgitatedVatBlockEntity.AGENT) == 4 && count(vat, AgitatedVatBlockEntity.HIDES) == 4,
+                "should take 4 of everything");
         var items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, vat.getBlockPos(), Direction.UP);
         var water = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, vat.getBlockPos(), Direction.UP);
         h.assertTrue(items.extractItem(AgitatedVatBlockEntity.HIDES, 1, false).isEmpty(), "hoppers must not take the ingredients");
@@ -157,7 +154,7 @@ public final class LeatherTests {
         click(h, player, ItemStack.EMPTY);
         h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false); // no flesh yet
         player.setShiftKeyDown(false);
-        click(h, player, new ItemStack(Items.ROTTEN_FLESH, 3));
+        click(h, player, new ItemStack(Items.ROTTEN_FLESH, 2));
         player.setShiftKeyDown(true);
         click(h, player, ItemStack.EMPTY);
         h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, true);
@@ -174,7 +171,7 @@ public final class LeatherTests {
         player.getAbilities().instabuild = true;
         ItemStack creative = new ItemStack(Items.ROTTEN_FLESH, 2);
         click(h, player, creative);
-        h.assertTrue(creative.getCount() == 2 && vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES).getCount() == 5
+        h.assertTrue(creative.getCount() == 2 && vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES).getCount() == 4
                 && vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES) != creative, "a creative player keeps their own stack");
         h.destroyBlock(VAT);
         for (Item left : new Item[] {ModItems.TANNING_AGENT.get(), Items.ROTTEN_FLESH}) {

@@ -72,7 +72,7 @@ public final class CrucibleTests {
     @GameTest(template = EMPTY, timeoutTicks = 1500)
     public static void crucibleMakesBronze(GameTestHelper h) {
         CrucibleBlockEntity be = build(h);
-        fill(be, new ItemStack(ModItems.TIN_INGOT.get(), 2), new ItemStack(Items.COPPER_INGOT, 7), 4);
+        fill(be, new ItemStack(ModItems.TIN_INGOT.get()), new ItemStack(Items.COPPER_INGOT, 4), 4);
         h.runAfterDelay(10, () -> {
             h.assertTrue(be.canLight(), "should be ready, but " + be.problem());
             be.setLit(true);
@@ -91,7 +91,7 @@ public final class CrucibleTests {
         });
         h.runAfterDelay(1330, () -> {
             ItemStack made = be.getItem(CrucibleBlockEntity.OUTPUT);
-            h.assertTrue(made.is(ModItems.BRONZE_INGOT.get()) && made.getCount() == 6, "should be 6 bronze, is " + made);
+            h.assertTrue(made.is(ModItems.BRONZE_INGOT.get()) && made.getCount() == 2, "should be 2 bronze, is " + made);
             h.assertTrue(be.getItem(CrucibleBlockEntity.METAL_1).isEmpty() && be.getItem(CrucibleBlockEntity.METAL_2).getCount() == 1, "1 copper should be left");
             h.assertFalse(be.isLit(), "should go out without tin");
             h.assertBlockProperty(CONTROLLER, CrucibleBlock.HOT, false);
@@ -100,7 +100,7 @@ public final class CrucibleTests {
     }
 
     /** What happens when one of the bellows stops: it stays hot for a while, then the work waits and the fire burns on. */
-    @GameTest(template = EMPTY, timeoutTicks = 800)
+    @GameTest(template = EMPTY, timeoutTicks = 1200)
     public static void crucibleWaitsWhenItIsTooCold(GameTestHelper h) {
         CrucibleBlockEntity be = build(h);
         fill(be, new ItemStack(Items.COPPER_INGOT, 3), new ItemStack(ModItems.TIN_INGOT.get()), 3);
@@ -118,8 +118,8 @@ public final class CrucibleTests {
             h.assertTrue(be.isLit() && be.getItem(CrucibleBlockEntity.OUTPUT).isEmpty(), "one of the bellows must not be enough");
             bellows[0] = 5; // as good as two; what was done is not lost
         });
-        h.runAfterDelay(720, () -> {
-            h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 3 && be.heat() <= CrucibleBlockEntity.MAX_HEAT, "should have finished, heat " + be.heat());
+        h.runAfterDelay(1120, () -> {
+            h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 2 && be.heat() <= CrucibleBlockEntity.MAX_HEAT, "should have finished, heat " + be.heat());
             h.succeed();
         });
     }
