@@ -95,6 +95,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STATION_RAIL.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
+                        out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.CATWALK.get());
                         ModItems.FACTORY.forEach(out::accept);
                         out.accept(ModItems.TREATED_PLANKS.get());

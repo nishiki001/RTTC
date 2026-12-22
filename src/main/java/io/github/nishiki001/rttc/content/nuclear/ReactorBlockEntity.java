@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.nuclear;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * Works in steps of a second, see {@link ReactorCore}. Channels only cool with enough water. Steam that nobody takes blows off, so a full tank is never a danger:
  * what heats up a reactor is a bad layout, or no water. When it can't take any more heat it melts down.
  */
-public class ReactorBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, HatchedMultiblock, ElectricBlock.Ticking {
+public class ReactorBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, HatchedMultiblock, ElectricBlock.Ticking, Reading.Source {
     /** Fresh rods wait in one slot and take the place of empty ones, which go into the other. Then the core. */
     public static final int FRESH = 0, EMPTIED = 1, CORE = 2, SLOTS = CORE + ReactorCore.SIZE;
     /** How much heat it can take, and from where on it sounds the alarm. */
@@ -244,6 +245,11 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     /** For comparators: the alarm begins at 10. */
+    @Override
+    public Reading reading() {
+        return Reading.of("heat", this.heat, MAX_HEAT);
+    }
+
     int signal() {
         return this.heat == 0 ? 0 : 1 + this.heat * 14 / MAX_HEAT;
     }

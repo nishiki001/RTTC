@@ -89,7 +89,7 @@ M10, mischief and comfort:
 M11, factories (talked over with Gemini, `consult-nextbatch2`):
 40. [x] **Manual**: the wiki's own pages in the game, with search; H over an item looks it up. One with the first log.
 41. [x] **Factory blocks**: steel beams, catwalks with railings that come by themselves, roller shutters of any size, corrugated iron, checker plate, windows, chain link fence, hazard stripes.
-42. [ ] **Gauge**: a dial that shows how full or fast the machine behind it is, with a redstone signal above a mark.
+42. [x] **Gauge**: a dial that shows how full or fast the machine behind it is, with a redstone signal above a mark.
 43. [ ] **Radio**: wireless redstone on a frequency of three dyes.
 44. [ ] **Ore scanner** that says how much ore there is around, not where: to find a place for a quarry.
 45. [ ] **Steam cannon** for items, dynamite and players.

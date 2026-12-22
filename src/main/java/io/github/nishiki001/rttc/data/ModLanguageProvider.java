@@ -317,6 +317,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.industrial_tnt", "Industrial TNT");
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
+        add("block.rttc.gauge", "Gauge");
+        add("message.rttc.gauge.nothing", "There is nothing to measure here");
+        add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");
+        add("message.rttc.gauge.energy", "%s%% charged: %s of %s kJ");
+        add("message.rttc.gauge.fluid", "%s%% full: %s of %s mB");
+        add("message.rttc.gauge.heat", "%s%% of the heat it can take");
+        add("message.rttc.gauge.signal", "%s of 15 on a comparator");
+        add("message.rttc.gauge.mark", "Gives a redstone signal from %s%% on");
+        add("message.rttc.gauge.no_mark", "Gives as much signal as it shows");
+        add("jei.rttc.gauge", "Hang it on a machine, boiler, tank, chest, shaft or cable to see how full or busy it is. Sneak and right-click to set a mark; then it gives a redstone signal only from there on.");
         add("block.rttc.catwalk", "Catwalk");
         add("block.rttc.roller_shutter", "Roller Shutter");
         add("block.rttc.chain_link_fence", "Chain Link Fence");

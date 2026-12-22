@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#mark"
+        }
+      },
+      "from": [
+        2,
+        2,
+        13.98
+      ],
+      "to": [
+        14,
+        14,
+        13.98
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "mark": "rttc:block/gauge_mark_3",
+    "particle": "#mark"
+  }
+}

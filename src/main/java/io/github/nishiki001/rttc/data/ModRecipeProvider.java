@@ -468,6 +468,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT, 8)
                 .pattern("GGG").pattern("GTG").pattern("GGG").define('G', Items.GRAVEL).define('T', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT_SLAB, ModItems.ASPHALT);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.GAUGE, 2)
+                .pattern(" P ").pattern("PGP").pattern(" R ").define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         factory(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DIESEL_LOCOMOTIVE)
                 .pattern("PPK").pattern("SMS").define('P', Items.PISTON).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER)).define('S', ModTags.STEEL_PLATES).define('M', Items.MINECART)

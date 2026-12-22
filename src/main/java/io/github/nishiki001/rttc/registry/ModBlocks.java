@@ -30,6 +30,7 @@ import io.github.nishiki001.rttc.content.farming.TreeSawBlock;
 import io.github.nishiki001.rttc.content.field.ProjectorBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.FanBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
@@ -273,6 +274,8 @@ public final class ModBlocks {
     public static final DeferredBlock<ElectricMachineBlock> PLATE_PRESS = ModRegistries.BLOCKS.register("plate_press",
             () -> new ElectricMachineBlock(PlatePressBlockEntity::new, () -> SoundEvents.PISTON_EXTEND, electricMachine()));
 
+    public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
+            () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     // for the looks of a factory
     public static final DeferredBlock<SteelBeamBlock> STEEL_BEAM = ModRegistries.BLOCKS.register("steel_beam", () -> new SteelBeamBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));

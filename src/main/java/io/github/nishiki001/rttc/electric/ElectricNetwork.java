@@ -230,6 +230,12 @@ public final class ElectricNetwork extends BlockNetwork {
         return this.voltage;
     }
 
+    /** How much of what the sources make is used, from 0 to 1. */
+    public double load() {
+        double made = this.used + this.spare;
+        return this.level.getGameTime() - this.ranAt > 1 || made <= 0 && this.missing <= 0.01 ? 0 : this.missing > 0.01 ? 1 : this.used / made;
+    }
+
     /** For the player. */
     public Component describe() {
         if (isTooLong()) {

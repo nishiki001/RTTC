@@ -425,3 +425,4 @@
   The first manual is the reward of the root advancement (vanilla's own way).
 - 2026-12-23: A nuke that is saved halfway keeps all its rays, and asks the explosion events also for its fire and for whom it hurts.
 - 2026-12-23: The big gate is a roller shutter, not a 3x3 sliding door: every block of it only has a state (open, top), so nothing moves, and a gate can have any size. One signal anywhere opens all of it.
+- 2026-12-23: The gauge has no block entity: the needle is a block state, read again every 10 ticks by a scheduled tick. What it reads is in `Reading`; a block entity that knows better than its capabilities implements `Reading.Source`.

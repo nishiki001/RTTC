@@ -40,6 +40,11 @@ public final class StorePort implements ElectricPort {
         return this.voltage;
     }
 
+    /** For gauges. */
+    public EnergyStore store() {
+        return this.store;
+    }
+
     @Override
     public double available() {
         return this.role == Role.MACHINE ? 0 : Math.min(this.store.available(), this.store.rate - (now() == this.sentAt ? this.sent : 0));

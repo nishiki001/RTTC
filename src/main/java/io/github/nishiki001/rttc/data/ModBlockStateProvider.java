@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
@@ -164,6 +165,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.REACTOR_CASING.get());
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
         factory();
+        gauge();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
@@ -955,6 +957,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     }
                     builder.texture("#leather");
                 }).end();
+    }
+
+    /** The needle is part of the texture, because models turn only in steps of 22.5 degrees. */
+    private void gauge() {
+        var gauge = getMultipartBuilder(ModBlocks.GAUGE.get());
+        for (int i = 0; i < 16; i++) {
+            BlockModelBuilder dial = part("gauge_" + i, "bronze_casing").texture("dial", modLoc("block/gauge_" + i));
+            dial.element().from(2, 2, 14).to(14, 14, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#dial" : "#metal")).end();
+            everyWay(gauge, dial, GaugeBlock.LEVEL, i);
+        }
+        for (int i = 1; i <= 4; i++) {
+            BlockModelBuilder mark = models().withExistingParent("gauge_mark_" + i, mcLoc("block/block")).texture("mark", modLoc("block/gauge_mark_" + i)).texture("particle", "#mark").renderType("cutout");
+            mark.element().from(2, 2, 13.98F).to(14, 14, 13.98F).face(Direction.NORTH).texture("#mark").end().end();
+            everyWay(gauge, mark, GaugeBlock.MARK, i);
+        }
+    }
+
+    private static void everyWay(MultiPartBlockStateBuilder block, ModelFile model, IntegerProperty property, int value) {
+        for (Direction facing : Direction.values()) {
+            block.part().modelFile(model).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
+                    .rotationY(facing.getAxis().isVertical() ? 0 : (int) facing.getOpposite().toYRot()).addModel()
+                    .condition(GaugeBlock.FACING, facing).condition(property, value).end();
+        }
     }
 
     private void factory() {

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -32,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
  * It makes enough for two users at once; more of them drain it. A {@link LargeBoilerBlockEntity} is as much as several of them.
  */
-public class BoilerBlockEntity extends BlockEntity {
+public class BoilerBlockEntity extends BlockEntity implements Reading.Source {
     /** For a boiler of size 1. Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
@@ -175,6 +176,12 @@ public class BoilerBlockEntity extends BlockEntity {
     private boolean refuel() {
         this.burning += this.fuel.burnOne();
         return this.burning > 0;
+    }
+
+    /** Its pressure. */
+    @Override
+    public Reading reading() {
+        return new Reading(this.steam / (double) (FULL * this.size), status());
     }
 
     Component status() {
