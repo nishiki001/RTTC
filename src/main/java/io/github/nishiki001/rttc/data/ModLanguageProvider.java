@@ -155,6 +155,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.neutron_reflector", "Neutron Reflector");
         add("tooltip.rttc.fuel_rod", "%s minutes left");
         add("block.rttc.reactor_casing", "Reactor Casing");
+        add("block.rttc.reinforced_stone", "Reinforced Stone");
+        add("block.rttc.reinforced_glass", "Reinforced Glass");
+        add("block.rttc.world_anchor", "World Anchor");
+        add("message.rttc.world_anchor.empty", "It needs an ender pearl for every 4 hours");
+        add("message.rttc.world_anchor.on", "Keeps 3x3 chunks loaded for %s h %s min, and there are %s more pearls");
+        add("message.rttc.world_anchor.off", "Turned off by redstone. Still %s h %s min and %s more pearls");
+        add("jei.rttc.world_anchor", "Keeps the 3x3 chunks around it loaded, so that machines and trains there go on while nobody is near. An ender pearl lasts for 4 hours; right-click with pearls or use a hopper. A redstone signal turns it off and saves the pearls.");
         add("block.rttc.nuclear_reactor", "Nuclear Reactor");
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("gui.rttc.reactor.heat", "Heat: %s%%");

@@ -74,7 +74,19 @@ M8, what all that power is for:
 29. [x] **Teleporter**: pads in pairs, a big gulp of energy for each jump, more for a longer way.
 30. [x] **Force field**: keeps monsters and explosions out of a base while it has power.
 31. [x] **Automatic workbench** on a shaft; its grid remembers the pattern.
-32. [ ] **Gears**: slower and stronger, or faster and weaker.
+    No gears (as agreed in the M4 plan: speed is what makes windmills and steam worth it) and no flywheel.
+
+M9, oil (talked over with Gemini, `consult-oil`):
+32. [x] **World anchor**, which keeps chunks loaded for ender pearls, and **reinforced stone and glass**, which no explosion breaks.
+33. [ ] **Oil** in the world: a rare fountain in a black pool, with a big ball of it deep below. The pump sucks it up, and lowers its hose as it goes. Finite.
+34. [ ] **Refinery** (multiblock, 100 V): oil -> diesel and tar. When there is no room for more tar it burns it off, so that never stops the diesel.
+35. [ ] **Diesel generator**: 24 kW with 1000 V, starts at once, stops with redstone. **Asphalt** from tar: walk faster on it. A **diesel locomotive**.
+
+M10, mischief and comfort:
+36. [ ] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
+37. [ ] **Mining laser** with a few modes.
+38. [ ] **Filler** with landmarks: fill, clear, flatten.
+39. [ ] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
@@ -95,7 +107,9 @@ M8, what all that power is for:
       Plan: `docs/plans/m4-water-and-wind.md`.
 - [x] M5 Steam (built; Anton has not tried it yet): boilers, engines, trip hammer, blower, pump, drill; first visible-item pipes.
       Plan: `docs/plans/m5-steam.md`.
-- [ ] M6 (under way, see 16-21 above) Rails and carts as main logistics; tunnel bore
-- [ ] M7 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
+- [x] M6 (16-22 above) Rails and carts as main logistics; tunnel bore
+- [x] M7 (23-28 above) Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
+- [x] M8 (29-31 above) What all that power is for
+- [ ] M9 Oil, M10 Mischief and comfort (32-39 above)
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

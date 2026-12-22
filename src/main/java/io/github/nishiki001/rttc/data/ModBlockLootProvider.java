@@ -85,6 +85,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.COPPER_CABLE.get());
         dropSelf(ModBlocks.INSULATED_COPPER_CABLE.get());
         dropSelf(ModBlocks.MACHINE_CASING.get());
+        ModItems.REINFORCED.forEach(item -> dropSelf(item.get().getBlock()));
         ModItems.ELECTRIC.forEach(item -> dropSelf(item.get().getBlock()));
         add(ModBlocks.REACTOR.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.URANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_URANIUM.get()));

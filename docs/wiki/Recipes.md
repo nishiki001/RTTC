@@ -383,6 +383,16 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Bronze Plate | Redstone Dust | Bronze Plate |
 | | Bronze Plate | |
 
+**World Anchor**
+
+| | | |
+|---|---|---|
+| Obsidian | Gold Ingot | Obsidian |
+| Ender Pearl | Diamond | Ender Pearl |
+| Obsidian | Gold Ingot | Obsidian |
+
+8 **Reinforced Stone** are 8 Stone around a Steel Plate, and 8 **Reinforced Glass** are 8 Glass around one.
+
 ## Electricity
 
 **Copper Cable** (3): 1 Copper Plate

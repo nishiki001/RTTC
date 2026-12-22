@@ -432,6 +432,13 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEUTRON_REFLECTOR)
                 .pattern("TST").pattern("SCS").pattern("TST").define('T', ModTags.TIN_INGOTS).define('S', ModTags.STEEL_PLATES).define('C', Items.COAL_BLOCK)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_STONE, 8)
+                .pattern("OOO").pattern("OPO").pattern("OOO").define('O', Items.STONE).define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_GLASS, 8)
+                .pattern("OOO").pattern("OPO").pattern("OOO").define('O', Items.GLASS).define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WORLD_ANCHOR)
+                .pattern("OGO").pattern("PDP").pattern("OGO").define('O', Items.OBSIDIAN).define('G', Tags.Items.INGOTS_GOLD).define('P', Tags.Items.ENDER_PEARLS).define('D', Tags.Items.GEMS_DIAMOND)
+                .unlockedBy("has_pearl", has(Tags.Items.ENDER_PEARLS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REACTOR_CASING, 8)
                 .pattern("SBS").pattern("BMB").pattern("SBS").define('S', ModTags.STEEL_PLATES).define('B', Items.BRICKS).define('M', ModItems.MACHINE_CASING)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);

@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -39,6 +40,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.TELEPORTER.get(), ModBlocks.PROJECTOR.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(),
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get());
+        for (var item : ModItems.REINFORCED) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock());
+        }
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.REINFORCED_STONE.get(), ModBlocks.WORLD_ANCHOR.get());
+        tag(BlockTags.IMPERMEABLE).add(ModBlocks.REINFORCED_GLASS.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());

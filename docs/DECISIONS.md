@@ -408,3 +408,4 @@
   Review of M7: a block's power limit now holds for all cables that touch it together; a quarry keeps its size when the landmarks are picked up.
 - 2026-12-23: Automatic workbench: one grid that remembers what lay where, instead of a separate blueprint and store (BuildCraft) or slots to lock (vanilla's crafter). It takes power only while it crafts, and tools stay in their slot.
   No flywheel: machines need the same power all the time, so there is nothing for it to even out.
+- 2026-12-23: World anchor: ender pearls instead of electricity, so that it also serves steam and trains; the pearls are what limits how many a server has.

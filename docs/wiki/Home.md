@@ -14,7 +14,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - **[Tanks](Tanks.md)**: store water, lava and more
 - **[Farming](Farming.md)**: flax for string, rice, the harvester and the tree saw
 - **[Leather](Leather.md)**: from rotten flesh, in the agitated vat
-- **[Gear](Gear.md)**: backpack, diving helmet, drills, chainsaw, jetpack and steam whistle
+- **[Gear](Gear.md)**: backpack, diving helmet, drills, chainsaw, jetpack, steam whistle and world anchor
 - **[Coke and Steel](Coke-and-Steel.md)**: coke oven, creosote and blast furnace
 - **[Belts, Fans and Lifts](Conveyor-Belts.md)**: move things and yourself
 - **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator, quarry and more
@@ -32,7 +32,6 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 | Steel: coke oven, blast furnace, beam engine, belts, lift, stamp mill | Playable |
 | Rails: steam locomotive, stations, tunnel bore | Playable |
 | Electricity and nuclear power | Playable |
-| Reactor | Planned |
 
 ## What's different from normal Minecraft
 

@@ -138,6 +138,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         simpleBlock(ModBlocks.REACTOR_CASING.get());
+        simpleBlock(ModBlocks.REINFORCED_STONE.get());
+        simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
+        ModelFile anchor = models().cubeAll("world_anchor", modLoc("block/world_anchor")), holding = models().cubeAll("world_anchor_on", modLoc("block/world_anchor_on"));
+        getVariantBuilder(ModBlocks.WORLD_ANCHOR.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? holding : anchor).build());
         ResourceLocation wall = modLoc("block/reactor_casing");
         ModelFile reactor = models().orientable("nuclear_reactor", wall, modLoc("block/reactor_front"), wall), running = models().orientable("nuclear_reactor_on", wall, modLoc("block/reactor_front_on"), wall);
         horizontalBlock(ModBlocks.REACTOR.get(), state -> state.getValue(ReactorBlock.LIT) ? running : reactor);

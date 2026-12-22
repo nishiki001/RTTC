@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/world_anchor"
+    },
+    "lit=true": {
+      "model": "rttc:block/world_anchor_on"
+    }
+  }
+}

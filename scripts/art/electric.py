@@ -309,6 +309,34 @@ for y in range(16):
             mark.putpixel((x, y), (g // 2, (r + g) // 3, r, a))
 save(mark, "landmark")
 
+# what no explosion breaks: steel bars in stone and in glass
+stone, glass = vanilla("stone"), vanilla("glass")
+for i in range(16):
+    for x, y, level in ((i, 0, 0.75), (0, i, 0.75), (i, 15, 0.3), (15, i, 0.3)):
+        stone.putpixel((x, y), (*shade(STEEL, level), 255))
+        glass.putpixel((x, y), (*shade(STEEL, level), 255))
+for corner in ((2, 2), (13, 2), (2, 13), (13, 13)):
+    stone.putpixel(corner, (*shade(STEEL, 1), 255))
+    stone.putpixel((corner[0], corner[1] + 1), (*shade(STEEL, 0.1), 255))
+for i in range(1, 15):
+    for x, y in ((i, 7), (7, i)):
+        glass.putpixel((x, y), (*shade(STEEL, 0.55), 255))
+save(stone, "reinforced_stone")
+save(glass, "reinforced_glass")
+for on in (False, True):
+    anchor = vanilla("obsidian")
+    for i in range(16):
+        for x, y, level in ((i, 0, 0.8), (0, i, 0.8), (i, 15, 0.3), (15, i, 0.3)):
+            if min(max(x, 15 - x), max(y, 15 - y)) > 11:  # golden corners
+                anchor.putpixel((x, y), (*shade(GOLD, level), 255))
+    pearl = vanilla("ender_pearl", "item")
+    for x in range(16):
+        for y in range(16):
+            r, g, b, a = pearl.getpixel((x, y))
+            if a:
+                anchor.putpixel((x, y), (min(255, round(r * 1.5 + 30)), min(255, round(g * 1.3 + 30)), min(255, round(b * 1.4 + 30)), 255) if on else (r // 2, g // 2, b // 2, 255))
+    save(anchor, "world_anchor" + ("_on" if on else ""))
+
 REACTOR = tinted(CASING, STEEL, 0.18, 0.62)
 for x, y in ((7, 2), (8, 2), (7, 13), (8, 13), (2, 7), (2, 8), (13, 7), (13, 8)):
     REACTOR.putpixel((x, y), (*shade(STEEL, 0.1), 255))
@@ -637,7 +665,7 @@ plain.save(OUT / "gui/accumulator.png", optimize=True)
 steel = light, dark, darker, middle, plate
 planks = vanilla("oak_planks")
 light, dark, darker, middle = (222, 190, 130), (104, 80, 44), (52, 38, 20), (150, 120, 74)
-average = tuple(sum(p[c] for p in planks.getdata()) // 256 for c in range(3))
+average = tuple(sum(p[c] for p in planks.get_flattened_data()) // 256 for c in range(3))
 plate = Image.blend(planks, Image.new("RGBA", (16, 16), (*average, 255)), 0.6)  # calm enough to read on
 gui = screen(H)
 for i in range(9):

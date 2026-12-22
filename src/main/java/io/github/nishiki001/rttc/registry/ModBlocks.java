@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
@@ -81,6 +82,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TorchBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -229,6 +231,13 @@ public final class ModBlocks {
             () -> new ProjectorBlock(electricMachine().lightLevel(s -> s.getValue(ProjectorBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<WorkbenchBlock> WORKBENCH = ModRegistries.BLOCKS.register("automatic_workbench",
             () -> new WorkbenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
+    public static final DeferredBlock<WorldAnchorBlock> WORLD_ANCHOR = ModRegistries.BLOCKS.register("world_anchor",
+            () -> new WorldAnchorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).strength(20, 1200).pushReaction(PushReaction.BLOCK).lightLevel(s -> s.getValue(WorldAnchorBlock.LIT) ? 10 : 0)));
+    /** No explosion breaks these two. */
+    public static final DeferredBlock<Block> REINFORCED_STONE = ModRegistries.BLOCKS.register("reinforced_stone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(10, 1200)));
+    public static final DeferredBlock<TransparentBlock> REINFORCED_GLASS = ModRegistries.BLOCKS.register("reinforced_glass",
+            () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(5, 1200)));
     /** Three of them mark what a quarry digs. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));

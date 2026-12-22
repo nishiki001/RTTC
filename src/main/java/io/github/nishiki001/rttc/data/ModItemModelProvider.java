@@ -67,6 +67,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());
+        ModItems.REINFORCED.forEach(item -> simpleBlockItem(item.get().getBlock()));
         ModItems.ELECTRIC.stream().filter(item -> item.get().getBlock() != ModBlocks.LANDMARK.get()).forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("landmark", "item/generated").texture("layer0", modLoc("block/landmark"));
         basicItem(ModItems.TUNNEL_BORE.get());

@@ -35,6 +35,15 @@ Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidia
 Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a
 diamond axe, as long as it has energy.
 
+## World Anchor
+
+Machines stop when nobody is near. A world anchor **keeps the 3x3 chunks around it loaded**, so a quarry, a farm or a station goes on without you. It burns an **ender pearl every 4 hours**: right-click it with pearls, or
+let a hopper do it. A redstone signal turns it off and saves the pearls. Right-click it with an empty hand to see how long it will last.
+
+## Reinforced Stone and Glass
+
+**No explosion breaks them**: not a creeper, not TNT, and not a [reactor](Nuclear.md) that melts down. Build the reactor's room from them. You need at least an iron pickaxe to get the stone back.
+
 ## Jetpack
 
 **Hold jump to fly.** A full one (200 kJ) lasts for **100 seconds** in the air. It also stops a fall, but it needs a moment for that, so don't wait too long. It doesn't work under water. What is left is shown beside the

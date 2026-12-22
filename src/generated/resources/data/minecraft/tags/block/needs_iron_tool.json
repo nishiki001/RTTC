@@ -1,5 +1,7 @@
 {
   "values": [
+    "rttc:reinforced_stone",
+    "rttc:world_anchor",
     "#c:ores/uranium"
   ]
 }

@@ -145,6 +145,9 @@ public final class ModItems {
     public static final DeferredItem<Item> COOLANT_CHANNEL = ModRegistries.ITEMS.registerSimpleItem("coolant_channel");
     public static final DeferredItem<Item> NEUTRON_REFLECTOR = ModRegistries.ITEMS.registerSimpleItem("neutron_reflector");
     /** Everything around the reactor that isn't a block. */
+    public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
+            .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+
     public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
