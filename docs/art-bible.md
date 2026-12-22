@@ -11,7 +11,9 @@ Everything RTTC draws must sit next to vanilla's Programmer Art (pre-1.14 textur
   drawing a new sprite: use `data/ModSpriteSourceProvider`, either with a palette from `scripts/art/palettes.py`
   (flint tools are darkened stone tools) or `rttc:brighten` (Classic's grass and leaves). A few of Mojang's
   textures, edited or not, may be committed where that is simpler; keep it to single textures, never whole sets.
-  Adobe is vanilla's bricks in pale sand colours, with grains and straw (`scripts/art/adobe.py`).
+- New shapes can come from Gemini's image model, with a vanilla texture as the reference: shrink to 16×16 and keep the
+  result in `scripts/art/gemini/`. A script then gives related textures one set of colours, so an item looks like the
+  block it makes (`scripts/art/adobe.py`).
 - In Classic worlds, vanilla blocks and items newer than Programmer Art use Programmer Art+ (CC BY 4.0), imported by
   `scripts/art/import_programmer_art_plus.py`. Don't edit those files; keep the credits in README and `licenses/`.
 - Reference: compare against vanilla programmer_art textures in the client jar, not modern textures.

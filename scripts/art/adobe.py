@@ -1,32 +1,23 @@
 #!/usr/bin/env python3
-"""Adobe and the bloomery's front: Programmer Art's bricks recoloured pale and sandy, with grains and bits of straw.
+"""Adobe and the bloomery's front, from the sprites in scripts/art/gemini/.
 
-Writes into src/main/resources/assets/rttc/textures/. Usage: scripts/art/adobe.py <programmer_art.zip>
+Those were made with Gemini's image model after vanilla's brick item and stone brick layout, then shrunk to 16x16. This
+gives all of them one set of colours, so that a brick looks like the block it makes and unfired adobe like damp clay.
+Writes into src/main/resources/assets/rttc/textures/. Usage: scripts/art/adobe.py
 """
-import io
 import random
-import sys
-import zipfile
 from pathlib import Path
 
 from PIL import Image
 
-TEXTURES = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
-# ramps, dark to light
-FACE = [(160, 138, 104), (192, 170, 132), (210, 191, 154)]
-JOINT = [(200, 188, 163), (226, 216, 193)]
-BRICK = [(74, 62, 46), (112, 95, 70), (160, 139, 104), (188, 167, 128), (212, 193, 154)]
-WET = [(58, 48, 38), (88, 73, 56), (122, 103, 79), (142, 122, 94), (160, 140, 110)]
-GRAIN, WET_GRAIN = (148, 125, 92), (84, 69, 52)
-STRAW, WET_STRAW = (222, 204, 146), (198, 178, 116)
+ROOT = Path(__file__).resolve().parents[2]
+TEXTURES = ROOT / "src/main/resources/assets/rttc/textures"
+# dark to light: outline, shadows, grains, brick, lit brick, mortar
+FIRED = [(74, 61, 44), (124, 105, 78), (164, 141, 107), (201, 180, 142), (217, 199, 164), (238, 230, 212)]
+DAMP = [(58, 49, 39), (92, 79, 63), (120, 104, 84), (147, 130, 106), (160, 143, 118), (180, 164, 138)]
+STRAW, DAMP_STRAW = (232, 212, 146), (196, 176, 120)
 SOOT = [(20, 18, 18), (36, 32, 30), (54, 48, 44)]
 GLOW = [(168, 52, 16), (216, 96, 24), (244, 152, 40), (252, 208, 96)]
-
-art = zipfile.ZipFile(sys.argv[1])
-
-
-def original(name):
-    return Image.open(io.BytesIO(art.read(f"assets/minecraft/textures/{name}.png"))).convert("RGBA")
 
 
 def brightness(p):
@@ -40,59 +31,37 @@ def shade(ramp, level):
     return tuple(round(a + (b - a) * (at - i)) for a, b in zip(ramp[i], ramp[i + 1]))
 
 
-def sprinkle(im, spots, seed, grains, straws):
-    """grains and straws are (colour, count)."""
-    colours = [c for colour, count in (grains, straws) for c in [colour] * count]
-    for at, colour in zip(random.Random(seed).sample(spots, len(colours)), colours):
-        im.putpixel(at, (*colour, 255))
-
-
-def block():
-    im, faces = original("block/bricks"), []
-    for x in range(16):
-        for y in range(16):
-            p = im.getpixel((x, y))
-            if max(p[:3]) - min(p[:3]) > 40:  # red brick; the mortar is grey
-                faces.append((x, y))
-                colour = shade(FACE, (brightness(p) - 78) / 40)
-            else:
-                colour = shade(JOINT, (brightness(p) - 138) / 26)
-            im.putpixel((x, y), (*colour, 255))
-    sprinkle(im, faces, 5, (GRAIN, 13), (STRAW, 8))
-    return im
-
-
-def item(ramp, seed, grain, straw):
-    im, faces = original("item/brick"), []
+def recolour(name, ramp, straw, dark, light):
+    """Brightness dark..light becomes the ramp, in steps so that few colours remain; yellow flecks become straw."""
+    im = Image.open(ROOT / f"scripts/art/gemini/{name}.png").convert("RGBA")
     for x in range(16):
         for y in range(16):
             p = im.getpixel((x, y))
             if p[3]:
-                im.putpixel((x, y), (*shade(ramp, (brightness(p) - 28) / 85), p[3]))
-                if brightness(p) > 75:
-                    faces.append((x, y))
-    sprinkle(im, faces, seed, (grain, 4), (straw, 4))
+                fleck = straw and p[0] - p[2] > 70 and brightness(p) > 160
+                level = round((brightness(p) - dark) / (light - dark) * 15) / 15
+                im.putpixel((x, y), (*(straw if fleck else shade(ramp, level)), 255))
     return im
 
 
-def front(lit):
+def front(block, lit):
     """The block with an arched mouth in the lower middle."""
-    im, rng = block(), random.Random(11)
+    im, rng = block.copy(), random.Random(11)
     for y in range(7, 15):
         for x in range(4, 12):
             if y > 7 or 4 < x < 11:
                 heat = 0.3 + (y - 7) / 7 * 0.6 + rng.uniform(-0.25, 0.25)  # hottest at the bottom
                 im.putpixel((x, y), (*(shade(GLOW, heat) if lit else shade(SOOT, rng.uniform(0.1, 0.7))), 255))
-    for x in range(4, 12):  # sill
-        im.putpixel((x, 15), (*GRAIN, 255))
     return im
 
 
+bricks = recolour("adobe_bricks", FIRED, None, 35, 230)
 for name, im in {
-    "block/adobe_bricks": block(),
-    "block/bloomery_front": front(False),
-    "block/bloomery_front_on": front(True),
-    "item/adobe": item(WET, 7, WET_GRAIN, WET_STRAW),
-    "item/adobe_brick": item(BRICK, 3, GRAIN, STRAW),
+    "block/adobe_bricks": bricks,
+    "block/bloomery_front": front(bricks, False),
+    "block/bloomery_front_on": front(bricks, True),
+    "item/adobe": recolour("adobe", DAMP, DAMP_STRAW, 72, 215),
+    "item/adobe_brick": recolour("adobe_brick", FIRED, STRAW, 42, 245),
 }.items():
     im.save(TEXTURES / f"{name}.png", optimize=True)
+    print(f"{name:26} colours={len({p[:3] for p in im.getdata() if p[3]})}")
