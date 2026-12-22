@@ -91,7 +91,7 @@ public final class CrucibleTests {
         });
         h.runAfterDelay(920, () -> {
             ItemStack made = be.getItem(CrucibleBlockEntity.OUTPUT);
-            h.assertTrue(made.is(ModItems.BRONZE_INGOT.get()) && made.getCount() == 8, "should be 8 bronze, is " + made);
+            h.assertTrue(made.is(ModItems.BRONZE_INGOT.get()) && made.getCount() == 6, "should be 6 bronze, is " + made);
             h.assertTrue(be.getItem(CrucibleBlockEntity.METAL_1).isEmpty() && be.getItem(CrucibleBlockEntity.METAL_2).getCount() == 1, "1 copper should be left");
             h.assertFalse(be.isLit(), "should go out without tin");
             h.assertBlockProperty(CONTROLLER, CrucibleBlock.HOT, false);
@@ -119,7 +119,7 @@ public final class CrucibleTests {
             bellows[0] = 5; // as good as two; what was done is not lost
         });
         h.runAfterDelay(520, () -> {
-            h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 4 && be.heat() <= CrucibleBlockEntity.MAX_HEAT, "should have finished, heat " + be.heat());
+            h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 3 && be.heat() <= CrucibleBlockEntity.MAX_HEAT, "should have finished, heat " + be.heat());
             h.succeed();
         });
     }

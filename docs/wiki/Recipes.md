@@ -122,7 +122,7 @@ The hammer makes 1 **Iron Plate** from 2 Iron Ingots, anywhere in the crafting g
 | Makes | From |
 |---|---|
 | 1 Crucible | 8 Adobe Bricks blocks around an Iron Plate |
-| 4 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
+| 3 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
 
 ## Changed vanilla recipes
 

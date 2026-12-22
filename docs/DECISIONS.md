@@ -295,3 +295,4 @@
 - 2026-12-22: Bellows blow through an air hatch, not into solid brick (Anton). It may replace any outer brick in the bottom layer of a bloomery or crucible.
   - `MultiblockPattern` places can name a second block that is as good. The hatch is optional: a bloomery without bellows needs none.
   - It has a front, and only bellows at its grate work. 4 iron bars and a brick block, cheap because a crucible needs two.
+- 2026-12-22: The crucible gives 3 bronze for 4 ingots of metal (Anton), so that a later alloy furnace can be better. The bloomery still gives 1 for 1.

@@ -53,7 +53,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
   hopper takes 5 plates.
 - **Tin ore** in every world type, only in new chunks.
 - **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
-  inside it. Screen: two metal slots, charcoal, heat. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
+  inside it. Screen: two metal slots, charcoal, heat. 3 copper + 1 tin → 3 bronze (one lost on purpose). Gets hot enough only with two bellows
   running at 2 rad/s, so from a windmill. Bronze is for steam parts, not tools.
 
 ### Code (`kinetic/`, shared by every machine)
@@ -78,5 +78,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 - **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent water block. Made
   with bronze. Engines feed the M4 shaft network.
 - **Machines that need steam:** trip hammer (3 ingots → 2 plates; an electric machine in M7 makes 1 from 1), pump, drill.
+- **Idea (Anton, not decided):** early machines waste a little, later ones do not: steam upgrades for the bloomery and crucible, and a better
+  alloy furnace that gives all 4 bronze.
 - **Pipes:** visible items, spilling at open ends. Exit chosen on entry, re-checked at the centre and the end; limited
   bounces, capped items per pipe. Current contents are sent to players who come into range.

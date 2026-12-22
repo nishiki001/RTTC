@@ -100,7 +100,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES))
                 .save(output);
         output.accept(RTTC.id("alloying/bronze_ingot"), new AlloyingRecipe(SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
-                SizedIngredient.of(ModTags.TIN_INGOTS, 1), new ItemStack(ModItems.BRONZE_INGOT.get(), 4)), null);
+                SizedIngredient.of(ModTags.TIN_INGOTS, 1), new ItemStack(ModItems.BRONZE_INGOT.get(), 3)), null);
         for (KineticMaterial material : KineticMaterial.values()) {
             var shaft = ModBlocks.SHAFTS.get(material).get();
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, shaft, 4)
