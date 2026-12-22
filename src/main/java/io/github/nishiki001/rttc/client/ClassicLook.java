@@ -42,7 +42,7 @@ public final class ClassicLook {
                     List.of(1.316F, 1.35F, 1.073F), List.of(1.26F, 0.76F, 1.97F)),
             BrightenedTextures.even(1.364F, "oak_leaves", "birch_leaves", "jungle_leaves", "acacia_leaves", "dark_oak_leaves", "vine"),
             BrightenedTextures.even(1.656F, "spruce_leaves"));
-    /** Drawn by scripts/art/old_gravel.py. */
+    /** Beta's gravel, extracted by scripts/art/classic_copper.py. */
     public static final ResourceLocation GRAVEL = ResourceLocation.withDefaultNamespace("block/gravel");
     private static final List<Block> BLOCKS = List.of(Blocks.GRAVEL, Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN,
             Blocks.LARGE_FERN, Blocks.POTTED_FERN, Blocks.OAK_LEAVES, Blocks.BIRCH_LEAVES, Blocks.SPRUCE_LEAVES,

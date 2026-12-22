@@ -199,3 +199,9 @@
   - 588 block and item textures, by `scripts/art/import_programmer_art_plus.py`. Left out: everything Programmer Art has, the
     foliage Classic recolours, and 36 textures more than half identical to Mojang's. Those keep the modern look for now.
   - Rejected PACP (bigger, but its author asks not to put it in mods) and Golden Days, Programmer Art Fix (all rights reserved).
+- 2026-12-22: Single Mojang textures may be shipped in the mod (Anton). This replaces the earlier "never commit Mojang's
+  pixels" rule. Mojang's EULA only rules out a "substantial part" of their content, so keep it to single textures.
+  - The 36 Programmer Art+ textures left out for being close to Mojang's are now in (621 from the pack).
+  - Copper ore, deepslate copper ore and copper ingot are Programmer Art's iron ones in orange, like the old tech mods had
+    (`scripts/art/classic_copper.py`). Drawn from Minecraft's textures, not from IC2's, which belong to its authors.
+  - Classic's gravel is now Beta's real one instead of our lookalike. Load-time recolouring stays where it already works.

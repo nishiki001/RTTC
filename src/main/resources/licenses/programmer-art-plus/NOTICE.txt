@@ -1,4 +1,4 @@
-The textures in assets/minecraft/textures are from Programmer Art+ v2.6.0 by Crackers0106 and contributors
+The textures in assets/minecraft/textures, except copper_ore, deepslate_copper_ore and copper_ingot, are from Programmer Art+ v2.6.0 by Crackers0106 and contributors
 (see CREDITS.txt), licensed under Creative Commons Attribution 4.0 International (see LICENSE,
 https://creativecommons.org/licenses/by/4.0/).
 

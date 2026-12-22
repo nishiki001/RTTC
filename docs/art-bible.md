@@ -9,7 +9,8 @@ Everything RTTC draws must sit next to vanilla's Programmer Art (pre-1.14 textur
 - Machines: grey/iron bodies with simple faces (IC2-classic/BuildCraft era feel), not modern bevelled panels.
 - Prefer Minecraft's own textures. For a variant of something vanilla has, recolour the original at load time instead of
   drawing a new sprite: use `data/ModSpriteSourceProvider`, either with a palette from `scripts/art/palettes.py`
-  (flint tools are darkened stone tools) or `rttc:brighten` (Classic's grass and leaves). Never commit Mojang's pixels, edited or not; the repo is public.
+  (flint tools are darkened stone tools) or `rttc:brighten` (Classic's grass and leaves). A few of Mojang's
+  textures, edited or not, may be committed where that is simpler; keep it to single textures, never whole sets.
 - Vanilla blocks and items newer than Programmer Art use Programmer Art+ (CC BY 4.0), imported by
   `scripts/art/import_programmer_art_plus.py`. Don't edit those files; keep the credits in README and `licenses/`.
 - Reference: compare against vanilla programmer_art textures in the client jar, not modern textures.
