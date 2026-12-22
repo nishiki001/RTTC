@@ -84,6 +84,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('A', ModItems.ADOBE_BRICKS.get()).define('F', Items.FURNACE)
                 .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS.get()))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.AIR_HATCH.get())
+                .pattern(" B ").pattern("BAB").pattern(" B ")
+                .define('A', ModItems.ADOBE_BRICKS.get()).define('B', Items.IRON_BARS)
+                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS.get()))
+                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CRUCIBLE_LINING.get()) // one plate for each side but the top
                 .pattern("P P").pattern("PPP")
                 .define('P', ModTags.IRON_PLATES)

@@ -57,8 +57,13 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 
 ## Bellows
 
-Place them against any Adobe Bricks block in the **bottom layer** of a bloomery: the nozzle points at the block you click. Then connect a shaft to the back, a side or the
-bottom. While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 7.5 seconds. More bellows don't make
+They blow through an **Air Hatch** ([recipe](Recipes.md#shafts-and-machines)):
+
+1. Swap a brick in the **bottom layer** of the bloomery for an Air Hatch, with the grate facing outwards. It does if you stand outside.
+2. Place the bellows against the grate: the nozzle points at the block you click.
+3. Connect a shaft to the back, a side or the bottom.
+
+While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 7.5 seconds. More bellows don't make
 it faster still. They only use power while there is a fire.
 
 A [crucible](Crucible.md) needs two of them, and at 2 rad/s, so on a windmill.

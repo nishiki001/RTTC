@@ -4,8 +4,8 @@ import net.minecraft.core.BlockPos;
 
 /** The block entity of a fire that bellows can blow at, usually a multiblock's controller. */
 public interface Stokable {
-    /** Whether bellows pointing at this block reach the fire. May look at the shape, so bellows only ask now and then. */
-    boolean takesAirAt(BlockPos wall);
+    /** Whether an air hatch here leads to the fire. May look at the shape, so bellows only ask now and then. */
+    boolean takesAirAt(BlockPos hatch);
 
     /** Whether it burns right now. Bellows need no power otherwise. */
     boolean isBurning();

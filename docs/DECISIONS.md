@@ -292,3 +292,6 @@
     of ruining it. `Stokable.airSpeed()` makes the bellows need 2 rad/s, which only a windmill has.
   - Alloys are recipes (`rttc:alloying`, two sized ingredients). An input slot never takes what the other one holds, or one hopper would jam it.
   - The molten metal is part of the controller's own model, which may reach one block further. So it needs no renderer and no second block to keep in step.
+- 2026-12-22: Bellows blow through an air hatch, not into solid brick (Anton). It may replace any outer brick in the bottom layer of a bloomery or crucible.
+  - `MultiblockPattern` places can name a second block that is as good. The hatch is optional: a bloomery without bellows needs none.
+  - It has a front, and only bellows at its grate work. 4 iron bars and a brick block, cheap because a crucible needs two.

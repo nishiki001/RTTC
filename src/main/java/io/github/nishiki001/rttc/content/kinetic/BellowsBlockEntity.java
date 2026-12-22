@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
+import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -7,6 +8,7 @@ import io.github.nishiki001.rttc.kinetic.Stokable;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,17 +19,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-/** Looks now and then for the fire behind the wall in front, and blows while it burns. */
+/** Looks now and then for the fire behind the air hatch in front, and blows while it burns. */
 public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 100;
     private static final int SEARCH_INTERVAL = 40;
-    /** From a wall to its controller: enough for a multiblock 3 wide. */
+    /** From a hatch to its controller: enough for a multiblock 3 wide. */
     private static final int SEARCH_RANGE = 2;
     private static final int STROKE = 40; // ticks up and down
 
     @Nullable
     private BlockPos fire;
-    private boolean searched, burning;
+    private boolean searched, hatch, burning;
     private int needsSpeed; // in rad/s, if the shafts are too slow for the fire, or 0
     private long lastTick;
     private int stroke, lastStroke; // client only
@@ -44,6 +46,9 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
     @Nullable
     @Override
     public Component problem() {
+        if (!this.hatch) {
+            return Component.translatable("message.rttc.bellows.no_hatch");
+        }
         if (this.fire == null) {
             return Component.translatable("message.rttc.bellows.no_fire");
         }
@@ -77,7 +82,14 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
     /** Hearths can share a wall, so one that burns goes first. */
     @Nullable
     private BlockPos search(ServerLevel level) {
-        BlockPos wall = this.worldPosition.relative(getBlockState().getValue(BellowsBlock.FACING));
+        Direction facing = getBlockState().getValue(BellowsBlock.FACING);
+        BlockPos wall = this.worldPosition.relative(facing);
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, wall);
+        BlockState front = chunk == null ? null : chunk.getBlockState(wall);
+        this.hatch = front != null && front.getBlock() instanceof AirHatchBlock && front.getValue(AirHatchBlock.FACING) == facing.getOpposite();
+        if (!this.hatch) {
+            return null;
+        }
         BlockPos unlit = null;
         for (BlockPos pos : BlockPos.betweenClosed(wall.offset(-SEARCH_RANGE, 0, -SEARCH_RANGE), wall.offset(SEARCH_RANGE, 0, SEARCH_RANGE))) {
             Stokable found = stokable(level, pos);

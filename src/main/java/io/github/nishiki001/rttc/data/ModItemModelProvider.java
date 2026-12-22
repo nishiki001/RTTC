@@ -30,7 +30,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TIN_INGOT.get());
         basicItem(ModItems.BRONZE_INGOT.get());
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
-        for (String block : new String[] {"adobe_bricks", "bloomery", "crucible", "crucible_lining", "tin_ore", "deepslate_tin_ore"}) {
+        for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "tin_ore", "deepslate_tin_ore"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
         for (var item : ModItems.KINETIC) {

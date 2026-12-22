@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.multiblock;
 
+import com.google.common.collect.Sets;
 import io.github.nishiki001.rttc.RTTC;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -89,7 +90,7 @@ public final class MultiblockTests {
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block instanceof MultiblockController controller) {
                 found++;
-                var materials = controller.multiblock().materials().keySet();
+                var materials = Sets.union(controller.multiblock().materials().keySet(), controller.multiblock().alternatives());
                 h.assertTrue(materials.size() <= MultiblockController.MAX_MATERIALS, block + " takes too many kinds of block: " + materials);
                 h.assertTrue(block.asItem() != Items.AIR, block + " has no item");
                 materials.forEach(m -> h.assertTrue(m.asItem() != Items.AIR, block + " takes " + m + ", which has no item"));

@@ -43,6 +43,7 @@ public final class ModItems {
     public static final DeferredItem<Item> IRON_PLATE = ModRegistries.ITEMS.registerSimpleItem("iron_plate");
     public static final DeferredItem<HammerItem> HAMMER = ModRegistries.ITEMS.registerItem("hammer", HammerItem::new);
 
+    public static final DeferredItem<BlockItem> AIR_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AIR_HATCH);
     public static final DeferredItem<BlockItem> CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CRUCIBLE);
     public static final DeferredItem<BlockItem> CRUCIBLE_LINING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CRUCIBLE_LINING);
     public static final DeferredItem<Item> BRONZE_INGOT = ModRegistries.ITEMS.registerSimpleItem("bronze_ingot");

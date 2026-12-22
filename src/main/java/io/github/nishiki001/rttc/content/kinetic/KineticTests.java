@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
+import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
@@ -499,6 +500,7 @@ public final class KineticTests {
         bellows(h, 2, Direction.EAST);
         BlockPos controller = new BlockPos(4, Y, Z - 1);
         hearth(h, controller, ModBlocks.BLOOMERY.get());
+        hatch(h, at(3), Direction.WEST);
         BloomeryBlockEntity bloomery = h.getBlockEntity(controller);
         bloomery.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 1));
         bloomery.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 1));
@@ -534,6 +536,7 @@ public final class KineticTests {
         shaft(h, 1, KineticMaterial.WOOD);
         bellows(h, 2, Direction.EAST);
         CrucibleBlockEntity crucible = crucible(h, new BlockPos(4, Y, Z - 1));
+        hatch(h, at(3), Direction.WEST);
         h.runAfterDelay(60, () -> crucible.setLit(true));
         h.runAfterDelay(80, () -> {
             h.assertTrue(crucible.isLit(), "should burn");
@@ -560,6 +563,9 @@ public final class KineticTests {
             h.setBlock(pos.east(), ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
         }
         CrucibleBlockEntity crucible = crucible(h, controller);
+        hatch(h, gearbox.east(2), Direction.WEST);
+        hatch(h, gearbox.east(2).south(), Direction.WEST);
+        h.assertTrue(crucible.isFormed(), "hatches should count as bricks");
         h.runAfterDelay(5, () -> crucible.setLit(true));
         h.runAfterDelay(125, () -> {
             h.assertBlockProperty(gearbox.east(), BellowsBlock.BLOWING, true);
@@ -568,6 +574,10 @@ public final class KineticTests {
             BlockPos.betweenClosed(hub.offset(0, 0, -1), hub.offset(6, 1, 1)).forEach(p -> h.setBlock(p, Blocks.AIR));
             h.succeed();
         });
+    }
+
+    private static void hatch(GameTestHelper h, BlockPos pos, Direction facing) {
+        h.setBlock(pos, ModBlocks.AIR_HATCH.get().defaultBlockState().setValue(AirHatchBlock.FACING, facing));
     }
 
     private static void bellows(GameTestHelper h, int x, Direction facing) {
@@ -662,21 +672,28 @@ public final class KineticTests {
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void bellowsMustPointAtTheBottomLayer(GameTestHelper h) {
+    public static void bellowsNeedAnAirHatchInTheBottomLayer(GameTestHelper h) {
         BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
         BlockPos above = at(2).above();
         h.setBlock(above, ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
+        h.assertTrue(bloomery.isFormed(), "a hatch should count as a brick");
+        hatch(h, at(3).above(), Direction.WEST);
+        h.assertFalse(bloomery.isFormed(), "but only in the bottom layer");
         h.runAfterDelay(10, () -> {
             problem(h, at(2), "message.rttc.bellows.unlit");
             problem(h, above, "message.rttc.bellows.no_fire");
-            bellows(h, 2, Direction.NORTH);
+            hatch(h, at(3), Direction.NORTH);
         });
         h.runAfterDelay(60, () -> { // it looks again now and then
-            problem(h, at(2), "message.rttc.bellows.no_fire");
-            bellows(h, 2, Direction.EAST);
-            h.destroyBlock(new BlockPos(4, Y, Z - 1));
+            problem(h, at(2), "message.rttc.bellows.no_hatch"); // its grate is on another side
+            h.setBlock(at(3), ModBlocks.ADOBE_BRICKS.get());
         });
         h.runAfterDelay(110, () -> {
+            problem(h, at(2), "message.rttc.bellows.no_hatch");
+            hatch(h, at(3), Direction.WEST);
+            h.destroyBlock(new BlockPos(4, Y, Z - 1));
+        });
+        h.runAfterDelay(160, () -> {
             problem(h, at(2), "message.rttc.bellows.no_fire"); // no crash when the bloomery is gone
             h.assertTrue(bloomery.isRemoved(), "the bloomery should be gone");
             h.succeed();

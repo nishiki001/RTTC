@@ -23,10 +23,11 @@ public class CrucibleBlock extends HearthBlock {
 
     /** Wide and low: a solid base, and walls around an iron lining that is open at the top. */
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("AAA", "AAA", "ACA")
+            .layer("WWW", "WAW", "WCW")
             .layer("AAA", "ALA", "AAA")
             .layer("   ", " . ", "   ")
-            .controller('C').block('A', ModBlocks.ADOBE_BRICKS).block('L', ModBlocks.CRUCIBLE_LINING).clear('.')
+            .controller('C').block('A', ModBlocks.ADOBE_BRICKS).block('W', ModBlocks.ADOBE_BRICKS, ModBlocks.AIR_HATCH)
+            .block('L', ModBlocks.CRUCIBLE_LINING).clear('.')
             .build();
 
     public CrucibleBlock(Properties properties) {

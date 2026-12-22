@@ -48,7 +48,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
   put in by hand or by hopper; the output goes into an inventory next to it, or drops. Blocked output pauses the machine.
 - **Saw:** 6 planks per log. **Millstone:** bone → 6 bone meal, cobblestone → gravel → sand, flowers → 2x
   dye, sugar cane → 2 sugar, wheat → flour → more bread. No ore doubling: that is the macerator's job.
-- **Bellows:** pointing at the bottom layer of a bloomery, doubles its speed for the same charcoal. Any fire can be `Stokable`.
+- **Bellows:** pointing at an air hatch (Anton) in the bottom layer of a bloomery, doubles its speed for the same charcoal. Any fire can be `Stokable`.
 - **Iron plates (Anton):** 2 ingots → 1 plate with an iron hammer (tag `rttc:hammers`), 3 → 2 with steam, 1 → 1 with electricity. Vanilla's
   hopper takes 5 plates.
 - **Tin ore** in every world type, only in new chunks.

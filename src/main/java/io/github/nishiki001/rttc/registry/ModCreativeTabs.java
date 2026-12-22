@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ADOBE_BRICK.get());
                         out.accept(ModItems.ADOBE_BRICKS.get());
                         out.accept(ModItems.BLOOMERY.get());
+                        out.accept(ModItems.AIR_HATCH.get());
                         out.accept(ModItems.HAMMER.get());
                         out.accept(ModItems.IRON_PLATE.get());
                         ModItems.KINETIC.forEach(out::accept);

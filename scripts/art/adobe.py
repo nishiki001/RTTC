@@ -56,11 +56,24 @@ def front(block, lit, left=4, top=7):
     return im
 
 
+def hatch(block):
+    """The block with an iron grate where the nozzle of the bellows goes."""
+    im, light, iron, dark = block.copy(), (206, 206, 206), (150, 150, 150), (72, 72, 72)
+    for y in range(6, 15):
+        for x in range(3, 13):
+            edge = x in (3, 12) or y in (6, 14)
+            bar = x in (6, 9) or y == 10
+            colour = (light if x == 3 or y == 6 else iron) if edge else dark if bar else SOOT[0]
+            im.putpixel((x, y), (*colour, 255))
+    return im
+
+
 bricks = recolour("adobe_bricks", FIRED, None, 35, 230)
 for name, im in {
     "block/adobe_bricks": bricks,
     "block/bloomery_front": front(bricks, False),
     "block/bloomery_front_on": front(bricks, True),
+    "block/air_hatch_front": hatch(bricks),
     "block/crucible_front": front(bricks, False, 2, 10),
     "block/crucible_front_on": front(bricks, True, 2, 10),
     "item/adobe": recolour("adobe", DAMP, DAMP_STRAW, 72, 215),

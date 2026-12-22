@@ -42,7 +42,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.crucible.no_input", "Needs two metals, like 3 copper and 1 tin");
         add("gui.rttc.crucible.heat", "Heat: %s \u00b0C");
         add("gui.rttc.crucible.too_cold", "Metal melts at %s \u00b0C");
-        add("gui.rttc.crucible.bellows", "It takes a fire and two bellows at %s rad/s");
+        add("gui.rttc.crucible.bellows", "It takes a fire and two bellows with air hatches, at %s rad/s");
         for (KineticMaterial material : KineticMaterial.values()) {
             add("block.rttc." + material.prefix + "_shaft", material.englishName + " Shaft");
             add("block.rttc." + material.prefix + "_gearbox", material.englishName + " Gearbox");
@@ -61,13 +61,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
         add("item.rttc.raw_tin", "Raw Tin");
         add("item.rttc.tin_ingot", "Tin Ingot");
+        add("block.rttc.air_hatch", "Air Hatch");
         add("block.rttc.crucible", "Crucible");
         add("block.rttc.crucible_lining", "Crucible Lining");
         add("item.rttc.bronze_ingot", "Bronze Ingot");
         add("message.rttc.kinetic.mismatched", "Water wheels and windmills turn at different speeds and jam each other");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
-        add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery or crucible");
+        add("message.rttc.bellows.no_hatch", "Point it at the grate of an air hatch");
+        add("message.rttc.bellows.no_fire", "The air hatch must be in the bottom layer of a bloomery or crucible");
         add("message.rttc.bellows.too_slow", "Too slow: this fire needs %s rad/s, which takes a windmill");
         add("message.rttc.bellows.unlit", "The fire is out");
         add("message.rttc.kinetic.still", "No power");
@@ -88,6 +90,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.kinetic.limit", "Takes up to %s Nm");
         add("jei.rttc.kinetic", "%s s at %s Nm, 1 rad/s");
         add("jei.rttc.multiblock", "Multiblock Structure");
+        add("jei.rttc.multiblock.instead", "Optional: can replace a brick in the bottom layer, grate outwards. Bellows blow into it.");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");
         add("jei.rttc.crucible", "%s s at %s \u00b0C");

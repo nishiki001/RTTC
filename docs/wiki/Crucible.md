@@ -18,7 +18,8 @@ The mouth of the Crucible block must face outwards. Right-click it to see what i
 
 ## Make it hot
 
-1. Point **two bellows** at bricks in the **bottom layer**: at the sides or the back.
+1. Swap **two bricks** in the **bottom layer** for [Air Hatches](Water-Power.md#bellows), at the sides or the back, with the grates outwards. Put
+   **bellows** against each grate.
 2. Drive both from a windmill. They need 200 Nm together, and 2 rad/s. A water wheel turns too slowly: the bellows then stand still, and
    tell you so when you right-click them.
 3. Right-click the Crucible block. Put 3 **copper** and 1 **tin** in the two slots left of the arrow, in any order, and **charcoal** in the slot under

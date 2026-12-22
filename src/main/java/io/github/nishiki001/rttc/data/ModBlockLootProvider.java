@@ -25,6 +25,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
+        dropSelf(ModBlocks.AIR_HATCH.get());
         ModBlocks.SHAFTS.values().forEach(b -> dropSelf(b.get()));
         ModBlocks.GEARBOXES.values().forEach(b -> dropSelf(b.get()));
         ModBlocks.CLUTCHES.values().forEach(b -> dropSelf(b.get()));

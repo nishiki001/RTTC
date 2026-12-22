@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
+import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -41,6 +42,9 @@ public final class ModBlocks {
     /** Fired adobe: the walls of a bloomery or crucible. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
+    /** Lets the air of bellows into a bloomery or crucible. */
+    public static final DeferredBlock<AirHatchBlock> AIR_HATCH = ModRegistries.BLOCKS.register("air_hatch",
+            () -> new AirHatchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
     /** The bloomery's controller; glows while lit. */
     public static final DeferredBlock<BloomeryBlock> BLOOMERY = ModRegistries.BLOCKS.register("bloomery",
             () -> new BloomeryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)

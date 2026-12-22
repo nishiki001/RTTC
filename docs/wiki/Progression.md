@@ -36,13 +36,13 @@ stage is water and wind.
 1. **Water wheel and shafts.** They only need wood. Put the wheel in flowing water.
 2. **Saw.** 4 iron. It cuts 6 planks from a log instead of 4, and works on its own with a hopper and a chest.
 
-3. **Bellows.** 3 leather. They make the bloomery twice as fast.
+3. **Bellows and an Air Hatch.** 3 leather and 4 iron bars. They make the bloomery twice as fast.
 4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It needs two water wheels.
 5. **Windmill.** Wood, wool and siding from the saw. Machines on it work twice as fast, and high up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
    puzzle, and thunderstorms break wooden shafts.
 
 6. **Tin.** Pale blue ore between y = -16 and 96, most of it around 40, a bit rarer than copper. It needs a stone pickaxe and smelts in a furnace.
    It only appears in newly explored parts of a world.
-7. **[Crucible](Crucible.md).** 6 iron plates and 24 Adobe Bricks blocks. With two bellows on a windmill it melts 3 copper and 1 tin into 4 **bronze**.
+7. **[Crucible](Crucible.md).** 6 iron plates and 24 Adobe Bricks blocks. With two bellows on a windmill, each with an Air Hatch, it melts 3 copper and 1 tin into 4 **bronze**.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. **Steam** comes next, made with bronze. It isn't in the mod yet.

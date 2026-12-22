@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.inputs.IJeiGuiEventListener;
 import mezz.jei.api.gui.widgets.IButtonWidget;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -54,10 +55,12 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
         addBlock(builder, 0, new ItemStack(page.controller));
         int[] index = {1};
         page.multiblock.multiblock().materials().forEach((block, count) -> addBlock(builder, index[0]++, new ItemStack(block, count)));
+        page.multiblock.multiblock().alternatives().forEach(block -> addBlock(builder, index[0]++, new ItemStack(block))
+                .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable("jei.rttc.multiblock.instead"))));
     }
 
-    private static void addBlock(IRecipeLayoutBuilder builder, int index, ItemStack stack) {
-        builder.addInputSlot(SLOTS_X + index / SLOTS_PER_COLUMN * 18, SLOTS_Y + index % SLOTS_PER_COLUMN * 20)
+    private static IRecipeSlotBuilder addBlock(IRecipeLayoutBuilder builder, int index, ItemStack stack) {
+        return builder.addInputSlot(SLOTS_X + index / SLOTS_PER_COLUMN * 18, SLOTS_Y + index % SLOTS_PER_COLUMN * 20)
                 .setStandardSlotBackground().addItemStack(stack);
     }
 

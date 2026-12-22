@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/air_hatch",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/air_hatch"
+    },
+    "facing=south": {
+      "model": "rttc:block/air_hatch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/air_hatch",
+      "y": 270
+    }
+  }
+}

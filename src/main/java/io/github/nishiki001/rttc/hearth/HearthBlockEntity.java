@@ -191,8 +191,8 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
 
     /** The bottom layer, all around. */
     @Override
-    public boolean takesAirAt(BlockPos wall) {
-        return wall.getY() == this.worldPosition.getY() && pattern().isWall(this.worldPosition, getBlockState().getValue(HearthBlock.FACING), wall);
+    public boolean takesAirAt(BlockPos hatch) {
+        return hatch.getY() == this.worldPosition.getY() && pattern().isWall(this.worldPosition, getBlockState().getValue(HearthBlock.FACING), hatch);
     }
 
     @Override

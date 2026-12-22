@@ -18,11 +18,11 @@ public class BloomeryBlock extends HearthBlock {
 
     /** A solid base with a hollow tower on it, open at the top. */
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("AAA", "AAA", "ACA")
+            .layer("WWW", "WAW", "WCW")
             .layer("AAA", "A.A", "AAA")
             .layer("AAA", "A.A", "AAA")
             .layer(" A ", "A.A", " A ")
-            .controller('C').block('A', ModBlocks.ADOBE_BRICKS).clear('.')
+            .controller('C').block('A', ModBlocks.ADOBE_BRICKS).block('W', ModBlocks.ADOBE_BRICKS, ModBlocks.AIR_HATCH).clear('.')
             .build();
 
     public BloomeryBlock(Properties properties) {

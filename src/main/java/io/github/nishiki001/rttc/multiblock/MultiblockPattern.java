@@ -3,8 +3,10 @@ package io.github.nishiki001.rttc.multiblock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -34,10 +36,10 @@ public final class MultiblockPattern {
     /** UNLOADED: some of it is in a chunk that isn't loaded, so nobody knows. Machines wait, they don't break. */
     public enum Status { FORMED, INCOMPLETE, UNLOADED }
 
-    /** One place in the shape. {@code block} is null where the place must be clear (air, snow or plants). */
-    public record Part(@Nullable Supplier<? extends Block> block) {
+    /** One place in the shape. {@code block} is null where the place must be clear (air, snow or plants); {@code instead} is as good, or null. */
+    public record Part(@Nullable Supplier<? extends Block> block, @Nullable Supplier<? extends Block> instead) {
         boolean matches(BlockState state) {
-            return this.block != null ? state.is(this.block.get()) : state.canBeReplaced() && state.getFluidState().isEmpty();
+            return this.block != null ? state.is(this.block.get()) || this.instead != null && state.is(this.instead.get()) : state.canBeReplaced() && state.getFluidState().isEmpty();
         }
     }
 
@@ -98,6 +100,17 @@ public final class MultiblockPattern {
         return materials;
     }
 
+    /** Blocks that may take the place of some of the {@link #materials}. */
+    public Set<Block> alternatives() {
+        Set<Block> alternatives = new LinkedHashSet<>();
+        for (Cell cell : this.cells[0]) {
+            if (cell.part.instead != null) {
+                alternatives.add(cell.part.instead.get());
+            }
+        }
+        return alternatives;
+    }
+
     private Status scan(Level level, BlockPos controller, Direction facing, @Nullable List<Problem> problems) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         LevelChunk chunk = null;
@@ -154,12 +167,18 @@ public final class MultiblockPattern {
         }
 
         public Builder block(char symbol, Supplier<? extends Block> block) {
-            this.parts.put(symbol, new Part(block));
+            this.parts.put(symbol, new Part(block, null));
+            return this;
+        }
+
+        /** A place for one block, where another one is just as good. */
+        public Builder block(char symbol, Supplier<? extends Block> block, Supplier<? extends Block> instead) {
+            this.parts.put(symbol, new Part(block, instead));
             return this;
         }
 
         public Builder clear(char symbol) {
-            this.parts.put(symbol, new Part(null));
+            this.parts.put(symbol, new Part(null, null));
             return this;
         }
 

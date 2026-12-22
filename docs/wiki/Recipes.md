@@ -76,6 +76,7 @@ Any planks work. For iron parts, use iron ingots instead of planks and iron shaf
 | 1 Water Wheel | 8 Planks around a Wooden Shaft |
 | 1 Windmill | Wooden Shaft in the middle, 4 Wooden Siding on the sides, 4 Wool of any colour in the corners |
 | 1 Millstone | 8 Stone (smelted cobblestone) around a Wooden Shaft |
+| 1 Air Hatch | 4 Iron Bars around an Adobe Bricks block |
 | 1 Bread | 1 Flour, in a furnace or smoker |
 | 1 Tin Ingot | 1 Raw Tin or Tin Ore, in a furnace or blast furnace |
 
