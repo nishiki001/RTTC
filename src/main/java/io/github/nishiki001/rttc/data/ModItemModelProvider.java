@@ -43,6 +43,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "tin_ore", "deepslate_tin_ore"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
+        withExistingParent("item_pipe", modLoc("block/item_pipe_item"));
+        withExistingParent("extractor_pipe", modLoc("block/extractor_pipe_item"));
         for (var item : ModItems.KINETIC) {
             String name = item.getId().getPath();
             withExistingParent(name, modLoc("block/" + switch (name) {

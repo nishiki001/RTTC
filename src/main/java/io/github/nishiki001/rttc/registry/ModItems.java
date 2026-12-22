@@ -58,6 +58,8 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
+    public static final DeferredItem<BlockItem> ITEM_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ITEM_PIPE);
+    public static final DeferredItem<BlockItem> EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXTRACTOR_PIPE);
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",

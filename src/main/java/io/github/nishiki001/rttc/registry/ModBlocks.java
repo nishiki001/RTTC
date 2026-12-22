@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
@@ -100,6 +101,10 @@ public final class ModBlocks {
     public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
     public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 
+    public static final DeferredBlock<ItemPipeBlock> ITEM_PIPE = ModRegistries.BLOCKS.register("item_pipe", () -> new ItemPipeBlock(false, pipe()));
+    /** Pulls items out of the inventories next to it, unless it has a redstone signal. */
+    public static final DeferredBlock<ItemPipeBlock> EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("extractor_pipe", () -> new ItemPipeBlock(true, pipe()));
+
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** Two halves: under water, and above it what you harvest. */
@@ -109,6 +114,10 @@ public final class ModBlocks {
             () -> new RiceEarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
+
+    private static BlockBehaviour.Properties pipe() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
 
     private static BlockBehaviour.Properties steamMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);

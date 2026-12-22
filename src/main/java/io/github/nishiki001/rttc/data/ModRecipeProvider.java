@@ -198,6 +198,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.STORAGE_BLOCKS_IRON)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ITEM_PIPE.get(), 8)
+                .pattern("PGP")
+                .define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.EXTRACTOR_PIPE.get())
+                .requires(ModItems.ITEM_PIPE.get()).requires(ModTags.IRON_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_pipe", has(ModItems.ITEM_PIPE.get()))
+                .save(output);
         hammering(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         hammering(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         hammering(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);

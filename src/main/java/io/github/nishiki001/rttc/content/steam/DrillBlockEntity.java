@@ -25,17 +25,20 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Goes through the 9 columns below it, layer by layer, down to the bottom of the world. Leaves alone what can't be broken, what has an
- * inventory, and what a protection mod forbids. It digs like an iron pickaxe.
+ * inventory, and what a protection mod forbids. It digs like an iron pickaxe, and
+ * also leaves alone what that gets nothing from.
  */
 public class DrillBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 1000;
     private static final int LAYER = 9;
+    private static final ItemStack TOOL = new ItemStack(Items.IRON_PICKAXE);
     /** Work for a block, in ticks at 1 rad/s: a bit for every block, and more for hard ones. Stone takes 1 s with steam. */
     private static final int WORK = 20, WORK_PER_HARDNESS = 40;
 
@@ -106,7 +109,8 @@ public class DrillBlockEntity extends BlockEntity implements KineticMachine {
             }
             BlockState state = chunk.getBlockState(pos);
             float hardness = state.getDestroySpeed(level, pos);
-            if (state.isAir() || state.getBlock() instanceof LiquidBlock || hardness < 0 || state.hasBlockEntity()) {
+            if (state.isAir() || state.getBlock() instanceof LiquidBlock || hardness < 0 || state.hasBlockEntity()
+                    || state.requiresCorrectToolForDrops() && !TOOL.isCorrectToolForDrops(state)) {
                 advance(level);
                 continue;
             }
@@ -135,14 +139,14 @@ public class DrillBlockEntity extends BlockEntity implements KineticMachine {
     }
 
     private void dig(ServerLevel level, BlockPos pos, BlockState state) {
-        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, FakePlayerFactory.getMinecraft(level))).isCanceled()) {
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        if (!level.mayInteract(player, pos) || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled()) {
             return;
         }
-        ItemStack tool = new ItemStack(Items.IRON_PICKAXE);
-        if (!state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state)) {
-            Block.getDrops(state, level, pos, null, null, tool).stream().filter(s -> !s.isEmpty()).forEach(this.dug::add);
-        }
+        Block.getDrops(state, level, pos, null, null, TOOL).stream().filter(s -> !s.isEmpty()).forEach(this.dug::add);
         level.destroyBlock(pos, false);
+        this.ejectIn = Ejector.INTERVAL;
+        eject(level); // so that it only waits when there is no room
     }
 
     private void eject(ServerLevel level) {

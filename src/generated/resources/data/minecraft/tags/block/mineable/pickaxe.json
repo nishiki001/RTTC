@@ -18,6 +18,8 @@
     "rttc:steam_blower",
     "rttc:pump",
     "rttc:drill",
+    "rttc:item_pipe",
+    "rttc:extractor_pipe",
     "rttc:copper_chest",
     "rttc:iron_chest",
     "rttc:bronze_chest",

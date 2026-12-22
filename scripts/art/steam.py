@@ -79,6 +79,30 @@ def with_opening(colour, x0, y0, x1, y1):
 
 with_opening(lambda x, y: shade(IRON, 0), 3, 5, 12, 11).save(OUT / "drill_front.png", optimize=True)
 with_opening(lambda x, y: (44, 84, 200) if y > 6 and (x + y) % 5 else (96, 140, 236) if y > 5 else (30, 34, 48), 5, 3, 10, 12).save(OUT / "pump_side.png", optimize=True)
+def pipe(extractor):
+    """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in bronze frames around glass."""
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            across, along = 4 <= x < 12, 4 <= y < 12
+            if not (across or along):
+                continue
+            core = across and along
+            edge = x in (4, 11) and (core or across) or y in (4, 11) and (core or along)
+            rim = not core and (y in (0, 15) and across or x in (0, 15) and along)
+            if edge or rim:
+                level = 0.85 if x == 4 or y == 4 else 0.5 if core else 0.65
+                im.putpixel((x, y), (*shade(BRONZE_BLOCK, level), 255))
+            elif core and extractor:
+                hole = 6 <= x < 10 and 6 <= y < 10
+                im.putpixel((x, y), (*(shade(IRON, 0.02) if hole else shade(IRON, 0.75 if x + y < 15 else 0.45)), 255))
+            elif core and (x, y) in ((6, 8), (7, 7), (8, 6)):
+                im.putpixel((x, y), (232, 244, 250, 255))  # a glint
+    return im
+
+
+pipe(False).save(OUT / "item_pipe.png", optimize=True)
+pipe(True).save(OUT / "extractor_pipe.png", optimize=True)
 bit = tinted(vanilla("iron_block"), IRON, 0.25, 0.45)
 for y in range(16):
     for x in range(16):

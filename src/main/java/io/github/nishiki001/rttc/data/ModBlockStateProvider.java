@@ -17,13 +17,16 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Blockstates and block models. */
@@ -63,6 +66,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         steamEngine();
         tripHammer();
         steamBlower();
+        pipe(ModBlocks.ITEM_PIPE.get(), "item_pipe");
+        pipe(ModBlocks.EXTRACTOR_PIPE.get(), "extractor_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
     }
@@ -335,6 +340,39 @@ public class ModBlockStateProvider extends BlockStateProvider {
         model.texture("iron", ResourceLocation.withDefaultNamespace("block/iron_block"));
         box(model, "#iron", 4.5F, 6 + lift, 4.5F, 11.5F, 9 + lift, 11.5F);
         box(model, "#iron", 7, 9 + lift, 7, 9, 12 + lift, 9);
+    }
+
+    /** An arm to each side that is connected, and a pane on the others. All faces can also be seen from inside, through the glass. */
+    private void pipe(Block block, String name) {
+        ResourceLocation texture = modLoc("block/" + name);
+        BlockModelBuilder arm = pipeModel(name + "_arm", texture), end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);
+        pane(end, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
+        pipeSides(arm, 0, 4);
+        pipeSides(item, 0, 16);
+        MultiPartBlockStateBuilder pipe = getMultipartBuilder(block);
+        for (Direction side : Direction.values()) {
+            int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+            BooleanProperty connected = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
+            pipe.part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(connected, true).end()
+                    .part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false).end();
+        }
+    }
+
+    private BlockModelBuilder pipeModel(String name, ResourceLocation texture) {
+        return models().withExistingParent(name, mcLoc("block/block")).renderType("cutout").texture("pipe", texture).texture("particle", texture);
+    }
+
+    private static void pipeSides(BlockModelBuilder model, int from, int to) {
+        pane(model, Direction.Axis.X, 4, 4, from, 4, 12, to);
+        pane(model, Direction.Axis.X, 12, 4, from, 12, 12, to);
+        pane(model, Direction.Axis.Y, 4, 4, from, 12, 4, to);
+        pane(model, Direction.Axis.Y, 4, 12, from, 12, 12, to);
+    }
+
+    /** Without thickness, seen from both sides. */
+    private static void pane(BlockModelBuilder model, Direction.Axis axis, float x1, float y1, float z1, float x2, float y2, float z2) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2).face(Direction.get(Direction.AxisDirection.POSITIVE, axis)).texture("#pipe").end()
+                .face(Direction.get(Direction.AxisDirection.NEGATIVE, axis)).texture("#pipe").end().end();
     }
 
     /** The nozzle points north. */

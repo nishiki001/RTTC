@@ -144,6 +144,13 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Bronze Plate | Bronze Gearbox | Bronze Plate |
 | Block of Iron | Block of Iron | Block of Iron |
 
+**[Pipes](Pipes.md)**
+
+| Makes | From |
+|---|---|
+| 8 Item Pipes | Bronze Plate, Glass, Bronze Plate in a row |
+| 1 Extractor Pipe | Item Pipe, Iron Plate and Redstone Dust, anywhere in the grid |
+
 **Steam Blower:** Bellows with 4 Bronze Plates around them, one on each side.
 
 What these machines do is on the page [Steam](Steam.md).

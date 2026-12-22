@@ -14,7 +14,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 5. [x] Leather: log in the millstone -> tanning agent. **Agitated vat**, a wooden tub with a propeller at the bottom, turned by water wheels: up to 4
    buckets of water, 1 tanning agent a bucket, rotten flesh; sneak-right-click seals it with a lid; leather after about 10 minutes. Stops turning =
    the batch starts over (default, not confirmed: ingredients are kept, 4 flesh a bucket -> 4 leather).
-6. [ ] M5 steam (below): boiler, engine, trip hammer, pump, drill, item pipes, steam upgrades for bloomery and crucible.
+6. [x] M5 steam (below): boiler, engine, trip hammer, pump, drill, item pipes, steam upgrades for bloomery and crucible.
 7. [ ] Advancements for the whole progression: flint tools, fire starter, bloomery, first iron, ... up to steam.
 
 ## Milestones
@@ -33,7 +33,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 - [x] **M3 Stone age** (accepted by Anton 2026-12-22, tried but no full playthrough): flint tools, charcoal pit, bloomery.
       Plan: `docs/plans/m3-stone-age.md`.
 - [x] M4 Water and wind (built; Anton has not tried all of it yet): shafts, water wheel, windmill, saw, bellows, millstone, crucible and bronze
-- [ ] M5 Steam: boilers, engines, trip hammer, pump, drill; first visible-item pipes
+- [x] M5 Steam: boilers, engines, trip hammer, pump, drill; first visible-item pipes
 - [ ] M6 Rails and carts as main logistics; tunnel bore
 - [ ] M7 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)

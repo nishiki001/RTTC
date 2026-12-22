@@ -1,0 +1,276 @@
+package io.github.nishiki001.rttc.content.pipe;
+
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.Neighbours;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Items go into an inventory next to the pipe if one has room, otherwise on to another pipe, and back only from a dead end. Without any
+ * way they wait. An item is always in exactly one place: it leaves here in the same call in which the next one takes it. Players are only
+ * told when an item gets a new way; in between, the client moves it by itself.
+ */
+public class ItemPipeBlockEntity extends BlockEntity {
+    /** Stacks in one pipe. */
+    public static final int CAPACITY = 8;
+    /** An extractor takes this many at once, this often in ticks. */
+    public static final int PULLED = 8, PULL_INTERVAL = 20;
+    private static final int RETRY_INTERVAL = 8;
+
+    private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
+    private final List<PipeItem> items = new ArrayList<>();
+    private boolean changed;
+    private int pullFrom; // the side an extractor looks at first
+
+    public ItemPipeBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.ITEM_PIPE.get(), pos, state);
+    }
+
+    public List<PipeItem> items() {
+        return this.items;
+    }
+
+    private boolean isExtractor() {
+        return getBlockState().getBlock() instanceof ItemPipeBlock pipe && pipe.extractor;
+    }
+
+    private boolean hasRoom() {
+        return this.items.size() < CAPACITY;
+    }
+
+    /** Takes a whole stack, or nothing if it is full. */
+    private boolean accept(ServerLevel level, ItemStack stack, Direction from) {
+        if (!hasRoom()) {
+            return false;
+        }
+        PipeItem item = new PipeItem(stack, from);
+        item.to = findWay(level, item);
+        this.items.add(item);
+        this.changed = true;
+        setChanged();
+        return true;
+    }
+
+    void serverTick() {
+        ServerLevel level = (ServerLevel) this.level;
+        if (isExtractor() && every(level, PULL_INTERVAL) && this.items.isEmpty() && !level.hasNeighborSignal(this.worldPosition)) {
+            pull(level);
+        }
+        for (int i = this.items.size() - 1; i >= 0; i--) {
+            if (!move(level, this.items.get(i))) {
+                this.items.remove(i);
+                this.changed = true;
+            }
+        }
+        if (this.changed) {
+            this.changed = false;
+            setChanged();
+            ClientboundBlockEntityDataPacket packet = ClientboundBlockEntityDataPacket.create(this);
+            level.getChunkSource().chunkMap.getPlayers(new ChunkPos(this.worldPosition), false).forEach(p -> p.connection.send(packet));
+        }
+    }
+
+    private boolean every(ServerLevel level, int ticks) {
+        return (level.getGameTime() + (this.worldPosition.hashCode() & 0xFF)) % ticks == 0;
+    }
+
+    /** One tick. Returns whether it is still in this pipe. */
+    private boolean move(ServerLevel level, PipeItem item) {
+        if (item.progress == PipeItem.MIDDLE) {
+            if (item.to == null && !every(level, RETRY_INTERVAL)) {
+                return true;
+            }
+            if (item.to == null || !takes(level, item.to, item.stack)) { // things may have changed since it came in
+                Direction way = findWay(level, item);
+                this.changed |= way != item.to;
+                item.to = way;
+                if (way == null) {
+                    return true;
+                }
+            }
+        }
+        if (++item.progress < PipeItem.END) {
+            return true;
+        }
+        ItemPipeBlockEntity pipe = pipe(level, item.to);
+        if (pipe != null) {
+            if (pipe.accept(level, item.stack, item.to.getOpposite())) {
+                return false;
+            }
+        } else {
+            IItemHandler inventory = this.inventories.at(level, item.to);
+            if (inventory != null) {
+                item.stack = ItemHandlerHelper.insertItemStacked(inventory, item.stack, false);
+                if (item.stack.isEmpty()) {
+                    return false;
+                }
+            }
+        }
+        item.from = item.to; // turns round
+        item.progress = 0;
+        item.to = findWay(level, item);
+        this.changed = true;
+        return true;
+    }
+
+    /** One of the inventories that have room for some of it, or else one of the pipes. Back into a pipe only if there is nothing else. */
+    @Nullable
+    private Direction findWay(ServerLevel level, PipeItem item) {
+        Direction inventory = null, pipe = null;
+        int inventories = 0, pipes = 0;
+        for (Direction side : Direction.values()) {
+            if (side == item.from || !takes(level, side, item.stack)) {
+                continue;
+            }
+            if (pipe(level, side) != null) { // each with the same chance
+                pipe = level.random.nextInt(++pipes) == 0 ? side : pipe;
+            } else {
+                inventory = level.random.nextInt(++inventories) == 0 ? side : inventory;
+            }
+        }
+        if (inventory != null || pipe != null) {
+            return inventory != null ? inventory : pipe;
+        }
+        return pipe(level, item.from) != null && takes(level, item.from, item.stack) ? item.from : null;
+    }
+
+    private boolean takes(ServerLevel level, Direction side, ItemStack stack) {
+        if (!ItemPipeBlock.isConnected(getBlockState(), side)) {
+            return false;
+        }
+        ItemPipeBlockEntity pipe = pipe(level, side);
+        if (pipe != null) {
+            return pipe.hasRoom();
+        }
+        IItemHandler inventory = isExtractor() ? null : this.inventories.at(level, side); // or it would put back what it took
+        return inventory != null && ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), true).getCount() < stack.getCount();
+    }
+
+    @Nullable
+    private ItemPipeBlockEntity pipe(ServerLevel level, Direction side) {
+        BlockPos pos = this.worldPosition.relative(side);
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+        return chunk != null && chunk.getBlockState(pos).getBlock() instanceof ItemPipeBlock && chunk.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe
+                ? pipe : null;
+    }
+
+    /** From one inventory each time, taking turns. */
+    private void pull(ServerLevel level) {
+        Direction[] sides = Direction.values();
+        for (int i = 0; i < sides.length; i++) {
+            Direction side = sides[(this.pullFrom + i) % sides.length];
+            IItemHandler inventory = ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null ? this.inventories.at(level, side) : null;
+            for (int slot = 0; inventory != null && slot < inventory.getSlots(); slot++) {
+                ItemStack pulled = inventory.extractItem(slot, PULLED, false);
+                if (!pulled.isEmpty()) {
+                    this.pullFrom = (side.ordinal() + 1) % sides.length;
+                    accept(level, pulled, side); // it is empty, so there is room
+                    return;
+                }
+            }
+        }
+    }
+
+    /** For hoppers and machines, which can only put things in. */
+    @Nullable
+    public IItemHandler entrance(@Nullable Direction side) {
+        return side == null ? null : new IItemHandler() {
+            @Override
+            public int getSlots() {
+                return 1;
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (stack.isEmpty() || !(level instanceof ServerLevel server) || !hasRoom()) {
+                    return stack;
+                }
+                if (!simulate) {
+                    accept(server, stack.copy(), side);
+                }
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return Item.ABSOLUTE_MAX_STACK_SIZE;
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return true;
+            }
+        };
+    }
+
+    void dropContents() {
+        this.items.forEach(i -> Block.popResource(this.level, this.worldPosition, i.stack));
+        this.items.clear();
+    }
+
+    void clientTick() {
+        for (PipeItem item : this.items) {
+            if (item.progress < (item.to == null ? PipeItem.MIDDLE : PipeItem.END)) {
+                item.progress++;
+            }
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ListTag list = new ListTag();
+        this.items.forEach(i -> list.add(i.save(registries)));
+        tag.put("items", list);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.items.clear();
+        for (Tag entry : tag.getList("items", Tag.TAG_COMPOUND)) {
+            CompoundTag item = (CompoundTag) entry;
+            ItemStack.parse(registries, item.getCompound("stack")).ifPresent(s -> this.items.add(PipeItem.load(s, item)));
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}

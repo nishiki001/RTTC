@@ -1,7 +1,7 @@
 # Crucible
 
 The crucible melts copper and tin together into **bronze**. It's a wide, low hearth of adobe with an iron pot in the middle, and it
-gets hot enough only with **two bellows on a [windmill](Wind-Power.md)**.
+gets hot enough only with **two bellows on a [windmill](Wind-Power.md)**, or later with one [steam blower](Steam.md#steam-blower).
 
 ## Build it
 
@@ -33,12 +33,14 @@ The thermometer on the right shows the heat. Metal melts at the notch, at 1000 �
 | No bellows | 600 째C |
 | One | 800 째C |
 | Two or more | 1200 째C |
+| A steam blower | 1400 째C |
 
 From cold it takes about 25 seconds to get hot enough. Then you can see the molten metal in the pot.
 
 ## Good to know
 
-- **3 copper + 1 tin = 3 bronze**, every 20 seconds. One ingot is lost: the crucible is a simple machine.
+- **3 copper + 1 tin = 3 bronze**, every 20 seconds. One ingot is lost: the crucible is a simple machine. Above 1300 째C, with a [steam blower](Steam.md#steam-blower), you get
+  **all 4**, and in 10 seconds.
 - A charcoal burns for a minute, hot or not. So get the windmill going before you light it, and fill in a lot of metal at once.
 - When the wind drops and the bellows stop, it stays hot for a while. If it gets too cold, the work waits and goes on later.
 - It goes out when it runs out of metal or charcoal, when there is no room for more bronze, or when a wall is broken. It then cools down slowly.

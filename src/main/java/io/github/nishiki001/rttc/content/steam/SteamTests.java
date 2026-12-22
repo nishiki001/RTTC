@@ -281,6 +281,7 @@ public final class SteamTests {
         BlockPos kept = drill.offset(1, -1, 1);
         h.setBlock(kept, Blocks.BARREL);
         h.setBlock(drill.offset(0, -2, 0), Blocks.DIAMOND_ORE);
+        h.setBlock(drill.offset(1, -2, 1), Blocks.OBSIDIAN);
         h.setBlock(drill, ModBlocks.DRILL.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
         h.setBlock(drill.south(), Blocks.CHEST);
         h.runAfterDelay(300, () -> {
@@ -288,8 +289,33 @@ public final class SteamTests {
             h.assertTrue(chest.countItem(Items.DIRT) == 8 && chest.countItem(Items.DIAMOND) == 1, "should have dug 8 dirt and a diamond, got "
                     + chest.countItem(Items.DIRT) + " and " + chest.countItem(Items.DIAMOND));
             h.assertBlockPresent(Blocks.BARREL, kept);
+            h.assertBlockPresent(Blocks.OBSIDIAN, drill.offset(1, -2, 1));
             h.assertBlockPresent(Blocks.BEDROCK, drill.offset(1, -2, 0));
             h.assertBlockPresent(Blocks.AIR, drill.below());
+            h.succeed();
+        });
+    }
+
+    /** Stone keeps it from putting out what it dug: it waits, remembers everything when saved, and drops it when broken. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void drillWaitsWhenItIsBlocked(GameTestHelper h) {
+        boiler(h, BoilerBlockEntity.FULL, 0, 2);
+        engine(h);
+        BlockPos.betweenClosed(HAMMER.offset(-1, -1, -1), HAMMER.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.DIRT));
+        h.setBlock(HAMMER, ModBlocks.DRILL.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        h.setBlock(HAMMER.south(), Blocks.STONE);
+        DrillBlockEntity drill = h.getBlockEntity(HAMMER);
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(status(h, HAMMER).equals("message.rttc.kinetic.blocked") && drill.demand() == 0, "should be blocked, got " + status(h, HAMMER));
+            h.assertTrue(get(h, drill, "next") == 1, "should stop after one block");
+            CompoundTag saved = drill.saveWithoutMetadata(h.getLevel().registryAccess());
+            DrillBlockEntity loaded = new DrillBlockEntity(drill.getBlockPos(), drill.getBlockState());
+            loaded.loadWithComponents(saved, h.getLevel().registryAccess());
+            h.assertTrue(loaded.saveWithoutMetadata(h.getLevel().registryAccess()).equals(saved), "should remember what it dug");
+            h.destroyBlock(HAMMER);
+            h.assertItemEntityPresent(Items.DIRT, HAMMER, 2);
+            h.destroyBlock(BOILER);
+            h.assertItemEntityPresent(Items.COAL, BOILER, 2);
             h.succeed();
         });
     }

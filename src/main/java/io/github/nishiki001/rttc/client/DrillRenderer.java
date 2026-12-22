@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 /** The rods in the hole and the bit at its end. */
@@ -48,6 +49,12 @@ public final class DrillRenderer implements BlockEntityRenderer<DrillBlockEntity
     @Override
     public boolean shouldRenderOffScreen(DrillBlockEntity drill) {
         return true;
+    }
+
+    /** Also from the bottom of a deep hole. */
+    @Override
+    public boolean shouldRender(DrillBlockEntity drill, Vec3 camera) {
+        return Vec3.atCenterOf(drill.getBlockPos()).multiply(1, 0, 1).closerThan(camera.multiply(1, 0, 1), getViewDistance());
     }
 
     @Override

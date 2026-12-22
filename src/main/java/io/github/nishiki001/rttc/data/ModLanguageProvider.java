@@ -67,6 +67,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.steam_blower", "Steam Blower");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.item_pipe", "Item Pipe");
+        add("block.rttc.extractor_pipe", "Extractor Pipe");
+        add("jei.rttc.item_pipe", "Carries items into the first inventory with room. Connects to everything that has an inventory.");
+        add("jei.rttc.extractor_pipe", "Pulls items out of the inventories next to it and into pipes, 8 a second. A redstone signal stops it.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.steam_blower.blowing", "Blowing");
         add("message.rttc.pump.no_water", "It must stand on a water source");

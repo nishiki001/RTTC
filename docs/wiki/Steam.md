@@ -17,6 +17,7 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 ## Steam Engine
 
 Place it against a boiler: its back touches the boiler and the shaft goes in at the front. It uses steam only while a machine needs its power.
+Saws, millstones and trip hammers always turn, even when empty; a [clutch](Water-Power.md#parts) lets go of them.
 
 Two engines on one shaft make 4000 Nm. **Iron shafts break above 3200 Nm**, so use bronze ones, which take 8000 Nm.
 
@@ -49,4 +50,4 @@ isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 Digs a hole **3 x 3 blocks wide straight down**, to the bottom of the world, like an iron pickaxe would. What it digs comes out at the front, so put a
 chest there. If the chest is full, it waits. It needs 1000 Nm at the speed of a steam engine. A layer of stone takes 9 seconds.
 
-It leaves chests and other blocks with something in them alone, and goes through water and lava without stopping them: they can flow into the hole.
+It leaves chests and other blocks with something in them alone, also what an iron pickaxe gets nothing from, like obsidian, and goes through water and lava without stopping them: they can flow into the hole.

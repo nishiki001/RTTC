@@ -317,3 +317,6 @@
 - 2026-12-23: The drill digs a 3x3 shaft down and not a single block in front, which would only be a worse cobblestone generator. It posts NeoForge's
   `BreakEvent` with the fake player, so protection mods can stop it. Gemini would have left the drill out.
 - 2026-12-23: The pump never uses up water: one source block is enough, like an infinite spring in vanilla.
+- 2026-12-23: Item pipes: nearest inventory with room first, dead ends turn items round, nothing ever spills. The draft had items spilling at open
+  ends like early BuildCraft; that only makes lag and lost items. Pipes ask each other directly, everything else goes through `ItemHandler`.
+  Only a new route is sent to players, as a block entity packet without a block update.

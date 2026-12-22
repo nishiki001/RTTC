@@ -32,7 +32,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
-Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
+Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit together.
 
 ## Power
 

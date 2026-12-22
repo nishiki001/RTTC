@@ -49,6 +49,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
+        registration.addItemStackInfo(new ItemStack(ModItems.ITEM_PIPE.get()), Component.translatable("jei.rttc.item_pipe"));
+        registration.addItemStackInfo(new ItemStack(ModItems.EXTRACTOR_PIPE.get()), Component.translatable("jei.rttc.extractor_pipe"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));

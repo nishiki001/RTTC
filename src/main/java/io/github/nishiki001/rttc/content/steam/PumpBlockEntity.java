@@ -3,9 +3,8 @@ package io.github.nishiki001.rttc.content.steam;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import java.util.EnumMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -31,7 +29,7 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     /** In mB each time, at 1 rad/s. It waits until there is room for that much. */
     public static final int STROKE = 500;
 
-    private final Map<Direction, BlockCapabilityCache<IFluidHandler, Direction>> tanks = new EnumMap<>(Direction.class);
+    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     private boolean water, room;
     private long lastTick;
 
@@ -60,8 +58,9 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         FluidState below = chunk == null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(this.worldPosition.below());
         this.water = below.isSource() && below.is(FluidTags.WATER);
         IFluidHandler tank = this.water ? findRoom(level) : null;
+        boolean asked = this.room; // else its need isn't in the network's sum yet
         this.room = tank != null;
-        KineticNetwork network = this.room ? KineticNetworks.at(level, this.worldPosition) : null;
+        KineticNetwork network = asked && this.room ? KineticNetworks.at(level, this.worldPosition) : null;
         int speed = network == null ? 0 : network.speed();
         if (speed > 0) {
             tank.fill(new FluidStack(Fluids.WATER, STROKE * speed), IFluidHandler.FluidAction.EXECUTE);
@@ -74,12 +73,7 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     private IFluidHandler findRoom(ServerLevel level) {
         FluidStack stroke = new FluidStack(Fluids.WATER, STROKE);
         for (Direction side : Direction.values()) {
-            BlockPos next = this.worldPosition.relative(side);
-            if (side == Direction.DOWN || KineticNetworks.loadedChunk(level, next) == null) {
-                continue;
-            }
-            IFluidHandler tank = this.tanks.computeIfAbsent(side, s -> BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, next, s.getOpposite(),
-                    () -> !isRemoved(), () -> {})).getCapability();
+            IFluidHandler tank = side == Direction.DOWN ? null : this.tanks.at(level, side);
             if (tank != null && tank.fill(stroke.copy(), IFluidHandler.FluidAction.SIMULATE) == STROKE) {
                 return tank;
             }

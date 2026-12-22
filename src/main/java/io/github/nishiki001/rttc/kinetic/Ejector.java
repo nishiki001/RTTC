@@ -7,22 +7,20 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import org.jetbrains.annotations.Nullable;
 
 /** Puts what a machine made into the inventory in front of it, or out into the open. Each machine keeps one. */
 public final class Ejector {
     public static final int INTERVAL = 8; // like a hopper
 
     private final BlockEntity machine;
-    @Nullable
-    private BlockCapabilityCache<IItemHandler, Direction> front;
+    private final Neighbours<IItemHandler> inventories;
 
     public Ejector(BlockEntity machine) {
         this.machine = machine;
+        this.inventories = new Neighbours<>(machine, Capabilities.ItemHandler.BLOCK);
     }
 
     /** Returns what is left; the given stack stays as it is. */
@@ -31,10 +29,7 @@ public final class Ejector {
         if (KineticNetworks.loadedChunk(level, target) == null) {
             return stack;
         }
-        if (this.front == null || this.front.context() != facing.getOpposite()) {
-            this.front = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, level, target, facing.getOpposite(), () -> !this.machine.isRemoved(), () -> {});
-        }
-        IItemHandler inventory = this.front.getCapability();
+        IItemHandler inventory = this.inventories.at(level, facing);
         if (inventory != null) {
             return ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), false);
         }
