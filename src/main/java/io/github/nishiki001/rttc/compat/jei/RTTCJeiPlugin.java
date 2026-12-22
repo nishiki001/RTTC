@@ -62,6 +62,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.BEAM_ENGINE.get()), Component.translatable("jei.rttc.beam_engine"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.FAN.get()), Component.translatable("jei.rttc.fan"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.WINCH.get()), Component.translatable("jei.rttc.winch"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.HARVESTER.get()), Component.translatable("jei.rttc.harvester"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.TREE_SAW.get()), Component.translatable("jei.rttc.tree_saw"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), Component.translatable("jei.rttc.conveyor_belt"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), Component.translatable("jei.rttc.trip_hammer"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), Component.translatable("jei.rttc.stamp_mill"));

@@ -50,7 +50,7 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
 11. [x] **Conveyor belts** of treated planks and leather on a shaft: carry items, mobs and players; faster shaft, faster belt.
 12. [x] **Stamp mill**: 2 raw ore → 3 crushed. Loud, visible, no screen. The macerator (2 for 1) stays for electricity. No washing step.
 13. [x] **Lift** (rope and platform) and **fan** (pushes items and mobs, nothing else).
-14. [ ] **Harvester**: a scythe rotor that cuts and replants crops. **Tree saw**.
+14. [x] **Harvester**: a scythe rotor that cuts and replants crops. **Tree saw**.
 15. [ ] Fun: leather backpack, bronze diving helmet, steam whistle, handheld steam drill.
 
 ## Milestones

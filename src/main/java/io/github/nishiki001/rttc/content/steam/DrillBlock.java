@@ -1,9 +1,8 @@
 package io.github.nishiki001.rttc.content.steam;
 
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.GathererBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** Stands in front of a derrick, in which the drill goes down. What it digs comes out at the front. */
-public class DrillBlock extends FacingMachineBlock implements MultiblockController {
+public class DrillBlock extends GathererBlock implements MultiblockController {
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("BBB", "B.B", "BBB", " C ")
             .layer("L L", " . ", "L L", "   ")
@@ -53,17 +52,6 @@ public class DrillBlock extends FacingMachineBlock implements MultiblockControll
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != ModBlockEntities.DRILL.get()) {
-            return null;
-        }
-        return level.isClientSide ? (l, pos, s, be) -> ((DrillBlockEntity) be).clientTick() : (l, pos, s, be) -> ((DrillBlockEntity) be).serverTick();
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof DrillBlockEntity drill) {
-            drill.dropContents();
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
+        return level.isClientSide ? (l, pos, s, be) -> ((DrillBlockEntity) be).clientTick() : super.getTicker(level, state, type);
     }
 }

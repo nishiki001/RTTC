@@ -4,8 +4,10 @@ import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
+import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
+import io.github.nishiki001.rttc.content.farming.TreeSawBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
@@ -153,6 +155,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<HarvesterBlock> HARVESTER = ModRegistries.BLOCKS.register("harvester", () -> new HarvesterBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<TreeSawBlock> TREE_SAW = ModRegistries.BLOCKS.register("tree_saw", () -> new TreeSawBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 

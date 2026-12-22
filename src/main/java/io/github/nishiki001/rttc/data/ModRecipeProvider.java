@@ -398,6 +398,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PSP").pattern("TTT").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('T', Tags.Items.STRINGS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HARVESTER)
+                .pattern("PSP").pattern("BIB")
+                .define('P', ModItems.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TREE_SAW)
+                .pattern("BBB").pattern("PWP")
+                .define('P', ModItems.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('W', ModBlocks.SAW)
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.CONVEYOR_BELT, 6)
                 .pattern("LLL").pattern("PSP")
                 .define('L', Tags.Items.LEATHERS).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

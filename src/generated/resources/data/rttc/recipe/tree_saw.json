@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "W": {
+      "item": "rttc:saw"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "PWP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:tree_saw"
+  }
+}

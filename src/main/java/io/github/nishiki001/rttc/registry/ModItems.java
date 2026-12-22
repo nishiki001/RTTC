@@ -136,6 +136,8 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CONVEYOR_BELT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HARVESTER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREE_SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));

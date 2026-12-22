@@ -22,3 +22,26 @@ It grows in water and is two blocks tall. You harvest only the top, and the plan
 | 1 Rice Ball | 1 Rice, in a furnace or smoker | 2, but you eat it twice as fast |
 
 Bone meal works on both crops. Seeds and rice go into the composter, and chickens like them.
+
+## Harvester
+
+Four long scythes on a hub. It cuts everything ripe in a field of **9 x 9**, plants it again, and puts the rest out at its front.
+
+1. Make a field of 9 x 9 with water in the middle.
+2. Hang the Harvester over the middle, **one block above the plants**: water, a free block, the Harvester. (For [rice](#rice): two above the water, one above the ears.)
+3. Lead a shaft with **500 Nm** to it from above or from a side, but not the front.
+4. Put a chest, a [pipe](Pipes.md) or a [belt](Conveyor-Belts.md) at its front, or it throws everything on the ground.
+
+It looks after wheat, carrots, potatoes, beetroots, flax, rice, nether wart, melons, pumpkins, and sugar cane from its second block up. One round takes 16 seconds with a water
+wheel, 8 with a windmill and 4 with a steam engine.
+
+## Tree Saw
+
+Place it with the blade against a trunk or a sapling. It fells the **whole tree**, leaves and all, and plants a sapling if one fell. Wood, apples and more saplings come out at the
+**back**.
+
+- **500 Nm** on a shaft at a side, from above or from below, only while it cuts.
+- It leaves trunks without natural leaves alone, so your log house is safe.
+- Big trees that need four saplings are felled too, but it plants only one, and that won't grow for dark oak.
+
+Both are made of Treated Planks and Bronze Plates ([recipes](Recipes.md#shafts-and-machines)).

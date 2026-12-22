@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
+import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.FanBlockEntity;
@@ -107,6 +109,12 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WinchBlockEntity>> WINCH =
             ModRegistries.BLOCK_ENTITY_TYPES.register("winch", () -> BlockEntityType.Builder.of(WinchBlockEntity::new, ModBlocks.WINCH.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HarvesterBlockEntity>> HARVESTER =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("harvester", () -> BlockEntityType.Builder.of(HarvesterBlockEntity::new, ModBlocks.HARVESTER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreeSawBlockEntity>> TREE_SAW =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("tree_saw", () -> BlockEntityType.Builder.of(TreeSawBlockEntity::new, ModBlocks.TREE_SAW.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StampMillBlockEntity>> STAMP_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("stamp_mill", () -> BlockEntityType.Builder.of(StampMillBlockEntity::new, ModBlocks.STAMP_MILL.get()).build(null));

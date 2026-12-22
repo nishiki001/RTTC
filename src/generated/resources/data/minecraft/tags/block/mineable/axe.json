@@ -12,6 +12,8 @@
     "rttc:agitated_vat",
     "rttc:conveyor_belt",
     "rttc:fan",
-    "rttc:winch"
+    "rttc:winch",
+    "rttc:harvester",
+    "rttc:tree_saw"
   ]
 }

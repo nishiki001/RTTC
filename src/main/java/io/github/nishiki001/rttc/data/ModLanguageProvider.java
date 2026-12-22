@@ -85,6 +85,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("block.rttc.harvester", "Harvester");
+        add("block.rttc.tree_saw", "Tree Saw");
+        add("message.rttc.tree_saw.waiting", "Waiting for a tree in front of its blade");
+        add("jei.rttc.harvester", "Hangs over the middle of a 9x9 field, one block above the plants. Cuts what is ripe, plants it again and puts the rest out at its front. Needs 500 Nm; a faster shaft makes it faster.");
+        add("jei.rttc.tree_saw", "Fells the whole tree in front of its blade and plants a sapling. Wood comes out at its back. Needs 500 Nm while it cuts. Leaves log houses alone.");
         add("block.rttc.winch", "Winch");
         add("entity.rttc.lift_cage", "Lift");
         add("message.rttc.winch.no_room", "The cage needs %s empty blocks under the winch");
