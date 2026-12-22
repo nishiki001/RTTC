@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RTTC.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RTTC.MODID);
+    public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends DensityFunction>> DENSITY_FUNCTION_TYPES =
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
@@ -30,12 +32,14 @@ public final class ModRegistries {
         ModBlocks.init();
         ModItems.init();
         ModBlockEntities.init();
+        ModMenus.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);
+        MENU_TYPES.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

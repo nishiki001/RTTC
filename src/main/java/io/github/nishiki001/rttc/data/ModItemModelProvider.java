@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -19,6 +20,9 @@ public class ModItemModelProvider extends ItemModelProvider {
             existingFileHelper.trackGenerated(sprite, TEXTURE); // made at load time, so there is no file to find
             withExistingParent("flint_" + tool, mcLoc("item/handheld")).texture("layer0", sprite);
         }
-        withExistingParent("bloomery", modLoc("block/bloomery"));
+        basicItem(ModItems.FIRE_STARTER.get());
+        for (String block : new String[] {"adobe", "adobe_bricks", "bloomery"}) {
+            withExistingParent(block, modLoc("block/" + block));
+        }
     }
 }

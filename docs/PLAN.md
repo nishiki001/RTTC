@@ -2,8 +2,8 @@
 
 ## Next up (for local Claude Code)
 1. **M3 play test (Anton)**: from a fresh world, play to first iron. Check flint from gravel → flint tools →
-   stone tools → raw iron → flint and steel → bricks → bloomery, and try a charcoal pit. The steps are in
-   `docs/wiki/Progression.md`. Aim for under an hour. Also look at the darkened stone tools (flint) and the original-texture grass.
+   stone tools → raw iron → fire starter → adobe → bloomery tower, and try a charcoal pit. The steps are in
+   `docs/wiki/Progression.md`. Aim for under an hour. Does 35 adobe feel right? Does clicking the flame icon feel good?
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -44,8 +44,8 @@ These rules are global, since RTTC is the whole game. Unlike the Classic biomes,
 
 ### Player loop (target ~30–60 min)
 punch logs → planks/sticks → gravel → flint (drop chance raised) → **flint tools** → stone → stone tools →
-raw iron + flint = **flint and steel** → **charcoal pit** (logs → charcoal) → clay → bricks (vanilla furnace)
-→ **bloomery** → **iron ingots**.
+2 sticks = **fire starter** → **charcoal pit** (logs → charcoal) → clay + sand → **adobe bricks** (vanilla furnace)
+→ **bloomery** tower → **iron ingots** → flint and steel (vanilla recipe).
 
 ### Content (package `content/stoneage/`, entries via `registry/ModBlocks`, `ModItems`, `ModBlockEntities`)
 1. **Flint tools:** pickaxe, axe, shovel, hoe, sword.
@@ -69,14 +69,13 @@ raw iron + flint = **flint and steel** → **charcoal pit** (logs → charcoal) 
    - Yield: the charcoal pile drops 1–2 charcoal (furnace: 1 per log), and an axe breaks it fastest.
    - Casual: breaking the cover while it smoulders has no penalty.
    - The furnace's log → charcoal recipe stays.
-6. **Bloomery** (block + block entity, no GUI, interaction like a campfire):
-   - Recipe: 8 bricks around 1 charcoal.
-   - Load: right-click with `#rttc:bloomery_ores` (raw iron, iron ore, deepslate iron ore) and with
-     `#rttc:bloomery_fuel` (`#minecraft:coals`, so coal and charcoal). Up to 8 of each; sneak to insert a stack.
-   - Fill shows in the blockstate.
-   - Light with flint and steel when ore ≥ 1 and fuel ≥ ore. Each ore takes 15 s and gives 1 iron ingot.
-   - While lit: light level 13, flame and smoke particles. Right-click with an empty hand takes the ingots.
-   - Contents drop if the block is broken. No hopper support yet; that comes with the M4/M5 logistics.
+6. **Bloomery** (redone 2026-12-22, Anton's design; the first version was a single block without a screen):
+   - 3x3x4 hollow tower of 27 adobe bricks, open top without corners, controller in the middle of a side at the bottom
+     (`BloomeryShape`). Controller recipe: 8 adobe bricks around a furnace.
+   - Screen: ore slot, fuel bar (16 charcoal) with its slot, output, and a flame icon clicked with a fire starter or flint
+     and steel (`BloomeryMenu.clickMenuButton`).
+   - 1 ore + 1 charcoal → 1 iron ingot in 15 s. Charcoal only (`#rttc:bloomery_fuel`).
+   - **Fire starter:** 2 sticks, 8 uses, 40% chance.
 7. **No iron from furnaces:** `neoforge:false` overrides for `iron_ingot_from_{smelting,blasting}_{raw_iron,iron_ore,deepslate_iron_ore}`.
 8. **Creative tab** "RTTC" in `ModRegistries.CREATIVE_TABS` with all M3 items.
 

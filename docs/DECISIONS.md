@@ -218,3 +218,13 @@
     textures are loaded. The last state is kept in `config/rttc-classic-textures.txt`, so only switching kinds reloads.
   - `ClassicWorld.active()` drives the copper rules. Recipes are filtered at runtime (`PlainCopper`), not by JSON overrides,
     and the three copper advancements are back to vanilla (they can't be earned in Classic).
+- 2026-12-22: Bloomery redone as a 3x3x4 adobe tower with a screen, and a fire starter for the early game (Anton's design,
+  checked with Gemini Neon). This replaces M3's "single block, no GUI" bloomery.
+  - One smelted adobe is one whole block, so the tower costs 35 smelts (6 min in one furnace). With 4 bricks per block it
+    would be 140 smelts (23 min), too much for "first iron in under an hour".
+  - No dummy blocks: the controller checks the shell when opened, when lit, and once a second while burning. Snow and plants in
+    the shaft are fine. If part of the shell isn't loaded, the fire just goes on.
+  - Charcoal only, so charcoal pits matter. Same rate as before: 1 charcoal, 15 s per ingot.
+  - Fire starter: 8 uses, 40% chance (about 3 fires for 2 sticks). It rolls on the server only, and a failed try on a charcoal
+    pit must cancel the click, or vanilla would set the pit on fire.
+  - The raw iron + flint → flint and steel recipe is gone; flint and steel now comes after the first iron.

@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -10,7 +9,10 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
 public class ModRecipeProvider extends RecipeProvider {
@@ -45,15 +47,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('F', Items.FLINT).define('S', Items.STICK)
                 .unlockedBy("has_flint", has(Items.FLINT))
                 .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLOOMERY.get())
-                .pattern("BBB").pattern("BCB").pattern("BBB")
-                .define('B', Items.BRICK).define('C', Items.CHARCOAL)
-                .unlockedBy("has_brick", has(Items.BRICK))
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.FIRE_STARTER.get())
+                .requires(Items.STICK, 2)
+                .unlockedBy("has_stick", has(Items.STICK))
                 .save(output);
-        // vanilla's recipe needs an ingot, but lighting the bloomery is how you get the first one
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, Items.FLINT_AND_STEEL)
-                .requires(Items.RAW_IRON).requires(Items.FLINT)
-                .unlockedBy("has_raw_iron", has(Items.RAW_IRON))
-                .save(output, RTTC.id("flint_and_steel_from_raw_iron"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.ADOBE.get(), 2)
+                .requires(Items.CLAY_BALL, 2).requires(Ingredient.of(ItemTags.SAND), 2)
+                .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE.get()), RecipeCategory.BUILDING_BLOCKS,
+                        ModItems.ADOBE_BRICKS.get(), 0.1F, 200)
+                .unlockedBy("has_adobe", has(ModItems.ADOBE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLOOMERY.get())
+                .pattern("AAA").pattern("AFA").pattern("AAA")
+                .define('A', ModItems.ADOBE_BRICKS.get()).define('F', Items.FURNACE)
+                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS.get()))
+                .save(output);
     }
 }

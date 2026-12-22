@@ -1,150 +1,217 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModTags;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Bloomery contents as counts. Ore and fuel types are not kept (all ores give iron ingots, coal and charcoal burn the
- * same), so a broken bloomery returns raw iron and charcoal for what was left in it.
+ * The bloomery's inventory and fire. Charcoal from the fuel slot moves into the fuel bar whenever there is room. While lit,
+ * each ore burns {@link #TICKS_PER_ORE} ticks of fuel and becomes an iron ingot.
  */
-public class BloomeryBlockEntity extends BlockEntity {
-    public static final int CAPACITY = 8;
+public class BloomeryBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    public static final int ORE = 0, FUEL = 1, OUTPUT = 2, SLOTS = 3;
+    public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_LIT = 2, DATA_COUNT = 3;
     public static final int TICKS_PER_ORE = 300; // 15 s
-    /** Finished iron waiting to be taken; the bloomery pauses when it is full. */
-    public static final int MAX_INGOTS = 64;
-    private int ore;
-    private int fuel;
-    private int ingots;
+    public static final int TICKS_PER_CHARCOAL = TICKS_PER_ORE;
+    /** The fuel bar holds this many charcoal. */
+    public static final int MAX_CHARCOAL = 16;
+    public static final int MAX_FUEL = MAX_CHARCOAL * TICKS_PER_CHARCOAL;
+
+    private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+    private int fuel; // in ticks
     private int progress;
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_FUEL -> fuel;
+                case DATA_PROGRESS -> progress;
+                default -> isLit() ? 1 : 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {} // the server's values are never set through the menu
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
 
     public BloomeryBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BLOOMERY.get(), pos, state);
     }
 
-    public int addOre(int amount) {
-        int added = Math.max(0, Math.min(amount, CAPACITY - this.ore));
-        this.ore += added;
-        setChanged();
-        return added;
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBlockEntity be) {
+        ItemStack charcoal = be.items.get(FUEL);
+        if (charcoal.is(ModTags.BLOOMERY_FUEL) && be.fuel + TICKS_PER_CHARCOAL <= MAX_FUEL) {
+            charcoal.shrink(1);
+            be.fuel += TICKS_PER_CHARCOAL;
+            be.setChanged();
+        }
+        if (!be.isLit()) {
+            return;
+        }
+        if (level.getGameTime() % 20 == 0) {
+            BloomeryShape.Check shape = be.checkShape();
+            if (shape.loaded() && !shape.complete()) { // a wall was broken
+                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
+                be.setLit(false);
+                return;
+            }
+        }
+        if (problem(be.items.get(ORE), be.fuel, be.items.get(OUTPUT), false) != null) {
+            be.setLit(false); // out of ore or fuel, or the output is full
+            return;
+        }
+        be.fuel--;
+        if (++be.progress >= TICKS_PER_ORE) {
+            be.progress = 0;
+            be.items.get(ORE).shrink(1);
+            ItemStack output = be.items.get(OUTPUT);
+            if (output.isEmpty()) {
+                be.items.set(OUTPUT, new ItemStack(Items.IRON_INGOT));
+            } else {
+                output.grow(1);
+            }
+            be.setChanged();
+        }
     }
 
-    public int addFuel(int amount) {
-        int added = Math.max(0, Math.min(amount, CAPACITY - this.fuel));
-        this.fuel += added;
-        setChanged();
-        return added;
-    }
-
-    /** Lights the bloomery, or returns the message saying why it can't. */
+    /** Why it can't be lit, as the end of a translation key, or null if it can. Also used by the screen. */
     @Nullable
-    public Component tryLight() {
-        if (isLit()) {
-            return Component.translatable("message.rttc.bloomery.already_lit");
+    public static String problem(ItemStack ore, int fuel, ItemStack output, boolean lit) {
+        if (lit) {
+            return "already_lit";
         }
-        if (this.ore == 0) {
-            return Component.translatable("message.rttc.bloomery.no_ore");
+        if (!ore.is(ModTags.BLOOMERY_ORES)) {
+            return "no_ore";
         }
-        if (this.fuel < this.ore) {
-            return Component.translatable("message.rttc.bloomery.need_fuel", this.ore, this.fuel);
+        if (fuel <= 0) {
+            return "no_fuel";
         }
-        if (this.ingots >= MAX_INGOTS) {
-            return Component.translatable("message.rttc.bloomery.take_ingots");
-        }
-        setLit(true);
-        return null;
+        boolean room = output.isEmpty() || (output.is(Items.IRON_INGOT) && output.getCount() < output.getMaxStackSize());
+        return room ? null : "take_ingots";
     }
 
-    public Component status() {
-        return Component.translatable(isLit() ? "message.rttc.bloomery.status_lit" : "message.rttc.bloomery.status",
-                this.ore, this.fuel, this.ingots);
+    public boolean canLight() {
+        return problem(this.items.get(ORE), this.fuel, this.items.get(OUTPUT), isLit()) == null && checkShape().complete();
     }
 
-    public ItemStack takeIngots() {
-        int n = Math.min(this.ingots, Items.IRON_INGOT.getDefaultMaxStackSize());
-        if (n <= 0) {
-            return ItemStack.EMPTY;
-        }
-        this.ingots -= n;
-        setChanged();
-        return new ItemStack(Items.IRON_INGOT, n);
+    public BloomeryShape.Check checkShape() {
+        return BloomeryShape.check(this.level, this.worldPosition, facing());
+    }
+
+    private Direction facing() {
+        return getBlockState().getValue(BloomeryBlock.FACING);
     }
 
     public boolean isLit() {
         return getBlockState().getValue(BloomeryBlock.LIT);
     }
 
-    private void setLit(boolean lit) {
+    public void setLit(boolean lit) {
         if (this.level != null && isLit() != lit) {
             this.level.setBlock(this.worldPosition, getBlockState().setValue(BloomeryBlock.LIT, lit), Block.UPDATE_ALL);
         }
-        if (!lit) {
-            this.progress = 0;
+        if (this.items.get(ORE).isEmpty()) {
+            this.progress = 0; // otherwise a half-done ingot continues after refuelling
         }
         setChanged();
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBlockEntity be) {
-        if (!state.getValue(BloomeryBlock.LIT)) {
-            return;
+    /** The charcoal still in the fuel bar; a started one is lost. The slots are dropped by the block. */
+    public void dropFuel(Level level, BlockPos pos) {
+        if (this.fuel >= TICKS_PER_CHARCOAL) {
+            Block.popResource(level, pos, new ItemStack(Items.CHARCOAL, this.fuel / TICKS_PER_CHARCOAL));
         }
-        if (be.ore <= 0 || be.fuel <= 0 || be.ingots >= MAX_INGOTS) {
-            be.setLit(false); // nothing to do, or the output is full
-            return;
-        }
-        if (++be.progress >= TICKS_PER_ORE) {
-            be.progress = 0;
-            be.ore--;
-            be.fuel--;
-            be.ingots++;
-            be.setChanged(); // progress itself is saved too, but it doesn't need the chunk marked dirty every tick
-            if (be.ore <= 0 || be.fuel <= 0) {
-                be.setLit(false);
-            }
-        }
+        this.fuel = 0;
     }
 
-    public void dropContents(Level level, BlockPos pos) {
-        pop(level, pos, Items.RAW_IRON, this.ore);
-        pop(level, pos, Items.CHARCOAL, this.fuel);
-        pop(level, pos, Items.IRON_INGOT, this.ingots);
-        this.ore = this.fuel = this.ingots = 0;
+    @Override
+    protected Component getDefaultName() {
+        return Component.translatable("block.rttc.bloomery");
     }
 
-    private static void pop(Level level, BlockPos pos, net.minecraft.world.item.Item item, int count) {
-        for (int left = count; left > 0; left -= item.getDefaultMaxStackSize()) {
-            Block.popResource(level, pos, new ItemStack(item, Math.min(left, item.getDefaultMaxStackSize())));
-        }
+    @Override
+    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+        return new BloomeryMenu(containerId, inventory, this, this.data);
     }
 
-    public int ore() { return this.ore; }
-    public int fuel() { return this.fuel; }
-    public int ingots() { return this.ingots; }
+    @Override
+    protected NonNullList<ItemStack> getItems() {
+        return this.items;
+    }
+
+    @Override
+    protected void setItems(NonNullList<ItemStack> items) {
+        this.items = items;
+    }
+
+    @Override
+    public int getContainerSize() {
+        return SLOTS;
+    }
+
+    // hoppers work like on a furnace: ore from above, charcoal from the sides, iron out below
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return switch (slot) {
+            case ORE -> stack.is(ModTags.BLOOMERY_ORES);
+            case FUEL -> stack.is(ModTags.BLOOMERY_FUEL);
+            default -> false;
+        };
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[] {side == Direction.UP ? ORE : side == Direction.DOWN ? OUTPUT : FUEL};
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot == OUTPUT;
+    }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("ore", this.ore);
-        tag.putInt("fuel", this.fuel);
-        tag.putInt("ingots", this.ingots);
+        ContainerHelper.saveAllItems(tag, this.items, registries);
+        tag.putInt("burn", this.fuel);
         tag.putInt("progress", this.progress);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.ore = tag.getInt("ore");
-        this.fuel = tag.getInt("fuel");
-        this.ingots = tag.getInt("ingots");
+        this.items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag, this.items, registries);
+        this.fuel = tag.getInt("burn");
         this.progress = tag.getInt("progress");
     }
 }

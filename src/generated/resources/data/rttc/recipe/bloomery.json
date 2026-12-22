@@ -2,17 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:brick"
+    "A": {
+      "item": "rttc:adobe_bricks"
     },
-    "C": {
-      "item": "minecraft:charcoal"
+    "F": {
+      "item": "minecraft:furnace"
     }
   },
   "pattern": [
-    "BBB",
-    "BCB",
-    "BBB"
+    "AAA",
+    "AFA",
+    "AAA"
   ],
   "result": {
     "count": 1,

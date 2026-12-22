@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_raw_iron": {
+    "has_adobe": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:raw_iron"
+            "items": "rttc:adobe"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:flint_and_steel_from_raw_iron"
+        "recipe": "rttc:adobe_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_raw_iron"
+      "has_adobe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:flint_and_steel_from_raw_iron"
+      "rttc:adobe_bricks"
     ]
   }
 }

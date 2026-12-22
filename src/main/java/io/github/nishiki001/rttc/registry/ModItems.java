@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
@@ -23,6 +24,10 @@ public final class ModItems {
     public static final DeferredItem<SwordItem> FLINT_SWORD = ModRegistries.ITEMS.register("flint_sword",
             () -> new SwordItem(FlintTier.FLINT, new Item.Properties().attributes(SwordItem.createAttributes(FlintTier.FLINT, 3, -2.4F))));
 
+    public static final DeferredItem<FireStarterItem> FIRE_STARTER = ModRegistries.ITEMS.registerItem("fire_starter",
+            FireStarterItem::new, new Item.Properties().durability(FireStarterItem.USES));
+    public static final DeferredItem<BlockItem> ADOBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE);
+    public static final DeferredItem<BlockItem> ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
 

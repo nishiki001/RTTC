@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.stoneage;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.io.IOException;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -10,8 +11,17 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -63,6 +73,24 @@ public final class StoneAgeTests {
         h.succeed();
     }
 
+    /** A failed try must not go on to vanilla's fire, which would burn the pit down. */
+    @GameTest(template = EMPTY)
+    public static void fireStarterLightsCharcoalPit(GameTestHelper h) {
+        BlockPos a = new BlockPos(2, 2, 2);
+        buildCoveredPile(h, a, a.east());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockHitResult hit = new BlockHitResult(h.absolutePos(a).getCenter().add(0, 0.5, 0), Direction.UP, h.absolutePos(a), false);
+        for (int i = 0; i < 200 && h.getBlockState(a).is(Blocks.OAK_LOG); i++) {
+            ItemStack stack = new ItemStack(ModItems.FIRE_STARTER.get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var event = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, h.absolutePos(a), hit);
+            CharcoalPit.onRightClickBlock(event);
+            h.assertTrue(event.isCanceled() && stack.getDamageValue() == 1, "every try should be handled by the pit and cost 1 use");
+        }
+        h.assertBlockPresent(ModBlocks.SMOULDERING_LOG_PILE.get(), a);
+        h.succeed();
+    }
+
     private static void buildCoveredPile(GameTestHelper h, BlockPos a, BlockPos b) {
         for (int x = a.getX() - 1; x <= b.getX() + 1; x++) {
             for (int y = a.getY() - 1; y <= a.getY() + 1; y++) {
@@ -76,19 +104,124 @@ public final class StoneAgeTests {
         h.setBlock(a.above(), Blocks.AIR); // the vent
     }
 
-    /** 3 ore + 3 fuel, lit: 3 ingots after 3 x 15 s, then it goes out. */
+    private static final BlockPos CONTROLLER = new BlockPos(3, 1, 2); // faces north, so the shaft is at z = 3
+
+    private static BloomeryBlockEntity buildBloomery(GameTestHelper h) {
+        BlockPos shaft = CONTROLLER.south();
+        for (int y = 0; y < BloomeryShape.HEIGHT; y++) {
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    boolean corner = x != 0 && z != 0;
+                    if ((x != 0 || z != 0) && !(corner && y == BloomeryShape.HEIGHT - 1)) {
+                        h.setBlock(shaft.offset(x, y, z), ModBlocks.ADOBE_BRICKS.get());
+                    }
+                }
+            }
+        }
+        h.setBlock(CONTROLLER, ModBlocks.BLOOMERY.get());
+        return h.getBlockEntity(CONTROLLER);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void bloomeryNeedsItsShell(GameTestHelper h) {
+        BloomeryBlockEntity be = buildBloomery(h);
+        BlockPos shaft = CONTROLLER.south();
+        h.assertTrue(be.checkShape().complete(), "a finished shell should count: " + be.checkShape());
+        h.setBlock(shaft, Blocks.SNOW);
+        h.assertTrue(be.checkShape().complete(), "snow in the shaft should not matter");
+        h.setBlock(shaft.above(3), Blocks.STONE);
+        h.assertTrue(be.checkShape().blocked().equals(List.of(h.absolutePos(shaft.above(3)))), "a plugged top should be reported");
+        h.setBlock(shaft.above(3), Blocks.AIR);
+        h.setBlock(shaft.above(2).east(), Blocks.AIR);
+        h.assertTrue(be.checkShape().missing().equals(List.of(h.absolutePos(shaft.above(2).east()))), "the hole should be reported");
+        h.setBlock(CONTROLLER, Blocks.AIR);
+        h.setBlock(shaft.above(2).east(), ModBlocks.ADOBE_BRICKS.get());
+        h.setBlock(CONTROLLER, ModBlocks.BLOOMERY.get().defaultBlockState().setValue(BloomeryBlock.FACING, Direction.SOUTH));
+        BloomeryBlockEntity turned = h.getBlockEntity(CONTROLLER);
+        h.assertTrue(turned.checkShape().missing().size() == 18, "facing away, only the shared wall should count: " + turned.checkShape().missing().size());
+        h.succeed();
+    }
+
+    /** 3 raw iron and 4 charcoal, lit through the menu: 3 ingots after 3 x 15 s, then it goes out with 1 charcoal left. */
     @GameTest(template = EMPTY, timeoutTicks = 3 * BloomeryBlockEntity.TICKS_PER_ORE + 100)
     public static void bloomerySmeltsIron(GameTestHelper h) {
-        BlockPos p = new BlockPos(2, 2, 2);
-        h.setBlock(p, ModBlocks.BLOOMERY.get());
-        BloomeryBlockEntity be = h.getBlockEntity(p);
-        h.assertTrue(be.tryLight() != null, "must not light while empty");
-        h.assertTrue(be.addOre(3) == 3 && be.addFuel(3) == 3, "should accept 3 ore and 3 fuel");
-        h.assertTrue(be.tryLight() == null, "should light with 3 ore and 3 fuel");
-        h.succeedWhen(() -> {
-            h.assertTrue(be.ingots() == 3, "ingots: " + be.ingots());
-            h.assertFalse(be.isLit(), "should go out when the ore is used up");
+        BloomeryBlockEntity be = buildBloomery(h);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        AbstractContainerMenu menu = be.createMenu(1, player.getInventory(), player);
+        ItemStack flintAndSteel = new ItemStack(Items.FLINT_AND_STEEL);
+        menu.setCarried(flintAndSteel);
+        menu.clickMenuButton(player, BloomeryMenu.IGNITE);
+        h.assertFalse(be.isLit(), "must not light while empty");
+        h.assertTrue(flintAndSteel.getDamageValue() == 0, "a click that can't light must not wear down the lighter");
+        be.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 3));
+        be.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 4));
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(be.getItem(BloomeryBlockEntity.FUEL).isEmpty(), "charcoal should move into the fuel bar while unlit");
+            menu.clickMenuButton(player, BloomeryMenu.IGNITE);
+            h.assertTrue(be.isLit(), "should light with ore and fuel");
+            h.assertTrue(flintAndSteel.getDamageValue() == 1, "lighting should use up 1 durability");
+            h.succeedWhen(() -> {
+                h.assertTrue(be.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 3, "ingots: " + be.getItem(BloomeryBlockEntity.OUTPUT));
+                h.assertFalse(be.isLit(), "should go out when the ore is used up");
+                h.setBlock(CONTROLLER, Blocks.AIR);
+                h.assertItemEntityCountIs(Items.CHARCOAL, CONTROLLER, 2, 1);
+                h.assertItemEntityCountIs(Items.IRON_INGOT, CONTROLLER, 2, 3);
+            });
         });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void bloomeryGoesOutWithoutItsWall(GameTestHelper h) {
+        BloomeryBlockEntity be = buildBloomery(h);
+        be.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 3));
+        be.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 3));
+        h.runAfterDelay(10, () -> {
+            be.setLit(true);
+            h.setBlock(CONTROLLER.above(), Blocks.AIR);
+        });
+        h.runAfterDelay(45, () -> {
+            h.assertFalse(be.isLit(), "should go out when a wall is broken");
+            h.succeed();
+        });
+    }
+
+    /** About 40% of tries work, and every try costs one use. */
+    @GameTest(template = EMPTY)
+    public static void fireStarterSometimesFails(GameTestHelper h) {
+        int lit = 0, tries = 0, broken = 0;
+        ItemStack stack = ItemStack.EMPTY;
+        while (tries < 4000) {
+            if (stack.isEmpty()) {
+                stack = new ItemStack(ModItems.FIRE_STARTER.get());
+                broken++;
+            }
+            tries++;
+            lit += FireStarterItem.strike(h.getLevel(), h.absolutePos(CONTROLLER).getCenter(), stack, null, item -> {}) ? 1 : 0;
+        }
+        h.assertTrue(broken == tries / FireStarterItem.USES, "each should last 8 tries; used up " + broken);
+        h.assertTrue(lit > tries * 0.35 && lit < tries * 0.45, "lit " + lit + " of " + tries);
+        h.succeed();
+    }
+
+    /** On a real block: tries either do nothing or place fire, and always wear the item down. */
+    @GameTest(template = EMPTY)
+    public static void fireStarterLightsBlocks(GameTestHelper h) {
+        BlockPos ground = new BlockPos(3, 1, 3);
+        h.setBlock(ground, Blocks.NETHERRACK);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockHitResult hit = new BlockHitResult(h.absolutePos(ground).getCenter().add(0, 0.5, 0), Direction.UP, h.absolutePos(ground), false);
+        for (int i = 0; i < 200; i++) {
+            ItemStack stack = new ItemStack(ModItems.FIRE_STARTER.get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            stack.useOn(new UseOnContext(h.getLevel(), player, InteractionHand.MAIN_HAND, stack, hit));
+            if (h.getBlockState(ground.above()).is(Blocks.FIRE)) {
+                h.setBlock(ground.above(), Blocks.AIR);
+                h.succeed();
+                return;
+            }
+            h.assertTrue(stack.getDamageValue() == 1, "a failed try should cost 1 use, cost " + stack.getDamageValue());
+        }
+        h.fail("200 tries never made fire");
     }
 
     /**
@@ -110,7 +243,7 @@ public final class StoneAgeTests {
                     + stack.get(stack.size() - 1).sourcePackId() + " (stack " + stack.stream().map(Resource::sourcePackId).toList() + ")");
         }
         for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "bloomery",
-                "flint_and_steel_from_raw_iron"}) {
+                "fire_starter", "adobe", "adobe_bricks"}) {
             h.assertTrue(recipes.byKey(RTTC.id(present)).isPresent(), "rttc:" + present + " recipe missing");
         }
         h.succeed();

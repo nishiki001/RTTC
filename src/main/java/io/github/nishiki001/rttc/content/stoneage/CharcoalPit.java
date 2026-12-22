@@ -8,6 +8,7 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * The classic charcoal pit: stack logs, cover every outside face with dirt-like blocks (or sand, gravel, clay, stone),
- * leave one face open as the vent, and light the log behind it with flint and steel (or a fire charge).
+ * leave one face open as the vent, and light the log behind it with a fire starter, flint and steel or a fire charge.
  * All connected logs then smoulder into charcoal piles. Lighting a log that is not part of a covered pile behaves
  * like vanilla; only a pile that is already at least 75% covered gets an explanation of the gap instead of fire.
  */
@@ -94,11 +95,11 @@ public final class CharcoalPit {
         }
     }
 
-    /** Game-bus listener: flint and steel or a fire charge used on a burnable log. */
+    /** Game-bus listener: a fire starter, flint and steel or a fire charge used on a burnable log. */
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         ItemStack stack = event.getItemStack();
-        boolean flint = stack.is(Items.FLINT_AND_STEEL);
-        if (!flint && !stack.is(Items.FIRE_CHARGE)) {
+        boolean lighter = FireStarterItem.isLighter(stack);
+        if (!lighter && !stack.is(Items.FIRE_CHARGE)) {
             return;
         }
         Level level = event.getLevel();
@@ -124,17 +125,21 @@ public final class CharcoalPit {
             }
             return; // a tree, a cabin, a lone log or a huge pile: vanilla behaviour (fire)
         }
-        if (!level.isClientSide) {
-            ignite(level, check.logs());
-            level.playSound(null, pos, flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
-                    SoundSource.BLOCKS, 1.0F, 1.0F);
-            if (flint) {
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
-            } else if (!player.getAbilities().instabuild) {
-                stack.shrink(1);
+        if (level instanceof ServerLevel server) {
+            boolean lights = true;
+            if (lighter) {
+                lights = FireStarterItem.strike(server, pos.relative(face).getCenter(), stack, player,
+                        item -> player.onEquippedItemBroken(item, LivingEntity.getSlotForHand(event.getHand())));
+            } else {
+                level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                stack.consume(1, player);
             }
-            player.displayClientMessage(Component.translatable("message.rttc.charcoal_pit.lit", check.logs().size()), true);
+            if (lights) {
+                ignite(level, check.logs());
+                player.displayClientMessage(Component.translatable("message.rttc.charcoal_pit.lit", check.logs().size()), true);
+            }
         }
+        // cancelled even if the fire starter failed, or it would try again as a normal item and set the pit on fire
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
     }

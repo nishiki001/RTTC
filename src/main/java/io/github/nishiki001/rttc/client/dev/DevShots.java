@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
@@ -12,10 +13,12 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -64,6 +67,10 @@ public final class DevShots {
                 }
                 if (l.equals("@smooth")) { // keep smooth lighting on, as players see it
                     smoothLighting = true;
+                    continue;
+                }
+                if (l.startsWith("@use ")) { // @use x y z: open that block's screen for the NEXT shot
+                    pending.add(l);
                     continue;
                 }
                 if (l.startsWith("/")) { // server command, run after the NEXT shot's teleport
@@ -144,7 +151,7 @@ public final class DevShots {
             this.wait = 0;
             return;
         }
-        if (mc.screen != null) {
+        if (mc.screen != null && shot.commands().stream().noneMatch(c -> c.startsWith("@use "))) {
             mc.setScreen(null); // close pause menu / any screen, then wait the full time again
             this.wait = 0;
             return;
@@ -154,6 +161,13 @@ public final class DevShots {
             // chunks around the new position are loaded by now; /fill refuses unloaded positions
             server.execute(() -> {
                 for (String cmd : shot.commands()) {
+                    if (cmd.startsWith("@use ")) {
+                        int[] p = Arrays.stream(cmd.substring(5).split(" ")).mapToInt(Integer::parseInt).toArray();
+                        if (server.overworld().getBlockEntity(new BlockPos(p[0], p[1], p[2])) instanceof MenuProvider menu) {
+                            server.getPlayerList().getPlayers().forEach(player -> player.openMenu(menu));
+                        }
+                        continue;
+                    }
                     RTTC.LOGGER.info("[devshots] /{}", cmd);
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), cmd);
                 }
@@ -168,6 +182,7 @@ public final class DevShots {
                     msg -> RTTC.LOGGER.info("[devshots] {} ({} ticks, rendered={})", name, waited, rendered));
             this.index++;
             this.wait = -1;
+            mc.player.closeContainer();
         }
     }
 }

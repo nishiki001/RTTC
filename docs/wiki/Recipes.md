@@ -37,19 +37,31 @@ They replace wooden tools and use the same shapes, with flint instead of planks.
 Flint tools last for 96 uses (wood: 59) and are a little faster than wood. They mine the same blocks as wooden tools:
 stone and coal, but not iron or copper ore. Repair them with flint on an anvil.
 
+## Fire Starter
+
+2 Sticks, anywhere in the grid.
+
+It lights everything flint and steel lights, except TNT and creepers. Each try has a 40% chance to work and always uses it up a
+bit. It lasts 8 tries.
+
+## Adobe
+
+| Make | From |
+|---|---|
+| 2 Adobe | 2 Clay Balls + 2 Sand (or red sand), anywhere in the grid |
+| 1 Adobe Bricks | Smelt 1 Adobe in a furnace |
+
+Both are blocks you can build with.
+
 ## Bloomery
 
 | | | |
 |---|---|---|
-| Brick | Brick | Brick |
-| Brick | Charcoal | Brick |
-| Brick | Brick | Brick |
+| Adobe Bricks | Adobe Bricks | Adobe Bricks |
+| Adobe Bricks | Furnace | Adobe Bricks |
+| Adobe Bricks | Adobe Bricks | Adobe Bricks |
 
-This is the brick **item**, not the block. It has to be charcoal; coal doesn't work here.
-
-## Flint and Steel (extra recipe)
-
-Raw Iron + Flint, anywhere in the grid. The normal recipe with an iron ingot also still works.
+This is one block of the tower. You need 27 more Adobe Bricks [to build it](Bloomery.md).
 
 ## Changed vanilla recipes
 

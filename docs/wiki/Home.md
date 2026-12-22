@@ -12,7 +12,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 
 | Stage | Status |
 |---|---|
-| Stone age: flint tools, charcoal pit, bloomery | Playable |
+| Stone age: flint tools, fire starter, charcoal pit, bloomery | Playable |
 | Steam: boilers, engines, shafts, item pipes | Planned |
 | Rails: carts for moving items, tunnel bore | Planned |
 | Electricity: machines, cables, reactor | Planned |

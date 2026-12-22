@@ -1,20 +1,35 @@
 # Bloomery
 
-The bloomery turns iron ore into iron ingots. It has no screen; you use it by right-clicking.
+The bloomery turns raw iron or iron ore into iron ingots. It's a small tower, 3 wide, 3 deep and 4 high, hollow and open at
+the top.
 
-| Do this | What happens |
-|---|---|
-| Right-click with raw iron or iron ore | Adds as many as fit, up to 8 |
-| Right-click with coal or charcoal | Adds as many as fit, up to 8 |
-| Right-click with flint and steel | Lights it |
-| Right-click with an empty hand | Takes the finished ingots, or shows what's inside if there are none |
+## Build it
 
-- **1 ore + 1 fuel = 1 iron ingot**, every 15 seconds. A full load of 8 takes 2 minutes.
-- It only lights if there is at least as much fuel as ore.
-- You can add more while it burns. It goes out when it runs out of ore or fuel.
-- It holds up to 64 finished ingots.
-- If you break it, you get everything back, but ore comes back as raw iron and fuel as charcoal. Use a pickaxe, or the
-  bloomery itself won't drop.
-- Hoppers don't work with it yet.
+You need **27 Adobe Bricks and 1 Bloomery block** ([recipes](Recipes.md#bloomery)). `A` is Adobe Bricks, `B` is the Bloomery
+block, `.` stays empty.
 
-[Recipe](Recipes.md)
+| Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
+|---|---|---|
+| `A A A` | `A A A` | `. A .` |
+| `A . A` | `A . A` | `A . A` |
+| `A B A` | `A A A` | `. A .` |
+
+- The mouth of the Bloomery block must face **outwards**. It does if you stand outside when you place it.
+- Any side will do. It doesn't need a floor of its own.
+- **Not finished?** Right-click the Bloomery block. Green sparkles show where bricks are missing, and smoke shows what is
+  in the way inside.
+
+## Use it
+
+1. Right-click the Bloomery block to open it.
+2. Put **raw iron** (or iron ore) in the left slot.
+3. Put **charcoal** in the slot under the fuel bar. It moves into the bar, which holds 16. Coal doesn't work.
+4. Pick up a [fire starter](Recipes.md#fire-starter) or flint and steel and **click the flame icon** with it. A fire starter
+   can fail, so click again.
+
+- **1 raw iron + 1 charcoal = 1 iron ingot**, every 15 seconds.
+- You can add more while it burns. It goes out when it runs out of iron or charcoal, when 64 ingots are waiting, or when a
+  wall is broken. Then you have to light it again.
+- If you break the Bloomery block, everything in it drops, but a charcoal that was already burning is lost. Use a pickaxe, or
+  the block itself won't drop.
+- Hoppers work like on a furnace: iron from above, charcoal from the side, ingots out below.
