@@ -56,6 +56,7 @@ Raw Iron + Flint, anywhere in the grid. The normal recipe with an iron ingot als
 | Recipe | Change |
 |---|---|
 | Wooden pickaxe, axe, shovel, hoe, sword | Removed. You can still find these tools as loot |
+| Cut, chiseled and waxed copper, copper grates, bulbs, doors and trapdoors | Removed. There is only the plain copper block (9 ingots), and it never turns green |
 | Raw iron or iron ore → iron ingot in a furnace or blast furnace | Removed. Use the [bloomery](Bloomery.md) |
 
 Everything else is normal Minecraft, including log → charcoal in a furnace.

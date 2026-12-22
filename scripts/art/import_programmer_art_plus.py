@@ -33,7 +33,7 @@ def image(z, name):
 
 look = (ROOT / "src/main/java/io/github/nishiki001/rttc/client/ClassicLook.java").read_text()
 tuned = {PREFIX + "block/" + n + ".png" for n in re.findall(r'"([a-z_]+)"', look)}
-own = {PREFIX + n + ".png" for n in ("block/copper_ore", "block/deepslate_copper_ore", "item/copper_ingot")}
+own = {PREFIX + n + ".png" for n in ("block/copper_ore", "block/deepslate_copper_ore", "block/copper_block", "item/copper_ingot")}
 
 for kind in ("block", "item"):
     shutil.rmtree(RESOURCES / PREFIX / kind, ignore_errors=True)

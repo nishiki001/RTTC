@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.registry.ModRegistries;
@@ -21,6 +22,7 @@ public final class RTTC {
         ModRegistries.register(modBus);
         modBus.addListener(RTTCDataGen::gather);
         modBus.addListener(ClassicWorldPayload::register);
+        modBus.addListener(PlainCopper::hideFromCreative);
         NeoForge.EVENT_BUS.addListener(ClassicWorldPayload::onLogin);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
     }

@@ -205,3 +205,9 @@
   - Copper ore, deepslate copper ore and copper ingot are Programmer Art's iron ones in orange, like the old tech mods had
     (`scripts/art/classic_copper.py`). Drawn from Minecraft's textures, not from IC2's, which belong to its authors.
   - Classic's gravel is now Beta's real one instead of our lookalike. Load-time recolouring stays where it already works.
+- 2026-12-22: Plain copper, like in the old tech mods (Anton): one orange block made of 9 ingots that never weathers, in every
+  world. `mixin/DataMapHooksMixin` removes vanilla copper's stages and waxing (emptying the data maps isn't enough: NeoForge
+  falls back to vanilla's tables). Other mods' weathering blocks still work.
+  - The other copper blocks lose their recipes (`ModDisabledRecipeProvider`) and their creative menu entries, but stay
+    registered: trial chambers in normal worlds are built from them. Classic worlds have no trial chambers.
+  - Advancements wax_on, wax_off and lighten_up are off, since nobody could get them. The lightning rod stays.

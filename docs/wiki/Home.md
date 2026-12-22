@@ -21,6 +21,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 
 - No wooden tools. Flint tools replace them.
 - Furnaces and blast furnaces can't make iron. You need a [bloomery](Bloomery.md).
+- Copper is a plain orange metal. The copper block never weathers, and the other copper blocks can't be made.
 - Gravel drops flint about 1 time in 3 (normally 1 in 10).
 - The game always uses the old "Programmer Art" textures.
 
