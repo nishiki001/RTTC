@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.HashSet;
 import java.util.Set;
@@ -14,6 +15,11 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<KineticNetworks>> KINETIC_NETWORKS =
             ModRegistries.ATTACHMENT_TYPES.register("kinetic_networks",
                     () -> AttachmentType.builder(level -> new KineticNetworks((ServerLevel) level)).build());
+
+    /** Server levels only, like the one above. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<FluidNetworks>> FLUID_NETWORKS =
+            ModRegistries.ATTACHMENT_TYPES.register("fluid_networks",
+                    () -> AttachmentType.builder(level -> new FluidNetworks((ServerLevel) level)).build());
 
     /** Server levels only: every loaded windmill, because they take each other's wind. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> WINDMILLS =

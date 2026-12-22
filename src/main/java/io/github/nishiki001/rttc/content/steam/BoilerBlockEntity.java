@@ -1,21 +1,28 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModTags;
+import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -29,6 +36,10 @@ import org.jetbrains.annotations.Nullable;
 public class BoilerBlockEntity extends BlockEntity {
     /** Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
+    /** One tick of one user as a fluid, in mB. */
+    public static final int MB = 5;
+    /** Every so many ticks it pushes at most so much steam out of its top. */
+    private static final int PUSH_INTERVAL = 10, PUSH = 200;
     /** The fire goes out when it is full and starts again when this much is missing. */
     private static final int REKINDLE = 400;
     public static final int BUCKETS = 4;
@@ -45,6 +56,10 @@ public class BoilerBlockEntity extends BlockEntity {
             setChanged();
         }
     };
+
+    /** For pipes. */
+    public final IFluidHandler water = new FillOnly(this.tank);
+    private final Neighbours<IFluidHandler> neighbours = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
 
     /** Coal goes in and stays in. */
     public final ItemStackHandler fuel = new ItemStackHandler(1) {
@@ -108,8 +123,25 @@ public class BoilerBlockEntity extends BlockEntity {
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         }
         this.pressure |= this.steam >= READY;
+        if (this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
+            push((ServerLevel) this.level);
+        }
         if (getBlockState().getValue(BoilerBlock.LIT) != lit) {
             this.level.setBlock(this.worldPosition, getBlockState().setValue(BoilerBlock.LIT, lit), Block.UPDATE_ALL);
+        }
+    }
+
+    /** Into what is on top of it: a pipe or a tank. */
+    private void push(ServerLevel level) {
+        IFluidHandler above = this.neighbours.at(level, Direction.UP);
+        if (above != null) {
+            FluidStack offered = new FluidStack(ModFluids.STEAM, Math.min(this.steam, PUSH) * MB);
+            int used = Mth.positiveCeilDiv(above.fill(offered, IFluidHandler.FluidAction.EXECUTE), MB);
+            if (used > 0) {
+                this.steam -= used;
+                this.pressure = this.steam > 0;
+                level.blockEntityChanged(this.worldPosition);
+            }
         }
     }
 

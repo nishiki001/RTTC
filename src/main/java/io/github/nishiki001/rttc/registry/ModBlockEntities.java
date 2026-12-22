@@ -8,6 +8,8 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidExtractorBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
@@ -18,10 +20,12 @@ import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
@@ -99,6 +103,10 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("metal_chest", () -> BlockEntityType.Builder.of(MetalChestBlockEntity::new,
                     ModBlocks.METAL_CHESTS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorBlockEntity>> FLUID_EXTRACTOR =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_extractor",
+                    () -> BlockEntityType.Builder.of(FluidExtractorBlockEntity::new, ModBlocks.FLUID_EXTRACTOR_PIPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TankBlockEntity>> TANK =
             ModRegistries.BLOCK_ENTITY_TYPES.register("tank", () -> BlockEntityType.Builder.of(TankBlockEntity::new,
                     ModBlocks.TANKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
@@ -114,7 +122,13 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.fuel);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.tank);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.water);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_ENGINE.get(), (engine, side) -> engine.steamInlet(side));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it
+                (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
+        event.registerBlock(Capabilities.FluidHandler.BLOCK,
+                (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
+                ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRILL.get(), // holds nothing, but pipes connect to its opening
                 (drill, side) -> side == drill.getBlockState().getValue(FacingMachineBlock.FACING) ? EmptyItemHandler.INSTANCE : null);

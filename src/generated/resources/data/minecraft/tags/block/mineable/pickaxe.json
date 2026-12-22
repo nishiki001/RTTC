@@ -20,6 +20,8 @@
     "rttc:drill",
     "rttc:item_pipe",
     "rttc:extractor_pipe",
+    "rttc:fluid_pipe",
+    "rttc:fluid_extractor_pipe",
     "rttc:glass_tank",
     "rttc:copper_tank",
     "rttc:iron_tank",

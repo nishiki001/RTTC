@@ -1,0 +1,115 @@
+package io.github.nishiki001.rttc.network;
+
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import org.jetbrains.annotations.Nullable;
+
+/** Blocks that are connected with each other, see {@link BlockNetworks}. Remembers places, not what is there. */
+public abstract class BlockNetwork {
+    public static final int MAX_PARTS = 512;
+    private static final int EDGE_CHECK_INTERVAL = 40;
+
+    private final BlockNetworks<?> owner;
+    protected final ServerLevel level;
+    protected final LongArrayList parts = new LongArrayList();
+    /** Chunks it is in, and those at its edge that weren't loaded. */
+    final LongSet chunks = new LongOpenHashSet();
+    private final LongSet unloadedChunks = new LongOpenHashSet();
+    private boolean tooLong;
+    boolean valid = true;
+    private long nextEdgeCheck;
+
+    protected BlockNetwork(BlockNetworks<?> owner, ServerLevel level) {
+        this.owner = owner;
+        this.level = level;
+    }
+
+    protected abstract boolean connects(BlockState part, Direction side);
+
+    /** Called for every part when the network is found. */
+    protected void found(BlockPos pos, BlockState part) {}
+
+    /** Called for every side of a part that connects, but not to another part. */
+    protected void foundEnd(BlockPos pos, BlockState part, Direction side) {}
+
+    void find(BlockPos start) {
+        LongSet seen = new LongOpenHashSet();
+        seen.add(start.asLong());
+        this.parts.add(start.asLong());
+        for (int i = 0; i < this.parts.size(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            BlockState state = loadedState(pos);
+            this.chunks.add(ChunkPos.asLong(pos));
+            found(pos, state);
+            for (Direction side : Direction.values()) {
+                if (!connects(state, side)) {
+                    continue;
+                }
+                BlockPos next = pos.relative(side);
+                if (seen.contains(next.asLong())) {
+                    continue;
+                }
+                BlockState nextState = loadedState(next);
+                if (nextState == null) {
+                    this.unloadedChunks.add(ChunkPos.asLong(next));
+                } else if (!this.owner.isPart(nextState)) {
+                    foundEnd(pos, state, side);
+                } else if (connects(nextState, side.getOpposite())) {
+                    if (this.parts.size() == MAX_PARTS) {
+                        this.tooLong = true;
+                        continue;
+                    }
+                    seen.add(next.asLong());
+                    this.parts.add(next.asLong());
+                }
+            }
+        }
+        this.chunks.addAll(this.unloadedChunks);
+    }
+
+    @Nullable
+    protected final BlockState loadedState(BlockPos pos) {
+        LevelChunk chunk = BlockNetworks.loadedChunk(this.level, pos);
+        return chunk == null ? null : chunk.getBlockState(pos);
+    }
+
+    /** Whether it can still be used. Looks now and then if more of it has loaded, and is forgotten then. */
+    protected final boolean isValid() {
+        long now = this.level.getGameTime();
+        if (this.valid && !this.unloadedChunks.isEmpty() && now >= this.nextEdgeCheck) {
+            this.nextEdgeCheck = now + EDGE_CHECK_INTERVAL;
+            if (this.unloadedChunks.longStream().anyMatch(c -> this.level.getChunkSource().getChunkNow(ChunkPos.getX(c), ChunkPos.getZ(c)) != null)) {
+                drop();
+            }
+        }
+        return this.valid;
+    }
+
+    protected final boolean isCurrent() {
+        return this.valid;
+    }
+
+    protected final void drop() {
+        this.owner.drop(this);
+    }
+
+    public final boolean isTooLong() {
+        return this.tooLong;
+    }
+
+    /** Whether none of it may lie in chunks that aren't loaded. */
+    public final boolean isComplete() {
+        return this.unloadedChunks.isEmpty();
+    }
+
+    public final int size() {
+        return this.parts.size();
+    }
+}

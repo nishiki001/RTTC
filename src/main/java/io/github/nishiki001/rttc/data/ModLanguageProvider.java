@@ -71,6 +71,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.pump", "Pump");
         add("block.rttc.item_pipe", "Item Pipe");
         add("block.rttc.extractor_pipe", "Extractor Pipe");
+        add("block.rttc.fluid_pipe", "Fluid Pipe");
+        add("block.rttc.fluid_extractor_pipe", "Fluid Extractor Pipe");
+        add("fluid_type.rttc.steam", "Steam");
+        add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
+        add("jei.rttc.fluid_extractor_pipe", "Empties the tanks next to it into fluid pipes, a bucket a second. A redstone signal stops it.");
         add("jei.rttc.item_pipe", "Carries items into the first inventory with room. Connects to everything that has an inventory.");
         add("jei.rttc.extractor_pipe", "Pulls items out of the inventories next to it and into pipes, 8 a second. A redstone signal stops it.");
         add("block.rttc.drill", "Steam Drill");
@@ -84,7 +89,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
         add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
         add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
-        add("message.rttc.steam.no_boiler", "Its back must touch a boiler");
+        add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam");
         add("message.rttc.steam.no_steam", "Waits until the boiler is at half pressure");
         add("message.rttc.kinetic.too_slow", "Too slow: it needs %s rad/s, which takes a steam engine");
         add("block.rttc.flax", "Flax");

@@ -3,10 +3,12 @@ package io.github.nishiki001.rttc.client;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModMenus;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -16,6 +18,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -42,6 +45,17 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.TANK.get(), TankRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
         });
+        modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return RTTC.id("block/steam");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return getStillTexture();
+            }
+        }, ModFluids.STEAM_TYPE));
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {

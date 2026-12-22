@@ -330,3 +330,6 @@
   and 2 bronze from 3 copper + 1 tin; steam gives 3.
 - 2026-12-23: Tanks don't join into bigger ones: bigger materials do that job. The upgrade recipe is our own type, because a plain shaped recipe would
   lose the fluid. A tank tells players about its fluid only in 64 steps.
+- 2026-12-23: Fluid pipes hold nothing and have no block entity; pumps, boilers and extractors push through them. The flood fill for shafts moved to
+  `network/` and both use it. Machines are served before tanks, or a tank on a steam line would starve the engines. Boilers push only out of the top, so
+  that water pipes at the sides never get steam.

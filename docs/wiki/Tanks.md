@@ -10,6 +10,6 @@ A tank is a clear block that holds one fluid, and you can see how full it is.
 | Bronze Tank | 128 buckets | 4 Bronze Plates around an Iron Tank |
 | Diamond Tank | 256 buckets | 4 Diamonds around a Bronze Tank |
 
-- Fill and empty it with buckets, or put it next to or on top of a [pump](Steam.md#pump).
+- Fill and empty it with buckets, a [pump](Steam.md#pump) or [fluid pipes](Pipes.md#fluid-pipes). Only a fluid extractor pipe takes things out.
 - **Broken, it keeps its fluid**, and also when you make it into a bigger one. The item shows a bar and says what is in it.
 - Right-click with an empty hand to see the exact amount. A comparator reads how full it is.

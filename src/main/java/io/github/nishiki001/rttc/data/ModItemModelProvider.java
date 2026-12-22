@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -46,8 +47,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "tin_ore", "deepslate_tin_ore"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
-        withExistingParent("item_pipe", modLoc("block/item_pipe_item"));
-        withExistingParent("extractor_pipe", modLoc("block/extractor_pipe_item"));
+        for (String pipe : List.of("item_pipe", "extractor_pipe", "fluid_pipe", "fluid_extractor_pipe")) {
+            withExistingParent(pipe, modLoc("block/" + pipe + "_item"));
+        }
         for (var item : ModItems.KINETIC) {
             String name = item.getId().getPath();
             withExistingParent(name, modLoc("block/" + switch (name) {

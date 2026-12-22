@@ -8,7 +8,8 @@ times as fast on steam. You need bronze plates, so build a [crucible](Crucible.m
 Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal** by hand or hopper. It lights itself.
 
 - It builds up pressure, which takes about 50 seconds from cold to full. Machines start at half pressure.
-- It has no pipes: what uses the steam must **touch the boiler**.
+- What uses the steam either **touches the boiler**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Steam goes into pipes only at the
+  **top of the boiler**.
 - One boiler makes enough for **two** steam users at full work. With more, the pressure drops.
 - When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
@@ -16,7 +17,7 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 
 ## Steam Engine
 
-Place it against a boiler: its back touches the boiler and the shaft goes in at the front. It uses steam only while a machine needs its power.
+Its back touches a boiler or the end of a steam pipe, and the shaft goes in at the front. It uses steam only while a machine needs its power.
 Saws, millstones and trip hammers always turn, even when empty; a [clutch](Water-Power.md#parts) lets go of them.
 
 Two engines on one shaft make 4000 Nm. **Iron shafts break above 3200 Nm**, so use bronze ones, which take 8000 Nm.
@@ -42,7 +43,7 @@ One blower is enough. It doesn't save charcoal in the bloomery.
 
 ## Pump
 
-Stands **on top of a water source block** and fills what is next to it or above it: boilers and [vats](Leather.md), and tanks of other mods. The water
+Stands **on top of a water source block** and fills what is next to it or above it: boilers and [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
 isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 
 ## Steam Drill

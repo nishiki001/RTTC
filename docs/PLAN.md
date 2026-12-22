@@ -22,7 +22,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 ## Steam, second half (Anton, 2026-12-23; design checked with Gemini Neon)
 1. [x] Numbers: vat 1 leather a bucket and its lid comes off without power; crucible 40 s, 2 bronze.
 2. [x] Tanks: clear cubes that show their fluid and keep it when broken: glass, copper, iron, bronze, diamond (16 to 256 buckets).
-3. [ ] Steam is a real fluid. **Fluid pipes** hold nothing and never tick: a network of them (flood fill shared with the shafts) hands what is pushed in to
+3. [x] Steam is a real fluid. **Fluid pipes** hold nothing and never tick: a network of them (flood fill shared with the shafts) hands what is pushed in to
    everything at its ends, evenly. Pumps push, boilers push steam out of their **top**, an extractor fluid pipe empties tanks. Machines that touch a
    boiler still need no pipe. The boiler starts giving at half and stops when empty, so an overloaded one stops everybody.
 4. [ ] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where

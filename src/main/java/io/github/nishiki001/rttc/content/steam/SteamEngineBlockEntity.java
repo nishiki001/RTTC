@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Direction;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
@@ -22,7 +26,7 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     public static final int SPEED = 4;
     private static final int CHUFF_INTERVAL = 15;
 
-    private final SteamSupply steam = new SteamSupply();
+    private final SteamSupply steam = new SteamSupply(this);
     private long lastTick;
     private final Spin flywheel = new Spin(24);
 
@@ -67,5 +71,23 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     /** Of the flywheel, in degrees, for the renderer. */
     public float angle(float partialTick) {
         return this.flywheel.angle(partialTick);
+    }
+
+    /** At the back, where the boiler goes. */
+    @Nullable
+    public IFluidHandler steamInlet(@Nullable Direction side) {
+        return side == getBlockState().getValue(FacingMachineBlock.FACING).getOpposite() ? this.steam.inlet : null;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        this.steam.save(tag, registries);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.steam.load(tag, registries);
     }
 }

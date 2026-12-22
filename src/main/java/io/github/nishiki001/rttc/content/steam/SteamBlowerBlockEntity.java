@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Uses steam only while the fire in front of it burns. */
 public class SteamBlowerBlockEntity extends BlockEntity {
-    private final SteamSupply steam = new SteamSupply();
+    private final SteamSupply steam = new SteamSupply(this);
     private final AirSupply air = new AirSupply();
     private boolean burning;
 

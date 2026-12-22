@@ -1,6 +1,8 @@
 # Pipes
 
-Pipes carry items, and you can watch them go. They connect by themselves to each other and to everything with an inventory: chests, furnaces,
+There are pipes for items and, further down, for [fluids](#fluid-pipes).
+
+Item pipes let you watch the items go. They connect by themselves to each other and to everything with an inventory: chests, furnaces,
 bloomeries, saws and so on.
 
 - **Extractor Pipe:** pulls items out of the inventories next to it, 8 a second. A **redstone signal stops it**. It takes what a hopper
@@ -22,3 +24,14 @@ Items never fall out. When everything is full, they wait in the pipes, up to 8 s
 is in it.
 
 To keep the chest you take from out of the way, don't let a normal pipe touch it, or items go straight back in.
+
+## Fluid pipes
+
+Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once.
+
+- **Fluid Pipe:** [pumps](Steam.md#pump) push into it, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything
+  the pipes touch, in equal shares. **Machines come first**, and tanks get what is left.
+- **Fluid Extractor Pipe:** empties the [tanks](Tanks.md) next to it into its pipes, a bucket a second. A redstone signal stops it.
+
+A line can be up to 512 pipes long. Use separate lines for water and steam: an empty tank takes whatever comes first. A tank on a steam line stores
+steam, but it only gives it back through an extractor.

@@ -31,7 +31,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.AGITATED_VAT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
                 ModBlocks.TRIP_HAMMER.get(), ModBlocks.STEAM_BLOWER.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(),
-                ModBlocks.ITEM_PIPE.get(), ModBlocks.EXTRACTOR_PIPE.get());
+                ModBlocks.ITEM_PIPE.get(), ModBlocks.EXTRACTOR_PIPE.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         ModBlocks.TANKS.values().forEach(tank -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tank.get()));
         for (var chest : ModBlocks.METAL_CHESTS.values()) {

@@ -1,21 +1,18 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import io.github.nishiki001.rttc.network.BlockNetwork;
+import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
-import java.util.HashSet;
-import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
@@ -23,7 +20,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * it, and dropped when a part next to it changes or one of its chunks comes or goes. Whatever belonged to a dropped network is
  * looked at once more at the end of the tick, so that cut-off shafts stop turning. If nothing changes, nothing runs.
  */
-public final class KineticNetworks {
+public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
     /** Ticks of too much power until a part breaks. */
     public static final int BREAKS_AFTER = 100;
     private static final int CREAK_INTERVAL = 20;
@@ -39,16 +36,13 @@ public final class KineticNetworks {
         private long last, lastCreak = Long.MIN_VALUE / 2;
     }
 
-    private final ServerLevel level;
-    private final Long2ObjectMap<KineticNetwork> byPart = new Long2ObjectOpenHashMap<>();
-    private final Long2ObjectMap<Set<KineticNetwork>> byChunk = new Long2ObjectOpenHashMap<>();
     /** Kept here and not in the network, or a flickering clutch nearby would save the shaft by renewing its network. */
     private final Long2ObjectMap<Strained> strained = new Long2ObjectOpenHashMap<>();
     private LongSet changed = new LongOpenHashSet();
 
     /** Only through the attachment. */
     public KineticNetworks(ServerLevel level) {
-        this.level = level;
+        super(level);
     }
 
     /** The network of the part at this place, or null if there is none. */
@@ -57,32 +51,19 @@ public final class KineticNetworks {
         return level.getData(ModAttachments.KINETIC_NETWORKS).find(pos);
     }
 
-    @Nullable
-    private KineticNetwork find(BlockPos pos) {
-        KineticNetwork network = this.byPart.get(pos.asLong());
-        if (network != null) {
-            return network;
-        }
-        LevelChunk chunk = loadedChunk(this.level, pos);
-        if (chunk == null || !(chunk.getBlockState(pos).getBlock() instanceof KineticPart)) {
-            return null;
-        }
-        KineticNetwork found = new KineticNetwork(this, this.level, pos);
-        found.parts.forEach(p -> this.byPart.put(p, found));
-        found.chunks.forEach(c -> this.byChunk.computeIfAbsent(c, k -> new HashSet<>()).add(found));
-        return found;
+    @Override
+    protected KineticNetwork create() {
+        return new KineticNetwork(this, this.level);
     }
 
-    void drop(KineticNetwork network) {
-        network.valid = false;
-        network.parts.forEach(p -> this.byPart.remove(p, network));
-        network.chunks.forEach(c -> {
-            Set<KineticNetwork> there = this.byChunk.get(c);
-            if (there != null && there.remove(network) && there.isEmpty()) {
-                this.byChunk.remove(c);
-            }
-        });
-        this.changed.addAll(network.parts);
+    @Override
+    protected boolean isPart(BlockState state) {
+        return state.getBlock() instanceof KineticPart;
+    }
+
+    @Override
+    protected void dropped(BlockNetwork network) {
+        this.changed.addAll(((KineticNetwork) network).parts());
     }
 
     /** A part that gets too much power right now. It recovers as fast as it wears. */
@@ -108,19 +89,10 @@ public final class KineticNetworks {
         return Strain.CREAKS;
     }
 
-    private void changed(BlockPos pos) {
+    @Override
+    public void changed(BlockPos pos) {
         this.changed.add(pos.asLong());
-        dropAt(pos);
-        for (Direction side : Direction.values()) {
-            dropAt(pos.relative(side));
-        }
-    }
-
-    private void dropAt(BlockPos pos) {
-        KineticNetwork network = this.byPart.get(pos.asLong());
-        if (network != null) {
-            drop(network);
-        }
+        super.changed(pos);
     }
 
     /** For {@link KineticPart} blocks. */
@@ -167,30 +139,5 @@ public final class KineticNetworks {
                 network.update();
             }
         });
-    }
-
-    public static void onChunkLoad(ChunkEvent.Load event) {
-        onChunk(event);
-    }
-
-    public static void onChunkUnload(ChunkEvent.Unload event) {
-        onChunk(event);
-    }
-
-    private static void onChunk(ChunkEvent event) {
-        if (event.getLevel() instanceof ServerLevel level) {
-            level.getExistingData(ModAttachments.KINETIC_NETWORKS).ifPresent(networks -> {
-                Set<KineticNetwork> there = networks.byChunk.get(event.getChunk().getPos().toLong());
-                if (there != null) {
-                    Set.copyOf(there).forEach(networks::drop);
-                }
-            });
-        }
-    }
-
-    /** Never loads anything; null if it isn't loaded. */
-    @Nullable
-    public static LevelChunk loadedChunk(ServerLevel level, BlockPos pos) {
-        return level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
     }
 }

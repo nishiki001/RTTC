@@ -11,8 +11,10 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -34,6 +36,8 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
+    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RTTC.MODID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, RTTC.MODID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, RTTC.MODID);
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGER_TYPES = DeferredRegister.create(Registries.TRIGGER_TYPE, RTTC.MODID);
@@ -50,6 +54,7 @@ public final class ModRegistries {
         ModAttachments.init();
         ModTriggers.init();
         ModDataComponents.init();
+        ModFluids.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
         BLOCKS.register(modBus);
@@ -62,6 +67,8 @@ public final class ModRegistries {
         ATTACHMENT_TYPES.register(modBus);
         TRIGGER_TYPES.register(modBus);
         DATA_COMPONENTS.register(modBus);
+        FLUID_TYPES.register(modBus);
+        FLUIDS.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

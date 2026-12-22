@@ -206,15 +206,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.STORAGE_BLOCKS_IRON)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ITEM_PIPE.get(), 8)
-                .pattern("PGP")
-                .define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
-                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
-                .save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.EXTRACTOR_PIPE.get())
-                .requires(ModItems.ITEM_PIPE.get()).requires(ModTags.IRON_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
-                .unlockedBy("has_pipe", has(ModItems.ITEM_PIPE.get()))
-                .save(output);
+        pipes(output, ModItems.ITEM_PIPE, ModItems.EXTRACTOR_PIPE, ModTags.BRONZE_PLATES);
+        pipes(output, ModItems.FLUID_PIPE, ModItems.FLUID_EXTRACTOR_PIPE, ModTags.COPPER_PLATES);
         hammering(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         hammering(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         hammering(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -276,6 +269,18 @@ public class ModRecipeProvider extends RecipeProvider {
     private static void hammering(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, HammeringRecipe::new, Ingredient.of(ingots), plate, 2)
                 .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("hammering/" + getItemName(plate)));
+    }
+
+    private static void pipes(RecipeOutput output, ItemLike pipe, ItemLike extractor, TagKey<Item> plates) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, pipe, 8)
+                .pattern("PGP")
+                .define('P', plates).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_plate", has(plates))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, extractor)
+                .requires(pipe).requires(ModTags.IRON_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_pipe", has(pipe))
+                .save(output);
     }
 
     /** Four plates around the next smaller tank, which keeps its fluid. */

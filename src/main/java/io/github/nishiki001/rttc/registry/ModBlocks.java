@@ -13,6 +13,8 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidExtractorBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
@@ -106,6 +108,10 @@ public final class ModBlocks {
     public static final DeferredBlock<ItemPipeBlock> ITEM_PIPE = ModRegistries.BLOCKS.register("item_pipe", () -> new ItemPipeBlock(false, pipe()));
     /** Pulls items out of the inventories next to it, unless it has a redstone signal. */
     public static final DeferredBlock<ItemPipeBlock> EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("extractor_pipe", () -> new ItemPipeBlock(true, pipe()));
+
+    public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
+    public static final DeferredBlock<FluidExtractorBlock> FLUID_EXTRACTOR_PIPE =
+            ModRegistries.BLOCKS.register("fluid_extractor_pipe", () -> new FluidExtractorBlock(pipe()));
 
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));

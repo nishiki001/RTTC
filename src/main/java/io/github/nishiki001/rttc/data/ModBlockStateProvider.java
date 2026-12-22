@@ -70,6 +70,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         steamBlower();
         pipe(ModBlocks.ITEM_PIPE.get(), "item_pipe");
         pipe(ModBlocks.EXTRACTOR_PIPE.get(), "extractor_pipe");
+        pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
+        pipe(ModBlocks.FLUID_EXTRACTOR_PIPE.get(), "fluid_extractor_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
     }

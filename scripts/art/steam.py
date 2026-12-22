@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE_BLOCK, IRON, shade, tinted
+from ramps import BRONZE_BLOCK, COPPER, IRON, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 art = zipfile.ZipFile(sys.argv[1])
@@ -79,7 +79,7 @@ def with_opening(colour, x0, y0, x1, y1):
 
 with_opening(lambda x, y: shade(IRON, 0), 3, 5, 12, 11).save(OUT / "drill_front.png", optimize=True)
 with_opening(lambda x, y: (44, 84, 200) if y > 6 and (x + y) % 5 else (96, 140, 236) if y > 5 else (30, 34, 48), 5, 3, 10, 12).save(OUT / "pump_side.png", optimize=True)
-def pipe(extractor):
+def pipe(extractor, metal=BRONZE_BLOCK):
     """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in bronze frames around glass."""
     im = Image.new("RGBA", (16, 16))
     for y in range(16):
@@ -92,7 +92,7 @@ def pipe(extractor):
             rim = not core and (y in (0, 15) and across or x in (0, 15) and along)
             if edge or rim:
                 level = 0.85 if x == 4 or y == 4 else 0.5 if core else 0.65
-                im.putpixel((x, y), (*shade(BRONZE_BLOCK, level), 255))
+                im.putpixel((x, y), (*shade(metal, level), 255))
             elif core and extractor:
                 hole = 6 <= x < 10 and 6 <= y < 10
                 im.putpixel((x, y), (*(shade(IRON, 0.02) if hole else shade(IRON, 0.75 if x + y < 15 else 0.45)), 255))
@@ -103,6 +103,15 @@ def pipe(extractor):
 
 pipe(False).save(OUT / "item_pipe.png", optimize=True)
 pipe(True).save(OUT / "extractor_pipe.png", optimize=True)
+pipe(False, COPPER).save(OUT / "fluid_pipe.png", optimize=True)
+pipe(True, COPPER).save(OUT / "fluid_extractor_pipe.png", optimize=True)
+cloud = Image.new("RGBA", (16, 16))  # soft white blots that tile
+for y in range(16):
+    for x in range(16):
+        puff = math.sin((x + y) * math.pi / 8) + math.sin((x - 2 * y) * math.pi / 8 + 1) + math.sin((3 * x + y) * math.pi / 8 + 2)
+        level = max(0, min(3, int((puff + 3) / 6 * 4)))
+        cloud.putpixel((x, y), (*((198, 206, 212), (214, 221, 226), (230, 235, 238), (246, 249, 250))[level], 205))
+cloud.save(OUT / "steam.png", optimize=True)
 bit = tinted(vanilla("iron_block"), IRON, 0.25, 0.45)
 for y in range(16):
     for x in range(16):

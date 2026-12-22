@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
@@ -364,6 +365,35 @@ public final class SteamTests {
         });
         h.runAfterDelay(15, () -> {
             h.assertTrue(engine.supply() > 0, "should start again");
+            h.succeed();
+        });
+    }
+
+    /** Boiler, a pipe over it, and an engine that doesn't touch the boiler. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void pipesBringSteam(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.READY - 1, 0, 0);
+        for (BlockPos pos : new BlockPos[] {BOILER.above(), BOILER.above().south(), BOILER.south()}) {
+            h.setBlock(pos, ModBlocks.FLUID_PIPE.get());
+        }
+        BlockPos engineAt = BOILER.south().east();
+        h.setBlock(engineAt, ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        for (BlockPos pos : new BlockPos[] {BOILER.above(), BOILER.above().south(), BOILER.south()}) {
+            BlockPos at = h.absolutePos(pos);
+            h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(h.getBlockState(pos), h.getLevel(), at));
+        }
+        SteamEngineBlockEntity engine = h.getBlockEntity(engineAt);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(engine.supply() == 0 && get(h, boiler, "steam") == BoilerBlockEntity.READY - 1, "should wait for pressure");
+            set(h, boiler, "steam", BoilerBlockEntity.READY);
+        });
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(engine.supply() > 0, "should run now");
+            h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.READY - 40, "should only fill the engine's buffer while there is no work, left "
+                    + get(h, boiler, "steam"));
+            var water = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(BOILER), Direction.NORTH);
+            boiler.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(water.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "pipes must not take the water out");
             h.succeed();
         });
     }

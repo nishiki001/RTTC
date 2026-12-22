@@ -1,0 +1,68 @@
+package io.github.nishiki001.rttc.content.pipe;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.neoforged.neoforge.capabilities.BlockCapability;
+
+/** A pipe's arms: to other pipes of its kind, and to everything that has the capability it carries things to. */
+abstract class PipeShapeBlock extends PipeBlock {
+    private final BlockCapability<?, Direction> capability;
+
+    /** An extractor also takes things out of what it touches. */
+    final boolean extractor;
+
+    PipeShapeBlock(BlockCapability<?, Direction> capability, boolean extractor, Properties properties) {
+        super(4 / 16F, properties);
+        this.capability = capability;
+        this.extractor = extractor;
+        BlockState state = this.stateDefinition.any();
+        for (Direction side : Direction.values()) {
+            state = state.setValue(PROPERTY_BY_DIRECTION.get(side), false);
+        }
+        registerDefaultState(state);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = defaultBlockState();
+        for (Direction side : Direction.values()) {
+            BlockPos next = context.getClickedPos().relative(side);
+            state = state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(context.getLevel(), context.getLevel().getBlockState(next), next, side));
+        }
+        return state;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState nextState, LevelAccessor accessor, BlockPos pos, BlockPos next) {
+        return accessor instanceof Level level ? state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(level, nextState, next, side)) : state;
+    }
+
+    /** Whether it is a pipe of the same kind. */
+    protected abstract boolean isPipe(Block block);
+
+    private boolean connects(Level level, BlockState nextState, BlockPos next, Direction side) {
+        return isPipe(nextState.getBlock()) || level.getCapability(this.capability, next, side.getOpposite()) != null;
+    }
+
+    static boolean isConnected(BlockState state, Direction side) {
+        return state.getValue(PROPERTY_BY_DIRECTION.get(side));
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+        return false;
+    }
+}
