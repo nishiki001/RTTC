@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -22,14 +23,17 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ForcedChunksSavedData;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -197,6 +201,38 @@ public final class TrainTests {
         });
     }
 
+    /** Carts alone wait too, and get a push afterwards. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void stationPushesCarts(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.STATION_RAIL.get(), 4, 3, RailShape.EAST_WEST);
+        MinecartChest first = cart(h, EntityType.CHEST_MINECART, 3.4, 3), second = cart(h, EntityType.CHEST_MINECART, 1.8, 3);
+        couple(h, second);
+        h.runAfterDelay(2, () -> first.setDeltaMovement(0.2, 0, 0));
+        h.runAfterDelay(60, () -> h.assertTrue(first.blockPosition().equals(h.absolutePos(new BlockPos(4, Y, 3))), "should wait, is at " + x(h, first)));
+        h.runAfterDelay(150, () -> {
+            h.assertTrue(x(h, first) > 5.2, "should have been pushed off, is at " + x(h, first));
+            h.succeed();
+        });
+    }
+
+    /** One that stands still doesn't hold the train up, and starting one starts them all the same way. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void locomotivesPullTogether(GameTestHelper h) {
+        line(h);
+        Locomotive first = locomotive(h, 2.6, 3), second = locomotive(h, 1, 3);
+        couple(h, second);
+        second.start(WEST);
+        second.stop();
+        h.runAfterDelay(5, () -> first.start(EAST));
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(second.isRunning() && x(h, first) > 4, "both should go east, is at " + x(h, first));
+            second.stop();
+            h.assertFalse(first.isRunning(), "both should stop");
+            h.succeed();
+        });
+    }
+
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void redstoneSendsTrainOff(GameTestHelper h) {
         line(h);
@@ -311,6 +347,20 @@ public final class TrainTests {
         });
     }
 
+    /** Rails don't hold on fences, and a waterlogged one leaks. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void boreMakesItsFloor(GameTestHelper h) {
+        h.setBlock(new BlockPos(2, Y - 1, 3), Blocks.OAK_FENCE);
+        h.setBlock(new BlockPos(2, Y, 1), Blocks.OAK_FENCE.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
+        TunnelBore bore = bore(h, new MinecartChest[1], new ItemStack(Items.RAIL, 1), new ItemStack(Items.COBBLESTONE, 8));
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(Blocks.RAIL, new BlockPos(2, Y, 3));
+            h.assertBlockPresent(Blocks.COBBLESTONE, new BlockPos(2, Y - 1, 3));
+            h.assertBlockProperty(new BlockPos(2, Y, 1), BlockStateProperties.WATERLOGGED, false);
+            h.assertTrue(x(h, bore) > 2, "should go on");
+        });
+    }
+
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void boreStopsAtChests(GameTestHelper h) {
         BlockPos chest = new BlockPos(2, Y + 1, 3);
@@ -421,8 +471,16 @@ public final class TrainTests {
             locomotive.start(EAST);
             h.runAfterDelay(2, () -> {
                 h.assertTrue(keepsLoaded(h), "while it drives");
-                locomotive.kill();
-                h.runAfterDelay(2, () -> {
+                ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+                Entity there = locomotive.changeDimension(new DimensionTransition(nether, new Vec3(0.5, 100, 0.5), Vec3.ZERO, 0, 0, DimensionTransition.DO_NOTHING));
+                h.assertFalse(keepsLoaded(h), "not when it is in another dimension");
+                h.assertTrue(there instanceof Locomotive l && l.fuel.count() > 0, "should take its coal along");
+                there.discard();
+                Locomotive another = locomotive(h, 2, 3);
+                another.start(EAST);
+                h.runAfterDelay(3, () -> {
+                    h.assertTrue(keepsLoaded(h), "the other one drives");
+                    another.kill();
                     h.assertFalse(keepsLoaded(h), "not when it is gone");
                     h.succeed();
                 });

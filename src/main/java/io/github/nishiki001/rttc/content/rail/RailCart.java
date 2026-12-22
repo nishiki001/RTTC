@@ -36,8 +36,16 @@ public abstract class RailCart extends AbstractMinecart {
             ItemStack stack = new ItemStack(item);
             writeItem(stack);
             spawnAtLocation(stack);
+        }
+    }
+
+    /** Also when somebody breaks it in creative mode, as with vanilla's carts. */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy() && !this.level().isClientSide) {
             dropContents();
         }
+        super.remove(reason);
     }
 
     protected void dropContents() {}

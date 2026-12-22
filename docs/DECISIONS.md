@@ -381,3 +381,6 @@
 - 2026-12-23: A routing rail only gives redstone; the junction stays vanilla's. It keeps its signal until the next train, so a train can't switch the junction under its own carts.
 - 2026-12-23: The tunnel bore is a `Locomotive` that digs where the rails end, with rails and filling from its chest carts. It breaks blocks through `Digging`, like drill, harvester and tree
   saw, so claims are respected. It never breaks blocks with a block entity.
+- 2026-12-23, from a review of the trains: all locomotives of a train start, stop and pull together. Going through a portal takes a cart off its chain. The chunks a locomotive kept
+  loaded are given back when it isn't there a minute after the world has started. Machines also ask before they place blocks (`Digging.place`). Known and left: a chain is lost when its
+  second cart is not loaded while the first one is broken.

@@ -47,6 +47,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
         NeoForge.EVENT_BUS.addListener(Trains::onJoin);
         NeoForge.EVENT_BUS.addListener(Trains::onLeave);
+        NeoForge.EVENT_BUS.addListener(Trains::onTravel);
         NeoForge.EVENT_BUS.addListener(Trains::onLogout);
         NeoForge.EVENT_BUS.addListener(Trains::onInteract);
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);

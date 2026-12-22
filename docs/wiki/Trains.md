@@ -69,4 +69,4 @@ A locomotive with a big wheel of teeth. It drives on rails like any other, but *
 - What it digs goes into the chest carts. When they are full, it waits.
 - It fills gaps under the rails and keeps water and lava out with the blocks from its carts.
 - It digs straight on and level, like an iron pickaxe. It stops at obsidian, bedrock and everything with something inside, such as chests and spawners.
-- Right-click it to see what it is waiting for.
+- When it waits for something, right-click it with an empty hand to see what.

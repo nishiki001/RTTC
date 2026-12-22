@@ -76,7 +76,7 @@ public class LiftCage extends Entity {
     /** The cage has no floor of its own, so whoever steps into it rides, or they would fall down the shaft. */
     void catchPlayers(List<? extends Player> players) {
         for (Player player : players) {
-            if (player.isAlive() && !player.isSpectator() && !player.isPassenger() && !player.getAbilities().flying && getBoundingBox().contains(player.position().add(0, FLOOR, 0))
+            if (player.isAlive() && !player.isSpectator() && !player.isPassenger() && !player.getAbilities().flying && canAddPassenger(player) && getBoundingBox().contains(player.position().add(0, FLOOR, 0))
                     && player.startRiding(this, true) && !player.isShiftKeyDown()) {
                 depart();
             }

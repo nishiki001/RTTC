@@ -17,7 +17,10 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -29,8 +32,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -50,9 +55,12 @@ public class TunnelBore extends Locomotive {
     private static final double LAST_RAIL = 0.6;
     /** Blocks a tick while it digs. */
     private static final double CREEP = 0.05;
+    /** Ticks until it tries again when something is wrong. */
+    private static final int RETRY = 20;
 
     private final List<ItemStack> held = new ArrayList<>(); // dug, but there was no room
     private int progress;
+    private long dugAt = -1;
     @Nullable
     private String problem;
 
@@ -83,10 +91,13 @@ public class TunnelBore extends Locomotive {
         BlockPos rail = getCurrentRailPosition();
         Direction ahead = Direction.getNearest(heading().x, 0, heading().z);
         BlockPos next = rail.relative(ahead);
-        if (!level.isLoaded(next.relative(ahead, 2)) || BlockPos.betweenClosedStream(next.below(), next.above()).anyMatch(p -> BaseRailBlock.isRail(level, p))) {
-            this.entityData.set(DIGGING, false);
+        if (!level.isLoaded(next) || BlockPos.betweenClosedStream(next.below(), next.above()).anyMatch(p -> BaseRailBlock.isRail(level, p))) {
             this.problem = null;
             return false;
+        }
+        double done = (getX() - rail.getX() - 0.5) * ahead.getStepX() + (getZ() - rail.getZ() - 0.5) * ahead.getStepZ() + 0.5;
+        if (!level.isLoaded(next.relative(ahead, 2)) || this.problem != null && level.getGameTime() % RETRY != 0) {
+            return done >= LAST_RAIL;
         }
         RailShape along = ahead.getAxis() == Direction.Axis.X ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
         BlockState here = level.getBlockState(rail);
@@ -95,8 +106,10 @@ public class TunnelBore extends Locomotive {
         } else if (burn()) {
             this.problem = work(level, train, next, ahead, along);
         }
-        this.entityData.set(DIGGING, this.problem == null && isSteaming());
-        double done = (getX() - rail.getX() - 0.5) * ahead.getStepX() + (getZ() - rail.getZ() - 0.5) * ahead.getStepZ() + 0.5;
+        if (this.problem == null && isSteaming()) {
+            this.dugAt = level.getGameTime();
+            this.entityData.set(DIGGING, true);
+        }
         return done >= LAST_RAIL;
     }
 
@@ -112,8 +125,9 @@ public class TunnelBore extends Locomotive {
             for (int side = -2; side <= 2; side++) {
                 boolean inside = up >= 0 && up < SIZE && side >= -1 && side <= 1;
                 BlockPos pos = next.above(up).relative(right, side);
-                if (!level.getFluidState(inside ? pos.relative(ahead) : pos).isEmpty() && !fill(level, train, inside ? pos.relative(ahead) : pos)) {
-                    return "no_blocks";
+                String problem = level.getFluidState(inside ? pos.relative(ahead) : pos).isEmpty() ? null : fill(level, train, inside ? pos.relative(ahead) : pos);
+                if (problem != null) {
+                    return problem;
                 }
             }
         }
@@ -125,44 +139,66 @@ public class TunnelBore extends Locomotive {
                     continue;
                 }
                 if (!state.getFluidState().isEmpty() && state.canBeReplaced()) {
-                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    if (!Digging.place(level, pos, Blocks.AIR.defaultBlockState())) {
+                        return "blocked";
+                    }
                     continue;
                 }
-                float hardness = state.getDestroySpeed(level, pos);
-                if (hardness < 0 || state.hasBlockEntity() || state.requiresCorrectToolForDrops() && !TOOL.isCorrectToolForDrops(state)) {
-                    return "blocked";
-                }
-                if (++this.progress < WORK + WORK_PER_HARDNESS * hardness) {
-                    return null;
-                }
-                this.progress = 0;
-                List<ItemStack> drops = Digging.take(level, pos, state, TOOL);
-                if (drops == null) {
-                    return "blocked";
-                }
-                drops.stream().filter(s -> !s.isEmpty()).forEach(this.held::add);
-                store(train);
-                return null;
+                return cut(level, train, pos, state);
             }
         }
-        if (!level.getBlockState(next.below()).isFaceSturdy(level, next.below(), Direction.UP) && !fill(level, train, next.below())) {
-            return "no_blocks";
+        if (!Block.canSupportRigidBlock(level, next.below())) { // the same as rails need
+            BlockState floor = level.getBlockState(next.below());
+            return floor.canBeReplaced() ? fill(level, train, next.below()) : cut(level, train, next.below(), floor);
         }
         ItemStack rail = take(train, s -> s.is(Items.RAIL));
         if (rail.isEmpty()) {
             return "no_rails";
         }
-        level.setBlock(next, Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, along), Block.UPDATE_ALL);
+        return place(level, train, next, Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, along), rail);
+    }
+
+    /** One tick of work on this block. */
+    @Nullable
+    private String cut(ServerLevel level, List<AbstractMinecart> train, BlockPos pos, BlockState state) {
+        float hardness = state.getDestroySpeed(level, pos);
+        if (hardness < 0 || state.hasBlockEntity() || state.requiresCorrectToolForDrops() && !TOOL.isCorrectToolForDrops(state)) {
+            return "blocked";
+        }
+        if (++this.progress < WORK + WORK_PER_HARDNESS * hardness) {
+            return null;
+        }
+        this.progress = 0;
+        List<ItemStack> drops = Digging.take(level, pos, state, TOOL);
+        if (drops == null) {
+            return "blocked";
+        }
+        drops.stream().filter(s -> !s.isEmpty()).forEach(this.held::add);
+        store(train);
         return null;
     }
 
-    /** With the first stone or dirt there is. */
-    private static boolean fill(ServerLevel level, List<AbstractMinecart> train, BlockPos pos) {
-        if (!level.getBlockState(pos).canBeReplaced()) {
-            return true; // waterlogged, it stays shut
+    /** With the first stone or dirt there is. What is only waterlogged gets dry. */
+    @Nullable
+    private String fill(ServerLevel level, List<AbstractMinecart> train, BlockPos pos) {
+        BlockState there = level.getBlockState(pos);
+        if (!there.canBeReplaced()) {
+            boolean dries = there.hasProperty(BlockStateProperties.WATERLOGGED);
+            return dries && !Digging.place(level, pos, there.setValue(BlockStateProperties.WATERLOGGED, false)) ? "blocked" : null;
         }
         ItemStack stack = take(train, s -> s.is(ModTags.BORE_FILLING) && s.getItem() instanceof BlockItem);
-        return stack.getItem() instanceof BlockItem item && level.setBlock(pos, item.getBlock().defaultBlockState(), Block.UPDATE_ALL);
+        return stack.isEmpty() ? "no_blocks" : place(level, train, pos, ((BlockItem) stack.getItem()).getBlock().defaultBlockState(), stack);
+    }
+
+    /** The item goes back if nobody may build here. */
+    @Nullable
+    private String place(ServerLevel level, List<AbstractMinecart> train, BlockPos pos, BlockState state, ItemStack item) {
+        if (Digging.place(level, pos, state)) {
+            return null;
+        }
+        this.held.add(item);
+        store(train);
+        return "blocked";
     }
 
     /** One of these out of the carts, or nothing. */
@@ -198,9 +234,33 @@ public class TunnelBore extends Locomotive {
     }
 
     @Override
-    void stop() {
-        super.stop();
-        this.entityData.set(DIGGING, false);
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide && isDigging() && this.level().getGameTime() - this.dugAt > 2) {
+            this.entityData.set(DIGGING, false);
+        }
+    }
+
+    @Override
+    void setRunning(boolean running) {
+        super.setRunning(running);
+        if (!running) {
+            this.problem = null;
+            if (isDigging()) { // where the rails end
+                setDeltaMovement(Vec3.ZERO);
+            }
+        }
+    }
+
+    /** With an empty hand it says what is wrong, if something is. */
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        boolean asks = player.getItemInHand(hand).isEmpty() && !player.isSecondaryUseActive();
+        if (!asks || this.level().isClientSide || !isRunning() || this.problem == null) {
+            return super.interact(player, hand);
+        }
+        player.displayClientMessage(status(), true);
+        return InteractionResult.CONSUME;
     }
 
     @Override

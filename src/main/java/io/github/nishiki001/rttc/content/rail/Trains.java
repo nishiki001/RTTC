@@ -1,7 +1,10 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.registry.ModAttachments;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -23,8 +26,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.world.chunk.TicketHelper;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -36,10 +41,15 @@ public final class Trains {
     private static final double REACH = 2.5;
     /** Ticks until a cart that can't be found is given up. */
     private static final int PATIENCE = 40;
+    /** The same for a locomotive that kept chunks loaded, after the world has started. */
+    private static final int CLAIM_PATIENCE = 1200;
 
     private final ServerLevel level;
     private final Map<AbstractMinecart, Train> byCart = new IdentityHashMap<>();
     private final Set<Train> trains = new LinkedHashSet<>();
+    /** Chunks that were kept loaded when the world was saved, by the locomotive that must still be there. */
+    private final Map<UUID, LongSet> claims = new HashMap<>();
+    private int claimedFor;
     private final Set<AbstractMinecart> alone = new LinkedHashSet<>(); // to look at in this tick
 
     public Trains(ServerLevel level) {
@@ -78,6 +88,13 @@ public final class Trains {
         }
     }
 
+    /** Its train stays here, so it must not take the chain with it. */
+    public static void onTravel(EntityTravelToDimensionEvent event) {
+        if (event.getEntity().level() instanceof ServerLevel level && event.getEntity() instanceof AbstractMinecart cart && !Couplings.of(cart).isEmpty()) {
+            of(level).uncouple(cart);
+        }
+    }
+
     /** Vanilla takes a cart away with the player in it, which would tear the train. */
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity().getVehicle() instanceof AbstractMinecart cart && (cart instanceof Locomotive || !Couplings.of(cart).isEmpty())) {
@@ -91,12 +108,21 @@ public final class Trains {
         }
     }
 
+    /** Chunk tickets and entities are saved apart, so after a crash one may be left without the other. */
+    void check(TicketHelper tickets) {
+        tickets.getEntityTickets().forEach((owner, chunks) -> this.claims.put(owner, new LongOpenHashSet(chunks.ticking())));
+    }
+
     private void tick() {
-        if (!this.alone.isEmpty()) {
-            List<AbstractMinecart> carts = List.copyOf(this.alone);
-            this.alone.clear();
-            carts.stream().filter(c -> !c.isRemoved() && !this.byCart.containsKey(c)).forEach(this::find);
+        if (!this.claims.isEmpty() && ++this.claimedFor >= CLAIM_PATIENCE) {
+            this.claims.forEach((owner, chunks) -> {
+                if (this.level.getEntity(owner) == null) {
+                    chunks.forEach(c -> Locomotive.TICKETS.forceChunk(this.level, owner, ChunkPos.getX(c), ChunkPos.getZ(c), false, true));
+                }
+            });
+            this.claims.clear();
         }
+        settle();
         List<Train> givenUp = new ArrayList<>(0);
         for (Train train : this.trains) {
             train.tick();
@@ -116,6 +142,15 @@ public final class Trains {
                 }
             }
             split(train);
+        }
+    }
+
+    /** Finds the trains of the carts that have come or changed. */
+    private void settle() {
+        if (!this.alone.isEmpty()) {
+            List<AbstractMinecart> carts = List.copyOf(this.alone);
+            this.alone.clear();
+            carts.stream().filter(c -> !c.isRemoved() && !this.byCart.containsKey(c)).forEach(this::find);
         }
     }
 
@@ -212,6 +247,7 @@ public final class Trains {
     /** With the closest cart that has a free end. Returns what is wrong, or null. */
     @Nullable
     String couple(AbstractMinecart cart) {
+        settle(); // somebody else may have coupled it in this tick
         if (Couplings.of(cart).isFull()) {
             return "full";
         }
@@ -262,6 +298,13 @@ public final class Trains {
     static List<AbstractMinecart> trainOf(AbstractMinecart cart) {
         Train train = cart.level() instanceof ServerLevel level ? of(level).byCart.get(cart) : null;
         return train == null ? List.of() : train.carts;
+    }
+
+    static void drive(Locomotive leader) {
+        Train train = leader.level() instanceof ServerLevel level ? of(level).byCart.get(leader) : null;
+        if (train != null) {
+            train.drive(leader);
+        }
     }
 
     static Trains in(ServerLevel level) {

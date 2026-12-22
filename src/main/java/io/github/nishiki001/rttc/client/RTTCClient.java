@@ -128,6 +128,7 @@ public final class RTTCClient {
         modBus.addListener(ClassicLook::blockColors);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onJoin);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onLeave);
+        NeoForge.EVENT_BUS.addListener(CouplingRenderer::onUnload);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::render);
         modBus.addListener(ClassicLook::itemColors);
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> {

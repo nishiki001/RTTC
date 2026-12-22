@@ -41,7 +41,8 @@ import org.jetbrains.annotations.Nullable;
  * would stop as soon as nobody is near.
  */
 public class Locomotive extends RailCart {
-    public static final TicketController TICKETS = new TicketController(RTTC.id("locomotive"));
+    public static final TicketController TICKETS = new TicketController(RTTC.id("locomotive"),
+            (level, tickets) -> Trains.in(level).check(tickets));
     public static final int BUCKETS = 8;
     /** Ticks of driving for 1 mB of water: a bucket for 100 seconds, which is 800 blocks. */
     private static final int WATER_TICKS = 2;
@@ -60,7 +61,7 @@ public class Locomotive extends RailCart {
     /** For pumps and pipes. */
     public final IFluidHandler water = TankAccess.fillOnly(this.tank);
     private int burning, driven;
-    private long lastPull;
+    private long lastPull = -1;
     /** The chunk around which chunks are kept loaded, or null. */
     @Nullable
     private ChunkPos loaded;
@@ -84,7 +85,7 @@ public class Locomotive extends RailCart {
 
     /** Whether it has pulled just now. */
     boolean isSteaming() {
-        return this.lastPull > 0 && this.level().getGameTime() - this.lastPull < 20;
+        return this.lastPull >= 0 && this.level().getGameTime() - this.lastPull < 20;
     }
 
     public int color() {
@@ -105,7 +106,12 @@ public class Locomotive extends RailCart {
             this.level().playSound(null, blockPosition(), ModSounds.STEAM_WHISTLE.get(), SoundSource.NEUTRAL, 0.25F, 1.3F);
         }
         this.entityData.set(HEADING, yaw);
-        this.entityData.set(RUNNING, true);
+        setRunning(true);
+        Trains.drive(this);
+    }
+
+    void setRunning(boolean running) {
+        this.entityData.set(RUNNING, running);
     }
 
     /** Goes on the other way. */
@@ -114,7 +120,8 @@ public class Locomotive extends RailCart {
     }
 
     void stop() {
-        this.entityData.set(RUNNING, false);
+        setRunning(false);
+        Trains.drive(this);
     }
 
     /** Turns with the rails, which lead this way or the opposite way here, and returns where its front points then. */
@@ -130,8 +137,11 @@ public class Locomotive extends RailCart {
         return turned;
     }
 
-    /** One tick of driving. */
+    /** One tick of driving; more than once in a tick costs nothing. */
     boolean burn() {
+        if (this.lastPull == this.level().getGameTime()) {
+            return true;
+        }
         if (!isRunning() || this.tank.isEmpty() || this.burning <= 0 && (this.burning = this.fuel.burnOne()) <= 0) {
             return false;
         }
@@ -184,12 +194,23 @@ public class Locomotive extends RailCart {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() || reason == RemovalReason.CHANGED_DIMENSION) {
-            if (this.level() instanceof ServerLevel level) {
-                keepLoaded(level, null);
-            }
+        if (reason.shouldDestroy() && this.level() instanceof ServerLevel level) {
+            keepLoaded(level, null);
         }
         super.remove(reason);
+    }
+
+    @Override
+    protected void removeAfterChangingDimensions() {
+        keepLoaded((ServerLevel) this.level(), null);
+        super.removeAfterChangingDimensions();
+    }
+
+    /** What this one kept loaded was in the other dimension. */
+    @Override
+    public void restoreFrom(Entity entity) {
+        super.restoreFrom(entity);
+        this.loaded = null;
     }
 
     @Override

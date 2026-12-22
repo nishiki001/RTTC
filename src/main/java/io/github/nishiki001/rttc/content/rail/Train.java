@@ -55,6 +55,7 @@ final class Train {
     @Nullable
     private BlockPos station;
     private boolean mayLeave;
+    private double push; // to get it off, less than 0 if backwards
     private int quiet, cargo;
 
     Train(List<AbstractMinecart> carts, boolean incomplete) {
@@ -147,6 +148,7 @@ final class Train {
             }
         }
         int pull = 0;
+        boolean engines = false;
         double pushes = 0; // what slopes and players did to the others
         for (int i = 0; i < this.carts.size(); i++) {
             AbstractMinecart cart = this.carts.get(i);
@@ -160,12 +162,18 @@ final class Train {
                 if (this.ahead.equals(Vec3.ZERO)) {
                     this.ahead = heading;
                 }
-                pull += heading.dot(direction) < 0 ? -1 : 1;
+                engines = true;
+                pull += !engine.isRunning() ? 0 : heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        this.stopped = pull >= 0 && (waitsInStation(first, pull != 0) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
+        this.stopped = pull >= 0 && ((pull > 0 || !engines) && waitsInStation(first, engines) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
         if (this.stopped) {
             return 0;
+        }
+        if (this.push != 0) {
+            speed = this.push;
+            this.push = 0;
+            return speed;
         }
         if (pull != 0 && burn()) {
             double most = first.getMaxSpeedWithRail() / (first.isVehicle() ? RIDDEN : 1);
@@ -219,7 +227,7 @@ final class Train {
                 }
             });
         } else if (!pulled) {
-            first.setDeltaMovement(this.ahead.scale(ends ? -PUSH : PUSH));
+            this.push = ends ? -PUSH : PUSH;
         }
     }
 
@@ -236,6 +244,25 @@ final class Train {
     private static boolean isSignal(AbstractMinecart first) {
         BlockState rail = first.level().getBlockState(first.getCurrentRailPosition());
         return rail.getBlock() instanceof PoweredRailBlock powered && !powered.isActivatorRail() && !rail.getValue(PoweredRailBlock.POWERED);
+    }
+
+    /** All its locomotives pull together: they go on or stop when this one does, and pull the same way. */
+    void drive(Locomotive leader) {
+        int way = way(leader);
+        for (AbstractMinecart cart : this.carts) {
+            if (cart instanceof Locomotive engine && engine != leader) {
+                if (leader.isRunning() && way(engine) != way) {
+                    engine.turnAround();
+                }
+                engine.setRunning(leader.isRunning());
+            }
+        }
+    }
+
+    /** 1 if its front points to the first cart, or -1. */
+    private int way(Locomotive engine) {
+        int i = this.carts.indexOf(engine);
+        return engine.heading().dot(i == 0 ? this.ahead : this.carts.get(i - 1).position().subtract(engine.position())) < 0 ? -1 : 1;
     }
 
     private boolean burn() {

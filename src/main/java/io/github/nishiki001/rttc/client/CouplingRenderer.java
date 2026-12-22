@@ -20,6 +20,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /** The chains between coupled carts. They hang on carts of any kind, so no entity renderer could draw them. */
 final class CouplingRenderer {
@@ -41,6 +42,13 @@ final class CouplingRenderer {
         }
     }
 
+    /** Changing the dimension takes the carts away without a word. */
+    static void onUnload(LevelEvent.Unload event) {
+        if (event.getLevel().isClientSide()) {
+            CARTS.clear();
+        }
+    }
+
     static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || CARTS.isEmpty()) {
             return;
@@ -50,6 +58,9 @@ final class CouplingRenderer {
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         for (AbstractMinecart cart : CARTS.values()) {
             Couplings couplings = Couplings.of(cart);
+            if (couplings.isEmpty()) {
+                continue;
+            }
             Stream.concat(couplings.first().stream(), couplings.second().stream()).map(CARTS::get)
                     .filter(other -> other != null && cart.getId() < other.getId() && event.getFrustum().isVisible(cart.getBoundingBox().minmax(other.getBoundingBox())))
                     .forEach(other -> draw(event.getPoseStack(), buffers, camera, cart.getPosition(partialTick), other.getPosition(partialTick), cart));

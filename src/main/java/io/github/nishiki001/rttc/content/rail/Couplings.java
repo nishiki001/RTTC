@@ -37,7 +37,7 @@ public record Couplings(Optional<UUID> first, Optional<UUID> second) {
         return this.first.isPresent() && this.second.isPresent();
     }
 
-    boolean isEmpty() {
+    public boolean isEmpty() {
         return this.first.isEmpty() && this.second.isEmpty();
     }
 
