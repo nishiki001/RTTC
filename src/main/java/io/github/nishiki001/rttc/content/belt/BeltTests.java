@@ -17,6 +17,7 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -91,17 +92,37 @@ public final class BeltTests {
     /** 1 block a second for every rad/s. */
     @GameTest(template = EMPTY)
     public static void isAsFastAsItsShaft(GameTestHelper h) {
+        speed(h, Blocks.STONE);
+    }
+
+    /** Vanilla takes the friction from the block under the belt. */
+    @GameTest(template = EMPTY)
+    public static void isAsFastOnIce(GameTestHelper h) {
+        speed(h, Blocks.BLUE_ICE);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void isAsFastOnSoulSand(GameTestHelper h) {
+        speed(h, Blocks.SOUL_SAND);
+    }
+
+    private static void speed(GameTestHelper h, Block ground) {
         BlockPos start = new BlockPos(0, 2, 2);
+        for (int x = 0; x < 7; x++) {
+            h.setBlock(start.east(x).below(), ground);
+        }
         for (int x = 0; x < 7; x++) {
             belt(h, start.east(x), Direction.EAST);
         }
         turn(h, start);
         ItemEntity item = drop(h, start, new ItemStack(Items.COBBLESTONE));
+        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, start.above());
         h.runAfterDelay(10, () -> {
-            double from = item.getX();
-            h.runAfterDelay(20, () -> {
-                double moved = item.getX() - from;
-                h.assertTrue(Math.abs(moved - 4) < 0.3, "should move 4 blocks a second, moved " + moved);
+            double from = item.getX(), pigFrom = pig.getX();
+            h.runAfterDelay(16, () -> {
+                double moved = item.getX() - from, pigMoved = pig.getX() - pigFrom;
+                h.assertTrue(Math.abs(moved - 3.2) < 0.3, "should move 4 blocks a second, moved " + moved);
+                h.assertTrue(pigMoved > 2 && pigMoved < 3.7, "and the pig, which takes longer to get going on ice, moved " + pigMoved);
                 h.succeed();
             });
         });

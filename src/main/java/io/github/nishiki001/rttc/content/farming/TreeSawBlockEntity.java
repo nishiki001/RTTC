@@ -36,6 +36,8 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
     private static final int LOG_WORK = 40, LEAF_WORK = 4;
     private static final int LOOK_INTERVAL = 20, LOOK_INTERVAL_WALL = 200;
     private static final int MAX_LOGS = 256, REACH = 8;
+    /** A tree may have so many logs, besides the trunk, that are further from its leaves than this. More of them are a building. */
+    private static final int BARE_LOGS = 4, NEAR_LEAVES = 3;
     private static final ItemStack TOOL = new ItemStack(Items.IRON_AXE);
 
     /** What is left of the tree: from the trunk up, then the leaves. Taken from the end. */
@@ -43,6 +45,9 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
     private ItemStack sapling = ItemStack.EMPTY;
     private int progress;
     private long nextLook;
+    private boolean begun; // something of the tree is cut
+    private boolean stood; // without power since the last tick
+    private boolean building;
 
     public TreeSawBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TREE_SAW.get(), pos, state, POWER);
@@ -61,7 +66,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
     @Nullable
     @Override
     public Component details() {
-        return this.tree.isEmpty() ? Component.translatable("message.rttc.tree_saw.waiting") : null;
+        return this.tree.isEmpty() ? Component.translatable(this.building ? "message.rttc.tree_saw.building" : "message.rttc.tree_saw.waiting") : null;
     }
 
     @Override
@@ -76,7 +81,16 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
         KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
         int speed = network == null ? 0 : network.speed();
         if (speed == 0) {
+            this.stood = true;
             return;
+        }
+        if (this.stood) { // who knows what has been built here since
+            this.stood = false;
+            if (!this.begun) {
+                this.tree.clear();
+                look(level, this.worldPosition.relative(outlet().getOpposite()));
+                return;
+            }
         }
         this.progress += speed;
         BlockPos pos = BlockPos.of(this.tree.getLong(this.tree.size() - 1));
@@ -88,6 +102,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
         }
         this.progress = 0;
         this.tree.removeLong(this.tree.size() - 1);
+        this.begun = !this.tree.isEmpty();
         setChanged();
         if (log || state != null && isGrown(state)) { // somebody else may have been here
             List<ItemStack> drops = take(level, pos, state, TOOL);
@@ -104,6 +119,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
             return;
         }
         BlockState state = chunk.getBlockState(front);
+        this.building = false;
         if (state.is(BlockTags.LOGS)) {
             find(level, front);
             if (this.tree.isEmpty()) { // the wall of a house
@@ -159,10 +175,35 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
             }
             from = to;
         }
-        if (this.tree.size() == logs) {
+        if (this.tree.size() == logs || isBuilding(trunk, logs, leaves)) {
+            this.building = true;
             this.tree.clear();
         }
         setChanged();
+    }
+
+    /** Whether some of the logs can't have grown there: a wall next to the trunk, or a house that touches the tree further up. */
+    private boolean isBuilding(BlockPos trunk, int logs, LongSet leaves) {
+        int minX = trunk.getX(), maxX = minX, minZ = trunk.getZ(), maxZ = minZ;
+        for (int i = 0; i < logs && BlockPos.getY(this.tree.getLong(i)) == trunk.getY(); i++) { // the lowest come first
+            BlockPos log = BlockPos.of(this.tree.getLong(i));
+            minX = Math.min(minX, log.getX());
+            maxX = Math.max(maxX, log.getX());
+            minZ = Math.min(minZ, log.getZ());
+            maxZ = Math.max(maxZ, log.getZ());
+        }
+        if (maxX - minX > 1 || maxZ - minZ > 1) {
+            return true;
+        }
+        int bare = 0;
+        for (int i = 0; i < logs && bare <= BARE_LOGS; i++) {
+            BlockPos log = BlockPos.of(this.tree.getLong(i));
+            boolean inTrunk = log.getX() >= minX && log.getX() <= maxX && log.getZ() >= minZ && log.getZ() <= maxZ;
+            if (!inTrunk && BlockPos.findClosestMatch(log, NEAR_LEAVES, NEAR_LEAVES, p -> leaves.contains(p.asLong())).isEmpty()) {
+                bare++;
+            }
+        }
+        return bare > BARE_LOGS;
     }
 
     @Override
@@ -175,6 +216,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putLongArray("tree", this.tree.toLongArray());
+        tag.putBoolean("begun", this.begun);
         tag.put("sapling", this.sapling.saveOptional(registries));
     }
 
@@ -183,6 +225,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
         super.loadAdditional(tag, registries);
         this.tree.clear();
         this.tree.addAll(LongArrayList.wrap(tag.getLongArray("tree")));
+        this.begun = tag.getBoolean("begun");
         this.sapling = ItemStack.parseOptional(registries, tag.getCompound("sapling"));
     }
 }

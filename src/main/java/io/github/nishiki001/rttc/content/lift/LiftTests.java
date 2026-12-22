@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
@@ -107,6 +108,45 @@ public final class LiftTests {
                 h.assertTrue(height(h, cage) == TOP, "nothing should move it");
                 h.succeed();
             });
+        });
+    }
+
+    /** The cage has no floor of its own and the shaft goes on below it. */
+    @GameTest(template = EMPTY)
+    public static void nobodyFallsDownTheShaft(GameTestHelper h) {
+        winch(h, false);
+        BlockPos ledge = new BlockPos(3, TOP - 1, 2);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        h.runAfterDelay(25, () -> {
+            LiftCage cage = cage(h);
+            player.setPos(h.absoluteVec(new BlockPos(3, TOP, 3).getBottomCenter().add(0, 0, -0.4)));
+            cage.catchPlayers(List.of(player));
+            h.assertTrue(player.getVehicle() == cage, "who steps in should ride");
+            player.setShiftKeyDown(true);
+            player.stopRiding();
+            h.assertTrue(player.getVehicle() == cage, "should not get out without a floor");
+            h.setBlock(ledge, Blocks.STONE);
+            player.stopRiding();
+            h.assertTrue(player.getVehicle() == null && player.blockPosition().equals(h.absolutePos(ledge.above())), "should get out onto the ledge");
+            h.getLevel().getServer().getPlayerList().remove(player);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void loggingOutPutsYouAtAStop(GameTestHelper h) {
+        winch(h, false);
+        BlockPos ledge = new BlockPos(3, TOP - 1, 2);
+        h.setBlock(ledge, Blocks.STONE);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        h.runAfterDelay(25, () -> {
+            LiftCage cage = cage(h);
+            cage.setPos(cage.position().add(0, -1, 0)); // between the stops
+            player.startRiding(cage, true);
+            h.getLevel().getServer().getPlayerList().remove(player);
+            h.assertTrue(player.blockPosition().equals(h.absolutePos(ledge.above())), "should stand at the top");
+            h.assertTrue(!cage.isRemoved() && cage(h) == cage, "the cage should stay");
+            h.succeed();
         });
     }
 

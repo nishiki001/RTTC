@@ -100,7 +100,8 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
             }
         }
         if ((this.lastTick + (this.worldPosition.hashCode() & 0xFF)) % LOOK_INTERVAL == 0) { // also while it works, or it would hold up the others for nothing
-            this.working = !level.hasNeighborSignal(this.worldPosition) && move(level, true);
+            KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
+            this.working = network != null && network.supply() > 0 && !level.hasNeighborSignal(this.worldPosition) && move(level, true);
         }
     }
 

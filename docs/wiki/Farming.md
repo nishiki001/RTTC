@@ -41,7 +41,7 @@ Place it with the blade against a trunk or a sapling. It fells the **whole tree*
 **back**.
 
 - **500 Nm** on a shaft at a side, from above or from below, only while it cuts.
-- It leaves trunks without natural leaves alone, so your log house is safe.
+- It leaves logs without natural leaves alone, and also trees that touch a log house. Right-click it to see what it thinks.
 - Big trees that need four saplings are felled too, but it plants only one, and that won't grow for dark oak.
 
 Both are made of Treated Planks and Bronze Plates ([recipes](Recipes.md#shafts-and-machines)).

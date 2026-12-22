@@ -37,8 +37,8 @@ public class ConveyorBeltBlock extends KineticBlock {
     private static final double HEIGHT = 0.5;
     /** Blocks a tick at 1 rad/s: 1 a second. */
     private static final double SPEED_PER_RAD = 0.05;
-    /** What a tick on the ground leaves of the speed, before it moves again. */
-    private static final double FRICTION = 0.546, ITEM_FRICTION = 0.588;
+    /** What a tick leaves of the speed of something on the ground, besides the ground's own friction. */
+    private static final double DRAG = 0.91, ITEM_DRAG = 0.98;
     private static final int INSERT_INTERVAL = 4;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16 * HEIGHT, 16);
 
@@ -82,13 +82,16 @@ public class ConveyorBeltBlock extends KineticBlock {
         double speed = SPEED_PER_RAD * state.getValue(SPEED);
         Vec3 fromMiddle = entity.position().subtract(Vec3.atBottomCenterOf(pos));
         Vec3 now = entity.getDeltaMovement();
+        BlockState below = level.getBlockState(pos.below()); // on something as low as a belt, vanilla uses the friction and speed of what is under it
+        double kept = below.getFriction(level, pos.below(), entity) * below.getBlock().getSpeedFactor();
         if (!(entity instanceof ItemEntity item)) {
-            double push = speed / FRICTION - speed;
+            double push = speed / (kept * DRAG) - speed;
             entity.setDeltaMovement(now.add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
             return;
         }
+        kept *= ITEM_DRAG;
         double toMiddleX = Mth.clamp(-fromMiddle.x, -speed, speed) * Math.abs(ahead.getStepZ()), toMiddleZ = Mth.clamp(-fromMiddle.z, -speed, speed) * Math.abs(ahead.getStepX());
-        item.setDeltaMovement((ahead.getStepX() * speed + toMiddleX) / ITEM_FRICTION, now.y, (ahead.getStepZ() * speed + toMiddleZ) / ITEM_FRICTION);
+        item.setDeltaMovement((ahead.getStepX() * speed + toMiddleX) / kept, now.y, (ahead.getStepZ() * speed + toMiddleZ) / kept);
         boolean atEnd = fromMiddle.x * ahead.getStepX() + fromMiddle.z * ahead.getStepZ() > 0.2;
         if (atEnd && level instanceof ServerLevel server && (item.tickCount + item.getId()) % INSERT_INTERVAL == 0) {
             insert(server, pos.relative(ahead), ahead.getOpposite(), item);

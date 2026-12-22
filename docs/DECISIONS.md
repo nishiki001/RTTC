@@ -370,3 +370,6 @@
   leaves' own distance count. Both share `GathererBlockEntity` with the drill: break, hold, eject, need no power while full.
 - 2026-12-23: Gear. The backpack is a stack with vanilla's container component and `ChestMenu`; its own slot is locked while open. The diving helmet uses `LivingBreatheEvent`. The rock drill
   takes steam in mB (`FluidHandlerItemStack`), only from boilers and tanks, never gives it back. Our first own sound (whistle) is made by a script, `scripts/sound/`, not downloaded.
+- 2026-12-23: Review of the steel batch. Lift: vanilla lets riders out anywhere and has no floor under a cage, so stepping in means riding, `EntityMountEvent` refuses to let you out over the
+  shaft, and logging out puts you at a stop. Tree saw: refuses whole clusters that look like a building (logs beside the trunk's foot, or more than 4 far from leaves). Not fixed: a fluid
+  hatch shared by two machines serves one of them.

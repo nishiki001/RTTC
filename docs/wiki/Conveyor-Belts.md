@@ -38,7 +38,8 @@ A cage on a rope that takes you down into your mine and up again. All it needs i
 2. Put the winch over it, with **2 empty blocks** between it and the floor you want to get in from. The cage appears by itself.
 3. Lead a shaft with **400 Nm** to the winch, from a side or from above. It only needs the power while the cage moves.
 
-- **Right-click the cage** to get in. It goes to the other end right away. **Sneak** to get out, also halfway if you want to.
+- **Step into the cage** or right-click it. It goes to the other end right away. **Sneak** to get out, also halfway if there is a floor next to it.
+- If you log out in it, you are put down at a stop.
 - It **comes to you** when you wait next to the shaft at the other end and nobody is at the cage.
 - 2 blocks per second for every rad/s: 4 with a windmill, 8 with a steam engine.
 - It has room for two. Without power it hangs still; it never falls.

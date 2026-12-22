@@ -85,6 +85,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("message.rttc.lift.no_floor", "There is no floor here to get out");
+        add("message.rttc.tree_saw.building", "This looks like a building, not a tree");
         add("item.rttc.backpack", "Backpack");
         add("item.rttc.diving_helmet", "Diving Helmet");
         add("item.rttc.rock_drill", "Rock Drill");

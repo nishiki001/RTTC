@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * Lets a running machine know whether its shape is still there. It looks again once a second, and machines are spread over
- * the ticks so they don't all look at once. Idle machines cost nothing. Each controller's block entity has its own.
+ * the ticks so they don't all look at once. Nothing is looked at until a machine asks. Each controller's block entity has its own.
  */
 public final class MultiblockWatch {
     private static final int INTERVAL = 20;

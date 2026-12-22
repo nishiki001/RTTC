@@ -1,13 +1,16 @@
 package io.github.nishiki001.rttc.content.lift;
 
 import io.github.nishiki001.rttc.registry.ModEntities;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -21,6 +24,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import org.jetbrains.annotations.Nullable;
 
 /** What hangs on the rope of a {@link WinchBlock}. It never moves by itself; whoever is inside stands. */
 public class LiftCage extends Entity {
@@ -62,6 +68,18 @@ public class LiftCage extends Entity {
             }
         } else if (this.level().isLoaded(winch()) && !(this.level().getBlockEntity(winch()) instanceof WinchBlockEntity winch && winch.claim(this))) {
             discard();
+        } else {
+            catchPlayers(this.level().players());
+        }
+    }
+
+    /** The cage has no floor of its own, so whoever steps into it rides, or they would fall down the shaft. */
+    void catchPlayers(List<? extends Player> players) {
+        for (Player player : players) {
+            if (player.isAlive() && !player.isSpectator() && !player.isPassenger() && !player.getAbilities().flying && getBoundingBox().contains(player.position().add(0, FLOOR, 0))
+                    && player.startRiding(this, true) && !player.isShiftKeyDown()) {
+                depart();
+            }
         }
     }
 
@@ -84,9 +102,46 @@ public class LiftCage extends Entity {
     }
 
     void board(Entity passenger) {
-        if (passenger.startRiding(this) && this.level().getBlockEntity(winch()) instanceof WinchBlockEntity winch) {
+        if (passenger.startRiding(this)) {
+            depart();
+        }
+    }
+
+    private void depart() {
+        if (this.level().getBlockEntity(winch()) instanceof WinchBlockEntity winch) {
             winch.depart();
         }
+    }
+
+    /** Players can't get out over the empty shaft. */
+    public static void onDismount(EntityMountEvent event) {
+        if (event.isDismounting() && event.getEntityBeingMounted() instanceof LiftCage cage && !cage.isRemoved() && event.getEntityMounting() instanceof ServerPlayer player
+                && player.isAlive() && player.isShiftKeyDown() && cage.exit(player, cage.getY()) == null) {
+            event.setCanceled(true);
+            player.displayClientMessage(Component.translatable("message.rttc.lift.no_floor"), true);
+        }
+    }
+
+    /** The cage goes on without them, so they are put down at a stop. */
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        Player player = event.getEntity();
+        if (player.getVehicle() instanceof LiftCage cage && cage.level().getBlockEntity(cage.winch()) instanceof WinchBlockEntity winch) {
+            player.setShiftKeyDown(false);
+            player.stopRiding();
+            for (int stop : winch.stops()) {
+                Vec3 out = cage.exit(player, stop);
+                if (out != null) {
+                    player.setPos(out);
+                    return;
+                }
+            }
+        }
+    }
+
+    /** So that vanilla doesn't take the cage away with a player who logs out. */
+    @Override
+    public boolean hasExactlyOnePlayerPassenger() {
+        return false;
     }
 
     @Override
@@ -108,8 +163,15 @@ public class LiftCage extends Entity {
     /** Next to the cage where there is a floor to stand on, else inside it. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 exit = exit(passenger, getY());
+        return exit != null ? exit : position().add(0, FLOOR, 0);
+    }
+
+    /** A place to stand next to the cage if it were at this height. */
+    @Nullable
+    private Vec3 exit(LivingEntity passenger, double y) {
         Direction first = passenger.getDirection();
-        BlockPos floor = BlockPos.containing(getX(), getY() + 0.5, getZ());
+        BlockPos floor = BlockPos.containing(getX(), y + 0.5, getZ());
         for (Direction side : new Direction[] {first, first.getClockWise(), first.getCounterClockWise(), first.getOpposite()}) {
             for (int up = 0; up >= -1; up--) {
                 BlockPos pos = floor.relative(side).above(up);
@@ -121,7 +183,7 @@ public class LiftCage extends Entity {
                 }
             }
         }
-        return position().add(0, FLOOR, 0);
+        return null;
     }
 
     @Override

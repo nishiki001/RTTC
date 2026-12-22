@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -36,6 +37,7 @@ public class WinchBlockEntity extends BlockEntity implements KineticMachine {
     @Nullable
     private LiftCage cage;
     private boolean moving, down;
+    private int alone; // ticks without a cage
     private boolean noRoom;
 
     public WinchBlockEntity(BlockPos pos, BlockState state) {
@@ -58,16 +60,18 @@ public class WinchBlockEntity extends BlockEntity implements KineticMachine {
         return this.worldPosition.getY() - LiftCage.HEIGHT;
     }
 
-    /** Every cage asks this every tick. A second one, left behind by a player who logged out in it, wins if somebody is in it. */
+    /** Every cage asks this every tick. */
     boolean claim(LiftCage other) {
-        if (this.cage != null && this.cage != other && !this.cage.isRemoved()) {
-            if (!other.isVehicle() || this.cage.isVehicle()) {
-                return false;
-            }
-            this.cage.discard();
+        if (this.cage == null || this.cage.isRemoved()) {
+            this.cage = other;
         }
-        this.cage = other;
-        return true;
+        return this.cage == other;
+    }
+
+    /** The heights of the two stops, the one closer to the cage first. */
+    int[] stops() {
+        int top = top(), lowest = lowest(ROPE);
+        return this.cage != null && this.cage.getY() * 2 < top + lowest ? new int[] {lowest, top} : new int[] {top, lowest};
     }
 
     /** Somebody got in: to the other end. In the middle it turns around. */
@@ -86,8 +90,12 @@ public class WinchBlockEntity extends BlockEntity implements KineticMachine {
     void serverTick() {
         boolean look = (this.level.getGameTime() + this.worldPosition.hashCode()) % LOOK_INTERVAL == 0;
         if (this.cage == null || this.cage.isRemoved()) {
-            if (look) {
-                hang((ServerLevel) this.level);
+            ServerLevel level = (ServerLevel) this.level;
+            boolean entitiesTick = level.areEntitiesLoaded(ChunkPos.asLong(this.worldPosition)) && level.isPositionEntityTicking(this.worldPosition);
+            this.alone = entitiesTick ? this.alone + 1 : 0;
+            if (this.alone >= LOOK_INTERVAL) {
+                this.alone = 0;
+                hang(level);
             }
         } else if (this.moving) {
             KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
@@ -96,7 +104,16 @@ public class WinchBlockEntity extends BlockEntity implements KineticMachine {
             }
         } else if (look && !this.cage.isVehicle()) {
             fetch(this.level.players());
+        } else if (look && isStuck()) {
+            this.moving = true;
         }
+    }
+
+    /** With somebody in it between two stops, where something was in the way that is gone now. */
+    private boolean isStuck() {
+        double y = this.cage.getY();
+        return this.down ? y > top() - ROPE && isOpen(BlockPos.containing(this.cage.getX(), y - 0.5, this.cage.getZ()))
+                : y < top() && isOpen(BlockPos.containing(this.cage.getX(), y + LiftCage.HEIGHT + 0.5, this.cage.getZ()));
     }
 
     /** One interval after the last cage is gone, so that a saved one can say it is still there. */

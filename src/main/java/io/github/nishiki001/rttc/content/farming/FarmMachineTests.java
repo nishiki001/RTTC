@@ -120,7 +120,21 @@ public final class FarmMachineTests {
 
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void treeSawLeavesHousesAlone(GameTestHelper h) {
+        checkStands(h, treeSaw(h));
+    }
+
+    /** One that grew against a log wall. */
+    @GameTest(template = EMPTY)
+    public static void treeSawLeavesTreesAtHousesAlone(GameTestHelper h) {
         TreeSawBlockEntity saw = treeSaw(h);
+        h.setBlock(TRUNK.above(3), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
+        for (int x = 1; x < 4; x++) {
+            h.setBlock(TRUNK.west(x), Blocks.OAK_LOG);
+        }
+        checkStands(h, saw);
+    }
+
+    private static void checkStands(GameTestHelper h, TreeSawBlockEntity saw) {
         h.runAfterDelay(100, () -> {
             h.assertBlockPresent(Blocks.OAK_LOG, TRUNK);
             h.assertTrue(saw.demand() == 0, "should not want to cut it");
