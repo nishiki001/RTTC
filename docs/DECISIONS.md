@@ -323,3 +323,6 @@
   or a full line would send them to and fro, with a packet each time. Double chests aren't cached, see `Neighbours`.
 - 2026-12-23: Advancements: one tab along the progression, with vanilla's triggers (item in the inventory, block placed). Only "finished multiblock"
   is our own trigger, fired when a player opens a complete one. Title and text sit next to each entry in `ModAdvancements`.
+- 2026-12-23: The boiler, not each user, remembers whether there is pressure, so too many users all stop together instead of whoever ticks last.
+  Gemini's review also suggested counting how long a melt was above 1300 °C before giving the 4th bronze, and no power for empty machines. Not done:
+  the first only saves an owner of a steam blower a little steam, the second is Anton's rule (a clutch switches them off).

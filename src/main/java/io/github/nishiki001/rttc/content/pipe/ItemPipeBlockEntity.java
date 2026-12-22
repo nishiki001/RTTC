@@ -69,7 +69,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
         item.to = findWay(level, item, false);
         this.items.add(item);
         this.changed = true;
-        setChanged();
+        level.blockEntityChanged(this.worldPosition);
         if (this.lastTick == level.getGameTime()) {
             sync(level); // its own turn is over, and the item would be gone for a tick
         }
@@ -83,13 +83,12 @@ public class ItemPipeBlockEntity extends BlockEntity {
             pull(level);
         }
         for (int i = this.items.size() - 1; i >= 0; i--) {
-            if (!move(level, this.items.get(i))) {
-                this.items.remove(i);
-                this.changed = true;
+            if (i < this.items.size()) { // an inventory may do anything when something comes in, even break this pipe
+                move(level, this.items.get(i));
             }
         }
-        if (this.changed) {
-            setChanged();
+        if (this.changed && !isRemoved()) {
+            level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             sync(level);
         }
     }
@@ -104,45 +103,47 @@ public class ItemPipeBlockEntity extends BlockEntity {
         return (level.getGameTime() + (this.worldPosition.hashCode() & 0xFF)) % ticks == 0;
     }
 
-    /** One tick. Returns whether it is still in this pipe. */
-    private boolean move(ServerLevel level, PipeItem item) {
+    /** One tick. */
+    private void move(ServerLevel level, PipeItem item) {
         if (item.progress == PipeItem.MIDDLE) {
             if (item.to == null && !every(level, RETRY_INTERVAL)) {
-                return true;
+                return;
             }
             if (item.to == null || !takes(level, item.to, item.stack)) { // things may have changed since it came in
                 Direction way = findWay(level, item, every(level, RETRY_INTERVAL << Math.min(item.turns, MAX_BACKOFF)));
                 this.changed |= way != item.to;
                 item.to = way;
                 if (way == null) {
-                    return true;
+                    return;
                 }
                 item.turns += way == item.from ? 1 : 0;
             }
         }
         if (++item.progress < PipeItem.END) {
-            return true;
+            return;
         }
+        this.items.remove(item); // first, so that it can't be in two places
+        this.changed = true;
         ItemPipeBlockEntity pipe = pipe(level, item.to);
-        if (pipe != null) {
-            if (pipe.accept(level, item.stack, item.to.getOpposite(), item.turns)) {
-                return false;
-            }
-        } else {
-            IItemHandler inventory = this.inventories.at(level, item.to);
-            if (inventory != null) {
-                item.stack = ItemHandlerHelper.insertItemStacked(inventory, item.stack, false);
-                if (item.stack.isEmpty()) {
-                    return false;
-                }
-            }
+        IItemHandler inventory = pipe == null ? this.inventories.at(level, item.to) : null;
+        if (pipe != null && pipe.accept(level, item.stack, item.to.getOpposite(), item.turns)) {
+            return;
+        }
+        if (inventory != null) {
+            item.stack = ItemHandlerHelper.insertItemStacked(inventory, item.stack, false);
+        }
+        if (item.stack.isEmpty()) {
+            return;
+        }
+        if (isRemoved()) {
+            Block.popResource(level, this.worldPosition, item.stack);
+            return;
         }
         item.refused = pipe == null;
         item.from = item.to; // turns round
         item.progress = 0;
         item.to = findWay(level, item, false);
-        this.changed = true;
-        return true;
+        this.items.add(item);
     }
 
     /** One of the inventories that have room for some of it, or else one of the pipes. Back only if there is nothing else, into a pipe if allowed. */
@@ -182,7 +183,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
     private ItemPipeBlockEntity pipe(ServerLevel level, Direction side) {
         BlockPos pos = this.worldPosition.relative(side);
         LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
-        return chunk != null && chunk.getBlockState(pos).getBlock() instanceof ItemPipeBlock && chunk.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe
+        return chunk != null && level.shouldTickBlocksAt(pos) && chunk.getBlockState(pos).getBlock() instanceof ItemPipeBlock && chunk.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe
                 ? pipe : null;
     }
 
@@ -219,7 +220,8 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
             @Override
             public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                if (stack.isEmpty() || !(level instanceof ServerLevel server) || !hasRoom()) {
+                if (stack.isEmpty() || !(level instanceof ServerLevel server) || !hasRoom() || isRemoved()
+                        || !server.shouldTickBlocksAt(worldPosition)) { // where it stands still, it would only fill up
                     return stack;
                 }
                 int taken = Math.min(stack.getCount(), stack.getMaxStackSize()); // more couldn't be saved

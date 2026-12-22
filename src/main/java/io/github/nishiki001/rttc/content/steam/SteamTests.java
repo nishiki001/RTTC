@@ -342,4 +342,29 @@ public final class SteamTests {
             h.succeed();
         });
     }
+
+    /** Empty means empty for everyone, also for an engine that has nothing to do, until there is pressure again. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void emptyBoilerStopsEveryone(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.READY, 0, 0);
+        engine(h);
+        SteamEngineBlockEntity engine = h.getBlockEntity(ENGINE);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(engine.supply() > 0 && get(h, boiler, "steam") == BoilerBlockEntity.READY, "should turn, and without a machine cost nothing");
+            for (int i = 0; i < BoilerBlockEntity.READY; i++) {
+                h.assertTrue(boiler.takeSteam(), "should last to the end");
+            }
+            h.assertFalse(boiler.takeSteam(), "should be empty");
+            set(h, boiler, "steam", BoilerBlockEntity.READY - 1);
+            h.assertFalse(boiler.takeSteam(), "should build up pressure first");
+        });
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(engine.supply() == 0, "the engine should stop too");
+            set(h, boiler, "steam", BoilerBlockEntity.READY);
+        });
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(engine.supply() > 0, "should start again");
+            h.succeed();
+        });
+    }
 }

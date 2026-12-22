@@ -8,8 +8,6 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +22,7 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     public static final int SPEED = 4;
     private static final int CHUFF_INTERVAL = 15;
 
-    private final SteamSupply steam = new SteamSupply(this);
+    private final SteamSupply steam = new SteamSupply();
     private long lastTick;
     private final Spin flywheel = new Spin(24);
 
@@ -69,17 +67,5 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     /** Of the flywheel, in degrees, for the renderer. */
     public float angle(float partialTick) {
         return this.flywheel.angle(partialTick);
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.steam.save(tag);
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.steam.load(tag);
     }
 }

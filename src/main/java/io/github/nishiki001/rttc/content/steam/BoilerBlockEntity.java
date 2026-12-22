@@ -37,6 +37,7 @@ public class BoilerBlockEntity extends BlockEntity {
 
     private int steam, burning, boiled;
     private boolean heating = true;
+    private boolean pressure; // from READY until it is empty, for all users alike
 
     public final FluidTank tank = new FluidTank(BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
         @Override
@@ -67,24 +68,25 @@ public class BoilerBlockEntity extends BlockEntity {
         super(ModBlockEntities.BOILER.get(), pos, state);
     }
 
-    /** The boiler at this place, or null; never loads anything. */
+    /** The boiler at this place, or null, also if it is so far away that it stands still; never loads anything. */
     @Nullable
     public static BoilerBlockEntity at(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
-        return chunk != null && chunk.getBlockEntity(pos) instanceof BoilerBlockEntity boiler ? boiler : null;
+        return chunk != null && level.shouldTickBlocksAt(pos)
+                && chunk.getBlockEntity(pos) instanceof BoilerBlockEntity boiler ? boiler : null;
     }
 
-    /** Whether there is enough pressure to start something. */
-    public boolean isReady() {
-        return this.steam >= READY;
+    /** Whether it has steam to give. Once empty, it first has to build up pressure again, or too many users would only make it stutter. */
+    public boolean hasPressure() {
+        return this.pressure;
     }
 
     /** One tick's worth for one user. */
     public boolean takeSteam() {
-        if (this.steam <= 0) {
+        if (!this.pressure) {
             return false;
         }
-        this.steam--;
+        this.pressure = --this.steam > 0;
         this.level.blockEntityChanged(this.worldPosition);
         return true;
     }
@@ -105,6 +107,7 @@ public class BoilerBlockEntity extends BlockEntity {
             }
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         }
+        this.pressure |= this.steam >= READY;
         if (getBlockState().getValue(BoilerBlock.LIT) != lit) {
             this.level.setBlock(this.worldPosition, getBlockState().setValue(BoilerBlock.LIT, lit), Block.UPDATE_ALL);
         }
@@ -136,6 +139,7 @@ public class BoilerBlockEntity extends BlockEntity {
         tag.putInt("burning", this.burning);
         tag.putInt("boiled", this.boiled);
         tag.putBoolean("heating", this.heating);
+        tag.putBoolean("pressure", this.pressure);
     }
 
     @Override
@@ -147,5 +151,6 @@ public class BoilerBlockEntity extends BlockEntity {
         this.burning = tag.getInt("burning");
         this.boiled = tag.getInt("boiled");
         this.heating = !tag.contains("heating") || tag.getBoolean("heating");
+        this.pressure = this.steam >= READY || this.steam > 0 && tag.getBoolean("pressure");
     }
 }
