@@ -78,7 +78,7 @@ M8, what all that power is for:
 
 M9, oil (talked over with Gemini, `consult-oil`):
 32. [x] **World anchor**, which keeps chunks loaded for ender pearls, and **reinforced stone and glass**, which no explosion breaks.
-33. [ ] **Oil** in the world: a rare fountain in a black pool, with a big ball of it deep below. The pump sucks it up, and lowers its hose as it goes. Finite.
+33. [x] **Oil** in the world: a rare fountain in a black pool, with a big ball of it deep below. The pump sucks it up, and lowers its hose as it goes. Finite.
 34. [ ] **Refinery** (multiblock, 100 V): oil -> diesel and tar. When there is no room for more tar it burns it off, so that never stops the diesel.
 35. [ ] **Diesel generator**: 24 kW with 1000 V, starts at once, stops with redstone. **Asphalt** from tar: walk faster on it. A **diesel locomotive**.
 

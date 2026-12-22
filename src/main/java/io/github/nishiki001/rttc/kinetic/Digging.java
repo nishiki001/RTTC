@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
@@ -35,6 +36,11 @@ public final class Digging {
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, pos, null, null, tool));
         level.destroyBlock(pos, false);
         return drops;
+    }
+
+    /** Takes a liquid away. Returns whether that was allowed. */
+    public static boolean drain(ServerLevel level, BlockPos pos, BlockState state) {
+        return isAllowed(level, pos, state) && level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
     }
 
     /** Puts a block here. Returns whether that was allowed. */

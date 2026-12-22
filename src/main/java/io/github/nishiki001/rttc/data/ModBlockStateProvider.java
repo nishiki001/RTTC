@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -104,7 +105,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cokeOven();
         bloomery(ModBlocks.BLAST_FURNACE.get(), "blast_furnace", "fire_bricks");
         simpleBlock(ModBlocks.STEEL_BLOCK.get());
-        simpleBlock(ModBlocks.CREOSOTE.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
+        box(part("pump_hose", "pump_hose"), "#metal", 6, 0, 6, 10, 16, 10);
         simpleBlock(ModBlocks.TREATED_PLANKS.get());
         stairsBlock(ModBlocks.TREATED_STAIRS.get(), modLoc("block/treated_planks"));
         slabBlock(ModBlocks.TREATED_SLAB.get(), modLoc("block/treated_planks"), modLoc("block/treated_planks"));

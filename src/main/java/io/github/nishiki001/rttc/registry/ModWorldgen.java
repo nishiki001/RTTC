@@ -1,16 +1,20 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.content.oil.OilWellFeature;
 import io.github.nishiki001.rttc.world.classic.ClassicBiomeSource;
 import io.github.nishiki001.rttc.world.classic.ClassicTerrain;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/** World-gen codec types used by the Classic preset's JSON ({@code rttc:beta_terrain}, {@code rttc:classic}). */
+/** What the world-gen JSON refers to: codec types for the Classic preset ({@code rttc:beta_terrain}, {@code rttc:classic}), and features. */
 public final class ModWorldgen {
     public static final DeferredHolder<MapCodec<? extends net.minecraft.world.level.levelgen.DensityFunction>, MapCodec<ClassicTerrain>>
             BETA_TERRAIN = ModRegistries.DENSITY_FUNCTION_TYPES.register("beta_terrain", ClassicTerrain.CODEC::codec);
     public static final DeferredHolder<MapCodec<? extends net.minecraft.world.level.biome.BiomeSource>, MapCodec<ClassicBiomeSource>>
             CLASSIC_BIOME_SOURCE = ModRegistries.BIOME_SOURCES.register("classic", () -> ClassicBiomeSource.CODEC);
+
+    public static final DeferredHolder<Feature<?>, OilWellFeature> OIL_WELL = ModRegistries.FEATURES.register("oil_well", OilWellFeature::new);
 
     private ModWorldgen() {}
 

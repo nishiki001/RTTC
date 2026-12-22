@@ -1,36 +1,59 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
-/** Looks twice a second whether there is water below and room for it. The water isn't used up, so one source block is enough. */
+/**
+ * Lowers a hose through the air below it, and looks twice a second whether there is a liquid at its end and room for it. Water isn't used up, so one source
+ * block is enough. Of everything else it takes block after block, the highest first, so that the hose can follow down to the last one.
+ */
 public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 200;
     private static final int INTERVAL = 10;
     /** In mB each time, at 1 rad/s. It waits until there is room for that much. */
     public static final int STROKE = 500;
+    /** How deep the hose goes, how far to the sides it gets liquids, and how many blocks it looks at for that. */
+    public static final int HOSE = 128, REACH = 32, MOST = 4096;
 
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
-    private boolean water, room;
+    /** Blocks to take, the next one last. Found again when it is empty. */
+    private final LongArrayList sources = new LongArrayList();
+    /** Taken from the world, but not pushed out yet. */
+    private FluidStack drawn = FluidStack.EMPTY;
+    private int hose; // blocks of air below it; also on the client
+    private boolean liquid, room;
     private long lastTick;
 
     public PumpBlockEntity(BlockPos pos, BlockState state) {
@@ -39,13 +62,17 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
 
     @Override
     public int demand() {
-        return this.water && this.room && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
+        return this.liquid && this.room && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
     }
 
     @Nullable
     @Override
     public Component problem() {
-        return !this.water ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+        return !this.liquid ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+    }
+
+    public int hose() {
+        return this.hose;
     }
 
     void serverTick() {
@@ -54,24 +81,107 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         if ((this.lastTick + (this.worldPosition.hashCode() & 0xFF)) % INTERVAL != 0) {
             return;
         }
-        LevelChunk chunk = KineticNetworks.loadedChunk(level, this.worldPosition);
-        FluidState below = chunk == null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(this.worldPosition.below());
-        this.water = below.isSource() && below.is(FluidTags.WATER);
-        IFluidHandler tank = this.water ? findRoom(level) : null;
+        BlockPos end = lower(level);
+        Fluid below = end == null ? Fluids.EMPTY : level.getFluidState(end).getType();
+        Fluid fluid = this.drawn.isEmpty() ? below : this.drawn.getFluid();
+        this.liquid = fluid != Fluids.EMPTY;
+        IFluidHandler tank = this.liquid ? findRoom(level, fluid) : null;
         boolean asked = this.room; // else its need isn't in the network's sum yet
         this.room = tank != null;
         KineticNetwork network = asked && this.room ? KineticNetworks.at(level, this.worldPosition) : null;
         int speed = network == null ? 0 : network.speed();
-        if (speed > 0) {
-            tank.fill(new FluidStack(Fluids.WATER, STROKE * speed), IFluidHandler.FluidAction.EXECUTE);
-            level.playSound(null, this.worldPosition, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.1F, 0.7F);
+        if (speed == 0) {
+            return;
         }
+        int stroke = STROKE * speed;
+        if (fluid.is(FluidTags.WATER)) {
+            tank.fill(new FluidStack(fluid, stroke), IFluidHandler.FluidAction.EXECUTE);
+        } else {
+            while (this.drawn.getAmount() < stroke && below == fluid && take(level, end, fluid)) {
+                this.drawn = new FluidStack(fluid, this.drawn.getAmount() + FluidType.BUCKET_VOLUME);
+            }
+            this.drawn.shrink(tank.fill(this.drawn.copyWithAmount(Math.min(stroke, this.drawn.getAmount())), IFluidHandler.FluidAction.EXECUTE));
+            level.blockEntityChanged(this.worldPosition);
+        }
+        level.playSound(null, this.worldPosition, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.1F, 0.7F);
+    }
+
+    /** Returns the source at the end of the hose, or null if it ends on something else. */
+    @Nullable
+    private BlockPos lower(ServerLevel level) {
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, this.worldPosition);
+        BlockPos.MutableBlockPos end = this.worldPosition.mutable();
+        BlockPos source = null;
+        int depth = 0;
+        for (; chunk != null && depth < HOSE; depth++) {
+            BlockState state = chunk.getBlockState(end.move(Direction.DOWN));
+            FluidState fluid = state.getFluidState();
+            if (fluid.isSource() && (fluid.is(FluidTags.WATER) || state.getBlock() instanceof LiquidBlock)) {
+                source = end.immutable();
+                break;
+            }
+            if (level.isOutsideBuildHeight(end) || !state.isAir() && fluid.isEmpty()) {
+                break;
+            }
+        }
+        int hose = source == null ? 0 : depth;
+        if (hose != this.hose) {
+            this.hose = hose;
+            level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+        return source;
+    }
+
+    /** Whether it got one more block of it. */
+    private boolean take(ServerLevel level, BlockPos end, Fluid fluid) {
+        if (this.sources.isEmpty()) {
+            findSources(level, end, fluid);
+        }
+        while (!this.sources.isEmpty()) {
+            BlockPos pos = BlockPos.of(this.sources.removeLong(this.sources.size() - 1));
+            LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+            if (chunk != null && isSource(chunk.getBlockState(pos), fluid) && Digging.drain(level, pos, chunk.getBlockState(pos))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isSource(BlockState state, Fluid fluid) {
+        return state.getBlock() instanceof LiquidBlock && state.getFluidState().isSourceOfType(fluid);
+    }
+
+    /** Everything that is connected, also through what flows. */
+    private void findSources(ServerLevel level, BlockPos end, Fluid fluid) {
+        LongSet seen = new LongOpenHashSet();
+        LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
+        seen.add(end.asLong());
+        queue.enqueue(end.asLong());
+        while (!queue.isEmpty()) {
+            BlockPos pos = BlockPos.of(queue.dequeueLong());
+            LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+            BlockState state = chunk == null ? null : chunk.getBlockState(pos);
+            if (state == null || !(state.getBlock() instanceof LiquidBlock) || !state.getFluidState().getType().isSame(fluid)) {
+                continue;
+            }
+            if (state.getFluidState().isSource()) {
+                this.sources.add(pos.asLong());
+            }
+            for (Direction side : Direction.values()) {
+                BlockPos next = pos.relative(side);
+                if (seen.size() < MOST && Math.abs(next.getX() - end.getX()) <= REACH && Math.abs(next.getZ() - end.getZ()) <= REACH && seen.add(next.asLong())) {
+                    queue.enqueue(next.asLong());
+                }
+            }
+        }
+        Comparator<BlockPos> order = Comparator.<BlockPos>comparingInt(BlockPos::getY).thenComparingDouble(pos -> pos.distSqr(end.atY(pos.getY())));
+        this.sources.sort((a, b) -> order.compare(BlockPos.of(a), BlockPos.of(b)));
     }
 
     /** The first neighbour with room for a whole stroke. */
     @Nullable
-    private IFluidHandler findRoom(ServerLevel level) {
-        FluidStack stroke = new FluidStack(Fluids.WATER, STROKE);
+    private IFluidHandler findRoom(ServerLevel level, Fluid fluid) {
+        FluidStack stroke = new FluidStack(fluid, STROKE);
         for (Direction side : Direction.values()) {
             IFluidHandler tank = side == Direction.DOWN ? null : this.tanks.at(level, side);
             if (tank != null && tank.fill(stroke.copy(), IFluidHandler.FluidAction.SIMULATE) == STROKE) {
@@ -79,5 +189,30 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
             }
         }
         return null;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("drawn", this.drawn.saveOptional(registries));
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.drawn = FluidStack.parseOptional(registries, tag.getCompound("drawn"));
+        this.hose = tag.getInt("hose");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("hose", this.hose);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

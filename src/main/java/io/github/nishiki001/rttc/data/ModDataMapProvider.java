@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +24,6 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
         builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(ModItems.COKE, new FurnaceFuel(3200), false)
-                .add(ModItems.CREOSOTE_BUCKET, new FurnaceFuel(4800), false);
+                .add(ModFluids.CREOSOTE.bucket, new FurnaceFuel(4800), false);
     }
 }

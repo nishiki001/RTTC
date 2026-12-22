@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -43,6 +44,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, RTTC.MODID);
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RTTC.MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, RTTC.MODID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
@@ -72,6 +74,7 @@ public final class ModRegistries {
             register.addAlias(RTTC.id("fluid_extractor_pipe"), RTTC.id("fluid_pipe"));
         }
         BLOCKS.register(modBus);
+        FEATURES.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);

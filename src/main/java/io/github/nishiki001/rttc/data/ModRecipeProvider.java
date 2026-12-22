@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -388,7 +389,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.INSULATED_COPPER_CABLE, 6)
                 .pattern("CCC").pattern("WBW").pattern("CCC")
-                .define('C', ModItems.COPPER_CABLE).define('W', ItemTags.WOOL).define('B', ModItems.CREOSOTE_BUCKET)
+                .define('C', ModItems.COPPER_CABLE).define('W', ItemTags.WOOL).define('B', ModFluids.CREOSOTE.bucket)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_COIL)
                 .pattern(" C ").pattern("CIC").pattern(" C ")
@@ -549,8 +550,8 @@ public class ModRecipeProvider extends RecipeProvider {
         output.accept(RTTC.id("coking/charcoal"), new CokingRecipe(Ingredient.of(ItemTags.LOGS_THAT_BURN), new ItemStack(Items.CHARCOAL), 100), null);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.TREATED_PLANKS, 8)
                 .pattern("PPP").pattern("PCP").pattern("PPP")
-                .define('P', ItemTags.PLANKS).define('C', ModItems.CREOSOTE_BUCKET)
-                .unlockedBy("has_creosote", has(ModItems.CREOSOTE_BUCKET)).save(output);
+                .define('P', ItemTags.PLANKS).define('C', ModFluids.CREOSOTE.bucket)
+                .unlockedBy("has_creosote", has(ModFluids.CREOSOTE.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FAN)
                 .pattern("PIP").pattern("ISI").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

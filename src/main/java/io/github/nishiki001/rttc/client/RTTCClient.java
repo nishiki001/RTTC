@@ -69,6 +69,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BEAM_ENGINE.get(), BeamEngineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRILL.get(), DrillRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.PUMP.get(), PumpRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
@@ -90,22 +91,10 @@ public final class RTTCClient {
                 return getStillTexture();
             }
         }, ModFluids.STEAM_TYPE));
-        modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() { // water, but dark and thick
-            @Override
-            public ResourceLocation getStillTexture() {
-                return ResourceLocation.withDefaultNamespace("block/water_still");
-            }
-
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return ResourceLocation.withDefaultNamespace("block/water_flow");
-            }
-
-            @Override
-            public int getTintColor() {
-                return 0xFF6B4220;
-            }
-        }, ModFluids.CREOSOTE_TYPE));
+        modBus.addListener(RegisterClientExtensionsEvent.class, e -> {
+            e.registerFluidType(LiquidLook.tinted(0xFF6B4220), ModFluids.CREOSOTE.type);
+            e.registerFluidType(new LiquidLook(RTTC.id("block/oil_still"), RTTC.id("block/oil_flow"), 0xFFFFFFFF, 0xFF101014), ModFluids.OIL.type);
+        });
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
@@ -128,6 +117,7 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);
+            e.register(PumpRenderer.HOSE);
             e.register(StampMillRenderer.CAMS);
             e.register(BeamEngineRenderer.BEAM);
             e.register(BeamEngineRenderer.CRANK);

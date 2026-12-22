@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.multiblock.MultiblockTrigger;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.HashMap;
@@ -54,6 +55,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                         "More Room", "Make a chest from metal plates"),
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
                 task("saw", "water_wheel", ModBlocks.SAW, placed(ModBlocks.SAW.get()), "Six Planks a Log", "Set up a saw and turn it with a shaft"),
+                task("oil", "iron", ModFluids.OIL.bucket, has(ModFluids.OIL.bucket), "Black Gold", "Find an oil well and fill a bucket"),
                 task("world_anchor", "iron", ModBlocks.WORLD_ANCHOR, placed(ModBlocks.WORLD_ANCHOR.get()), "Don't Go Away", "Keep a place loaded with a world anchor"),
                 task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),

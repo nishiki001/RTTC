@@ -2,8 +2,8 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
-import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -50,7 +50,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TIN_INGOT.get());
         basicItem(ModItems.BRONZE_INGOT.get());
         basicItem(ModItems.COKE.get());
-        basicItem(ModItems.CREOSOTE_BUCKET.get());
+        basicItem(ModFluids.CREOSOTE.bucket.get());
+        basicItem(ModFluids.OIL.bucket.get());
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());

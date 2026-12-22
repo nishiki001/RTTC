@@ -7,6 +7,7 @@
 - [Coke and Steel](Coke-and-Steel.md)
 - [Electricity](Electricity.md)
 - [Nuclear Power](Nuclear.md)
+- [Oil](Oil.md)
 - [Pipes](Pipes.md)
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)

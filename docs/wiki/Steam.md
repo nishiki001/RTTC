@@ -135,8 +135,11 @@ Steam comes in at the back here too. Without it, the metal doesn't melt. Both us
 
 ## Pump
 
-Stands **on top of a water source block** and fills what is next to it or above it: boilers, [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
+Stands **right over a source block** of water and fills what is next to it or above it: boilers, [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
 isn't used up. It needs 200 Nm while it works, so a water wheel will do.
+
+The water may also be deeper down: the pump lowers a **hose** through the air below it, up to 128 blocks. It pumps other liquids too, like lava or [oil](Oil.md), but **those it takes away**, block after block, up to 32
+blocks to each side: a bucket a second at 1 rad/s.
 
 ## Steam Drill
 

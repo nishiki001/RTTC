@@ -409,3 +409,5 @@
 - 2026-12-23: Automatic workbench: one grid that remembers what lay where, instead of a separate blueprint and store (BuildCraft) or slots to lock (vanilla's crafter). It takes power only while it crafts, and tools stay in their slot.
   No flywheel: machines need the same power all the time, so there is nothing for it to even out.
 - 2026-12-23: World anchor: ender pearls instead of electricity, so that it also serves steam and trains; the pearls are what limits how many a server has.
+- 2026-12-23: Oil wells are finite and only on land. They don't burn: a lightning bolt would empty one before anybody sees it. The pump stays the one from the steam age, but has a hose now; it also takes lava. It finds the liquid once with a flood fill of at
+  most 4096 blocks and then works through that list from the top.

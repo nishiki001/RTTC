@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
@@ -369,6 +370,29 @@ public final class SteamTests {
             h.assertTrue(filled.tank.getFluidAmount() == 4000, "should be full, got " + filled.tank.getFluidAmount());
             h.assertTrue(h.<PumpBlockEntity>getBlockEntity(pump).demand() == 0, "should rest when there is no room");
             h.assertBlockPresent(Blocks.WATER, pump.below());
+            h.succeed();
+        });
+    }
+
+    /** Oil in two layers under two blocks of air: the hose goes down, every block is taken once, and then there is nothing left. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void pumpEmptiesOil(GameTestHelper h) {
+        BlockPos pump = new BlockPos(3, 6, 3), tank = pump.above(), motor = pump.south();
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 5, 3, 5)) {
+            boolean inside = pos.getY() > 1 && pos.getX() > 1 && pos.getX() < 5 && pos.getZ() > 1 && pos.getZ() < 5;
+            h.setBlock(pos, inside ? ModFluids.OIL.block.get() : Blocks.STONE);
+        }
+        h.setBlock(pump, ModBlocks.PUMP.get());
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(tank, ModBlocks.TANKS.get(TankMaterial.IRON).get());
+        MotorBlockEntity power = h.getBlockEntity(motor);
+        h.onEachTick(() -> power.energy.set(power.energy.capacity));
+        TankBlockEntity filled = h.getBlockEntity(tank);
+        PumpBlockEntity pumping = h.getBlockEntity(pump);
+        h.runAfterDelay(25, () -> h.assertTrue(pumping.hose() == 2 && filled.tank.getFluid().is(ModFluids.OIL.source), "should hang 2 blocks deep and pump, hangs " + pumping.hose()));
+        h.runAfterDelay(300, () -> {
+            h.assertTrue(filled.tank.getFluidAmount() == 18_000, "should get all 18 buckets, got " + filled.tank.getFluidAmount());
+            h.assertTrue(status(h, pump).equals("message.rttc.pump.no_water") && pumping.hose() == 0 && pumping.demand() == 0, "should be done, says " + status(h, pump));
             h.succeed();
         });
     }

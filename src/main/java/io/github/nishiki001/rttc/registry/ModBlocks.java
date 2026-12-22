@@ -77,7 +77,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -185,8 +184,6 @@ public final class ModBlocks {
             () -> new BlastFurnaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(BlastFurnaceBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<Block> STEEL_BLOCK = ModRegistries.BLOCKS.register("steel_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)));
-    public static final DeferredBlock<LiquidBlock> CREOSOTE = ModRegistries.BLOCKS.register("creosote",
-            () -> new LiquidBlock(ModFluids.CREOSOTE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_BROWN)));
     /** Wood soaked in creosote doesn't burn. */
     public static final DeferredBlock<Block> TREATED_PLANKS = ModRegistries.BLOCKS.register("treated_planks", () -> new Block(treatedWood()));
     public static final DeferredBlock<StairBlock> TREATED_STAIRS = ModRegistries.BLOCKS.register("treated_stairs",

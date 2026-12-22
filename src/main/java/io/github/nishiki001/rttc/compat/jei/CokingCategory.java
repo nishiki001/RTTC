@@ -45,7 +45,7 @@ final class CokingCategory extends AbstractRecipeCategory<RecipeHolder<CokingRec
         builder.addOutputSlot(74, 7).setOutputSlotBackground().addItemStack(recipe.value().result());
         if (recipe.value().creosote() > 0) {
             builder.addOutputSlot(105, 7).setStandardSlotBackground().setFluidRenderer(FluidType.BUCKET_VOLUME, false, 16, 16)
-                    .addFluidStack(ModFluids.CREOSOTE.get(), recipe.value().creosote());
+                    .addFluidStack(ModFluids.CREOSOTE.source.get(), recipe.value().creosote());
         }
     }
 

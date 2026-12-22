@@ -26,7 +26,6 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -105,8 +104,6 @@ public final class ModItems {
             () -> new SwordItem(SteelTier.STEEL, new Item.Properties().attributes(SwordItem.createAttributes(SteelTier.STEEL, 3, -2.4F))));
     /** Burns twice as long as coal, see ModDataMapProvider, and makes steel. */
     public static final DeferredItem<Item> COKE = ModRegistries.ITEMS.registerSimpleItem("coke");
-    public static final DeferredItem<BucketItem> CREOSOTE_BUCKET = ModRegistries.ITEMS.register("creosote_bucket",
-            () -> new BucketItem(ModFluids.CREOSOTE.get(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<BlockItem> TREATED_PLANKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_PLANKS);
     public static final DeferredItem<BlockItem> TREATED_STAIRS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_STAIRS);
     public static final DeferredItem<BlockItem> TREATED_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_SLAB);

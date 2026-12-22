@@ -277,6 +277,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
+        add("block.rttc.oil", "Oil");
+        add("fluid_type.rttc.oil", "Oil");
+        add("item.rttc.oil_bucket", "Oil Bucket");
+        add("jei.rttc.oil_bucket", "Look for a black fountain, mostly in deserts. Under it, a shaft leads down to a big ball of oil. Put a pump right over the shaft: it sucks up everything down to the bottom, 200 to 900 buckets.");
         add("block.rttc.stone_pipe", "Stone Pipe");
         add("block.rttc.item_pipe", "Bronze Pipe");
         add("block.rttc.iron_pipe", "Iron Pipe");
@@ -304,8 +309,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates come out at its front. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
         add("block.rttc.drill", "Steam Drill");
-        add("message.rttc.pump.no_water", "It must stand on a water source");
-        add("message.rttc.pump.no_room", "Nothing next to it has room for water");
+        add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
+        add("message.rttc.pump.no_room", "Nothing next to it has room for more");
         add("message.rttc.drill.depth", "%s blocks deep, %s ores so far");
         add("message.rttc.drill.done", "Finished at %s blocks deep, with %s ores. Take it down and build it somewhere else");
         add("gui.rttc.hearth.steam", "Steam blows into the fire");

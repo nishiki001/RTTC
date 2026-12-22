@@ -37,7 +37,7 @@ public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultibloc
     private final RecipeManager.CachedCheck<SingleRecipeInput, CokingRecipe> recipes = RecipeManager.createCheck(ModRecipes.COKING.get());
     private int progress;
 
-    public final FluidTank tank = new FluidTank(CAPACITY, f -> f.is(ModFluids.CREOSOTE)) {
+    public final FluidTank tank = new FluidTank(CAPACITY, f -> f.is(ModFluids.CREOSOTE.source)) {
         @Override
         protected void onContentsChanged() {
             setChanged();
@@ -83,7 +83,7 @@ public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultibloc
                 ItemStack made = output.isEmpty() ? recipe.result().copy() : output.copyWithCount(output.getCount() + recipe.result().getCount());
                 this.items.setStackInSlot(OUTPUT, made);
                 this.items.setStackInSlot(INPUT, input.copyWithCount(input.getCount() - 1));
-                this.tank.fill(new FluidStack(ModFluids.CREOSOTE, recipe.creosote()), IFluidHandler.FluidAction.EXECUTE);
+                this.tank.fill(new FluidStack(ModFluids.CREOSOTE.source, recipe.creosote()), IFluidHandler.FluidAction.EXECUTE);
             }
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         }

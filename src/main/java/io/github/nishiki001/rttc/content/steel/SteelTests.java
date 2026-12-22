@@ -86,8 +86,8 @@ public final class SteelTests {
             h.assertTrue(click(h, player, ItemStack.EMPTY).is(ModItems.COKE), "an empty hand should get the coke");
             h.assertTrue(click(h, player, new ItemStack(Items.COAL, 3)).isEmpty() && oven.items.getStackInSlot(CokeOvenBlockEntity.INPUT).getCount() == 4,
                     "should take coal by hand");
-            oven.tank.fill(new FluidStack(ModFluids.CREOSOTE, 750), IFluidHandler.FluidAction.EXECUTE);
-            h.assertTrue(click(h, player, new ItemStack(Items.BUCKET)).is(ModItems.CREOSOTE_BUCKET) && oven.tank.isEmpty(), "should fill a bucket");
+            oven.tank.fill(new FluidStack(ModFluids.CREOSOTE.source, 750), IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(click(h, player, new ItemStack(Items.BUCKET)).is(ModFluids.CREOSOTE.bucket) && oven.tank.isEmpty(), "should fill a bucket");
             h.succeed();
         });
     }
@@ -96,7 +96,7 @@ public final class SteelTests {
     @GameTest(template = EMPTY)
     public static void cokeOvenGoesOnWithFullTank(GameTestHelper h) {
         CokeOvenBlockEntity oven = cokeOven(h, new ItemStack(Items.OAK_LOG));
-        oven.tank.fill(new FluidStack(ModFluids.CREOSOTE, CokeOvenBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
+        oven.tank.fill(new FluidStack(ModFluids.CREOSOTE.source, CokeOvenBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
         h.runAfterDelay(10, () -> {
             h.assertTrue(oven.items.getStackInSlot(CokeOvenBlockEntity.OUTPUT).is(Items.CHARCOAL), "should make charcoal");
             h.assertTrue(oven.tank.getFluidAmount() == CokeOvenBlockEntity.CAPACITY, "should stay full");
@@ -126,18 +126,18 @@ public final class SteelTests {
     public static void cokeOvenFromOutside(GameTestHelper h) {
         CokeOvenBlockEntity oven = cokeOven(h, new ItemStack(Items.COAL, 2));
         oven.items.setStackInSlot(CokeOvenBlockEntity.OUTPUT, new ItemStack(ModItems.COKE.get(), 5));
-        oven.tank.fill(new FluidStack(ModFluids.CREOSOTE, 1000), IFluidHandler.FluidAction.EXECUTE);
+        oven.tank.fill(new FluidStack(ModFluids.CREOSOTE.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         IItemHandler items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(CONTROLLER), Direction.NORTH);
         h.assertTrue(items.extractItem(0, 1, true).isEmpty() && items.extractItem(1, 5, true).getCount() == 5, "only coke should come out");
         h.assertTrue(items.insertItem(0, new ItemStack(Items.STONE), true).getCount() == 1 && items.insertItem(0, new ItemStack(Items.COAL), true).isEmpty(),
                 "only coal should go in");
         BlockPos hatch = CONTROLLER.south().above(2);
         IFluidHandler tank = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(hatch), Direction.UP);
-        h.assertTrue(tank.fill(new FluidStack(ModFluids.CREOSOTE, 100), IFluidHandler.FluidAction.SIMULATE) == 0, "nothing should go in through the hatch");
+        h.assertTrue(tank.fill(new FluidStack(ModFluids.CREOSOTE.source, 100), IFluidHandler.FluidAction.SIMULATE) == 0, "nothing should go in through the hatch");
         h.setBlock(hatch.above(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
         FluidStack taken = tank.drain(400, IFluidHandler.FluidAction.EXECUTE);
         TankBlockEntity above = h.getBlockEntity(hatch.above());
-        h.assertTrue(taken.is(ModFluids.CREOSOTE.get()) && above.tank.fill(taken, IFluidHandler.FluidAction.EXECUTE) == 400, "creosote should come out into a tank");
+        h.assertTrue(taken.is(ModFluids.CREOSOTE.source.get()) && above.tank.fill(taken, IFluidHandler.FluidAction.EXECUTE) == 400, "creosote should come out into a tank");
         h.succeed();
     }
 
@@ -193,9 +193,9 @@ public final class SteelTests {
     public static void creosoteCanBePoured(GameTestHelper h) {
         BlockPos pos = new BlockPos(2, 2, 2);
         h.setBlock(pos.below(), Blocks.STONE);
-        h.setBlock(pos, ModBlocks.CREOSOTE.get());
+        h.setBlock(pos, ModFluids.CREOSOTE.block.get());
         h.runAfterDelay(20, () -> {
-            h.assertBlockPresent(ModBlocks.CREOSOTE.get(), pos.east());
+            h.assertBlockPresent(ModFluids.CREOSOTE.block.get(), pos.east());
             h.succeed();
         });
     }
