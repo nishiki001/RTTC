@@ -52,6 +52,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.flour", "Flour");
         add("item.rttc.hammer", "Iron Hammer");
         add("item.rttc.iron_plate", "Iron Plate");
+        add("block.rttc.tin_ore", "Tin Ore");
+        add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
+        add("item.rttc.raw_tin", "Raw Tin");
+        add("item.rttc.tin_ingot", "Tin Ingot");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
         add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery");

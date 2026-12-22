@@ -23,6 +23,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
@@ -124,6 +125,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', Items.STONE).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
+        for (ItemLike from : new ItemLike[] {ModItems.RAW_TIN, ModItems.TIN_ORE, ModItems.DEEPSLATE_TIN_ORE}) { // as much experience as copper
+            SimpleCookingRecipeBuilder.smelting(Ingredient.of(from), RecipeCategory.MISC, ModItems.TIN_INGOT.get(), 0.7F, 200).group("tin_ingot")
+                    .unlockedBy("has_tin", has(from)).save(output, RTTC.id("tin_ingot_from_smelting_" + getItemName(from)));
+            SimpleCookingRecipeBuilder.blasting(Ingredient.of(from), RecipeCategory.MISC, ModItems.TIN_INGOT.get(), 0.7F, 100).group("tin_ingot")
+                    .unlockedBy("has_tin", has(from)).save(output, RTTC.id("tin_ingot_from_blasting_" + getItemName(from)));
+        }
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HAMMER.get())
                 .pattern("III").pattern("ISI").pattern(" S ")
                 .define('I', Tags.Items.INGOTS_IRON).define('S', Items.STICK)

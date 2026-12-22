@@ -25,8 +25,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ADOBE_BRICK.get());
         basicItem(ModItems.FLOUR.get());
         basicItem(ModItems.IRON_PLATE.get());
+        basicItem(ModItems.RAW_TIN.get());
+        basicItem(ModItems.TIN_INGOT.get());
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
-        for (String block : new String[] {"adobe_bricks", "bloomery"}) {
+        for (String block : new String[] {"adobe_bricks", "bloomery", "tin_ore", "deepslate_tin_ore"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
         for (var item : ModItems.KINETIC) {

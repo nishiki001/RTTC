@@ -9,6 +9,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -27,6 +28,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.BELLOWS.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.TIN_ORES);
+        tag(BlockTags.NEEDS_STONE_TOOL).addTag(ModTags.TIN_ORES);
+        tag(ModTags.TIN_ORES).add(ModBlocks.TIN_ORE.get(), ModBlocks.DEEPSLATE_TIN_ORE.get());
+        tag(Tags.Blocks.ORES).addTag(ModTags.TIN_ORES);
+        tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.TIN_ORE.get());
+        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_TIN_ORE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);
     }

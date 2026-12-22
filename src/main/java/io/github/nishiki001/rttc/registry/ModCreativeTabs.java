@@ -25,6 +25,10 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.IRON_PLATE.get());
                         ModItems.KINETIC.forEach(out::accept);
                         out.accept(ModItems.FLOUR.get());
+                        out.accept(ModItems.TIN_ORE.get());
+                        out.accept(ModItems.DEEPSLATE_TIN_ORE.get());
+                        out.accept(ModItems.RAW_TIN.get());
+                        out.accept(ModItems.TIN_INGOT.get());
                     })
                     .build());
 

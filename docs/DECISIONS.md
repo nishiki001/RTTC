@@ -278,3 +278,5 @@
 - 2026-12-22: Water wheel and windmill share `RotorBlock`, `RotorBlockEntity` and `RotorRenderer`. The windmill's formula is in `Wind`, and printed
   in the wiki. Tuned so that one perfect windmill always turns a millstone, survives rain on wood and breaks wood in a thunderstorm.
   Windmills find each other through a set on the level that they add themselves to, so nothing scans for them.
+- 2026-12-22: Tin ore generates in every overworld biome, normal and Classic, through one NeoForge biome modifier; 10 veins of 8 per chunk against
+  copper's 16 of 10. It smelts in a furnace like copper; only iron needs the bloomery.

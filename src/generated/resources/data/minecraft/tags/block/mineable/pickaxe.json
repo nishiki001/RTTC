@@ -5,6 +5,7 @@
     "rttc:iron_shaft",
     "rttc:iron_gearbox",
     "rttc:iron_clutch",
-    "rttc:millstone"
+    "rttc:millstone",
+    "#c:ores/tin"
   ]
 }

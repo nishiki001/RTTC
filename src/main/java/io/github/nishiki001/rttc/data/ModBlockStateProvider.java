@@ -30,6 +30,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SMOULDERING_LOG_PILE.get());
         simpleBlock(ModBlocks.CHARCOAL_PILE.get());
         simpleBlock(ModBlocks.ADOBE_BRICKS.get());
+        simpleBlock(ModBlocks.TIN_ORE.get());
+        simpleBlock(ModBlocks.DEEPSLATE_TIN_ORE.get());
         ModelFile bloomeryOff = models().orientable("bloomery", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front"), modLoc("block/adobe_bricks"));
         ModelFile bloomeryOn = models().orientable("bloomery_on", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front_on"), modLoc("block/adobe_bricks"));
         horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(BloomeryBlock.LIT) ? bloomeryOn : bloomeryOff);

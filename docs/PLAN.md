@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 step 4** (plan below): tin ore, crucible, bronze.
+1. **M4 step 5** (plan below): crucible, bronze. First settle rotation speed (rad/s) with Anton: windmills need a reason to exist.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -69,7 +69,8 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 1. [x] Network, materials, shaft, gearbox, clutch, water wheel, saw
 2. [x] Bellows, millstone, hammer, iron plates, hopper recipe, wheels that turn as one
 3. [x] Windmill with its formula and storms
-4. [ ] Tin ore, crucible, bronze
+4. [x] Tin ore
+5. [ ] Crucible, bronze
 
 ## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)
 - **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent water block. Made

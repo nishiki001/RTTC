@@ -34,6 +34,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
+        copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
+        copy(Tags.Blocks.ORES, Tags.Items.ORES);
+        copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
+        copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
+        tag(ModTags.RAW_TIN).add(ModItems.RAW_TIN.get());
+        tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN);
+        tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
+        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS);
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }
 }

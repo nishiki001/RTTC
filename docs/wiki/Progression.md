@@ -41,5 +41,6 @@ stage is water and wind.
 5. **Windmill.** Only wood and wool. High up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
    puzzle, and thunderstorms break wooden shafts.
 
-[Water Power](Water-Power.md) shows how to build it all. Bronze comes next, then **steam**. They
+[Water Power](Water-Power.md) shows how to build it all. **Tin** is already in the ground, for the bronze that comes next: pale blue ore between y = -16 and 96, most of it around 40, a bit rarer
+than copper. It only appears in newly explored parts of a world, and it needs a stone pickaxe. Bronze comes next, then **steam**. They
 aren't in the mod yet.
