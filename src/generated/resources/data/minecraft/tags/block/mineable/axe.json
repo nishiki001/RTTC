@@ -10,6 +10,7 @@
     "rttc:saw",
     "rttc:bellows",
     "rttc:agitated_vat",
-    "rttc:conveyor_belt"
+    "rttc:conveyor_belt",
+    "rttc:fan"
   ]
 }

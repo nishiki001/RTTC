@@ -19,3 +19,12 @@ A belt of leather between treated planks. It carries dropped items, animals, mon
 - Sneak to stand still on a running belt.
 
 Belts are for looks and for big streams: items lie in the open, where anybody can pick them up, and disappear after 5 minutes like all dropped items. [Pipes](Pipes.md) keep them safe.
+
+## Fan
+
+Blows away items, animals, monsters and you. It is made of 4 Treated Planks, 4 Iron Plates and a Wooden Shaft ([recipe](Recipes.md#shafts-and-machines)).
+
+- **300 Nm** on a shaft at any side but the front.
+- It blows **3 blocks far for every rad/s**: 3 with a water wheel, 6 with a windmill, 12 with a steam engine. Solid blocks stop the air, bars and fences don't.
+- Pointing **up** at 2 rad/s or more it lifts what is above it, and nobody gets hurt coming down into its air. A water wheel is too slow for that.
+- Sneak to resist.

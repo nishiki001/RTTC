@@ -1,11 +1,12 @@
 package io.github.nishiki001.rttc.content.belt;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.kinetic.FanBlock;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -137,6 +138,47 @@ public final class BeltTests {
             double moved = pig.getX() - h.absoluteVec(start.getBottomCenter()).x;
             h.assertTrue(moved > 3, "the pig should ride along, moved " + moved);
             h.succeed();
+        });
+    }
+
+    private static ItemEntity blow(GameTestHelper h, Direction facing, BlockPos fan, BlockPos item) {
+        h.setBlock(fan, ModBlocks.FAN.get().defaultBlockState().setValue(FanBlock.FACING, facing));
+        turn(h, fan);
+        return drop(h, item, new ItemStack(Items.COBBLESTONE));
+    }
+
+    /** 12 blocks far at 4 rad/s, but not through a wall. */
+    @GameTest(template = EMPTY)
+    public static void fanBlowsItemsUpToAWall(GameTestHelper h) {
+        BlockPos fan = new BlockPos(0, 2, 2), wall = fan.east(5);
+        h.setBlock(wall, Blocks.STONE);
+        for (int x = 1; x < 8; x++) {
+            h.setBlock(new BlockPos(x, 1, 2), Blocks.STONE);
+        }
+        ItemEntity item = blow(h, Direction.EAST, fan, fan.east()), behind = drop(h, wall.east(), new ItemStack(Items.DIRT));
+        double x = behind.getX();
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(item.blockPosition().equals(h.absolutePos(wall.west())), "should lie at the wall, is at " + h.relativePos(item.blockPosition()));
+            h.assertTrue(Math.abs(behind.getX() - x) < 0.1, "should not blow through the wall");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void fanLiftsAnimals(GameTestHelper h) {
+        BlockPos fan = new BlockPos(3, 2, 2);
+        h.setBlock(fan, ModBlocks.FAN.get().defaultBlockState().setValue(FanBlock.FACING, Direction.UP));
+        turn(h, fan);
+        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, fan.above());
+        h.runAfterDelay(30, () -> {
+            double height = pig.getY() - h.absolutePos(fan.above()).getY();
+            h.assertTrue(height > 1.5, "the pig should fly, is at " + height);
+            h.setBlock(fan.south(2), Blocks.AIR);
+            h.runAfterDelay(40, () -> {
+                h.assertBlockProperty(fan, KineticPart.TURNING, false);
+                h.assertTrue(pig.onGround(), "should come down without power");
+                h.succeed();
+            });
         });
     }
 

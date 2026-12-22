@@ -67,7 +67,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
                 case "agitated_vat" -> "agitated_vat_item";
-                case "steam_engine", "trip_hammer", "mechanical_actuator" -> name + "_item";
+                case "steam_engine", "trip_hammer", "mechanical_actuator", "fan" -> name + "_item";
                 default -> name;
             }));
         }

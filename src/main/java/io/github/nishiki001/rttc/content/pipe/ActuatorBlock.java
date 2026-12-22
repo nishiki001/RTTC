@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
-import io.github.nishiki001.rttc.kinetic.KineticBlock;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,34 +10,18 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /** Takes things out of what is at its mouth and pushes them out at the other end. Shafts connect to the four sides in between. */
-public class ActuatorBlock extends KineticBlock implements EntityBlock {
-    /** Where the mouth is. */
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
-
+public class ActuatorBlock extends DirectionalMachineBlock {
+    /** FACING is where the mouth is. */
     public ActuatorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(FACING);
     }
 
     @Override
@@ -77,15 +61,5 @@ public class ActuatorBlock extends KineticBlock implements EntityBlock {
             return null;
         }
         return level.isClientSide ? (l, pos, s, be) -> ((ActuatorBlockEntity) be).clientTick() : (l, pos, s, be) -> ((ActuatorBlockEntity) be).serverTick();
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 }

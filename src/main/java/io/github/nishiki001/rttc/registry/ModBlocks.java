@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
+import io.github.nishiki001.rttc.content.kinetic.FanBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
@@ -149,6 +150,7 @@ public final class ModBlocks {
             () -> new StairBlock(TREATED_PLANKS.get().defaultBlockState(), treatedWood()));
     public static final DeferredBlock<SlabBlock> TREATED_SLAB = ModRegistries.BLOCKS.register("treated_slab", () -> new SlabBlock(treatedWood()));
 
+    public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 

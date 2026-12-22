@@ -362,3 +362,5 @@
   throwing it (`Ejector`).
 - 2026-12-23: Stamp mill: always 3 crushed from 2 raw, no luck and no washing. 1600 Nm at 2 rad/s, so steam or several windmills. Crushed ore is only a stand-in for raw ore. It
   shares `PounderBlock(Entity)` with the trip hammer, and `FacingMachineBlock` now tells players what a multiblock is missing.
+- 2026-12-23: Fan: pushes and lifts entities, nothing else (no smelting or washing in its air). It has a ticker only while it turns, on both sides, because clients move their own
+  player. Machines that face all six ways extend `DirectionalMachineBlock`.

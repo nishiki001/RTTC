@@ -5,12 +5,12 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
-import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
@@ -91,6 +91,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         slabBlock(ModBlocks.TREATED_SLAB.get(), modLoc("block/treated_planks"), modLoc("block/treated_planks"));
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
+        fan();
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
@@ -471,9 +472,40 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder body = actuatorBody("mechanical_actuator");
         collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
         collar(actuatorBody("mechanical_actuator_item"));
-        getVariantBuilder(ModBlocks.ACTUATOR.get()).forAllStates(state -> {
-            Direction facing = state.getValue(ActuatorBlock.FACING);
-            return ConfiguredModel.builder().modelFile(body).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
+        directional(ModBlocks.ACTUATOR.get(), body);
+    }
+
+    private void fan() {
+        BlockModelBuilder frame = fanFrame("fan");
+        fanBlades(part("fan_blades", "treated_planks").texture("iron", mcLoc("block/iron_block")));
+        fanBlades(fanFrame("fan_item"));
+        directional(ModBlocks.FAN.get(), frame);
+    }
+
+    /** Facing north: a box that is open at its front. */
+    private BlockModelBuilder fanFrame(String name) {
+        BlockModelBuilder model = part(name, "treated_planks").texture("iron", mcLoc("block/iron_block"));
+        box(model, "#metal", 0, 0, 10, 16, 16, 16);
+        box(model, "#metal", 0, 0, 0, 16, 2, 10);
+        box(model, "#metal", 0, 14, 0, 16, 16, 10);
+        box(model, "#metal", 0, 2, 0, 2, 14, 10);
+        box(model, "#metal", 14, 2, 0, 16, 14, 10);
+        return model;
+    }
+
+    private static void fanBlades(BlockModelBuilder model) {
+        box(model, "#iron", 6, 6, 3, 10, 10, 10);
+        box(model, "#iron", 6.5F, 2.6F, 5, 9.5F, 6, 6);
+        box(model, "#iron", 6.5F, 10, 5, 9.5F, 13.4F, 6);
+        box(model, "#iron", 2.6F, 6.5F, 5, 6, 9.5F, 6);
+        box(model, "#iron", 10, 6.5F, 5, 13.4F, 9.5F, 6);
+    }
+
+    /** For a model that faces north. */
+    private void directional(Block block, ModelFile model) {
+        getVariantBuilder(block).forAllStates(state -> {
+            Direction facing = state.getValue(DirectionalMachineBlock.FACING);
+            return ConfiguredModel.builder().modelFile(model).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
                     .rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
         });
     }

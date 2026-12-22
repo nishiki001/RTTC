@@ -43,6 +43,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STAMP_MILL.get(), StampMillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BEAM_ENGINE.get(), BeamEngineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
@@ -93,6 +94,7 @@ public final class RTTCClient {
             e.register(SteamRenderers.FLYWHEEL);
             e.register(SteamRenderers.HAMMER_HEAD);
             e.register(SteamRenderers.COLLAR);
+            e.register(FanRenderer.BLADES);
             e.register(StampMillRenderer.STAMP);
             e.register(StampMillRenderer.CAMS);
             e.register(BeamEngineRenderer.BEAM);

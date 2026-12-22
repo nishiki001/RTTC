@@ -1,0 +1,188 @@
+{
+  "variants": {
+    "facing=down,speed=1,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=1,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=2,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=2,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=3,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=3,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=4,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=down,speed=4,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 90
+    },
+    "facing=east,speed=1,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=1,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=2,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=2,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=3,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=3,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=4,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=east,speed=4,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 90
+    },
+    "facing=north,speed=1,turning=false": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=1,turning=true": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=2,turning=false": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=2,turning=true": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=3,turning=false": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=3,turning=true": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=4,turning=false": {
+      "model": "rttc:block/fan"
+    },
+    "facing=north,speed=4,turning=true": {
+      "model": "rttc:block/fan"
+    },
+    "facing=south,speed=1,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=1,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=2,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=2,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=3,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=3,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=4,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=south,speed=4,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 180
+    },
+    "facing=up,speed=1,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=1,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=2,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=2,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=3,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=3,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=4,turning=false": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=up,speed=4,turning=true": {
+      "model": "rttc:block/fan",
+      "x": 270
+    },
+    "facing=west,speed=1,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=1,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=2,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=2,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=3,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=3,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=4,turning=false": {
+      "model": "rttc:block/fan",
+      "y": 270
+    },
+    "facing=west,speed=4,turning=true": {
+      "model": "rttc:block/fan",
+      "y": 270
+    }
+  }
+}
