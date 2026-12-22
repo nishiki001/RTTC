@@ -19,7 +19,7 @@ All recipes are on the [Recipes](Recipes.md) page.
    a block: 36 blocks. Smelting takes 24 minutes in one furnace or 6 in four, so build a few.
 9. **Bloomery.** Craft the Bloomery block from 8 Adobe Bricks blocks and a furnace, and build the tower with the other 28. The
    [Bloomery](Bloomery.md) page shows how.
-10. **Iron!** Put in raw iron and charcoal, and click the flame icon with the fire starter. Each ingot takes 15 seconds.
+10. **Iron!** Put in raw iron and charcoal, and click the flame icon with the fire starter. Each ingot takes 30 seconds, or 15 with bellows later on.
 
 **Shopping list for the first ingot:** 3 flint, 1 raw iron, 1 charcoal, 144 clay balls (36 clay blocks), 144 sand, 2 furnaces
 (one goes into the bloomery), and fuel to smelt 144 adobe, for example 18 coal.
