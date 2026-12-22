@@ -89,6 +89,15 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
+# Optional: recipe and multiblock pages (compat/jei).
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    # the oldest version with the buttons we use
+    versionRange="[19.65,)"
+    ordering="NONE"
+    side="CLIENT"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.

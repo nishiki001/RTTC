@@ -4,9 +4,12 @@ import io.github.nishiki001.rttc.RTTC;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -76,6 +79,23 @@ public final class MultiblockTests {
             }
             h.fail("a broken pattern was accepted");
         }
+        h.succeed();
+    }
+
+    /** Every real multiblock, also ones added later. */
+    @GameTest(template = EMPTY)
+    public static void multiblocksFitTheirJeiPage(GameTestHelper h) {
+        int found = 0;
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof MultiblockController controller) {
+                found++;
+                var materials = controller.multiblock().materials().keySet();
+                h.assertTrue(materials.size() <= MultiblockController.MAX_MATERIALS, block + " takes too many kinds of block: " + materials);
+                h.assertTrue(block.asItem() != Items.AIR, block + " has no item");
+                materials.forEach(m -> h.assertTrue(m.asItem() != Items.AIR, block + " takes " + m + ", which has no item"));
+            }
+        }
+        h.assertTrue(found > 0, "the bloomery should be found");
         h.succeed();
     }
 }

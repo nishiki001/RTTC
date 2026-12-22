@@ -31,7 +31,9 @@ The mod must be fast, free of bugs and uniform.
 - `client/`: client-only code (`RTTCClient` is a `dist = CLIENT` @Mod). Common code never imports from here.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
 - `content/<stage>/`: gameplay by stage (`stoneage/` so far), with its GameTests next to it.
-- `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine.
+- `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
+  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI.
+- `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.
 

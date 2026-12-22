@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""The bloomery's screen: textures/gui/bloomery.png and its moving parts in textures/gui/sprites/bloomery/.
+
+An adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
+match BloomeryMenu and BloomeryScreen. Deterministic. Usage: scripts/art/bloomery_gui.py
+"""
+import json
+import random
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from adobe_colours import FIRED
+
+GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
+W, H = 200, 208
+FUEL, ARROW, FLAME = (21, 21, 22, 58), (87, 35, 52, 25), (101, 70, 24, 24)  # x, y, width, height
+GREY, SLOT, WHITE, SHADE, DARK = (198, 198, 198), (139, 139, 139), (255, 255, 255), (85, 85, 85), (55, 55, 55)
+CLAY, MORTAR = FIRED[1:5], FIRED[5]
+SOOT = [(30, 26, 24), (38, 33, 30), (46, 40, 36)]
+COAL = [(24, 22, 24), (36, 34, 37), (50, 47, 51), (68, 64, 69), (92, 88, 92)]
+GLOW = [(120, 28, 8), (176, 52, 12), (224, 96, 20), (248, 152, 40), (255, 206, 92), (255, 240, 176)]
+
+
+def shade(ramp, level):
+    return ramp[int(max(0, min(0.999, level)) * len(ramp))]
+
+
+def box(d, x, y, w, h, fill, top, bottom):
+    d.rectangle((x, y, x + w - 1, y + h - 1), fill=fill)
+    d.line((x, y, x + w - 2, y), fill=top)
+    d.line((x, y, x, y + h - 2), fill=top)
+    d.line((x + w - 1, y + 1, x + w - 1, y + h - 1), fill=bottom)
+    d.line((x + 1, y + h - 1, x + w - 1, y + h - 1), fill=bottom)
+
+
+def arrow_rows():
+    """For every row of the arrow, the x where it ends (exclusive), and whether it has a shaft."""
+    _, _, w, h = ARROW
+    middle, head = h // 2, h // 2 + 1
+    return [(w - abs(y - middle) - 1, abs(y - middle) <= 6, w - head - 1) for y in range(h)]
+
+
+def in_arrow(x, y, inset=0):
+    rows = arrow_rows()
+
+    def inside(px, py):
+        if not (0 <= py < len(rows)):
+            return False
+        end, shaft, head = rows[py]
+        return (0 if shaft else head) <= px < end
+    return all(inside(x + dx, y + dy) for dx in range(-inset, inset + 1) for dy in range(-inset, inset + 1)
+               if abs(dx) + abs(dy) <= inset)
+
+
+def background(rng):
+    im = Image.new("RGBA", (256, 256))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W - 1, H - 1), 3, fill=(0, 0, 0))
+    d.rounded_rectangle((1, 1, W - 2, H - 2), 2, fill=WHITE)
+    d.rounded_rectangle((3, 3, W - 2, H - 2), 2, fill=SHADE)
+    d.rectangle((3, 3, W - 4, H - 4), fill=GREY)
+    slots = [(62, 40), (24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
+    for x, y in slots:
+        box(d, x - 1, y - 1, 18, 18, SLOT, DARK, WHITE)
+    box(d, 147, 35, 26, 26, SLOT, DARK, WHITE)
+
+    # the chamber: a wall of small adobe bricks around a sooty shaft
+    x0, y0, w, h = FUEL
+    wall = 5
+    for y in range(-wall, h + wall):
+        for x in range(-wall, w + wall):
+            if 0 <= x < w and 0 <= y < h:
+                colour = shade(SOOT, rng.random())
+                if y % 15 == 13 and (x < 3 or x >= w - 3):
+                    colour = CLAY[0]  # a notch for every 4 charcoal
+            else:
+                row = (y + wall) // 4
+                joint = (y + wall) % 4 == 3 or (x + wall + (row % 2) * 4) % 8 == 7
+                colour = MORTAR if joint else shade(CLAY[1:], 0.55 + rng.uniform(-0.3, 0.3))
+            im.putpixel((x0 + x, y0 + y), (*colour, 255))
+    d.rectangle((x0 - wall, y0 - wall, x0 + w + wall - 1, y0 + h + wall - 1), outline=CLAY[0])
+    d.rectangle((x0 - 1, y0 - 1, x0 + w, y0 + h), outline=CLAY[0])
+
+    # the channel: a clay rim around a sooty bed
+    x0, y0, w, h = ARROW
+    for y in range(h):
+        for x in range(w):
+            if in_arrow(x, y, 2):
+                im.putpixel((x0 + x, y0 + y), (*shade(SOOT, rng.random()), 255))
+            elif in_arrow(x, y):
+                rim = CLAY[0] if not in_arrow(x, y, 1) else shade(CLAY[1:], 0.6 + rng.uniform(-0.3, 0.3))
+                im.putpixel((x0 + x, y0 + y), (*rim, 255))
+    return im
+
+
+def charcoal(rng, frames):
+    """Lumps of charcoal; with frames > 1 embers pulse between them."""
+    _, _, w, h = FUEL
+    owner = {}
+    centres = [(x + rng.uniform(-1.6, 1.6), y + rng.uniform(-1.2, 1.2), rng.uniform(0, 1))
+               for row, y in enumerate(range(0, h + 5, 5)) for x in range(-3 + 3 * (row % 2), w + 5, 6)]
+    for y in range(h):
+        for x in range(w):
+            near = sorted((((x - cx) ** 2 + ((y - cy) * 1.15) ** 2) ** 0.5, cx, cy, tone) for cx, cy, tone in centres)
+            owner[x, y] = (near[1][0] - near[0][0], near[0][1] - x + near[0][2] - y, near[0][3])
+    im = Image.new("RGBA", (w, h * frames))
+    for f in range(frames):
+        for (x, y), (gap, light, tone) in owner.items():
+            if gap < 0.9:
+                colour = COAL[0]
+                if frames > 1:
+                    pulse = 0.12 * [0, 1, 2, 1][(f + int(tone * 4)) % 4]
+                    colour = shade(GLOW, 0.4 + pulse + 0.3 * (0.9 - gap))
+            else:
+                colour = shade(COAL, 0.35 + light * 0.11 + tone * 0.2)
+                if frames > 1 and gap < 2:
+                    colour = shade(GLOW, 0.02 + 0.09 * [0, 1, 2, 1][(f + int(tone * 4)) % 4])
+            im.putpixel((x, y + f * h), (*colour, 255))
+    return im
+
+
+def molten(rng, frames=8):
+    """Iron running to the right, two pixels a frame over a pattern that repeats every 16."""
+    _, _, w, h = ARROW
+    noise = [[rng.random() for _ in range(16)] for _ in range(h)]
+    im = Image.new("RGBA", (w, h * frames))
+    for f in range(frames):
+        for y in range(h):
+            for x in range(w):
+                if in_arrow(x, y, 2):
+                    at = (x - 2 * f) % 16
+                    streak = (noise[y][at] + noise[y][(at + 1) % 16] + noise[y][(at + 2) % 16]) / 3
+                    level = 0.76 - abs(y - h // 2) * 0.055 + (streak - 0.5) * 0.7
+                    im.putpixel((x, y + f * h), (*shade(GLOW[1:], level), 255))
+    return im
+
+
+FLAMES = (
+    ("......#.........", "......##........", ".....###...#....", "....####...##...", "....#####..##...", "...######.###...",
+     "..####o######...", "..###ooo#####.#.", ".####ooo##o####.", ".###oooo#ooo###.", ".###ooiooooo###.", ".###oiiioioo###.",
+     "..##oiiiiioo##..", "..###oiiiio###..", "...###oiio###...", ".....######....."),
+    (".........#......", "........##......", "...#....###.....", "..##...####.....", "..##..#####.....", "..###.######....",
+     "...#####o####...", ".#.####ooo###...", ".####o##ooo####.", ".###ooo#oooo###.", ".###oooooioo###.", ".###ooioiiio###.",
+     "..##ooiiiiio##..", "..###oiiiio###..", "...###oiio###...", ".....######....."),
+)
+
+
+def flame_button(colours, fill, raised, frames=1):
+    _, _, w, h = FLAME
+    im = Image.new("RGBA", (w, h * frames))
+    d = ImageDraw.Draw(im)
+    for f in range(frames):
+        box(d, 0, f * h, w, h, fill, WHITE if raised else DARK, DARK if raised else WHITE)
+        for y, row in enumerate(FLAMES[f % 2]):
+            for x, c in enumerate(row):
+                if c != ".":
+                    im.putpixel((4 + x, f * h + 4 + y), (*colours["#oi".index(c)], 255))
+    return im
+
+
+def save(name, im, frames=1, frametime=0, height=0, interpolate=False):
+    path = GUI / f"{name}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path, optimize=True)
+    if frames > 1:
+        animation = {"width": im.width, "height": height, "frametime": frametime, "interpolate": interpolate}
+        Path(f"{path}.mcmeta").write_text(json.dumps({"animation": animation}, indent=2) + "\n")
+
+
+hot = (GLOW[2], GLOW[3], GLOW[5])
+save("bloomery", background(random.Random(1)))
+save("sprites/bloomery/fuel", charcoal(random.Random(2), 1))
+save("sprites/bloomery/fuel_lit", charcoal(random.Random(2), 4), 4, 10, FUEL[3], True)
+save("sprites/bloomery/progress", molten(random.Random(3)), 8, 3, ARROW[3])
+save("sprites/bloomery/flame_cold", flame_button(((112, 112, 112), (128, 128, 128), (150, 150, 150)), SLOT, False))
+save("sprites/bloomery/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))
+save("sprites/bloomery/flame_lit", flame_button(hot, (64, 36, 26), False, 2), 2, 6, FLAME[3])

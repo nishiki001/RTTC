@@ -33,16 +33,16 @@ public class BloomeryMenu extends AbstractContainerMenu {
         super(ModMenus.BLOOMERY.get(), containerId);
         this.bloomery = bloomery;
         this.data = data;
-        addSlot(new FilteredSlot(BloomeryBlockEntity.ORE, 62, 27));
-        addSlot(new FilteredSlot(BloomeryBlockEntity.FUEL, 26, 53));
-        addSlot(new FilteredSlot(BloomeryBlockEntity.OUTPUT, 124, 27));
+        addSlot(new FilteredSlot(BloomeryBlockEntity.ORE, 62, 40));
+        addSlot(new FilteredSlot(BloomeryBlockEntity.FUEL, 24, 90));
+        addSlot(new FilteredSlot(BloomeryBlockEntity.OUTPUT, 152, 40));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, 9 + row * 9 + column, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, 9 + row * 9 + column, 20 + column * 18, 126 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 20 + column * 18, 184));
         }
         addDataSlots(data);
     }

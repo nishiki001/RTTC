@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -40,6 +41,7 @@ public final class DevShots {
     private static final int MIN_WAIT = 160;  // ticks after each teleport
     private static final int MAX_WAIT = 900;
     private static final int COMMAND_DELAY = 100; // ticks after a teleport before that shot's commands run
+    private static final int MOUSE_DELAY = 20; // ticks from opening a screen to the first click, and between clicks
     private final List<Shot> shots;
     private int index;
     private int wait = -1;
@@ -69,7 +71,9 @@ public final class DevShots {
                     smoothLighting = true;
                     continue;
                 }
-                if (l.startsWith("@use ")) { // @use x y z: open that block's screen for the NEXT shot
+                // @use x y z: open that block's screen for the NEXT shot. Then @click x y [mouse button] or @drag x y dx dy in it,
+                // one after the other, in GUI pixels from the middle of the window.
+                if (l.startsWith("@use ") || l.startsWith("@click ") || l.startsWith("@drag ")) {
                     pending.add(l);
                     continue;
                 }
@@ -100,6 +104,29 @@ public final class DevShots {
                 button.onPress();
                 return;
             }
+        }
+    }
+
+    private static int[] numbers(String command) {
+        return Arrays.stream(command.split(" ")).skip(1).mapToInt(Integer::parseInt).toArray();
+    }
+
+    /** A click, or a left drag if there are four numbers, with the events that MouseHandler fires for other mods. */
+    private static void mouse(Minecraft mc, int[] p) {
+        double x = mc.screen.width / 2.0 + p[0], y = mc.screen.height / 2.0 + p[1];
+        int button = p.length == 3 ? p[2] : 0;
+        if (!ClientHooks.onScreenMouseClickedPre(mc.screen, x, y, button)) {
+            mc.screen.mouseClicked(x, y, button);
+        }
+        if (p.length == 4) {
+            x += p[2];
+            y += p[3];
+            if (!ClientHooks.onScreenMouseDragPre(mc.screen, x, y, 0, p[2], p[3])) {
+                mc.screen.mouseDragged(x, y, 0, p[2], p[3]);
+            }
+        }
+        if (!ClientHooks.onScreenMouseReleasedPre(mc.screen, x, y, button)) {
+            mc.screen.mouseReleased(x, y, button);
         }
     }
 
@@ -161,8 +188,11 @@ public final class DevShots {
             // chunks around the new position are loaded by now; /fill refuses unloaded positions
             server.execute(() -> {
                 for (String cmd : shot.commands()) {
+                    if (cmd.startsWith("@click ") || cmd.startsWith("@drag ")) {
+                        continue; // see mouse()
+                    }
                     if (cmd.startsWith("@use ")) {
-                        int[] p = Arrays.stream(cmd.substring(5).split(" ")).mapToInt(Integer::parseInt).toArray();
+                        int[] p = numbers(cmd);
                         if (server.overworld().getBlockEntity(new BlockPos(p[0], p[1], p[2])) instanceof MenuProvider menu) {
                             server.getPlayerList().getPlayers().forEach(player -> player.openMenu(menu));
                         }
@@ -172,6 +202,11 @@ public final class DevShots {
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), cmd);
                 }
             });
+        }
+        List<String> mouse = shot.commands().stream().filter(c -> c.startsWith("@click ") || c.startsWith("@drag ")).toList();
+        int sinceOpen = this.wait - COMMAND_DELAY - MOUSE_DELAY;
+        if (sinceOpen >= 0 && sinceOpen % MOUSE_DELAY == 0 && sinceOpen / MOUSE_DELAY < mouse.size() && mc.screen != null) {
+            mouse(mc, numbers(mouse.get(sinceOpen / MOUSE_DELAY)));
         }
         int minWait = shot.commands().isEmpty() ? MIN_WAIT : COMMAND_DELAY + MIN_WAIT;
         boolean rendered = mc.levelRenderer.hasRenderedAllSections();

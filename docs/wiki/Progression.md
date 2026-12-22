@@ -15,14 +15,14 @@ All recipes are on the [Recipes](Recipes.md) page.
 6. **Fire starter.** Craft 2 sticks together. It lights things, but only about 2 tries in 5 work, and it lasts 8 tries.
 7. **Charcoal.** Smelt logs in the furnace, or burn a whole pile at once in a [charcoal pit](Charcoal-Pit.md). The bloomery
    needs 1 per ingot, and coal doesn't work there.
-8. **Adobe.** Craft 2 clay balls + 2 sand into 2 adobe, 70 times. Smelt the 140 adobe into bricks, and craft every 4 bricks into
-   a block: 35 blocks. Smelting takes 23 minutes in one furnace or 6 in four, so build a few.
-9. **Bloomery.** Craft the Bloomery block from 8 Adobe Bricks blocks and a furnace, and build the tower with the other 27. The
+8. **Adobe.** Craft 2 clay balls + 2 sand into 2 adobe, 72 times. Smelt the 144 adobe into bricks, and craft every 4 bricks into
+   a block: 36 blocks. Smelting takes 24 minutes in one furnace or 6 in four, so build a few.
+9. **Bloomery.** Craft the Bloomery block from 8 Adobe Bricks blocks and a furnace, and build the tower with the other 28. The
    [Bloomery](Bloomery.md) page shows how.
 10. **Iron!** Put in raw iron and charcoal, and click the flame icon with the fire starter. Each ingot takes 15 seconds.
 
-**Shopping list for the first ingot:** 3 flint, 1 raw iron, 1 charcoal, 140 clay balls (35 clay blocks), 140 sand, 2 furnaces
-(one goes into the bloomery), and fuel to smelt 140 adobe, for example 18 coal.
+**Shopping list for the first ingot:** 3 flint, 1 raw iron, 1 charcoal, 144 clay balls (36 clay blocks), 144 sand, 2 furnaces
+(one goes into the bloomery), and fuel to smelt 144 adobe, for example 18 coal.
 
 ## After iron
 

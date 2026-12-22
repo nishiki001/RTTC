@@ -3,7 +3,7 @@
 ## Next up (for local Claude Code)
 1. **M3 play test (Anton)**: from a fresh world, play to first iron. Check flint from gravel → flint tools →
    stone tools → raw iron → fire starter → adobe → bloomery tower, and try a charcoal pit. The steps are in
-   `docs/wiki/Progression.md`. Aim for under an hour. Does 140 adobe (4 bricks per block) feel right? Does clicking the flame icon feel good?
+   `docs/wiki/Progression.md`. Aim for under an hour. Does 144 adobe (4 bricks per block) feel right? Does clicking the flame icon feel good?
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -26,7 +26,7 @@
 - [ ] M5 Rails and carts as main logistics; tunnel bore
 - [ ] M6 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
-- [ ] Compat: JEI, Jade
+- [ ] Compat: JEI (multiblock and bloomery pages done), Jade
 
 ## M3 plan (approved 2026-11-21)
 
@@ -70,7 +70,7 @@ punch logs → planks/sticks → gravel → flint (drop chance raised) → **fli
    - Casual: breaking the cover while it smoulders has no penalty.
    - The furnace's log → charcoal recipe stays.
 6. **Bloomery** (redone 2026-12-22, Anton's design; the first version was a single block without a screen):
-   - 3x3x4 hollow tower of 27 adobe bricks, open top without corners, controller in the middle of a side at the bottom
+   - 3x3x4 tower of 28 adobe bricks, solid base, hollow above, open top without corners, controller in the middle of a side at the bottom
      (`BloomeryBlock.PATTERN`, on the shared `multiblock/` system). Controller recipe: 8 adobe bricks around a furnace.
    - Screen: ore slot, fuel bar (16 charcoal) with its slot, output, and a flame icon clicked with a fire starter or flint
      and steel (`BloomeryMenu.clickMenuButton`).
@@ -79,9 +79,9 @@ punch logs → planks/sticks → gravel → flint (drop chance raised) → **fli
 7. **No iron from furnaces:** `neoforge:false` overrides for `iron_ingot_from_{smelting,blasting}_{raw_iron,iron_ore,deepslate_iron_ore}`.
 8. **Creative tab** "RTTC" in `ModRegistries.CREATIVE_TABS` with all M3 items.
 
-### Art (Claude; Gemini can't draw)
-`scripts/art/stone_age.py` generates original 16×16 sprites in the style of `docs/art-bible.md`, with nothing copied
-from Mojang:
+### Art
+16×16 sprites in the style of `docs/art-bible.md`, from `scripts/art/stone_age.py`, `adobe.py` and `bloomery_gui.py`, some
+starting from Gemini's images (`scripts/art/gemini/`):
 - (flint tools: no longer drawn; vanilla's stone tools darkened at load time, see DECISIONS 2026-12-22);
 - smouldering log pile: charred with embers;
 - charcoal pile;

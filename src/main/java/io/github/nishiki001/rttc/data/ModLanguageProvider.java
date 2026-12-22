@@ -38,5 +38,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.bloomery.no_ore", "Needs raw iron");
         add("gui.rttc.bloomery.no_fuel", "Needs charcoal");
         add("gui.rttc.bloomery.take_ingots", "Take the iron out first");
+        add("jei.rttc.multiblock", "Multiblock Structure");
+        add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
+        add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");
+        add("jei.rttc.bloomery.time", "%s s");
     }
 }

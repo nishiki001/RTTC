@@ -220,8 +220,8 @@
     and the three copper advancements are back to vanilla (they can't be earned in Classic).
 - 2026-12-22: Bloomery redone as a 3x3x4 adobe tower with a screen, and a fire starter for the early game (Anton's design,
   checked with Gemini Neon). This replaces M3's "single block, no GUI" bloomery.
-  - Adobe works like vanilla bricks (Anton): adobe and adobe brick are items, 4 bricks make a block. The tower costs 140 smelts,
-    23 min in one furnace. It was one smelt per block at first, to save time.
+  - Adobe works like vanilla bricks (Anton): adobe and adobe brick are items, 4 bricks make a block. The bloomery costs 144
+    smelts, 24 min in one furnace. It was one smelt per block at first, to save time.
   - No dummy blocks: the controller checks the shell when opened, when lit, and once a second while burning. Snow and plants in
     the shaft are fine. If part of the shell isn't loaded, the fire just goes on.
   - Charcoal only, so charcoal pits matter. Same rate as before: 1 charcoal, 15 s per ingot.
@@ -240,3 +240,10 @@
 - 2026-12-22: Adobe textures are made with Gemini's image model after vanilla's brick item and stone brick layout: big, calm,
   pale bricks with lighter mortar (Anton picked this over a recolour of vanilla's small bricks). `scripts/art/adobe.py` gives
   item, block and bloomery the same colours; unfired adobe is a step darker and greyer. Same in every world type.
+- 2026-12-22: Bloomery: solid base, a bigger screen (200x208) with animated sprites (`scripts/art/bloomery_gui.py`), and JEI
+  pages (checked with Gemini Neon).
+  - JEI finds multiblocks by `MultiblockController` on the controller's block, so there is no list to keep up to date.
+  - `client/multiblock/StructureView` draws a pattern in 3D and doesn't know JEI. It uses the inventory's lighting and render
+    types, not the world's, so shader mods don't break it. Block models only, no block entity renderers.
+  - The fire starter is a Gemini sprite (a hand drill) in the browns of vanilla's stick.
+  - Only JEI's API is in the build. To see it in a dev run, put JEI's jar in `run/mods`.

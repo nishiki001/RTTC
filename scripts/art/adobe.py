@@ -10,10 +10,11 @@ from pathlib import Path
 
 from PIL import Image
 
+from adobe_colours import FIRED
+
 ROOT = Path(__file__).resolve().parents[2]
 TEXTURES = ROOT / "src/main/resources/assets/rttc/textures"
-# dark to light: outline, shadows, grains, brick, lit brick, mortar
-FIRED = [(74, 61, 44), (124, 105, 78), (164, 141, 107), (201, 180, 142), (217, 199, 164), (238, 230, 212)]
+# dark to light, like FIRED
 DAMP = [(58, 49, 39), (92, 79, 63), (120, 104, 84), (147, 130, 106), (160, 143, 118), (180, 164, 138)]
 STRAW, DAMP_STRAW = (232, 212, 146), (196, 176, 120)
 SOOT = [(20, 18, 18), (36, 32, 30), (54, 48, 44)]

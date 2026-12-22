@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.multiblock;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -20,13 +21,14 @@ import net.minecraft.world.level.chunk.LevelChunk;
  * The shape of a multiblock, declared once as a constant and shared by all machines of that kind:
  * <pre>{@code
  * MultiblockPattern.builder()
- *         .layer("AAA", "A.A", "ACA")   // bottom layer first; rows from back to front, as seen from the controller's front
+ *         .layer("AAA", "AAA", "ACA")   // bottom layer first; rows from back to front, as seen from the controller's front
  *         .layer(" A ", "A.A", " A ")
  *         .controller('C').block('A', ModBlocks.ADOBE_BRICKS).clear('.')   // a space is ignored
  *         .build();
  * }</pre>
  * The controller block does all the work; the other blocks stay ordinary blocks and don't know about it. Machines check
- * themselves with a {@link MultiblockWatch}, and tell players what is wrong with {@link MultiblockFeedback}.
+ * themselves with a {@link MultiblockWatch}, and tell players what is wrong with {@link MultiblockFeedback}. The
+ * controller's block implements {@link MultiblockController}, which is all it takes to get a page in JEI.
  */
 public final class MultiblockPattern {
     /** UNLOADED: some of it is in a chunk that isn't loaded, so nobody knows. Machines wait, they don't break. */
@@ -72,6 +74,17 @@ public final class MultiblockPattern {
         for (Cell cell : this.cells[facing.get2DDataValue()]) {
             action.accept(controller.offset(cell.x, cell.y, cell.z), cell.part);
         }
+    }
+
+    /** How many of each block it takes besides the controller, in the order they appear from the bottom up. */
+    public Map<Block, Integer> materials() {
+        Map<Block, Integer> materials = new LinkedHashMap<>();
+        for (Cell cell : this.cells[0]) {
+            if (cell.part.block != null) {
+                materials.merge(cell.part.block.get(), 1, Integer::sum);
+            }
+        }
+        return materials;
     }
 
     private Status scan(Level level, BlockPos controller, Direction facing, @Nullable List<Problem> problems) {

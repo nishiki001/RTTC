@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -39,14 +40,14 @@ import net.minecraft.world.phys.BlockHitResult;
  * The bloomery's controller: RTTC's only early source of iron. Right-click opens the screen when the tower around it is
  * complete, and otherwise shows what is missing.
  */
-public class BloomeryBlock extends BaseEntityBlock {
+public class BloomeryBlock extends BaseEntityBlock implements MultiblockController {
     public static final MapCodec<BloomeryBlock> CODEC = simpleCodec(BloomeryBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    /** A hollow tower, open at the top. It has no floor of its own. */
+    /** A solid base with a hollow tower on it, open at the top. */
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("AAA", "A.A", "ACA")
+            .layer("AAA", "AAA", "ACA")
             .layer("AAA", "A.A", "AAA")
             .layer("AAA", "A.A", "AAA")
             .layer(" A ", "A.A", " A ")
@@ -56,6 +57,11 @@ public class BloomeryBlock extends BaseEntityBlock {
     public BloomeryBlock(Properties properties) {
         super(properties);
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+    }
+
+    @Override
+    public MultiblockPattern multiblock() {
+        return PATTERN;
     }
 
     @Override
@@ -141,13 +147,13 @@ public class BloomeryBlock extends BaseEntityBlock {
         double z = pos.getZ() + 0.5 + front.getStepZ() * 0.52 + (random.nextDouble() - 0.5) * 0.4;
         double y = pos.getY() + 0.2 + random.nextDouble() * 0.3;
         level.addParticle(ParticleTypes.FLAME, x, y, z, 0, 0, 0);
-        BlockPos shaft = pos.relative(front.getOpposite());
+        BlockPos shaft = pos.relative(front.getOpposite()).above();
         for (int i = 0; i < 3; i++) { // fire at the bottom of the shaft, smoke out of the top
             level.addParticle(ParticleTypes.FLAME, shaft.getX() + 0.2 + random.nextDouble() * 0.6, shaft.getY() + 0.1 + random.nextDouble() * 0.5,
                     shaft.getZ() + 0.2 + random.nextDouble() * 0.6, 0, 0.03, 0);
         }
         level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, shaft.getX() + 0.3 + random.nextDouble() * 0.4,
-                shaft.getY() + PATTERN.height() - 0.5, shaft.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.07, 0);
+                pos.getY() + PATTERN.height() - 0.5, shaft.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.07, 0);
         if (random.nextInt(8) == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, SoundEvents.FURNACE_FIRE_CRACKLE,
                     SoundSource.BLOCKS, 1.0F, 1.0F, false);

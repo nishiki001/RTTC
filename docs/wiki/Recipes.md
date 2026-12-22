@@ -62,7 +62,7 @@ It works like vanilla bricks: single bricks are items, and four of them make a b
 | Adobe Bricks | Furnace | Adobe Bricks |
 | Adobe Bricks | Adobe Bricks | Adobe Bricks |
 
-Use the Adobe Bricks **block** here. This is one block of the tower. You need 27 more blocks [to build it](Bloomery.md).
+Use the Adobe Bricks **block** here. This is one block of the tower. You need 28 more blocks [to build it](Bloomery.md).
 
 ## Changed vanilla recipes
 

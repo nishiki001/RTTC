@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -126,18 +127,20 @@ public final class StoneAgeTests {
     @GameTest(template = EMPTY)
     public static void bloomeryNeedsItsShell(GameTestHelper h) {
         BloomeryBlockEntity be = buildBloomery(h);
-        BlockPos shaft = CONTROLLER.south();
-        int[] bricks = {0};
-        BloomeryBlock.PATTERN.forEach(CONTROLLER, Direction.NORTH, (pos, part) -> bricks[0] += part.block() != null ? 1 : 0);
-        h.assertTrue(bricks[0] == 27, "the wiki says 27 bricks, the pattern has " + bricks[0]);
+        BlockPos base = CONTROLLER.south();
+        var materials = BloomeryBlock.PATTERN.materials();
+        h.assertTrue(materials.equals(Map.of(ModBlocks.ADOBE_BRICKS.get(), 28)), "the wiki says 28 bricks, the pattern has " + materials);
         h.assertTrue(be.isFormed(), "a finished shell should count");
-        h.setBlock(shaft, Blocks.SNOW);
+        h.setBlock(base.above(), Blocks.SNOW);
         h.assertTrue(be.isFormed(), "snow in the shaft should not matter");
-        h.setBlock(shaft.above(3), Blocks.STONE);
+        h.setBlock(base.above(3), Blocks.STONE);
         h.assertFalse(be.isFormed(), "the top must stay open");
-        h.setBlock(shaft.above(3), Blocks.AIR);
-        h.setBlock(shaft.above(2).east(), Blocks.AIR);
+        h.setBlock(base.above(3), Blocks.AIR);
+        h.setBlock(base.above(2).east(), Blocks.AIR);
         h.assertFalse(be.isFormed(), "a hole in the wall should count");
+        h.setBlock(base.above(2).east(), ModBlocks.ADOBE_BRICKS.get());
+        h.setBlock(base, Blocks.AIR);
+        h.assertFalse(be.isFormed(), "the base must be solid");
         h.succeed();
     }
 
