@@ -51,13 +51,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK, 2)
                 .unlockedBy("has_stick", has(Items.STICK))
                 .save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.ADOBE.get(), 2)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ADOBE.get(), 2)
                 .requires(Items.CLAY_BALL, 2).requires(Ingredient.of(ItemTags.SAND), 2)
                 .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
                 .save(output);
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE.get()), RecipeCategory.BUILDING_BLOCKS,
-                        ModItems.ADOBE_BRICKS.get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE.get()), RecipeCategory.MISC,
+                        ModItems.ADOBE_BRICK.get(), 0.1F, 200)
                 .unlockedBy("has_adobe", has(ModItems.ADOBE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ADOBE_BRICKS.get())
+                .pattern("BB").pattern("BB")
+                .define('B', ModItems.ADOBE_BRICK.get())
+                .unlockedBy("has_adobe_brick", has(ModItems.ADOBE_BRICK.get()))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLOOMERY.get())
                 .pattern("AAA").pattern("AFA").pattern("AAA")

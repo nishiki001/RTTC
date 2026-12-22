@@ -1,3 +1,6 @@
 {
-  "parent": "rttc:block/adobe"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/adobe"
+  }
 }

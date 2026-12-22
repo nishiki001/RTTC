@@ -5,7 +5,7 @@ the top.
 
 ## Build it
 
-You need **27 Adobe Bricks and 1 Bloomery block** ([recipes](Recipes.md#bloomery)). `A` is Adobe Bricks, `B` is the Bloomery
+You need **27 Adobe Bricks blocks and 1 Bloomery block** ([recipes](Recipes.md#bloomery)). `A` is Adobe Bricks, `B` is the Bloomery
 block, `.` stays empty.
 
 | Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |

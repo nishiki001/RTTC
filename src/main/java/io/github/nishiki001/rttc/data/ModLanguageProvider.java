@@ -25,7 +25,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.charcoal_pit.lit", "The charcoal pit is smouldering (%s logs).");
         add("message.rttc.charcoal_pit.gap", "The pile needs cover at %s, %s, %s.");
         add("item.rttc.fire_starter", "Fire Starter");
-        add("block.rttc.adobe", "Adobe");
+        add("item.rttc.adobe", "Adobe");
+        add("item.rttc.adobe_brick", "Adobe Brick");
         add("block.rttc.adobe_bricks", "Adobe Bricks");
         add("message.rttc.multiblock.missing", "Missing: %s. Green sparkles show where.");
         add("message.rttc.multiblock.count", "%s %s");

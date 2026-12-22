@@ -1,5 +1,4 @@
 {
-  "block.rttc.adobe": "Adobe",
   "block.rttc.adobe_bricks": "Adobe Bricks",
   "block.rttc.bloomery": "Bloomery",
   "block.rttc.charcoal_pile": "Charcoal Pile",
@@ -11,6 +10,8 @@
   "gui.rttc.bloomery.no_fuel": "Needs charcoal",
   "gui.rttc.bloomery.no_ore": "Needs raw iron",
   "gui.rttc.bloomery.take_ingots": "Take the iron out first",
+  "item.rttc.adobe": "Adobe",
+  "item.rttc.adobe_brick": "Adobe Brick",
   "item.rttc.fire_starter": "Fire Starter",
   "item.rttc.flint_axe": "Flint Axe",
   "item.rttc.flint_hoe": "Flint Hoe",

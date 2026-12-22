@@ -3,7 +3,7 @@
 ## Next up (for local Claude Code)
 1. **M3 play test (Anton)**: from a fresh world, play to first iron. Check flint from gravel → flint tools →
    stone tools → raw iron → fire starter → adobe → bloomery tower, and try a charcoal pit. The steps are in
-   `docs/wiki/Progression.md`. Aim for under an hour. Does 35 adobe feel right? Does clicking the flame icon feel good?
+   `docs/wiki/Progression.md`. Aim for under an hour. Does 140 adobe (4 bricks per block) feel right? Does clicking the flame icon feel good?
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 

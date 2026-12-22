@@ -49,9 +49,10 @@ bit. It lasts 8 tries.
 | Make | From |
 |---|---|
 | 2 Adobe | 2 Clay Balls + 2 Sand (or red sand), anywhere in the grid |
-| 1 Adobe Bricks | Smelt 1 Adobe in a furnace |
+| 1 Adobe Brick | Smelt 1 Adobe in a furnace |
+| 1 Adobe Bricks (block) | 4 single Adobe Brick items in a 2x2 square |
 
-Both are blocks you can build with.
+It works like vanilla bricks: single bricks are items, and four of them make a block you can build with.
 
 ## Bloomery
 
@@ -61,7 +62,7 @@ Both are blocks you can build with.
 | Adobe Bricks | Furnace | Adobe Bricks |
 | Adobe Bricks | Adobe Bricks | Adobe Bricks |
 
-This is one block of the tower. You need 27 more Adobe Bricks [to build it](Bloomery.md).
+Use the Adobe Bricks **block** here. This is one block of the tower. You need 27 more blocks [to build it](Bloomery.md).
 
 ## Changed vanilla recipes
 

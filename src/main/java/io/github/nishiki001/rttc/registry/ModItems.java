@@ -26,7 +26,10 @@ public final class ModItems {
 
     public static final DeferredItem<FireStarterItem> FIRE_STARTER = ModRegistries.ITEMS.registerItem("fire_starter",
             FireStarterItem::new, new Item.Properties().durability(FireStarterItem.USES));
-    public static final DeferredItem<BlockItem> ADOBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE);
+    /** Clay and sand, not fired yet. */
+    public static final DeferredItem<Item> ADOBE = ModRegistries.ITEMS.registerSimpleItem("adobe");
+    /** Fired adobe; four make a block of {@link #ADOBE_BRICKS}. */
+    public static final DeferredItem<Item> ADOBE_BRICK = ModRegistries.ITEMS.registerSimpleItem("adobe_brick");
     public static final DeferredItem<BlockItem> ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);

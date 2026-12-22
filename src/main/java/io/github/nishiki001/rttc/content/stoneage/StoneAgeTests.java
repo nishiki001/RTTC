@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +18,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
@@ -284,9 +288,17 @@ public final class StoneAgeTests {
                     + stack.get(stack.size() - 1).sourcePackId() + " (stack " + stack.stream().map(Resource::sourcePackId).toList() + ")");
         }
         for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "bloomery",
-                "fire_starter", "adobe", "adobe_bricks"}) {
+                "fire_starter", "adobe", "adobe_brick", "adobe_bricks"}) {
             h.assertTrue(recipes.byKey(RTTC.id(present)).isPresent(), "rttc:" + present + " recipe missing");
         }
+        // Like vanilla bricks: one adobe is one brick, and four bricks are one block.
+        ItemStack brick = recipes.getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(new ItemStack(ModItems.ADOBE.get())), h.getLevel())
+                .orElseThrow().value().getResultItem(h.getLevel().registryAccess());
+        h.assertTrue(brick.is(ModItems.ADOBE_BRICK.get()) && brick.getCount() == 1, "adobe smelts into " + brick);
+        CraftingInput four = CraftingInput.of(2, 2, Collections.nCopies(4, brick));
+        ItemStack block = recipes.getRecipeFor(RecipeType.CRAFTING, four, h.getLevel())
+                .orElseThrow().value().assemble(four, h.getLevel().registryAccess());
+        h.assertTrue(block.is(ModItems.ADOBE_BRICKS.get()) && block.getCount() == 1, "4 adobe bricks make " + block);
         h.succeed();
     }
 

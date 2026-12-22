@@ -21,7 +21,9 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent("flint_" + tool, mcLoc("item/handheld")).texture("layer0", sprite);
         }
         basicItem(ModItems.FIRE_STARTER.get());
-        for (String block : new String[] {"adobe", "adobe_bricks", "bloomery"}) {
+        basicItem(ModItems.ADOBE.get());
+        basicItem(ModItems.ADOBE_BRICK.get());
+        for (String block : new String[] {"adobe_bricks", "bloomery"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
     }

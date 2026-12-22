@@ -19,9 +19,6 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CHARCOAL_PILE = ModRegistries.BLOCKS.register("charcoal_pile",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.0F).sound(SoundType.GRAVEL)));
 
-    /** Clay and sand, not fired yet. */
-    public static final DeferredBlock<Block> ADOBE = ModRegistries.BLOCKS.register("adobe",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(0.8F).sound(SoundType.GRAVEL)));
     /** Fired adobe: the walls of a bloomery. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_ORANGE)));

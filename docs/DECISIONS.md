@@ -220,8 +220,8 @@
     and the three copper advancements are back to vanilla (they can't be earned in Classic).
 - 2026-12-22: Bloomery redone as a 3x3x4 adobe tower with a screen, and a fire starter for the early game (Anton's design,
   checked with Gemini Neon). This replaces M3's "single block, no GUI" bloomery.
-  - One smelted adobe is one whole block, so the tower costs 35 smelts (6 min in one furnace). With 4 bricks per block it
-    would be 140 smelts (23 min), too much for "first iron in under an hour".
+  - Adobe works like vanilla bricks (Anton): adobe and adobe brick are items, 4 bricks make a block. The tower costs 140 smelts,
+    23 min in one furnace. It was one smelt per block at first, to save time.
   - No dummy blocks: the controller checks the shell when opened, when lit, and once a second while burning. Snow and plants in
     the shaft are fine. If part of the shell isn't loaded, the fire just goes on.
   - Charcoal only, so charcoal pits matter. Same rate as before: 1 charcoal, 15 s per ingot.

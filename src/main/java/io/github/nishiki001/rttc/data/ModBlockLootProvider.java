@@ -23,7 +23,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.ADOBE.get());
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
         add(ModBlocks.BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.SMOULDERING_LOG_PILE.get(), noDrop());

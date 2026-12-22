@@ -19,6 +19,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FLINT_SWORD.get());
                         out.accept(ModItems.FIRE_STARTER.get());
                         out.accept(ModItems.ADOBE.get());
+                        out.accept(ModItems.ADOBE_BRICK.get());
                         out.accept(ModItems.ADOBE_BRICKS.get());
                         out.accept(ModItems.BLOOMERY.get());
                     })
