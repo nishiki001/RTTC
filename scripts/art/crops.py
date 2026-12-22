@@ -98,15 +98,15 @@ BALL = """
 ...#wwwwwwlw#...
 ...#wwlwwwww#...
 ..#wwwwwwwwlw#..
-..#wlwoooowwl#..
-.#wwwwonnowwww#.
-.#wlwwonnowlwl#.
-.#lwwlonnowwll#.
+..#wlwwwlwwwl#..
+.#wwwwwwwlwwww#.
+.#wlwwwwwwwlwl#.
+.#lwwlwwwwwwll#.
 ..############..
 ................
 ................
 """
-BALL_COLOURS = {"#": RICE[0], "w": RICE[3], "l": RICE[2], "o": (16, 34, 18), "n": (30, 56, 30)}
+BALL_COLOURS = {"#": RICE[0], "w": RICE[3], "l": RICE[2]}
 
 
 def ball():

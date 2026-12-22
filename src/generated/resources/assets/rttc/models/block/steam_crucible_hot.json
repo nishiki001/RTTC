@@ -72,6 +72,6 @@
     "front": "rttc:block/steam_crucible_front_on",
     "metal": "minecraft:block/lava_still",
     "particle": "#walls",
-    "walls": "rttc:block/bronze_casing"
+    "walls": "rttc:block/encased_adobe_bricks"
   }
 }

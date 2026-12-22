@@ -19,7 +19,7 @@ public class SteamBloomeryBlock extends BloomeryBlock {
             .layer("AAA", "A.A", "AAA")
             .layer("AAA", "A.A", "AAA")
             .layer(" A ", "A.A", " A ")
-            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('H', ModBlocks.FLUID_HATCH).block('A', ModBlocks.ADOBE_BRICKS).clear('.')
+            .controller('C').block('B', ModBlocks.ENCASED_ADOBE_BRICKS).block('H', ModBlocks.FLUID_HATCH).block('A', ModBlocks.ADOBE_BRICKS).clear('.')
             .build();
 
     public SteamBloomeryBlock(Properties properties) {

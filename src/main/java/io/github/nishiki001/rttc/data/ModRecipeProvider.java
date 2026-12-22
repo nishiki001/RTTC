@@ -195,6 +195,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ENCASED_ADOBE_BRICKS, 2)
+                .pattern("PA").pattern("AP")
+                .define('P', ModTags.BRONZE_PLATES).define('A', ModItems.ADOBE_BRICKS)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_HATCH)
                 .requires(ModItems.BRONZE_CASING).requires(ModItems.FLUID_PIPE)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING))

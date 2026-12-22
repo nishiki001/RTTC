@@ -56,14 +56,15 @@ A [bloomery](Bloomery.md) on a base of bronze. Steam blows into the charcoal, wh
 | One ingot takes | 60 seconds | 30 seconds | **15 seconds** |
 | One charcoal makes | 1 ingot | 1 ingot | **2 ingots** |
 
-You need **7 Bronze Casings, 1 Fluid Hatch, 20 Adobe Bricks blocks and 1 Steam Bloomery block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `H` the
+You need **7 Bronze-Encased Adobe Bricks, 1 Fluid Hatch, 20 Adobe Bricks blocks and 1 Steam Bloomery block** ([recipes](Recipes.md#shafts-and-machines)). `E` is
+Bronze-Encased Adobe Bricks, `H` the
 Fluid Hatch, `A` Adobe Bricks, `B` the Steam Bloomery block, `.` stays empty.
 
 | Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
 |---|---|---|
-| `C H C` | `A A A` | `. A .` |
-| `C C C` | `A . A` | `A . A` |
-| `C B C` | `A A A` | `. A .` |
+| `E H E` | `A A A` | `. A .` |
+| `E E E` | `A . A` | `A . A` |
+| `E B E` | `A A A` | `. A .` |
 
 The steam comes in at the **Fluid Hatch in the middle of the back**: put a boiler against it from behind, or lead a [fluid pipe](Pipes.md#fluid-pipes) to it.
 Otherwise it works like the plain one: raw iron, charcoal, and a click on the flame icon. The small arrow in its screen shows charcoal and steam blending.
@@ -71,17 +72,17 @@ Without steam it still works, but only as well as a plain bloomery. It has no pl
 
 ## Steam Crucible
 
-A [crucible](Crucible.md) of bronze. The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
+A [crucible](Crucible.md) on a base of bronze. The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
 seconds instead of 2 bronze every 40. A charcoal still burns for a minute, so each bronze takes less of it. It needs no bellows.
 
-You need **15 Bronze Casings, 1 Fluid Hatch, 1 Crucible Lining and 1 Steam Crucible block**. `L` is the lining, `B` the Steam Crucible block. The space above the
+You need **7 Bronze-Encased Adobe Bricks, 1 Fluid Hatch, 8 Adobe Bricks blocks, 1 Crucible Lining and 1 Steam Crucible block**. `L` is the lining, `B` the Steam Crucible block. The space above the
 lining stays empty.
 
 | Layer 1 (ground) | Layer 2 (top) |
 |---|---|
-| `C H C` | `C C C` |
-| `C C C` | `C L C` |
-| `C B C` | `C C C` |
+| `E H E` | `A A A` |
+| `E E E` | `A L A` |
+| `E B E` | `A A A` |
 
 Steam comes in at the back here too. Without it, the metal doesn't melt. Both use as much steam as one engine, and only while they burn.
 

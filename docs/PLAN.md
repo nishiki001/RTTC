@@ -31,6 +31,18 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
 Open: steam hammer as a multiblock (the trip hammer is one block now); ores with a 50% chance of a second one (Anton isn't sure; or leave it to
 the macerator in M7). Not wanted: steam compressors and extractors.
 
+## Long session from 2026-12-23 (Anton: "work as long as you can for the next 10 hours, add as much as you can, take design choices")
+Anton's feedback, first:
+1. [x] Metal chests: simpler texture, old vanilla style.
+2. [x] Vat: plain oak planks, much lighter; metal bands 1-2 pixels thin; a stirrer inside that visibly turns, of iron.
+3. [x] Hammer item: option number 3 (symmetric head). Rice ball: a plain triangle, no seaweed. Tanks: simpler, thinner borders, less modern.
+4. [x] Steam Bloomery and Steam Crucible are *upgrades*: their base layer is **bronze-encased adobe bricks**, a new block, with their own controllers.
+5. [ ] Pipes: no extractor pipe; a **mechanical actuator** driven by a shaft pulls things out, and more power means more. Pipe materials each have a function, as in
+   BuildCraft. Gates that work by themselves come with electricity.
+6. [ ] Drill: Anton doesn't see how it works or what it is for. Make it useful and explain itself.
+7. [ ] Trip hammer as a multiblock: Anton isn't sure but leans to it. Bronze's colour stays as it is.
+Then new content, planned with Gemini; when a list is finished, make the next one.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

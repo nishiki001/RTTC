@@ -9,16 +9,16 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A crucible of bronze: steam keeps the melt under pressure, so that nothing is lost. */
+/** A crucible on a base of bronze: steam keeps the melt under pressure, so that nothing is lost. */
 public class SteamCrucibleBlock extends CrucibleBlock {
     public static final MapCodec<SteamCrucibleBlock> CODEC = simpleCodec(SteamCrucibleBlock::new);
 
     /** The steam comes in at the back. */
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("BHB", "BBB", "BCB")
-            .layer("BBB", "BLB", "BBB")
+            .layer("AAA", "ALA", "AAA")
             .layer("   ", " . ", "   ")
-            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('H', ModBlocks.FLUID_HATCH).block('L', ModBlocks.CRUCIBLE_LINING).clear('.')
+            .controller('C').block('B', ModBlocks.ENCASED_ADOBE_BRICKS).block('H', ModBlocks.FLUID_HATCH).block('A', ModBlocks.ADOBE_BRICKS).block('L', ModBlocks.CRUCIBLE_LINING).clear('.')
             .build();
 
     public SteamCrucibleBlock(Properties properties) {

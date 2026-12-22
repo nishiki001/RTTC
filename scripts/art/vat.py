@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""The agitated vat: upright planks in two iron hoops, and the tanning agent. Usage: scripts/art/vat.py <programmer_art.zip>"""
+"""The agitated vat: upright oak planks in two thin iron hoops, and the tanning agent. Usage: scripts/art/vat.py <programmer_art.zip>"""
 import io
-import random
 import sys
 import zipfile
 from pathlib import Path
@@ -19,13 +18,13 @@ def vanilla(name):
     return Image.open(io.BytesIO(art.read(f"assets/minecraft/textures/{name}.png"))).convert("RGBA")
 
 
-planks = vanilla("block/spruce_planks").transpose(Image.Transpose.ROTATE_90)
+planks = vanilla("block/oak_planks").transpose(Image.Transpose.ROTATE_90)
 side = planks.copy()
-noise = random.Random(2)
-for top in (2, 11):
-    for y in range(3):
-        for x in range(16):
-            side.putpixel((x, top + y), (*shade(IRON, (0.75, 0.5, 0.25)[y] + noise.choice((-0.06, 0, 0.06))), 255))
+for top in (3, 12):
+    for x in range(16):
+        side.putpixel((x, top), (*shade(IRON, 0.7), 255))
+        r, g, b, _ = side.getpixel((x, top + 1))
+        side.putpixel((x, top + 1), (r * 3 // 4, g * 3 // 4, b * 3 // 4, 255))  # its shadow
 side.save(OUT / "block/agitated_vat_side.png", optimize=True)
 planks.save(OUT / "block/agitated_vat_planks.png", optimize=True)
 

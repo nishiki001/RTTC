@@ -338,3 +338,6 @@
   controller, which implements `HatchedMultiblock`. It has one fixed place in the shape, so a finished multiblock always has its inlet. One plate a bronze casing,
   so that the big shapes stay casual.
 - 2026-12-23: The large boiler is the small one with a size (4 boilers' steam for 3 boilers' coal), not a second machine. Its steam comes only out of the top hatch.
+- 2026-12-23: After Anton's look at the pictures: hammer with a symmetric head, rice ball without seaweed, metal chests are vanilla's old iron block in each metal, tanks
+  are vanilla's old glass with a 1-pixel edge, the vat is oak with 1-pixel bands and a crank that turns on its lid. The base of both steam hearths is
+  bronze-encased adobe bricks; plain bronze casing is only for the large boiler.

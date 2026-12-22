@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "rttc:block/steam_crucible_front_on",
-    "side": "rttc:block/bronze_casing",
-    "top": "rttc:block/bronze_casing"
+    "side": "rttc:block/encased_adobe_bricks",
+    "top": "rttc:block/encased_adobe_bricks"
   }
 }

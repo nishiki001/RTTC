@@ -69,6 +69,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.bronze_casing", "Bronze Casing");
+        add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
         add("block.rttc.steam_bloomery", "Steam Bloomery");
         add("block.rttc.steam_crucible", "Steam Crucible");

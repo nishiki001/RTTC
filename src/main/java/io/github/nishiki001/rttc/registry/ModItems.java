@@ -62,6 +62,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ITEM_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ITEM_PIPE);
     public static final DeferredItem<BlockItem> EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXTRACTOR_PIPE);
     public static final DeferredItem<BlockItem> BRONZE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BRONZE_CASING);
+    public static final DeferredItem<BlockItem> ENCASED_ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENCASED_ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> FLUID_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_HATCH);
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);

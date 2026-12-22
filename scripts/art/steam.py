@@ -125,18 +125,23 @@ top().save(OUT / "boiler_top.png", optimize=True)
 flywheel().save(OUT / "flywheel.png", optimize=True)
 
 
-def from_adobe(name):
-    """The mouth of an adobe hearth, in bronze: everything on it that isn't brick."""
-    im, front, bricks = casing(), Image.open(OUT / f"{name}.png").convert("RGBA"), Image.open(OUT / "adobe_bricks.png").convert("RGBA")
+def encased(name):
+    """An adobe block in a frame of bronze with a rivet in each corner. Its mouth, if it has one, stays free."""
+    im, bricks = (Image.open(OUT / f"{n}.png").convert("RGBA") for n in (name, "adobe_bricks"))
     for y in range(16):
         for x in range(16):
-            if front.getpixel((x, y)) != bricks.getpixel((x, y)):
-                im.putpixel((x, y), front.getpixel((x, y)))
+            edge = min(x, y, 15 - x, 15 - y)
+            corner = min(x, 15 - x) < 3 and min(y, 15 - y) < 3
+            if (edge < 2 or corner) and im.getpixel((x, y)) == bricks.getpixel((x, y)):
+                rivet = min(x, 15 - x) == 1 and min(y, 15 - y) == 1
+                level = 0.95 if rivet else 0.75 if x == 0 or y == 0 else 0.25 if x == 15 or y == 15 else 0.55
+                im.putpixel((x, y), (*shade(BRONZE_BLOCK, level), 255))
     return im
 
 
+encased("adobe_bricks").save(OUT / "encased_adobe_bricks.png", optimize=True)
 for hearth in ("bloomery_front", "bloomery_front_on", "crucible_front", "crucible_front_on"):
-    from_adobe(hearth).save(OUT / f"steam_{hearth}.png", optimize=True)
+    encased(hearth).save(OUT / f"steam_{hearth}.png", optimize=True)
 hatch = casing()  # a copper ring, where the copper pipes connect
 for y in range(4, 12):
     for x in range(4, 12):

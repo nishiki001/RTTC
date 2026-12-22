@@ -67,6 +67,7 @@ public final class RTTCClient {
             e.register(BellowsRenderer.LEATHER);
             e.register(BellowsRenderer.BOARD);
             e.register(AgitatedVatRenderer.PROPELLER);
+            e.register(AgitatedVatRenderer.CRANK);
             e.register(SteamRenderers.FLYWHEEL);
             e.register(SteamRenderers.HAMMER_HEAD);
             e.register(DrillRenderer.ROD);

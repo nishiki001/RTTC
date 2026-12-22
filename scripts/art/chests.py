@@ -1,47 +1,43 @@
 #!/usr/bin/env python3
-"""The metal chests: plates with rivets, in the layout of vanilla's chest model. Usage: scripts/art/chests.py"""
-import random
+"""The metal chests: vanilla's old iron block in each metal's colours, in the layout of vanilla's chest model.
+Usage: scripts/art/chests.py <programmer_art.zip>"""
+import sys
+import zipfile
 from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COPPER, IRON, shade
+from ramps import BRONZE_BLOCK, COPPER, IRON, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
+IRON_BLOCK = Image.open(zipfile.ZipFile(sys.argv[1]).open("assets/minecraft/textures/block/iron_block.png")).convert("RGBA")
 
 
-def plate(im, ramp, noise, x, y, width, height, level=0.6):
-    """A sheet of metal with a frame, a rivet in each corner and light from above. Chest textures are upside down."""
+def sheet(im, metal, ramp, x, y, width, height):
+    """The metal's block with a dark edge, like the edge of a wooden chest. Chest textures are upside down."""
+    im.paste(metal.crop((1, 1, 1 + width, 1 + height)).transpose(Image.Transpose.FLIP_TOP_BOTTOM), (x, y))
     for py in range(height):
         for px in range(width):
-            edge = px in (0, width - 1) or py in (0, height - 1)
-            inner = not edge and (px in (1, width - 2) or py in (1, height - 2))
-            tone = 0.12 if edge else level + (0.16 if py == height - 2 else -0.12 if inner and py == 1 else 0)
-            if not edge:
-                tone += noise.choice((-0.06, 0, 0, 0.06))
-            if min(px, width - 1 - px) == 2 and min(py, height - 1 - py) == (2 if height > 5 else 1):
-                tone = 0.95 if height > 5 or py > height // 2 else tone
-            im.putpixel((x + px, y + py), (*shade(ramp, tone), 255))
+            if px in (0, width - 1) or py in (0, height - 1):
+                im.putpixel((x + px, y + py), (*shade(ramp, 0.1), 255))
 
 
-def box(im, ramp, noise, y, height, up, down):
+def box(im, metal, ramp, y, height):
     """14 x height x 14 pixels: the underside, the top, then the four sides."""
-    plate(im, ramp, noise, 14, y, 14, 14, down)
-    plate(im, ramp, noise, 28, y, 14, 14, up)
+    sheet(im, metal, ramp, 14, y, 14, 14)
+    sheet(im, metal, ramp, 28, y, 14, 14)
     for side in range(4):
-        plate(im, ramp, noise, side * 14, y + 14, 14, height)
+        sheet(im, metal, ramp, side * 14, y + 14, 14, height)
 
 
-for name, ramp in (("copper", COPPER), ("iron", IRON), ("bronze", BRONZE)):
-    noise = random.Random(name)
+for name, ramp, low, high in (("copper", COPPER, 0.5, 0.75), ("iron", IRON, 0.55, 0.9), ("bronze", BRONZE_BLOCK, 0.5, 0.75)):
+    metal = tinted(IRON_BLOCK, ramp, low, high)
     chest = Image.new("RGBA", (64, 64))
-    box(chest, ramp, noise, 0, 5, 0.68, 0.2)
-    box(chest, ramp, noise, 19, 10, 0.2, 0.5)
+    box(chest, metal, ramp, 0, 5)
+    box(chest, metal, ramp, 19, 10)
     for y in range(5):  # the lock
         for x in range(6):
-            chest.putpixel((x, y), (*shade(IRON if ramp is not IRON else BRONZE, 0.85 if (x, y) in ((1, 3), (2, 3)) else 0.55), 255))
+            chest.putpixel((x, y), (*shade(IRON, 0.35 if x in (1, 4) or y in (1, 4) else 0.75), 255))
     (OUT / "entity/chest").mkdir(parents=True, exist_ok=True)
     chest.save(OUT / f"entity/chest/{name}.png", optimize=True)
-    block = Image.new("RGBA", (16, 16))  # only for the bits that fly off
-    plate(block, ramp, noise, 0, 0, 16, 16)
-    block.save(OUT / f"block/{name}_chest.png", optimize=True)
+    metal.save(OUT / f"block/{name}_chest.png", optimize=True)  # only for the bits that fly off

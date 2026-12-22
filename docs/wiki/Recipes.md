@@ -157,6 +157,8 @@ The [vat](Leather.md) makes leather from rotten flesh.
 
 **4 Bronze Casings:** 4 Bronze Plates in a square.
 
+**2 Bronze-Encased Adobe Bricks:** 2 Bronze Plates and 2 Adobe Bricks blocks in a square, the plates in opposite corners.
+
 **Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
 
 **Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.

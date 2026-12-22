@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "rttc:adobe_bricks"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "PA",
+    "AP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:encased_adobe_bricks"
+  }
+}

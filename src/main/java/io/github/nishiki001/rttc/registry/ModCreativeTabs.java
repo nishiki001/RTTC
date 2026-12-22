@@ -27,6 +27,7 @@ public final class ModCreativeTabs {
                         ModItems.KINETIC.forEach(out::accept);
                         out.accept(ModItems.STEAM_BLOOMERY.get());
                         out.accept(ModItems.STEAM_CRUCIBLE.get());
+                        out.accept(ModItems.ENCASED_ADOBE_BRICKS.get());
                         out.accept(ModItems.BRONZE_CASING.get());
                         out.accept(ModItems.FLUID_HATCH.get());
                         out.accept(ModItems.SIDING.get());

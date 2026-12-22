@@ -43,9 +43,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.TIN_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_TIN_ORE.get());
         bloomery(ModBlocks.BLOOMERY.get(), "bloomery", "adobe_bricks");
-        bloomery(ModBlocks.STEAM_BLOOMERY.get(), "steam_bloomery", "bronze_casing");
+        bloomery(ModBlocks.STEAM_BLOOMERY.get(), "steam_bloomery", "encased_adobe_bricks");
         crucible(ModBlocks.CRUCIBLE.get(), "crucible", "adobe_bricks");
-        crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "bronze_casing");
+        crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "encased_adobe_bricks");
         crucibleLining();
         crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
@@ -71,6 +71,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         steamEngine();
         tripHammer();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
+        simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
         pipe(ModBlocks.ITEM_PIPE.get(), "item_pipe");
         pipe(ModBlocks.EXTRACTOR_PIPE.get(), "extractor_pipe");
@@ -409,12 +410,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void agitatedVat() {
         ModelFile open = vatModel("agitated_vat").end();
         ModelFile sealed = vatModel("agitated_vat_sealed").end()
-                .element().from(2, 13, 2).to(14, 15, 14).allFaces((face, builder) -> builder.texture("#planks")).end()
-                .element().from(7, 15, 4).to(9, 17, 12).allFaces((face, builder) -> builder.uvs(0, 0, 8, 2).texture("#iron")).end();
+                .element().from(2, 13, 2).to(14, 15, 14).allFaces((face, builder) -> builder.texture("#planks")).end();
         getVariantBuilder(ModBlocks.AGITATED_VAT.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(state.getValue(AgitatedVatBlock.SEALED) ? sealed : open).build());
         propeller(models().withExistingParent("agitated_vat_propeller", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#iron"));
         propeller(vatModel("agitated_vat_item").end());
+        BlockModelBuilder crank = models().withExistingParent("agitated_vat_crank", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#iron");
+        box(crank, "#iron", 7, 15, 7, 9, 18, 9);
+        box(crank, "#iron", 3, 16, 7, 13, 17, 9);
+        box(crank, "#iron", 7, 16, 3, 9, 17, 13);
     }
 
     private static void propeller(BlockModelBuilder model) {
