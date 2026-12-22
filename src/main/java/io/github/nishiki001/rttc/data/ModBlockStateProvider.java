@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
@@ -18,12 +19,14 @@ import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Arrays;
+import java.util.function.Function;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -96,6 +99,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         locomotive();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
+        routingRail();
         whistle();
         harvester();
         treeSaw();
@@ -485,14 +489,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void straightRail(Block block, String name) {
+        ModelFile flat = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", modLoc("block/" + name)).renderType("cutout");
+        straightRail(block, name, state -> flat);
+    }
+
+    private void straightRail(Block block, String name, Function<BlockState, ModelFile> flat) {
         ResourceLocation texture = modLoc("block/" + name);
-        ModelFile flat = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", texture).renderType("cutout"),
-                up = models().withExistingParent(name + "_raised_ne", mcLoc("block/template_rail_raised_ne")).texture("rail", texture).renderType("cutout"),
+        ModelFile up = models().withExistingParent(name + "_raised_ne", mcLoc("block/template_rail_raised_ne")).texture("rail", texture).renderType("cutout"),
                 down = models().withExistingParent(name + "_raised_sw", mcLoc("block/template_rail_raised_sw")).texture("rail", texture).renderType("cutout");
         getVariantBuilder(block).forAllStatesExcept(state -> {
             RailShape shape = state.getValue(StraightRailBlock.SHAPE);
             boolean alongX = shape == RailShape.EAST_WEST || shape == RailShape.ASCENDING_EAST || shape == RailShape.ASCENDING_WEST;
-            ModelFile model = !shape.isAscending() ? flat : shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST ? up : down;
+            ModelFile model = !shape.isAscending() ? flat.apply(state) : shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST ? up : down;
             return ConfiguredModel.builder().modelFile(model).rotationY(alongX ? 90 : 0).build();
         }, StraightRailBlock.WATERLOGGED);
     }
@@ -507,15 +515,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(model, "#iron", 13, 0, z, 15, 4, z + 4);
         }
         largeBox(model, "#iron", 3, 2, -3, 13, 5, -1);
-        box(model, "#metal", 4, 5, 0, 12, 13, 9);
         largeBox(model, "#dark", 5, 6, -1, 11, 12, 0);
         largeBox(model, "#dark", 6, 13, 1, 10, 20, 5);
         largeBox(model, "#iron", 5, 20, 0, 11, 21, 6);
         box(model, "#gold", 6, 13, 6, 10, 15, 9);
+        box(model, "#dark", 4, 5, 14, 12, 9, 16);
+        locomotiveBody(part("locomotive_body", "bronze_casing"));
+        BlockModelBuilder painted = part("locomotive_painted", "bronze_casing").texture("metal", mcLoc("block/iron_block"));
+        locomotiveBody(painted);
+        for (int i = 0; i < painted.getElementCount(); i++) {
+            painted.element(i).faces((side, face) -> face.tintindex(0));
+        }
+    }
+
+    private void locomotiveBody(BlockModelBuilder model) {
+        box(model, "#metal", 4, 5, 0, 12, 13, 9);
         box(model, "#metal", 2, 5, 9, 4, 11, 16);
         box(model, "#metal", 12, 5, 9, 14, 11, 16);
         largeBox(model, "#metal", 2, 5, 16, 14, 11, 17);
-        box(model, "#dark", 4, 5, 14, 12, 9, 16);
+    }
+
+    /** Like the others, with a plate in its colour. On a slope the plate has none. */
+    private void routingRail() {
+        ModelFile[] flat = new ModelFile[2];
+        for (int on = 0; on < 2; on++) {
+            BlockModelBuilder model = models().withExistingParent(on == 0 ? "routing_rail" : "routing_rail_on", mcLoc("block/rail_flat")).texture("rail", modLoc("block/routing_rail"))
+                    .texture("plate", modLoc("block/routing_rail_plate" + (on == 0 ? "" : "_on"))).renderType("cutout");
+            model.element().from(0, 1, 0).to(16, 1, 16).face(Direction.DOWN).uvs(0, 16, 16, 0).texture("#rail").end().face(Direction.UP).uvs(0, 0, 16, 16).texture("#rail").end();
+            model.element().from(4, 1.05F, 4).to(12, 1.05F, 12).face(Direction.UP).uvs(4, 4, 12, 12).texture("#plate").tintindex(0).end();
+            flat[on] = model;
+        }
+        straightRail(ModBlocks.ROUTING_RAIL.get(), "routing_rail", state -> flat[state.getValue(RoutingRailBlock.POWERED) ? 1 : 0]);
     }
 
     private void whistle() {

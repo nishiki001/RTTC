@@ -1,0 +1,718 @@
+{
+  "variants": {
+    "color=0,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=0,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=0,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=0,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=0,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=0,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=0,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=0,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=0,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=0,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=0,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=0,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=1,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=1,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=1,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=1,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=1,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=1,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=1,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=1,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=1,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=1,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=1,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=1,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=10,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=10,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=10,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=10,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=10,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=10,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=10,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=10,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=10,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=10,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=10,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=10,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=11,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=11,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=11,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=11,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=11,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=11,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=11,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=11,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=11,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=11,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=11,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=11,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=12,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=12,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=12,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=12,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=12,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=12,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=12,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=12,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=12,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=12,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=12,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=12,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=13,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=13,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=13,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=13,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=13,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=13,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=13,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=13,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=13,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=13,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=13,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=13,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=14,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=14,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=14,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=14,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=14,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=14,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=14,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=14,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=14,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=14,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=14,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=14,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=15,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=15,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=15,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=15,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=15,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=15,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=15,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=15,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=15,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=15,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=15,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=15,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=16,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=16,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=16,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=16,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=16,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=16,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=16,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=16,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=16,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=16,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=16,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=16,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=2,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=2,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=2,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=2,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=2,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=2,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=2,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=2,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=2,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=2,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=2,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=2,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=3,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=3,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=3,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=3,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=3,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=3,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=3,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=3,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=3,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=3,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=3,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=3,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=4,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=4,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=4,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=4,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=4,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=4,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=4,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=4,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=4,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=4,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=4,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=4,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=5,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=5,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=5,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=5,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=5,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=5,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=5,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=5,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=5,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=5,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=5,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=5,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=6,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=6,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=6,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=6,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=6,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=6,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=6,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=6,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=6,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=6,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=6,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=6,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=7,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=7,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=7,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=7,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=7,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=7,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=7,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=7,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=7,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=7,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=7,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=7,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=8,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=8,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=8,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=8,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=8,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=8,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=8,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=8,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=8,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=8,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=8,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=8,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    },
+    "color=9,powered=false,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=9,powered=false,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=9,powered=false,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=9,powered=false,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=9,powered=false,shape=east_west": {
+      "model": "rttc:block/routing_rail",
+      "y": 90
+    },
+    "color=9,powered=false,shape=north_south": {
+      "model": "rttc:block/routing_rail"
+    },
+    "color=9,powered=true,shape=ascending_east": {
+      "model": "rttc:block/routing_rail_raised_ne",
+      "y": 90
+    },
+    "color=9,powered=true,shape=ascending_north": {
+      "model": "rttc:block/routing_rail_raised_ne"
+    },
+    "color=9,powered=true,shape=ascending_south": {
+      "model": "rttc:block/routing_rail_raised_sw"
+    },
+    "color=9,powered=true,shape=ascending_west": {
+      "model": "rttc:block/routing_rail_raised_sw",
+      "y": 90
+    },
+    "color=9,powered=true,shape=east_west": {
+      "model": "rttc:block/routing_rail_on",
+      "y": 90
+    },
+    "color=9,powered=true,shape=north_south": {
+      "model": "rttc:block/routing_rail_on"
+    }
+  }
+}

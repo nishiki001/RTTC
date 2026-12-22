@@ -69,7 +69,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), Component.translatable("jei.rttc.stamp_mill"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         for (var item : List.of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.LOCOMOTIVE, ModItems.TANK_CART,
-                ModItems.STATION_RAIL, ModItems.STEEL_RAIL)) {
+                ModItems.STATION_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
             registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
         }
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));

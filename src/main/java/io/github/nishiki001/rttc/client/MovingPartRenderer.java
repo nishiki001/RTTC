@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -32,11 +33,17 @@ abstract class MovingPartRenderer<T extends BlockEntity> implements BlockEntityR
 
     /** The model with its middle at 0. It must be registered in {@link RTTCClient}. */
     protected static void draw(ModelResourceLocation part, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        draw(part, 0xFFFFFF, pose, buffers, light, overlay);
+    }
+
+    /** The same with a colour on the faces that have a tint. */
+    protected static void draw(ModelResourceLocation part, int color, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         pose.pushPose();
         pose.translate(-0.5, -0.5, -0.5);
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null,
-                minecraft.getModelManager().getModel(part), 1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.cutout());
+                minecraft.getModelManager().getModel(part), FastColor.ARGB32.red(color) / 255F, FastColor.ARGB32.green(color) / 255F,
+                FastColor.ARGB32.blue(color) / 255F, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
     }
 }

@@ -340,6 +340,8 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 **Station Rail** (2): 2 Rails, a Bronze Plate and Redstone Dust, in any order
 
+**Routing Rail**: a Detector Rail and a Bronze Plate
+
 **Tank Cart**: a Minecart and a Copper Tank, in any order
 
 **Steel Rail** (16)

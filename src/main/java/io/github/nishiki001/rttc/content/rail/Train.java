@@ -11,14 +11,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -231,15 +227,7 @@ final class Train {
     private int cargo() {
         int hash = 0;
         for (AbstractMinecart cart : this.carts) {
-            IItemHandler items = cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null);
-            for (int slot = 0; items != null && slot < items.getSlots(); slot++) {
-                ItemStack stack = items.getStackInSlot(slot);
-                hash = 31 * hash + (stack.isEmpty() ? 0 : stack.getItem().hashCode() + stack.getCount());
-            }
-            IFluidHandler fluids = cart.getCapability(Capabilities.FluidHandler.ENTITY, null);
-            for (int tank = 0; fluids != null && tank < fluids.getTanks(); tank++) {
-                hash = 31 * hash + fluids.getFluidInTank(tank).getAmount();
-            }
+            hash = 31 * hash + Cargo.hash(cart);
         }
         return hash;
     }

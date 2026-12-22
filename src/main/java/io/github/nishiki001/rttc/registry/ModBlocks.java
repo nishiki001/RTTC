@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
@@ -126,6 +127,8 @@ public final class ModBlocks {
             () -> new StraightRailBlock(StraightRailBlock.NORMAL, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<StraightRailBlock> STEEL_RAIL = ModRegistries.BLOCKS.register("steel_rail",
             () -> new StraightRailBlock(StraightRailBlock.FAST, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
+    public static final DeferredBlock<RoutingRailBlock> ROUTING_RAIL = ModRegistries.BLOCKS.register("routing_rail",
+            () -> new RoutingRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));

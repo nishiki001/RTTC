@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:block/routing_rail",
+    "layer1": "rttc:block/routing_rail_plate"
+  }
+}

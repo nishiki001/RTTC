@@ -25,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -50,6 +51,8 @@ public class Locomotive extends RailCart {
     private static final EntityDataAccessor<Boolean> STEAMING = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.BOOLEAN);
     /** Where its front points, in degrees like a player's. */
     private static final EntityDataAccessor<Float> HEADING = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.FLOAT);
+    /** 0 is none, then as in {@link DyeColor}. */
+    private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.INT);
     private static final double SEAT_BACK = 0.3, SEAT_HEIGHT = 0.25;
 
     public final CoalBunker fuel = new CoalBunker(() -> {});
@@ -72,10 +75,19 @@ public class Locomotive extends RailCart {
         builder.define(RUNNING, false);
         builder.define(STEAMING, false);
         builder.define(HEADING, 0F);
+        builder.define(COLOR, 0);
     }
 
     public boolean isRunning() {
         return this.entityData.get(RUNNING);
+    }
+
+    public int color() {
+        return this.entityData.get(COLOR);
+    }
+
+    void setColor(int color) {
+        this.entityData.set(COLOR, color);
     }
 
     public Vec3 heading() {
@@ -182,6 +194,14 @@ public class Locomotive extends RailCart {
             return result;
         }
         boolean client = this.level().isClientSide;
+        DyeColor dye = DyeColor.getColor(player.getItemInHand(hand));
+        if (dye != null) {
+            if (!client && color() != dye.getId() + 1) {
+                setColor(dye.getId() + 1);
+                player.getItemInHand(hand).consume(1, player);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
         if (MachineFilling.use(player.getItemInHand(hand), this.level(), player, hand, this.water, this.fuel).consumesAction()) {
             return InteractionResult.sidedSuccess(client);
         }
@@ -233,6 +253,7 @@ public class Locomotive extends RailCart {
         tag.put("water", this.tank.writeToNBT(registryAccess(), new CompoundTag()));
         tag.putInt("burning", this.burning);
         tag.putBoolean("running", isRunning());
+        tag.putInt("color", color());
         tag.putFloat("heading", this.entityData.get(HEADING));
         if (this.loaded != null) {
             tag.putLong("loaded", this.loaded.toLong());
@@ -246,6 +267,7 @@ public class Locomotive extends RailCart {
         this.tank.readFromNBT(registryAccess(), tag.getCompound("water"));
         this.burning = tag.getInt("burning");
         this.entityData.set(RUNNING, tag.getBoolean("running"));
+        setColor(Mth.clamp(tag.getInt("color"), 0, DyeColor.values().length));
         this.entityData.set(HEADING, tag.getFloat("heading"));
         this.loaded = tag.contains("loaded") ? new ChunkPos(tag.getLong("loaded")) : null;
     }

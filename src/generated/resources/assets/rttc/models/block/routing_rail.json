@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/rail_flat",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rail",
+          "uv": [
+            0.0,
+            16.0,
+            16.0,
+            0.0
+          ]
+        },
+        "up": {
+          "texture": "#rail"
+        }
+      },
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#plate",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4,
+        1.05,
+        4
+      ],
+      "to": [
+        12,
+        1.05,
+        12
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "plate": "rttc:block/routing_rail_plate",
+    "rail": "rttc:block/routing_rail"
+  }
+}

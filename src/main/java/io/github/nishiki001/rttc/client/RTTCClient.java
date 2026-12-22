@@ -3,7 +3,9 @@ package io.github.nishiki001.rttc.client;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
+import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -12,6 +14,7 @@ import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -107,6 +110,8 @@ public final class RTTCClient {
             e.register(FanRenderer.BLADES);
             e.register(HarvesterRenderer.ARMS);
             e.register(LocomotiveRenderer.MODEL);
+            e.register(LocomotiveRenderer.BODY);
+            e.register(LocomotiveRenderer.PAINTED);
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);
@@ -123,6 +128,10 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onLeave);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::render);
         modBus.addListener(ClassicLook::itemColors);
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> {
+            int color = state.getValue(RoutingRailBlock.COLOR);
+            return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
+        }, ModBlocks.ROUTING_RAIL.get()));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
         modBus.addListener(ClassicTextures::onAddPackFinders);

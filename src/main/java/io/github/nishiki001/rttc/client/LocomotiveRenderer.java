@@ -12,11 +12,14 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
 
 /** Stands on the rails like vanilla's carts, but knows its front from its back. */
 final class LocomotiveRenderer extends EntityRenderer<Locomotive> {
     static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(RTTC.id("block/locomotive"));
+    static final ModelResourceLocation BODY = ModelResourceLocation.standalone(RTTC.id("block/locomotive_body"));
+    static final ModelResourceLocation PAINTED = ModelResourceLocation.standalone(RTTC.id("block/locomotive_painted"));
     /** From the middle to where it touches the rails, like vanilla's. */
     private static final double AXLE = 0.3;
 
@@ -49,6 +52,8 @@ final class LocomotiveRenderer extends EntityRenderer<Locomotive> {
         }
         pose.translate(0, 0.5, 0);
         MovingPartRenderer.draw(MODEL, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        int color = locomotive.color();
+        MovingPartRenderer.draw(color == 0 ? BODY : PAINTED, color == 0 ? 0xFFFFFF : DyeColor.byId(color - 1).getTextureDiffuseColor(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }
 

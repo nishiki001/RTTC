@@ -59,7 +59,7 @@ M6, rails (talked over with Gemini, `consult-rails`):
 18. [x] **Stations**: a rail where trains wait until nothing has been loaded or unloaded for a while. Actuators also reach carts (items, fluids, coal and water).
 19. [x] **Tank cart**.
 20. [x] **Steel rails**, faster on straight track.
-22. [ ] **Routing switch**: by the locomotive's colour, or full/empty.
+22. [x] **Routing rail**: redstone by the locomotive's colour, or full/empty.
 21. [ ] **Tunnel bore**: drives by itself, digs 3x3, lays rails, pulls chest carts.
 
 ## Milestones

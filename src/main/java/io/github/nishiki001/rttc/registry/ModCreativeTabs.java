@@ -70,6 +70,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LOCOMOTIVE.get());
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.STATION_RAIL.get());
+                        out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
                         out.accept(ModItems.TREATED_PLANKS.get());
                         out.accept(ModItems.TREATED_STAIRS.get());

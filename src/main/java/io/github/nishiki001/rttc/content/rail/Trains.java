@@ -258,9 +258,9 @@ public final class Trains {
         again(cart);
     }
 
-    /** For tests: the carts of the train this one belongs to, first one first. */
+    /** The carts of the train this one belongs to, first one first. Empty if it belongs to none. */
     static List<AbstractMinecart> trainOf(AbstractMinecart cart) {
-        Train train = of((ServerLevel) cart.level()).byCart.get(cart);
+        Train train = cart.level() instanceof ServerLevel level ? of(level).byCart.get(cart) : null;
         return train == null ? List.of() : train.carts;
     }
 

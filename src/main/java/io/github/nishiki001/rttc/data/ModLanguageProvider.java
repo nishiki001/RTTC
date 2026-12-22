@@ -87,6 +87,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.fan", "Fan");
         add("block.rttc.station_rail", "Station Rail");
         add("block.rttc.steel_rail", "Steel Rail");
+        add("block.rttc.routing_rail", "Routing Rail");
+        add("jei.rttc.routing_rail", "Right-click it with a dye: it gives a redstone signal if the last train had a locomotive painted in that colour. Without a colour it gives a signal if the last train was loaded. Put it before a junction to send trains different ways.");
         add("item.rttc.tank_cart", "Tank Cart");
         add("entity.rttc.tank_cart", "Tank Cart");
         add("jei.rttc.tank_cart", "A minecart with a tank for 32 buckets. Use buckets on it, or an actuator next to the rail.");

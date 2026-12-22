@@ -48,3 +48,13 @@ A Minecart and a Copper Tank: **32 buckets** of one fluid. Use buckets on it, or
 
 For long ways: carts can go **16 blocks per second** on it, twice as fast as on other rails. It only goes straight, up and down, so use normal rails for the corners; trains slow down for
 them by themselves. 16 rails from 6 Steel Ingots and Treated Planks.
+
+## Routing Rail
+
+Sends trains different ways. Right-click a locomotive with a **dye** to paint it, and the rail with a dye to tell it what to look for.
+
+- With a colour, it gives a redstone signal if the last train had a locomotive in **that colour**.
+- Without a colour, it gives a signal if the last train was **loaded**.
+- The signal stays until the next train comes. Put it a few blocks before a junction and lead redstone to the junction's rail, which then turns the other way, as in vanilla.
+
+It is made of a Detector Rail and a Bronze Plate.

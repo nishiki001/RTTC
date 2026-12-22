@@ -89,5 +89,14 @@ for y in range(5, 11):
         edge = x in (5, 10) or y in (5, 10)
         station.putpixel((x, y), (*(shade(BRONZE, 0.15) if edge else shade(BRONZE, 0.95 if x + y < 14 else 0.65)), 255))
 station.save(OUT / "block/station_rail.png", optimize=True)
+vanilla("rail").save(OUT / "block/routing_rail.png", optimize=True)
+for name, edge in (("routing_rail_plate", (70, 10, 10)), ("routing_rail_plate_on", (255, 40, 30))):  # tinted, so the plate itself is grey
+    plate = Image.new("RGBA", (16, 16))
+    for y in range(4, 12):
+        for x in range(4, 12):
+            rim = x in (4, 11) or y in (4, 11)
+            grey = 255 if x + y < 13 else 205
+            plate.putpixel((x, y), (*(edge if rim else (grey, grey, grey)), 255))
+    plate.save(OUT / f"block/{name}.png", optimize=True)
 drawn(TANK_CART).save(OUT / "item/tank_cart.png", optimize=True)
 drawn(LOCOMOTIVE).save(OUT / "item/locomotive.png", optimize=True)

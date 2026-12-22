@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.MinecartChest;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ForcedChunksSavedData;
@@ -239,6 +240,33 @@ public final class TrainTests {
         again.readItem(stack);
         h.assertTrue(again.tank.getFluidAmount() == 5000, "should still have 5 buckets, has " + again.tank.getFluidAmount());
         h.succeed();
+    }
+
+    /** The first cart decides, and it stays like that until the next train. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void routingRailLooksAtTrains(GameTestHelper h) {
+        line(h);
+        BlockPos color = new BlockPos(3, Y, 3), load = new BlockPos(4, Y, 3);
+        special(h, ModBlocks.ROUTING_RAIL.get(), 3, 3, RailShape.EAST_WEST);
+        special(h, ModBlocks.ROUTING_RAIL.get(), 4, 3, RailShape.EAST_WEST);
+        h.getLevel().setBlock(h.absolutePos(color), h.getBlockState(color).setValue(RoutingRailBlock.COLOR, DyeColor.RED.getId() + 1), Block.UPDATE_CLIENTS);
+        Locomotive locomotive = locomotive(h, 2, 3);
+        MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 0.6, 3);
+        couple(h, chest);
+        locomotive.setColor(DyeColor.RED.getId() + 1);
+        locomotive.start(EAST);
+        h.runAfterDelay(40, () -> {
+            h.assertBlockProperty(color, RoutingRailBlock.POWERED, true);
+            h.assertBlockProperty(load, RoutingRailBlock.POWERED, false);
+            locomotive.setColor(DyeColor.BLUE.getId() + 1);
+            chest.setItem(0, new ItemStack(Items.COBBLESTONE));
+            locomotive.start(WEST);
+            h.runAfterDelay(50, () -> {
+                h.assertBlockProperty(color, RoutingRailBlock.POWERED, false);
+                h.assertBlockProperty(load, RoutingRailBlock.POWERED, true);
+                h.succeed();
+            });
+        });
     }
 
     /** In the middle of the train it pushes one cart and pulls the other, whichever way it goes. */
