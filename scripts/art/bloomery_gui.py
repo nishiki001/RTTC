@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The bloomery's screen: textures/gui/bloomery.png and its moving parts in textures/gui/sprites/bloomery/.
 
-An adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
-match BloomeryMenu and BloomeryScreen. Deterministic. Usage: scripts/art/bloomery_gui.py
+A panel of the adobe block's own bricks, softened so that slots and text stay readable. On it an adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
+match BloomeryMenu and BloomeryScreen. Deterministic. Run adobe.py first. Usage: scripts/art/bloomery_gui.py
 """
 import json
 import random
@@ -15,7 +15,9 @@ from adobe_colours import FIRED
 GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
 W, H = 200, 208
 FUEL, ARROW, FLAME = (21, 21, 22, 58), (87, 35, 52, 25), (101, 70, 24, 24)  # x, y, width, height
-GREY, SLOT, WHITE, SHADE, DARK = (198, 198, 198), (139, 139, 139), (255, 255, 255), (85, 85, 85), (55, 55, 55)
+# the panel and its slots: vanilla's greys, but in clay
+PANEL, SLOT, WHITE, SHADE, DARK = (212, 196, 163), (150, 132, 104), (246, 240, 226), (112, 94, 69), (70, 57, 41)
+BLOCK = GUI.parent / "block/adobe_bricks.png"
 CLAY, MORTAR = FIRED[1:5], FIRED[5]
 SOOT = [(30, 26, 24), (38, 33, 30), (46, 40, 36)]
 COAL = [(24, 22, 24), (36, 34, 37), (50, 47, 51), (68, 64, 69), (92, 88, 92)]
@@ -59,7 +61,11 @@ def background(rng):
     d.rounded_rectangle((0, 0, W - 1, H - 1), 3, fill=(0, 0, 0))
     d.rounded_rectangle((1, 1, W - 2, H - 2), 2, fill=WHITE)
     d.rounded_rectangle((3, 3, W - 2, H - 2), 2, fill=SHADE)
-    d.rectangle((3, 3, W - 4, H - 4), fill=GREY)
+    bricks = Image.open(BLOCK).convert("RGB")
+    for y in range(3, H - 3):
+        for x in range(3, W - 3):
+            brick = bricks.getpixel(((x - 4) % 16, (y - 1) % 16))
+            im.putpixel((x, y), (*(round(p + (b - p) * 0.55) for p, b in zip(PANEL, brick)), 255))
     slots = [(62, 40), (24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
     for x, y in slots:
         box(d, x - 1, y - 1, 18, 18, SLOT, DARK, WHITE)
@@ -81,16 +87,20 @@ def background(rng):
             im.putpixel((x0 + x, y0 + y), (*colour, 255))
     d.rectangle((x0 - wall, y0 - wall, x0 + w + wall - 1, y0 + h + wall - 1), outline=CLAY[0])
     d.rectangle((x0 - 1, y0 - 1, x0 + w, y0 + h), outline=CLAY[0])
+    return im
 
-    # the channel: a clay rim around a sooty bed
-    x0, y0, w, h = ARROW
+
+def channel(rng):
+    """Empty: a clay rim around a sooty bed."""
+    _, _, w, h = ARROW
+    im = Image.new("RGBA", (w, h))
     for y in range(h):
         for x in range(w):
             if in_arrow(x, y, 2):
-                im.putpixel((x0 + x, y0 + y), (*shade(SOOT, rng.random()), 255))
+                im.putpixel((x, y), (*shade(SOOT, rng.random()), 255))
             elif in_arrow(x, y):
                 rim = CLAY[0] if not in_arrow(x, y, 1) else shade(CLAY[1:], 0.6 + rng.uniform(-0.3, 0.3))
-                im.putpixel((x0 + x, y0 + y), (*rim, 255))
+                im.putpixel((x, y), (*rim, 255))
     return im
 
 
@@ -172,6 +182,7 @@ hot = (GLOW[2], GLOW[3], GLOW[5])
 save("bloomery", background(random.Random(1)))
 save("sprites/bloomery/fuel", charcoal(random.Random(2), 1))
 save("sprites/bloomery/fuel_lit", charcoal(random.Random(2), 4), 4, 10, FUEL[3], True)
+save("sprites/bloomery/channel", channel(random.Random(4)))
 save("sprites/bloomery/progress", molten(random.Random(3)), 8, 3, ARROW[3])
 save("sprites/bloomery/flame_cold", flame_button(((112, 112, 112), (128, 128, 128), (150, 150, 150)), SLOT, False))
 save("sprites/bloomery/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))

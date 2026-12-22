@@ -18,7 +18,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class BloomeryScreen extends AbstractContainerScreen<BloomeryMenu> {
     private static final ResourceLocation TEXTURE = RTTC.id("textures/gui/bloomery.png");
     private static final ResourceLocation FUEL = RTTC.id("bloomery/fuel"), FUEL_LIT = RTTC.id("bloomery/fuel_lit");
-    private static final ResourceLocation PROGRESS = RTTC.id("bloomery/progress");
+    private static final ResourceLocation CHANNEL = RTTC.id("bloomery/channel"), PROGRESS = RTTC.id("bloomery/progress");
     private static final ResourceLocation FLAME_COLD = RTTC.id("bloomery/flame_cold"), FLAME_READY = RTTC.id("bloomery/flame_ready"),
             FLAME_LIT = RTTC.id("bloomery/flame_lit");
     private static final int FUEL_X = 21, FUEL_Y = 21, FUEL_W = 22, FUEL_H = 58;
@@ -65,7 +65,7 @@ public class BloomeryScreen extends AbstractContainerScreen<BloomeryMenu> {
 
     /** The channel with molten iron in it, {@code progress} from 0 to 1. Also used by the JEI page. */
     public static void drawArrow(GuiGraphics g, int x, int y, float progress) {
-        g.blit(TEXTURE, x, y, ARROW_X, ARROW_Y, ARROW_W, ARROW_H);
+        g.blitSprite(CHANNEL, x, y, ARROW_W, ARROW_H);
         g.blitSprite(PROGRESS, ARROW_W, ARROW_H, 0, 0, x, y, Mth.ceil(progress * ARROW_W), ARROW_H);
     }
 

@@ -247,3 +247,4 @@
     types, not the world's, so shader mods don't break it. Block models only, no block entity renderers.
   - The fire starter is a Gemini sprite (a hand drill) in the browns of vanilla's stick.
   - Only JEI's API is in the build. To see it in a dev run, put JEI's jar in `run/mods`.
+  - The screen's panel is softened adobe brick instead of vanilla's grey (Anton: it should match what the machine is made of).
