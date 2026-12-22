@@ -298,3 +298,6 @@
 - 2026-12-22: The crucible gives 3 bronze for 4 ingots of metal (Anton), so that a later alloy furnace can be better. The bloomery still gives 1 for 1.
 - 2026-12-22: Bloomery and crucible work half as fast (Anton): 30 s an ingot, 20 s a batch of bronze, so that bellows are worth it. A charcoal also burns
   twice as long (30 s), so nothing costs more fuel.
+- 2026-12-23: The bloomery is half as fast again (Anton): 60 s an ingot, 30 s with bellows, so that a second one is worth it. A charcoal burns a
+  minute, still one per ingot; the shared fire makes the crucible use half as much charcoal.
+- 2026-12-23: The hammer is vanilla's shovel handle with a plain block as its head, the plate a flat square (Anton: keep it simple).

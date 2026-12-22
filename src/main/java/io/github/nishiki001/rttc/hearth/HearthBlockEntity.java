@@ -34,7 +34,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     public enum Problem { NONE, ALREADY_LIT, NO_INPUT, NO_FUEL, OUTPUT_FULL }
 
     public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_PROBLEM = 2, DATA_HEAT = 3, DATA_COUNT = 4;
-    public static final int TICKS_PER_CHARCOAL = 600; // 30 s
+    public static final int TICKS_PER_CHARCOAL = 1200; // 1 min
     /** The fuel bar holds this many charcoal. */
     public static final int MAX_CHARCOAL = 16;
     public static final int MAX_FUEL = MAX_CHARCOAL * TICKS_PER_CHARCOAL;
