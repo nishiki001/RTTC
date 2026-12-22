@@ -75,9 +75,9 @@ public final class SteamTests {
         h.setBlock(SHAFT, ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
     }
 
-    /** Its output goes south. */
+    /** With the shaft at its back; its output goes east. */
     private static TripHammerBlockEntity hammer(GameTestHelper h, int ingots) {
-        h.setBlock(HAMMER, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        build(h, HAMMER, Direction.EAST, ModBlocks.TRIP_HAMMER.get());
         TripHammerBlockEntity hammer = h.getBlockEntity(HAMMER);
         hammer.insert(new ItemStack(Items.IRON_INGOT, ingots));
         return hammer;
@@ -137,10 +137,10 @@ public final class SteamTests {
         boiler(h, BoilerBlockEntity.FULL, 1000, 1);
         engine(h);
         TripHammerBlockEntity hammer = hammer(h, 5);
-        h.setBlock(HAMMER.south(), Blocks.CHEST);
-        h.runAfterDelay(120, () -> {
+        h.setBlock(HAMMER.east(), Blocks.CHEST);
+        h.runAfterDelay(80, () -> {
             turning(h, true);
-            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(HAMMER.south()).countItem(ModItems.IRON_PLATE.get()) == 2,
+            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(HAMMER.east()).countItem(ModItems.IRON_PLATE.get()) == 2,
                     "3 ingots should make 2 plates");
             h.assertTrue(hammer.getItem(ProcessorBlockEntity.INPUT).getCount() == 2, "2 ingots are not enough for another");
             h.succeed();
@@ -190,12 +190,16 @@ public final class SteamTests {
     private static final BlockPos CONTROLLER = new BlockPos(4, 2, 1), HATCH = CONTROLLER.south(2);
 
     private static void build(GameTestHelper h, Block controller) {
-        ((MultiblockController) controller).multiblock().forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
+        build(h, CONTROLLER, Direction.NORTH, controller);
+    }
+
+    private static void build(GameTestHelper h, BlockPos at, Direction facing, Block controller) {
+        ((MultiblockController) controller).multiblock().forEach(at, facing, (pos, part) -> {
             if (part.block() != null) {
                 h.setBlock(pos, part.block().get());
             }
         });
-        h.setBlock(CONTROLLER, controller);
+        h.setBlock(at, controller.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
     }
 
     private static <T extends HearthBlockEntity> T hearth(GameTestHelper h, HearthBlock controller, ItemStack... slots) {
@@ -284,7 +288,6 @@ public final class SteamTests {
         build(h, ModBlocks.LARGE_BOILER.get());
         LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
         BlockPos top = CONTROLLER.south().above(2), wall = CONTROLLER.above();
-        h.assertTrue(boiler.isFormed(), "should be complete");
         h.assertTrue(BoilerBlockEntity.at(h.getLevel(), h.absolutePos(CONTROLLER)) == null, "gives steam only at the top");
         IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
         IFluidHandler above = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(top), Direction.UP);
@@ -339,54 +342,85 @@ public final class SteamTests {
         });
     }
 
-    /** Two layers with a chest and bedrock in them, and a chest for what it digs. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void drillDigs(GameTestHelper h) {
-        BlockPos lift = new BlockPos(0, 3, 0), drill = HAMMER.offset(lift);
+    /** A derrick over a hole of dirt and stone, with bedrock 3 below; ores go north. */
+    private static final BlockPos DRILL = HAMMER.above(2), HOLE = DRILL.south(2);
+
+    private static DrillBlockEntity drill(GameTestHelper h) {
+        BlockPos lift = new BlockPos(0, 2, 0);
         h.setBlock(BOILER.offset(lift), ModBlocks.BOILER.get());
         set(h, h.getBlockEntity(BOILER.offset(lift)), "steam", BoilerBlockEntity.FULL);
         h.setBlock(ENGINE.offset(lift), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
         h.setBlock(SHAFT.offset(lift), ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
-        BlockPos.betweenClosed(drill.offset(-1, -3, -1), drill.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.BEDROCK));
-        BlockPos.betweenClosed(drill.offset(-1, -1, -1), drill.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.DIRT));
-        BlockPos kept = drill.offset(1, -1, 1);
+        h.setBlock(HOLE.below(), Blocks.DIRT);
+        h.setBlock(HOLE.below(2), Blocks.STONE);
+        h.setBlock(HOLE.below(3), Blocks.BEDROCK);
+        build(h, DRILL, Direction.NORTH, ModBlocks.DRILL.get());
+        return h.getBlockEntity(DRILL);
+    }
+
+    /** Alone in its batch, or it would take the ores of other tests. */
+    @GameTest(template = EMPTY, batch = "drill", timeoutTicks = 500)
+    public static void drillFindsOres(GameTestHelper h) {
+        DrillBlockEntity drill = drill(h);
+        BlockPos kept = HOLE.offset(2, -1, 1), stone = HOLE.offset(1, -2, 0);
+        h.setBlock(HOLE.offset(-3, -1, 0), Blocks.DIAMOND_ORE);
+        h.setBlock(HOLE.offset(3, -2, 2), Blocks.IRON_ORE);
         h.setBlock(kept, Blocks.BARREL);
-        h.setBlock(drill.offset(0, -2, 0), Blocks.DIAMOND_ORE);
-        h.setBlock(drill.offset(1, -2, 1), Blocks.OBSIDIAN);
-        h.setBlock(drill, ModBlocks.DRILL.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
-        h.setBlock(drill.south(), Blocks.CHEST);
-        h.runAfterDelay(300, () -> {
-            ChestBlockEntity chest = h.getBlockEntity(drill.south());
-            h.assertTrue(chest.countItem(Items.DIRT) == 8 && chest.countItem(Items.DIAMOND) == 1, "should have dug 8 dirt and a diamond, got "
-                    + chest.countItem(Items.DIRT) + " and " + chest.countItem(Items.DIAMOND));
+        h.setBlock(stone, Blocks.STONE);
+        h.setBlock(DRILL.north(), Blocks.CHEST);
+        h.runAfterDelay(400, () -> {
+            ChestBlockEntity chest = h.getBlockEntity(DRILL.north());
+            h.assertTrue(chest.countItem(Items.DIAMOND) == 1 && chest.countItem(Items.RAW_IRON) == 1, "should have taken both ores");
+            h.assertTrue(chest.countItem(Items.DIRT) == 1 && chest.countItem(Items.COBBLESTONE) == 1, "should have dug the hole and nothing else");
             h.assertBlockPresent(Blocks.BARREL, kept);
-            h.assertBlockPresent(Blocks.OBSIDIAN, drill.offset(1, -2, 1));
-            h.assertBlockPresent(Blocks.BEDROCK, drill.offset(1, -2, 0));
-            h.assertBlockPresent(Blocks.AIR, drill.below());
+            h.assertBlockPresent(Blocks.STONE, stone);
+            h.assertBlockPresent(Blocks.BEDROCK, HOLE.below(3));
+            h.assertTrue(status(h, DRILL).equals("message.rttc.drill.done") && drill.demand() == 0 && drill.depth() == 2, "should be finished, got " + status(h, DRILL));
             h.succeed();
         });
     }
 
-    /** Stone keeps it from putting out what it dug: it waits, remembers everything when saved, and drops it when broken. */
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    /** Stone keeps it from putting out what it dug: it waits, remembers everything when saved, and drops it when broken. Without its derrick it stands still. */
+    @GameTest(template = EMPTY, batch = "drillBlocked", timeoutTicks = 300)
     public static void drillWaitsWhenItIsBlocked(GameTestHelper h) {
-        boiler(h, BoilerBlockEntity.FULL, 0, 2);
-        engine(h);
-        BlockPos.betweenClosed(HAMMER.offset(-1, -1, -1), HAMMER.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.DIRT));
-        h.setBlock(HAMMER, ModBlocks.DRILL.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
-        h.setBlock(HAMMER.south(), Blocks.STONE);
-        DrillBlockEntity drill = h.getBlockEntity(HAMMER);
-        h.runAfterDelay(80, () -> {
-            h.assertTrue(status(h, HAMMER).equals("message.rttc.kinetic.blocked") && drill.demand() == 0, "should be blocked, got " + status(h, HAMMER));
-            h.assertTrue(get(h, drill, "next") == 1, "should stop after one block");
+        DrillBlockEntity drill = drill(h);
+        BlockPos top = HOLE.above(3);
+        h.setBlock(HOLE.offset(1, -1, 1), Blocks.COAL_ORE);
+        h.setBlock(DRILL.north(), Blocks.STONE);
+        h.setBlock(top, Blocks.AIR);
+        h.runAfterDelay(110, () -> {
+            h.assertTrue(drill.depth() == 0 && drill.demand() == 0, "should not work without the top of its derrick");
+            h.setBlock(top, Blocks.IRON_BLOCK);
+        });
+        h.runAfterDelay(230, () -> {
+            h.assertTrue(status(h, DRILL).equals("message.rttc.kinetic.blocked") && drill.demand() == 0, "should be blocked, got " + status(h, DRILL));
+            h.assertTrue(drill.depth() == 1, "should stop after one block");
             CompoundTag saved = drill.saveWithoutMetadata(h.getLevel().registryAccess());
+            h.assertTrue(saved.getLongArray("ores").length == 1, "should have seen the ore");
             DrillBlockEntity loaded = new DrillBlockEntity(drill.getBlockPos(), drill.getBlockState());
             loaded.loadWithComponents(saved, h.getLevel().registryAccess());
             h.assertTrue(loaded.saveWithoutMetadata(h.getLevel().registryAccess()).equals(saved), "should remember what it dug");
-            h.destroyBlock(HAMMER);
-            h.assertItemEntityPresent(Items.DIRT, HAMMER, 2);
+            h.destroyBlock(DRILL);
+            h.assertItemEntityPresent(Items.DIRT, DRILL, 2);
+            h.succeed();
+        });
+    }
+
+    /** Without its frame it asks for nothing, and tells the player what is missing. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void hammerNeedsItsFrame(GameTestHelper h) {
+        boiler(h, BoilerBlockEntity.FULL, 0, 2);
+        engine(h);
+        TripHammerBlockEntity hammer = hammer(h, 3);
+        h.setBlock(HAMMER.above(2), Blocks.AIR);
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(hammer.demand() == 0 && hammer.getItem(ProcessorBlockEntity.INPUT).getCount() == 3, "should do nothing");
             h.destroyBlock(BOILER);
             h.assertItemEntityPresent(Items.COAL, BOILER, 2);
+            h.setBlock(HAMMER.above(2), Blocks.IRON_BLOCK);
+        });
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(hammer.demand() == TripHammerBlockEntity.POWER, "should be ready now");
             h.succeed();
         });
     }
@@ -403,7 +437,7 @@ public final class SteamTests {
         Block shaft = ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get();
         h.setBlock(wheel.east(), shaft.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         BlockPos at = wheel.east(2);
-        h.setBlock(at, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        build(h, at, Direction.EAST, ModBlocks.TRIP_HAMMER.get());
         TripHammerBlockEntity hammer = h.getBlockEntity(at);
         hammer.insert(new ItemStack(Items.IRON_INGOT, 3));
         h.runAfterDelay(90, () -> {

@@ -24,10 +24,6 @@ public class LargeBoilerBlockEntity extends BoilerBlockEntity implements Hatched
         return this.watch.whileRunning(this.level, this.worldPosition, getBlockState().getValue(LargeBoilerBlock.FACING)) == MultiblockPattern.Status.FORMED;
     }
 
-    boolean isFormed() {
-        return this.watch.now(this.level, this.worldPosition, getBlockState().getValue(LargeBoilerBlock.FACING)) == MultiblockPattern.Status.FORMED;
-    }
-
     @Override
     protected BlockPos outlet() {
         return LargeBoilerBlock.steamHatch(getBlockState(), this.worldPosition).above();

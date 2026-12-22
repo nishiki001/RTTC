@@ -63,12 +63,12 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("bronze", "crucible", ModItems.BRONZE_INGOT, has(ModTags.BRONZE_INGOTS), "Better Together", "Melt 3 copper and 1 tin into bronze"),
                 task("boiler", "bronze", ModBlocks.BOILER, placed(ModBlocks.BOILER.get()), "Under Pressure", "Set up a boiler"),
                 goal("steam_engine", "boiler", ModBlocks.STEAM_ENGINE, placed(ModBlocks.STEAM_ENGINE.get()), "Full Steam Ahead", "Set up a steam engine next to a boiler"),
-                task("trip_hammer", "steam_engine", ModBlocks.TRIP_HAMMER, placed(ModBlocks.TRIP_HAMMER.get()), "Stop! Hammer Time", "Set up a trip hammer, which makes 2 plates from 3 ingots"),
+                task("trip_hammer", "steam_engine", ModBlocks.TRIP_HAMMER, MultiblockTrigger.finished(ModBlocks.TRIP_HAMMER.get()), "Stop! Hammer Time", "Build a whole trip hammer and look how it is doing. It makes 2 plates from 3 ingots"),
                 task("large_boiler", "steam_engine", ModBlocks.LARGE_BOILER, MultiblockTrigger.finished(ModBlocks.LARGE_BOILER.get()), "Room for Eight", "Build a whole large boiler and look how it is doing"),
                 task("steam_bloomery", "boiler", ModBlocks.STEAM_BLOOMERY, MultiblockTrigger.finished(ModBlocks.STEAM_BLOOMERY.get()), "Blowing Off Steam", "Build a whole steam bloomery and look inside"),
                 task("steam_crucible", "boiler", ModBlocks.STEAM_CRUCIBLE, MultiblockTrigger.finished(ModBlocks.STEAM_CRUCIBLE.get()), "Nothing Wasted", "Build a whole steam crucible, which makes 3 bronze instead of 2"),
                 task("pump", "steam_engine", ModBlocks.PUMP, placed(ModBlocks.PUMP.get()), "Never Carry a Bucket", "Set up a pump to fill the boiler"),
-                goal("drill", "steam_engine", ModBlocks.DRILL, placed(ModBlocks.DRILL.get()), "Boring Work", "Let a steam drill dig for you"),
+                goal("drill", "steam_engine", ModBlocks.DRILL, MultiblockTrigger.finished(ModBlocks.DRILL.get()), "Boring Work", "Build a whole steam drill, which finds all the ores around it"),
                 task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator to pull things out of a chest or tank"),
                 task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));
     }

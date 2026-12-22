@@ -97,12 +97,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.golden_pipe", "Carries items 5 blocks a second.");
         add("jei.rttc.diamond_pipe", "Sorts. Right-click it: what you put in the row of a colour goes to the side of that colour and nowhere else. Everything else goes to the sides whose rows are empty.");
         add("jei.rttc.mechanical_actuator", "Pulls items and fluids out of what its mouth touches and pushes them out at the other end. Needs a shaft. Sneak and right-click with an empty hand to choose the force: twice the power moves twice as much. A redstone signal stops it.");
+        add("jei.rttc.drill", "Drills a hole down to bedrock and takes out every ore up to 7 blocks to each side of it. The ground stays as it is. Needs a shaft with 1000 Nm from a steam engine and, at its front, a chest or pipe for the ores.");
+        add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates come out at its front. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.no_water", "It must stand on a water source");
         add("message.rttc.pump.no_room", "Nothing next to it has room for water");
-        add("message.rttc.drill.depth", "%s blocks deep");
-        add("message.rttc.drill.done", "Finished, %s blocks deep");
+        add("message.rttc.drill.depth", "%s blocks deep, %s ores so far");
+        add("message.rttc.drill.done", "Finished at %s blocks deep, with %s ores. Take it down and build it somewhere else");
         add("gui.rttc.hearth.steam", "Steam blows into the charcoal");
         add("gui.rttc.hearth.steam_ready", "Steam is ready");
         add("gui.rttc.hearth.no_steam", "No steam. It comes in through the fluid hatch at the back");

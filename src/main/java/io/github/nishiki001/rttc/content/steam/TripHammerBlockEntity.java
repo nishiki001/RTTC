@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.steam;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
@@ -11,12 +13,18 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class TripHammerBlockEntity extends ProcessorBlockEntity<HammeringRecipe> {
     public static final int POWER = 800;
-    public static final int TICKS = 240; // 3 s at 4 rad/s
+    public static final int TICKS = 160; // 2 s at 4 rad/s
 
     private final Spin cam = new Spin(18);
+    private final MultiblockWatch watch = new MultiblockWatch(TripHammerBlock.PATTERN);
 
     public TripHammerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TRIP_HAMMER.get(), pos, state, ModRecipes.HAMMERING.get(), POWER, TICKS, SteamEngineBlockEntity.SPEED, SoundEvents.ANVIL_PLACE);
+    }
+
+    @Override
+    protected boolean isWhole() {
+        return this.watch.whileRunning(this.level, this.worldPosition, getBlockState().getValue(TripHammerBlock.FACING)) == MultiblockPattern.Status.FORMED;
     }
 
     void clientTick() {

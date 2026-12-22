@@ -39,7 +39,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     private int progress;
     private int ejectIn;
     private long lastTick;
-    private boolean tooSlow;
+    private boolean tooSlow, whole;
     /** The result of the item being worked on; empty if there is no recipe, null if it must be looked up. */
     @Nullable
     private ItemStack result;
@@ -64,10 +64,15 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         this.sound = sound;
     }
 
-    /** Always, because it always turns; unless it is too slow to work at all. */
+    /** For multiblocks: whether nothing is missing. Asked every tick. */
+    protected boolean isWhole() {
+        return true;
+    }
+
+    /** Always, because it always turns; unless it can't work at all. */
     @Override
     public int demand() {
-        return !this.tooSlow && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
+        return !this.tooSlow && this.whole && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
     }
 
     @Nullable
@@ -85,12 +90,13 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
             this.ejectIn = Ejector.INTERVAL;
             eject((ServerLevel) this.level);
         }
+        this.whole = isWhole();
         if (this.minSpeed > 1) {
             KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
             int speed = network == null ? 0 : network.sourceSpeed();
             this.tooSlow = speed > 0 && speed < this.minSpeed;
         }
-        if (this.tooSlow || this.items.get(INPUT).isEmpty() || result().isEmpty() || this.items.get(INPUT).getCount() < this.needed || !hasRoom()) {
+        if (this.tooSlow || !this.whole || this.items.get(INPUT).isEmpty() || result().isEmpty() || this.items.get(INPUT).getCount() < this.needed || !hasRoom()) {
             return;
         }
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);

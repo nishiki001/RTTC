@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.multiblock;
 
+import io.github.nishiki001.rttc.registry.ModTriggers;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,12 +11,25 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 
 /** Shows a player what an unfinished multiblock needs. The same for every machine. */
 public final class MultiblockFeedback {
     private MultiblockFeedback() {}
+
+    /** For a controller that was clicked: whether it is complete. If not, shows what is missing; if it is, that counts for the advancement. */
+    public static <B extends Block & MultiblockController> boolean check(ServerLevel level, Player player, B controller, BlockPos pos, Direction facing) {
+        if (controller.multiblock().status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
+            show(level, player, controller.multiblock(), pos, facing);
+            return false;
+        }
+        if (player instanceof ServerPlayer builder) {
+            ModTriggers.MULTIBLOCK.get().trigger(builder, controller);
+        }
+        return true;
+    }
 
     public static void show(ServerLevel level, Player player, MultiblockPattern pattern, BlockPos controller, Direction facing) {
         List<MultiblockPattern.Problem> problems = pattern.problems(level, controller, facing);

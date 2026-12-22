@@ -18,6 +18,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 /** The moving part of a machine, on top of its ordinary block model. */
@@ -73,7 +74,7 @@ public abstract class SteamRenderers<T extends BlockEntity> implements BlockEnti
     }
 
     static final class TripHammer extends SteamRenderers<TripHammerBlockEntity> {
-        private static final float STROKE = 2.9F / 16F;
+        private static final float STROKE = 10 / 16F;
 
         TripHammer(BlockEntityRendererProvider.Context context) {
             super(HAMMER_HEAD);
@@ -82,6 +83,12 @@ public abstract class SteamRenderers<T extends BlockEntity> implements BlockEnti
         @Override
         protected void move(TripHammerBlockEntity hammer, float partialTick, PoseStack pose) {
             pose.translate(0, STROKE * hammer.lift(partialTick), 0);
+        }
+
+        /** It moves in the block above. */
+        @Override
+        public AABB getRenderBoundingBox(TripHammerBlockEntity hammer) {
+            return new AABB(hammer.getBlockPos()).expandTowards(0, 2, 0);
         }
     }
 

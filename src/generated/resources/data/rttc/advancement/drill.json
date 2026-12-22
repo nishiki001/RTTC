@@ -3,14 +3,9 @@
   "criteria": {
     "done": {
       "conditions": {
-        "location": [
-          {
-            "block": "rttc:drill",
-            "condition": "minecraft:block_state_property"
-          }
-        ]
+        "controller": "rttc:drill"
       },
-      "trigger": "minecraft:placed_block"
+      "trigger": "rttc:multiblock_finished"
     }
   },
   "display": {

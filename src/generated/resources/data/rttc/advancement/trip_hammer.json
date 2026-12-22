@@ -3,14 +3,9 @@
   "criteria": {
     "done": {
       "conditions": {
-        "location": [
-          {
-            "block": "rttc:trip_hammer",
-            "condition": "minecraft:block_state_property"
-          }
-        ]
+        "controller": "rttc:trip_hammer"
       },
-      "trigger": "minecraft:placed_block"
+      "trigger": "rttc:multiblock_finished"
     }
   },
   "display": {

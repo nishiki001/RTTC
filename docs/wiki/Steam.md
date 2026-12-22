@@ -46,7 +46,20 @@ Don't connect an engine to water wheels or windmills: they turn at different spe
 ## Trip Hammer
 
 Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes
-3 seconds. Ingots go in at the top, by hand or by hopper, and plates come out at the front.
+2 seconds.
+
+You need **7 Bronze Casings, 1 Block of Iron and 1 Trip Hammer block** ([recipes](Recipes.md#shafts-and-machines)). It is a frame one block thick. `C` is Bronze
+Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for the hammer. Seen from the front:
+
+| |
+|---|
+| `C I C` |
+| `C . C` |
+| `C T C` |
+
+- The shaft goes in at the **back** of the Trip Hammer block, or from below.
+- Ingots go into that block, by hand, hopper or [pipe](Pipes.md), or thrown on top. Plates come out at its front.
+- Right-click it with an empty hand: it shows what is missing, or how it is doing.
 
 ## Steam Bloomery
 
@@ -94,7 +107,22 @@ isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 
 ## Steam Drill
 
-Digs a hole **3 x 3 blocks wide straight down**, to the bottom of the world, like an iron pickaxe would. What it digs comes out at the front, so put a
-chest there. If the chest is full, it waits. It needs 1000 Nm at the speed of a steam engine. A layer of stone takes 9 seconds.
+Finds ores for you. It drills a hole down to bedrock and takes out **every ore up to 7 blocks to each side** of it, so a square of 15 x 15 blocks. The
+ground around the ores stays as it is. When it is done, take it down and build it somewhere else.
 
-It leaves chests and other blocks with something in them alone, also what an iron pickaxe gets nothing from, like obsidian, and goes through water and lava without stopping them: they can flow into the hole.
+You need **12 Bronze Casings, 12 Iron Bars, 1 Block of Iron and 1 Steam Drill block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `B` Iron
+Bars, `I` the Block of Iron, `D` the Steam Drill block, which stands in front of the tower. `.` stays empty; a blank doesn't matter. From above:
+
+| Bottom | 2nd and 3rd layer | Top |
+|---|---|---|
+| `C C C` | `B   B` | `B C B` |
+| `C . C` | `  .  ` | `C I C` |
+| `C C C` | `B   B` | `B C B` |
+| `  D  ` | | |
+
+- It needs a shaft with **1000 Nm** from a steam engine at the side or top of the Steam Drill block.
+- What it digs comes out at the **front**: put a chest or a [pipe](Pipes.md) there. If there is no room, it waits.
+- It drills a block in 4 seconds and takes 3 seconds for each ore. Caves go faster.
+- Right-click it with an empty hand to see how deep it is and how many ores it has found.
+
+It digs like an iron pickaxe, so it leaves obsidian alone, and also everything with something in it, like chests.

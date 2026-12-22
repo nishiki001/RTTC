@@ -5,10 +5,8 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.registry.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -48,14 +46,8 @@ public class LargeBoilerBlock extends BoilerBlock implements MultiblockControlle
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof LargeBoilerBlockEntity boiler) {
-            if (!boiler.isFormed()) {
-                MultiblockFeedback.show(server, player, PATTERN, pos, state.getValue(FACING));
-                return InteractionResult.CONSUME;
-            }
-            if (player instanceof ServerPlayer builder) {
-                ModTriggers.MULTIBLOCK.get().trigger(builder, this);
-            }
+        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && !MultiblockFeedback.check(server, player, this, pos, state.getValue(FACING))) {
+            return InteractionResult.CONSUME;
         }
         return super.useWithoutItem(state, level, pos, player, hit);
     }

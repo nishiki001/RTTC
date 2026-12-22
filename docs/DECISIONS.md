@@ -346,3 +346,7 @@
 - 2026-12-23: No extractor pipes any more (Anton). The mechanical actuator pulls items and fluids and needs a shaft; the player sets the force in steps of two,
   because taking "whatever power is left" would make two of them fight over it. Pipe materials stand for functions: stone slow, bronze plain, gold fast, iron
   one way, diamond sorts. A sorted item never goes elsewhere, even if its goal is full. Old worlds get plain pipes for extractors through registry aliases.
+- 2026-12-23: The steam drill is a multiblock (derrick of iron bars) that takes every ore 7 blocks around a hole, instead of digging a 3x3 shaft that gave mostly
+  cobblestone. It scans one layer (225 blocks) each time it gets a block deeper, never in between. Its bottom is the first block that can't be broken.
+- 2026-12-23: The trip hammer is a multiblock (frame of bronze casing, one block thick) with a big visible head; 2 s instead of 3 s because it costs more.
+  Machines without a screen use `MultiblockFeedback.check` when clicked.

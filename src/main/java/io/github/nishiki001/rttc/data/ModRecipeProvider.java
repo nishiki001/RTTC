@@ -187,7 +187,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TRIP_HAMMER.get())
-                .pattern("PSP").pattern("PHP").pattern("III")
+                .pattern(" S ").pattern("PHP").pattern("III")
                 .define('P', ModTags.BRONZE_PLATES).define('H', ModTags.HAMMERS).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);

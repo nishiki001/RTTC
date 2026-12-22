@@ -124,7 +124,7 @@ The [vat](Leather.md) makes leather from rotten flesh.
 
 | | | |
 |---|---|---|
-| Bronze Plate | Bronze Shaft | Bronze Plate |
+| | Bronze Shaft | |
 | Bronze Plate | Iron Hammer | Bronze Plate |
 | Iron Plate | Iron Plate | Iron Plate |
 

@@ -51,6 +51,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), Component.translatable("jei.rttc.fluid_pipe"));
         ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), Component.translatable("jei.rttc." + pipe.getId().getPath())));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.DRILL.get()), Component.translatable("jei.rttc.drill"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), Component.translatable("jei.rttc.trip_hammer"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));

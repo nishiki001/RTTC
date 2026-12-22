@@ -341,28 +341,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void tripHammer() {
         BlockModelBuilder frame = hammerFrame("trip_hammer");
         horizontalBlock(ModBlocks.TRIP_HAMMER.get(), state -> frame);
-        hammerHead(models().withExistingParent("trip_hammer_head", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")), 0);
-        hammerHead(hammerFrame("trip_hammer_item"), 3);
+        BlockModelBuilder head = models().withExistingParent("trip_hammer_head", mcLoc("block/block")).texture("particle", "#iron").texture("iron", mcLoc("block/iron_block"));
+        box(head, "#iron", 2, 12, 2, 14, 22, 14);
+        box(head, "#iron", 6, 22, 6, 10, 32, 10);
+        BlockModelBuilder item = hammerFrame("trip_hammer_item").texture("iron", mcLoc("block/iron_block"));
+        box(item, "#iron", 4, 13, 4, 12, 18, 12);
     }
 
+    /** The anvil on its base. */
     private BlockModelBuilder hammerFrame(String name) {
         BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#casing").texture("casing", modLoc("block/bronze_casing"))
                 .texture("anvil", mcLoc("block/anvil"));
-        box(model, "#casing", 0, 0, 0, 16, 3, 16);
-        box(model, "#anvil", 4, 3, 4, 12, 6, 12);
-        box(model, "#casing", 0, 3, 3, 3, 12, 13);
-        box(model, "#casing", 13, 3, 3, 16, 12, 13);
-        box(model, "#casing", 0, 12, 0, 16, 16, 16);
+        box(model, "#casing", 0, 0, 0, 16, 5, 16);
+        box(model, "#anvil", 4, 5, 4, 12, 8, 12);
+        box(model, "#anvil", 2, 8, 2, 14, 12, 14);
         return model;
     }
 
-    private static void hammerHead(BlockModelBuilder model, int lift) {
-        model.texture("iron", ResourceLocation.withDefaultNamespace("block/iron_block"));
-        box(model, "#iron", 4.5F, 6 + lift, 4.5F, 11.5F, 9 + lift, 11.5F);
-        box(model, "#iron", 7, 9 + lift, 7, 9, 12 + lift, 9);
-    }
-
-    /** An arm to each side that is connected, and a pane on the others. All faces can also be seen from inside, through the glass. */
     private void pipe(Block block, String name) {
         ResourceLocation texture = modLoc("block/" + name);
         BlockModelBuilder end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);

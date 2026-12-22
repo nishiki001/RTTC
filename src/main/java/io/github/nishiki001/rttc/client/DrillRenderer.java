@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -17,25 +18,24 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** The rods in the hole and the bit at its end. */
+/** The rods in the derrick and in the hole, and the bit at their end. */
 public final class DrillRenderer implements BlockEntityRenderer<DrillBlockEntity> {
     static final ModelResourceLocation ROD = ModelResourceLocation.standalone(RTTC.id("block/bronze_shaft"));
     static final ModelResourceLocation BIT = ModelResourceLocation.standalone(RTTC.id("block/drill_bit"));
-    private static final float BIT_WIDTH = 2.9F;
+    /** The derrick's open layers. */
+    private static final int ABOVE = 2;
 
     public DrillRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
     public void render(DrillBlockEntity drill, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        for (int layer = 1; layer <= drill.depth(); layer++) {
+        BlockPos hole = DrillBlock.hole(drill.getBlockState(), BlockPos.ZERO);
+        for (int layer = -ABOVE; layer <= drill.depth(); layer++) {
             boolean bit = layer == drill.depth();
-            BlockPos pos = drill.getBlockPos().below(layer);
+            BlockPos pos = drill.getBlockPos().offset(hole).below(layer);
             pose.pushPose();
-            pose.translate(0.5, -layer, 0.5);
+            pose.translate(hole.getX() + 0.5, -layer, hole.getZ() + 0.5);
             pose.mulPose(Axis.YP.rotationDegrees(drill.angle(partialTick)));
-            if (bit) {
-                pose.scale(BIT_WIDTH, 1, BIT_WIDTH);
-            }
             pose.translate(-0.5, 0, -0.5);
             Minecraft minecraft = Minecraft.getInstance();
             minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null,
@@ -59,6 +59,6 @@ public final class DrillRenderer implements BlockEntityRenderer<DrillBlockEntity
 
     @Override
     public AABB getRenderBoundingBox(DrillBlockEntity drill) {
-        return new AABB(drill.getBlockPos()).inflate(1, 0, 1).expandTowards(0, -drill.depth(), 0);
+        return new AABB(drill.getBlockPos().offset(DrillBlock.hole(drill.getBlockState(), BlockPos.ZERO))).expandTowards(0, -drill.depth(), 0).expandTowards(0, ABOVE, 0);
     }
 }

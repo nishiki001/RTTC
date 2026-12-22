@@ -39,8 +39,8 @@ Anton's feedback, first:
 4. [x] Steam Bloomery and Steam Crucible are *upgrades*: their base layer is **bronze-encased adobe bricks**, a new block, with their own controllers.
 5. [x] Pipes: no extractor pipe; a **mechanical actuator** driven by a shaft pulls things out, and more power means more. Pipe materials each have a function, as in
    BuildCraft. Gates that work by themselves come with electricity.
-6. [ ] Drill: Anton doesn't see how it works or what it is for. Make it useful and explain itself.
-7. [ ] Trip hammer as a multiblock: Anton isn't sure but leans to it. Bronze's colour stays as it is.
+6. [x] Drill: Anton doesn't see how it works or what it is for. Make it useful and explain itself.
+7. [x] Trip hammer as a multiblock: Anton isn't sure but leans to it. Bronze's colour stays as it is.
 Then new content, planned with Gemini; when a list is finished, make the next one.
 
 ## Milestones
