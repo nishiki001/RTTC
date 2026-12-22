@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""The iron plate and the hammer, in the colours of vanilla's Programmer Art tools. Usage: scripts/art/iron.py"""
+"""The plates and the hammer, in the colours of vanilla's Programmer Art tools. Usage: scripts/art/iron.py"""
 from pathlib import Path
 
 from PIL import Image
+
+from ramps import BRONZE, COPPER, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/item"
 EDGE, WHITE, LIGHT, MIDDLE = (68, 68, 68), (255, 255, 255), (216, 216, 216), (193, 193, 193)  # the iron shovel's head
@@ -39,18 +41,26 @@ def hammer():
     return im
 
 
-def plate(size=12):
+IRON_PLATE = [EDGE, WHITE, (236, 236, 236), LIGHT, (204, 204, 204), MIDDLE, (168, 168, 168)]
+
+
+def metal(ramp):
+    return [shade(ramp, level) for level in (0.08, 0.98, 0.9, 0.82, 0.74, 0.66, 0.56)]
+
+
+def plate(colours, size=12):
     """A flat square, lit from the top left."""
     im = Image.new("RGBA", (16, 16))
-    ramp = [WHITE, (236, 236, 236), LIGHT, (204, 204, 204), MIDDLE, (168, 168, 168)]
+    dark, *ramp = colours
     margin = (16 - size) // 2
     for y in range(size):
         for x in range(size):
             edge = x in (0, size - 1) or y in (0, size - 1)
-            colour = EDGE if edge else ramp[min(5, (x + y - 2) * 6 // (2 * size - 5))]
+            colour = dark if edge else ramp[min(5, (x + y - 2) * 6 // (2 * size - 5))]
             im.putpixel((x + margin, y + margin), (*colour, 255))
     return im
 
 
 hammer().save(OUT / "hammer.png")
-plate().save(OUT / "iron_plate.png")
+for name, colours in (("iron", IRON_PLATE), ("copper", metal(COPPER)), ("bronze", metal(BRONZE))):
+    plate(colours).save(OUT / f"{name}_plate.png")

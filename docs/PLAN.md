@@ -9,7 +9,7 @@
 First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace is good.
 1. [x] Iron hammer texture from a vanilla tool with a plain rectangular head; iron plate flat, a simple square with a gradient.
 2. [x] Bloomery half as fast again: 60 s an ingot, 30 s with bellows, so that two bloomeries are worth it. The crucible stays at 20 s.
-3. [ ] Metal chests from plates, with more room than a wooden chest (own textures and code, not Iron Chests').
+3. [x] Metal chests from plates, with more room than a wooden chest (own textures and code, not Iron Chests').
 4. [ ] Rice: planted in shallow water, two blocks tall, harvest the top; rice bread and rice balls. Flax: seeds, gives string.
 5. [ ] Leather: log in the millstone -> tanning agent. **Agitated vat**, a wooden tub with a propeller at the bottom, turned by water wheels: up to 4
    buckets of water, 1 tanning agent a bucket, rotten flesh; sneak-right-click seals it with a lid; leather after about 10 minutes. Stops turning =

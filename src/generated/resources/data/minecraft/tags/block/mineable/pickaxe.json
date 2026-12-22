@@ -9,6 +9,9 @@
     "rttc:iron_gearbox",
     "rttc:iron_clutch",
     "rttc:millstone",
+    "rttc:copper_chest",
+    "rttc:iron_chest",
+    "rttc:bronze_chest",
     "#c:ores/tin"
   ]
 }

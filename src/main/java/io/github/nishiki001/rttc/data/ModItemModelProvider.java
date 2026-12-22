@@ -26,6 +26,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
         basicItem(ModItems.IRON_PLATE.get());
+        basicItem(ModItems.COPPER_PLATE.get());
+        basicItem(ModItems.BRONZE_PLATE.get());
+        for (var chest : ModItems.METAL_CHESTS) {
+            withExistingParent(chest.getId().getPath(), mcLoc("item/chest")).texture("particle", modLoc("block/" + chest.getId().getPath()));
+        }
         basicItem(ModItems.RAW_TIN.get());
         basicItem(ModItems.TIN_INGOT.get());
         basicItem(ModItems.BRONZE_INGOT.get());

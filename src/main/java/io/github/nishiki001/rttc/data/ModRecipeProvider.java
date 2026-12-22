@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
+import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -156,10 +157,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON).define('S', Items.STICK)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
                 .save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.IRON_PLATE.get())
-                .requires(ModTags.HAMMERS).requires(Ingredient.of(Tags.Items.INGOTS_IRON), 2)
-                .unlockedBy("has_hammer", has(ModTags.HAMMERS))
-                .save(output);
+        plate(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
+        plate(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
+        plate(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
+        metalChest(output, ChestMetal.COPPER, ModTags.COPPER_PLATES, Ingredient.of(Tags.Items.CHESTS_WOODEN));
+        metalChest(output, ChestMetal.IRON, ModTags.IRON_PLATES, Ingredient.of(ModBlocks.METAL_CHESTS.get(ChestMetal.COPPER)));
+        metalChest(output, ChestMetal.BRONZE, ModTags.BRONZE_PLATES, Ingredient.of(ModBlocks.METAL_CHESTS.get(ChestMetal.IRON)));
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.HOPPER) // replaces vanilla's
                 .pattern("P P").pattern("PCP").pattern(" P ")
                 .define('P', ModTags.IRON_PLATES).define('C', Tags.Items.CHESTS_WOODEN)
@@ -183,6 +186,22 @@ public class ModRecipeProvider extends RecipeProvider {
         sawing(output, ItemTags.WARPED_STEMS, Items.WARPED_PLANKS, 6);
         sawing(output, ItemTags.BAMBOO_BLOCKS, Items.BAMBOO_PLANKS, 3);
         milling(output);
+    }
+
+    private static void plate(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, plate)
+                .requires(ModTags.HAMMERS).requires(Ingredient.of(ingots), 2)
+                .unlockedBy("has_hammer", has(ModTags.HAMMERS))
+                .save(output);
+    }
+
+    /** Four plates around the next smaller chest. */
+    private static void metalChest(RecipeOutput output, ChestMetal metal, TagKey<Item> plates, Ingredient smaller) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.METAL_CHESTS.get(metal).get())
+                .pattern(" P ").pattern("PCP").pattern(" P ")
+                .define('P', plates).define('C', smaller)
+                .unlockedBy("has_plate", has(plates))
+                .save(output);
     }
 
     /** By hand it is 4 planks, or 2 for bamboo. */

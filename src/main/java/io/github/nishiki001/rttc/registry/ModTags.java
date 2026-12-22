@@ -23,6 +23,9 @@ public final class ModTags {
     public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, RTTC.id("hammers"));
     public static final TagKey<Item> IRON_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/iron"));
 
+    public static final TagKey<Item> COPPER_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/copper"));
+    public static final TagKey<Item> BRONZE_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/bronze"));
+
     public static final TagKey<Block> TIN_ORES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "ores/tin"));
     public static final TagKey<Item> TIN_ORE_ITEMS = TagKey.create(Registries.ITEM, TIN_ORES.location());
     public static final TagKey<Item> RAW_TIN = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/tin"));

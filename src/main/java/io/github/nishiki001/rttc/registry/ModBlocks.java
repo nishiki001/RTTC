@@ -9,6 +9,8 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
+import io.github.nishiki001.rttc.content.storage.ChestMetal;
+import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
@@ -72,6 +74,17 @@ public final class ModBlocks {
             () -> new BellowsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = ModRegistries.BLOCKS.register("millstone",
             () -> new MillstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5F, 6.0F).pushReaction(PushReaction.BLOCK)));
+
+    public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
+
+    private static Map<ChestMetal, DeferredBlock<MetalChestBlock>> metalChests() {
+        Map<ChestMetal, DeferredBlock<MetalChestBlock>> chests = new EnumMap<>(ChestMetal.class);
+        for (ChestMetal metal : ChestMetal.values()) {
+            chests.put(metal, ModRegistries.BLOCKS.register(metal.id(), () -> new MetalChestBlock(metal,
+                    BlockBehaviour.Properties.of().mapColor(metal.color).strength(3.0F, 6.0F).sound(SoundType.METAL))));
+        }
+        return chests;
+    }
 
     private static <B extends Block> Map<KineticMaterial, DeferredBlock<B>> perMaterial(String part, Function<KineticMaterial, B> block) {
         Map<KineticMaterial, DeferredBlock<B>> blocks = new EnumMap<>(KineticMaterial.class);

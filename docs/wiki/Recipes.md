@@ -100,7 +100,7 @@ What the millstone grinds is listed under [Water Power](Water-Power.md#millstone
 | Iron Ingot | Stick | Iron Ingot |
 | | Stick | |
 
-The hammer makes 1 **Iron Plate** from 2 Iron Ingots, anywhere in the crafting grid. It stays in the grid and lasts 128 plates.
+The hammer makes 1 **Plate** from 2 ingots of iron, copper or bronze, anywhere in the crafting grid. It stays in the grid and lasts 128 plates.
 
 **Bellows**
 
@@ -123,6 +123,18 @@ The hammer makes 1 **Iron Plate** from 2 Iron Ingots, anywhere in the crafting g
 |---|---|
 | 1 Crucible | 8 Adobe Bricks blocks around an Iron Plate |
 | 3 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
+
+## Metal chests
+
+Each one is made from the chest before it. Empty that one first. They never join into double chests, so you can put them side by side.
+
+| Makes | From | Slots |
+|---|---|---|
+| 1 Copper Chest | 4 Copper Plates around any wooden chest | 45 |
+| 1 Iron Chest | 4 Iron Plates around a Copper Chest | 63 |
+| 1 Bronze Chest | 4 Bronze Plates around an Iron Chest | 84 |
+
+A wooden chest has 27 slots, a double one 54. Hoppers and comparators work with them.
 
 ## Changed vanilla recipes
 

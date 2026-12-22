@@ -41,6 +41,8 @@ public final class ModItems {
 
     /** 2 ingots by hand; steam and electricity will do better. */
     public static final DeferredItem<Item> IRON_PLATE = ModRegistries.ITEMS.registerSimpleItem("iron_plate");
+    public static final DeferredItem<Item> COPPER_PLATE = ModRegistries.ITEMS.registerSimpleItem("copper_plate");
+    public static final DeferredItem<Item> BRONZE_PLATE = ModRegistries.ITEMS.registerSimpleItem("bronze_plate");
     public static final DeferredItem<HammerItem> HAMMER = ModRegistries.ITEMS.registerItem("hammer", HammerItem::new);
 
     public static final DeferredItem<BlockItem> AIR_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AIR_HATCH);
@@ -57,6 +59,9 @@ public final class ModItems {
     public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");
     /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */
     public static final List<DeferredItem<BlockItem>> KINETIC = kinetic();
+
+    public static final List<DeferredItem<BlockItem>> METAL_CHESTS =
+            ModBlocks.METAL_CHESTS.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     private static List<DeferredItem<BlockItem>> kinetic() {
         List<DeferredItem<BlockItem>> items = new ArrayList<>();

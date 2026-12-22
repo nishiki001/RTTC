@@ -301,3 +301,5 @@
 - 2026-12-23: The bloomery is half as fast again (Anton): 60 s an ingot, 30 s with bellows, so that a second one is worth it. A charcoal burns a
   minute, still one per ingot; the shared fire makes the crucible use half as much charcoal.
 - 2026-12-23: The hammer is vanilla's shovel handle with a plain block as its head, the plate a flat square (Anton: keep it simple).
+- 2026-12-23: Metal chests (Anton): copper 45, iron 63, bronze 84 slots, 4 plates around the chest before. Our own code and textures; the idea is Iron
+  Chests'. They use vanilla's chest model, lid and renderer, and stay single. At most 7 rows, or the screen is higher than the smallest window.

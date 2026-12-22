@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -57,6 +58,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.flour", "Flour");
         add("item.rttc.hammer", "Iron Hammer");
         add("item.rttc.iron_plate", "Iron Plate");
+        add("item.rttc.copper_plate", "Copper Plate");
+        add("item.rttc.bronze_plate", "Bronze Plate");
+        for (ChestMetal metal : ChestMetal.values()) {
+            add("block.rttc." + metal.id(), metal.englishName + " Chest");
+        }
         add("block.rttc.tin_ore", "Tin Ore");
         add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
         add("item.rttc.raw_tin", "Raw Tin");

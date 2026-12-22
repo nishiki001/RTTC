@@ -34,6 +34,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CRUCIBLE.get());
                         out.accept(ModItems.CRUCIBLE_LINING.get());
                         out.accept(ModItems.BRONZE_INGOT.get());
+                        out.accept(ModItems.COPPER_PLATE.get());
+                        out.accept(ModItems.BRONZE_PLATE.get());
+                        ModItems.METAL_CHESTS.forEach(out::accept);
                     })
                     .build());
 

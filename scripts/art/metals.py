@@ -11,23 +11,16 @@ from pathlib import Path
 
 from PIL import Image
 
+from ramps import BRONZE, TIN, shade
+
 RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
 OUT = RESOURCES / "assets/rttc/textures"
 RAW_IRON = RESOURCES / "resourcepacks/classic/assets/minecraft/textures/item/raw_iron.png"
-# dark to light
-TIN = [(44, 58, 72), (84, 106, 124), (128, 154, 172), (170, 196, 210), (206, 226, 234), (242, 250, 252)]
-BRONZE = [(58, 34, 14), (110, 68, 26), (156, 104, 42), (194, 140, 64), (224, 180, 100), (246, 218, 152)]
 art, game = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 
 
 def image(source, name):
     return Image.open(io.BytesIO(source.read(f"assets/minecraft/textures/{name}.png"))).convert("RGBA")
-
-
-def shade(ramp, level):
-    at = max(0, min(1, level)) * (len(ramp) - 1)
-    i = min(int(at), len(ramp) - 2)
-    return tuple(round(a + (b - a) * (at - i)) for a, b in zip(ramp[i], ramp[i + 1]))
 
 
 def brightness(p):

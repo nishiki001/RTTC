@@ -36,6 +36,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile bloomeryOff = hearth("bloomery", "bloomery_front"), bloomeryOn = hearth("bloomery_on", "bloomery_front_on");
         horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(HearthBlock.LIT) ? bloomeryOn : bloomeryOff);
         crucible();
+        ModBlocks.METAL_CHESTS.forEach((metal, block) -> // drawn by its renderer
+                simpleBlock(block.get(), models().getBuilder(metal.id()).texture("particle", modLoc("block/" + metal.id()))));
         horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front"));
         for (KineticMaterial material : KineticMaterial.values()) {
             shaft(material);

@@ -33,6 +33,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
+        copy(Tags.Blocks.CHESTS, Tags.Items.CHESTS);
+        tag(ModTags.COPPER_PLATES).add(ModItems.COPPER_PLATE.get());
+        tag(ModTags.BRONZE_PLATES).add(ModItems.BRONZE_PLATE.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(Tags.Blocks.ORES, Tags.Items.ORES);
