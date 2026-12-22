@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.farming;
 
+import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
@@ -105,7 +106,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
         this.begun = !this.tree.isEmpty();
         setChanged();
         if (log || state != null && isGrown(state)) { // somebody else may have been here
-            List<ItemStack> drops = take(level, pos, state, TOOL);
+            List<ItemStack> drops = Digging.take(level, pos, state, TOOL);
             if (drops != null) {
                 drops.stream().filter(s -> this.sapling.isEmpty() && s.is(ItemTags.SAPLINGS)).findFirst().ifPresent(s -> this.sapling = s.split(1));
                 put(level, drops);

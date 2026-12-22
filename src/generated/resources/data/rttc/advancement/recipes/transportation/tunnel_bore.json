@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_locomotive": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:locomotive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:tunnel_bore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_locomotive"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:tunnel_bore"
+    ]
+  }
+}

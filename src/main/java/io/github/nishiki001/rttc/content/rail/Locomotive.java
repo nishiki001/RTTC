@@ -82,6 +82,11 @@ public class Locomotive extends RailCart {
         return this.entityData.get(RUNNING);
     }
 
+    /** Whether it has pulled just now. */
+    boolean isSteaming() {
+        return this.lastPull > 0 && this.level().getGameTime() - this.lastPull < 20;
+    }
+
     public int color() {
         return this.entityData.get(COLOR);
     }
@@ -150,7 +155,7 @@ public class Locomotive extends RailCart {
                     stop();
                 }
             }
-            this.entityData.set(STEAMING, this.lastPull > 0 && level.getGameTime() - this.lastPull < 20);
+            this.entityData.set(STEAMING, isSteaming());
             boolean load = isRunning() && !this.tank.isEmpty() && (this.burning > 0 || this.fuel.count() > 0);
             keepLoaded(level, load ? chunkPosition() : null);
         } else if (this.entityData.get(STEAMING)) {

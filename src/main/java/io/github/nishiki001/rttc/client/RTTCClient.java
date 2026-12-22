@@ -55,6 +55,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
+            e.registerEntityRenderer(ModEntities.TUNNEL_BORE.get(), TunnelBoreRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HARVESTER.get(), HarvesterRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STAMP_MILL.get(), StampMillRenderer::new);
@@ -109,6 +110,7 @@ public final class RTTCClient {
             e.register(SteamRenderers.COLLAR);
             e.register(FanRenderer.BLADES);
             e.register(HarvesterRenderer.ARMS);
+            e.register(TunnelBoreRenderer.HEAD);
             e.register(LocomotiveRenderer.MODEL);
             e.register(LocomotiveRenderer.BODY);
             e.register(LocomotiveRenderer.PAINTED);

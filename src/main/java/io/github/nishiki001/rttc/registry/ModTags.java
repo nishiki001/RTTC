@@ -19,6 +19,9 @@ public final class ModTags {
     /** What a boiler burns (coal, charcoal, coke, blocks of coal). */
     public static final TagKey<Item> BOILER_FUEL = TagKey.create(Registries.ITEM, RTTC.id("boiler_fuel"));
 
+    /** What a tunnel bore builds with (cobblestone, stone, dirt). */
+    public static final TagKey<Item> BORE_FILLING = TagKey.create(Registries.ITEM, RTTC.id("bore_filling"));
+
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
 

@@ -16,7 +16,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
 
 /** Stands on the rails like vanilla's carts, but knows its front from its back. */
-final class LocomotiveRenderer extends EntityRenderer<Locomotive> {
+class LocomotiveRenderer<T extends Locomotive> extends EntityRenderer<T> {
     static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(RTTC.id("block/locomotive"));
     static final ModelResourceLocation BODY = ModelResourceLocation.standalone(RTTC.id("block/locomotive_body"));
     static final ModelResourceLocation PAINTED = ModelResourceLocation.standalone(RTTC.id("block/locomotive_painted"));
@@ -29,7 +29,7 @@ final class LocomotiveRenderer extends EntityRenderer<Locomotive> {
     }
 
     @Override
-    public void render(Locomotive locomotive, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+    public final void render(T locomotive, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         super.render(locomotive, yaw, partialTick, pose, buffers, light);
         Vec3 at = locomotive.getPosition(partialTick), front = locomotive.heading();
         pose.pushPose();
@@ -54,11 +54,15 @@ final class LocomotiveRenderer extends EntityRenderer<Locomotive> {
         MovingPartRenderer.draw(MODEL, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         int color = locomotive.color();
         MovingPartRenderer.draw(color == 0 ? BODY : PAINTED, color == 0 ? 0xFFFFFF : DyeColor.byId(color - 1).getTextureDiffuseColor(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        renderMore(locomotive, partialTick, pose, buffers, light);
         pose.popPose();
     }
 
+    /** Its front is north and 0 is half a block above the rails. */
+    protected void renderMore(T locomotive, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {}
+
     @Override
-    public ResourceLocation getTextureLocation(Locomotive locomotive) {
+    public ResourceLocation getTextureLocation(T locomotive) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 }

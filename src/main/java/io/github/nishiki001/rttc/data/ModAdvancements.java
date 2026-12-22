@@ -75,6 +75,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("stamp_mill", "coke_oven", ModBlocks.STAMP_MILL, MultiblockTrigger.finished(ModBlocks.STAMP_MILL.get()), "Stamp of Approval", "Build a whole stamp mill and look how it is doing. It makes 3 crushed ores from 2 raw ones"),
                 task("locomotive", "steam_engine", ModItems.LOCOMOTIVE, has(ModItems.LOCOMOTIVE), "All Aboard", "Build a steam locomotive"),
                 task("steel_rail", "steel", ModItems.STEEL_RAIL, has(ModItems.STEEL_RAIL), "Full Steam Ahead", "Make steel rails, which are twice as fast"),
+                goal("tunnel_bore", "steel_rail", ModItems.TUNNEL_BORE, has(ModItems.TUNNEL_BORE), "Light at the End", "Build a tunnel bore"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),
                 task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Under Pressure", "Make a diving helmet"),

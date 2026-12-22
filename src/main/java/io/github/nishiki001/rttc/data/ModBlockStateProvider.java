@@ -97,6 +97,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
         locomotive();
+        tunnelBoreHead();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
         routingRail();
@@ -525,6 +526,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
         locomotiveBody(painted);
         for (int i = 0; i < painted.getElementCount(); i++) {
             painted.element(i).faces((side, face) -> face.tintindex(0));
+        }
+    }
+
+    /** 3 blocks wide: a cross and a ring, with teeth. It turns around z. */
+    private void tunnelBoreHead() {
+        BlockModelBuilder head = part("tunnel_bore_head", "steel_block").texture("dark", mcLoc("block/coal_block")).texture("tooth", mcLoc("block/iron_block"));
+        largeBox(head, "#metal", 4, 4, 2, 12, 12, 14);
+        largeBox(head, "#metal", 5, -14, 5, 11, 30, 9);
+        largeBox(head, "#metal", -14, 5, 5, 30, 11, 9);
+        largeBox(head, "#dark", -8, -8, 6, 24, -4, 8);
+        largeBox(head, "#dark", -8, 20, 6, 24, 24, 8);
+        largeBox(head, "#dark", -8, -4, 6, -4, 20, 8);
+        largeBox(head, "#dark", 20, -4, 6, 24, 20, 8);
+        largeBox(head, "#tooth", 6, 6, -1, 10, 10, 2);
+        for (int at : new int[] {-13, -7, -1, 13, 19, 25}) {
+            largeBox(head, "#tooth", 6, at, 2, 10, at + 4, 5);
+            largeBox(head, "#tooth", at, 6, 2, at + 4, 10, 5);
         }
     }
 

@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -89,7 +90,10 @@ public final class TrainTests {
     }
 
     private static Locomotive locomotive(GameTestHelper h, double x, int z) {
-        Locomotive locomotive = cart(h, ModEntities.LOCOMOTIVE.get(), x, z);
+        return fuelled(cart(h, ModEntities.LOCOMOTIVE.get(), x, z));
+    }
+
+    private static <T extends Locomotive> T fuelled(T locomotive) {
         locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
         locomotive.water.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
         return locomotive;
@@ -266,6 +270,57 @@ public final class TrainTests {
                 h.assertBlockProperty(load, RoutingRailBlock.POWERED, true);
                 h.succeed();
             });
+        });
+    }
+
+    /** On a rail at x = 0 and 1 with a chest cart behind it, in front of what the test puts from x = 2 on. */
+    private static TunnelBore bore(GameTestHelper h, MinecartChest[] chest, ItemStack... cargo) {
+        rail(h, 0, 3, RailShape.EAST_WEST);
+        rail(h, 1, 3, RailShape.EAST_WEST);
+        TunnelBore bore = fuelled(cart(h, ModEntities.TUNNEL_BORE.get(), 1.5, 3));
+        chest[0] = cart(h, EntityType.CHEST_MINECART, 0.1, 3);
+        for (int i = 0; i < cargo.length; i++) {
+            chest[0].setItem(i, cargo[i]);
+        }
+        couple(h, chest[0]);
+        bore.start(EAST);
+        return bore;
+    }
+
+    /** Through stone, over a gap, past water. */
+    @GameTest(template = EMPTY, timeoutTicks = 600)
+    public static void boreDigsTunnel(GameTestHelper h) {
+        for (int y = Y; y < Y + 3; y++) {
+            for (int z = 2; z < 5; z++) {
+                h.setBlock(new BlockPos(2, y, z), Blocks.STONE);
+                h.setBlock(new BlockPos(4, y, z), y == Y && z == 3 ? Blocks.WATER : Blocks.STONE);
+            }
+        }
+        h.setBlock(new BlockPos(2, Y - 1, 3), Blocks.STONE);
+        MinecartChest[] chest = new MinecartChest[1];
+        TunnelBore bore = bore(h, chest, new ItemStack(Items.RAIL, 3), new ItemStack(Items.COBBLESTONE, 8));
+        h.succeedWhen(() -> {
+            h.assertTrue(x(h, bore) > 4, "should have come through, is at " + x(h, bore) + ": " + bore.status().getString());
+            h.assertTrue("message.rttc.tunnel_bore.no_rails".equals(((TranslatableContents) bore.status().getContents()).getKey()), "should have used all 3 rails and say so");
+            for (int x = 2; x < 5; x++) {
+                h.assertBlockPresent(Blocks.RAIL, new BlockPos(x, Y, 3));
+                h.assertBlockPresent(Blocks.AIR, new BlockPos(x, Y + 2, 2));
+            }
+            h.assertBlockPresent(Blocks.COBBLESTONE, new BlockPos(3, Y - 1, 3));
+            h.assertTrue(chest[0].countItem(Items.COBBLESTONE) >= 8 + 17 - 6, "should keep what it digs, has " + chest[0].countItem(Items.COBBLESTONE));
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void boreStopsAtChests(GameTestHelper h) {
+        BlockPos chest = new BlockPos(2, Y + 1, 3);
+        h.setBlock(chest, Blocks.CHEST);
+        TunnelBore bore = bore(h, new MinecartChest[1], new ItemStack(Items.RAIL, 3), new ItemStack(Items.COBBLESTONE, 8));
+        h.runAfterDelay(80, () -> {
+            h.assertBlockPresent(Blocks.CHEST, chest);
+            h.assertTrue(x(h, bore) < 2, "should stay on its rail");
+            h.assertTrue("message.rttc.tunnel_bore.blocked".equals(((TranslatableContents) bore.status().getContents()).getKey()), "should say why");
+            h.succeed();
         });
     }
 

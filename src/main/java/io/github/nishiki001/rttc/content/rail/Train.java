@@ -163,7 +163,7 @@ final class Train {
                 pull += heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        this.stopped = pull >= 0 && (waitsInStation(first, pull != 0) || pull > 0 && isSignal(first));
+        this.stopped = pull >= 0 && (waitsInStation(first, pull != 0) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
         if (this.stopped) {
             return 0;
         }

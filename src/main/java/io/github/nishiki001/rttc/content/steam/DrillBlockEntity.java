@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -157,7 +158,7 @@ public class DrillBlockEntity extends GathererBlockEntity {
 
     /** Returns whether it was allowed to. */
     private boolean dig(ServerLevel level, BlockPos pos, BlockState state) {
-        List<ItemStack> drops = take(level, pos, state, TOOL);
+        List<ItemStack> drops = Digging.take(level, pos, state, TOOL);
         if (drops == null) {
             return false;
         }

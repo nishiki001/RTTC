@@ -352,6 +352,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Ingot | Treated Planks | Steel Ingot |
 | Steel Ingot | | Steel Ingot |
 
+**Tunnel Bore**
+
+| | | |
+|---|---|---|
+| Steel Plate | Steel Plate | Steel Plate |
+| Steel Plate | Drill | Steam Locomotive |
+| Steel Plate | Steel Plate | Steel Plate |
+
 **Steam Locomotive**
 
 | | |

@@ -98,5 +98,25 @@ for name, edge in (("routing_rail_plate", (70, 10, 10)), ("routing_rail_plate_on
             grey = 255 if x + y < 13 else 205
             plate.putpixel((x, y), (*(edge if rim else (grey, grey, grey)), 255))
     plate.save(OUT / f"block/{name}.png", optimize=True)
+TUNNEL_BORE = """
+.xsx............
+.xsx............
+xIsx.xxx........
+.xsx..x.........
+xIsx..x.........
+.xsxxxxxxx..xxx.
+xIsxBBBBBBx.xBx.
+xsssbbbbbbxxxbx.
+xIsxbbbbbbBBBbx.
+.xsxddddddddddx.
+xIsxxxxxxxxxxxx.
+.xsxiiiiiiiiiix.
+xIsx.xIIx.xIIx..
+.xsx.xiix.xiix..
+.xsx..xx...xx...
+................
+""".split()
+COLOURS |= {"s": shade(STEEL, 0.6)}
+drawn(TUNNEL_BORE).save(OUT / "item/tunnel_bore.png", optimize=True)
 drawn(TANK_CART).save(OUT / "item/tank_cart.png", optimize=True)
 drawn(LOCOMOTIVE).save(OUT / "item/locomotive.png", optimize=True)

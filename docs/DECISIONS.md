@@ -378,3 +378,6 @@
   unloaded chunk stands still. `AbstractMinecartMixin` stops carts of one train from pushing each other. A driving locomotive keeps 3x3 chunks loaded.
 - 2026-12-23: Stations need no loader blocks: hoppers work as in vanilla, and actuators reach carts on a rail through NeoForge's entity capabilities (`Neighbours` with a cart capability). A
   station only watches whether the cargo changes. At a dead end the locomotive turns round, so a single track is a line. Steel rails have no corners, because fast carts leave them.
+- 2026-12-23: A routing rail only gives redstone; the junction stays vanilla's. It keeps its signal until the next train, so a train can't switch the junction under its own carts.
+- 2026-12-23: The tunnel bore is a `Locomotive` that digs where the rails end, with rails and filling from its chest carts. It breaks blocks through `Digging`, like drill, harvester and tree
+  saw, so claims are respected. It never breaks blocks with a block entity.

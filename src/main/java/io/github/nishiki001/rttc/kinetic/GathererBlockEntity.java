@@ -15,10 +15,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import org.jetbrains.annotations.Nullable;
 
 /** A machine that breaks blocks in the world and puts what they drop out at its {@link #outlet}. It waits, and needs no power, while that is full. */
@@ -66,23 +62,6 @@ public abstract class GathererBlockEntity extends BlockEntity implements Kinetic
         } else if (--this.ejectIn <= 0) {
             eject(level);
         }
-    }
-
-    /** Whether everybody lets a machine break this. */
-    private static boolean isAllowed(ServerLevel level, BlockPos pos, BlockState state) {
-        FakePlayer player = FakePlayerFactory.getMinecraft(level);
-        return level.mayInteract(player, pos) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled();
-    }
-
-    /** Breaks it with this tool. Returns what it dropped, for {@link #put}, or null if that wasn't allowed. */
-    @Nullable
-    protected final List<ItemStack> take(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool) {
-        if (!isAllowed(level, pos, state)) {
-            return null;
-        }
-        List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, pos, null, null, tool));
-        level.destroyBlock(pos, false);
-        return drops;
     }
 
     /** Out at the outlet; it keeps what has no room there. */

@@ -58,3 +58,15 @@ Sends trains different ways. Right-click a locomotive with a **dye** to paint it
 - The signal stays until the next train comes. Put it a few blocks before a junction and lead redstone to the junction's rail, which then turns the other way, as in vanilla.
 
 It is made of a Detector Rail and a Bronze Plate.
+
+## Tunnel Bore
+
+A locomotive with a big wheel of teeth. It drives on rails like any other, but **where the rails end it goes on by itself**: it digs a tunnel 3 wide and 3 high and lays rails in it.
+
+1. Couple at least one Minecart with Chest behind it, with **Rails** and some **Cobblestone, Stone or Dirt** in it.
+2. Give the bore coal and water, stand behind it, look where it should go, and start it like a locomotive.
+
+- What it digs goes into the chest carts. When they are full, it waits.
+- It fills gaps under the rails and keeps water and lava out with the blocks from its carts.
+- It digs straight on and level, like an iron pickaxe. It stops at obsidian, bedrock and everything with something inside, such as chests and spawners.
+- Right-click it to see what it is waiting for.

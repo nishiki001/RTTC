@@ -60,7 +60,7 @@ M6, rails (talked over with Gemini, `consult-rails`):
 19. [x] **Tank cart**.
 20. [x] **Steel rails**, faster on straight track.
 22. [x] **Routing rail**: redstone by the locomotive's colour, or full/empty.
-21. [ ] **Tunnel bore**: drives by itself, digs 3x3, lays rails, pulls chest carts.
+21. [x] **Tunnel bore**: drives by itself, digs 3x3, lays rails, pulls chest carts.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

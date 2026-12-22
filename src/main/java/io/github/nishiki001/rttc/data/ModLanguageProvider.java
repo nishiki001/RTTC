@@ -90,6 +90,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.routing_rail", "Routing Rail");
         add("jei.rttc.routing_rail", "Right-click it with a dye: it gives a redstone signal if the last train had a locomotive painted in that colour. Without a colour it gives a signal if the last train was loaded. Put it before a junction to send trains different ways.");
         add("item.rttc.tank_cart", "Tank Cart");
+        add("item.rttc.tunnel_bore", "Tunnel Bore");
+        add("entity.rttc.tunnel_bore", "Tunnel Bore");
+        add("jei.rttc.tunnel_bore", "A locomotive that digs where the rails end: a tunnel 3 wide and 3 high, with rails. Couple chest carts with rails and some cobblestone behind it. What it digs goes into them.");
+        add("message.rttc.tunnel_bore.no_rails", "There are no rails in its carts");
+        add("message.rttc.tunnel_bore.no_blocks", "It needs cobblestone, stone or dirt in its carts for gaps, water and lava");
+        add("message.rttc.tunnel_bore.full", "There is no room in its carts");
+        add("message.rttc.tunnel_bore.blocked", "Something is in the way that it can't dig");
+        add("message.rttc.tunnel_bore.crooked", "It can only dig straight on from a level rail");
         add("entity.rttc.tank_cart", "Tank Cart");
         add("jei.rttc.tank_cart", "A minecart with a tank for 32 buckets. Use buckets on it, or an actuator next to the rail.");
         add("jei.rttc.station_rail", "A train that drives onto it waits until nothing has been loaded or unloaded for 5 seconds, or until the rail gets a redstone signal. Where the rails end it goes back again.");

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.farming;
 
+import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -69,7 +70,7 @@ public class HarvesterBlockEntity extends GathererBlockEntity {
     private void harvest(ServerLevel level, BlockPos pos, BlockState state) {
         BlockState seedling = seedling(state);
         ItemStack seed = seedling == null ? ItemStack.EMPTY : state.getBlock().getCloneItemStack(level, pos, state);
-        List<ItemStack> drops = take(level, pos, state, ItemStack.EMPTY);
+        List<ItemStack> drops = Digging.take(level, pos, state, ItemStack.EMPTY);
         if (drops == null) {
             return;
         }

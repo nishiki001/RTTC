@@ -429,6 +429,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("S S").pattern("SPS").pattern("S S")
                 .define('S', ModTags.STEEL_INGOTS).define('P', ModBlocks.TREATED_PLANKS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.TUNNEL_BORE)
+                .pattern("PPP").pattern("PDL").pattern("PPP")
+                .define('P', ModTags.STEEL_PLATES).define('D', ModBlocks.DRILL).define('L', ModItems.LOCOMOTIVE)
+                .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LOCOMOTIVE)
                 .pattern("BE").pattern("PM")
                 .define('B', ModBlocks.BOILER).define('E', ModBlocks.STEAM_ENGINE).define('P', ModTags.BRONZE_PLATES).define('M', Items.MINECART)
