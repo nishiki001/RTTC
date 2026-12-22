@@ -1,11 +1,14 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.client.BrightenedTextures;
 import io.github.nishiki001.rttc.client.ClassicLook;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations;
+import net.minecraft.client.renderer.texture.atlas.sources.SingleFile;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -37,5 +40,6 @@ public class ModSpriteSourceProvider extends SpriteSourceProvider {
                 .addSource(new PalettedPermutations(TOOLS.stream().map(ModSpriteSourceProvider::stoneTool).toList(),
                         RTTC.id("palette/grey"), Map.of("rttc_flint", RTTC.id("palette/flint"))));
         ClassicLook.BRIGHTENED.forEach(atlas::addSource);
+        atlas.addSource(new SingleFile(BrightenedTextures.brightId(ClassicLook.GRAVEL), Optional.empty()));
     }
 }

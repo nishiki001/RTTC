@@ -17,9 +17,10 @@ import net.minecraft.server.packs.repository.KnownPack;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.resource.ResourcePackLoader;
 
 /**
- * Forces vanilla's built-in {@code programmer_art} resource pack on, directly above Default.
+ * Forces vanilla's built-in {@code programmer_art} resource pack on, directly above the mods' resources.
  *
  * <p>Re-registers the pack under its vanilla id with a required, fixed selection config. Sources added through
  * {@link AddPackFindersEvent} run after vanilla's {@code ClientPackSource}, and {@code PackRepository} keeps the
@@ -28,8 +29,9 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
  *
  * <p>The config alone does NOT give the right order: {@code Pack.Position.insert} puts a fixed BOTTOM pack below
  * every non-fixed pack, and "vanilla" is BOTTOM but not fixed, so the pack would land under Default and lose.
- * {@code mixin.client.PackRepositoryMixin} calls {@link #placeAboveVanilla} on every selected-list rebuild.
- * Result, top to bottom: user packs, Mod Resources, Programmer Art, Default.
+ * {@code mixin.client.PackRepositoryMixin} calls {@link #placeAboveMods} on every selected-list rebuild.
+ * Result, top to bottom: user packs, Programmer Art, Mod Resources, Default. It is above the mods because some replace
+ * vanilla textures with modern ones (Sodium ships its own leaves).
  */
 public final class ForcedProgrammerArt {
     static final String PACK_ID = "programmer_art";
@@ -47,18 +49,27 @@ public final class ForcedProgrammerArt {
     }
 
     /**
-     * Returns {@code packs} (index 0 = bottom) with programmer_art moved to directly after vanilla. Lists
-     * without both packs, such as data-pack repositories, are returned unchanged.
+     * Returns {@code packs} (index 0 = bottom) with programmer_art moved to directly above the mods' resources. Lists
+     * without programmer_art, such as data-pack repositories, are returned unchanged.
      */
-    public static List<Pack> placeAboveVanilla(List<Pack> packs) {
+    public static List<Pack> placeAboveMods(List<Pack> packs) {
         int art = indexOf(packs, PACK_ID);
-        int vanilla = indexOf(packs, VANILLA_ID);
-        if (art < 0 || vanilla < 0 || art == vanilla + 1) {
+        if (art < 0) {
             return packs;
         }
         List<Pack> out = new ArrayList<>(packs);
         Pack pack = out.remove(art);
-        out.add(indexOf(out, VANILLA_ID) + 1, pack);
+        int below = indexOf(out, ResourcePackLoader.MOD_RESOURCES_ID);
+        if (below < 0) {
+            below = indexOf(out, VANILLA_ID);
+        } else {
+            // the single mods' packs are listed right after the "Mod Resources" entry they belong to
+            List<Pack> mods = out.get(below).getChildren();
+            while (below + 1 < out.size() && mods.contains(out.get(below + 1))) {
+                below++;
+            }
+        }
+        out.add(below + 1, pack);
         return ImmutableList.copyOf(out);
     }
 

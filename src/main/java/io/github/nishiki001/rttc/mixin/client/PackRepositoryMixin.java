@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Keeps {@code programmer_art} directly above {@code vanilla} in every selected-pack list.
+ * Keeps {@code programmer_art} directly above the mods' resources in every selected-pack list.
  *
  * <p>{@code reload()} and {@code setSelected()} both go through {@code rebuildSelected}; {@code addPack} and
  * {@code removePack} write {@code selected} directly, so they are fixed up afterwards too.
@@ -26,11 +26,11 @@ public abstract class PackRepositoryMixin {
 
     @Inject(method = "rebuildSelected", at = @At("RETURN"), cancellable = true)
     private void rttc$orderProgrammerArt(Collection<String> ids, CallbackInfoReturnable<List<Pack>> cir) {
-        cir.setReturnValue(ForcedProgrammerArt.placeAboveVanilla(cir.getReturnValue()));
+        cir.setReturnValue(ForcedProgrammerArt.placeAboveMods(cir.getReturnValue()));
     }
 
     @Inject(method = {"addPack", "removePack"}, at = @At("TAIL"))
     private void rttc$orderAfterEdit(String id, CallbackInfoReturnable<Boolean> cir) {
-        this.selected = ForcedProgrammerArt.placeAboveVanilla(this.selected);
+        this.selected = ForcedProgrammerArt.placeAboveMods(this.selected);
     }
 }

@@ -60,6 +60,7 @@ neoForge {
 
         server {
             server()
+            gameDirectory = project.file('run/server') // see gameTestServer
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -69,6 +70,8 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            // Own folder, so client-only mods in run/mods (Sodium, Iris) can't crash it
+            gameDirectory = project.file('run/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 

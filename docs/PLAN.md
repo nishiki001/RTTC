@@ -12,7 +12,7 @@
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
 - [x] M0.6 Two-tier Gemini path (`scripts/gemini-team.py`: Neon plans/reviews, parallel Hydrogen workers), smoke-tested and reverted
 - [x] **M1 The Look** (closed 2026-11-21; colours and textures finished in M2)
-  - [x] Force vanilla's built-in `programmer_art` pack: always on, directly above vanilla, not removable
+  - [x] Force vanilla's built-in `programmer_art` pack: always on, directly above the mods' resources, not removable
         (`client/ForcedProgrammerArt` + `mixin/client/PackRepositoryMixin`; confirmed in game).
   - [→] Lime Alpha/Beta grass, foliage and vine colours, only in Classic worlds: **moved to M2**. The colours
         go in the `rttc:` biome JSONs, which only exist in Classic, so no client-side signal is needed.

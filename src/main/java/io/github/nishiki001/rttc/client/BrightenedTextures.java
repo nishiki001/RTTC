@@ -44,8 +44,8 @@ public record BrightenedTextures(List<ResourceLocation> textures, List<Float> ga
         return Stream.of(blocks).map(b -> ResourceLocation.withDefaultNamespace("block/" + b)).toList();
     }
 
-    /** The sprite id of a texture's brighter copy: minecraft:block/oak_leaves becomes rttc:classic/block/oak_leaves. */
-    static ResourceLocation brightId(ResourceLocation id) {
+    /** The sprite id of a texture's Classic version: minecraft:block/oak_leaves becomes rttc:classic/block/oak_leaves. */
+    public static ResourceLocation brightId(ResourceLocation id) {
         return RTTC.id("classic/" + id.getPath());
     }
 

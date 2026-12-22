@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.util.TriState;
 
-/** A vanilla model that shows brightened sprites while {@link ClassicLook} is active, and is untouched otherwise. */
+/** A vanilla model that shows Classic sprites while {@link ClassicLook} is active, and is untouched otherwise. */
 final class ClassicLookModel extends BakedModelWrapper<BakedModel> {
     private static final int VERTEX_INTS = 8, U = 4, V = 5; // DefaultVertexFormat.BLOCK
     private final Map<ResourceLocation, TextureAtlasSprite> bright;

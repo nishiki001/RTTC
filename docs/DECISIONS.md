@@ -187,3 +187,10 @@
     (without it they turn yellow). Average colours stay; lime is now #9DEE78. The vanilla swamp tint has no such correction.
   - Birch leaves are darker and duller. Taiga keeps its blue-green (Anton: fine).
   - Compare shades (percentiles) and hue, not only the mean: the mean hid this.
+- 2026-12-22: Classic worlds get the old pinkish gravel and deep blue water (Anton). Gravel is our own drawing
+  (`scripts/art/old_gravel.py`): Programmer Art only has the later grey one. Water is Beta's average blue, #2A5EFF, in every
+  rttc: biome except swamp.
+- 2026-12-22: Programmer Art now sits above the mods' resources, not below them (reverses the M1 order). Sodium ships its own
+  copies of the modern leaf textures, which replaced ours. User packs still win over it.
+- 2026-12-22: Sodium, Iris, JEI and a shader pack are in Anton's local `run/` only, not a dependency of the mod.
+  `runServer` and `runGameTestServer` use `run/server` and `run/gametest`, because Sodium crashes a server.

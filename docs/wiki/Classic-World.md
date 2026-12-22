@@ -3,6 +3,7 @@
 A world type with terrain in the style of Minecraft Beta. On the Create New World screen, open the **World** tab and set
 the world type to **Classic**. RTTC also works in normal worlds.
 
+- **Old speckled gravel**, a bit pink, like in Beta, and **deep blue water**.
 - **Bright green grass and leaves**, like in Alpha. Taiga and snowy areas are a cooler green, deserts are drier.
   Only Classic worlds look like this; other worlds keep Minecraft's normal colours.
 - **Beta-style hills and cliffs**, but with today's world height (-64 to 320).

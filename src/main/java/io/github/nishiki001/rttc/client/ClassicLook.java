@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -26,7 +27,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 /**
- * The Alpha-style greens, only in Classic worlds: brightened copies of vanilla's foliage textures (see
+ * The Alpha-style look, only in Classic worlds: old gravel, brightened copies of vanilla's foliage textures (see
  * {@link BrightenedTextures}), flat-lit grass and leaves, and birch and spruce that follow the biome. Every other world keeps the
  * plain look. The greens themselves are grass_color/foliage_color in the rttc: biomes.
  */
@@ -41,7 +42,9 @@ public final class ClassicLook {
                     List.of(1.316F, 1.35F, 1.073F), List.of(1.26F, 0.76F, 1.97F)),
             BrightenedTextures.even(1.364F, "oak_leaves", "birch_leaves", "jungle_leaves", "acacia_leaves", "dark_oak_leaves", "vine"),
             BrightenedTextures.even(1.656F, "spruce_leaves"));
-    private static final List<Block> BLOCKS = List.of(Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN,
+    /** Drawn by scripts/art/old_gravel.py. */
+    public static final ResourceLocation GRAVEL = ResourceLocation.withDefaultNamespace("block/gravel");
+    private static final List<Block> BLOCKS = List.of(Blocks.GRAVEL, Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN,
             Blocks.LARGE_FERN, Blocks.POTTED_FERN, Blocks.OAK_LEAVES, Blocks.BIRCH_LEAVES, Blocks.SPRUCE_LEAVES,
             Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES, Blocks.DARK_OAK_LEAVES, Blocks.VINE);
     /** For items: grass_color and foliage_color of data/rttc/worldgen/biome/plains.json. */
@@ -66,7 +69,7 @@ public final class ClassicLook {
 
     static void wrapModels(ModelEvent.ModifyBakingResult event) {
         Map<ResourceLocation, TextureAtlasSprite> bright = new HashMap<>();
-        BRIGHTENED.stream().flatMap(b -> b.textures().stream())
+        Stream.concat(Stream.of(GRAVEL), BRIGHTENED.stream().flatMap(b -> b.textures().stream()))
                 .forEach(id -> bright.put(id, event.getTextureGetter().apply(
                         new Material(TextureAtlas.LOCATION_BLOCKS, BrightenedTextures.brightId(id)))));
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
@@ -80,7 +83,7 @@ public final class ClassicLook {
                         (id, m) -> new ClassicLookModel(m, bright, flatLit));
             }
         }
-        RTTC.LOGGER.debug("Classic look: {} brightened sprites", bright.size());
+        RTTC.LOGGER.debug("Classic look: {} sprites", bright.size());
     }
 
     static void blockColors(RegisterColorHandlersEvent.Block event) {

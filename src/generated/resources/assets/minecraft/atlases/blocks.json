@@ -73,6 +73,10 @@
       "textures": [
         "minecraft:block/spruce_leaves"
       ]
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "rttc:classic/block/gravel"
     }
   ]
 }
