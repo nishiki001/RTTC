@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModMenus;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
@@ -10,6 +11,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -21,6 +24,9 @@ public final class RTTCClient {
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
         modBus.addListener(RegisterMenuScreensEvent.class, e -> e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new));
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
+                e -> e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), WaterWheelRenderer::new));
+        modBus.addListener(ModelEvent.RegisterAdditional.class, e -> e.register(WaterWheelRenderer.WHEEL));
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         modBus.addListener(ClassicLook::itemColors);

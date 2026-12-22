@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    }
+  },
+  "pattern": [
+    " I ",
+    "III",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:saw"
+  }
+}

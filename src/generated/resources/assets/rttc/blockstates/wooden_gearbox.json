@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "turning=false": {
+      "model": "rttc:block/wooden_gearbox"
+    },
+    "turning=true": {
+      "model": "rttc:block/wooden_gearbox_turning"
+    }
+  }
+}

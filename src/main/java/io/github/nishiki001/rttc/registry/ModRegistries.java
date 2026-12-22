@@ -5,11 +5,15 @@ import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** All DeferredRegisters live here; content classes (ModBlocks, ModItems, ...) add entries to them. */
 public final class ModRegistries {
@@ -20,6 +24,11 @@ public final class ModRegistries {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RTTC.MODID);
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, RTTC.MODID);
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, RTTC.MODID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, RTTC.MODID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends DensityFunction>> DENSITY_FUNCTION_TYPES =
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
@@ -33,6 +42,8 @@ public final class ModRegistries {
         ModItems.init();
         ModBlockEntities.init();
         ModMenus.init();
+        ModRecipes.init();
+        ModAttachments.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
         BLOCKS.register(modBus);
@@ -40,6 +51,9 @@ public final class ModRegistries {
         CREATIVE_TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);
         MENU_TYPES.register(modBus);
+        RECIPE_TYPES.register(modBus);
+        RECIPE_SERIALIZERS.register(modBus);
+        ATTACHMENT_TYPES.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

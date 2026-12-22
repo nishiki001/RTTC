@@ -2,6 +2,9 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
@@ -33,6 +36,21 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
+
+    /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */
+    public static final List<DeferredItem<BlockItem>> KINETIC = kinetic();
+
+    private static List<DeferredItem<BlockItem>> kinetic() {
+        List<DeferredItem<BlockItem>> items = new ArrayList<>();
+        for (KineticMaterial material : KineticMaterial.values()) {
+            items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHAFTS.get(material)));
+            items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GEARBOXES.get(material)));
+            items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CLUTCHES.get(material)));
+        }
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
+        return List.copyOf(items);
+    }
 
     private ModItems() {}
 

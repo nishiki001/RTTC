@@ -3,4 +3,5 @@
 - [Recipes](Recipes.md)
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
+- [Water Power](Water-Power.md)
 - [Classic World](Classic-World.md)

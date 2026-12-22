@@ -1,6 +1,11 @@
 {
   "values": [
     "rttc:smouldering_log_pile",
-    "rttc:charcoal_pile"
+    "rttc:charcoal_pile",
+    "rttc:wooden_shaft",
+    "rttc:wooden_gearbox",
+    "rttc:wooden_clutch",
+    "rttc:water_wheel",
+    "rttc:saw"
   ]
 }

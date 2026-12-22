@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -21,6 +22,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get());
+        for (KineticMaterial material : KineticMaterial.values()) {
+            tag(material.tool).add(ModBlocks.SHAFTS.get(material).get(), ModBlocks.GEARBOXES.get(material).get(), ModBlocks.CLUTCHES.get(material).get());
+        }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.SAW.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);
     }

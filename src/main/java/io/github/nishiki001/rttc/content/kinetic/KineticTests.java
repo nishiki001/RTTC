@@ -1,0 +1,460 @@
+package io.github.nishiki001.rttc.content.kinetic;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.ClutchBlock;
+import io.github.nishiki001.rttc.kinetic.KineticMachine;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticNetwork;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
+import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModRecipes;
+import java.util.List;
+import java.util.Objects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Shafts and what hangs on them. Everything runs along x at height 3; the wheels stand at the low end. */
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class KineticTests {
+    private static final String EMPTY = "empty";
+    private static final int Y = 3, Z = 4;
+
+    private KineticTests() {}
+
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void waterWheelDrivesSaw(GameTestHelper h) {
+        wheels(h, 1);
+        shaft(h, 1, KineticMaterial.WOOD);
+        shaft(h, 2, KineticMaterial.IRON); // materials mix
+        saw(h, 3).insert(new ItemStack(Items.OAK_LOG, 2));
+        h.setBlock(at(4), Blocks.CHEST);
+        h.succeedWhen(() -> {
+            ChestBlockEntity chest = h.getBlockEntity(at(4));
+            h.assertTrue(chest.countItem(Items.OAK_PLANKS) == 12, "2 logs should give 12 planks, got " + chest.countItem(Items.OAK_PLANKS));
+            turning(h, 1, true);
+            turning(h, 2, true);
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void tooLittlePowerSlowsAllMachinesEqually(GameTestHelper h) {
+        wheels(h, 1);
+        h.setBlock(at(1), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get());
+        saw(h, 2).insert(new ItemStack(Items.OAK_LOG, 64));
+        h.setBlock(at(1).south(), ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.SOUTH));
+        ((SawBlockEntity) h.getBlockEntity(at(1).south())).insert(new ItemStack(Items.BIRCH_LOG, 64));
+        h.succeedWhen(() -> {
+            KineticNetwork network = network(h, 1);
+            h.assertTrue(network.speed() == 0.5F && network.demand() == 2 * SawBlockEntity.POWER, "should run at half speed, is " + network.speed());
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void stillWaterDoesNotTurnTheWheel(GameTestHelper h) {
+        for (int z = Z - 2; z <= Z + 2; z++) {
+            for (int x = 0; x <= 2; x++) {
+                boolean water = x == 1 && z > Z - 2 && z < Z + 2;
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), water ? Blocks.WATER : Blocks.STONE);
+            }
+        }
+        h.setBlock(at(1), ModBlocks.WATER_WHEEL.get());
+        h.runAfterDelay(60, () -> {
+            problem(h, at(1), "message.rttc.water_wheel.no_water");
+            h.assertTrue(network(h, 1).supply() == 0, "still water must not give power");
+            h.succeed();
+        });
+    }
+
+    /** What a player gets from a bucket emptied on top. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void waterOnBothSidesCancelsOut(GameTestHelper h) {
+        h.setBlock(at(3), ModBlocks.WATER_WHEEL.get());
+        h.setBlock(at(3).above(2), Blocks.WATER);
+        h.runAfterDelay(120, () -> {
+            problem(h, at(3), "message.rttc.water_wheel.both_ways");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void waterWheelNeedsRoom(GameTestHelper h) {
+        wheels(h, 1);
+        BlockPos other = at(0).above(2).north(); // its paddles would cross ours
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(network(h, 0).supply() == WaterWheelBlockEntity.POWER, "should run");
+            h.setBlock(at(0).north(), Blocks.STONE);
+        });
+        h.runAfterDelay(100, () -> {
+            problem(h, at(0), "message.rttc.water_wheel.blocked");
+            h.setBlock(at(0).north(), Blocks.AIR);
+            h.setBlock(other, ModBlocks.WATER_WHEEL.get());
+        });
+        h.runAfterDelay(150, () -> {
+            problem(h, at(0), "message.rttc.water_wheel.too_close");
+            h.setBlock(other, Blocks.AIR);
+        });
+        h.runAfterDelay(200, () -> {
+            problem(h, at(0), null);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void clutchLetsGoOnRedstone(GameTestHelper h) {
+        wheels(h, 1);
+        shaft(h, 1, KineticMaterial.WOOD);
+        h.setBlock(at(2), ModBlocks.CLUTCHES.get(KineticMaterial.WOOD).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        shaft(h, 3, KineticMaterial.WOOD);
+        h.runAfterDelay(50, () -> {
+            turning(h, 3, true);
+            h.setBlock(at(2).above(), Blocks.REDSTONE_BLOCK);
+        });
+        h.runAfterDelay(55, () -> {
+            h.assertBlockProperty(at(2), ClutchBlock.ENGAGED, false);
+            turning(h, 1, true);
+            turning(h, 3, false);
+            h.setBlock(at(2).above(), Blocks.AIR);
+        });
+        h.runAfterDelay(80, () -> {
+            turning(h, 3, true);
+            h.succeed();
+        });
+    }
+
+    /** Five wheels make 1000 Nm, more than wood takes. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void tooMuchPowerBreaksTheWeakestShaft(GameTestHelper h) {
+        wheels(h, 5);
+        shaft(h, 5, KineticMaterial.IRON);
+        shaft(h, 6, KineticMaterial.WOOD);
+        h.runAfterDelay(60, () -> h.assertBlockPresent(ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get(), at(6))); // creaks first
+        h.runAfterDelay(250, () -> {
+            h.assertBlockPresent(Blocks.AIR, at(6));
+            h.assertBlockPresent(ModBlocks.SHAFTS.get(KineticMaterial.IRON).get(), at(5));
+            h.assertTrue(network(h, 5).supply() == 5 * WaterWheelBlockEntity.POWER, "five wheels add up, got " + network(h, 5).supply());
+            h.succeed();
+        });
+    }
+
+    /** A flickering clutch next to an overloaded shaft renews the network all the time; that must not save the shaft. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void redstoneClockDoesNotSaveAnOverloadedShaft(GameTestHelper h) {
+        wheels(h, 5);
+        shaft(h, 5, KineticMaterial.WOOD);
+        BlockPos clutch = at(5).above();
+        h.setBlock(clutch, ModBlocks.CLUTCHES.get(KineticMaterial.IRON).get());
+        h.onEachTick(() -> {
+            if (h.getTick() % 10 == 0) {
+                h.setBlock(clutch.above(), h.getTick() % 20 == 0 ? Blocks.REDSTONE_BLOCK : Blocks.AIR);
+            }
+        });
+        h.runAfterDelay(250, () -> {
+            h.assertBlockPresent(Blocks.AIR, at(5));
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void waterWheelWorksAlongZAndBackwards(GameTestHelper h) {
+        for (int x = 2; x <= 6; x++) {
+            h.setBlock(new BlockPos(x, 1, Z), Blocks.STONE);
+        }
+        // falls past the low x side, so the other way around than in wheels()
+        for (BlockPos p : List.of(new BlockPos(4, 5, Z), new BlockPos(2, 5, Z), new BlockPos(3, 5, Z - 1), new BlockPos(3, 5, Z + 1))) {
+            h.setBlock(p, Blocks.STONE);
+        }
+        h.setBlock(new BlockPos(3, 5, Z), Blocks.WATER);
+        h.setBlock(at(4), ModBlocks.WATER_WHEEL.get().defaultBlockState().setValue(WaterWheelBlock.AXIS, Direction.Axis.Z));
+        h.runAfterDelay(100, () -> {
+            WaterWheelBlockEntity wheel = h.getBlockEntity(at(4));
+            h.assertTrue(wheel.supply() == WaterWheelBlockEntity.POWER, "should run");
+            boolean reversed = h.getBlockState(at(4)).getValue(WaterWheelBlock.REVERSED);
+            h.setBlock(new BlockPos(3, 5, Z), Blocks.STONE);
+            h.setBlock(new BlockPos(5, 5, Z), Blocks.WATER);
+            h.setBlock(new BlockPos(6, 5, Z), Blocks.STONE);
+            h.setBlock(new BlockPos(5, 5, Z - 1), Blocks.STONE);
+            h.setBlock(new BlockPos(5, 5, Z + 1), Blocks.STONE);
+            var registries = h.getLevel().registryAccess();
+            WaterWheelBlockEntity loaded = new WaterWheelBlockEntity(wheel.getBlockPos(), wheel.getBlockState());
+            loaded.loadWithComponents(wheel.saveWithoutMetadata(registries), registries);
+            h.assertTrue(loaded.supply() == WaterWheelBlockEntity.POWER, "should still run after loading");
+            h.runAfterDelay(90, () -> {
+                h.assertTrue(h.getBlockState(at(4)).getValue(WaterWheelBlock.REVERSED) != reversed, "water on the other side should turn it the other way");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void waterDoesNotWashPartsAway(GameTestHelper h) {
+        List<Block> parts = List.of(ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get(), ModBlocks.CLUTCHES.get(KineticMaterial.WOOD).get(),
+                ModBlocks.WATER_WHEEL.get(), ModBlocks.SAW.get());
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        for (int i = 0; i < parts.size(); i++) {
+            h.setBlock(new BlockPos(1 + i, 2, 3), parts.get(i));
+        }
+        h.setBlock(new BlockPos(3, 2, 5), Blocks.WATER);
+        h.runAfterDelay(100, () -> {
+            for (int i = 0; i < parts.size(); i++) {
+                h.assertBlockPresent(parts.get(i), new BlockPos(1 + i, 2, 3));
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void clutchPlacedNextToRedstoneIsOpen(GameTestHelper h) {
+        h.setBlock(at(3).below(), Blocks.REDSTONE_BLOCK);
+        BlockPos below = h.absolutePos(at(3).below());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.CLUTCHES.get(KineticMaterial.WOOD).get()));
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(below.getCenter().add(0, 0.5, 0), Direction.UP, below, false)));
+        h.assertBlockProperty(at(3), ClutchBlock.ENGAGED, false);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void hoppersFeedAndEmptyTheSaw(GameTestHelper h) {
+        SawBlockEntity saw = saw(h, 3);
+        h.setBlock(at(4), Blocks.STONE); // so the planks must go down
+        h.setBlock(at(3).above(), Blocks.HOPPER);
+        h.setBlock(at(3).below(), Blocks.HOPPER);
+        HopperBlockEntity above = h.getBlockEntity(at(3).above()), below = h.getBlockEntity(at(3).below());
+        above.setItem(0, new ItemStack(Items.STICK));
+        above.setItem(1, new ItemStack(Items.OAK_LOG, 3));
+        saw.setItem(ProcessorBlockEntity.OUTPUT, new ItemStack(Items.OAK_PLANKS, 6));
+        h.succeedWhen(() -> {
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 3, "the logs should go in and stay in");
+            h.assertTrue(below.countItem(Items.OAK_PLANKS) == 6, "the planks should come out");
+            h.assertTrue(above.countItem(Items.STICK) == 1, "sticks can't be sawn");
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void sawIsFilledByHandAndDropsItsContents(GameTestHelper h) {
+        SawBlockEntity saw = saw(h, 3);
+        for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+            Player player = h.makeMockPlayer(mode);
+            player.getAbilities().instabuild = mode == GameType.CREATIVE;
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_LOG, 5));
+            BlockPos pos = h.absolutePos(at(3));
+            h.getBlockState(at(3)).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
+            int left = player.getMainHandItem().getCount();
+            h.assertTrue(left == (mode == GameType.CREATIVE ? 5 : 0), mode + " player should not have " + left);
+        }
+        h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 10, "both should have put in 5");
+        h.destroyBlock(at(3));
+        h.assertItemEntityCountIs(Items.OAK_LOG, at(3), 2, 10);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void cutOffShaftsStop(GameTestHelper h) {
+        wheels(h, 1);
+        for (int x = 1; x <= 4; x++) {
+            shaft(h, x, KineticMaterial.WOOD);
+        }
+        h.runAfterDelay(50, () -> {
+            turning(h, 4, true);
+            h.setBlock(at(2), Blocks.AIR);
+        });
+        h.runAfterDelay(53, () -> {
+            turning(h, 1, true);
+            turning(h, 3, false);
+            turning(h, 4, false);
+            h.setBlock(at(0), Blocks.AIR);
+        });
+        h.runAfterDelay(56, () -> {
+            turning(h, 1, false);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void shaftsOnlyConnectAtTheirEnds(GameTestHelper h) {
+        shaft(h, 1, KineticMaterial.WOOD);
+        shaft(h, 2, KineticMaterial.WOOD);
+        h.setBlock(at(3), ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get()); // upright
+        h.setBlock(at(2).above(), ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get());
+        h.assertTrue(network(h, 1).size() == 2, "two shafts in line should connect, and nothing else: " + network(h, 1).size());
+        h.setBlock(at(3), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+        h.assertTrue(network(h, 1).size() == 3, "a gearbox should connect");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void networkIsFoundAgainWhenChunksComeAndGo(GameTestHelper h) {
+        shaft(h, 1, KineticMaterial.WOOD);
+        shaft(h, 2, KineticMaterial.WOOD);
+        KineticNetwork before = network(h, 1);
+        h.assertTrue(before == network(h, 2), "both shafts should share one network");
+        var chunk = h.getLevel().getChunkAt(h.absolutePos(at(1)));
+        KineticNetworks.onChunkUnload(new ChunkEvent.Unload(chunk));
+        KineticNetwork between = network(h, 1);
+        h.assertTrue(between != before && between.size() == 2, "unloading a chunk must drop its networks");
+        KineticNetworks.onChunkLoad(new ChunkEvent.Load(chunk, false));
+        h.assertTrue(between != network(h, 1), "loading a chunk must drop the networks at its edge");
+        h.succeed();
+    }
+
+    /** Higher than the template, so it cleans up after itself. */
+    @GameTest(template = EMPTY)
+    public static void tooManyPartsGiveNoPower(GameTestHelper h) {
+        List<BlockPos> all = BlockPos.betweenClosedStream(0, 1, 0, 7, 9, 7).map(BlockPos::immutable).toList();
+        all.forEach(p -> h.getLevel().setBlock(h.absolutePos(p), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get().defaultBlockState(), Block.UPDATE_CLIENTS));
+        KineticNetwork network = network(h, 1);
+        boolean ok = network.isTooLong() && network.size() == KineticNetwork.MAX_PARTS && network.speed() == 0;
+        all.forEach(p -> h.getLevel().setBlock(h.absolutePos(p), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+        h.assertTrue(ok, "576 gearboxes should be too many");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void blockedSawWaits(GameTestHelper h) {
+        wheels(h, 1);
+        SawBlockEntity saw = saw(h, 1);
+        h.setBlock(at(2), Blocks.STONE);
+        saw.setItem(ProcessorBlockEntity.OUTPUT, new ItemStack(Items.OAK_PLANKS, 60));
+        saw.insert(new ItemStack(Items.OAK_LOG));
+        h.runAfterDelay(150, () -> {
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 1 && saw.getItem(ProcessorBlockEntity.OUTPUT).getCount() == 60,
+                    "a full saw must not lose anything");
+            h.assertTrue(saw.demand() == 0, "a waiting saw needs no power");
+            problem(h, at(1), "message.rttc.kinetic.blocked");
+            h.setBlock(at(2), Blocks.AIR);
+        });
+        h.runAfterDelay(250, () -> {
+            h.assertTrue(saw.isEmpty(), "should have gone on");
+            h.assertItemEntityCountIs(Items.OAK_PLANKS, at(3), 6, 66);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void sawTakesThrownLogsOnly(GameTestHelper h) {
+        SawBlockEntity saw = saw(h, 3);
+        h.spawnItem(Items.STICK, 3.5F, Y + 1.2F, Z + 0.5F);
+        h.spawnItem(Items.SPRUCE_LOG, 3.5F, Y + 1.2F, Z + 0.5F);
+        h.succeedWhen(() -> {
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).is(Items.SPRUCE_LOG), "the log should go in");
+            h.assertItemEntityPresent(Items.STICK, at(3).above(), 2);
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void sawKeepsItsWorkWhenSaved(GameTestHelper h) {
+        SawBlockEntity saw = saw(h, 3);
+        saw.insert(new ItemStack(Items.OAK_LOG, 5));
+        saw.setItem(ProcessorBlockEntity.OUTPUT, new ItemStack(Items.OAK_PLANKS, 6));
+        var registries = h.getLevel().registryAccess();
+        CompoundTag tag = saw.saveWithoutMetadata(registries);
+        tag.putFloat("progress", 30);
+        SawBlockEntity loaded = new SawBlockEntity(saw.getBlockPos(), saw.getBlockState());
+        loaded.loadWithComponents(tag, registries);
+        h.assertTrue(loaded.getItem(0).getCount() == 5 && loaded.getItem(1).getCount() == 6
+                && loaded.saveWithoutMetadata(registries).getFloat("progress") == 30, "items and progress should survive");
+        h.assertTrue(saw.insert(new ItemStack(Items.BIRCH_LOG)).getCount() == 1, "other logs don't mix in");
+        h.assertTrue(saw.insert(new ItemStack(Items.OAK_LOG, 64)).getCount() == 5, "a slot holds 64");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void sawingBeatsTheCraftingTable(GameTestHelper h) {
+        var level = h.getLevel();
+        var recipes = level.getRecipeManager();
+        for (var log : BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.LOGS)) {
+            ItemStack stack = new ItemStack(log);
+            CraftingInput grid = CraftingInput.of(1, 1, List.of(stack));
+            ItemStack byHand = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid, level.registryAccess());
+            ItemStack sawn = recipes.getRecipeFor(ModRecipes.SAWING.get(), new SingleRecipeInput(stack), level)
+                    .map(r -> r.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
+            h.assertTrue(sawn.is(byHand.getItem()) && sawn.getCount() > byHand.getCount(), log + " should give more " + byHand + ", gives " + sawn);
+        }
+        h.succeed();
+    }
+
+    private static BlockPos at(int x) {
+        return new BlockPos(x, Y, Z);
+    }
+
+    /** Wheels side by side from x = 0, with water falling past one side of them into a walled basin. */
+    private static void wheels(GameTestHelper h, int count) {
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                if (x == 7 || z == 0 || z == 7) {
+                    h.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+                }
+            }
+        }
+        for (int x = 0; x < count; x++) {
+            h.setBlock(at(x), ModBlocks.WATER_WHEEL.get());
+            h.setBlock(new BlockPos(x, 5, Z), Blocks.STONE); // or it would also run over the axle and down the other side
+            h.setBlock(new BlockPos(x, 5, Z + 2), Blocks.STONE);
+            h.setBlock(new BlockPos(x + 1, 5, Z + 1), Blocks.STONE);
+            h.setBlock(new BlockPos(x, 5, Z + 1), Blocks.WATER);
+        }
+    }
+
+    private static void shaft(GameTestHelper h, int x, KineticMaterial material) {
+        h.setBlock(at(x), ModBlocks.SHAFTS.get(material).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+    }
+
+    /** With its output towards higher x. */
+    private static SawBlockEntity saw(GameTestHelper h, int x) {
+        h.setBlock(at(x), ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.EAST));
+        return h.getBlockEntity(at(x));
+    }
+
+    private static KineticNetwork network(GameTestHelper h, int x) {
+        KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(at(x)));
+        h.assertTrue(network != null, "no network at x = " + x);
+        network.update();
+        return network;
+    }
+
+    private static void turning(GameTestHelper h, int x, boolean turning) {
+        h.assertBlockProperty(at(x), KineticPart.TURNING, turning);
+    }
+
+    private static void problem(GameTestHelper h, BlockPos pos, String key) {
+        var problem = ((KineticMachine) h.getBlockEntity(pos)).problem();
+        String found = problem == null ? null : ((TranslatableContents) problem.getContents()).getKey();
+        h.assertTrue(Objects.equals(found, key), "problem should be " + key + ", is " + found);
+    }
+}

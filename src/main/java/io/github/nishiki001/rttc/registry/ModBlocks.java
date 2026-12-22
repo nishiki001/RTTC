@@ -1,12 +1,22 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.kinetic.SawBlock;
+import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
+import io.github.nishiki001.rttc.kinetic.ClutchBlock;
+import io.github.nishiki001.rttc.kinetic.GearboxBlock;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.ShaftBlock;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** Blocks (each with a block item registered in {@link ModItems}). */
@@ -26,6 +36,23 @@ public final class ModBlocks {
     public static final DeferredBlock<BloomeryBlock> BLOOMERY = ModRegistries.BLOCKS.register("bloomery",
             () -> new BloomeryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)
                     .lightLevel(s -> s.getValue(BloomeryBlock.LIT) ? 13 : 0)));
+
+    public static final Map<KineticMaterial, DeferredBlock<ShaftBlock>> SHAFTS = perMaterial("shaft", ShaftBlock::new);
+    public static final Map<KineticMaterial, DeferredBlock<GearboxBlock>> GEARBOXES = perMaterial("gearbox", GearboxBlock::new);
+    public static final Map<KineticMaterial, DeferredBlock<ClutchBlock>> CLUTCHES = perMaterial("clutch", ClutchBlock::new);
+    /** Counts as solid, or water would wash it away. */
+    public static final DeferredBlock<WaterWheelBlock> WATER_WHEEL = ModRegistries.BLOCKS.register("water_wheel",
+            () -> new WaterWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<SawBlock> SAW = ModRegistries.BLOCKS.register("saw",
+            () -> new SawBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.5F).noOcclusion().pushReaction(PushReaction.BLOCK)));
+
+    private static <B extends Block> Map<KineticMaterial, DeferredBlock<B>> perMaterial(String part, Function<KineticMaterial, B> block) {
+        Map<KineticMaterial, DeferredBlock<B>> blocks = new EnumMap<>(KineticMaterial.class);
+        for (KineticMaterial material : KineticMaterial.values()) {
+            blocks.put(material, ModRegistries.BLOCKS.register(material.prefix + "_" + part, () -> block.apply(material)));
+        }
+        return blocks;
+    }
 
     private ModBlocks() {}
 

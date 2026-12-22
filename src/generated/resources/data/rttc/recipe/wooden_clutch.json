@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    }
+  },
+  "pattern": [
+    " R ",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:wooden_clutch"
+  }
+}

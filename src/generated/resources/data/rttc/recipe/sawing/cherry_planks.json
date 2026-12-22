@@ -1,0 +1,10 @@
+{
+  "type": "rttc:sawing",
+  "ingredient": {
+    "tag": "minecraft:cherry_logs"
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:cherry_planks"
+  }
+}

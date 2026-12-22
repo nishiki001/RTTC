@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 plan** below: get Anton's go, then step 1.
+1. **M4 step 2** (plan below): hammer, iron plates, hopper recipe, bellows.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -27,7 +27,7 @@
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade
 
-## M4 plan: water and wind (design with Anton, checked with Gemini Neon, 2026-12-22; awaiting his go)
+## M4 plan: water and wind (design with Anton, checked with Gemini Neon, 2026-12-22; approved by Anton)
 iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, millstone → tin and the crucible → bronze → M5 steam.
 
 ### Content
@@ -35,6 +35,12 @@ iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, mi
   First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
 - **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. No direction of rotation. The gearbox
   connects all 6 sides.
+- **Materials (Anton):** shafts, gearboxes and clutches come in every `KineticMaterial` and all connect. Each has a limit: wood 800 Nm,
+  iron 3200. More power than the weakest part takes breaks it after 5 seconds of creaking.
+- **Clutch (Anton):** lets go on redstone, for example to save a windmill's shafts in a storm.
+- **Wind (Anton):** more in rain and much more in thunderstorms, enough to break wooden shafts. The formula should be a pain on purpose,
+  so that players work out the best spot: height with an odd best value, free space around it, neighbours stealing wind, a slow
+  wobble over the day. The windmill shows its factors on right-click, and the wiki prints the whole formula.
 - **Water wheel, windmill:** the only things that really turn (block entity renderer). Forgiving about where the water is.
 - **Machines have no screen.** Right-click with an empty hand on any part shows for example "200 / 300 Nm (67%)". Items are thrown in,
   put in by hand or by hopper; the output goes into an inventory next to it, or drops. Blocked output pauses the machine.
@@ -55,13 +61,13 @@ iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, mi
 - Never loads chunks. A network also remembers the unloaded chunks at its edge, and is dropped when any of its chunks loads or
   unloads, or a block in or next to it changes.
 - Over 512 shafts it stops and says so, instead of silently splitting.
-- `POWERED` on shafts drives the animated texture and flips for the whole network at once (rare, only between none and some power).
+- `TURNING` on shafts drives the animated texture and flips for the whole network at once (rare, only between none and some power).
 - Saw and millstone share one base and use real recipe types, with one JEI page kind.
 
 ### Steps (each one playable, reviewed and tested before its commit)
-1. [ ] Network, shaft, gearbox, water wheel, saw
+1. [x] Network, materials, shaft, gearbox, clutch, water wheel, saw
 2. [ ] Hammer, iron plates, hopper recipe, bellows
-3. [ ] Windmill, millstone
+3. [ ] Windmill with its formula and storms, millstone
 4. [ ] Tin ore, crucible, bronze
 
 ## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)

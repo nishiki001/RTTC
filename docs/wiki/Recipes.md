@@ -64,6 +64,27 @@ It works like vanilla bricks: single bricks are items, and four of them make a b
 
 Use the Adobe Bricks **block** here. This is one block of the tower. You need 28 more blocks [to build it](Bloomery.md).
 
+## Shafts and machines
+
+Any planks work. For iron parts, use iron ingots instead of planks and iron shafts instead of wooden ones.
+
+| Make | From |
+|---|---|
+| 4 Shafts | 3 Planks on top of each other |
+| 1 Gearbox | 4 Planks in the corners, 4 Shafts on the sides, middle empty |
+| 1 Clutch | Shaft, Planks, Shaft in a row, with Redstone Dust above the Planks |
+| 1 Water Wheel | 8 Planks around a Wooden Shaft |
+
+**Saw**
+
+| | | |
+|---|---|---|
+| | Iron Ingot | |
+| Iron Ingot | Iron Ingot | Iron Ingot |
+| Planks | Wooden Shaft | Planks |
+
+The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, and a block of bamboo into 3.
+
 ## Changed vanilla recipes
 
 | Recipe | Change |

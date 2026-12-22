@@ -251,3 +251,14 @@
 - 2026-12-22: M3 accepted. Shafts for M4 look like Better Than Wolves' axles: static model, animated texture (Anton).
 - 2026-12-22: Water and wind come before steam, as their own milestone M4 (Anton). Steam is M5, rails M6, electric M7; older entries
   use the old numbers. Bronze is alloyed in a crucible stoked by bellows, not milled and mixed, so kinetic power leads to steam.
+- 2026-12-22: Kinetic system (M4 step 1), after a talk with Gemini Neon.
+  - Shafts have no block entities; the blocks are the truth and a network is only a cache of places, found by flood fill and dropped on
+    any change next to it. Finding one with the most parts allowed takes about 0.2 ms, asking for its speed 59 ns.
+  - Networks hang on the level as an attachment that isn't saved. Chunks at the edge are remembered, so a network grows back when they load.
+  - All shafts of a network start and stop in the same tick. Spreading it out would rebuild the same chunk sections several times.
+  - Strain counts the power made, not used, so a storm can break shafts even when nothing runs. A broken part is lost.
+  - The wheel's 3x3 is only drawn, no dummy blocks: it checks the places now and then and says what is wrong.
+  - Water wheel: any clear push gives full power; water on both sides cancels out and has its own message.
+  - Strain is remembered per part outside the network, and heals as fast as it builds up. Otherwise a redstone clock on a nearby clutch
+    would renew the network and save the shaft forever (found in review).
+  - Wheels and machines have no limit of their own, so machines placed directly against each other pass on any power. Left like that for now.

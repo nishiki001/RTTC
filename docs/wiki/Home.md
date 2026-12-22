@@ -6,6 +6,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - **[Recipes](Recipes.md)**: every RTTC recipe, and which vanilla recipes changed
 - **[Charcoal Pit](Charcoal-Pit.md)**: lots of charcoal without a furnace
 - **[Bloomery](Bloomery.md)**: how to make iron
+- **[Water Power](Water-Power.md)**: shafts, the water wheel and the saw
 - **[Classic World](Classic-World.md)**: the old-style world type
 
 ## What's in the mod right now
@@ -13,7 +14,9 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 | Stage | Status |
 |---|---|
 | Stone age: flint tools, fire starter, charcoal pit, bloomery | Playable |
-| Steam: boilers, engines, shafts, item pipes | Planned |
+| Water and wind: shafts, water wheel, saw | Playable |
+| Water and wind: bellows, windmill, millstone, bronze | Planned |
+| Steam: boilers, engines, item pipes | Planned |
 | Rails: carts for moving items, tunnel bore | Planned |
 | Electricity: machines, cables, reactor | Planned |
 

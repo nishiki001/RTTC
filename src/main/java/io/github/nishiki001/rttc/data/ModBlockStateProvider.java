@@ -1,10 +1,19 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
+import io.github.nishiki001.rttc.kinetic.ClutchBlock;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -22,5 +31,137 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile bloomeryOff = models().orientable("bloomery", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front"), modLoc("block/adobe_bricks"));
         ModelFile bloomeryOn = models().orientable("bloomery_on", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front_on"), modLoc("block/adobe_bricks"));
         horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(BloomeryBlock.LIT) ? bloomeryOn : bloomeryOff);
+        for (KineticMaterial material : KineticMaterial.values()) {
+            shaft(material);
+            gearbox(material);
+            clutch(material);
+        }
+        waterWheel();
+        saw();
+    }
+
+    private void shaft(KineticMaterial material) {
+        String name = material.prefix + "_shaft";
+        ModelFile still = shaftModel(name, name, name + "_end"), turning = shaftModel(name + "_turning", name + "_turning", name + "_end");
+        getVariantBuilder(ModBlocks.SHAFTS.get(material).get()).forAllStatesExcept(state ->
+                along(state.getValue(BlockStateProperties.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), BlockStateProperties.WATERLOGGED);
+    }
+
+    private BlockModelBuilder shaftModel(String name, String side, String end) {
+        return shaftElement(models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/" + side)), side, end);
+    }
+
+    /** An upright shaft; the texture runs the same way around on all four sides. */
+    private BlockModelBuilder shaftElement(BlockModelBuilder model, String side, String end) {
+        return model.texture("shaft", modLoc("block/" + side)).texture("shaft_end", modLoc("block/" + end))
+                .element().from(5, 0, 5).to(11, 16, 11).allFaces((face, builder) -> {
+                    if (face.getAxis() == Direction.Axis.Y) {
+                        builder.uvs(5, 5, 11, 11).texture("#shaft_end").cullface(face);
+                    } else {
+                        builder.uvs(5, 0, 11, 16).texture("#shaft");
+                    }
+                }).end();
+    }
+
+    /** Turns an upright model along the axis. */
+    private static ConfiguredModel[] along(Direction.Axis axis, ModelFile model) {
+        return ConfiguredModel.builder().modelFile(model).rotationX(axis == Direction.Axis.Y ? 0 : 90).rotationY(axis == Direction.Axis.X ? 90 : 0).build();
+    }
+
+    private void gearbox(KineticMaterial material) {
+        String name = material.prefix + "_gearbox";
+        ModelFile still = models().cubeAll(name, modLoc("block/" + name)), turning = models().cubeAll(name + "_turning", modLoc("block/" + name + "_turning"));
+        getVariantBuilder(ModBlocks.GEARBOXES.get(material).get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(KineticPart.TURNING) ? turning : still).build());
+    }
+
+    /** Two plates on a shaft: together when engaged, apart when not. */
+    private void clutch(KineticMaterial material) {
+        String name = material.prefix + "_clutch", shaft = material.prefix + "_shaft";
+        ModelFile engaged = clutchModel(name, shaft, shaft + "_end", name, 4, 8, 8, 12);
+        ModelFile turning = clutchModel(name + "_turning", shaft + "_turning", shaft + "_end", name, 4, 8, 8, 12);
+        ModelFile apart = clutchModel(name + "_apart", shaft, shaft + "_end", name, 1, 5, 11, 15);
+        getVariantBuilder(ModBlocks.CLUTCHES.get(material).get()).forAllStates(state -> along(state.getValue(BlockStateProperties.AXIS),
+                !state.getValue(ClutchBlock.ENGAGED) ? apart : state.getValue(KineticPart.TURNING) ? turning : engaged));
+    }
+
+    private ModelFile clutchModel(String name, String shaft, String end, String plate, int from1, int to1, int from2, int to2) {
+        BlockModelBuilder model = shaftModel(name, shaft, end).texture("plate", modLoc("block/" + plate));
+        plate(model, from1, to1);
+        plate(model, from2, to2);
+        return model;
+    }
+
+    private static void plate(BlockModelBuilder model, int from, int to) {
+        model.element().from(2, from, 2).to(14, to, 14).allFaces((face, builder) -> {
+            if (face.getAxis() == Direction.Axis.Y) {
+                builder.uvs(2, 2, 14, 14).texture("#plate");
+            } else {
+                builder.uvs(2, 16 - to, 14, 16 - from).texture("#plate");
+            }
+        }).end();
+    }
+
+    private void waterWheel() {
+        ModelFile still = models().getExistingFile(modLoc("block/wooden_shaft")), turning = models().getExistingFile(modLoc("block/wooden_shaft_turning"));
+        getVariantBuilder(ModBlocks.WATER_WHEEL.get()).forAllStatesExcept(state ->
+                along(state.getValue(WaterWheelBlock.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), WaterWheelBlock.REVERSED);
+
+        // around the X axis, middle at 8 8 8, radius 23 of the 24 pixels that 3x3 blocks give
+        BlockModelBuilder rotor = models().withExistingParent("water_wheel_rotor", mcLoc("block/block")).renderType("cutout")
+                .texture("particle", mcLoc("block/oak_planks")).texture("frame", mcLoc("block/oak_planks")).texture("paddle", mcLoc("block/spruce_planks"));
+        box(rotor, 0, "#frame", 3, 4, 4, 13, 12, 12);
+        for (int angle : new int[] {0, 45}) {
+            for (int side = 0; side < 4; side++) {
+                spin(rotor, angle, side, "#frame", 6, 12, 7, 10, 24, 9); // spoke
+                spin(rotor, angle, side, "#paddle", 1, 21, 7.5F, 15, 31, 8.5F);
+                spin(rotor, angle, side, "#frame", 2.5F, 23, 1, 4.5F, 25, 15); // rim, on both sides
+                spin(rotor, angle, side, "#frame", 11.5F, 23, 1, 13.5F, 25, 15);
+            }
+        }
+        rotor.transforms()
+                .transform(ItemDisplayContext.GUI).rotation(20, 65, 0).scale(0.32F).end()
+                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.FIXED).rotation(0, 90, 0).scale(0.33F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.25F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.25F).end();
+    }
+
+    /** A box above the axle, turned around it by side * 90 + angle degrees. Models only allow 45 themselves. */
+    private static void spin(BlockModelBuilder model, int angle, int side, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        switch (side) {
+            case 0 -> box(model, angle, texture, x1, y1, z1, x2, y2, z2);
+            case 1 -> box(model, angle, texture, x1, 16 - z2, y1, x2, 16 - z1, y2);
+            case 2 -> box(model, angle, texture, x1, 16 - y2, 16 - z2, x2, 16 - y1, 16 - z1);
+            default -> box(model, angle, texture, x1, z1, 16 - y2, x2, z2, 16 - y1);
+        }
+    }
+
+    private static void box(BlockModelBuilder model, int angle, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        var element = model.element().from(x1, y1, z1).to(x2, y2, z2);
+        if (angle != 0) {
+            element.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(angle).end();
+        }
+        float x = x2 - x1, y = y2 - y1, z = z2 - z1;
+        element.allFaces((face, builder) -> { // one pixel of texture to a pixel of the model
+            float u = face.getAxis() == Direction.Axis.X ? z : x, v = face.getAxis() == Direction.Axis.Y ? z : y;
+            builder.uvs(0, 0, u, v).texture(texture);
+        }).end();
+    }
+
+    private void saw() {
+        ModelFile still = sawModel("saw", ""), turning = sawModel("saw_turning", "_turning");
+        horizontalBlock(ModBlocks.SAW.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+    }
+
+    private ModelFile sawModel(String name, String suffix) {
+        return models().withExistingParent(name, mcLoc("block/block")).renderType("cutout")
+                .texture("particle", mcLoc("block/oak_planks")).texture("side", modLoc("block/saw_side" + suffix))
+                .texture("front", modLoc("block/saw_front")).texture("top", modLoc("block/saw_top")).texture("blade", modLoc("block/saw_blade" + suffix))
+                .element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).cullface(face)
+                        .texture(face == Direction.NORTH ? "#front" : face == Direction.UP ? "#top" : "#side")).end()
+                .element().from(8, 8, 0).to(8, 24, 16).face(Direction.EAST).uvs(0, 0, 16, 16).texture("#blade").end()
+                .face(Direction.WEST).uvs(16, 0, 0, 16).texture("#blade").end().end();
     }
 }

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -38,6 +39,25 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.bloomery.no_ore", "Needs raw iron");
         add("gui.rttc.bloomery.no_fuel", "Needs charcoal");
         add("gui.rttc.bloomery.take_ingots", "Take the iron out first");
+        for (KineticMaterial material : KineticMaterial.values()) {
+            add("block.rttc." + material.prefix + "_shaft", material.englishName + " Shaft");
+            add("block.rttc." + material.prefix + "_gearbox", material.englishName + " Gearbox");
+            add("block.rttc." + material.prefix + "_clutch", material.englishName + " Clutch");
+        }
+        add("block.rttc.water_wheel", "Water Wheel");
+        add("block.rttc.saw", "Saw");
+        add("message.rttc.kinetic.still", "No power");
+        add("message.rttc.kinetic.running", "%s / %s Nm used");
+        add("message.rttc.kinetic.slow", "Needs %s Nm, has %s Nm: running at %s%%");
+        add("message.rttc.kinetic.overload", "Too much power: %s Nm, but the weakest part takes %s Nm!");
+        add("message.rttc.kinetic.too_long", "Too many connected parts, the limit is %s");
+        add("message.rttc.kinetic.blocked", "The output is blocked");
+        add("message.rttc.water_wheel.no_water", "Needs flowing water along its paddles");
+        add("message.rttc.water_wheel.both_ways", "The water pushes it both ways: wall off one side");
+        add("message.rttc.water_wheel.blocked", "Something is in the way of the wheel");
+        add("message.rttc.water_wheel.too_close", "Too close to another water wheel");
+        add("tooltip.rttc.kinetic.limit", "Takes up to %s Nm");
+        add("jei.rttc.kinetic", "%s s at %s Nm");
         add("jei.rttc.multiblock", "Multiblock Structure");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");

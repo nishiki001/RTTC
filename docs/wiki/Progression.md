@@ -27,4 +27,12 @@ All recipes are on the [Recipes](Recipes.md) page.
 ## After iron
 
 With iron you can make everything vanilla iron gives you: flint and steel that always works, a bucket, shears, iron tools, rails and so on. The next RTTC
-stage, **steam**, isn't in the mod yet.
+stage is water and wind.
+
+## Water and wind
+
+1. **Water wheel and shafts.** They only need wood. Put the wheel in flowing water.
+2. **Saw.** 4 iron. It cuts 6 planks from a log instead of 4, and works on its own with a hopper and a chest.
+
+[Water Power](Water-Power.md) shows how to build it. Bellows, windmill, millstone and bronze come next, then **steam**. They
+aren't in the mod yet.

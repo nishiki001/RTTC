@@ -1,0 +1,229 @@
+package io.github.nishiki001.rttc.kinetic;
+
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+/**
+ * Parts that are connected. It only remembers places; power is added up from the machines, at most once a tick. It never loads
+ * chunks. When anything about its shape changes it is thrown away and found again, see {@link KineticNetworks}.
+ */
+public final class KineticNetwork {
+    public static final int MAX_PARTS = 512;
+    private static final int EDGE_CHECK_INTERVAL = 40;
+
+    private final KineticNetworks owner;
+    private final ServerLevel level;
+    final LongArrayList parts = new LongArrayList();
+    /** Chunks it is in, and those at its edge that weren't loaded. */
+    final LongSet chunks = new LongOpenHashSet();
+    private final LongSet unloadedChunks = new LongOpenHashSet();
+    private final List<BlockPos> machines = new ArrayList<>();
+    private boolean tooLong;
+    private int limit = Integer.MAX_VALUE;
+    boolean valid = true;
+
+    private long updated = Long.MIN_VALUE;
+    private int supply, demand;
+    @Nullable
+    private Boolean turning; // null until the first update
+    private long nextEdgeCheck;
+    @Nullable
+    private BlockPos weakest;
+    private int weakestAt; // the supply it was chosen at
+
+    KineticNetwork(KineticNetworks owner, ServerLevel level, BlockPos start) {
+        this.owner = owner;
+        this.level = level;
+        find(start);
+    }
+
+    private void find(BlockPos start) {
+        LongSet seen = new LongOpenHashSet();
+        seen.add(start.asLong());
+        this.parts.add(start.asLong());
+        for (int i = 0; i < this.parts.size(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            BlockState state = loadedState(pos);
+            if (state == null || !(state.getBlock() instanceof KineticPart part)) {
+                continue; // only possible for the start
+            }
+            this.chunks.add(ChunkPos.asLong(pos));
+            this.limit = Math.min(this.limit, part.limit());
+            if (state.getBlock() instanceof EntityBlock) {
+                this.machines.add(pos);
+            }
+            for (Direction side : Direction.values()) {
+                if (!part.connects(state, side)) {
+                    continue;
+                }
+                BlockPos next = pos.relative(side);
+                if (seen.contains(next.asLong())) {
+                    continue;
+                }
+                BlockState nextState = loadedState(next);
+                if (nextState == null) {
+                    this.unloadedChunks.add(ChunkPos.asLong(next));
+                } else if (nextState.getBlock() instanceof KineticPart nextPart && nextPart.connects(nextState, side.getOpposite())) {
+                    if (this.parts.size() == MAX_PARTS) {
+                        this.tooLong = true;
+                        continue;
+                    }
+                    seen.add(next.asLong());
+                    this.parts.add(next.asLong());
+                }
+            }
+        }
+        this.chunks.addAll(this.unloadedChunks);
+    }
+
+    @Nullable
+    private BlockState loadedState(BlockPos pos) {
+        LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
+        return chunk == null ? null : chunk.getBlockState(pos);
+    }
+
+    /** Machines call this while they run: how fast they go, from 0 to 1. All of them share a lack of power equally. */
+    public float speed() {
+        update();
+        if (this.supply == 0) {
+            return 0;
+        }
+        return this.demand <= this.supply ? 1 : this.supply / (float) this.demand;
+    }
+
+    public int supply() {
+        return this.supply;
+    }
+
+    public int demand() {
+        return this.demand;
+    }
+
+    /** What the weakest part takes, in Nm. */
+    public int limit() {
+        return this.limit;
+    }
+
+    public boolean isTooLong() {
+        return this.tooLong;
+    }
+
+    public int size() {
+        return this.parts.size();
+    }
+
+    /** Adds up the power, starts or stops the shafts, and strains them if it is too much. Sources call it now and then. */
+    public void update() {
+        long now = this.level.getGameTime();
+        if (!this.valid || now == this.updated) {
+            return;
+        }
+        this.updated = now;
+        if (!this.unloadedChunks.isEmpty() && now >= this.nextEdgeCheck) {
+            this.nextEdgeCheck = now + EDGE_CHECK_INTERVAL;
+            if (edgeLoaded()) {
+                this.owner.drop(this);
+                return;
+            }
+        }
+        int made = 0, needed = 0;
+        for (BlockPos pos : this.machines) {
+            LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
+            if (chunk == null) { // on its way out, before the unload event
+                this.owner.drop(this);
+                return;
+            }
+            if (chunk.getBlockEntity(pos) instanceof KineticMachine machine) {
+                made += machine.supply();
+                needed += machine.demand();
+            }
+        }
+        this.supply = this.tooLong ? 0 : made;
+        this.demand = needed;
+        setTurning(this.supply > 0);
+        strain(now);
+    }
+
+    private boolean edgeLoaded() {
+        return this.unloadedChunks.longStream().anyMatch(c -> this.level.getChunkSource().getChunkNow(ChunkPos.getX(c), ChunkPos.getZ(c)) != null);
+    }
+
+    private void setTurning(boolean turning) {
+        if (this.turning != null && this.turning == turning) {
+            return;
+        }
+        this.turning = turning;
+        this.parts.forEach(p -> {
+            BlockPos pos = BlockPos.of(p);
+            BlockState state = loadedState(pos);
+            if (state != null && state.hasProperty(KineticPart.TURNING) && state.getValue(KineticPart.TURNING) != turning) {
+                this.level.setBlock(pos, state.setValue(KineticPart.TURNING, turning), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        });
+    }
+
+    /** Too much power: the weakest part closest to a source creaks, then breaks. */
+    private void strain(long now) {
+        if (this.supply <= this.limit) {
+            return;
+        }
+        if (this.weakest == null || this.weakestAt != this.supply) {
+            this.weakest = weakest();
+            this.weakestAt = this.supply;
+        }
+        BlockPos pos = this.weakest;
+        BlockState state = pos == null ? null : loadedState(pos);
+        if (state == null) {
+            return;
+        }
+        switch (this.owner.strain(pos, now)) {
+            case HOLDS -> {}
+            case CREAKS -> {
+                this.level.playSound(null, pos, SoundEvents.LADDER_STEP, SoundSource.BLOCKS, 1.0F, 0.5F);
+                this.level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        8, 0.3, 0.3, 0.3, 0);
+            }
+            case BREAKS -> {
+                this.level.playSound(null, pos, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 0.7F, 1.0F);
+                this.level.destroyBlock(pos, false); // which also ends this network
+            }
+        }
+    }
+
+    /** The same one wherever the network was found from, so that its strain adds up. */
+    @Nullable
+    private BlockPos weakest() {
+        List<BlockPos> sources = this.machines.stream()
+                .filter(m -> this.level.getBlockEntity(m) instanceof KineticMachine machine && machine.supply() > 0).toList();
+        BlockPos weakest = null;
+        int closest = Integer.MAX_VALUE;
+        for (int i = 0; i < this.parts.size(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            BlockState state = loadedState(pos);
+            if (state != null && state.getBlock() instanceof KineticPart part && part.limit() == this.limit) {
+                int distance = sources.stream().mapToInt(pos::distManhattan).min().orElse(0);
+                if (distance < closest || distance == closest && pos.compareTo(weakest) < 0) {
+                    closest = distance;
+                    weakest = pos;
+                }
+            }
+        }
+        return weakest;
+    }
+}

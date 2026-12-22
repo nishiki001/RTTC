@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
@@ -31,6 +32,9 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStopped);
         NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(KineticNetworks::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(KineticNetworks::onChunkLoad);
+        NeoForge.EVENT_BUS.addListener(KineticNetworks::onChunkUnload);
     }
 
     public static ResourceLocation id(String path) {
