@@ -85,6 +85,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("item.rttc.locomotive", "Steam Locomotive");
+        add("entity.rttc.locomotive", "Steam Locomotive");
+        add("jei.rttc.locomotive", "Pulls or pushes minecarts. Fill it with coal and water, sneak and right-click to start or stop it, or get in and use the forward and back keys. Right-click a cart with a chain to couple it to the next one. A powered rail without power is a stop.");
+        add("message.rttc.locomotive.on", "Driving: %1$s coal, %2$s of %3$s buckets of water");
+        add("message.rttc.locomotive.off", "Stopped: %1$s coal, %2$s of %3$s buckets of water");
+        add("message.rttc.locomotive.no_water", "It has no water");
+        add("message.rttc.locomotive.no_fuel", "It has no coal");
+        add("message.rttc.train.full", "This cart is coupled at both ends");
+        add("message.rttc.train.nothing_near", "There is no other cart close enough");
+        add("message.rttc.train.too_long", "A train can have at most %s carts");
         add("message.rttc.lift.no_floor", "There is no floor here to get out");
         add("message.rttc.tree_saw.building", "This looks like a building, not a tree");
         add("item.rttc.backpack", "Backpack");

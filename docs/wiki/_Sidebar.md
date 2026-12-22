@@ -7,6 +7,7 @@
 - [Coke and Steel](Coke-and-Steel.md)
 - [Pipes](Pipes.md)
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
+- [Trains](Trains.md)
 - [Tanks](Tanks.md)
 - [Farming](Farming.md)
 - [Leather](Leather.md)

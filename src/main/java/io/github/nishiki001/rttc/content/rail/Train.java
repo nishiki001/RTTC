@@ -1,0 +1,231 @@
+package io.github.nishiki001.rttc.content.rail;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.Iterator;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.level.block.PoweredRailBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Carts that hang together. The one in front moves on the rails like any cart of vanilla's; the others are put on the way it took, each
+ * at a fixed distance behind the one before. So they always take the same turns, and nothing can swing or tear. When the train goes the
+ * other way, its last cart becomes the first. Not saved: the way is found again from where the carts stand.
+ */
+final class Train {
+    /** So that all of it fits into the 3 x 3 chunks around its locomotive. */
+    static final int MOST = 10;
+    /** Along the rails, from the middle of a cart to the middle of the next. */
+    private static final double DISTANCE = 1.6;
+    /** How fast a cart that is too far behind gets closer, in blocks a tick. */
+    private static final double CATCH_UP = 0.1;
+    private static final double ACCELERATION = 0.02;
+    /** Vanilla slows down a cart with somebody in it when it moves. */
+    private static final double RIDDEN = 0.75;
+    private static final double LITTLE = 1.0E-4, FAR = 3;
+
+    /** The first one is in front. */
+    final List<AbstractMinecart> carts;
+    /** Whether a cart is missing at one end, because it isn't loaded. Then the train stands still. */
+    final boolean incomplete;
+    private final Vec3[] held;
+    int waited;
+
+    /** Where the first cart was, latest first; and how far back on that the others are. */
+    private Deque<Vec3> way = new ArrayDeque<>();
+    private double[] behind;
+    private Vec3 ahead; // which way the first one goes, horizontal
+    private double speed;
+
+    Train(List<AbstractMinecart> carts, boolean incomplete) {
+        this.carts = carts;
+        this.incomplete = incomplete;
+        this.held = carts.stream().map(AbstractMinecart::position).toArray(Vec3[]::new);
+        findWay();
+        this.ahead = carts.size() > 1 ? horizontal(this.held[0].subtract(this.held[1])) : Vec3.ZERO;
+    }
+
+    private void findWay() {
+        this.way.clear();
+        this.behind = new double[this.carts.size()];
+        for (int i = 0; i < this.behind.length; i++) {
+            Vec3 pos = this.carts.get(i).position();
+            this.behind[i] = i == 0 ? 0 : this.behind[i - 1] + pos.distanceTo(this.way.getLast());
+            this.way.addLast(pos);
+        }
+    }
+
+    private static Vec3 horizontal(Vec3 vec) {
+        return vec.multiply(1, 0, 1).normalize();
+    }
+
+    /** After all carts have had their tick. */
+    void tick() {
+        if (this.incomplete) {
+            for (int i = 0; i < this.held.length; i++) {
+                AbstractMinecart cart = this.carts.get(i);
+                cart.setDeltaMovement(Vec3.ZERO);
+                if (!cart.position().equals(this.held[i])) {
+                    cart.setPos(this.held[i]);
+                }
+            }
+            return;
+        }
+        AbstractMinecart first = this.carts.getFirst();
+        double moved = advance(first);
+        double speed = speed(first, moved);
+        if (moved == 0 && speed == 0) {
+            this.speed = 0;
+            first.setDeltaMovement(0, first.getDeltaMovement().y, 0);
+            return;
+        }
+        if (speed < 0) {
+            turnAround();
+            first = this.carts.getFirst();
+            moved = 0;
+        }
+        this.speed = Math.abs(speed);
+        follow(moved);
+        first.setDeltaMovement(this.ahead.x * this.speed, first.getDeltaMovement().y, this.ahead.z * this.speed);
+    }
+
+    /** Remembers where the first cart is now, and returns how far that is from where it was. */
+    private double advance(AbstractMinecart first) {
+        double moved = first.position().distanceTo(this.way.getFirst());
+        if (moved > FAR) { // somebody has moved it
+            findWay();
+            return 0;
+        }
+        if (moved < LITTLE) {
+            return 0;
+        }
+        this.way.addFirst(first.position());
+        return moved;
+    }
+
+    /** How fast it goes on, less than 0 if backwards. */
+    private double speed(AbstractMinecart first, double moved) {
+        Vec3 motion = first.getDeltaMovement();
+        double speed = motion.horizontalDistance();
+        if (speed < LITTLE) {
+            speed = 0;
+        } else {
+            Vec3 direction = horizontal(motion);
+            if (this.ahead.equals(Vec3.ZERO) || direction.dot(this.ahead) > -0.1) { // it can be 0 in a curve
+                this.ahead = direction;
+            } else {
+                speed = -speed;
+            }
+        }
+        int pull = 0;
+        double pushes = 0; // what slopes and players did to the others
+        for (int i = 0; i < this.carts.size(); i++) {
+            AbstractMinecart cart = this.carts.get(i);
+            Vec3 direction = i == 0 ? this.ahead : horizontal(this.carts.get(i - 1).position().subtract(cart.position()));
+            if (i > 0) {
+                pushes += cart.getDeltaMovement().dot(direction);
+                cart.setDeltaMovement(Vec3.ZERO);
+            }
+            if (cart instanceof Locomotive engine) {
+                Vec3 heading = engine.follow(direction);
+                if (this.ahead.equals(Vec3.ZERO)) {
+                    this.ahead = heading;
+                }
+                pull += heading.dot(direction) < 0 ? -1 : 1;
+            }
+        }
+        boolean stop = isStop(first);
+        if (pull != 0 && !stop && burn()) {
+            double most = first.getMaxSpeedWithRail() / (first.isVehicle() ? RIDDEN : 1);
+            double before = moved < this.speed * RIDDEN / 2 ? Math.min(moved, this.speed) : this.speed; // something is in the way
+            before = speed < 0 ? speed : before;
+            return Mth.clamp(before + Math.signum(pull) * ACCELERATION, -most, most);
+        }
+        speed += pushes / this.carts.size();
+        return Math.abs(speed) < LITTLE ? 0 : speed;
+    }
+
+    /** Like for all carts, a powered rail without power is a stop. */
+    private static boolean isStop(AbstractMinecart first) {
+        BlockState rail = first.level().getBlockState(first.getCurrentRailPosition());
+        return rail.getBlock() instanceof PoweredRailBlock powered && !powered.isActivatorRail() && !rail.getValue(PoweredRailBlock.POWERED);
+    }
+
+    private boolean burn() {
+        boolean burns = false;
+        for (AbstractMinecart cart : this.carts) {
+            burns |= cart instanceof Locomotive engine && engine.burn();
+        }
+        return burns;
+    }
+
+    private void turnAround() {
+        int last = this.carts.size() - 1;
+        if (last == 0) {
+            this.ahead = this.ahead.scale(-1);
+            return;
+        }
+        Vec3 end = this.carts.get(last).position();
+        this.ahead = horizontal(end.subtract(this.carts.get(last - 1).position()));
+        double length = this.behind[last];
+        double[] turned = new double[last + 1];
+        for (int i = 0; i <= last; i++) {
+            turned[i] = length - this.behind[last - i];
+        }
+        this.behind = turned;
+        Collections.reverse(this.carts);
+        List<Vec3> way = new ArrayList<>(this.way); // it ends at the last cart or just behind it
+        if (way.size() > 1) {
+            way.removeLast();
+        }
+        way.add(end);
+        Collections.reverse(way);
+        this.way = new ArrayDeque<>(way);
+    }
+
+    /** Puts the others where they belong and forgets the way behind the last one. */
+    private void follow(double moved) {
+        if (this.carts.size() == 1) {
+            while (this.way.size() > 1) {
+                this.way.removeLast();
+            }
+            return;
+        }
+        Iterator<Vec3> points = this.way.iterator();
+        Vec3 from = points.next(), to = points.next();
+        double passed = 0, length = from.distanceTo(to);
+        int used = 2;
+        for (int i = 1; i < this.behind.length; i++) {
+            double stands = this.behind[i] + moved, target = this.behind[i - 1] + DISTANCE;
+            this.behind[i] = stands <= target ? stands : Math.max(target, stands - moved - CATCH_UP);
+            while (passed + length < this.behind[i] && points.hasNext()) {
+                passed += length;
+                from = to;
+                to = points.next();
+                length = from.distanceTo(to);
+                used++;
+            }
+            AbstractMinecart cart = this.carts.get(i);
+            Vec3 pos = length < LITTLE ? to : from.lerp(to, Math.min(1, (this.behind[i] - passed) / length));
+            if (pos.distanceToSqr(cart.position()) > LITTLE * LITTLE) {
+                cart.setPos(pos);
+                cart.setYRot((float) Math.toDegrees(Mth.atan2(from.z - to.z, from.x - to.x)));
+            }
+        }
+        while (this.way.size() > used) {
+            this.way.removeLast();
+        }
+    }
+
+    /** Whether everything where the missing cart must be is loaded; then it doesn't exist any more. */
+    boolean isMissingForGood() {
+        return this.carts.stream().allMatch(c -> BlockPos.betweenClosedStream(c.blockPosition().offset(-3, 0, -3), c.blockPosition().offset(3, 0, 3))
+                .allMatch(p -> Trains.areEntitiesLoaded(c, p)));
+    }
+}

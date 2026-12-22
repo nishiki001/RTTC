@@ -207,6 +207,8 @@ public final class ModBlockEntities {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.LOCOMOTIVE.get(), (locomotive, side) -> locomotive.fuel);
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.LOCOMOTIVE.get(), (locomotive, side) -> locomotive.water);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);

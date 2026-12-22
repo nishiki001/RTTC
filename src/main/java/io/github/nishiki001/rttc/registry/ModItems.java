@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
@@ -107,6 +108,8 @@ public final class ModItems {
             p -> new DivingHelmetItem(ModArmorMaterials.DIVING, p.durability(ArmorItem.Type.HELMET.getDurability(15))));
     public static final DeferredItem<RockDrillItem> ROCK_DRILL = ModRegistries.ITEMS.registerItem("rock_drill", RockDrillItem::new);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
+
+    public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
 
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");

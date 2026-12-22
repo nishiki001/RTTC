@@ -1,0 +1,270 @@
+package io.github.nishiki001.rttc.content.rail;
+
+import io.github.nishiki001.rttc.registry.ModAttachments;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import org.jetbrains.annotations.Nullable;
+
+/** All trains in a level: found when a coupled cart or a locomotive comes, and found again when one goes. Single vanilla carts cost nothing. */
+public final class Trains {
+    /** How close carts must be to couple them. */
+    private static final double REACH = 2.5;
+    /** Ticks until a cart that can't be found is given up. */
+    private static final int PATIENCE = 40;
+
+    private final ServerLevel level;
+    private final Map<AbstractMinecart, Train> byCart = new IdentityHashMap<>();
+    private final Set<Train> trains = new LinkedHashSet<>();
+    private final Set<AbstractMinecart> alone = new LinkedHashSet<>(); // to look at in this tick
+
+    public Trains(ServerLevel level) {
+        this.level = level;
+    }
+
+    private static Trains of(ServerLevel level) {
+        return level.getData(ModAttachments.TRAINS);
+    }
+
+    /** Carts of one train don't push or block each other. */
+    public static boolean areTogether(AbstractMinecart cart, Entity other) {
+        if (!(cart.level() instanceof ServerLevel level) || !(other instanceof AbstractMinecart)) {
+            return false;
+        }
+        Train train = of(level).byCart.get(cart);
+        return train != null && train.carts.size() > 1 && train == of(level).byCart.get(other);
+    }
+
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof AbstractMinecart cart && (cart instanceof Locomotive || !Couplings.of(cart).isEmpty())) {
+            of(level).alone.add(cart);
+        }
+    }
+
+    public static void onLeave(EntityLeaveLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof AbstractMinecart cart) {
+            Trains trains = of(level);
+            trains.alone.remove(cart);
+            trains.split(trains.byCart.get(cart));
+            trains.alone.remove(cart);
+            Entity.RemovalReason reason = cart.getRemovalReason();
+            if (reason != null && reason != Entity.RemovalReason.UNLOADED_TO_CHUNK && reason != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
+                trains.uncouple(cart);
+            }
+        }
+    }
+
+    /** Vanilla takes a cart away with the player in it, which would tear the train. */
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity().getVehicle() instanceof AbstractMinecart cart && (cart instanceof Locomotive || !Couplings.of(cart).isEmpty())) {
+            event.getEntity().stopRiding();
+        }
+    }
+
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            level.getExistingData(ModAttachments.TRAINS).ifPresent(Trains::tick);
+        }
+    }
+
+    private void tick() {
+        if (!this.alone.isEmpty()) {
+            List<AbstractMinecart> carts = List.copyOf(this.alone);
+            this.alone.clear();
+            carts.stream().filter(c -> !c.isRemoved() && !this.byCart.containsKey(c)).forEach(this::find);
+        }
+        List<Train> givenUp = new ArrayList<>(0);
+        for (Train train : this.trains) {
+            train.tick();
+            if (train.incomplete && ++train.waited >= PATIENCE) {
+                train.waited = 0;
+                if (train.isMissingForGood()) {
+                    givenUp.add(train);
+                }
+            }
+        }
+        for (Train train : givenUp) {
+            for (AbstractMinecart cart : train.carts) {
+                for (UUID other : partners(cart)) {
+                    if (cart(other) == null) {
+                        Couplings.of(cart).without(other).save(cart);
+                    }
+                }
+            }
+            split(train);
+        }
+    }
+
+    static boolean areEntitiesLoaded(AbstractMinecart cart, BlockPos pos) {
+        return ((ServerLevel) cart.level()).areEntitiesLoaded(ChunkPos.asLong(pos));
+    }
+
+    @Nullable
+    private AbstractMinecart cart(UUID id) {
+        return this.level.getEntity(id) instanceof AbstractMinecart cart && !cart.isRemoved() ? cart : null;
+    }
+
+    private static List<UUID> partners(AbstractMinecart cart) {
+        Couplings couplings = Couplings.of(cart);
+        return Stream.concat(couplings.first().stream(), couplings.second().stream()).toList();
+    }
+
+    private void find(AbstractMinecart start) {
+        List<AbstractMinecart> carts = new ArrayList<>();
+        carts.add(start);
+        boolean incomplete = false;
+        List<UUID> ends = partners(start);
+        for (int i = 0; i < ends.size(); i++) {
+            AbstractMinecart from = start;
+            UUID next = ends.get(i);
+            while (next != null) {
+                AbstractMinecart cart = cart(next);
+                if (cart == null) {
+                    incomplete = true;
+                    break;
+                }
+                if (!Couplings.of(cart).has(from.getUUID()) || carts.contains(cart)) {
+                    Couplings.of(from).without(next).save(from);
+                    break;
+                }
+                carts.add(i == 0 ? carts.size() : 0, cart);
+                UUID came = from.getUUID();
+                next = partners(cart).stream().filter(p -> !p.equals(came)).findFirst().orElse(null);
+                from = cart;
+            }
+        }
+        if (carts.size() == 1 && !incomplete && !(start instanceof Locomotive)) {
+            return;
+        }
+        for (AbstractMinecart cart : carts) {
+            split(this.byCart.get(cart));
+        }
+        Train train = new Train(carts, incomplete);
+        this.trains.add(train);
+        carts.forEach(c -> {
+            this.byCart.put(c, train);
+            this.alone.remove(c);
+        });
+    }
+
+    /** Forgets a train; its carts are looked at again. */
+    private void split(@Nullable Train train) {
+        if (train != null && this.trains.remove(train)) {
+            train.carts.forEach(this.byCart::remove);
+            this.alone.addAll(train.carts);
+        }
+    }
+
+    /** A right-click with a chain. */
+    public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        ItemStack stack = event.getItemStack();
+        if (!stack.is(Items.CHAIN) || !(event.getTarget() instanceof AbstractMinecart cart)) {
+            return;
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        if (event.getLevel() instanceof ServerLevel level) {
+            Player player = event.getEntity();
+            Trains trains = of(level);
+            if (player.isSecondaryUseActive()) {
+                trains.uncouple(cart);
+                return;
+            }
+            String problem = trains.couple(cart);
+            if (problem == null) {
+                stack.consume(1, player);
+                level.playSound(null, cart.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 1, 1);
+            } else {
+                player.displayClientMessage(Component.translatable("message.rttc.train." + problem, Train.MOST), true);
+            }
+        }
+    }
+
+    private int size(AbstractMinecart cart) {
+        Train train = this.byCart.get(cart);
+        return train == null ? 1 : train.carts.size();
+    }
+
+    /** With the closest cart that has a free end. Returns what is wrong, or null. */
+    @Nullable
+    String couple(AbstractMinecart cart) {
+        if (Couplings.of(cart).isFull()) {
+            return "full";
+        }
+        Train train = this.byCart.get(cart);
+        AbstractMinecart closest = null;
+        for (AbstractMinecart other : this.level.getEntitiesOfClass(AbstractMinecart.class, cart.getBoundingBox().inflate(REACH),
+                c -> c != cart && !Couplings.of(c).isFull() && (train == null || this.byCart.get(c) != train))) {
+            if (other.distanceTo(cart) <= REACH && (closest == null || other.distanceToSqr(cart) < closest.distanceToSqr(cart))) {
+                closest = other;
+            }
+        }
+        if (closest == null) {
+            return "nothing_near";
+        }
+        if (size(cart) + size(closest) > Train.MOST) {
+            return "too_long";
+        }
+        Couplings.of(cart).with(closest.getUUID()).save(cart);
+        Couplings.of(closest).with(cart.getUUID()).save(closest);
+        again(cart);
+        again(closest);
+        return null;
+    }
+
+    private void again(AbstractMinecart cart) {
+        split(this.byCart.get(cart));
+        if (!cart.isRemoved()) {
+            this.alone.add(cart);
+        }
+    }
+
+    /** From everything it hangs on. The chains drop. */
+    void uncouple(AbstractMinecart cart) {
+        for (UUID id : partners(cart)) {
+            AbstractMinecart other = cart(id);
+            if (other != null && Couplings.of(other).has(cart.getUUID())) {
+                Couplings.of(other).without(cart.getUUID()).save(other);
+                again(other);
+                Vec3 middle = cart.position().add(other.position()).scale(0.5);
+                Containers.dropItemStack(this.level, middle.x, middle.y + 0.5, middle.z, new ItemStack(Items.CHAIN));
+            }
+        }
+        Couplings.NONE.save(cart);
+        again(cart);
+    }
+
+    /** For tests: the carts of the train this one belongs to, first one first. */
+    static List<AbstractMinecart> trainOf(AbstractMinecart cart) {
+        Train train = of((ServerLevel) cart.level()).byCart.get(cart);
+        return train == null ? List.of() : train.carts;
+    }
+
+    static Trains in(ServerLevel level) {
+        return of(level);
+    }
+}

@@ -418,6 +418,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BTB").pattern("BPB").pattern(" S ")
                 .define('B', ModTags.BRONZE_PLATES).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('P', Items.PISTON).define('S', ModTags.STEEL_INGOTS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LOCOMOTIVE)
+                .pattern("BE").pattern("PM")
+                .define('B', ModBlocks.BOILER).define('E', ModBlocks.STEAM_ENGINE).define('P', ModTags.BRONZE_PLATES).define('M', Items.MINECART)
+                .unlockedBy("has_engine", has(ModBlocks.STEAM_ENGINE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.WHISTLE)
                 .pattern(" G ").pattern("BRB").pattern(" B ")
                 .define('B', ModTags.BRONZE_PLATES).define('G', Tags.Items.INGOTS_GOLD).define('R', Tags.Items.DUSTS_REDSTONE)

@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.lift.LiftCage;
+import io.github.nishiki001.rttc.content.rail.Locomotive;
+import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -18,6 +20,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.slf4j.Logger;
 
@@ -29,6 +32,7 @@ public final class RTTC {
     public RTTC(IEventBus modBus, ModContainer container) {
         ModRegistries.register(modBus);
         modBus.addListener(RTTCDataGen::gather);
+        modBus.addListener((RegisterTicketControllersEvent event) -> event.register(Locomotive.TICKETS));
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
@@ -41,6 +45,11 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
         NeoForge.EVENT_BUS.addListener(LiftCage::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
+        NeoForge.EVENT_BUS.addListener(Trains::onJoin);
+        NeoForge.EVENT_BUS.addListener(Trains::onLeave);
+        NeoForge.EVENT_BUS.addListener(Trains::onLogout);
+        NeoForge.EVENT_BUS.addListener(Trains::onInteract);
+        NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
         NeoForge.EVENT_BUS.addListener(KineticNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);

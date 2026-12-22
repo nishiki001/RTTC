@@ -50,6 +50,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
+            e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HARVESTER.get(), HarvesterRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STAMP_MILL.get(), StampMillRenderer::new);
@@ -104,6 +105,7 @@ public final class RTTCClient {
             e.register(SteamRenderers.COLLAR);
             e.register(FanRenderer.BLADES);
             e.register(HarvesterRenderer.ARMS);
+            e.register(LocomotiveRenderer.MODEL);
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);
@@ -116,6 +118,9 @@ public final class RTTCClient {
         });
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
+        NeoForge.EVENT_BUS.addListener(CouplingRenderer::onJoin);
+        NeoForge.EVENT_BUS.addListener(CouplingRenderer::onLeave);
+        NeoForge.EVENT_BUS.addListener(CouplingRenderer::render);
         modBus.addListener(ClassicLook::itemColors);
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));

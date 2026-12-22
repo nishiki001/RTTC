@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:boiler"
+    },
+    "E": {
+      "item": "rttc:steam_engine"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "BE",
+    "PM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:locomotive"
+  }
+}

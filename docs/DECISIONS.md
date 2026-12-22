@@ -373,3 +373,6 @@
 - 2026-12-23: Review of the steel batch. Lift: vanilla lets riders out anywhere and has no floor under a cage, so stepping in means riding, `EntityMountEvent` refuses to let you out over the
   shaft, and logging out puts you at a stop. Tree saw: refuses whole clusters that look like a building (logs beside the trunk's foot, or more than 4 far from leaves). Not fixed: a fluid
   hatch shared by two machines serves one of them.
+- 2026-12-23: Trains. No springs or pulling between carts, which jitters and derails: the first cart moves with vanilla's rail code, and every other cart is put on the recorded way of the first,
+  1.6 blocks behind the one before it (`Train`). Going backwards, the last cart becomes the first. Couplings are a synced attachment, so any mod's cart works. A train with a cart in an
+  unloaded chunk stands still. `AbstractMinecartMixin` stops carts of one train from pushing each other. A driving locomotive keeps 3x3 chunks loaded.

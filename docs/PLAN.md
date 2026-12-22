@@ -53,6 +53,14 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
 14. [x] **Harvester**: a scythe rotor that cuts and replants crops. **Tree saw**.
 15. [x] Fun: leather backpack, bronze diving helmet, steam whistle, rock drill (handheld, on steam).
 
+M6, rails (talked over with Gemini, `consult-rails`):
+16. [x] **Trains**: a chain couples any minecarts, up to 10. The first cart moves like vanilla's, the others follow the exact way it took.
+17. [x] **Steam locomotive**: coal and water, drives by itself or with a driver, keeps its chunks loaded while it drives.
+18. [ ] **Stations**: a rail where trains wait until nothing has been loaded or unloaded for a while. Actuators also reach carts (items, fluids, coal and water).
+19. [ ] **Tank cart**.
+20. [ ] **Steel rails** (faster on straight track) and a **routing switch** (by the locomotive's colour, or full/empty).
+21. [ ] **Tunnel bore**: drives by itself, digs 3x3, lays rails, pulls chest carts.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -72,7 +80,7 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
       Plan: `docs/plans/m4-water-and-wind.md`.
 - [x] M5 Steam (built; Anton has not tried it yet): boilers, engines, trip hammer, blower, pump, drill; first visible-item pipes.
       Plan: `docs/plans/m5-steam.md`.
-- [ ] M6 Rails and carts as main logistics; tunnel bore
+- [ ] M6 (under way, see 16-21 above) Rails and carts as main logistics; tunnel bore
 - [ ] M7 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

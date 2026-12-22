@@ -91,6 +91,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         slabBlock(ModBlocks.TREATED_SLAB.get(), modLoc("block/treated_planks"), modLoc("block/treated_planks"));
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
+        locomotive();
         whistle();
         harvester();
         treeSaw();
@@ -477,6 +478,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
         collar(actuatorBody("mechanical_actuator_item"));
         directional(ModBlocks.ACTUATOR.get(), body);
+    }
+
+    /** Its front is north. The driver stands between the boiler and the coal. */
+    private void locomotive() {
+        BlockModelBuilder model = part("locomotive", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("gold", mcLoc("block/gold_block"));
+        largeBox(model, "#dark", 2, 3, -1, 14, 5, 17);
+        for (int z : new int[] {0, 6, 12}) {
+            box(model, "#iron", 1, 0, z, 3, 4, z + 4);
+            box(model, "#iron", 13, 0, z, 15, 4, z + 4);
+        }
+        largeBox(model, "#iron", 3, 2, -3, 13, 5, -1);
+        box(model, "#metal", 4, 5, 0, 12, 13, 9);
+        largeBox(model, "#dark", 5, 6, -1, 11, 12, 0);
+        largeBox(model, "#dark", 6, 13, 1, 10, 20, 5);
+        largeBox(model, "#iron", 5, 20, 0, 11, 21, 6);
+        box(model, "#gold", 6, 13, 6, 10, 15, 9);
+        box(model, "#metal", 2, 5, 9, 4, 11, 16);
+        box(model, "#metal", 12, 5, 9, 14, 11, 16);
+        largeBox(model, "#metal", 2, 5, 16, 14, 11, 17);
+        box(model, "#dark", 4, 5, 14, 12, 9, 16);
     }
 
     private void whistle() {

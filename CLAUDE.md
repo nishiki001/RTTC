@@ -36,6 +36,7 @@ The mod must be fast, free of bugs and uniform.
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
 - `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts and fluid pipes use it.
+- `content/rail/`: trains. `Trains` finds them from the `Couplings` on minecarts, `Train` moves them. Our own carts are placed by `CartItem`.
 - `kinetic/`: the shared power system. Shafts and the like extend `TransmissionBlock` and come in every `KineticMaterial`; a source
   is a `KineticMachine`, and one with something big turning around it extends `RotorBlock`; a machine that turns one item into another extends `ProcessorBlock` and `ProcessorBlockEntity`.
   Shared helpers there: `Neighbours` (inventories and tanks next to a block), `Ejector` (output at the front), `MachineFilling` (right-click with items),

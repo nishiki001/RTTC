@@ -338,6 +338,13 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Bronze Plate | Piston | Bronze Plate |
 | | Steel Ingot | |
 
+**Steam Locomotive**
+
+| | |
+|---|---|
+| Boiler | Steam Engine |
+| Bronze Plate | Minecart |
+
 **Steam Whistle**
 
 | | | |

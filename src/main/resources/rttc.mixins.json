@@ -4,6 +4,7 @@
   "package": "io.github.nishiki001.rttc.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractMinecartMixin",
     "DataMapHooksMixin"
   ],
   "client": [

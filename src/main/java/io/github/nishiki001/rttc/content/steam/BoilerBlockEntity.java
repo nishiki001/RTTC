@@ -5,7 +5,6 @@ import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
-import io.github.nishiki001.rttc.registry.ModTags;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -16,8 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,7 +26,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -61,23 +57,7 @@ public class BoilerBlockEntity extends BlockEntity {
     @Nullable
     private BlockCapabilityCache<IFluidHandler, Direction> above;
 
-    /** Coal goes in and stays in. */
-    public final ItemStackHandler fuel = new ItemStackHandler(1) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(ModTags.BOILER_FUEL) && stack.getBurnTime(RecipeType.SMELTING) > 0;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    public final CoalBunker fuel = new CoalBunker(this::setChanged);
 
     public BoilerBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntities.BOILER.get(), pos, state, 1, 1);
@@ -148,7 +128,7 @@ public class BoilerBlockEntity extends BlockEntity {
         } else if (this.steam <= full - REKINDLE * this.size) {
             this.heating = true;
         }
-        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || !this.fuel.getStackInSlot(0).isEmpty())
+        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || this.fuel.count() > 0)
                 && isWhole() && (this.burning > 0 || refuel());
         if (lit) {
             this.burning -= this.coal;
@@ -193,19 +173,14 @@ public class BoilerBlockEntity extends BlockEntity {
     }
 
     private boolean refuel() {
-        ItemStack coal = this.fuel.getStackInSlot(0);
-        if (coal.isEmpty()) {
-            return false;
-        }
-        this.burning += coal.getBurnTime(RecipeType.SMELTING);
-        this.fuel.setStackInSlot(0, coal.copyWithCount(coal.getCount() - 1));
+        this.burning += this.fuel.burnOne();
         return this.burning > 0;
     }
 
     Component status() {
         Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
-                this.fuel.getStackInSlot(0).getCount()};
-        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.getStackInSlot(0).isEmpty() ? "no_fuel" : "status";
+                this.fuel.count()};
+        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.count() == 0 ? "no_fuel" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
     }
 

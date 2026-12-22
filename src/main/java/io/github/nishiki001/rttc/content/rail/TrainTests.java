@@ -1,0 +1,248 @@
+package io.github.nishiki001.rttc.content.rail;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModEntities;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ForcedChunksSavedData;
+import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PoweredRailBlock;
+import net.minecraft.world.level.block.RailBlock;
+import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class TrainTests {
+    private static final String EMPTY = "empty";
+    private static final int Y = 2;
+    private static final float EAST = -90, WEST = 90;
+
+    private TrainTests() {}
+
+    private static void rail(GameTestHelper h, int x, int z, RailShape shape) {
+        BlockPos pos = new BlockPos(x, Y, z);
+        h.setBlock(pos.below(), Blocks.STONE);
+        h.getLevel().setBlock(h.absolutePos(pos), Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    /** From 0 to 7 along x. */
+    private static void line(GameTestHelper h) {
+        for (int x = 0; x < 8; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+    }
+
+    private static void loop(GameTestHelper h) {
+        for (int i = 1; i < 6; i++) {
+            rail(h, i, 0, RailShape.EAST_WEST);
+            rail(h, i, 6, RailShape.EAST_WEST);
+            rail(h, 0, i, RailShape.NORTH_SOUTH);
+            rail(h, 6, i, RailShape.NORTH_SOUTH);
+        }
+        rail(h, 0, 0, RailShape.SOUTH_EAST);
+        rail(h, 6, 0, RailShape.SOUTH_WEST);
+        rail(h, 6, 6, RailShape.NORTH_WEST);
+        rail(h, 0, 6, RailShape.NORTH_EAST);
+    }
+
+    private static <T extends AbstractMinecart> T cart(GameTestHelper h, EntityType<T> type, double x, int z) {
+        T cart = type.create(h.getLevel());
+        cart.setPos(h.absoluteVec(new Vec3(x, Y + 0.0625, z + 0.5)));
+        h.getLevel().addFreshEntity(cart);
+        return cart;
+    }
+
+    private static Locomotive locomotive(GameTestHelper h, double x, int z) {
+        Locomotive locomotive = cart(h, ModEntities.LOCOMOTIVE.get(), x, z);
+        locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
+        locomotive.water.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        return locomotive;
+    }
+
+    private static void couple(GameTestHelper h, AbstractMinecart cart) {
+        String problem = Trains.in(h.getLevel()).couple(cart);
+        h.assertTrue(problem == null, "should couple, but " + problem);
+    }
+
+    private static double x(GameTestHelper h, Entity entity) {
+        return entity.getX() - h.absolutePos(BlockPos.ZERO).getX();
+    }
+
+    /** Around four corners again and again, without losing or pushing anybody. */
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void staysTogetherInCurves(GameTestHelper h) {
+        loop(h);
+        Locomotive locomotive = locomotive(h, 5, 0);
+        List<AbstractMinecart> carts = new ArrayList<>(List.of(locomotive));
+        for (double x : new double[] {3.4, 1.8, 0.9}) {
+            carts.add(x == 1.8 ? cart(h, EntityType.MINECART, x, 0) : cart(h, EntityType.CHEST_MINECART, x, 0));
+            couple(h, carts.getLast());
+        }
+        locomotive.start(EAST);
+        double[] driven = {0};
+        Vec3[] last = {locomotive.position()};
+        h.onEachTick(() -> {
+            driven[0] += locomotive.position().distanceTo(last[0]);
+            last[0] = locomotive.position();
+            if (h.getTick() < 60) {
+                return; // until they have closed up
+            }
+            for (int i = 0; i < carts.size(); i++) {
+                AbstractMinecart cart = carts.get(i);
+                h.assertTrue(BaseRailBlock.isRail(cart.level(), cart.blockPosition()), "cart " + i + " should be on the rails, is at " + cart.position());
+                double distance = i == 0 ? 1.5 : cart.position().distanceTo(carts.get(i - 1).position());
+                h.assertTrue(distance > 1.1 && distance < 1.65, "cart " + i + " is " + distance + " behind");
+            }
+        });
+        h.runAfterDelay(240, () -> {
+            h.assertTrue(driven[0] > 60, "should have driven several rounds, but only " + driven[0]);
+            h.succeed();
+        });
+    }
+
+    /** A powered rail without power is a stop for the whole train, and power lets it go on. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void stopsAtSignals(GameTestHelper h) {
+        line(h);
+        BlockPos signal = new BlockPos(5, Y, 3);
+        h.setBlock(signal, Blocks.POWERED_RAIL.defaultBlockState().setValue(PoweredRailBlock.SHAPE, RailShape.EAST_WEST));
+        Locomotive locomotive = locomotive(h, 2, 3);
+        AbstractMinecart cart = cart(h, EntityType.CHEST_MINECART, 0.7, 3);
+        couple(h, cart);
+        locomotive.start(EAST);
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(locomotive.blockPosition().equals(h.absolutePos(signal)), "should wait at the signal, is at " + x(h, locomotive));
+            double before = locomotive.getX();
+            h.runAfterDelay(10, () -> {
+                h.assertTrue(locomotive.getX() - before < 0.01, "should stand still");
+                h.setBlock(signal.below(), Blocks.REDSTONE_BLOCK);
+                h.runAfterDelay(20, () -> {
+                    h.assertTrue(x(h, locomotive) > 6, "should go on, is at " + x(h, locomotive));
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** In the middle of the train it pushes one cart and pulls the other, whichever way it goes. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void goesBothWays(GameTestHelper h) {
+        line(h);
+        AbstractMinecart west = cart(h, EntityType.CHEST_MINECART, 1.7, 3), east = cart(h, EntityType.CHEST_MINECART, 4.9, 3);
+        Locomotive locomotive = locomotive(h, 3.3, 3);
+        couple(h, west);
+        couple(h, east);
+        locomotive.start(EAST);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(x(h, locomotive) > 4, "should go east, is at " + x(h, locomotive));
+            locomotive.start(WEST);
+            h.runAfterDelay(50, () -> {
+                h.assertTrue(x(h, locomotive) < 3, "should go west, is at " + x(h, locomotive));
+                double front = locomotive.getX() - west.getX(), back = east.getX() - locomotive.getX();
+                h.assertTrue(Math.abs(front - 1.6) < 0.05 && Math.abs(back - 1.6) < 0.05, "should keep their distance: " + front + ", " + back);
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void needsCoalAndWater(GameTestHelper h) {
+        line(h);
+        Locomotive locomotive = cart(h, ModEntities.LOCOMOTIVE.get(), 2, 3);
+        locomotive.start(EAST);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(Math.abs(x(h, locomotive) - 2) < 0.01, "should stand still");
+            locomotive.fuel.insertItem(0, new ItemStack(Items.COAL), false);
+            locomotive.water.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+            h.runAfterDelay(20, () -> {
+                h.assertTrue(x(h, locomotive) > 3, "should go now");
+                h.assertTrue(locomotive.fuel.count() == 0 && locomotive.water.getFluidInTank(0).getAmount() < 1000, "and use coal and water");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void couplesAtTwoEnds(GameTestHelper h) {
+        line(h);
+        AbstractMinecart[] carts = new AbstractMinecart[4];
+        for (int i = 0; i < 4; i++) {
+            carts[i] = cart(h, EntityType.MINECART, 1 + 1.3 * i, 3);
+        }
+        Trains trains = Trains.in(h.getLevel());
+        couple(h, carts[0]);
+        couple(h, carts[2]);
+        h.runAfterDelay(3, () -> {
+            couple(h, carts[2]);
+            h.runAfterDelay(3, () -> {
+                h.assertTrue(Trains.trainOf(carts[0]).size() == 4, "should be one train of 4");
+                h.assertTrue("full".equals(trains.couple(carts[1])) && "nothing_near".equals(trains.couple(carts[0])), "no end is free but the two of the train itself");
+                carts[1].kill();
+                h.runAfterDelay(3, () -> {
+                    h.assertTrue(Couplings.of(carts[0]).isEmpty() && Trains.trainOf(carts[2]).size() == 2, "should be torn at the broken cart");
+                    h.assertItemEntityCountIs(Items.CHAIN, new BlockPos(2, Y, 3), 3, 2);
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** A cart in a chunk that isn't loaded is waited for, but not one that is gone. */
+    @GameTest(template = EMPTY)
+    public static void waitsForMissingCart(GameTestHelper h) {
+        line(h);
+        Locomotive locomotive = locomotive(h, 4, 3);
+        AbstractMinecart cart = cart(h, EntityType.MINECART, 2.7, 3);
+        couple(h, cart);
+        h.runAfterDelay(3, () -> {
+            cart.setRemoved(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+            locomotive.start(EAST);
+            h.runAfterDelay(20, () -> {
+                h.assertTrue(Math.abs(x(h, locomotive) - 4) < 0.01 && !Couplings.of(locomotive).isEmpty(), "should wait");
+                h.runAfterDelay(50, () -> {
+                    h.assertTrue(Couplings.of(locomotive).isEmpty() && x(h, locomotive) > 5, "should give up and go, is at " + x(h, locomotive));
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    private static boolean keepsLoaded(GameTestHelper h) {
+        ForcedChunksSavedData data = h.getLevel().getDataStorage().get(ForcedChunksSavedData.factory(), "chunks");
+        return data != null && !data.getEntityForcedChunks().getTickingChunks().isEmpty();
+    }
+
+    @GameTest(template = EMPTY, batch = "locomotive_chunks")
+    public static void keepsChunksLoadedWhileItDrives(GameTestHelper h) {
+        line(h);
+        Locomotive locomotive = locomotive(h, 2, 3);
+        h.runAfterDelay(2, () -> {
+            h.assertFalse(keepsLoaded(h), "not while it stands");
+            locomotive.start(EAST);
+            h.runAfterDelay(2, () -> {
+                h.assertTrue(keepsLoaded(h), "while it drives");
+                locomotive.kill();
+                h.runAfterDelay(2, () -> {
+                    h.assertFalse(keepsLoaded(h), "not when it is gone");
+                    h.succeed();
+                });
+            });
+        });
+    }
+}

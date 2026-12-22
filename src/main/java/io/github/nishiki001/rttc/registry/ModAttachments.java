@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
+import io.github.nishiki001.rttc.content.rail.Couplings;
+import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.HashSet;
 import java.util.Set;
@@ -24,6 +26,14 @@ public final class ModAttachments {
     /** Server levels only: every loaded windmill, because they take each other's wind. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> WINDMILLS =
             ModRegistries.ATTACHMENT_TYPES.register("windmills", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+
+    /** Server levels only. Not saved: found again from the carts. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Trains>> TRAINS =
+            ModRegistries.ATTACHMENT_TYPES.register("trains", () -> AttachmentType.builder(level -> new Trains((ServerLevel) level)).build());
+
+    /** On minecarts of any kind. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Couplings>> COUPLINGS = ModRegistries.ATTACHMENT_TYPES.register("couplings",
+            () -> AttachmentType.builder(() -> Couplings.NONE).serialize(Couplings.CODEC, c -> !c.equals(Couplings.NONE)).sync(Couplings.STREAM_CODEC).build());
 
     private ModAttachments() {}
 
