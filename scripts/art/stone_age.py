@@ -22,12 +22,7 @@ CLEAR = (0, 0, 0, 0)
 CHAR = [(0x16, 0x13, 0x12), (0x22, 0x1D, 0x1A), (0x30, 0x29, 0x24), (0x40, 0x37, 0x30)]
 EMBER = [(0xB0, 0x40, 0x14), (0xE0, 0x70, 0x20), (0xF8, 0xB0, 0x40)]
 COAL = [(0x10, 0x10, 0x12), (0x1C, 0x1C, 0x20), (0x2A, 0x2A, 0x30), (0x3C, 0x3C, 0x44), (0x58, 0x58, 0x60)]
-MUD = [(0x7E, 0x62, 0x44), (0x8C, 0x6E, 0x4C), (0x9A, 0x7A, 0x56), (0xA6, 0x86, 0x60)]
-STRAW = [(0xC8, 0xAE, 0x6A), (0xB4, 0x98, 0x58)]
-ADOBE = [(0xA8, 0x74, 0x48), (0xB8, 0x82, 0x52), (0xC6, 0x90, 0x5E), (0xD2, 0x9E, 0x6C)]
-JOINT = [(0x7C, 0x58, 0x3C), (0x8A, 0x64, 0x44)]
 STICK = [(0x28, 0x1E, 0x0B), (0x68, 0x4E, 0x1E), (0x89, 0x67, 0x27), (0x49, 0x36, 0x15)]
-SOOT = [(0x14, 0x12, 0x12), (0x24, 0x20, 0x1E), (0x36, 0x30, 0x2C)]
 GLOW = [(0xA8, 0x34, 0x10), (0xD8, 0x60, 0x18), (0xF4, 0x98, 0x28), (0xFC, 0xD0, 0x60)]
 
 
@@ -77,39 +72,6 @@ def charcoal_pile(rng):
                 x, y = (cx + dx) % N, (cy + dy) % N
                 v = 0.75 if (dx == 0 or dy == 0) else 0.35
                 put(im, x, y, pick(rng, COAL, v, 0.15))
-    return im
-
-
-def adobe(rng):
-    return brick(rng, MUD, straw=6)
-
-
-def brick(rng, colours, straw=0):
-    """One loose brick, seen from above at an angle: light top, darker front edge."""
-    im = blank()
-    top = [(x, y) for y in range(4, 10) for x in range(5 - (y - 4) // 2, 15 - (y - 4) // 2)]
-    for x, y in top:
-        put(im, x, y, pick(rng, colours, 0.95 if y == 4 else 0.7, 0.3))
-    for x in range(3, 13):
-        for y in (10, 11):
-            put(im, x, y, pick(rng, colours, 0.1, 0.15))
-    for y in range(5, 11):  # right-hand side
-        put(im, 15 - (y - 4) // 2, y, colours[0])
-    for x, y in rng.sample([p for p in top if 5 <= p[0] <= 11 and p[1] > 4], straw):
-        put(im, x, y, STRAW[rng.randrange(2)])
-    return im
-
-
-def bricks(rng):
-    im = blank()
-    for y in range(N):
-        offset = 0 if y // 4 % 2 == 0 else 4
-        for x in range(N):
-            if y % 4 == 3 or (x + offset) % 8 == 7:
-                put(im, x, y, pick(rng, JOINT, 0.5 + light(x, y)))
-            else:
-                edge = 0.2 if y % 4 == 0 else 0.0
-                put(im, x, y, pick(rng, ADOBE, 0.45 + edge + light(x, y), 0.3))
     return im
 
 
@@ -183,31 +145,11 @@ def bloomery_gui(rng):
     return im
 
 
-def bloomery_front(rng, lit: bool):
-    im = bricks(rng)
-    # arched mouth in the lower middle
-    for y in range(7, 15):
-        for x in range(4, 12):
-            if y == 7 and x in (4, 11):
-                continue
-            if lit:
-                heat = (y - 7) / 7  # hottest at the bottom
-                put(im, x, y, pick(rng, GLOW, 0.3 + heat * 0.6, 0.25))
-            else:
-                put(im, x, y, pick(rng, SOOT, 0.4, 0.3))
-    for x in range(4, 12):  # sill
-        put(im, x, 15, pick(rng, JOINT, 0.3))
-    return im
-
-
 # name -> (seed, painter)
 SPRITES = {
     "block/smouldering_log_pile": (3007, smouldering), "block/charcoal_pile": (3008, charcoal_pile),
-    "block/adobe_bricks": (3009, bricks), "item/adobe": (3010, adobe),
-    "item/adobe_brick": (3015, lambda r: brick(r, ADOBE)), "item/fire_starter": (3013, fire_starter),
+    "item/fire_starter": (3013, fire_starter),
     "gui/bloomery": (3014, bloomery_gui),
-    "block/bloomery_front": (3011, lambda r: bloomery_front(r, False)),
-    "block/bloomery_front_on": (3012, lambda r: bloomery_front(r, True)),
 }
 
 

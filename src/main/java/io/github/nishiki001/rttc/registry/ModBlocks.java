@@ -21,7 +21,7 @@ public final class ModBlocks {
 
     /** Fired adobe: the walls of a bloomery. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_ORANGE)));
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
     /** The bloomery's controller; glows while lit. */
     public static final DeferredBlock<BloomeryBlock> BLOOMERY = ModRegistries.BLOCKS.register("bloomery",
             () -> new BloomeryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)

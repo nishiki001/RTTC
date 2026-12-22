@@ -237,3 +237,5 @@
   - Not loaded is its own answer: a machine on a chunk border pauses instead of going out.
   - Not vanilla's `BlockPattern`: it tries every orientation and can't say what is missing.
   - Open for M6: walls that take cables or pipes need to know their controller, which this doesn't do yet.
+- 2026-12-22: Adobe and the bloomery are Programmer Art's bricks recoloured pale and sandy, with grains and straw
+  (`scripts/art/adobe.py`; Anton: stay as close to classic Minecraft textures as possible). Same in every world type.

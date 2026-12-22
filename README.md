@@ -24,6 +24,6 @@ Old-style textures for newer blocks and items (copper, raw ores, deepslate and m
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thank you! They keep that license; details are in
 [`src/main/resources/licenses/programmer-art-plus`](src/main/resources/licenses/programmer-art-plus).
 
-Some textures (copper ore, ingot and block, Classic's gravel, parts of the pack above) are Mojang's or based on Mojang's. They belong
-to Mojang and aren't covered by RTTC's license. RTTC is not an official Minecraft product and is not approved by or associated
-with Mojang or Microsoft.
+Some textures (copper ore, ingot and block, Classic's gravel, adobe bricks and the bloomery, parts of the pack above) are
+Mojang's or based on Mojang's. They belong to Mojang and aren't covered by RTTC's license. RTTC is not an official Minecraft
+product and is not approved by or associated with Mojang or Microsoft.
