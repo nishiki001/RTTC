@@ -159,6 +159,8 @@ The [vat](Leather.md) makes leather from rotten flesh.
 
 **Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
 
+**Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
+
 **Steam Bloomery, Steam Crucible:** the plain Bloomery or Crucible block with 4 Bronze Plates around it, one on each side.
 
 What these machines do is on the page [Steam](Steam.md).

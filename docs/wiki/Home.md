@@ -8,7 +8,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - **[Bloomery](Bloomery.md)**: how to make iron
 - **[Water Power](Water-Power.md)**: shafts, the water wheel, saw, bellows and millstone
 - **[Wind Power](Wind-Power.md)**: the windmill and its formula
-- **[Steam](Steam.md)**: boiler, engine, steam bloomery, steam crucible, trip hammer, pump and drill
+- **[Steam](Steam.md)**: boilers, engine, steam bloomery, steam crucible, trip hammer, pump and drill
 - **[Pipes](Pipes.md)**: move items, water and steam
 - **[Tanks](Tanks.md)**: store water, lava and more
 - **[Farming](Farming.md)**: flax for string, and rice

@@ -337,3 +337,4 @@
   and half the charcoal an ingot; crucible: 3 bronze in 25 s. The steam blower is gone, they do its job. A `FluidHatchBlock` never ticks: it hands fluids to the
   controller, which implements `HatchedMultiblock`. It has one fixed place in the shape, so a finished multiblock always has its inlet. One plate a bronze casing,
   so that the big shapes stay casual.
+- 2026-12-23: The large boiler is the small one with a size (4 boilers' steam for 3 boilers' coal), not a second machine. Its steam comes only out of the top hatch.

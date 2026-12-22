@@ -65,6 +65,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
+        add("block.rttc.large_boiler", "Large Boiler");
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.bronze_casing", "Bronze Casing");

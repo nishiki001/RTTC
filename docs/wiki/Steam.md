@@ -15,6 +15,24 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
 - Right-click with an empty hand to see how it is doing. It can't explode.
 
+## Large Boiler
+
+As much steam as four boilers, enough for **eight** users, with the coal of three. It holds 16 buckets of water.
+
+You need **23 Bronze Casings, 2 Fluid Hatches and 1 Large Boiler block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `H` a Fluid Hatch, `B` the
+Large Boiler block, `.` stays empty.
+
+| Layer 1 (ground) | Layer 2 | Layer 3 (top) |
+|---|---|---|
+| `C H C` | `C C C` | `C C C` |
+| `C C C` | `C . C` | `C H C` |
+| `C B C` | `C C C` | `C C C` |
+
+- **Water** goes in at the hatch at the back, through a pipe or from a pump, or with a bucket at the front.
+- **Coal** goes in at the front, by hand, hopper or item pipe.
+- **Steam** comes out of the hatch on top, into a [fluid pipe](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
+- When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing.
+
 ## Steam Engine
 
 Its back touches a boiler or the end of a steam pipe, and the shaft goes in at the front. It uses steam only while a machine needs its power.

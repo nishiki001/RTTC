@@ -1,8 +1,9 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import io.github.nishiki001.rttc.content.fluid.FillOnly;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -32,10 +33,10 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
- * It makes enough for two users at once; more of them drain it.
+ * It makes enough for two users at once; more of them drain it. A {@link LargeBoilerBlockEntity} is as much as several of them.
  */
 public class BoilerBlockEntity extends BlockEntity {
-    /** Steam is counted in ticks of one user. */
+    /** For a boiler of size 1. Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
     public static final int MB = 5;
@@ -44,23 +45,20 @@ public class BoilerBlockEntity extends BlockEntity {
     /** The fire goes out when it is full and starts again when this much is missing. */
     private static final int REKINDLE = 400;
     public static final int BUCKETS = 4;
-    /** A bucket lasts 2.5 minutes of fire. */
-    private static final int WATER_INTERVAL = 30, WATER = 10;
+    /** So much water for so much steam: a bucket lasts 2.5 minutes of fire. */
+    private static final int STEAM_PER_WATER = 60, WATER = 10;
+
+    private final int size, coal;
 
     private int steam, burning, boiled;
     private boolean heating = true;
     private boolean pressure; // from READY until it is empty, for all users alike
 
-    public final FluidTank tank = new FluidTank(BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
-        @Override
-        protected void onContentsChanged() {
-            setChanged();
-        }
-    };
-
+    public final FluidTank tank;
     /** For pipes. */
-    public final IFluidHandler water = new FillOnly(this.tank);
-    private final Neighbours<IFluidHandler> neighbours = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
+    public final IFluidHandler water;
+    @Nullable
+    private BlockCapabilityCache<IFluidHandler, Direction> above;
 
     /** Coal goes in and stays in. */
     public final ItemStackHandler fuel = new ItemStackHandler(1) {
@@ -81,15 +79,39 @@ public class BoilerBlockEntity extends BlockEntity {
     };
 
     public BoilerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.BOILER.get(), pos, state);
+        this(ModBlockEntities.BOILER.get(), pos, state, 1, 1);
     }
 
-    /** The boiler at this place, or null, also if it is so far away that it stands still; never loads anything. */
+    /** size is how many boilers it is worth, coal how many of them it burns the coal of. */
+    protected BoilerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int size, int coal) {
+        super(type, pos, state);
+        this.size = size;
+        this.coal = coal;
+        this.tank = new FluidTank(size * BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
+            @Override
+            protected void onContentsChanged() {
+                setChanged();
+            }
+        };
+        this.water = new FillOnly(this.tank);
+    }
+
+    /** Whether nothing is missing of it. */
+    protected boolean isWhole() {
+        return true;
+    }
+
+    /** The place above the opening where its steam comes out. */
+    protected BlockPos outlet() {
+        return this.worldPosition.above();
+    }
+
+    /** The small boiler at this place, or null, also if it is so far away that it stands still; never loads anything. */
     @Nullable
     public static BoilerBlockEntity at(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
         return chunk != null && level.shouldTickBlocksAt(pos)
-                && chunk.getBlockEntity(pos) instanceof BoilerBlockEntity boiler ? boiler : null;
+                && chunk.getBlockEntity(pos) instanceof BoilerBlockEntity boiler && boiler.size == 1 ? boiler : null;
     }
 
     /** Whether it has steam to give. Once empty, it first has to build up pressure again, or too many users would only make it stutter. */
@@ -108,23 +130,27 @@ public class BoilerBlockEntity extends BlockEntity {
     }
 
     void serverTick() {
-        if (this.steam >= FULL) {
+        int full = FULL * this.size;
+        if (this.steam >= full) {
             this.heating = false;
-        } else if (this.steam <= FULL - REKINDLE) {
+        } else if (this.steam <= full - REKINDLE * this.size) {
             this.heating = true;
         }
-        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || refuel());
+        boolean whole = isWhole();
+        boolean lit = whole && this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || refuel());
         if (lit) {
-            this.burning--;
-            this.steam = Math.min(FULL, this.steam + STEAM_PER_TICK);
-            if (++this.boiled >= WATER_INTERVAL) {
-                this.boiled = 0;
+            this.burning -= this.coal;
+            int made = STEAM_PER_TICK * this.size;
+            this.steam = Math.min(full, this.steam + made);
+            this.boiled += made;
+            if (this.boiled >= STEAM_PER_WATER) {
+                this.boiled -= STEAM_PER_WATER;
                 this.tank.drain(WATER, IFluidHandler.FluidAction.EXECUTE);
             }
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         }
-        this.pressure |= this.steam >= READY;
-        if (this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
+        this.pressure |= this.steam >= READY * this.size;
+        if (whole && this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
             push((ServerLevel) this.level);
         }
         if (getBlockState().getValue(BoilerBlock.LIT) != lit) {
@@ -134,9 +160,13 @@ public class BoilerBlockEntity extends BlockEntity {
 
     /** Into what is on top of it: a pipe or a tank. */
     private void push(ServerLevel level) {
-        IFluidHandler above = this.neighbours.at(level, Direction.UP);
+        BlockPos outlet = outlet();
+        if (this.above == null || !this.above.pos().equals(outlet)) {
+            this.above = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, outlet, Direction.DOWN, () -> !isRemoved(), () -> {});
+        }
+        IFluidHandler above = this.above.getCapability();
         if (above != null) {
-            FluidStack offered = new FluidStack(ModFluids.STEAM, Math.min(this.steam, PUSH) * MB);
+            FluidStack offered = new FluidStack(ModFluids.STEAM, Math.min(this.steam, PUSH * this.size) * MB);
             int used = Mth.positiveCeilDiv(above.fill(offered, IFluidHandler.FluidAction.EXECUTE), MB);
             if (used > 0) {
                 this.steam -= used;
@@ -151,13 +181,13 @@ public class BoilerBlockEntity extends BlockEntity {
         if (coal.isEmpty()) {
             return false;
         }
-        this.burning = coal.getBurnTime(RecipeType.SMELTING);
+        this.burning += coal.getBurnTime(RecipeType.SMELTING);
         this.fuel.setStackInSlot(0, coal.copyWithCount(coal.getCount() - 1));
         return this.burning > 0;
     }
 
     Component status() {
-        Object[] numbers = {100 * this.steam / FULL, String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS,
+        Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
                 this.fuel.getStackInSlot(0).getCount()};
         String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.getStackInSlot(0).isEmpty() ? "no_fuel" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
@@ -184,6 +214,6 @@ public class BoilerBlockEntity extends BlockEntity {
         this.burning = tag.getInt("burning");
         this.boiled = tag.getInt("boiled");
         this.heating = !tag.contains("heating") || tag.getBoolean("heating");
-        this.pressure = this.steam >= READY || this.steam > 0 && tag.getBoolean("pressure");
+        this.pressure = this.steam >= READY * this.size || this.steam > 0 && tag.getBoolean("pressure");
     }
 }

@@ -143,3 +143,9 @@ for y in range(4, 12):
         rim = x in (4, 11) or y in (4, 11)
         hatch.putpixel((x, y), (*(shade(COPPER, 0.85 if x == 4 or y == 4 else 0.5) if rim else shade(IRON, 0.05 if (x + y) % 3 else 0.3)), 255))
 hatch.save(OUT / "fluid_hatch.png", optimize=True)
+for name, fire in (("large_boiler_front", "furnace_front"), ("large_boiler_front_on", "furnace_front_on")):
+    im = front(fire)  # the same firebox, but as wide as the block
+    mouth = im.crop((4, 8, 12, 14))
+    im.paste(mouth, (1, 8))
+    im.paste(mouth, (7, 8))
+    im.save(OUT / f"{name}.png", optimize=True)

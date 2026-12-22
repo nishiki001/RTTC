@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:steam_engine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:large_boiler"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.large_boiler.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:large_boiler"
+    },
+    "title": {
+      "translate": "advancements.rttc.large_boiler.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

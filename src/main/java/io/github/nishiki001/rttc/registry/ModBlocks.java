@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
@@ -97,6 +98,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<BoilerBlock> BOILER = ModRegistries.BLOCKS.register("boiler",
             () -> new BoilerBlock(steamMachine().lightLevel(s -> s.getValue(BoilerBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<LargeBoilerBlock> LARGE_BOILER = ModRegistries.BLOCKS.register("large_boiler",
+            () -> new LargeBoilerBlock(steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",

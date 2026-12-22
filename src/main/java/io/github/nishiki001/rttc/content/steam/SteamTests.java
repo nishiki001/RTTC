@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
@@ -185,13 +189,17 @@ public final class SteamTests {
 
     private static final BlockPos CONTROLLER = new BlockPos(4, 2, 1), HATCH = CONTROLLER.south(2);
 
-    private static <T extends HearthBlockEntity> T hearth(GameTestHelper h, HearthBlock controller, ItemStack... slots) {
-        controller.multiblock().forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
+    private static void build(GameTestHelper h, Block controller) {
+        ((MultiblockController) controller).multiblock().forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
             if (part.block() != null) {
                 h.setBlock(pos, part.block().get());
             }
         });
         h.setBlock(CONTROLLER, controller);
+    }
+
+    private static <T extends HearthBlockEntity> T hearth(GameTestHelper h, HearthBlock controller, ItemStack... slots) {
+        build(h, controller);
         T hearth = h.getBlockEntity(CONTROLLER);
         for (int i = 0; i < slots.length; i++) {
             hearth.setItem(i, slots[i]);
@@ -268,6 +276,43 @@ public final class SteamTests {
             h.assertFalse(crucible.isLit(), "should go out");
             h.succeed();
         });
+    }
+
+    /** Water in at the back, steam out of the top, four times as much as a small one for three times the coal. Without a wall it stops. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void largeBoilerIsWorthFour(GameTestHelper h) {
+        build(h, ModBlocks.LARGE_BOILER.get());
+        LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
+        BlockPos top = CONTROLLER.south().above(2), wall = CONTROLLER.above();
+        h.assertTrue(boiler.isFormed(), "should be complete");
+        h.assertTrue(BoilerBlockEntity.at(h.getLevel(), h.absolutePos(CONTROLLER)) == null, "gives steam only at the top");
+        IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
+        IFluidHandler above = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(top), Direction.UP);
+        h.assertTrue(above.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "water goes in at the back");
+        h.assertTrue(back.fill(new FluidStack(Fluids.WATER, 20000), IFluidHandler.FluidAction.EXECUTE) == 16000, "should hold 16 buckets");
+        boiler.fuel.insertItem(0, new ItemStack(Items.COAL, 2), false);
+        h.runAfterDelay(100, () -> {
+            int steam = get(h, boiler, "steam"), used = 1600 - get(h, boiler, "burning");
+            h.assertTrue(steam >= 98 * 8 && steam <= 102 * 8, "should make 8 a tick, got " + steam);
+            h.assertTrue(used * 8 == steam * 3, "should burn 3 for every 8, used " + used + " for " + steam);
+            h.setBlock(wall, Blocks.AIR);
+        });
+        h.runAfterDelay(125, () -> { // it looks once a second
+            h.setBlock(top.above(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+            set(h, boiler, "steam", BoilerBlockEntity.READY * LargeBoilerBlockEntity.SIZE);
+        });
+        h.runAfterDelay(150, () -> {
+            h.assertTrue(tankAt(h, top.above()).isEmpty() && !h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT), "should stand still without a wall");
+            h.setBlock(wall, ModBlocks.BRONZE_CASING.get());
+        });
+        h.runAfterDelay(195, () -> {
+            h.assertTrue(tankAt(h, top.above()).getFluid().is(ModFluids.STEAM.get()), "should push steam into the tank");
+            h.succeed();
+        });
+    }
+
+    private static FluidTank tankAt(GameTestHelper h, BlockPos pos) {
+        return h.<TankBlockEntity>getBlockEntity(pos).tank;
     }
 
     /** From one source block, which stays; it stops when the boiler is full. */

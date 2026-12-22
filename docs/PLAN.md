@@ -27,7 +27,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
    boiler still need no pipe. The boiler starts giving at half and stops when empty, so an overloaded one stops everybody.
 4. [x] **Steam Bloomery** and **Steam Crucible**: multiblocks of adobe and bronze casing with a hatch for the steam. Bloomery: a second small arrow where
    charcoal and steam blend; faster, less charcoal. Crucible: 3 bronze instead of 2, a bit less charcoal. The steam blower goes, they do its job.
-5. [ ] **Large boiler**, 3x3x3 of bronze casing: many engines, less coal for each. A second tier when there is steel.
+5. [x] **Large boiler**, 3x3x3 of bronze casing: many engines, less coal for each. A second tier when there is steel.
 Open: steam hammer as a multiblock (the trip hammer is one block now); ores with a 50% chance of a second one (Anton isn't sure; or leave it to
 the macerator in M7). Not wanted: steam compressors and extractors.
 

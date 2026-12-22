@@ -66,7 +66,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         millstone();
         bellows();
         agitatedVat();
-        boiler();
+        boiler(ModBlocks.BOILER.get(), "boiler", "boiler_top");
+        boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing");
         steamEngine();
         tripHammer();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
@@ -294,10 +295,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/stone"));
     }
 
-    private void boiler() {
-        ResourceLocation casing = modLoc("block/bronze_casing"), top = modLoc("block/boiler_top");
-        ModelFile off = models().orientable("boiler", casing, modLoc("block/boiler_front"), top), on = models().orientable("boiler_on", casing, modLoc("block/boiler_front_on"), top);
-        horizontalBlock(ModBlocks.BOILER.get(), state -> state.getValue(BoilerBlock.LIT) ? on : off);
+    private void boiler(Block block, String name, String top) {
+        ResourceLocation casing = modLoc("block/bronze_casing"), above = modLoc("block/" + top);
+        ModelFile off = models().orientable(name, casing, modLoc("block/" + name + "_front"), above),
+                on = models().orientable(name + "_on", casing, modLoc("block/" + name + "_front_on"), above);
+        horizontalBlock(block, state -> state.getValue(BoilerBlock.LIT) ? on : off);
     }
 
     /** The shaft comes out at the north. The renderer draws the flywheel. */

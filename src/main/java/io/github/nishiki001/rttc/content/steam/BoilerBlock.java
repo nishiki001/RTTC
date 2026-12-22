@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.content.steam;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
-import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,7 +28,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** Burns coal to boil water. What uses the steam stands right next to it; there are no steam pipes. */
+/** Burns coal to boil water. What uses the steam stands right next to it, or is connected to its top with fluid pipes. */
 public class BoilerBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final MapCodec<BoilerBlock> CODEC = simpleCodec(BoilerBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -62,7 +61,7 @@ public class BoilerBlock extends HorizontalDirectionalBlock implements EntityBlo
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide || type != ModBlockEntities.BOILER.get() ? null : (l, pos, s, be) -> ((BoilerBlockEntity) be).serverTick();
+        return level.isClientSide ? null : (l, pos, s, be) -> ((BoilerBlockEntity) be).serverTick();
     }
 
     @Override
@@ -92,6 +91,11 @@ public class BoilerBlock extends HorizontalDirectionalBlock implements EntityBlo
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
+    /** Where clouds of steam appear. */
+    protected BlockPos vent(BlockState state, BlockPos pos) {
+        return pos.above();
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!state.getValue(LIT)) {
@@ -101,7 +105,8 @@ public class BoilerBlock extends HorizontalDirectionalBlock implements EntityBlo
         double across = random.nextDouble() * 0.5 - 0.25;
         level.addParticle(ParticleTypes.FLAME, pos.getX() + 0.5 + front.getStepX() * 0.54 + front.getStepZ() * across, pos.getY() + 0.2 + random.nextDouble() * 0.2,
                 pos.getZ() + 0.5 + front.getStepZ() * 0.54 + front.getStepX() * across, 0, 0, 0);
-        level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 0, 0.06, 0);
+        BlockPos vent = vent(state, pos);
+        level.addParticle(ParticleTypes.CLOUD, vent.getX() + 0.5, vent.getY() + 0.05, vent.getZ() + 0.5, 0, 0.06, 0);
         if (random.nextInt(8) == 0) {
             level.playLocalSound(pos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
         }

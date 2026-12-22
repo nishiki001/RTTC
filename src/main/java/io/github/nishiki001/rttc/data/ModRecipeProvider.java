@@ -199,6 +199,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.BRONZE_CASING).requires(ModItems.FLUID_PIPE)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LARGE_BOILER)
+                .pattern(" C ").pattern("CBC").pattern(" C ")
+                .define('C', ModItems.BRONZE_CASING).define('B', ModBlocks.BOILER)
+                .unlockedBy("has_boiler", has(ModBlocks.BOILER))
+                .save(output);
         steamHearth(output, ModItems.STEAM_BLOOMERY, ModItems.BLOOMERY);
         steamHearth(output, ModItems.STEAM_CRUCIBLE, ModItems.CRUCIBLE);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PUMP.get())

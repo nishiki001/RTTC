@@ -56,6 +56,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.AGITATED_VAT.get());
         dropSelf(ModBlocks.BOILER.get());
+        dropSelf(ModBlocks.LARGE_BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
         dropSelf(ModBlocks.BRONZE_CASING.get());
