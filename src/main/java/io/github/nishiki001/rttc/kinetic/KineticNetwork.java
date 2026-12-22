@@ -99,13 +99,15 @@ public final class KineticNetwork {
         return chunk == null ? null : chunk.getBlockState(pos);
     }
 
-    /** Machines call this while they run: how fast they go, from 0 to 1. All of them share a lack of power equally. */
-    public float speed() {
+    /** Machines call this while they work: whether everything turns. */
+    public boolean isTurning() {
         update();
-        if (this.supply == 0) {
-            return 0;
-        }
-        return this.demand <= this.supply ? 1 : this.supply / (float) this.demand;
+        return this.turning;
+    }
+
+    /** Whether the machines need more power than there is, so that nothing turns. */
+    public boolean isStalled() {
+        return this.supply > 0 && this.demand > this.supply;
     }
 
     public int supply() {
@@ -158,14 +160,14 @@ public final class KineticNetwork {
             }
             if (chunk.getBlockEntity(pos) instanceof KineticMachine machine) {
                 int power = machine.supply();
-                BlockState state = power == 0 ? null : chunk.getBlockState(pos);
+                int direction = power == 0 ? 0 : machine.direction();
                 pushed |= power > 0;
-                if (state == null || !state.hasProperty(KineticPart.REVERSED)) {
+                if (direction == 0) {
                     made += power;
-                } else if (state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X) {
-                    alongX += machine.pushesBackwards() ? -power : power;
+                } else if (chunk.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X) {
+                    alongX += direction * power;
                 } else {
-                    alongZ += machine.pushesBackwards() ? -power : power;
+                    alongZ += direction * power;
                 }
                 needed += machine.demand();
             }
@@ -174,7 +176,7 @@ public final class KineticNetwork {
         this.supply = this.tooLong ? 0 : made;
         this.demand = needed;
         this.stuck = pushed && made == 0;
-        show(this.supply > 0, alongX < 0, alongZ < 0);
+        show(this.supply > 0 && !isStalled(), alongX < 0, alongZ < 0);
         strain(now);
     }
 

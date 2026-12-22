@@ -42,14 +42,18 @@ public final class KineticStatus {
         if (network.isStuck()) {
             return Component.translatable("message.rttc.kinetic.stuck");
         }
+        if (level.getBlockEntity(pos) instanceof KineticMachine machine && machine.details() != null) {
+            return machine.details();
+        }
         if (network.supply() > network.limit()) {
             return Component.translatable("message.rttc.kinetic.overload", network.supply(), network.limit());
+        }
+        if (network.isStalled()) {
+            return Component.translatable("message.rttc.kinetic.stalled", network.demand(), network.supply());
         }
         if (network.supply() == 0) {
             return Component.translatable("message.rttc.kinetic.still");
         }
-        int percent = network.demand() == 0 ? 0 : Math.round(100F * network.demand() / network.supply());
-        String key = percent > 100 ? "message.rttc.kinetic.slow" : "message.rttc.kinetic.running";
-        return Component.translatable(key, network.demand(), network.supply(), Math.round(100 * network.speed()));
+        return Component.translatable("message.rttc.kinetic.running", network.demand(), network.supply());
     }
 }

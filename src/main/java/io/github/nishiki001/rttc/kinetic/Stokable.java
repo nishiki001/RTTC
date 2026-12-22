@@ -10,6 +10,6 @@ public interface Stokable {
     /** Whether it burns right now. Bellows need no power otherwise. */
     boolean isBurning();
 
-    /** Every tick from each of the bellows; strength is 1 at full power. */
-    void blow(float strength);
+    /** Every tick from each of the bellows. */
+    void blow();
 }

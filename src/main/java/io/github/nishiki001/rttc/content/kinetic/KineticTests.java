@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
@@ -105,15 +106,27 @@ public final class KineticTests {
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 300)
-    public static void tooLittlePowerSlowsAllMachinesEqually(GameTestHelper h) {
+    public static void tooMuchDemandStallsEverything(GameTestHelper h) {
         wheels(h, 1);
         h.setBlock(at(1), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get());
-        saw(h, 2).insert(new ItemStack(Items.OAK_LOG, 64));
-        h.setBlock(at(1).south(), ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.SOUTH));
-        ((SawBlockEntity) h.getBlockEntity(at(1).south())).insert(new ItemStack(Items.BIRCH_LOG, 64));
-        h.succeedWhen(() -> {
+        SawBlockEntity saw = saw(h, 2);
+        saw.insert(new ItemStack(Items.OAK_LOG, 64));
+        BlockPos idle = at(1).south(); // needs its power all the same
+        h.setBlock(idle, ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.SOUTH));
+        h.runAfterDelay(120, () -> {
             KineticNetwork network = network(h, 1);
-            h.assertTrue(network.speed() == 0.5F && network.demand() == 2 * SawBlockEntity.POWER, "should run at half speed, is " + network.speed());
+            h.assertTrue(network.isStalled() && network.demand() == 2 * SawBlockEntity.POWER, "two saws should be too much for one wheel");
+            for (int x = 0; x <= 2; x++) {
+                turning(h, x, false);
+            }
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 64, "nothing should be sawn");
+            h.setBlock(idle, Blocks.AIR);
+        });
+        h.runAfterDelay(120 + SawBlockEntity.TICKS + 20, () -> {
+            turning(h, 0, true);
+            turning(h, 2, true);
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 63, "should go on when there is enough again");
+            h.succeed();
         });
     }
 
@@ -405,7 +418,7 @@ public final class KineticTests {
         List<BlockPos> all = BlockPos.betweenClosedStream(0, 1, 0, 7, 9, 7).map(BlockPos::immutable).toList();
         all.forEach(p -> h.getLevel().setBlock(h.absolutePos(p), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get().defaultBlockState(), Block.UPDATE_CLIENTS));
         KineticNetwork network = network(h, 1);
-        boolean ok = network.isTooLong() && network.size() == KineticNetwork.MAX_PARTS && network.speed() == 0;
+        boolean ok = network.isTooLong() && network.size() == KineticNetwork.MAX_PARTS && !network.isTurning();
         all.forEach(p -> h.getLevel().setBlock(h.absolutePos(p), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
         h.assertTrue(ok, "576 gearboxes should be too many");
         h.succeed();
@@ -421,7 +434,7 @@ public final class KineticTests {
         h.runAfterDelay(150, () -> {
             h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).getCount() == 1 && saw.getItem(ProcessorBlockEntity.OUTPUT).getCount() == 60,
                     "a full saw must not lose anything");
-            h.assertTrue(saw.demand() == 0, "a waiting saw needs no power");
+            h.assertTrue(saw.demand() == SawBlockEntity.POWER, "a waiting saw still turns");
             problem(h, at(1), "message.rttc.kinetic.blocked");
             h.setBlock(at(2), Blocks.AIR);
         });
@@ -518,19 +531,25 @@ public final class KineticTests {
         });
     }
 
-    /** A saw takes its share: the bellows run at 2/3, so the bloomery works at 5/3 of its speed. */
-    @GameTest(template = EMPTY, timeoutTicks = BloomeryBlockEntity.TICKS_PER_ORE)
-    public static void weakBellowsHelpLess(GameTestHelper h) {
+    /** Lighting the fire is what makes it too much. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void bellowsCanStallTheShafts(GameTestHelper h) {
         BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
         h.setBlock(at(1), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get());
         BlockPos saw = at(1).north();
         h.setBlock(saw, ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.NORTH));
-        ((SawBlockEntity) h.getBlockEntity(saw)).insert(new ItemStack(Items.OAK_LOG, 64));
-        int time = BloomeryBlockEntity.TICKS_PER_ORE * 3 / 5;
-        h.runAfterDelay(60, () -> bloomery.setLit(true));
-        h.runAfterDelay(60 + time - 10, () -> h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "too fast for weak bellows"));
-        h.runAfterDelay(60 + time + 10, () -> {
-            h.assertFalse(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "weak bellows should still help");
+        h.runAfterDelay(60, () -> {
+            h.assertBlockProperty(saw, KineticPart.TURNING, true);
+            bloomery.setLit(true);
+        });
+        h.runAfterDelay(80, () -> {
+            h.assertBlockProperty(saw, KineticPart.TURNING, false);
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, false);
+            h.assertTrue(bloomery.isLit(), "the fire burns on without air");
+            bloomery.setLit(false);
+        });
+        h.runAfterDelay(100, () -> {
+            h.assertBlockProperty(saw, KineticPart.TURNING, true);
             h.succeed();
         });
     }
@@ -566,8 +585,8 @@ public final class KineticTests {
         h.runAfterDelay(10, () -> bloomery.setLit(true));
         h.onEachTick(() -> {
             if (bloomery.isBurning()) {
-                bloomery.blow(1);
-                bloomery.blow(1);
+                bloomery.blow();
+                bloomery.blow();
             }
         });
         h.runAfterDelay(10 + BloomeryBlockEntity.TICKS_PER_ORE / 2 - 10,
@@ -650,6 +669,100 @@ public final class KineticTests {
             }
         }
         h.assertTrue(compared >= 20, "only " + compared + " recipes to compare");
+        h.succeed();
+    }
+
+    /** High above the other tests, at the best height. Checks right away instead of waiting for the next look around. */
+    @GameTest(template = EMPTY)
+    public static void windmillLooksAround(GameTestHelper h) {
+        BlockPos hub = new BlockPos(4, Wind.BEST_HEIGHT - h.absolutePos(BlockPos.ZERO).getY(), 4);
+        WindmillBlockEntity mill = windmill(h, hub, Direction.Axis.X);
+        makes(h, mill, 1, 1);
+
+        h.setBlock(hub.above(4), Blocks.STONE);
+        mill.check(h.getLevel());
+        problem(h, hub, "message.rttc.windmill.blocked");
+        h.assertTrue(mill.supply() == 0, "blocked sails make no power");
+        h.setBlock(hub.above(4), Blocks.AIR);
+
+        BlockPos wall = hub.above(3).east(5);
+        h.setBlock(wall, Blocks.STONE); // 4 of 16 blocks left on one of 8 lines
+        makes(h, mill, Wind.space(WindmillBlockEntity.ALL_SPACE - 12, WindmillBlockEntity.ALL_SPACE), 1);
+        h.setBlock(wall, Blocks.AIR);
+
+        BlockPos touching = hub.above(8), crossing = hub.offset(2, 0, 2), near = hub.above(16);
+        windmill(h, touching, Direction.Axis.X);
+        h.runAfterDelay(2, () -> {
+            mill.check(h.getLevel());
+            problem(h, hub, "message.rttc.windmill.too_close");
+            h.setBlock(touching, Blocks.AIR);
+            h.setBlock(crossing, ModBlocks.WINDMILL.get().defaultBlockState().setValue(RotorBlock.AXIS, Direction.Axis.Z));
+        });
+        h.runAfterDelay(4, () -> {
+            mill.check(h.getLevel());
+            h.assertTrue(mill.problem() != null, "crossing sails would hit each other");
+            h.setBlock(crossing, Blocks.AIR);
+            windmill(h, near, Direction.Axis.X);
+        });
+        h.runAfterDelay(6, () -> {
+            makes(h, mill, 1, 1 / 1.5);
+            h.setBlock(near, Blocks.AIR);
+            makes(h, mill, 1, 1);
+
+            // it goes along with a water wheel, whichever way that turns
+            BlockPos shaft = hub.east(), wheel = hub.east(2);
+            h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+            h.setBlock(wheel, ModBlocks.WATER_WHEEL.get());
+            var registries = h.getLevel().registryAccess();
+            CompoundTag pushed = new CompoundTag();
+            pushed.putBoolean("running", true);
+            pushed.putBoolean("backwards", true);
+            h.getBlockEntity(wheel).loadWithComponents(pushed, registries);
+            KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
+            network.update();
+            h.assertTrue(network.supply() == mill.supply() + WaterWheelBlockEntity.POWER, "should add up, got " + network.supply());
+            for (BlockPos part : List.of(hub, shaft, wheel)) {
+                h.assertBlockProperty(part, KineticPart.TURNING, true);
+            }
+            h.assertBlockProperty(hub, KineticPart.REVERSED, true);
+            WindmillBlockEntity loaded = new WindmillBlockEntity(mill.getBlockPos(), mill.getBlockState());
+            loaded.loadWithComponents(mill.saveWithoutMetadata(registries), registries);
+            h.assertTrue(loaded.supply() == mill.supply(), "should still have its power after loading");
+            h.setBlock(wheel, Blocks.AIR);
+            h.setBlock(shaft, Blocks.AIR);
+            h.setBlock(hub, Blocks.AIR);
+            h.succeed();
+        });
+    }
+
+    private static WindmillBlockEntity windmill(GameTestHelper h, BlockPos pos, Direction.Axis axis) {
+        h.setBlock(pos, ModBlocks.WINDMILL.get().defaultBlockState().setValue(RotorBlock.AXIS, axis));
+        return h.getBlockEntity(pos);
+    }
+
+    private static void makes(GameTestHelper h, WindmillBlockEntity mill, double space, double neighbours) {
+        var level = h.getLevel();
+        h.assertTrue(mill.check(level), "everything around should be loaded");
+        int expected = Wind.power(1, space, neighbours, Wind.weather(level.isRaining(), level.isThundering()), Wind.gusts(level.getGameTime()));
+        h.assertTrue(mill.problem() == null && mill.supply() == expected && expected > 0, "should make " + expected + " Nm, makes " + mill.supply());
+    }
+
+    /** The numbers the wiki promises. */
+    @GameTest(template = EMPTY)
+    public static void windKeepsItsPromises(GameTestHelper h) {
+        int wood = KineticMaterial.WOOD.limit;
+        h.assertTrue(Wind.power(Wind.height(Wind.BEST_HEIGHT), 1, 1, 1, 1) == Wind.BASE, "the best height should give everything");
+        h.assertTrue(Wind.height(136) < 0.9 && Wind.height(130) > 0.99 && Wind.height(144) > 0.99, "every 7th level should be better");
+        h.assertTrue(Wind.height(47) == 0 && Wind.height(227) == 0 && Wind.height(-60) == 0, "no wind far from the best height");
+        h.assertTrue(Wind.power(1, 1, 1, Wind.weather(true, false), 1) <= wood, "rain must not break wooden shafts");
+        h.assertTrue(Wind.power(1, 1, 1, Wind.weather(true, true), 0.7) > wood, "a thunderstorm should, whatever the gusts");
+        double least = 1, most = 0;
+        for (long time = 0; time < 7000; time += 10) {
+            least = Math.min(least, Wind.gusts(time));
+            most = Math.max(most, Wind.gusts(time));
+        }
+        h.assertTrue(Math.abs(least - 0.7) < 0.001 && Math.abs(most - 1) < 0.001, "gusts go from 70% to 100%, not " + least + " to " + most);
+        h.assertTrue(Wind.power(1, 1, 1, 1, least) >= MillstoneBlockEntity.POWER, "the best windmill should always turn a millstone");
         h.succeed();
     }
 

@@ -44,8 +44,7 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
     private int fuel; // in ticks
     private int progress;
     private long lastTick;
-    private float air; // from bellows, since the last tick
-    private float extra; // work saved up from air, less than a tick's worth
+    private boolean air; // from bellows, since the last tick
     private final MultiblockWatch watch = new MultiblockWatch(BloomeryBlock.PATTERN);
     private final ContainerData data = new ContainerData() {
         @Override
@@ -92,11 +91,9 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
             }
             case FORMED -> {}
         }
-        be.extra += be.air;
-        be.air = 0;
         be.burn();
-        if (be.extra >= 1) {
-            be.extra--;
+        if (be.air) {
+            be.air = false;
             be.burn();
         }
     }
@@ -133,10 +130,10 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
         return isLit() && this.level.getGameTime() - this.lastTick <= 1; // loaded, but may not tick
     }
 
-    /** Twice as fast at most, however many bellows there are. */
+    /** Twice as fast, however many bellows there are. */
     @Override
-    public void blow(float strength) {
-        this.air = Math.min(1, this.air + strength);
+    public void blow() {
+        this.air = true;
     }
 
     /** Why it can't be lit, as the end of a translation key, or null if it can. Also used by the screen. */

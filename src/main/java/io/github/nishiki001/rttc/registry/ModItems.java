@@ -56,6 +56,7 @@ public final class ModItems {
             items.add(ModRegistries.ITEMS.register(material.prefix + "_clutch", () -> new ShaftLineItem(ModBlocks.CLUTCHES.get(material).get(), new Item.Properties())));
         }
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINDMILL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MILLSTONE));

@@ -37,7 +37,9 @@ stage is water and wind.
 2. **Saw.** 4 iron. It cuts 6 planks from a log instead of 4, and works on its own with a hopper and a chest.
 
 3. **Bellows.** 3 leather. They make the bloomery twice as fast.
-4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It wants two water wheels.
+4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It needs two water wheels.
+5. **Windmill.** Only wood and wool. High up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
+   puzzle, and thunderstorms break wooden shafts.
 
-[Water Power](Water-Power.md) shows how to build it all. Windmill and bronze come next, then **steam**. They
+[Water Power](Water-Power.md) shows how to build it all. Bronze comes next, then **steam**. They
 aren't in the mod yet.

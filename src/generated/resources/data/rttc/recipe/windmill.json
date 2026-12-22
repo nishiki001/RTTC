@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "WPW",
+    "PSP",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:windmill"
+  }
+}

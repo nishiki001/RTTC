@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -22,6 +23,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterWheelBlockEntity>> WATER_WHEEL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("water_wheel",
                     () -> BlockEntityType.Builder.of(WaterWheelBlockEntity::new, ModBlocks.WATER_WHEEL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindmillBlockEntity>> WINDMILL =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("windmill",
+                    () -> BlockEntityType.Builder.of(WindmillBlockEntity::new, ModBlocks.WINDMILL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SawBlockEntity>> SAW =
             ModRegistries.BLOCK_ENTITY_TYPES.register("saw", () -> BlockEntityType.Builder.of(SawBlockEntity::new, ModBlocks.SAW.get()).build(null));

@@ -1,16 +1,17 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -38,6 +39,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             clutch(material);
         }
         waterWheel();
+        windmill();
         saw();
         millstone();
         bellows();
@@ -106,9 +108,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void waterWheel() {
-        ModelFile still = models().getExistingFile(modLoc("block/wooden_shaft")), turning = models().getExistingFile(modLoc("block/wooden_shaft_turning"));
-        getVariantBuilder(ModBlocks.WATER_WHEEL.get()).forAllStatesExcept(state ->
-                along(state.getValue(WaterWheelBlock.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), WaterWheelBlock.REVERSED);
+        rotorAxle(ModBlocks.WATER_WHEEL.get());
 
         // around the X axis, middle at 8 8 8, radius 23 of the 24 pixels that 3x3 blocks give
         BlockModelBuilder rotor = models().withExistingParent("water_wheel_rotor", mcLoc("block/block")).renderType("cutout")
@@ -122,6 +122,48 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 spin(rotor, angle, side, "#frame", 11.5F, 23, 1, 13.5F, 25, 15);
             }
         }
+        rotorItem(rotor);
+    }
+
+    /** Three models: the arms near the hub, one sail (the renderer draws it four times, 3 blocks further out), and all of it smaller as an item. */
+    private void windmill() {
+        rotorAxle(ModBlocks.WINDMILL.get());
+        BlockModelBuilder hub = windmillModel("windmill_hub"), sail = windmillModel("windmill_sail"), item = windmillModel("windmill_item");
+        for (BlockModelBuilder arms : new BlockModelBuilder[] {hub, item}) {
+            box(arms, 0, "#frame", 3, 4, 4, 13, 12, 12);
+            for (int side = 0; side < 4; side++) {
+                spin(arms, 0, side, "#frame", 7, 12, 7, 9, 24, 9);
+                spin(arms, 0, side, "#frame", 7, 24, 7, 9, 32, 9);
+            }
+        }
+        for (int side = 0; side < 4; side++) {
+            spin(item, 0, side, "#sail", 7.5F, 14, 9, 8.5F, 30, 16);
+        }
+        for (int y = -16; y < 32; y += 16) {
+            box(sail, 0, "#frame", 7, y, 7, 9, y + 16, 9);
+        }
+        for (int y : new int[] {-14, 0, 14}) {
+            box(sail, 0, "#sail", 7.5F, y, 9, 8.5F, y + 13, 22);
+        }
+        for (int y : new int[] {-15, -1, 13, 26}) { // laths between the pieces of cloth
+            box(sail, 0, "#frame", 7, y, 9, 9, y + 1, 22);
+        }
+        rotorItem(item);
+    }
+
+    private BlockModelBuilder windmillModel(String name) {
+        return models().withExistingParent(name, mcLoc("block/block")).renderType("cutout").texture("particle", mcLoc("block/oak_planks"))
+                .texture("frame", mcLoc("block/oak_planks")).texture("sail", modLoc("block/windmill_sail"));
+    }
+
+    private void rotorAxle(Block block) {
+        ModelFile still = models().getExistingFile(modLoc("block/wooden_shaft")), turning = models().getExistingFile(modLoc("block/wooden_shaft_turning"));
+        getVariantBuilder(block).forAllStatesExcept(state ->
+                along(state.getValue(RotorBlock.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), KineticPart.REVERSED);
+    }
+
+    /** Three blocks big, in the hand and in the inventory. */
+    private static void rotorItem(BlockModelBuilder rotor) {
         rotor.transforms()
                 .transform(ItemDisplayContext.GUI).rotation(20, 65, 0).scale(0.32F).end()
                 .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.2F).end()

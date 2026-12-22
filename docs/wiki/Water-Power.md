@@ -25,18 +25,21 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 | Gearbox | Connects all 6 sides: corners, splits and crossings |
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm |
-| Bellows | Needs 100 Nm. Makes a [bloomery](Bloomery.md) twice as fast |
-| Millstone | Needs 400 Nm, so two water wheels for full speed. Grinds one item in 5 seconds |
-| Saw | Needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
+| Windmill | Makes up to 600 Nm in clear weather, see [Wind Power](Wind-Power.md) |
+| Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast |
+| Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
+| Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 
 ## Power
 
-- Wheels on the same shafts turn as one and **add up**. Machines only use power while they work.
+- Wheels on the same shafts turn as one and **add up**.
+- The saw and the millstone always turn, so they **always use their power**, even with nothing to do. Bellows only use it while there is
+  a fire. A [clutch](#parts) switches machines off.
 - Let the water push all wheels in a row **the same way**. One that is pushed the other way takes its 200 Nm off instead, and the
   stronger side decides the direction. If both sides are equal, everything stands still.
-- **Too little power** slows all machines down equally. Nothing stops completely.
+- **Too little power stops everything** on the shafts. Add a wheel or switch a machine off, and it goes on by itself.
 - **Too much power breaks things.** Wood takes 800 Nm, iron takes 3200. Above that, the weakest part near a wheel creaks, and
   after about 5 seconds it breaks and is lost. What counts is the power made, used or not. Four water wheels are fine on
   wood, five are not.

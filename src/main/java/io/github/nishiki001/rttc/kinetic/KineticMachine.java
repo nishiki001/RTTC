@@ -10,14 +10,23 @@ public interface KineticMachine {
         return 0;
     }
 
-    /** Which way a source with {@link KineticPart#REVERSED} is pushed. Those that lie along the same axis and disagree cancel out. */
-    default boolean pushesBackwards() {
-        return false;
+    /**
+     * Which way a source with {@link KineticPart#REVERSED} is pushed: 1 or -1, or 0 if it goes along with the others. Those that lie along
+     * the same axis and disagree cancel out.
+     */
+    default int direction() {
+        return 0;
     }
 
-    /** Power needed right now, in Nm; 0 while there is nothing to do. */
+    /** Power needed right now, in Nm. If all machines together need more than there is, everything stops. */
     default int demand() {
         return 0;
+    }
+
+    /** What to tell the player instead of the power on the shafts, or null. */
+    @Nullable
+    default Component details() {
+        return null;
     }
 
     /** Why it doesn't work, for the player, or null. */

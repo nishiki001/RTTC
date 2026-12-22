@@ -273,3 +273,8 @@
   by hand) and the crucible's lining. The hammer can't be repaired: vanilla's repair recipe would also hand back both hammers.
 - 2026-12-22: Wheels on one network that lie along the same axis turn the same way, and opposite ones cancel out (Anton). Not traced through
   gearboxes: one direction per axis is simple and looks right. All wheels take their angle from the level's clock.
+- 2026-12-22: Saw and millstone always need their power, and too much demand stops the whole network instead of slowing it (Anton). Bellows still
+  only need theirs while the fire burns, because they stand still otherwise. Power made still strains shafts while they are stalled.
+- 2026-12-22: Water wheel and windmill share `RotorBlock`, `RotorBlockEntity` and `RotorRenderer`. The windmill's formula is in `Wind`, and printed
+  in the wiki. Tuned so that one perfect windmill always turns a millstone, survives rain on wood and breaks wood in a thunderstorm.
+  Windmills find each other through a set on the level that they add themselves to, so nothing scans for them.

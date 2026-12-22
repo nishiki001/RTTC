@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 step 3** (plan below): windmill with its formula and storms.
+1. **M4 step 4** (plan below): tin ore, crucible, bronze.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -31,7 +31,8 @@
 iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → windmill → tin and the crucible → bronze → M5 steam.
 
 ### Content
-- **Power:** one number, called Nm for the sound of it. Sources on a network add up; too little power slows everything equally.
+- **Power:** one number, called Nm for the sound of it. Sources on a network add up; if the machines need more than there is,
+  everything stops (Anton). Saw and millstone always need theirs, because they always turn.
   First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
 - **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. Only wheels have a direction: opposite ones on the same axis cancel out. The gearbox
   connects all 6 sides.
@@ -67,7 +68,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 ### Steps (each one playable, reviewed and tested before its commit)
 1. [x] Network, materials, shaft, gearbox, clutch, water wheel, saw
 2. [x] Bellows, millstone, hammer, iron plates, hopper recipe, wheels that turn as one
-3. [ ] Windmill with its formula and storms
+3. [x] Windmill with its formula and storms
 4. [ ] Tin ore, crucible, bronze
 
 ## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)

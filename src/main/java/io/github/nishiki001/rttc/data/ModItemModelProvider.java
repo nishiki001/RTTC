@@ -33,6 +33,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             String name = item.getId().getPath();
             withExistingParent(name, modLoc("block/" + switch (name) {
                 case "water_wheel" -> "water_wheel_rotor";
+                case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
                 default -> name;
             }));

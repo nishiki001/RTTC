@@ -109,6 +109,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WINDMILL.get())
+                .pattern("WPW").pattern("PSP").pattern("WPW")
+                .define('W', ItemTags.WOOL).define('P', ItemTags.PLANKS).define('S', woodenShaft)
+                .unlockedBy("has_shaft", has(woodenShaft))
+                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BELLOWS.get())
                 .pattern("PPP").pattern("LLL").pattern("PSP")
                 .define('P', ItemTags.PLANKS).define('L', Tags.Items.LEATHERS).define('S', woodenShaft)

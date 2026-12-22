@@ -58,16 +58,13 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
         }
         Stokable target = this.fire == null ? null : stokable(level, this.fire);
         this.burning = target != null && target.isBurning();
-        float speed = 0;
-        if (this.burning) {
-            KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
-            speed = network == null ? 0 : network.speed();
-            if (speed > 0) {
-                target.blow(speed);
-            }
+        KineticNetwork network = this.burning ? KineticNetworks.at(level, this.worldPosition) : null;
+        boolean blowing = network != null && network.isTurning();
+        if (blowing) {
+            target.blow();
         }
-        if (getBlockState().getValue(BellowsBlock.BLOWING) != speed > 0) {
-            level.setBlock(this.worldPosition, getBlockState().setValue(BellowsBlock.BLOWING, speed > 0), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        if (getBlockState().getValue(BellowsBlock.BLOWING) != blowing) {
+            level.setBlock(this.worldPosition, getBlockState().setValue(BellowsBlock.BLOWING, blowing), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
     }
 

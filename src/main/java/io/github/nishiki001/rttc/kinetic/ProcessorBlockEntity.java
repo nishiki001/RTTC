@@ -42,9 +42,8 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     private final SoundEvent sound;
     private final RecipeManager.CachedCheck<SingleRecipeInput, R> recipes;
     private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
-    private float progress;
+    private int progress;
     private int ejectIn;
-    private boolean working;
     private long lastTick;
     /** The result of the item being worked on; empty if there is no recipe, null if it must be looked up. */
     @Nullable
@@ -54,7 +53,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     @Nullable
     private BlockCapabilityCache<IItemHandler, Direction> front;
 
-    /** power in Nm; ticks for one item at full speed. */
+    /** power in Nm; ticks for one item. */
     protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, SoundEvent sound) {
         super(type, pos, state);
         this.recipes = RecipeManager.createCheck(recipes);
@@ -63,9 +62,10 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         this.sound = sound;
     }
 
+    /** Always, because it always turns. */
     @Override
     public int demand() {
-        return this.working && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
+        return this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
     }
 
     @Nullable
@@ -80,14 +80,12 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
             this.ejectIn = EJECT_INTERVAL;
             eject((ServerLevel) this.level);
         }
-        this.working = !this.items.get(INPUT).isEmpty() && !result().isEmpty() && hasRoom();
-        if (!this.working) {
+        if (this.items.get(INPUT).isEmpty() || result().isEmpty() || !hasRoom()) {
             return;
         }
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
-        float speed = network == null ? 0 : network.speed();
-        if (speed > 0) {
-            this.progress += speed;
+        if (network != null && network.isTurning()) {
+            this.progress++;
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             if (this.progress >= this.ticks) {
                 finish((ServerLevel) this.level);
@@ -266,7 +264,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, this.items, registries);
-        tag.putFloat("progress", this.progress);
+        tag.putInt("progress", this.progress);
     }
 
     @Override
@@ -274,7 +272,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         super.loadAdditional(tag, registries);
         this.items.clear();
         ContainerHelper.loadAllItems(tag, this.items, registries);
-        this.progress = tag.getFloat("progress");
+        this.progress = tag.getInt("progress");
         this.result = null;
     }
 }

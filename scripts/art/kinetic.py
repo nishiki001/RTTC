@@ -183,6 +183,14 @@ for y in range(16):
         nozzle.putpixel((x, y), (*shade(iron, 0.05 if 7 <= x <= 8 and 11 <= y <= 12 else 0.2 + rng.uniform(-0.05, 0.15)), 255))
 save("bellows_nozzle", [nozzle])
 
+cloth = [(176, 170, 154), (203, 197, 180), (221, 216, 200), (233, 229, 215), (243, 240, 229)]
+sail = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        weave = 0.75 if (x + y) % 2 else 0.6
+        sail.putpixel((x, y), (*shade(cloth, weave + rng.uniform(-0.2, 0.3)), 255))
+save("windmill_sail", [sail])
+
 flour = Image.open(art.open("assets/minecraft/textures/item/sugar.png")).convert("RGBA")
 for y in range(16):
     for x in range(16):

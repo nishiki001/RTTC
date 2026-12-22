@@ -25,7 +25,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         for (KineticMaterial material : KineticMaterial.values()) {
             tag(material.tool).add(ModBlocks.SHAFTS.get(material).get(), ModBlocks.GEARBOXES.get(material).get(), ModBlocks.CLUTCHES.get(material).get());
         }
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.SAW.get(), ModBlocks.BELLOWS.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.BELLOWS.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);

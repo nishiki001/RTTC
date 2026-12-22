@@ -4,4 +4,5 @@
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
 - [Water Power](Water-Power.md)
+- [Wind Power](Wind-Power.md)
 - [Classic World](Classic-World.md)

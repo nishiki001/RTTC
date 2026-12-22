@@ -45,6 +45,7 @@ public class ModLanguageProvider extends LanguageProvider {
             add("block.rttc." + material.prefix + "_clutch", material.englishName + " Clutch");
         }
         add("block.rttc.water_wheel", "Water Wheel");
+        add("block.rttc.windmill", "Windmill");
         add("block.rttc.saw", "Saw");
         add("block.rttc.bellows", "Bellows");
         add("block.rttc.millstone", "Millstone");
@@ -58,10 +59,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.kinetic.still", "No power");
         add("message.rttc.kinetic.disengaged", "Let go by a redstone signal");
         add("message.rttc.kinetic.running", "%s / %s Nm used");
-        add("message.rttc.kinetic.slow", "Needs %s Nm, has %s Nm: running at %s%%");
+        add("message.rttc.kinetic.stalled", "Stalled: the machines need %s Nm, but there are only %s Nm");
         add("message.rttc.kinetic.overload", "Too much power: %s Nm, but the weakest part takes %s Nm!");
         add("message.rttc.kinetic.too_long", "Too many connected parts, the limit is %s");
         add("message.rttc.kinetic.blocked", "The output is blocked");
+        add("message.rttc.windmill.factors", "%s Nm: height %s%%, space %s%%, neighbours %s%%, weather %s%%, gusts %s%%");
+        add("message.rttc.windmill.no_wind", "There is no wind in this dimension");
+        add("message.rttc.windmill.blocked", "Something is in the way of the sails");
+        add("message.rttc.windmill.too_close", "The sails would hit another windmill");
         add("message.rttc.water_wheel.no_water", "Needs flowing water along its paddles");
         add("message.rttc.water_wheel.both_ways", "The water pushes it both ways: wall off one side");
         add("message.rttc.water_wheel.blocked", "Something is in the way of the wheel");

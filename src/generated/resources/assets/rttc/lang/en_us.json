@@ -10,6 +10,7 @@
   "block.rttc.saw": "Saw",
   "block.rttc.smouldering_log_pile": "Smouldering Log Pile",
   "block.rttc.water_wheel": "Water Wheel",
+  "block.rttc.windmill": "Windmill",
   "block.rttc.wooden_clutch": "Wooden Clutch",
   "block.rttc.wooden_gearbox": "Wooden Gearbox",
   "block.rttc.wooden_shaft": "Wooden Shaft",
@@ -45,7 +46,7 @@
   "message.rttc.kinetic.disengaged": "Let go by a redstone signal",
   "message.rttc.kinetic.overload": "Too much power: %s Nm, but the weakest part takes %s Nm!",
   "message.rttc.kinetic.running": "%s / %s Nm used",
-  "message.rttc.kinetic.slow": "Needs %s Nm, has %s Nm: running at %s%%",
+  "message.rttc.kinetic.stalled": "Stalled: the machines need %s Nm, but there are only %s Nm",
   "message.rttc.kinetic.still": "No power",
   "message.rttc.kinetic.stuck": "The wheels push against each other",
   "message.rttc.kinetic.too_long": "Too many connected parts, the limit is %s",
@@ -58,5 +59,9 @@
   "message.rttc.water_wheel.both_ways": "The water pushes it both ways: wall off one side",
   "message.rttc.water_wheel.no_water": "Needs flowing water along its paddles",
   "message.rttc.water_wheel.too_close": "Too close to another water wheel",
+  "message.rttc.windmill.blocked": "Something is in the way of the sails",
+  "message.rttc.windmill.factors": "%s Nm: height %s%%, space %s%%, neighbours %s%%, weather %s%%, gusts %s%%",
+  "message.rttc.windmill.no_wind": "There is no wind in this dimension",
+  "message.rttc.windmill.too_close": "The sails would hit another windmill",
   "tooltip.rttc.kinetic.limit": "Takes up to %s Nm"
 }
