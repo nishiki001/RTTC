@@ -32,6 +32,11 @@ It's NOT a copy of them and NOT a realism/GregTech/TFC mod. The name RTTC is nev
   searches of the repo or the decompiled MC/NeoForge sources, `reviewer` before committing a milestone, `gemini-delegate`
   for bulk well-specified work (JSON, lang, datagen, repetitive registrations, tags).
   Do small lookups and edits directly.
+- For big or complicated problems (a milestone's architecture, a new system, a bug that survived two fixes), discuss it
+  with Gemini Neon High before settling: `scripts/gemini-consult.py <topic> <message-file>`, read-only, same topic
+  continues the talk. State your own position first and argue back where you disagree, usually 2-3 rounds. You make
+  the final call; check its claims about MC/NeoForge APIs against the sources, and tell the user where you
+  disagreed. Skip it for routine work.
 - Keep for yourself: architecture, mixins, world gen, energy/network systems, rendering hooks, and reviewing
   Gemini's output.
 - Don't re-read large files you already summarised. Never dump build/run logs or other bulk output from

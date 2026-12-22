@@ -133,3 +133,16 @@ I'll check them in a contact sheet, then in game.
 - **devshots** test scene (bloomery lit and unlit, stump with a log, pit smouldering, flint tools in item frames),
   screenshots added to a page for Anton, with no clicks needed.
 - **Anton in game:** play the loop once from a fresh world, aiming for under an hour to first iron.
+
+## M4 draft (NOT approved; from a Claude + Gemini Neon discussion, 2026-12-22)
+Starting point for M4's plan mode, after the M3 play test.
+- **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent
+  water block.
+- **Shafts:** one power number, not speed + torque. Network per level, marked dirty and rebuilt lazily, never loading chunks and
+  never caching BlockEntity references. Too much demand slows all machines equally. Corner/gearbox block from the start.
+- **First machine:** mechanical saw (automates the work stump). A bellows for the bloomery is a possible second.
+- **Pipes:** visible items, spilling at open ends. Exit chosen on entry, re-checked at the centre and the end; limited
+  bounces, capped items per pipe. Current contents are sent to players who come into range.
+- **Order:** shafts + saw (GameTests first), then boiler + engine, then pipes.
+- **For Anton to decide:** shafts as simple blocks with an animated texture (cheap, old-school) or real 3D spinning;
+  boiler/engine with a small furnace-style GUI or no GUI like M3.

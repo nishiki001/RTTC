@@ -148,3 +148,5 @@
   explicit `effort`, and Gemini commits carry a version-free `Co-Authored-By: Claude <noreply@anthropic.com>`, so model
   releases need no edits. Both Gemini paths re-tested with agy 1.6.1 (same models and flags). File modes had flipped to
   755 across the whole tree, which made git see it as dirty and both Gemini scripts refuse to run; restored to 644.
+- 2026-12-22: Claude discusses big or complicated problems with Gemini Neon High before deciding (Anton), through
+  `scripts/gemini-consult.py` (agy plan mode, read-only, conversation resumed per topic). Claude makes the final call.
