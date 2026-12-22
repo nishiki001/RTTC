@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
+import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.registry.ModMenus;
-import io.github.nishiki001.rttc.registry.ModTags;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -71,7 +71,15 @@ public class BloomeryMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         ItemStack lighter = getCarried();
         if (id != IGNITE || !FireStarterItem.isLighter(lighter) || !(player.level() instanceof ServerLevel level)
-                || !(this.bloomery instanceof BloomeryBlockEntity be) || !be.canLight()) {
+                || !(this.bloomery instanceof BloomeryBlockEntity be)) {
+            return false;
+        }
+        if (!be.isFormed()) { // a wall was broken while the screen was open
+            player.closeContainer();
+            MultiblockFeedback.show(level, player, BloomeryBlock.PATTERN, be.getBlockPos(), be.getBlockState().getValue(BloomeryBlock.FACING));
+            return false;
+        }
+        if (!be.canLight()) {
             return false;
         }
         boolean lights = FireStarterItem.strike(level, be.getBlockPos().getCenter(), lighter, player,
@@ -93,7 +101,7 @@ public class BloomeryMenu extends AbstractContainerMenu {
         boolean moved;
         if (index < PLAYER_START) {
             moved = moveItemStackTo(stack, PLAYER_START, PLAYER_END, true);
-        } else if (moveItemStackTo(stack, 0, PLAYER_START, false)) { // the slots only take what fits them
+        } else if (moveItemStackTo(stack, 0, BloomeryBlockEntity.OUTPUT, false)) { // not the output: merging ignores mayPlace
             moved = true;
         } else if (index < PLAYER_END - 9) {
             moved = moveItemStackTo(stack, PLAYER_END - 9, PLAYER_END, false);
@@ -124,11 +132,7 @@ public class BloomeryMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return switch (getContainerSlot()) {
-                case BloomeryBlockEntity.ORE -> stack.is(ModTags.BLOOMERY_ORES);
-                case BloomeryBlockEntity.FUEL -> stack.is(ModTags.BLOOMERY_FUEL);
-                default -> false;
-            };
+            return BloomeryBlockEntity.accepts(getContainerSlot(), stack);
         }
     }
 }

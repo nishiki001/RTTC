@@ -13,12 +13,25 @@ It's NOT a copy of them and NOT a realism/GregTech/TFC mod. The name RTTC is nev
   commit. Check each fact against the code or data, and that every step is reachable from the one before.
   `DECISIONS.md` is long: search it for the topic at hand. Finished milestone plans move to `docs/plans/`.
 
+## Code quality (Anton: "crucially important")
+The mod must be fast, free of bugs and uniform.
+- **Known, proven ways first:** vanilla's or NeoForge's own mechanism, then the pattern established mods use. Invent only
+  when neither fits, and note why in `DECISIONS.md`.
+- **One system per job.** Before writing something, look for ours and extend it. When a second machine needs what the first
+  one has (inventory, fuel, progress, screen parts), move it into shared code instead of copying it.
+- **Cheap ticks.** Idle machines do next to nothing. No scans, allocations or chunk loading every tick; spread periodic work out.
+  Measure anything that runs often, don't guess.
+- **Server decides, client shows.** Never trust the client; sync only what the screen or renderer needs.
+- **Think of the edges:** unloaded chunks, chunk borders, world height, breaking while running, reload, two players at once.
+- **Every system has GameTests,** including the ways it can go wrong. No dead code or leftovers.
+
 ## Layout (`io.github.nishiki001.rttc`)
 - `RTTC` main class (`MODID`, `LOGGER`, `RTTC.id(path)`).
 - `registry/`: `ModRegistries` holds all DeferredRegisters. Content goes in `ModBlocks`, `ModItems`, etc.
 - `client/`: client-only code (`RTTCClient` is a `dist = CLIENT` @Mod). Common code never imports from here.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
 - `content/<stage>/`: gameplay by stage (`stoneage/` so far), with its GameTests next to it.
+- `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.
 

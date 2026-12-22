@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModTags;
 import javax.annotation.Nullable;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class BloomeryBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
     public static final int ORE = 0, FUEL = 1, OUTPUT = 2, SLOTS = 3;
+    private static final int[] INPUT_SLOTS = {ORE, FUEL}, OUTPUT_SLOTS = {OUTPUT};
     public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_LIT = 2, DATA_COUNT = 3;
     public static final int TICKS_PER_ORE = 300; // 15 s
     public static final int TICKS_PER_CHARCOAL = TICKS_PER_ORE;
@@ -39,6 +42,7 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private int fuel; // in ticks
     private int progress;
+    private final MultiblockWatch watch = new MultiblockWatch(BloomeryBlock.PATTERN);
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
@@ -72,13 +76,16 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
         if (!be.isLit()) {
             return;
         }
-        if (level.getGameTime() % 20 == 0) {
-            BloomeryShape.Check shape = be.checkShape();
-            if (shape.loaded() && !shape.complete()) { // a wall was broken
+        switch (be.watch.whileRunning(level, pos, state.getValue(BloomeryBlock.FACING))) {
+            case UNLOADED -> {
+                return; // wait
+            }
+            case INCOMPLETE -> { // a wall was broken
                 level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
                 be.setLit(false);
                 return;
             }
+            case FORMED -> {}
         }
         if (problem(be.items.get(ORE), be.fuel, be.items.get(OUTPUT), false) != null) {
             be.setLit(false); // out of ore or fuel, or the output is full
@@ -114,16 +121,13 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
         return room ? null : "take_ingots";
     }
 
+    /** Whether there is something to burn. The shape is checked separately, see {@link #isFormed}. */
     public boolean canLight() {
-        return problem(this.items.get(ORE), this.fuel, this.items.get(OUTPUT), isLit()) == null && checkShape().complete();
+        return problem(this.items.get(ORE), this.fuel, this.items.get(OUTPUT), isLit()) == null;
     }
 
-    public BloomeryShape.Check checkShape() {
-        return BloomeryShape.check(this.level, this.worldPosition, facing());
-    }
-
-    private Direction facing() {
-        return getBlockState().getValue(BloomeryBlock.FACING);
+    public boolean isFormed() {
+        return this.watch.now(this.level, this.worldPosition, getBlockState().getValue(BloomeryBlock.FACING)) == MultiblockPattern.Status.FORMED;
     }
 
     public boolean isLit() {
@@ -173,9 +177,8 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
         return SLOTS;
     }
 
-    // hoppers work like on a furnace: ore from above, charcoal from the sides, iron out below
-    @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) {
+    /** What may be put in a slot, by hand or by machine. */
+    public static boolean accepts(int slot, ItemStack stack) {
         return switch (slot) {
             case ORE -> stack.is(ModTags.BLOOMERY_ORES);
             case FUEL -> stack.is(ModTags.BLOOMERY_FUEL);
@@ -184,8 +187,20 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
     }
 
     @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return accepts(slot, stack);
+    }
+
+    @Override
+    public void clearContent() {
+        super.clearContent();
+        this.fuel = 0;
+    }
+
+    /** Only the mouth and the bottom can be reached, the tower covers the rest: ore and charcoal go in, iron comes out below. */
+    @Override
     public int[] getSlotsForFace(Direction side) {
-        return new int[] {side == Direction.UP ? ORE : side == Direction.DOWN ? OUTPUT : FUEL};
+        return side == Direction.DOWN ? OUTPUT_SLOTS : INPUT_SLOTS;
     }
 
     @Override

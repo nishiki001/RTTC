@@ -37,20 +37,22 @@ public class FireStarterItem extends Item {
 
     /** One try with a fire starter or flint and steel (which always works), with sound and wear. Server only. */
     public static boolean strike(ServerLevel level, Vec3 at, ItemStack stack, @Nullable Player player, Consumer<Item> onBreak) {
-        boolean lights = succeeds(level, at, stack);
+        boolean lights = roll(level, at, stack);
+        if (lights) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        }
         stack.hurtAndBreak(1, level, player instanceof ServerPlayer p ? p : null, onBreak);
         return lights;
     }
 
-    private static boolean succeeds(ServerLevel level, Vec3 at, ItemStack stack) {
-        boolean lights = !(stack.getItem() instanceof FireStarterItem) || level.random.nextFloat() < CHANCE;
-        if (lights) {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
-        } else {
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.6F);
-            level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 4, 0.1, 0.1, 0.1, 0.01);
+    /** Whether this try makes fire; shows and plays it if not. */
+    private static boolean roll(ServerLevel level, Vec3 at, ItemStack stack) {
+        if (!(stack.getItem() instanceof FireStarterItem) || level.random.nextFloat() < CHANCE) {
+            return true;
         }
-        return lights;
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.6F);
+        level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 4, 0.1, 0.1, 0.1, 0.01);
+        return false;
     }
 
     @Override
@@ -63,7 +65,10 @@ public class FireStarterItem extends Item {
             return InteractionResult.FAIL;
         }
         if (level instanceof ServerLevel server) { // the client doesn't know the roll, so it only swings
-            if (succeeds(server, context.getClickLocation(), context.getItemInHand())) {
+            if (roll(server, context.getClickLocation(), context.getItemInHand())) {
+                if (context.getPlayer() != null) { // flint and steel plays its sound to everyone else
+                    context.getPlayer().playNotifySound(SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                }
                 return Items.FLINT_AND_STEEL.useOn(context); // also wears down the item in hand
             }
             if (context.getPlayer() != null) {

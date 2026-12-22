@@ -27,8 +27,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.fire_starter", "Fire Starter");
         add("block.rttc.adobe", "Adobe");
         add("block.rttc.adobe_bricks", "Adobe Bricks");
-        add("message.rttc.bloomery.missing", "%s Adobe Bricks missing. Green sparkles show where.");
-        add("message.rttc.bloomery.blocked", "The inside must be empty. Smoke shows what is in the way.");
+        add("message.rttc.multiblock.missing", "Missing: %s. Green sparkles show where.");
+        add("message.rttc.multiblock.count", "%s %s");
+        add("message.rttc.multiblock.blocked", "Something is in the way. Smoke shows where.");
+        add("message.rttc.multiblock.unloaded", "Part of it is too far away.");
         add("gui.rttc.bloomery.fuel", "Charcoal: %s / %s");
         add("gui.rttc.bloomery.ignite", "Click with a fire starter or flint and steel");
         add("gui.rttc.bloomery.already_lit", "Burning");

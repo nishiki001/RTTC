@@ -71,7 +71,7 @@ punch logs → planks/sticks → gravel → flint (drop chance raised) → **fli
    - The furnace's log → charcoal recipe stays.
 6. **Bloomery** (redone 2026-12-22, Anton's design; the first version was a single block without a screen):
    - 3x3x4 hollow tower of 27 adobe bricks, open top without corners, controller in the middle of a side at the bottom
-     (`BloomeryShape`). Controller recipe: 8 adobe bricks around a furnace.
+     (`BloomeryBlock.PATTERN`, on the shared `multiblock/` system). Controller recipe: 8 adobe bricks around a furnace.
    - Screen: ore slot, fuel bar (16 charcoal) with its slot, output, and a flame icon clicked with a fire starter or flint
      and steel (`BloomeryMenu.clickMenuButton`).
    - 1 ore + 1 charcoal → 1 iron ingot in 15 s. Charcoal only (`#rttc:bloomery_fuel`).

@@ -1,14 +1,14 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import java.util.List;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,7 +22,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,13 +36,22 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The bloomery's controller: RTTC's only early source of iron. It works as part of a {@link BloomeryShape}. Right-click opens
- * the screen when the shell is complete, and otherwise shows what is missing.
+ * The bloomery's controller: RTTC's only early source of iron. Right-click opens the screen when the tower around it is
+ * complete, and otherwise shows what is missing.
  */
 public class BloomeryBlock extends BaseEntityBlock {
     public static final MapCodec<BloomeryBlock> CODEC = simpleCodec(BloomeryBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+
+    /** A hollow tower, open at the top. It has no floor of its own. */
+    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
+            .layer("AAA", "A.A", "ACA")
+            .layer("AAA", "A.A", "AAA")
+            .layer("AAA", "A.A", "AAA")
+            .layer(" A ", "A.A", " A ")
+            .controller('C').block('A', ModBlocks.ADOBE_BRICKS).clear('.')
+            .build();
 
     public BloomeryBlock(Properties properties) {
         super(properties);
@@ -63,6 +74,16 @@ public class BloomeryBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
@@ -82,24 +103,13 @@ public class BloomeryBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof BloomeryBlockEntity bloomery) {
-            BloomeryShape.Check shape = bloomery.checkShape();
-            if (shape.complete()) {
+            if (bloomery.isFormed()) {
                 player.openMenu(bloomery);
-            } else if (!shape.missing().isEmpty()) {
-                mark(server, ParticleTypes.HAPPY_VILLAGER, shape.missing());
-                player.displayClientMessage(Component.translatable("message.rttc.bloomery.missing", shape.missing().size()), true);
-            } else if (!shape.blocked().isEmpty()) {
-                mark(server, ParticleTypes.LARGE_SMOKE, shape.blocked());
-                player.displayClientMessage(Component.translatable("message.rttc.bloomery.blocked"), true);
+            } else {
+                MultiblockFeedback.show(server, player, PATTERN, pos, state.getValue(FACING));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static void mark(ServerLevel level, ParticleOptions particle, List<BlockPos> places) {
-        for (BlockPos p : places) {
-            level.sendParticles(particle, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0);
-        }
     }
 
     @Override
@@ -131,13 +141,13 @@ public class BloomeryBlock extends BaseEntityBlock {
         double z = pos.getZ() + 0.5 + front.getStepZ() * 0.52 + (random.nextDouble() - 0.5) * 0.4;
         double y = pos.getY() + 0.2 + random.nextDouble() * 0.3;
         level.addParticle(ParticleTypes.FLAME, x, y, z, 0, 0, 0);
-        BlockPos shaft = BloomeryShape.shaft(pos, front);
+        BlockPos shaft = pos.relative(front.getOpposite());
         for (int i = 0; i < 3; i++) { // fire at the bottom of the shaft, smoke out of the top
             level.addParticle(ParticleTypes.FLAME, shaft.getX() + 0.2 + random.nextDouble() * 0.6, shaft.getY() + 0.1 + random.nextDouble() * 0.5,
                     shaft.getZ() + 0.2 + random.nextDouble() * 0.6, 0, 0.03, 0);
         }
         level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, shaft.getX() + 0.3 + random.nextDouble() * 0.4,
-                shaft.getY() + BloomeryShape.HEIGHT - 0.5, shaft.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.07, 0);
+                shaft.getY() + PATTERN.height() - 0.5, shaft.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.07, 0);
         if (random.nextInt(8) == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, SoundEvents.FURNACE_FIRE_CRACKLE,
                     SoundSource.BLOCKS, 1.0F, 1.0F, false);

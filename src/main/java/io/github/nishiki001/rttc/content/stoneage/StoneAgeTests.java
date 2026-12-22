@@ -20,6 +20,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -107,38 +109,31 @@ public final class StoneAgeTests {
     private static final BlockPos CONTROLLER = new BlockPos(3, 1, 2); // faces north, so the shaft is at z = 3
 
     private static BloomeryBlockEntity buildBloomery(GameTestHelper h) {
-        BlockPos shaft = CONTROLLER.south();
-        for (int y = 0; y < BloomeryShape.HEIGHT; y++) {
-            for (int x = -1; x <= 1; x++) {
-                for (int z = -1; z <= 1; z++) {
-                    boolean corner = x != 0 && z != 0;
-                    if ((x != 0 || z != 0) && !(corner && y == BloomeryShape.HEIGHT - 1)) {
-                        h.setBlock(shaft.offset(x, y, z), ModBlocks.ADOBE_BRICKS.get());
-                    }
-                }
+        BloomeryBlock.PATTERN.forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                h.setBlock(pos, part.block().get());
             }
-        }
+        });
         h.setBlock(CONTROLLER, ModBlocks.BLOOMERY.get());
         return h.getBlockEntity(CONTROLLER);
     }
 
+    /** The pattern system has its own tests; this checks the bloomery's shape. */
     @GameTest(template = EMPTY)
     public static void bloomeryNeedsItsShell(GameTestHelper h) {
         BloomeryBlockEntity be = buildBloomery(h);
         BlockPos shaft = CONTROLLER.south();
-        h.assertTrue(be.checkShape().complete(), "a finished shell should count: " + be.checkShape());
+        int[] bricks = {0};
+        BloomeryBlock.PATTERN.forEach(CONTROLLER, Direction.NORTH, (pos, part) -> bricks[0] += part.block() != null ? 1 : 0);
+        h.assertTrue(bricks[0] == 27, "the wiki says 27 bricks, the pattern has " + bricks[0]);
+        h.assertTrue(be.isFormed(), "a finished shell should count");
         h.setBlock(shaft, Blocks.SNOW);
-        h.assertTrue(be.checkShape().complete(), "snow in the shaft should not matter");
+        h.assertTrue(be.isFormed(), "snow in the shaft should not matter");
         h.setBlock(shaft.above(3), Blocks.STONE);
-        h.assertTrue(be.checkShape().blocked().equals(List.of(h.absolutePos(shaft.above(3)))), "a plugged top should be reported");
+        h.assertFalse(be.isFormed(), "the top must stay open");
         h.setBlock(shaft.above(3), Blocks.AIR);
         h.setBlock(shaft.above(2).east(), Blocks.AIR);
-        h.assertTrue(be.checkShape().missing().equals(List.of(h.absolutePos(shaft.above(2).east()))), "the hole should be reported");
-        h.setBlock(CONTROLLER, Blocks.AIR);
-        h.setBlock(shaft.above(2).east(), ModBlocks.ADOBE_BRICKS.get());
-        h.setBlock(CONTROLLER, ModBlocks.BLOOMERY.get().defaultBlockState().setValue(BloomeryBlock.FACING, Direction.SOUTH));
-        BloomeryBlockEntity turned = h.getBlockEntity(CONTROLLER);
-        h.assertTrue(turned.checkShape().missing().size() == 18, "facing away, only the shared wall should count: " + turned.checkShape().missing().size());
+        h.assertFalse(be.isFormed(), "a hole in the wall should count");
         h.succeed();
     }
 
@@ -167,6 +162,52 @@ public final class StoneAgeTests {
                 h.assertItemEntityCountIs(Items.CHARCOAL, CONTROLLER, 2, 1);
                 h.assertItemEntityCountIs(Items.IRON_INGOT, CONTROLLER, 2, 3);
             });
+        });
+    }
+
+    /** Real hoppers on a finished tower: one into the mouth feeds ore and charcoal, one underneath takes the iron. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void bloomeryWorksWithHoppers(GameTestHelper h) {
+        BloomeryBlockEntity be = buildBloomery(h);
+        h.setBlock(CONTROLLER.north(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.SOUTH));
+        h.setBlock(CONTROLLER.below(), Blocks.HOPPER);
+        HopperBlockEntity in = h.getBlockEntity(CONTROLLER.north()), out = h.getBlockEntity(CONTROLLER.below());
+        in.setItem(0, new ItemStack(Items.RAW_IRON, 2));
+        in.setItem(1, new ItemStack(Items.CHARCOAL, 1));
+        in.setItem(2, new ItemStack(Items.IRON_INGOT, 1));
+        be.setItem(BloomeryBlockEntity.OUTPUT, new ItemStack(Items.IRON_INGOT, 2));
+        h.succeedWhen(() -> {
+            h.assertTrue(be.getItem(BloomeryBlockEntity.ORE).getCount() == 2 && be.canLight(), "ore and charcoal should go in");
+            h.assertTrue(out.countItem(Items.IRON_INGOT) == 2 && out.countItem(Items.RAW_IRON) == 0, "only the iron should come out");
+            h.assertTrue(in.countItem(Items.IRON_INGOT) == 1, "ingots must not go in");
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void bloomeryMenuHandlesShiftClicksAndBrokenWalls(GameTestHelper h) {
+        BloomeryBlockEntity be = buildBloomery(h);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        AbstractContainerMenu menu = be.createMenu(1, player.getInventory(), player);
+        int hotbar = BloomeryBlockEntity.SLOTS + 27;
+        be.setItem(BloomeryBlockEntity.OUTPUT, new ItemStack(Items.IRON_INGOT, 2));
+        player.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 5));
+        player.getInventory().setItem(1, new ItemStack(Items.RAW_IRON, 5));
+        player.getInventory().setItem(2, new ItemStack(Items.CHARCOAL, 5));
+        for (int i = 0; i < 3; i++) {
+            menu.quickMoveStack(player, hotbar + i);
+        }
+        h.assertTrue(be.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 2, "ingots must not go back into the output");
+        h.assertTrue(be.getItem(BloomeryBlockEntity.ORE).getCount() == 5 && be.getItem(BloomeryBlockEntity.FUEL).getCount() == 5,
+                "raw iron and charcoal should go into their slots");
+        h.assertTrue(player.getInventory().countItem(Items.IRON_INGOT) == 5, "no ingot may be lost or copied");
+        h.runAfterDelay(10, () -> {
+            h.setBlock(CONTROLLER.above(), Blocks.AIR);
+            ItemStack lighter = new ItemStack(Items.FLINT_AND_STEEL);
+            menu.setCarried(lighter);
+            menu.clickMenuButton(player, BloomeryMenu.IGNITE);
+            h.assertFalse(be.isLit(), "must not light without its wall");
+            h.assertTrue(lighter.getDamageValue() == 0, "and must not wear down the lighter");
+            h.succeed();
         });
     }
 

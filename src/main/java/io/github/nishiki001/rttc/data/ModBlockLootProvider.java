@@ -25,7 +25,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     protected void generate() {
         dropSelf(ModBlocks.ADOBE.get());
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
-        dropSelf(ModBlocks.BLOOMERY.get());
+        add(ModBlocks.BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.SMOULDERING_LOG_PILE.get(), noDrop());
         add(ModBlocks.CHARCOAL_PILE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block,
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1))

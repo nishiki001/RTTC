@@ -32,4 +32,5 @@ block, `.` stays empty.
   wall is broken. Then you have to light it again.
 - If you break the Bloomery block, everything in it drops, but a charcoal that was already burning is lost. Use a pickaxe, or
   the block itself won't drop.
-- Hoppers work like on a furnace: iron from above, charcoal from the side, ingots out below.
+- It pauses if part of the tower is in an area that isn't loaded.
+- Hoppers work: one pointing into the mouth adds raw iron and charcoal, and one under the Bloomery block takes the ingots.

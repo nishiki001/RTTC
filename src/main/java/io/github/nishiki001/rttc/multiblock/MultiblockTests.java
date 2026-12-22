@@ -1,0 +1,81 @@
+package io.github.nishiki001.rttc.multiblock;
+
+import io.github.nishiki001.rttc.RTTC;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** The shared system, on a lopsided shape so a mirrored or wrongly turned pattern fails. */
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class MultiblockTests {
+    private static final String EMPTY = "empty";
+    private static final MultiblockPattern LOPSIDED = MultiblockPattern.builder()
+            .layer("G. ", "SCS")
+            .layer("   ", "  G")
+            .controller('C').block('S', () -> Blocks.STONE).block('G', () -> Blocks.GLASS).clear('.')
+            .build();
+
+    private MultiblockTests() {}
+
+    @GameTest(template = EMPTY)
+    public static void patternTurnsWithTheController(GameTestHelper h) {
+        BlockPos controller = new BlockPos(3, 2, 3);
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            Direction back = facing.getOpposite(), right = back.getClockWise();
+            BlockPos backLeft = controller.relative(back).relative(right.getOpposite());
+            h.setBlock(backLeft, Blocks.GLASS);
+            h.setBlock(controller.relative(right), Blocks.STONE);
+            h.setBlock(controller.relative(right.getOpposite()), Blocks.STONE);
+            h.setBlock(controller.relative(right).above(), Blocks.GLASS);
+            BlockPos at = h.absolutePos(controller);
+            // the test may be placed rotated, so turn the facing along with it
+            Direction worldFacing = Direction.getNearest(h.absolutePos(controller.relative(facing)).subtract(at).getCenter().subtract(0.5, 0.5, 0.5));
+            h.assertTrue(LOPSIDED.status(h.getLevel(), at, worldFacing) == MultiblockPattern.Status.FORMED, "should be formed facing " + facing);
+            h.assertTrue(LOPSIDED.status(h.getLevel(), at, worldFacing.getClockWise()) == MultiblockPattern.Status.INCOMPLETE, "turned away " + facing);
+            h.setBlock(controller.relative(back), Blocks.WATER);
+            h.setBlock(backLeft, Blocks.AIR);
+            var wrong = LOPSIDED.problems(h.getLevel(), at, worldFacing).stream().map(MultiblockPattern.Problem::pos).toList();
+            h.assertTrue(wrong.size() == 2 && wrong.containsAll(List.of(h.absolutePos(backLeft), h.absolutePos(controller.relative(back)))),
+                    "should report exactly the two wrong places, was " + wrong);
+            for (BlockPos p : BlockPos.betweenClosed(controller.offset(-1, 0, -1), controller.offset(1, 1, 1))) {
+                h.setBlock(p, Blocks.AIR);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void unloadedAndTooHighAreHandled(GameTestHelper h) {
+        Level level = h.getLevel();
+        BlockPos faraway = new BlockPos(20_000_000, 64, 20_000_000);
+        h.assertTrue(LOPSIDED.status(level, faraway, Direction.NORTH) == MultiblockPattern.Status.UNLOADED, "unloaded chunks should be reported");
+        h.assertFalse(level.hasChunk(faraway.getX() >> 4, faraway.getZ() >> 4), "checking must not load chunks");
+        BlockPos top = h.absolutePos(new BlockPos(3, 2, 3)).atY(level.getMaxBuildHeight() - 1);
+        h.assertTrue(LOPSIDED.problems(level, top, Direction.NORTH).size() == 4, "blocks above the world should count as missing");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void brokenPatternsAreRejected(GameTestHelper h) {
+        for (MultiblockPattern.Builder bad : List.of(
+                MultiblockPattern.builder().layer("SS").controller('C').block('S', () -> Blocks.STONE),
+                MultiblockPattern.builder().layer("CC").controller('C'),
+                MultiblockPattern.builder().layer("CX").controller('C'),
+                MultiblockPattern.builder().layer("C ").layer("   ").controller('C'))) {
+            try {
+                bad.build();
+            } catch (IllegalStateException expected) {
+                continue;
+            }
+            h.fail("a broken pattern was accepted");
+        }
+        h.succeed();
+    }
+}

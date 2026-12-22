@@ -18,8 +18,10 @@
   "item.rttc.flint_shovel": "Flint Shovel",
   "item.rttc.flint_sword": "Flint Sword",
   "itemGroup.rttc": "RTTC",
-  "message.rttc.bloomery.blocked": "The inside must be empty. Smoke shows what is in the way.",
-  "message.rttc.bloomery.missing": "%s Adobe Bricks missing. Green sparkles show where.",
   "message.rttc.charcoal_pit.gap": "The pile needs cover at %s, %s, %s.",
-  "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs)."
+  "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs).",
+  "message.rttc.multiblock.blocked": "Something is in the way. Smoke shows where.",
+  "message.rttc.multiblock.count": "%s %s",
+  "message.rttc.multiblock.missing": "Missing: %s. Green sparkles show where.",
+  "message.rttc.multiblock.unloaded": "Part of it is too far away."
 }

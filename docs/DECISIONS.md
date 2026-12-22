@@ -228,3 +228,12 @@
   - Fire starter: 8 uses, 40% chance (about 3 fires for 2 sticks). It rolls on the server only, and a failed try on a charcoal
     pit must cancel the click, or vanilla would set the pit on fire.
   - The raw iron + flint → flint and steel recipe is gone; flint and steel now comes after the first iron.
+- 2026-12-22: One shared multiblock system, `multiblock/` (Anton: robust, fast, uniform; checked with Gemini Neon). It replaces
+  `BloomeryShape` and the shape notes in the entry above.
+  - `MultiblockPattern` (shape as text layers, turned for 4 facings once at startup), `MultiblockWatch` (re-check once a second
+    while running, spread over ticks), `MultiblockFeedback` (sparkles and message). No base class, so a machine can be anything.
+  - Checked on a timer, not on block-change events: it can't miss a change and keeps no list of machines to leak. If big
+    reactors make this too slow, change `MultiblockWatch`; the machines won't notice.
+  - Not loaded is its own answer: a machine on a chunk border pauses instead of going out.
+  - Not vanilla's `BlockPattern`: it tries every orientation and can't say what is missing.
+  - Open for M6: walls that take cables or pipes need to know their controller, which this doesn't do yet.

@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
@@ -22,6 +23,7 @@ public final class RTTC {
     public RTTC(IEventBus modBus, ModContainer container) {
         ModRegistries.register(modBus);
         modBus.addListener(RTTCDataGen::gather);
+        modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
