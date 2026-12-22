@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.registry.ModRegistries;
+import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -23,7 +24,10 @@ public final class RTTC {
         modBus.addListener(RTTCDataGen::gather);
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
-        NeoForge.EVENT_BUS.addListener(ClassicWorldPayload::onLogin);
+        modBus.addListener(ClassicWorldPayload::addTask);
+        NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
     }
 

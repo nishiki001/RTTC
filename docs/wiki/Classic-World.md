@@ -3,6 +3,10 @@
 A world type with terrain in the style of Minecraft Beta. On the Create New World screen, open the **World** tab and set
 the world type to **Classic**. RTTC also works in normal worlds.
 
+- **Plain copper.** Orange ore and ingots, and one copper block made of 9 ingots that never turns green. Cut, chiseled and
+  waxed copper, grates, bulbs, doors and trapdoors can't be crafted.
+- **Old-style textures for newer things** too, like deepslate and raw ores. Switching between a Classic and a normal world
+  takes a few seconds longer because of this.
 - **Old speckled gravel**, a bit pink, like in Beta, and **deep blue water**.
 - **Bright green grass and leaves**, like in Alpha. Taiga and snowy areas are a cooler green, deserts are drier.
   Only Classic worlds look like this; other worlds keep Minecraft's normal colours.

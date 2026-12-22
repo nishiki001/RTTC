@@ -2,12 +2,15 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
+import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only entry point. Never referenced from common code. */
 @Mod(value = RTTC.MODID, dist = Dist.CLIENT)
@@ -18,7 +21,13 @@ public final class RTTCClient {
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         modBus.addListener(ClassicLook::itemColors);
-        ClassicWorldPayload.clientHandler = ClassicLook::setActive;
+        modBus.addListener(ClassicTextures::onAddPackFinders);
+        ClassicWorldPayload.clientHandler = classic -> {
+            ClassicWorld.setActive(classic);
+            ClassicLook.setActive(classic);
+            return ClassicTextures.setOn(classic);
+        };
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ClassicWorld.setActive(false));
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots
     }
 }

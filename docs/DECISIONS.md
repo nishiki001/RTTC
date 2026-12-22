@@ -211,3 +211,10 @@
   - The other copper blocks lose their recipes (`ModDisabledRecipeProvider`) and their creative menu entries, but stay
     registered: trial chambers in normal worlds are built from them. Classic worlds have no trial chambers.
   - Advancements wax_on, wax_off and lighten_up are off, since nobody could get them. The lightning rod stays.
+- 2026-12-22: The Classic look and plain copper are for Classic worlds only (Anton); this corrects the two entries above that say
+  "every world". Normal worlds keep plain Programmer Art, modern textures for newer things, and vanilla copper.
+  - The Programmer Art+ and copper textures are a built-in resource pack, `resourcepacks/classic` (`client/ClassicTextures`).
+    The client is told the world's kind while joining (`ClassicWorldPayload`, now a configuration task) and enters once the
+    textures are loaded. The last state is kept in `config/rttc-classic-textures.txt`, so only switching kinds reloads.
+  - `ClassicWorld.active()` drives the copper rules. Recipes are filtered at runtime (`PlainCopper`), not by JSON overrides,
+    and the three copper advancements are back to vanilla (they can't be earned in Classic).

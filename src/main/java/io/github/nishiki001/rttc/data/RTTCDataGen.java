@@ -27,7 +27,6 @@ public final class RTTCDataGen {
         gen.addProvider(event.includeClient(), new ModLanguageProvider(out));
 
         gen.addProvider(event.includeServer(), new ModRecipeProvider(out, lookup));
-        gen.addProvider(event.includeServer(), new ModDisabledRecipeProvider(out));
         gen.addProvider(event.includeServer(), new LootTableProvider(out, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)), lookup));
         ModBlockTagsProvider blockTags = gen.addProvider(event.includeServer(), new ModBlockTagsProvider(out, lookup, files));

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Old tech-mod style copper: Programmer Art's iron ore, ingot and block recoloured orange, and Beta's gravel.
 
-Writes copper_ore, deepslate_copper_ore, copper_ingot and copper_block to src/main/resources/assets/minecraft/textures, and the gravel that
+Writes copper_ore, deepslate_copper_ore, copper_ingot and copper_block to src/main/resources/resourcepacks/classic, and the gravel that
 Classic worlds use. Usage: scripts/art/classic_copper.py <programmer_art.zip> <b1.7.3 client.jar>
 """
 import io
@@ -11,8 +11,8 @@ from pathlib import Path
 
 from PIL import Image
 
-RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources/assets"
-TEXTURES = RESOURCES / "minecraft/textures"
+RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
+TEXTURES = RESOURCES / "resourcepacks/classic/assets/minecraft/textures"
 # dark to light
 COPPER = [(92, 40, 16), (150, 70, 30), (196, 98, 44), (226, 128, 66), (246, 170, 108), (255, 214, 168)]
 
@@ -61,4 +61,4 @@ block.putdata([(*copper(0.42 + 0.4 * (s - dark) / (light - dark)), 255) for s in
 save(block, TEXTURES / "block/copper_block.png")
 
 terrain = Image.open(io.BytesIO(beta.read("terrain.png"))).convert("RGB")
-save(terrain.crop((48, 16, 64, 32)), RESOURCES / "rttc/textures/classic/block/gravel.png")
+save(terrain.crop((48, 16, 64, 32)), RESOURCES / "assets/rttc/textures/classic/block/gravel.png")

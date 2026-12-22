@@ -4,7 +4,8 @@
 Skipped: textures Programmer Art already has, textures Minecraft 1.21.1 doesn't use, the ones Classic recolours
 (client/ClassicLook, tuned to vanilla's pixels), and the copper that classic_copper.py draws. Run that script after this one.
 
-Writes src/main/resources/assets/minecraft/textures/{block,item} and licenses/programmer-art-plus.
+Writes src/main/resources/resourcepacks/classic/assets/minecraft/textures/{block,item}
+and src/main/resources/licenses/programmer-art-plus.
 Usage: scripts/art/import_programmer_art_plus.py <pack.zip> <1.21.1 client.jar> <programmer_art.zip>
 """
 import io
@@ -18,6 +19,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "src/main/resources"
+PACK = RESOURCES / "resourcepacks/classic"  # on only in Classic worlds, see client/ClassicTextures
 PREFIX = "assets/minecraft/textures/"
 
 pack, vanilla, art = (zipfile.ZipFile(p) for p in sys.argv[1:4])
@@ -36,7 +38,7 @@ tuned = {PREFIX + "block/" + n + ".png" for n in re.findall(r'"([a-z_]+)"', look
 own = {PREFIX + n + ".png" for n in ("block/copper_ore", "block/deepslate_copper_ore", "block/copper_block", "item/copper_ingot")}
 
 for kind in ("block", "item"):
-    shutil.rmtree(RESOURCES / PREFIX / kind, ignore_errors=True)
+    shutil.rmtree(PACK / PREFIX / kind, ignore_errors=True)
 kept, odd = 0, []
 for name in sorted((textures(pack) & textures(vanilla)) - textures(art) - tuned - own):
     im, original = image(pack, name), image(vanilla, name)
@@ -44,7 +46,7 @@ for name in sorted((textures(pack) & textures(vanilla)) - textures(art) - tuned 
     if im.size != original.size and meta not in pack.namelist() and im.size[0] != im.size[1]:
         odd.append(name.removeprefix(PREFIX))  # would need an animation file it doesn't have
         continue
-    out = RESOURCES / name
+    out = PACK / name
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(pack.read(name))
     if meta in pack.namelist():

@@ -30,7 +30,7 @@ import net.neoforged.neoforge.resource.ResourcePackLoader;
  * <p>The config alone does NOT give the right order: {@code Pack.Position.insert} puts a fixed BOTTOM pack below
  * every non-fixed pack, and "vanilla" is BOTTOM but not fixed, so the pack would land under Default and lose.
  * {@code mixin.client.PackRepositoryMixin} calls {@link #placeAboveMods} on every selected-list rebuild.
- * Result, top to bottom: user packs, Programmer Art, Mod Resources, Default. It is above the mods because some replace
+ * Result, top to bottom: user packs, {@link ClassicTextures} (Classic worlds only), Programmer Art, Mod Resources, Default. It is above the mods because some replace
  * vanilla textures with modern ones (Sodium ships its own leaves).
  */
 public final class ForcedProgrammerArt {
@@ -70,6 +70,11 @@ public final class ForcedProgrammerArt {
             }
         }
         out.add(below + 1, pack);
+        int classic = indexOf(out, ClassicTextures.PACK_ID);
+        if (classic >= 0) { // directly above Programmer Art
+            Pack textures = out.remove(classic);
+            out.add(indexOf(out, PACK_ID) + 1, textures);
+        }
         return ImmutableList.copyOf(out);
     }
 
