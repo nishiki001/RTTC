@@ -35,6 +35,7 @@
   "message.rttc.charcoal_pit.gap": "The pile needs cover at %s, %s, %s.",
   "message.rttc.charcoal_pit.lit": "The charcoal pit is smouldering (%s logs).",
   "message.rttc.kinetic.blocked": "The output is blocked",
+  "message.rttc.kinetic.disengaged": "Let go by a redstone signal",
   "message.rttc.kinetic.overload": "Too much power: %s Nm, but the weakest part takes %s Nm!",
   "message.rttc.kinetic.running": "%s / %s Nm used",
   "message.rttc.kinetic.slow": "Needs %s Nm, has %s Nm: running at %s%%",

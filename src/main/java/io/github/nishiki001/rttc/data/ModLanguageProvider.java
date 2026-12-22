@@ -47,6 +47,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.water_wheel", "Water Wheel");
         add("block.rttc.saw", "Saw");
         add("message.rttc.kinetic.still", "No power");
+        add("message.rttc.kinetic.disengaged", "Let go by a redstone signal");
         add("message.rttc.kinetic.running", "%s / %s Nm used");
         add("message.rttc.kinetic.slow", "Needs %s Nm, has %s Nm: running at %s%%");
         add("message.rttc.kinetic.overload", "Too much power: %s Nm, but the weakest part takes %s Nm!");

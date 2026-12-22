@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -315,6 +316,33 @@ public final class KineticTests {
         h.setBlock(at(3), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
         h.assertTrue(network(h, 1).size() == 3, "a gearbox should connect");
         h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void shaftUsedOnAShaftContinuesTheLine(GameTestHelper h) {
+        shaft(h, 2, KineticMaterial.WOOD);
+        shaft(h, 3, KineticMaterial.WOOD);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        useShaftOnSide(h, player, 2, 0.9); // over the second one
+        h.assertBlockProperty(at(4), BlockStateProperties.AXIS, Direction.Axis.X);
+        useShaftOnSide(h, player, 2, 0.1);
+        h.assertBlockProperty(at(1), BlockStateProperties.AXIS, Direction.Axis.X);
+        h.setBlock(at(5), Blocks.STONE);
+        useShaftOnSide(h, player, 4, 0.9); // blocked, so the other end
+        h.assertBlockProperty(at(0), BlockStateProperties.AXIS, Direction.Axis.X);
+        h.assertBlockPresent(Blocks.AIR, at(2).above());
+        player.setShiftKeyDown(true);
+        useShaftOnSide(h, player, 2, 0.9);
+        h.assertBlockProperty(at(2).above(), BlockStateProperties.AXIS, Direction.Axis.Y);
+        h.succeed();
+    }
+
+    /** Clicks on top of the shaft at x, somewhere along its length. */
+    private static void useShaftOnSide(GameTestHelper h, Player player, int x, double along) {
+        BlockPos pos = h.absolutePos(at(x));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.SHAFTS.get(KineticMaterial.IRON).get()));
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atLowerCornerWithOffset(pos, along, 0.7, 0.5), Direction.UP, pos, false)));
     }
 
     @GameTest(template = EMPTY)

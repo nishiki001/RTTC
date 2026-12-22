@@ -7,7 +7,8 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 1. Craft a water wheel, a saw, a few wooden shafts and a bucket ([recipes](Recipes.md#shafts-and-machines)). Together that is 7 iron.
 2. Place the water wheel. It is one block, but the wheel is 3 blocks high and 3 wide, so **leave the 8 blocks around it free**.
 3. Let **flowing** water run along the paddles: a stream under it, or a waterfall down one side.
-4. Continue the axle with shafts, and put the saw at the end. Shafts go into any side except the top and the front with the opening.
+4. Continue the axle with shafts: click the wheel or a shaft with the next shaft and the line gets longer (sneak to place it
+   sideways). Put the saw at the end. Shafts go into any side except the top and the front with the opening.
 5. Right-click the saw with logs. Planks come out of the front.
 
 **It doesn't turn?** Right-click the wheel with an empty hand and it tells you why. The usual ones:
@@ -21,7 +22,7 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 |---|---|
 | Shaft | Carries power in a straight line. Can stand in water |
 | Gearbox | Connects all 6 sides: corners, splits and crossings |
-| Clutch | A shaft that lets go while it has a redstone signal |
+| Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm |
 | Saw | Needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 

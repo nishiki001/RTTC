@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.AxeItem;
@@ -43,9 +44,9 @@ public final class ModItems {
     private static List<DeferredItem<BlockItem>> kinetic() {
         List<DeferredItem<BlockItem>> items = new ArrayList<>();
         for (KineticMaterial material : KineticMaterial.values()) {
-            items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHAFTS.get(material)));
+            items.add(ModRegistries.ITEMS.register(material.prefix + "_shaft", () -> new ShaftLineItem(ModBlocks.SHAFTS.get(material).get(), new Item.Properties())));
             items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GEARBOXES.get(material)));
-            items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CLUTCHES.get(material)));
+            items.add(ModRegistries.ITEMS.register(material.prefix + "_clutch", () -> new ShaftLineItem(ModBlocks.CLUTCHES.get(material).get(), new Item.Properties())));
         }
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));

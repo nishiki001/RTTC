@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Right-click any part with an empty hand to see how its network is doing. */
 public final class KineticStatus {
@@ -26,6 +27,10 @@ public final class KineticStatus {
         KineticNetwork network = KineticNetworks.at(level, pos);
         if (level.getBlockEntity(pos) instanceof KineticMachine machine && machine.problem() != null) {
             return machine.problem();
+        }
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ClutchBlock && !state.getValue(ClutchBlock.ENGAGED)) {
+            return Component.translatable("message.rttc.kinetic.disengaged");
         }
         if (network == null) {
             return Component.translatable("message.rttc.kinetic.still");

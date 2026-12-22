@@ -262,3 +262,6 @@
   - Strain is remembered per part outside the network, and heals as fast as it builds up. Otherwise a redstone clock on a nearby clutch
     would renew the network and save the shaft forever (found in review).
   - Wheels and machines have no limit of their own, so machines placed directly against each other pass on any power. Left like that for now.
+- 2026-12-22: Play test of M4 step 1 in survival (by Claude, with simulated keys and mouse): wheel on a natural waterfall, gearbox, clutch with a
+  lever, saw into a chest, leaving and coming back, overload. All worked. Placing a shaft against a shaft's side turned it sideways,
+  so shafts and clutches now continue the line, with scaffolding's `updatePlacementContext`.
