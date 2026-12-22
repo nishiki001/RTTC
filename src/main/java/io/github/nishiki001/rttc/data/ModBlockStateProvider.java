@@ -15,7 +15,6 @@ import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
-import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
@@ -130,8 +129,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
         box(part("quarry_head", "machine_casing"), "#metal", 3, 4, 3, 13, 12, 13);
-        ModelFile teleporter = teleporter("teleporter"), charged = teleporter("teleporter_on");
-        getVariantBuilder(ModBlocks.TELEPORTER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(TeleporterBlock.LIT) ? charged : teleporter).build());
+        glowingTop(ModBlocks.TELEPORTER.get(), "teleporter");
+        glowingTop(ModBlocks.PROJECTOR.get(), "force_field_projector");
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         simpleBlock(ModBlocks.REACTOR_CASING.get());
@@ -535,7 +534,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
-    private ModelFile teleporter(String name) {
+    /** With other sides and another top while it is lit. */
+    private void glowingTop(Block block, String name) {
+        ModelFile off = casingWithTop(name), on = casingWithTop(name + "_on");
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? on : off).build());
+    }
+
+    private ModelFile casingWithTop(String name) {
         return models().cubeBottomTop(name, modLoc("block/" + name + "_side"), modLoc("block/machine_casing"), modLoc("block/" + name + "_top"));
     }
 

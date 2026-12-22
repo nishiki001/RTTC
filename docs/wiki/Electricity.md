@@ -91,6 +91,14 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 - Everything that stands or lies on it goes along for the same price. With a redstone signal it also sends animals and items without you.
 - Step off before you want to go back. The other one needs two free blocks above it.
 
+### Force Field Projector
+
+**Keeps monsters out of everything within 16 blocks**, in a ball around it. Those that are inside get thrown out, no new ones appear, and arrows and fireballs from monsters vanish.
+
+- **Explosions outside don't break blocks inside.** Against one inside, a creeper at your feet or your own reactor, it doesn't help.
+- It takes **40 kW with 1000 V** all the time. A redstone signal turns it off.
+- Monsters with a name tag may stay, and bosses don't care.
+
 ## Building it
 
 Electric machines are built into a **Machine Casing** of 4 steel plates and 4 iron plates, so you need [steel](Coke-and-Steel.md) first. Most also need **Copper Coils** and a **Circuit**.

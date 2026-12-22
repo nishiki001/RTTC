@@ -8,8 +8,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
 
 /** Shift-clicking only fills the slot for fresh rods: where a part belongs in the core is up to the player. */
 public class ReactorMenu extends MachineMenu {
@@ -26,10 +24,10 @@ public class ReactorMenu extends MachineMenu {
         super(ModMenus.REACTOR.get(), containerId);
         this.reactor = reactor;
         this.data = data;
-        addSlot(new PartSlot(reactor, ReactorBlockEntity.FRESH, 130, 27, 64));
-        addSlot(new PartSlot(reactor, ReactorBlockEntity.EMPTIED, 130, 81, 64));
+        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.FRESH, 130, 27, 64, s -> s.getItem() instanceof FuelRodItem));
+        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.EMPTIED, 130, 81, 64, s -> false));
         for (int i = 0; i < ReactorCore.SIZE; i++) {
-            addSlot(new PartSlot(reactor, ReactorBlockEntity.CORE + i, CORE_X + i % ReactorCore.WIDTH * 18, CORE_Y + i / ReactorCore.WIDTH * 18, 1));
+            addSlot(new LimitedSlot(reactor, ReactorBlockEntity.CORE + i, CORE_X + i % ReactorCore.WIDTH * 18, CORE_Y + i / ReactorCore.WIDTH * 18, 1, ReactorCore::fits));
         }
         addPlayerSlots(inventory, 1, 8, HEIGHT - 82);
         addDataSlots(data);
@@ -55,25 +53,5 @@ public class ReactorMenu extends MachineMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.reactor.stillValid(player);
-    }
-
-    private static final class PartSlot extends Slot {
-        private final int most;
-
-        PartSlot(Container reactor, int slot, int x, int y, int most) {
-            super(reactor, slot, x, y);
-            this.most = most;
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            int slot = getContainerSlot();
-            return slot == ReactorBlockEntity.FRESH ? stack.getItem() instanceof FuelRodItem : slot != ReactorBlockEntity.EMPTIED && ReactorCore.fits(stack);
-        }
-
-        @Override
-        public int getMaxStackSize() {
-            return this.most;
-        }
     }
 }

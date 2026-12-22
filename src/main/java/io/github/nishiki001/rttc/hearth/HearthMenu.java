@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** Slots: inputs, fuel, output, then the player's inventory. Button {@link #IGNITE} is the flame icon. */
@@ -19,20 +18,19 @@ public abstract class HearthMenu extends MachineMenu {
     public static final int IGNITE = 0;
     protected final Container hearth;
     private final ContainerData data;
-    private final int inputs;
 
     /** inputs are the x and y of every input slot. On the client, hearth and data are simple stand-ins. */
     protected HearthMenu(MenuType<?> type, int containerId, Inventory inventory, Container hearth, ContainerData data, int[][] inputs) {
         super(type, containerId);
         this.hearth = hearth;
         this.data = data;
-        this.inputs = inputs.length;
         for (int i = 0; i < inputs.length; i++) {
-            addSlot(new FilteredSlot(i, inputs[i][0], inputs[i][1]));
+            int slot = i;
+            addSlot(new LimitedSlot(hearth, i, inputs[i][0], inputs[i][1], hearth.getMaxStackSize(), s -> acceptsInput(slot, s)));
         }
-        addSlot(new FilteredSlot(this.inputs, 24, 90));
-        addSlot(new FilteredSlot(this.inputs + 1, 152, 40));
-        addPlayerSlots(inventory, this.inputs + 1, 20, 126);
+        addSlot(new LimitedSlot(hearth, inputs.length, 24, 90, hearth.getMaxStackSize(), s -> s.is(fuelKind().tag)));
+        addSlot(new LimitedSlot(hearth, inputs.length + 1, 152, 40, hearth.getMaxStackSize(), s -> false));
+        addPlayerSlots(inventory, inputs.length + 1, 20, 126);
         addDataSlots(data);
     }
 
@@ -96,17 +94,5 @@ public abstract class HearthMenu extends MachineMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.hearth.stillValid(player);
-    }
-
-    private class FilteredSlot extends Slot {
-        FilteredSlot(int index, int x, int y) {
-            super(HearthMenu.this.hearth, index, x, y);
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            int slot = getContainerSlot();
-            return slot < HearthMenu.this.inputs ? acceptsInput(slot, stack) : slot == HearthMenu.this.inputs && stack.is(fuelKind().tag);
-        }
     }
 }

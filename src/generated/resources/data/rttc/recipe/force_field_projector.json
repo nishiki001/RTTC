@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "WMW",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:force_field_projector"
+  }
+}

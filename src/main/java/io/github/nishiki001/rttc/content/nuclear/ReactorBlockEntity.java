@@ -2,12 +2,14 @@ package io.github.nishiki001.rttc.content.nuclear;
 
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import it.unimi.dsi.fastutil.HashCommon;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -64,8 +66,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
 
     public enum State { EMPTY, RUNNING, NO_WATER, STOPPED, INCOMPLETE }
 
-    final FluidTank water = new FluidTank(CAPACITY, f -> f.is(FluidTags.WATER));
-    final FluidTank steam = new FluidTank(CAPACITY, f -> f.is(ModFluids.STEAM));
+    final FluidTank water = tank(f -> f.is(FluidTags.WATER)), steam = tank(f -> f.is(ModFluids.STEAM));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.steam);
     @Nullable
     private BlockCapabilityCache<IFluidHandler, Direction> above;
@@ -96,6 +97,17 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
 
     public ReactorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.REACTOR.get(), pos, state);
+    }
+
+    private FluidTank tank(Predicate<FluidStack> fluid) {
+        return new FluidTank(CAPACITY, fluid) {
+            @Override
+            protected void onContentsChanged() {
+                if (ReactorBlockEntity.this.level != null) {
+                    ReactorBlockEntity.this.level.blockEntityChanged(ReactorBlockEntity.this.worldPosition);
+                }
+            }
+        };
     }
 
     @Override
@@ -224,7 +236,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
                 pos.move(Direction.DOWN);
             }
             if (level.isEmptyBlock(pos)) {
-                level.setBlockAndUpdate(pos, Blocks.LAVA.defaultBlockState());
+                Digging.place(level, pos, Blocks.LAVA.defaultBlockState());
             }
         }
     }

@@ -67,6 +67,6 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
                 level.blockEntityChanged(storePos());
             }
         }
-        this.charging = store.energy() < store.capacity * (this.charging ? 1 : 0.5); // not on and off all the time
+        this.charging = store.needsMore(this.charging);
     }
 }

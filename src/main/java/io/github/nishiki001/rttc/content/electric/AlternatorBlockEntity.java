@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -22,9 +21,9 @@ public class AlternatorBlockEntity extends GeneratorBlockEntity {
 
     @Nullable
     @Override
-    EnergyStore store() { // loaded if the whole shape is
-        return this.watch.whileRunning(this.level, this.worldPosition, getBlockState().getValue(FacingMachineBlock.FACING)) == MultiblockPattern.Status.FORMED
-                && this.level.isLoaded(storePos()) && this.level.getBlockEntity(storePos()) instanceof PowerTerminalBlockEntity terminal ? terminal.energy : null;
+    EnergyStore store() {
+        PowerTerminalBlockEntity terminal = PowerTerminalBlockEntity.of(this.level, this.watch, this.worldPosition, getBlockState().getValue(FacingMachineBlock.FACING), storePos());
+        return terminal == null ? null : terminal.energy;
     }
 
     @Override

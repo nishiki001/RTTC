@@ -17,8 +17,9 @@ public final class StorePort implements ElectricPort {
     private final Voltage voltage;
     private final EnergyStore store;
     private final boolean casing;
-    private long receivedAt;
-    private double received, loss;
+    /** In J and since when: how much came in and went out within one tick, through all of the networks that touch it. */
+    private long receivedAt = -100, sentAt = -100;
+    private double received, lost, sent;
 
     /** casing is whether a machine casing is left over when too many volts destroy it. */
     public StorePort(BlockEntity owner, Role role, Voltage voltage, EnergyStore store, boolean casing) {
@@ -41,27 +42,34 @@ public final class StorePort implements ElectricPort {
 
     @Override
     public double available() {
-        return this.role == Role.MACHINE ? 0 : this.store.available();
+        return this.role == Role.MACHINE ? 0 : Math.min(this.store.available(), this.store.rate - (now() == this.sentAt ? this.sent : 0));
     }
 
     @Override
     public double wanted() {
-        return this.role == Role.SOURCE ? 0 : this.store.wanted();
+        return this.role == Role.SOURCE ? 0 : Math.min(this.store.wanted(), this.store.rate - (now() == this.receivedAt ? this.received : 0));
     }
 
     @Override
     public void take(double joules) {
         this.store.use(joules);
+        this.sent = joules + (now() == this.sentAt ? this.sent : 0);
+        this.sentAt = now();
         changed();
     }
 
     @Override
     public void give(double joules, double lost) {
         this.store.add(joules);
-        this.receivedAt = this.owner.getLevel().getGameTime();
-        this.received = joules;
-        this.loss = lost / (joules + lost);
+        boolean more = now() == this.receivedAt;
+        this.received = joules + (more ? this.received : 0);
+        this.lost = lost + (more ? this.lost : 0);
+        this.receivedAt = now();
         changed();
+    }
+
+    private long now() {
+        return this.owner.getLevel().getGameTime();
     }
 
     private void changed() {
@@ -70,12 +78,12 @@ public final class StorePort implements ElectricPort {
 
     /** In W, within the last tick. */
     public int received() {
-        return this.owner.getLevel().getGameTime() - this.receivedAt <= 1 ? (int) Math.round(this.received * 20) : 0;
+        return now() - this.receivedAt <= 1 ? (int) Math.round(this.received * 20) : 0;
     }
 
     /** The part that got lost on its way here, from 0 to 1. */
     public double loss() {
-        return this.loss;
+        return this.received + this.lost == 0 ? 0 : this.lost / (this.received + this.lost);
     }
 
     /** The machine goes, with a bang that leaves everything around it standing. */

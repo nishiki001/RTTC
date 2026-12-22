@@ -39,11 +39,19 @@ public final class ElectricNetwork extends BlockNetwork {
     private long ranAt = -1, flowedAt = -100;
     private double used, missing, lost, spare;
 
-    /** Ports of one role, the cables each of them touches, and what they give or want in this tick. */
-    private record Group(List<ElectricPort> ports, List<IntList> parts, double[] joules) {
+    /** Ports of one role, the cables each of them touches, and what they give or want in this tick; arrives is only used in {@link #send}. */
+    private record Group(List<ElectricPort> ports, List<IntList> parts, double[] joules, double[] arrives) {
         static Group of(Map<ElectricPort, IntList> all, ElectricPort.Role role) {
             List<ElectricPort> ports = all.keySet().stream().filter(p -> p.role() == role).toList();
-            return new Group(ports, ports.stream().map(all::get).toList(), new double[ports.size()]);
+            return new Group(ports, ports.stream().map(all::get).toList(), new double[ports.size()], new double[ports.size()]);
+        }
+
+        double sum() {
+            double sum = 0;
+            for (double joules : this.joules) {
+                sum += joules;
+            }
+            return sum;
         }
 
         double ask(boolean available) {
@@ -164,7 +172,7 @@ public final class ElectricNetwork extends BlockNetwork {
             this.storages.ask(true);
             this.used += send(this.storages, this.machines, this.storageToMachine);
         }
-        this.missing = Arrays.stream(this.machines.joules).sum();
+        this.missing = this.machines.sum();
         if (this.spare > 0 && this.storages.ask(false) > 0) {
             this.spare -= send(this.sources, this.storages, this.sourceToStorage);
         }
@@ -175,12 +183,13 @@ public final class ElectricNetwork extends BlockNetwork {
 
     /** Everybody gives and gets the same part of what they could. Returns how much was given; what is left stays in the groups. */
     private double send(Group from, Group to, double[][] losses) {
-        double available = Arrays.stream(from.joules).sum(), needed = 0;
+        double available = from.sum(), needed = 0;
         if (available <= 1e-9) {
             return 0;
         }
-        double[] arrives = new double[to.joules.length]; // of each joule sent there
+        double[] arrives = to.arrives; // of each joule sent there
         for (int t = 0; t < arrives.length; t++) {
+            arrives[t] = 0;
             for (int f = 0; f < from.joules.length; f++) {
                 arrives[t] += from.joules[f] / available * (1 - losses[f][t]);
             }

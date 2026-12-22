@@ -5,10 +5,10 @@ import io.github.nishiki001.rttc.content.steam.SteamSupply;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -34,22 +34,16 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
         super(ModBlockEntities.STEAM_TURBINE.get(), pos, state);
     }
 
-    /** Null if the shape isn't whole. */
-    @Nullable
-    private PowerTerminalBlockEntity terminal(ServerLevel level) {
-        BlockPos pos = this.worldPosition.relative(getBlockState().getValue(SteamTurbineBlock.FACING).getOpposite(), SteamTurbineBlock.TERMINAL);
-        return this.watch.whileRunning(level, this.worldPosition, getBlockState().getValue(SteamTurbineBlock.FACING)) == MultiblockPattern.Status.FORMED
-                && level.isLoaded(pos) && level.getBlockEntity(pos) instanceof PowerTerminalBlockEntity terminal ? terminal : null;
-    }
-
     @Override
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
+        Direction facing = getBlockState().getValue(SteamTurbineBlock.FACING);
         this.steam.look(level, this.worldPosition);
-        PowerTerminalBlockEntity terminal = this.steam.isRunning() ? terminal(level) : null;
+        PowerTerminalBlockEntity terminal = !this.steam.isRunning() ? null
+                : PowerTerminalBlockEntity.of(level, this.watch, this.worldPosition, facing, this.worldPosition.relative(facing.getOpposite(), SteamTurbineBlock.TERMINAL));
         boolean lit = false;
         if (terminal != null) {
-            this.charging = terminal.energy.energy() < terminal.energy.capacity * (this.charging ? 1 : 0.5); // not on and off all the time
+            this.charging = terminal.energy.needsMore(this.charging);
             if (this.charging && this.steam.use(USERS)) {
                 terminal.energy.add(WATTS / 20.0);
                 level.blockEntityChanged(terminal.getBlockPos());

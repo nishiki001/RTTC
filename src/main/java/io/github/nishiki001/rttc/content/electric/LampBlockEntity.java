@@ -24,7 +24,7 @@ public class LampBlockEntity extends BlockEntity implements ElectricBlock.Tickin
 
     @Override
     public void serverTick() {
-        boolean on = !this.level.hasNeighborSignal(this.worldPosition);
+        boolean on = !getBlockState().getValue(LampBlock.POWERED);
         boolean lit = getBlockState().getValue(LampBlock.LIT);
         this.energy.setOpen(on);
         double tick = WATTS / 20.0;

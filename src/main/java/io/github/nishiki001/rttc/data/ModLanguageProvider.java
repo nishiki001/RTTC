@@ -174,6 +174,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.teleporter.linked", "Leads to %s, %s, %s. It has %s kJ, and a jump takes %s kJ");
         add("jei.rttc.teleporter", "Stand on it, and after a moment you are at the other one. A jump takes 50 kJ, and 5 kJ more for every 100 blocks, but never more than 500 kJ; as much as that to another dimension. Everything on it goes along. With a redstone signal it also sends animals and items by themselves. Needs 1000 V.");
         add("jei.rttc.linking_tool", "Right-click one Teleporter and then another one to link them.");
+        add("block.rttc.force_field_projector", "Force Field Projector");
+        add("message.rttc.projector.on", "The force field is up");
+        add("message.rttc.projector.off", "Turned off by redstone");
+        add("message.rttc.projector.no_power", "Not enough electricity: it needs 40 kW with 1000 V");
+        add("jei.rttc.force_field_projector", "Keeps monsters out of everything within 16 blocks, and stops what they shoot. Explosions outside don't break blocks inside. Monsters with a name may stay. Takes 40 kW with 1000 V all the time; a redstone signal turns it off.");
         add("block.rttc.electric_motor", "Electric Motor");
         add("block.rttc.quarry", "Quarry");
         add("block.rttc.landmark", "Landmark");

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.machine;
 
+import java.util.function.Predicate;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -58,5 +60,27 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, stack);
         return before;
+    }
+
+    /** Takes only what fits, and at most so much of it. */
+    protected static final class LimitedSlot extends Slot {
+        private final int most;
+        private final Predicate<ItemStack> fits;
+
+        public LimitedSlot(Container machine, int slot, int x, int y, int most, Predicate<ItemStack> fits) {
+            super(machine, slot, x, y);
+            this.most = most;
+            this.fits = fits;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return this.fits.test(stack);
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return this.most;
+        }
     }
 }

@@ -72,7 +72,7 @@ M7, electricity (talked over with Gemini, `consult-electric`):
 
 M8, what all that power is for:
 29. [x] **Teleporter**: pads in pairs, a big gulp of energy for each jump, more for a longer way.
-30. [ ] **Tesla dome**: keeps monsters and explosions out of a base while it has power.
+30. [x] **Force field**: keeps monsters and explosions out of a base while it has power.
 31. [ ] **Conveniences**: automatic workbench, gearbox, flywheel.
 
 ## Milestones

@@ -8,8 +8,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
 
 public class AccumulatorMenu extends MachineMenu {
     private final Container accumulator;
@@ -23,8 +21,8 @@ public class AccumulatorMenu extends MachineMenu {
         super(ModMenus.ACCUMULATOR.get(), containerId);
         this.accumulator = accumulator;
         this.data = data;
-        addSlot(new EnergySlot(accumulator, AccumulatorBlockEntity.CHARGED, 134, 35));
-        addSlot(new EnergySlot(accumulator, AccumulatorBlockEntity.EMPTIED, 26, 35));
+        addSlot(new LimitedSlot(accumulator, AccumulatorBlockEntity.CHARGED, 134, 35, 1, s -> AccumulatorBlockEntity.fits(AccumulatorBlockEntity.CHARGED, s)));
+        addSlot(new LimitedSlot(accumulator, AccumulatorBlockEntity.EMPTIED, 26, 35, 1, s -> AccumulatorBlockEntity.fits(AccumulatorBlockEntity.EMPTIED, s)));
         addPlayerSlots(inventory, AccumulatorBlockEntity.SLOTS, 8, 84);
         addDataSlots(data);
     }
@@ -45,21 +43,5 @@ public class AccumulatorMenu extends MachineMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.accumulator.stillValid(player);
-    }
-
-    private static final class EnergySlot extends Slot {
-        EnergySlot(Container accumulator, int slot, int x, int y) {
-            super(accumulator, slot, x, y);
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return AccumulatorBlockEntity.fits(getContainerSlot(), stack);
-        }
-
-        @Override
-        public int getMaxStackSize() {
-            return 1;
-        }
     }
 }

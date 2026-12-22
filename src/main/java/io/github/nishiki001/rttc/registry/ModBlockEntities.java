@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.electric.TeslaCoilBlockEntity;
 import io.github.nishiki001.rttc.content.electric.TransformerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
+import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
@@ -240,8 +241,12 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporterBlockEntity>> TELEPORTER = ModRegistries.BLOCK_ENTITY_TYPES.register("teleporter",
             () -> BlockEntityType.Builder.of(TeleporterBlockEntity::new, ModBlocks.TELEPORTER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProjectorBlockEntity>> PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("force_field_projector",
+            () -> BlockEntityType.Builder.of(ProjectorBlockEntity::new, ModBlocks.PROJECTOR.get()).build(null));
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);

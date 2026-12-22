@@ -33,6 +33,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> WINDMILLS =
             ModRegistries.ATTACHMENT_TYPES.register("windmills", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
 
+    /** Server levels only: every projector with a force field. Not saved, they add themselves. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> FORCE_FIELDS =
+            ModRegistries.ATTACHMENT_TYPES.register("force_fields", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+
     /** Server levels only. Not saved: found again from the carts. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Trains>> TRAINS =
             ModRegistries.ATTACHMENT_TYPES.register("trains", () -> AttachmentType.builder(level -> new Trains((ServerLevel) level)).build());

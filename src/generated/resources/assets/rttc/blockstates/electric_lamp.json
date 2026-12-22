@@ -1,9 +1,15 @@
 {
   "variants": {
-    "lit=false": {
+    "lit=false,powered=false": {
       "model": "rttc:block/electric_lamp"
     },
-    "lit=true": {
+    "lit=false,powered=true": {
+      "model": "rttc:block/electric_lamp"
+    },
+    "lit=true,powered=false": {
+      "model": "rttc:block/electric_lamp_on"
+    },
+    "lit=true,powered=true": {
       "model": "rttc:block/electric_lamp_on"
     }
   }

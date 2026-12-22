@@ -9,8 +9,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
 
 /** The same for every {@link ElectricProcessorBlockEntity}. */
 public class ElectricMenu extends MachineMenu {
@@ -25,18 +23,9 @@ public class ElectricMenu extends MachineMenu {
         super(ModMenus.ELECTRIC_MACHINE.get(), containerId);
         this.machine = machine;
         this.data = data;
-        addSlot(new Slot(machine, RecipeMachineBlockEntity.INPUT, 56, 35) {
-            @Override
-            public boolean mayPlace(ItemStack stack) { // the client doesn't know which machine it is; the server puts back what doesn't fit
-                return machine.canPlaceItem(RecipeMachineBlockEntity.INPUT, stack);
-            }
-        });
-        addSlot(new Slot(machine, RecipeMachineBlockEntity.OUTPUT, 116, 35) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return false;
-            }
-        });
+        // the client doesn't know which machine it is; the server puts back what doesn't fit
+        addSlot(new LimitedSlot(machine, RecipeMachineBlockEntity.INPUT, 56, 35, machine.getMaxStackSize(), s -> machine.canPlaceItem(RecipeMachineBlockEntity.INPUT, s)));
+        addSlot(new LimitedSlot(machine, RecipeMachineBlockEntity.OUTPUT, 116, 35, machine.getMaxStackSize(), s -> false));
         addPlayerSlots(inventory, 1, 8, 84);
         addDataSlots(data);
     }

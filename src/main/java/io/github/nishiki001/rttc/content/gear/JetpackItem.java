@@ -25,6 +25,7 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -89,6 +90,11 @@ public class JetpackItem extends ArmorItem implements EnergyItem {
         if (level.getGameTime() % SOUND_INTERVAL == 0) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.08F, 0.6F + level.random.nextFloat() * 0.1F);
         }
+    }
+
+    /** The client begins with a new player there, whose jets are off. */
+    public static void onTravel(PlayerEvent.PlayerChangedDimensionEvent event) {
+        event.getEntity().setData(ModAttachments.JETS_ON, false);
     }
 
     @Override

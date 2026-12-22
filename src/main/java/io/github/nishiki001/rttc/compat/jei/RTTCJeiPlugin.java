@@ -80,7 +80,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         for (DeferredHolder<?, ? extends ItemLike> item : List.<DeferredHolder<?, ? extends ItemLike>>of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.LOCOMOTIVE, ModItems.TANK_CART, ModItems.TUNNEL_BORE,
                 ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.JETPACK, ModItems.COPPER_CABLE, ModItems.INSULATED_COPPER_CABLE, ModItems.ACCUMULATOR, ModBlocks.DYNAMO, ModBlocks.LAMP, ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR, ModBlocks.QUARRY, ModBlocks.LANDMARK,
-                ModBlocks.TELEPORTER, ModItems.LINKING_TOOL, ModBlocks.REACTOR, ModBlocks.STEAM_TURBINE, ModItems.FUEL_ROD, ModItems.COOLANT_CHANNEL, ModItems.NEUTRON_REFLECTOR,
+                ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModItems.LINKING_TOOL, ModBlocks.REACTOR, ModBlocks.STEAM_TURBINE, ModItems.FUEL_ROD, ModItems.COOLANT_CHANNEL, ModItems.NEUTRON_REFLECTOR,
                 ModItems.STATION_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
             registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
         }

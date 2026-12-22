@@ -442,6 +442,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LINKING_TOOL)
                 .pattern(" E").pattern("C ").define('E', Tags.Items.ENDER_PEARLS).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_teleporter", has(ModBlocks.TELEPORTER)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PROJECTOR)
+                .pattern("GDG").pattern("WMW").pattern("SCS").define('G', Items.GLASS).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('W', ModBlocks.WINDING)
+                .define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MOTOR)
                 .pattern("KKK").pattern("CMA").pattern("KKK")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('A', ModBlocks.SHAFTS.get(KineticMaterial.IRON))

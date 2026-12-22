@@ -173,14 +173,14 @@ public class AccumulatorBlockEntity extends BaseContainerBlockEntity implements 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putDouble("energy", this.energy.energy());
+        this.energy.save(tag);
         ContainerHelper.saveAllItems(tag, this.items, registries);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.energy.set(tag.getDouble("energy"));
+        this.energy.load(tag);
         this.items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, this.items, registries);
     }

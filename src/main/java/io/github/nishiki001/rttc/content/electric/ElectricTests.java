@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -500,6 +501,69 @@ public final class ElectricTests {
             h.assertTrue(quarry.energy.wanted() == 0, "and want no power");
             h.setBlock(at, Blocks.AIR);
             h.succeed();
+        });
+    }
+
+    /** Picking up the landmarks changes nothing, and new ones only count before it has dug something. */
+    @GameTest(template = EMPTY)
+    public static void quarryRemembersLandmarks(GameTestHelper h) {
+        BlockPos corner = new BlockPos(2, 3, 2), at = corner.north();
+        BlockPos[] marks = {corner, corner.east(4), corner.south(4)};
+        for (BlockPos mark : marks) {
+            h.setBlock(mark.below(), Blocks.STONE);
+            h.setBlock(mark, ModBlocks.LANDMARK.get());
+        }
+        h.setBlock(at, ModBlocks.QUARRY.get());
+        QuarryBlockEntity quarry = h.getBlockEntity(at);
+        h.runAfterDelay(3, () -> {
+            for (BlockPos mark : marks) {
+                h.setBlock(mark, Blocks.AIR);
+            }
+            quarry.describe(h.getLevel());
+            h.assertTrue(quarry.area().getXSpan() == 3, "should keep its size, has " + quarry.area());
+            h.setBlock(corner, ModBlocks.LANDMARK.get());
+            h.setBlock(corner.east(3), ModBlocks.LANDMARK.get());
+            h.setBlock(corner.south(4), ModBlocks.LANDMARK.get());
+            quarry.describe(h.getLevel());
+            h.assertTrue(quarry.area().getXSpan() == 2 && quarry.area().getZSpan() == 3, "new landmarks should count, has " + quarry.area());
+            h.succeed();
+        });
+    }
+
+    /** Two cables that don't touch each other get no more out of it together than one would. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void accumulatorSharesItsRate(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        AccumulatorBlockEntity from = accumulator(h, at, 400_000);
+        for (Direction side : new Direction[] {Direction.EAST, Direction.WEST, Direction.SOUTH}) {
+            place(h, at.relative(side), ModBlocks.COPPER_CABLE.get());
+            h.setBlock(at.relative(side, 2), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, side));
+        }
+        h.runAfterDelay(20, () -> {
+            double before = from.energy.energy();
+            h.runAfterDelay(10, () -> {
+                double given = before - from.energy.energy();
+                h.assertTrue(Math.abs(given - 10 * AccumulatorBlockEntity.WATTS / 20.0) < 1, "should give 2000 W in all, gave " + given * 2 + " W");
+                h.succeed();
+            });
+        });
+    }
+
+    /** The shaft stops with the motor. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void motorStopsWithoutPower(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), shaft = at.north();
+        h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        MotorBlockEntity motor = h.getBlockEntity(at);
+        motor.energy.set(motor.energy.capacity);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(h.getBlockState(shaft).getValue(KineticPart.TURNING), "should turn");
+            motor.energy.set(0);
+            h.runAfterDelay(30, () -> {
+                h.assertFalse(h.getBlockState(shaft).getValue(KineticPart.TURNING), "should stop");
+                h.succeed();
+            });
         });
     }
 }

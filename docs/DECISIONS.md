@@ -404,3 +404,5 @@
   `ReactorCore`, so nothing about it needs to be sent. The turbine makes the alternator unnecessary for large boilers, on purpose: it comes later and costs more.
 - 2026-12-23: Teleporter: always in pairs, because a list of names would need a screen. A player starts it by standing on it, animals and items only with redstone, or every chicken would cost 50 kJ. It loads the other place like a portal.
   Minecarts don't go, they belong to trains.
+- 2026-12-23: Force field: a ball of 16 blocks that only stops monsters, their shots, and explosions from outside. Not other players: that is for claim mods. An explosion inside still breaks everything, or it would make the reactor harmless.
+  Review of M7: a block's power limit now holds for all cables that touch it together; a quarry keeps its size when the landmarks are picked up.

@@ -31,7 +31,7 @@ Heat that no channel takes away stays in the reactor. **At 100 % it melts down**
 - From 70 % it sounds an **alarm**.
 - A **redstone signal** at the controller stops it, and it cools down by itself.
 - A **comparator** at the controller reads the heat. The alarm begins at 10. Together they make a reactor that switches itself off.
-- **Without water nothing is cooled.** A full tank lasts two minutes even for the best cores.
+- **Without water nothing is cooled.** A full tank lasts nearly two minutes even for the biggest cores.
 - Steam that nobody uses blows off at the top. That is a waste, but not dangerous.
 
 ### Changing the rods

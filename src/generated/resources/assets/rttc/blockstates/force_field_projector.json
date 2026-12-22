@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/force_field_projector"
+    },
+    "lit=true": {
+      "model": "rttc:block/force_field_projector_on"
+    }
+  }
+}

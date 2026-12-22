@@ -122,27 +122,34 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
         }
     }
 
-    /** Between three landmarks in an L, of which the middle one is beside the quarry. Without them, right behind it. */
+    /** Between three landmarks in an L, of which the middle one is beside the quarry. Without them it stays as it is; at first that is right behind it. */
     private void measure(ServerLevel level) {
         Direction back = getBlockState().getValue(QuarryBlock.FACING).getOpposite();
         int y = this.worldPosition.getY() + HEIGHT - 1;
-        this.area = null;
+        BoundingBox found = null;
         for (Direction side : new Direction[] {back, back.getClockWise(), back.getCounterClockWise()}) {
             BlockPos corner = this.worldPosition.relative(side);
             if (isLandmark(level, corner)) {
                 BlockPos x = findLandmark(level, corner, Direction.EAST), z = findLandmark(level, corner, Direction.SOUTH);
                 if (x != null && z != null) {
-                    this.area = new BoundingBox(Math.min(corner.getX(), x.getX()) + 1, y, Math.min(corner.getZ(), z.getZ()) + 1,
+                    found = new BoundingBox(Math.min(corner.getX(), x.getX()) + 1, y, Math.min(corner.getZ(), z.getZ()) + 1,
                             Math.max(corner.getX(), x.getX()) - 1, y, Math.max(corner.getZ(), z.getZ()) - 1);
                     break;
                 }
             }
         }
-        if (this.area == null) {
+        if (found == null && this.area != null) {
+            return; // somebody has picked the landmarks up again
+        }
+        if (found == null) {
             BlockPos near = this.worldPosition.relative(back, 2).relative(back.getClockWise(), DEFAULT_SIZE / 2);
             BlockPos far = this.worldPosition.relative(back, 1 + DEFAULT_SIZE).relative(back.getCounterClockWise(), DEFAULT_SIZE / 2);
-            this.area = BoundingBox.fromCorners(near.atY(y), far.atY(y));
+            found = BoundingBox.fromCorners(near.atY(y), far.atY(y));
         }
+        if (!found.equals(this.area)) {
+            this.next = 0;
+        }
+        this.area = found;
         this.shown = -1;
         setChanged();
     }
@@ -168,7 +175,6 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
     /** Also looks for landmarks again, as long as it hasn't begun. */
     Component describe(ServerLevel level) {
         if (this.dug == 0 && !this.done) {
-            this.next = 0;
             measure(level);
         }
         if (this.done) {

@@ -88,12 +88,12 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putDouble("energy", this.energy.energy());
+        this.energy.save(tag);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.energy.set(tag.getDouble("energy"));
+        this.energy.load(tag);
     }
 }

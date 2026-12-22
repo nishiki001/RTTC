@@ -52,6 +52,7 @@
     "rttc:electric_motor",
     "rttc:quarry",
     "rttc:teleporter",
+    "rttc:force_field_projector",
     "rttc:reactor_casing",
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",

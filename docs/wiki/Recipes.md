@@ -533,6 +533,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 **Linking Tool**: Ender Pearl at the top right, Circuit at the bottom left
 
+**Force Field Projector**
+
+| | | |
+|---|---|---|
+| Glass | Block of Diamond | Glass |
+| Copper Winding | Machine Casing | Copper Winding |
+| Steel Plate | Circuit | Steel Plate |
+
 ## Nuclear power
 
 **Empty Fuel Rod** (4): Steel Plate, Glass, Steel Plate, from top to bottom

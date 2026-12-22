@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.electric.LightningPayload;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.field.ForceFields;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.lift.LiftCage;
@@ -48,6 +49,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(RiceBlock::onToolUse);
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(JetpackItem::onTravel);
         NeoForge.EVENT_BUS.addListener(LiftCage::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
         NeoForge.EVENT_BUS.addListener(Trains::onJoin);
@@ -56,6 +58,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Trains::onLogout);
         NeoForge.EVENT_BUS.addListener(Trains::onInteract);
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(ForceFields::onSpawn);
+        NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
         NeoForge.EVENT_BUS.addListener(KineticNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);
