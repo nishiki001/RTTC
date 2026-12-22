@@ -23,3 +23,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - Furnaces and blast furnaces can't make iron. You need a [bloomery](Bloomery.md).
 - Gravel drops flint about 1 time in 3 (normally 1 in 10).
 - The game always uses the old "Programmer Art" textures.
+
+## Credits
+Old-style textures for newer blocks and items are from
+[Programmer Art+](https://modrinth.com/resourcepack/programmer-art-plus) by Crackers0106 and contributors (CC BY 4.0).

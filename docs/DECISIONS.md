@@ -194,3 +194,8 @@
   copies of the modern leaf textures, which replaced ours. User packs still win over it.
 - 2026-12-22: Sodium, Iris, JEI and a shader pack are in Anton's local `run/` only, not a dependency of the mod.
   `runServer` and `runGameTestServer` use `run/server` and `run/gametest`, because Sodium crashes a server.
+- 2026-12-22: Newer vanilla blocks and items (copper, raw ores, deepslate...) use textures from Programmer Art+ v2.6.0 by
+  Crackers0106, CC BY 4.0 (Anton's idea: borrow a pack and credit it). In every world, since the art style is mod-wide.
+  - 588 block and item textures, by `scripts/art/import_programmer_art_plus.py`. Left out: everything Programmer Art has, the
+    foliage Classic recolours, and 36 textures more than half identical to Mojang's. Those keep the modern look for now.
+  - Rejected PACP (bigger, but its author asks not to put it in mods) and Golden Days, Programmer Art Fix (all rights reserved).

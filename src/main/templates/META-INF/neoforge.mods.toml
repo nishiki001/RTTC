@@ -39,7 +39,7 @@ displayName="${mod_name}" #mandatory
 #logoFile="rttc.png" #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+credits="Old-style textures for newer blocks and items: Programmer Art+ by Crackers0106 and contributors (CC BY 4.0)"
 
 # The authors of the mod, displayed in the mod UI (optional)
 authors="nishiki001"

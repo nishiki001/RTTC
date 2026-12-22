@@ -17,3 +17,9 @@ Developed with Claude Code and Gemini.
 RTTC is licensed under the GNU Lesser General Public License v3.0 only (`LGPL-3.0-only`); see
 `COPYING.LESSER` and `COPYING`. Addons and modpacks are welcome. Files from the NeoForge MDK
 template remain under `TEMPLATE_LICENSE.txt` (MIT).
+
+## Credits
+Old-style textures for newer blocks and items (copper, raw ores, deepslate and more) are from
+[Programmer Art+](https://modrinth.com/resourcepack/programmer-art-plus) by Crackers0106 and contributors, used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thank you! They keep that license; details are in
+[`src/main/resources/licenses/programmer-art-plus`](src/main/resources/licenses/programmer-art-plus).
