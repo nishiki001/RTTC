@@ -19,7 +19,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.flint_shovel", "Flint Shovel");
         add("item.rttc.flint_hoe", "Flint Hoe");
         add("item.rttc.flint_sword", "Flint Sword");
-        add("block.rttc.work_stump", "Work Stump");
         add("block.rttc.smouldering_log_pile", "Smouldering Log Pile");
         add("block.rttc.charcoal_pile", "Charcoal Pile");
         add("block.rttc.bloomery", "Bloomery");

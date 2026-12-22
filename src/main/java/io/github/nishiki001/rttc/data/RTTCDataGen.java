@@ -21,6 +21,7 @@ public final class RTTCDataGen {
         CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
         ExistingFileHelper files = event.getExistingFileHelper();
 
+        gen.addProvider(event.includeClient(), new ModSpriteSourceProvider(out, lookup, files));
         gen.addProvider(event.includeClient(), new ModBlockStateProvider(out, files));
         gen.addProvider(event.includeClient(), new ModItemModelProvider(out, files));
         gen.addProvider(event.includeClient(), new ModLanguageProvider(out));

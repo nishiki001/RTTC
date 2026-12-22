@@ -10,8 +10,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -93,20 +91,6 @@ public final class StoneAgeTests {
         });
     }
 
-    /** A birch log on the stump splits into 6 birch planks. */
-    @GameTest(template = EMPTY)
-    public static void stumpSplitsLogIntoSixPlanks(GameTestHelper h) {
-        BlockPos p = new BlockPos(2, 2, 2);
-        h.setBlock(p, ModBlocks.WORK_STUMP.get());
-        WorkStumpBlockEntity be = h.getBlockEntity(p);
-        be.setLog(new ItemStack(Items.BIRCH_LOG));
-        ItemStack planks = be.split(h.getLevel());
-        h.assertTrue(planks.is(Items.BIRCH_PLANKS) && planks.getCount() == WorkStumpBlockEntity.PLANKS_PER_LOG,
-                "expected 6 birch planks, got " + planks);
-        h.assertTrue(be.isEmpty(), "stump should be empty after splitting");
-        h.succeed();
-    }
-
     /**
      * Wooden tools and furnace iron are disabled; flint tools and the M3 blocks are craftable.
      * Our neoforge:false copies must be the top-most copy: NeoForge ships its own versions of some vanilla recipes
@@ -125,7 +109,7 @@ public final class StoneAgeTests {
             h.assertTrue(recipes.byKey(ResourceLocation.withDefaultNamespace(gone)).isEmpty(), gone + " should be disabled; top copy is from "
                     + stack.get(stack.size() - 1).sourcePackId() + " (stack " + stack.stream().map(Resource::sourcePackId).toList() + ")");
         }
-        for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "work_stump", "bloomery"}) {
+        for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "bloomery"}) {
             h.assertTrue(recipes.byKey(RTTC.id(present)).isPresent(), "rttc:" + present + " recipe missing");
         }
         h.succeed();

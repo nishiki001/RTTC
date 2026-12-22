@@ -23,7 +23,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.WORK_STUMP.get());
         dropSelf(ModBlocks.BLOOMERY.get());
         add(ModBlocks.SMOULDERING_LOG_PILE.get(), noDrop());
         add(ModBlocks.CHARCOAL_PILE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block,

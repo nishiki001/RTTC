@@ -1,7 +1,0 @@
-{
-  "parent": "rttc:block/stump_template",
-  "textures": {
-    "side": "rttc:block/work_stump_side",
-    "top": "rttc:block/work_stump_top"
-  }
-}

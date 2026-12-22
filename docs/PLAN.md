@@ -2,8 +2,8 @@
 
 ## Next up (for local Claude Code)
 1. **M3 play test (Anton)**: from a fresh world, play to first iron. Check flint from gravel → flint tools →
-   stump → charcoal pit (logs covered by dirt/stone/sand, light the vent face) → bricks → bloomery. Aim for under
-   an hour. Look at the sprites (flint axe head is a candidate for a redraw).
+   charcoal pit (logs covered by dirt/stone/sand, light the vent face) → bricks → bloomery. Aim for under
+   an hour. Also look at the darkened stone tools (flint) and the original-texture grass.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -20,8 +20,8 @@
 - [x] **M2 Classic world preset** (accepted by Anton 2026-11-21): Beta-style terrain, 17 `rttc:` 1.2.5-era biomes, −64..320, no deepslate,
       carver caves only, curated structures. Plan: `docs/plans/m2-classic.md`. Steps: [x] 0 plan  [x] 1 Java  [x] 2 core data +
       spike  [x] 3 G1 biomes  [x] 4 G2 tags  [x] 5 review.
-- [ ] **M3 Stone age**: flint tools, work stump, charcoal pit, bloomery. See "M3 plan" below. Steps: [x] 0 plan
-      [x] 1 tools/overrides  [x] 3 stump  [x] 4 charcoal pit  [x] 5 bloomery  [x] 2 datagen (moved after the blocks)  [x] 6 art/tests/review. **Code-complete; awaiting Anton's play test.**
+- [ ] **M3 Stone age**: flint tools, charcoal pit, bloomery. See "M3 plan" below. Steps: [x] 0 plan
+      [x] 1 tools/overrides  [x] 3 stump (removed later)  [x] 4 charcoal pit  [x] 5 bloomery  [x] 2 datagen (moved after the blocks)  [x] 6 art/tests/review. **Code-complete; awaiting Anton's play test.**
 - [ ] M4 Steam: boilers, engines, shafts; first visible-item pipes
 - [ ] M5 Rails and carts as main logistics; tunnel bore
 - [ ] M6 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
@@ -35,7 +35,6 @@ M3 is RTTC's opening: 30–60 minutes of play, light, no grind. It ends with the
 - **Start:** trees can still be punched, but flint tools replace wooden tools.
 - **Iron:** the bloomery is the only early source of iron; the vanilla furnace can't smelt iron.
 - **Charcoal:** a classic log-pile charcoal pit.
-- **Work stump:** only splits logs.
 
 Consequences:
 - No bloom hammering: the bloomery gives ingots directly.
@@ -45,7 +44,7 @@ These rules are global, since RTTC is the whole game. Unlike the Classic biomes,
 
 ### Player loop (target ~30–60 min)
 punch logs → planks/sticks → gravel → flint (drop chance raised) → **flint tools** → stone → stone tools →
-**work stump** (6 planks per log instead of 4) → **charcoal pit** (logs → charcoal) → clay → bricks (vanilla furnace)
+**charcoal pit** (logs → charcoal) → clay → bricks (vanilla furnace)
 → **bloomery** → **iron ingots**.
 
 ### Content (package `content/stoneage/`, entries via `registry/ModBlocks`, `ModItems`, `ModBlockEntities`)
@@ -58,12 +57,7 @@ punch logs → planks/sticks → gravel → flint (drop chance raised) → **fli
    - The items still exist, from loot only.
 3. **Flint from gravel:** override `minecraft:blocks/gravel` with flint chances `[0.33, 0.5, 0.75, 1.0]`
    (vanilla `[0.1, 0.14, 0.25, 1.0]`). That's about 9 gravel for a first pickaxe instead of about 30.
-4. **Work stump** (block + block entity + renderer):
-   - Crafted from 2 logs stacked (`#minecraft:logs`).
-   - Right-click with a log: it sits on top, drawn by a `BlockEntityRenderer`.
-   - Right-click with an axe: the log splits into 6 planks of its type, and the axe takes 1 damage.
-   - The planks come from the log's own vanilla planks recipe (looked up in the recipe manager), so modded woods work too.
-   - Sneak with an empty hand: takes the log back.
+4. ~~Work stump~~: built, then removed 2026-12-22 (Anton: too much, not old-Minecraft enough). Planks come from vanilla crafting.
 5. **Charcoal pit** (no GUI, no block entity):
    - Ignite: use flint and steel (or a fire charge) on a log in `#minecraft:logs_that_burn`.
      - We flood-fill the connected log pile, up to 64 logs.
@@ -89,8 +83,7 @@ punch logs → planks/sticks → gravel → flint (drop chance raised) → **fli
 ### Art (Claude; Gemini can't draw)
 `scripts/art/stone_age.py` generates original 16×16 sprites in the style of `docs/art-bible.md`, with nothing copied
 from Mojang:
-- 5 flint tools: a grey flint head and our own stick;
-- work stump: top with rings, bark sides;
+- (flint tools: no longer drawn; vanilla's stone tools darkened at load time, see DECISIONS 2026-12-22);
 - smouldering log pile: charred with embers;
 - charcoal pile;
 - bloomery: brick sides, a front that is dark when unlit and glowing when lit, top.
@@ -107,7 +100,7 @@ I'll check them in a contact sheet, then in game.
 - **Gemini (`gemini-delegate`, single-agent path; a few tightly coupled provider files):** fill in every entry from
   an exact spec:
   - ids and recipe shapes;
-  - loot (stump drops itself; smouldering pile drops nothing; charcoal pile 1–2 charcoal; bloomery itself);
+  - loot (smouldering pile drops nothing; charcoal pile 1–2 charcoal; bloomery itself);
   - tags (`mineable/axe` and `mineable/pickaxe`, the `rttc:` tags above);
   - lang names;
   - item models (handheld).
@@ -127,10 +120,9 @@ I'll check them in a contact sheet, then in game.
 - **GameTests** (`gameTestServer` via build-runner; a tiny empty structure template written once by script):
   - Charcoal pit: enclosed pile → charcoal piles after the ticks; an open face → refuses to light.
   - Bloomery: 3 ore + 3 fuel, lit → 3 ingots after 45 s of ticks.
-  - Work stump: log + axe → 6 planks of the right wood.
   - Recipes: no wooden tool and no furnace iron recipe; the flint tool recipes exist.
 - `./gradlew build` after every step.
-- **devshots** test scene (bloomery lit and unlit, stump with a log, pit smouldering, flint tools in item frames),
+- **devshots** test scene (bloomery lit and unlit, pit smouldering, flint tools in item frames),
   screenshots added to a page for Anton, with no clicks needed.
 - **Anton in game:** play the loop once from a fresh world, aiming for under an hour to first iron.
 
@@ -140,7 +132,7 @@ Starting point for M4's plan mode, after the M3 play test.
   water block.
 - **Shafts:** one power number, not speed + torque. Network per level, marked dirty and rebuilt lazily, never loading chunks and
   never caching BlockEntity references. Too much demand slows all machines equally. Corner/gearbox block from the start.
-- **First machine:** mechanical saw (automates the work stump). A bellows for the bloomery is a possible second.
+- **First machine:** mechanical saw (logs → planks, more than by hand). A bellows for the bloomery is a possible second.
 - **Pipes:** visible items, spilling at open ends. Exit chosen on entry, re-checked at the centre and the end; limited
   bounces, capped items per pipe. Current contents are sent to players who come into range.
 - **Order:** shafts + saw (GameTests first), then boiler + engine, then pipes.

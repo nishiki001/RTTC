@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "rttc:palette/grey",
+      "permutations": {
+        "rttc_flint": "rttc:palette/flint"
+      },
+      "textures": [
+        "minecraft:item/stone_pickaxe",
+        "minecraft:item/stone_axe",
+        "minecraft:item/stone_shovel",
+        "minecraft:item/stone_hoe",
+        "minecraft:item/stone_sword"
+      ]
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "rttc:palette/grey",
+      "permutations": {
+        "rttc_bright": "rttc:palette/bright"
+      },
+      "textures": [
+        "minecraft:block/grass_block_top",
+        "minecraft:block/grass_block_side_overlay"
+      ]
+    }
+  ]
+}

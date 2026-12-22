@@ -8,7 +8,6 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
@@ -43,11 +42,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("F").pattern("F").pattern("S")
                 .define('F', Items.FLINT).define('S', Items.STICK)
                 .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WORK_STUMP.get())
-                .pattern("L").pattern("L")
-                .define('L', ItemTags.LOGS)
-                .unlockedBy("has_log", has(ItemTags.LOGS))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLOOMERY.get())
                 .pattern("BBB").pattern("BCB").pattern("BBB")

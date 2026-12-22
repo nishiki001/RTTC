@@ -150,3 +150,9 @@
   755 across the whole tree, which made git see it as dirty and both Gemini scripts refuse to run; restored to 644.
 - 2026-12-22: Claude discusses big or complicated problems with Gemini Neon High before deciding (Anton), through
   `scripts/gemini-consult.py` (agy plan mode, read-only, conversation resumed per topic). Claude makes the final call.
+- 2026-12-22: Work stump removed (Anton): too much for the old Tekkit/Minecraft feel. Logs give vanilla's 4 planks. Flint
+  tools still replace wooden tools. New content should feel like something from that era.
+- 2026-12-22: Flint tools and grass use Minecraft's own textures (Anton), recoloured at load time with vanilla's
+  `paletted_permutations` atlas source, so no Mojang file is shipped. Flint = Programmer Art stone tools with the greys
+  darkened. Grass = vanilla's grass_block_top and Programmer Art's side overlay, brightened ×1.384 to the mean of 204 the
+  calibrated lime tints assume, so the biome colours stay the same. Our drawn flint and grass textures are gone.

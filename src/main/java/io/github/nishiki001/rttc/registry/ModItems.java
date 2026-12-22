@@ -23,9 +23,6 @@ public final class ModItems {
     public static final DeferredItem<SwordItem> FLINT_SWORD = ModRegistries.ITEMS.register("flint_sword",
             () -> new SwordItem(FlintTier.FLINT, new Item.Properties().attributes(SwordItem.createAttributes(FlintTier.FLINT, 3, -2.4F))));
 
-    public static final DeferredItem<BlockItem> WORK_STUMP =
-            ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WORK_STUMP);
-
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
 
