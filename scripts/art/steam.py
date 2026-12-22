@@ -67,6 +67,24 @@ def flywheel():
     return im
 
 
+def with_opening(colour, x0, y0, x1, y1):
+    """A dark or watery window with a bright lower edge."""
+    im = casing()
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            edge = x in (x0, x1) or y in (y0, y1)
+            im.putpixel((x, y), (*(shade(BRONZE_BLOCK, 0.9 if y == y1 else 0.1) if edge else colour(x, y)), 255))
+    return im
+
+
+with_opening(lambda x, y: shade(IRON, 0), 3, 5, 12, 11).save(OUT / "drill_front.png", optimize=True)
+with_opening(lambda x, y: (44, 84, 200) if y > 6 and (x + y) % 5 else (96, 140, 236) if y > 5 else (30, 34, 48), 5, 3, 10, 12).save(OUT / "pump_side.png", optimize=True)
+bit = tinted(vanilla("iron_block"), IRON, 0.25, 0.45)
+for y in range(16):
+    for x in range(16):
+        if (x + y) % 4 == 0:  # grooves around it
+            bit.putpixel((x, y), (*shade(IRON, 0.02), 255))
+bit.save(OUT / "drill_bit.png", optimize=True)
 casing().save(OUT / "bronze_casing.png", optimize=True)
 front("furnace_front").save(OUT / "boiler_front.png", optimize=True)
 front("furnace_front_on").save(OUT / "boiler_front_on.png", optimize=True)

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/boiler_top",
+    "side": "rttc:block/pump_side",
+    "top": "rttc:block/boiler_top"
+  }
+}

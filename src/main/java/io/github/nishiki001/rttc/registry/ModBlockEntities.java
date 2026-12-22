@@ -8,6 +8,9 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
+import io.github.nishiki001.rttc.content.steam.PumpBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamBlowerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
@@ -70,6 +73,18 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TripHammerBlockEntity>> TRIP_HAMMER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("trip_hammer",
                     () -> BlockEntityType.Builder.of(TripHammerBlockEntity::new, ModBlocks.TRIP_HAMMER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBlowerBlockEntity>> STEAM_BLOWER =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("steam_blower",
+                    () -> BlockEntityType.Builder.of(SteamBlowerBlockEntity::new, ModBlocks.STEAM_BLOWER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("pump",
+                    () -> BlockEntityType.Builder.of(PumpBlockEntity::new, ModBlocks.PUMP.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrillBlockEntity>> DRILL =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("drill",
+                    () -> BlockEntityType.Builder.of(DrillBlockEntity::new, ModBlocks.DRILL.get()).build(null));
     /** All metal chests share it. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalChestBlockEntity>> METAL_CHEST =

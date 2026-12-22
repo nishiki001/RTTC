@@ -26,3 +26,27 @@ Don't connect an engine to water wheels or windmills: they turn at different spe
 
 Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes
 3 seconds. Ingots go in at the top, by hand or by hopper, and plates come out at the front.
+
+## Steam Blower
+
+A better pair of bellows, without shafts. Put it between an [Air Hatch](Recipes.md) and a boiler: the nozzle points at the grate, the back touches the
+boiler. It uses steam only while the fire burns.
+
+| Fire | With bellows | With a steam blower |
+|---|---|---|
+| [Bloomery](Bloomery.md) | An ingot in 30 seconds | An ingot in 15 seconds |
+| [Crucible](Crucible.md) | 1200 °C: 3 bronze in 20 seconds | 1400 °C: **4 bronze** in 10 seconds, from the same metal |
+
+One blower is enough. It doesn't save charcoal in the bloomery.
+
+## Pump
+
+Stands **on top of a water source block** and fills what is next to it or above it: boilers and [vats](Leather.md), and tanks of other mods. The water
+isn't used up. It needs 200 Nm while it works, so a water wheel will do.
+
+## Steam Drill
+
+Digs a hole **3 x 3 blocks wide straight down**, to the bottom of the world, like an iron pickaxe would. What it digs comes out at the front, so put a
+chest there. If the chest is full, it waits. It needs 1000 Nm at the speed of a steam engine. A layer of stone takes 9 seconds.
+
+It leaves chests and other blocks with something in them alone, and goes through water and lava without stopping them: they can flow into the hole.

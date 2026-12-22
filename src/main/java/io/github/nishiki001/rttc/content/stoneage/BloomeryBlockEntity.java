@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class BloomeryBlockEntity extends HearthBlockEntity {
     public static final int ORE = 0, FUEL = 1, OUTPUT = 2, SLOTS = 3;
     public static final int TICKS_PER_ORE = TICKS_PER_CHARCOAL;
+    private static final int BELLOWS_SPEED = 2, STEAM_SPEED = 4;
     private static final ItemStack RESULT = new ItemStack(Items.IRON_INGOT);
 
     public BloomeryBlockEntity(BlockPos pos, BlockState state) {
@@ -35,11 +36,10 @@ public class BloomeryBlockEntity extends HearthBlockEntity {
         return stack.is(ModTags.BLOOMERY_ORES);
     }
 
-    /** Air makes it go twice as fast, not cheaper, however many bellows there are. */
+    /** Air makes it go faster, not cheaper: twice as fast with bellows, however many there are, and four times with steam. */
     @Override
-    protected void tickLit(int bellows) {
-        burn(true);
-        if (bellows > 0 && isLit()) {
+    protected void tickLit(int bellows, boolean steam) {
+        for (int i = steam ? STEAM_SPEED : bellows > 0 ? BELLOWS_SPEED : 1; i > 0 && isLit(); i--) {
             burn(true);
         }
     }

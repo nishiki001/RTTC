@@ -128,7 +128,25 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Bronze Plate | Iron Hammer | Bronze Plate |
 | Iron Plate | Iron Plate | Iron Plate |
 
-What these three do is on the page [Steam](Steam.md).
+**Pump**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Shaft | Bronze Plate |
+| Bronze Plate | Piston | Bronze Plate |
+| Bronze Plate | Bucket | Bronze Plate |
+
+**Steam Drill**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Shaft | Bronze Plate |
+| Bronze Plate | Bronze Gearbox | Bronze Plate |
+| Block of Iron | Block of Iron | Block of Iron |
+
+**Steam Blower:** Bellows with 4 Bronze Plates around them, one on each side.
+
+What these machines do is on the page [Steam](Steam.md).
 
 **Iron Hammer**
 

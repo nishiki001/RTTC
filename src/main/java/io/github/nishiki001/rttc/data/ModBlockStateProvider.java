@@ -62,6 +62,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         boiler();
         steamEngine();
         tripHammer();
+        steamBlower();
+        simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
+        drill();
     }
 
     /** Which of the textures each age shows. */
@@ -332,6 +335,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
         model.texture("iron", ResourceLocation.withDefaultNamespace("block/iron_block"));
         box(model, "#iron", 4.5F, 6 + lift, 4.5F, 11.5F, 9 + lift, 11.5F);
         box(model, "#iron", 7, 9 + lift, 7, 9, 12 + lift, 9);
+    }
+
+    /** The nozzle points north. */
+    private void steamBlower() {
+        BlockModelBuilder model = models().withExistingParent("steam_blower", mcLoc("block/block")).texture("particle", "#casing")
+                .texture("casing", modLoc("block/bronze_casing")).texture("nozzle", modLoc("block/bellows_nozzle"));
+        box(model, "#casing", 0, 0, 6, 16, 16, 16);
+        box(model, "#casing", 3, 3, 3, 13, 13, 6);
+        box(model, "#nozzle", 5, 5, 0, 11, 11, 3);
+        horizontalBlock(ModBlocks.STEAM_BLOWER.get(), state -> model);
+    }
+
+    /** The renderer draws the rods and the bit. */
+    private void drill() {
+        ModelFile model = models().orientableWithBottom("drill", modLoc("block/bronze_casing"), modLoc("block/drill_front"), modLoc("block/boiler_top"), modLoc("block/boiler_top"));
+        horizontalBlock(ModBlocks.DRILL.get(), state -> model);
+        BlockModelBuilder bit = models().withExistingParent("drill_bit", mcLoc("block/block")).texture("particle", modLoc("block/drill_bit")).texture("iron", modLoc("block/drill_bit"));
+        box(bit, "#iron", 1, 10, 1, 15, 16, 15);
+        box(bit, "#iron", 4, 5, 4, 12, 10, 12);
+        box(bit, "#iron", 6, 0, 6, 10, 5, 10);
     }
 
     private static void box(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {

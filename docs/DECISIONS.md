@@ -312,3 +312,8 @@
   needs no on/off switch and idle ones cost nothing. Users touch it, no steam pipes. Engine 2000 Nm at 4 rad/s. The trip hammer needs 4 rad/s
   (`minSpeed` in `ProcessorBlockEntity`): that is what gates the 3 to 2 plates behind steam, because 800 Nm alone could come from water wheels.
 - 2026-12-23: Bronze blocks use `BRONZE_BLOCK`, redder than the ingot: in the ingot's colours they looked like oak planks.
+- 2026-12-23: Steam blower = the steam upgrade for bloomery and crucible (Anton's idea of early machines that waste and later ones that don't): at
+  1300 °C the crucible gives as many ingots as went in. `MAX_HEAT` is now 1400, so the thermometer's notch sits lower.
+- 2026-12-23: The drill digs a 3x3 shaft down and not a single block in front, which would only be a worse cobblestone generator. It posts NeoForge's
+  `BreakEvent` with the fake player, so protection mods can stop it. Gemini would have left the drill out.
+- 2026-12-23: The pump never uses up water: one source block is enough, like an infinite spring in vanilla.

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "item": "rttc:bronze_shaft"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "PTP",
+    "PBP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:pump"
+  }
+}

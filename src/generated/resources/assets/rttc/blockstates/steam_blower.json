@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blowing=false,facing=east": {
+      "model": "rttc:block/steam_blower",
+      "y": 90
+    },
+    "blowing=false,facing=north": {
+      "model": "rttc:block/steam_blower"
+    },
+    "blowing=false,facing=south": {
+      "model": "rttc:block/steam_blower",
+      "y": 180
+    },
+    "blowing=false,facing=west": {
+      "model": "rttc:block/steam_blower",
+      "y": 270
+    },
+    "blowing=true,facing=east": {
+      "model": "rttc:block/steam_blower",
+      "y": 90
+    },
+    "blowing=true,facing=north": {
+      "model": "rttc:block/steam_blower"
+    },
+    "blowing=true,facing=south": {
+      "model": "rttc:block/steam_blower",
+      "y": 180
+    },
+    "blowing=true,facing=west": {
+      "model": "rttc:block/steam_blower",
+      "y": 270
+    }
+  }
+}

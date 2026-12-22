@@ -55,6 +55,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
+        dropSelf(ModBlocks.STEAM_BLOWER.get());
+        dropSelf(ModBlocks.PUMP.get());
+        dropSelf(ModBlocks.DRILL.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         dropSelf(ModBlocks.CRUCIBLE_LINING.get());

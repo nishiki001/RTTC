@@ -1,6 +1,11 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
+import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
+import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -145,7 +150,7 @@ public final class SteamTests {
         hammer(h, 0);
         h.runAfterDelay(15, () -> {
             turning(h, false);
-            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam_engine.no_steam"), "should say that there is no steam, got " + status(h, ENGINE));
+            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam.no_steam"), "should say that there is no steam, got " + status(h, ENGINE));
             set(h, boiler, "steam", BoilerBlockEntity.READY);
         });
         h.runAfterDelay(30, () -> {
@@ -159,7 +164,7 @@ public final class SteamTests {
             h.setBlock(BOILER, Blocks.STONE);
         });
         h.runAfterDelay(60, () -> {
-            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam_engine.no_boiler"), "should miss the boiler, got " + status(h, ENGINE));
+            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam.no_boiler"), "should miss the boiler, got " + status(h, ENGINE));
             h.succeed();
         });
     }
@@ -173,6 +178,118 @@ public final class SteamTests {
             h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.FULL, "nothing needs its power");
             var network = KineticNetworks.at(h.getLevel(), h.absolutePos(SHAFT));
             h.assertTrue(network.supply() == SteamEngineBlockEntity.POWER && network.speed() == SteamEngineBlockEntity.SPEED, "wrong power or speed");
+            h.succeed();
+        });
+    }
+
+    /** Fire, hatch, blower and boiler in a row: hotter than bellows can, and all 4 bronze. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void steamBlowerBlastsTheCrucible(GameTestHelper h) {
+        BlockPos controller = new BlockPos(4, 2, 1), hatch = controller.offset(-1, 0, 1);
+        CrucibleBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                h.setBlock(pos, part.block().get());
+            }
+        });
+        h.setBlock(controller, ModBlocks.CRUCIBLE.get());
+        CrucibleBlockEntity crucible = h.getBlockEntity(controller);
+        crucible.setItem(CrucibleBlockEntity.METAL_1, new ItemStack(Items.COPPER_INGOT, 3));
+        crucible.setItem(CrucibleBlockEntity.METAL_2, new ItemStack(ModItems.TIN_INGOT.get()));
+        crucible.setItem(CrucibleBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 2));
+        set(h, crucible, "heat", CrucibleBlockEntity.REFINING);
+        SteamBlowerBlockEntity blower = blower(h, hatch);
+        h.runAfterDelay(5, () -> {
+            h.assertBlockProperty(hatch.west(), SteamBlowerBlock.BLOWING, false);
+            h.assertTrue(crucible.canLight(), "should be ready, but: " + crucible.problem());
+            crucible.setLit(true);
+        });
+        h.runAfterDelay(50, () -> {
+            h.assertBlockProperty(hatch.west(), SteamBlowerBlock.BLOWING, true);
+            h.assertTrue(crucible.heat() > CrucibleBlockEntity.REFINING, "should get hotter than with bellows, got " + crucible.heat());
+        });
+        h.runAfterDelay(20 + CrucibleBlockEntity.TICKS_PER_ALLOY / 2, () -> {
+            h.assertTrue(crucible.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 4, "should lose nothing, got " + crucible.getItem(CrucibleBlockEntity.OUTPUT));
+            h.assertFalse(crucible.isLit(), "should go out");
+            h.succeed();
+        });
+    }
+
+    /** 15 s an ingot instead of 60, for just as much charcoal. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void steamBlowerSpeedsUpTheBloomery(GameTestHelper h) {
+        BlockPos controller = new BlockPos(4, 2, 1), hatch = controller.offset(-1, 0, 1);
+        BloomeryBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                h.setBlock(pos, part.block().get());
+            }
+        });
+        h.setBlock(controller, ModBlocks.BLOOMERY.get());
+        BloomeryBlockEntity bloomery = h.getBlockEntity(controller);
+        bloomery.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 2));
+        bloomery.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL));
+        blower(h, hatch);
+        h.runAfterDelay(5, () -> bloomery.setLit(true));
+        h.runAfterDelay(30 + BloomeryBlockEntity.TICKS_PER_ORE / 4, () -> {
+            h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 1, "should have made an ingot");
+            h.assertFalse(bloomery.isLit(), "one charcoal is one ingot, also with steam");
+            h.succeed();
+        });
+    }
+
+    private static SteamBlowerBlockEntity blower(GameTestHelper h, BlockPos hatch) {
+        h.setBlock(hatch, ModBlocks.AIR_HATCH.get().defaultBlockState().setValue(AirHatchBlock.FACING, Direction.WEST));
+        h.setBlock(hatch.west(), ModBlocks.STEAM_BLOWER.get().defaultBlockState().setValue(SteamBlowerBlock.FACING, Direction.EAST));
+        h.setBlock(hatch.west(2), ModBlocks.BOILER.get());
+        set(h, h.getBlockEntity(hatch.west(2)), "steam", BoilerBlockEntity.FULL);
+        return h.getBlockEntity(hatch.west());
+    }
+
+    /** From one source block, which stays; it stops when the boiler is full. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void pumpFillsTheBoiler(GameTestHelper h) {
+        BoilerBlockEntity steam = boiler(h, BoilerBlockEntity.FULL, 0, 0);
+        engine(h);
+        BlockPos pump = HAMMER, tank = pump.south();
+        h.setBlock(pump, ModBlocks.PUMP.get());
+        h.setBlock(tank, ModBlocks.BOILER.get());
+        BoilerBlockEntity filled = h.getBlockEntity(tank);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(status(h, pump).equals("message.rttc.pump.no_water"), "should miss the water, got " + status(h, pump));
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                h.setBlock(pump.below().relative(side), Blocks.STONE);
+            }
+            h.setBlock(pump.below(), Blocks.WATER);
+        });
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(filled.tank.getFluidAmount() == 4000, "should be full, got " + filled.tank.getFluidAmount());
+            h.assertTrue(h.<PumpBlockEntity>getBlockEntity(pump).demand() == 0, "should rest when there is no room");
+            h.assertBlockPresent(Blocks.WATER, pump.below());
+            h.succeed();
+        });
+    }
+
+    /** Two layers with a chest and bedrock in them, and a chest for what it digs. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void drillDigs(GameTestHelper h) {
+        BlockPos lift = new BlockPos(0, 3, 0), drill = HAMMER.offset(lift);
+        h.setBlock(BOILER.offset(lift), ModBlocks.BOILER.get());
+        set(h, h.getBlockEntity(BOILER.offset(lift)), "steam", BoilerBlockEntity.FULL);
+        h.setBlock(ENGINE.offset(lift), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        h.setBlock(SHAFT.offset(lift), ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        BlockPos.betweenClosed(drill.offset(-1, -3, -1), drill.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.BEDROCK));
+        BlockPos.betweenClosed(drill.offset(-1, -1, -1), drill.offset(1, -1, 1)).forEach(p -> h.setBlock(p, Blocks.DIRT));
+        BlockPos kept = drill.offset(1, -1, 1);
+        h.setBlock(kept, Blocks.BARREL);
+        h.setBlock(drill.offset(0, -2, 0), Blocks.DIAMOND_ORE);
+        h.setBlock(drill, ModBlocks.DRILL.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        h.setBlock(drill.south(), Blocks.CHEST);
+        h.runAfterDelay(300, () -> {
+            ChestBlockEntity chest = h.getBlockEntity(drill.south());
+            h.assertTrue(chest.countItem(Items.DIRT) == 8 && chest.countItem(Items.DIAMOND) == 1, "should have dug 8 dirt and a diamond, got "
+                    + chest.countItem(Items.DIRT) + " and " + chest.countItem(Items.DIAMOND));
+            h.assertBlockPresent(Blocks.BARREL, kept);
+            h.assertBlockPresent(Blocks.BEDROCK, drill.offset(1, -2, 0));
+            h.assertBlockPresent(Blocks.AIR, drill.below());
             h.succeed();
         });
     }

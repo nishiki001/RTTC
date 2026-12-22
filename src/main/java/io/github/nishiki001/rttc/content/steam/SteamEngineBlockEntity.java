@@ -24,7 +24,7 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     public static final int SPEED = 4;
     private static final int CHUFF_INTERVAL = 15;
 
-    private boolean running, hasBoiler;
+    private final SteamSupply steam = new SteamSupply(this);
     private long lastTick;
     private final Spin flywheel = new Spin(24);
 
@@ -34,7 +34,7 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
 
     @Override
     public int supply() {
-        return this.running && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
+        return this.steam.isRunning() && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
     }
 
     @Override
@@ -45,25 +45,16 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     @Nullable
     @Override
     public Component problem() {
-        return this.running ? null : Component.translatable(this.hasBoiler ? "message.rttc.steam_engine.no_steam" : "message.rttc.steam_engine.no_boiler");
+        return this.steam.problem();
     }
 
     void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         this.lastTick = level.getGameTime();
-        BoilerBlockEntity boiler = BoilerBlockEntity.at(level, this.worldPosition.relative(getBlockState().getValue(FacingMachineBlock.FACING).getOpposite()));
-        this.hasBoiler = boiler != null;
-        run(boiler != null && (this.running || boiler.isReady()));
+        this.steam.look(level, this.worldPosition.relative(getBlockState().getValue(FacingMachineBlock.FACING).getOpposite()));
         KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
-        if (network != null && network.isTurning() && this.running && network.demand() > 0) {
-            run(boiler.takeSteam());
-        }
-    }
-
-    private void run(boolean run) {
-        if (this.running != run) {
-            this.running = run;
-            setChanged();
+        if (network != null && network.isTurning() && network.demand() > 0) {
+            this.steam.use();
         }
     }
 
@@ -83,12 +74,12 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putBoolean("running", this.running);
+        this.steam.save(tag);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.running = tag.getBoolean("running");
+        this.steam.load(tag);
     }
 }

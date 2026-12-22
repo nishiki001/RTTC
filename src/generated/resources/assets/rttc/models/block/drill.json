@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "rttc:block/boiler_top",
+    "front": "rttc:block/drill_front",
+    "side": "rttc:block/bronze_casing",
+    "top": "rttc:block/boiler_top"
+  }
+}

@@ -182,6 +182,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES).define('H', ModTags.HAMMERS).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_BLOWER.get())
+                .pattern(" P ").pattern("PBP").pattern(" P ")
+                .define('P', ModTags.BRONZE_PLATES).define('B', ModBlocks.BELLOWS.get())
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PUMP.get())
+                .pattern("PSP").pattern("PTP").pattern("PBP")
+                .define('P', ModTags.BRONZE_PLATES).define('S', bronzeShaft).define('T', Items.PISTON).define('B', Items.BUCKET)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DRILL.get())
+                .pattern("PSP").pattern("PGP").pattern("III")
+                .define('P', ModTags.BRONZE_PLATES).define('S', bronzeShaft).define('G', ModBlocks.GEARBOXES.get(KineticMaterial.BRONZE).get())
+                .define('I', Tags.Items.STORAGE_BLOCKS_IRON)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
         hammering(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         hammering(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         hammering(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);

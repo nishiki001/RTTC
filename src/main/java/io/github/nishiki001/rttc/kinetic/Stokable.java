@@ -17,4 +17,7 @@ public interface Stokable {
 
     /** Every tick from each of the bellows. */
     void blow();
+
+    /** Every tick from each steam blower, which is much stronger. */
+    void blast();
 }

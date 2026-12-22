@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -27,16 +26,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /** One input, one output and the work between them, for every {@link ProcessorBlock}. A machine only adds its recipes and numbers. */
 public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends BlockEntity implements KineticMachine, WorldlyContainer {
     public static final int INPUT = 0, OUTPUT = 1;
     private static final int[] SLOTS = {INPUT, OUTPUT};
-    private static final int EJECT_INTERVAL = 8; // like a hopper
 
     private final int power, ticks, minSpeed;
     private final SoundEvent sound;
@@ -52,8 +46,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     private int needed = 1; // of the input, for that result
     @Nullable
     private RecipeManager foundIn;
-    @Nullable
-    private BlockCapabilityCache<IItemHandler, Direction> front;
+    private final Ejector ejector = new Ejector(this);
 
     /** For machines that work at any speed. */
     protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, SoundEvent sound) {
@@ -89,7 +82,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     void serverTick() {
         this.lastTick = this.level.getGameTime();
         if (!this.items.get(OUTPUT).isEmpty() && --this.ejectIn <= 0) {
-            this.ejectIn = EJECT_INTERVAL;
+            this.ejectIn = Ejector.INTERVAL;
             eject((ServerLevel) this.level);
         }
         if (this.minSpeed > 1) {
@@ -149,27 +142,10 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         setChanged();
     }
 
-    /** Into the inventory in front, or out into the open. */
     private void eject(ServerLevel level) {
-        Direction facing = getBlockState().getValue(ProcessorBlock.FACING);
-        BlockPos target = this.worldPosition.relative(facing);
-        if (KineticNetworks.loadedChunk(level, target) == null) {
-            return;
-        }
-        if (this.front == null || this.front.context() != facing.getOpposite()) {
-            this.front = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, level, target, facing.getOpposite(), () -> !isRemoved(), () -> {});
-        }
-        ItemStack output = this.items.get(OUTPUT);
-        IItemHandler inventory = this.front.getCapability();
-        if (inventory != null) {
-            ItemStack rest = ItemHandlerHelper.insertItemStacked(inventory, output.copy(), false);
-            if (rest.getCount() != output.getCount()) {
-                this.items.set(OUTPUT, rest);
-                setChanged();
-            }
-        } else if (!level.getBlockState(target).isFaceSturdy(level, target, facing.getOpposite())) {
-            this.items.set(OUTPUT, ItemStack.EMPTY);
-            DefaultDispenseItemBehavior.spawnItem(level, output, 2, facing, Vec3.atCenterOf(this.worldPosition).relative(facing, 0.7));
+        ItemStack output = this.items.get(OUTPUT), rest = this.ejector.eject(level, getBlockState().getValue(ProcessorBlock.FACING), output);
+        if (rest.getCount() != output.getCount()) {
+            this.items.set(OUTPUT, rest);
             setChanged();
         }
     }

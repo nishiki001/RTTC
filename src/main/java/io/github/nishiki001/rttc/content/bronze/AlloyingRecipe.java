@@ -58,6 +58,11 @@ public record AlloyingRecipe(SizedIngredient first, SizedIngredient second, Item
         input.second.shrink(inOrder ? this.second.count() : this.first.count());
     }
 
+    /** As many as went in: what a hotter fire makes of it. */
+    ItemStack refined() {
+        return this.result.copyWithCount(this.first.count() + this.second.count());
+    }
+
     @Override
     public ItemStack assemble(Input input, HolderLookup.Provider registries) {
         return this.result.copy();

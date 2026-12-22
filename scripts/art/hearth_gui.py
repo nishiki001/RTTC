@@ -15,7 +15,7 @@ from adobe_colours import FIRED
 GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
 W, H = 200, 208
 FUEL, ARROW, FLAME = (21, 21, 22, 58), (87, 35, 52, 25), (101, 70, 24, 24)  # x, y, width, height
-HEAT, MELTS = (181, 21, 8, 58), (1000 - 20) / (1200 - 20)  # the thermometer, and how far up metal melts
+HEAT, MELTS = (181, 21, 8, 58), (1000 - 20) / (1400 - 20)  # the thermometer, and how far up metal melts
 # the panel and its slots: vanilla's greys, but in clay
 PANEL, SLOT, WHITE, SHADE, DARK = (212, 196, 163), (150, 132, 104), (246, 240, 226), (112, 94, 69), (70, 57, 41)
 BLOCK = GUI.parent / "block/adobe_bricks.png"

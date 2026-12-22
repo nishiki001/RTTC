@@ -22,7 +22,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 
 /** Which metals melt together in the crucible. */
 final class AlloyingCategory extends AbstractRecipeCategory<RecipeHolder<AlloyingRecipe>> {
-    private static final int WIDTH = 130, HEIGHT = 58;
+    private static final int WIDTH = 130, HEIGHT = 68;
     private static final int MILLIS = CrucibleBlockEntity.TICKS_PER_ALLOY * 50;
 
     AlloyingCategory(IGuiHelper gui) {
@@ -53,6 +53,8 @@ final class AlloyingCategory extends AbstractRecipeCategory<RecipeHolder<Alloyin
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<AlloyingRecipe> recipe, IFocusGroup focuses) {
         builder.addText(Component.translatable("jei.rttc.crucible", CrucibleBlockEntity.TICKS_PER_ALLOY / 20, CrucibleBlockEntity.MELTING), WIDTH, 10)
                 .setPosition(0, 46).setColor(0xFF808080);
+        builder.addText(Component.translatable("jei.rttc.crucible.steam", recipe.value().first().count() + recipe.value().second().count()), WIDTH, 10)
+                .setPosition(0, 57).setColor(0xFF808080);
     }
 
     @Override

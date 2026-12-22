@@ -46,6 +46,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     private int progress;
     private long lastTick;
     private int bellows; // that blew since the last tick
+    private boolean blasted; // by steam, since the last tick
     private final MultiblockWatch watch;
     protected final ContainerData data = new ContainerData() {
         @Override
@@ -88,7 +89,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     protected abstract boolean acceptsInput(int slot, ItemStack stack);
 
     /** Every tick while lit. Calls {@link #burn}. */
-    protected abstract void tickLit(int bellows);
+    protected abstract void tickLit(int bellows, boolean steam);
 
     /** Every tick while not lit: must cost next to nothing. */
     protected void tickUnlit() {}
@@ -108,6 +109,8 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         }
         int blowing = this.bellows;
         this.bellows = 0;
+        boolean steam = this.blasted;
+        this.blasted = false;
         if (!isLit()) {
             tickUnlit();
             return;
@@ -119,7 +122,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
                 setLit(false);
             }
             case FORMED -> {
-                tickLit(blowing);
+                tickLit(blowing, steam);
                 this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             }
         }
@@ -203,6 +206,11 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     @Override
     public void blow() {
         this.bellows++;
+    }
+
+    @Override
+    public void blast() {
+        this.blasted = true;
     }
 
     /** The charcoal still in the fuel bar; a started one is lost. The slots are dropped by the block. */

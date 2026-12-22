@@ -12,6 +12,9 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.DrillBlock;
+import io.github.nishiki001.rttc.content.steam.PumpBlock;
+import io.github.nishiki001.rttc.content.steam.SteamBlowerBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
@@ -91,6 +94,11 @@ public final class ModBlocks {
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));
+
+    public static final DeferredBlock<SteamBlowerBlock> STEAM_BLOWER = ModRegistries.BLOCKS.register("steam_blower",
+            () -> new SteamBlowerBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
+    public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));

@@ -32,7 +32,8 @@ public class CrucibleScreen extends HearthScreen<CrucibleMenu> {
         super.render(g, mouseX, mouseY, partialTick);
         if (isHovering(HEAT_X, HEAT_Y, HEAT_W, HEAT_H, mouseX, mouseY)) {
             Component heat = Component.translatable("gui.rttc.crucible.heat", this.menu.heat());
-            g.renderComponentTooltip(this.font, this.menu.heat() >= CrucibleBlockEntity.MELTING ? List.of(heat) : List.of(heat,
+            g.renderComponentTooltip(this.font, this.menu.heat() >= CrucibleBlockEntity.REFINING ? List.of(heat,
+                    Component.translatable("gui.rttc.crucible.refining").withStyle(ChatFormatting.GRAY)) : this.menu.heat() >= CrucibleBlockEntity.MELTING ? List.of(heat) : List.of(heat,
                     Component.translatable("gui.rttc.crucible.too_cold", CrucibleBlockEntity.MELTING).withStyle(ChatFormatting.GRAY),
                     Component.translatable("gui.rttc.crucible.bellows", CrucibleBlockEntity.BELLOWS_SPEED).withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
         }
