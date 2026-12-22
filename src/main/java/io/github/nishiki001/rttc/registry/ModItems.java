@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.ElectricToolItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.MiningLaserItem;
+import io.github.nishiki001.rttc.content.gear.OreScannerItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
@@ -124,6 +125,7 @@ public final class ModItems {
     public static final DeferredItem<CartItem> TANK_CART = ModRegistries.ITEMS.registerItem("tank_cart", p -> new CartItem(ModEntities.TANK_CART, p));
     public static final DeferredItem<BatteryItem> BATTERY = ModRegistries.ITEMS.registerItem("battery", BatteryItem::new);
     public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);
+    public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
     public static final DeferredItem<MiningLaserItem> MINING_LASER = ModRegistries.ITEMS.registerItem("mining_laser", MiningLaserItem::new);
     public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", ChainsawItem::new);
     public static final DeferredItem<JetpackItem> JETPACK = ModRegistries.ITEMS.registerItem("jetpack", p -> new JetpackItem(ModArmorMaterials.JETPACK, p.stacksTo(1)));

@@ -297,6 +297,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
         add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
+        add("item.rttc.ore_scanner", "Ore Scanner");
+        add("item.rttc.ore_scanner.title", "In the 3×3 chunks around you:");
+        add("item.rttc.ore_scanner.nothing", "No ores in the 3×3 chunks around you");
+        add("item.rttc.ore_scanner.find", "%s × %s, most of it at height %s to %s");
+        add("jei.rttc.ore_scanner", "Right-click to learn how much of each ore there is in the 3×3 chunks around you, and at which height. It also finds oil. Each scan takes 10 kJ.");
         add("item.rttc.mining_laser", "Mining Laser");
         add("item.rttc.mining_laser.mining", "Mining: through 10 blocks of stone");
         add("item.rttc.mining_laser.precise", "Precise: one block, however hard");

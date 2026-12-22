@@ -545,6 +545,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SSK").pattern("SSC").pattern("  B")
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ORE_SCANNER)
+                .pattern("KGK").pattern("SCS").pattern("SBS").define('K', ModItems.COPPER_COIL).define('G', Tags.Items.GLASS_BLOCKS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('B', ModItems.BATTERY).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MINING_LASER)
                 .pattern("DGG").pattern("SCW").pattern(" BB")
                 .define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('G', ModBlocks.REINFORCED_GLASS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)

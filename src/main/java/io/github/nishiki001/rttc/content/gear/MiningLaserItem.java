@@ -22,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
@@ -37,7 +36,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Breaks what is in its way, and leaves alone what has something inside, so nobody shoots their own machines. Sneak and right-click for another mode. */
-public class MiningLaserItem extends Item implements EnergyItem {
+public class MiningLaserItem extends ChargedItem {
     /** What a shot costs in J, how much hardness it gets through in all, and how long until the next one. */
     public enum Mode {
         MINING(2000, 15, 10),
@@ -67,16 +66,11 @@ public class MiningLaserItem extends Item implements EnergyItem {
     private static final ItemStack TOOL = new ItemStack(Items.DIAMOND_PICKAXE);
 
     public MiningLaserItem(Properties properties) {
-        super(properties.stacksTo(1));
+        super(CAPACITY, properties);
     }
 
     public static Mode mode(ItemStack stack) {
         return Mode.values()[Math.floorMod(stack.getOrDefault(ModDataComponents.MODE, 0), Mode.values().length)];
-    }
-
-    @Override
-    public int capacity() {
-        return CAPACITY;
     }
 
     @Override
@@ -180,28 +174,8 @@ public class MiningLaserItem extends Item implements EnergyItem {
     }
 
     @Override
-    public boolean isBarVisible(ItemStack stack) {
-        return EnergyItem.filled(stack) < 1;
-    }
-
-    @Override
-    public int getBarWidth(ItemStack stack) {
-        return Math.round(PoweredToolItem.BAR_WIDTH * EnergyItem.filled(stack));
-    }
-
-    @Override
-    public int getBarColor(ItemStack stack) {
-        return BAR_COLOR;
-    }
-
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack before, ItemStack after, boolean slotChanged) {
-        return slotChanged || !after.is(before.getItem());
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(mode(stack).title().copy().withStyle(ChatFormatting.GRAY));
-        lines.add(EnergyItem.describe(stack));
+        super.appendHoverText(stack, context, lines, flag);
     }
 }

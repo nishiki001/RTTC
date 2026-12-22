@@ -35,6 +35,11 @@ Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidia
 Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a
 diamond axe, as long as it has energy.
 
+## Ore Scanner
+
+Right-click to learn **how much of each ore** there is in the 3×3 chunks around you, and at which height most of it lies. It doesn't tell you where, but that is enough to choose the place for a
+[quarry](Electricity.md#quarry), a [steam drill](Steam.md#steam-drill) or a mine. It also counts the blocks of [oil](Oil.md) below you. A scan takes 10 kJ, and it holds 100 kJ.
+
 ## Mining Laser
 
 **Right-click to shoot**, up to 32 blocks far. **Sneak and right-click** for another mode:

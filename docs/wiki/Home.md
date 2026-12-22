@@ -16,7 +16,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Tanks](Tanks.md)**: store water, lava and more
 - **[Farming](Farming.md)**: flax for string, rice, the harvester and the tree saw
 - **[Leather](Leather.md)**: from rotten flesh, in the agitated vat
-- **[Gear](Gear.md)**: backpack, diving helmet, drills, chainsaw, mining laser, jetpack, steam whistle and world anchor
+- **[Gear](Gear.md)**: backpack, diving helmet, drills, chainsaw, ore scanner, mining laser, jetpack, steam whistle and world anchor
 - **[Coke and Steel](Coke-and-Steel.md)**: coke oven, creosote and blast furnace
 - **[Belts, Fans and Lifts](Conveyor-Belts.md)**: move things and yourself
 - **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator, quarry and more

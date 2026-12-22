@@ -487,6 +487,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Steel Plate | Circuit |
 | | | Battery |
 
+**Ore Scanner**
+
+| | | |
+|---|---|---|
+| Copper Coil | Glass | Copper Coil |
+| Steel Plate | Circuit | Steel Plate |
+| Steel Plate | Battery | Steel Plate |
+
 **Mining Laser**
 
 | | | |

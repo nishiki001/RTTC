@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -313,6 +315,29 @@ public final class GearTests {
         JetpackItem.onPlayerTick(new PlayerTickEvent.Post(player));
         h.assertTrue(player.fallDistance == 10, "an empty one can't");
         h.assertFalse(JetpackItem.fly(player, true, 0, 0), "nor lift anybody");
+        h.succeed();
+    }
+
+    /** In a batch of its own, so that no other test adds or takes ores. */
+    @GameTest(template = EMPTY, batch = "ore_scanner")
+    public static void oreScannerCounts(GameTestHelper h) {
+        ChunkPos chunk = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
+        h.setBlock(1, 1, 1, Blocks.IRON_ORE);
+        h.setBlock(2, 1, 1, Blocks.DEEPSLATE_IRON_ORE);
+        h.setBlock(3, 1, 1, Blocks.DEEPSLATE_IRON_ORE);
+        h.setBlock(4, 1, 1, ModFluids.OIL.block.get());
+        List<OreScannerItem.Find> finds = OreScannerItem.scan(h.getLevel(), chunk);
+        h.assertTrue(finds.size() == 2 && finds.getFirst().count() == 3 && finds.getFirst().name().equals(Blocks.IRON_ORE.getName()) && finds.get(1).count() == 1, "found " + finds);
+        h.assertTrue(finds.getFirst().height() <= at.getY() && at.getY() <= finds.getFirst().height() + 15, "height " + finds.getFirst().height());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack scanner = ModItems.ORE_SCANNER.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, scanner);
+        player.moveTo(Vec3.atCenterOf(at));
+        h.assertFalse(scanner.use(h.getLevel(), player, InteractionHand.MAIN_HAND).getResult().consumesAction(), "needs energy");
+        EnergyItem.charge(scanner, OreScannerItem.JOULES);
+        h.assertTrue(scanner.use(h.getLevel(), player, InteractionHand.MAIN_HAND).getResult().consumesAction() && EnergyItem.energy(scanner) == 0, "a scan uses it up");
+        h.setBlock(4, 1, 1, Blocks.AIR);
         h.succeed();
     }
 }

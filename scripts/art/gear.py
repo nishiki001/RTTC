@@ -183,6 +183,23 @@ kIikRrrkk.......
 .kIikkkGk.......
 ..kkk.kkk.......""").save(OUT / "item/chainsaw.png", optimize=True)
 draw("""
+..ko........ok..
+..kC........Ck..
+..kkkkkkkkkkkk..
+.kwSSSSSSSSSSsk.
+.kSggggggggggsk.
+.kSgglggglgggsk.
+.kSglGlglGlggsk.
+.kSgglggglgglsk.
+.kSgggglgggggsk.
+.kSggglGlggggsk.
+.kSgggglgggggsk.
+.kSssssssssssdk.
+.kSyysRRskkksdk.
+.kSyysRRskkksdk.
+.kssssssssssddk.
+..kkkkkkkkkkkk..""").save(OUT / "item/ore_scanner.png", optimize=True)
+draw("""
 ................
 ..kkkk....kkkk..
 .kpRRrk..kpRRrk.

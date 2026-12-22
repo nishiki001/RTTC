@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:ore_scanner"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.ore_scanner.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:ore_scanner"
+    },
+    "title": {
+      "translate": "advancements.rttc.ore_scanner.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
