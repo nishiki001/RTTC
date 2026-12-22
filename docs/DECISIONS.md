@@ -419,3 +419,5 @@
   claim mods protect as usual. Nothing drops. Shears disarm it (NeoForge's `SHEARS_DISARM`). Dynamite and industrial TNT count stone as much softer, or they would be no use for mining.
 - 2026-12-23: The tank of a machine is a `SavedTank`, which marks the chunk whoever changes it. The pump stops for 10 seconds when it isn't allowed to take a block.
 - 2026-12-23: The mining laser hits at once instead of shooting a slow projectile, stops at every block entity so that nobody shoots their own machines, and has no exploding mode (that is dynamite's job).
+- 2026-12-23: Filler: no screen and no inventory of its own, it works with the chests around it; it goes through its space once. Flatten leaves caves alone, or it would swallow stone without anybody seeing why. `Landmarks` finds the marked space for it and the quarry.
+- 2026-12-23: Solar panel: 200 W at noon, two thirds of a dynamo on two water wheels: for lamps or an outpost, not instead of steam.

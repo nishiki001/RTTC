@@ -489,8 +489,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SCS").pattern("WMW").pattern("SDS")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('D', ModItems.ELECTRIC_DRILL)
                 .unlockedBy("has_drill", has(ModItems.ELECTRIC_DRILL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FILLER)
+                .pattern("SPS").pattern("KMK").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SOLAR_PANEL)
+                .pattern("GGG").pattern("LCL").pattern("TMT")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('L', Tags.Items.GEMS_LAPIS).define('C', ModItems.CIRCUIT).define('T', ModTags.TIN_INGOTS).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.LANDMARK).requires(Items.TORCH).requires(Tags.Items.GEMS_LAPIS)
-                .unlockedBy("has_quarry", has(ModBlocks.QUARRY)).save(output);
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DYNAMO)
                 .pattern(" K ").pattern("SMS").pattern(" K ")
                 .define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))

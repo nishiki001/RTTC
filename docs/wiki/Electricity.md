@@ -46,6 +46,27 @@ them from every side.
 
 **Power Switch:** a piece of cable that you cut and connect again with a right-click. A redstone signal cuts it, too.
 
+### Filler
+
+**Changes a whole piece of land**, block by block. Put **three Landmarks in an L** on the ground, up to 34 blocks apart, and the Filler right beside the middle one. A yellow box shows where it is going to work. **Sneak and right-click** it to choose:
+
+| Mode | What it does | How high without a fourth landmark |
+|---|---|---|
+| Flatten | Digs away what is above the ground, then fills the holes, up to 8 deep. Caves stay. | 16 |
+| Clear | Digs everything away | 16 |
+| Fill | Fills everything, also water | 1 |
+| Walls | Builds walls along the edge | 4 |
+
+- A **fourth Landmark above the middle one**, on a block that floats there, says how high it goes: up to right below it.
+- It takes blocks from **chests next to it**, always the first ones it finds, but only whole ones, no stairs or machines. What it digs comes out at its front. With a chest there it uses its own dirt for the holes.
+- Every block takes 0.5 kJ. With its full 4 kW it does **8 blocks a second**. 100 V.
+- It stops with a redstone signal, waits while its chunks aren't loaded or somebody stands in the way, and leaves chests and machines alone. Right-click it to see what it is doing.
+
+### Solar Panel
+
+Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
+to it from below and from the sides.
+
 ## 1000 volts
 
 Everything so far runs on 100 V. With 1000 V, cables lose **only 0.1%** for each block instead of 1%, so power can come from far away. But **machines for 100 V blow up** when they are on the same cable: only the
@@ -81,6 +102,10 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 - Every block takes 2 kJ. With its full 16 kW it digs **8 blocks a second**, with less power it is slower. It needs 1000 V.
 - It leaves chests and other blocks with something inside alone, and water and lava stay. It gets what a diamond pickaxe gets.
 - It only digs while its chunks are loaded.
+
+### Landmark
+
+A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry) or a [Filler](#filler) where to work.
 
 ### Teleporter
 

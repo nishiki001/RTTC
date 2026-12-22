@@ -132,9 +132,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */
-    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS,
+    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
     public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));

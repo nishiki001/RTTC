@@ -539,6 +539,22 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Circuit | Machine Casing | Iron Shaft |
 | Copper Coil | Copper Coil | Copper Coil |
 
+**Filler**
+
+| | | |
+|---|---|---|
+| Steel Plate | Piston | Steel Plate |
+| Copper Coil | Machine Casing | Copper Coil |
+| Steel Plate | Circuit | Steel Plate |
+
+**Solar Panel**
+
+| | | |
+|---|---|---|
+| Glass | Glass | Glass |
+| Lapis Lazuli | Circuit | Lapis Lazuli |
+| Tin Ingot | Machine Casing | Tin Ingot |
+
 **Quarry**
 
 | | | |

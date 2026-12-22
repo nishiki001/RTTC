@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_daylight_detector",
+  "textures": {
+    "side": "rttc:block/solar_panel_side",
+    "top": "rttc:block/solar_panel_top"
+  }
+}

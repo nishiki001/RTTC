@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
@@ -528,6 +529,109 @@ public final class ElectricTests {
             h.assertTrue(quarry.area().getXSpan() == 2 && quarry.area().getZSpan() == 3, "new landmarks should count, has " + quarry.area());
             h.succeed();
         });
+    }
+
+    /** Landmarks at y = 3 with 3 by 3 blocks between them, on two layers of stone, and a filler north of the corner with a chest in front. */
+    private static FillerBlockEntity filler(GameTestHelper h, FillerBlockEntity.Mode mode) {
+        BlockPos corner = new BlockPos(2, 3, 2), at = corner.north();
+        BlockPos.betweenClosed(1, 1, 0, 6, 2, 6).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        for (BlockPos mark : new BlockPos[] {corner, corner.east(4), corner.south(4)}) {
+            h.setBlock(mark, ModBlocks.LANDMARK.get());
+        }
+        h.setBlock(at.north(), Blocks.CHEST);
+        h.setBlock(at, ModBlocks.FILLER.get());
+        FillerBlockEntity filler = h.getBlockEntity(at);
+        for (int i = 0; i < mode.ordinal(); i++) {
+            filler.nextMode();
+        }
+        h.onEachTick(() -> filler.energy.set(filler.energy.capacity));
+        return filler;
+    }
+
+    /** What sticks out goes into the chest, and comes back out of it for the holes, but not for the cave below. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void fillerFlattens(GameTestHelper h) {
+        FillerBlockEntity filler = filler(h, FillerBlockEntity.Mode.FLATTEN);
+        BlockPos.betweenClosed(3, 3, 3, 5, 3, 5).forEach(pos -> h.setBlock(pos, Blocks.DIRT));
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.AIR);
+        h.setBlock(new BlockPos(4, 1, 4), Blocks.AIR); // a cave
+        h.setBlock(new BlockPos(5, 2, 5), Blocks.WATER);
+        h.succeedWhen(() -> {
+            h.assertTrue(filler.isDone(), "should finish");
+            BlockPos.betweenClosed(3, 3, 3, 5, 3, 5).forEach(pos -> h.assertBlockPresent(Blocks.AIR, pos));
+            h.assertBlockPresent(Blocks.DIRT, new BlockPos(3, 2, 3));
+            h.assertBlockPresent(Blocks.DIRT, new BlockPos(5, 2, 5));
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 1, 4));
+            h.assertBlockPresent(Blocks.STONE, new BlockPos(6, 2, 6));
+        });
+    }
+
+    /** As high as the fourth landmark says. It waits for blocks, takes only whole ones, and doesn't wall anybody in. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void fillerBuildsWalls(GameTestHelper h) {
+        h.setBlock(new BlockPos(2, 4, 2), Blocks.STONE);
+        h.setBlock(new BlockPos(2, 5, 2), ModBlocks.LANDMARK.get());
+        FillerBlockEntity filler = filler(h, FillerBlockEntity.Mode.WALLS);
+        BlockPos chest = new BlockPos(2, 3, 0);
+        slots(h, chest).setItem(0, new ItemStack(Items.TORCH, 64));
+        slots(h, chest).setItem(1, new ItemStack(Items.FURNACE, 64));
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 3, 3));
+        h.runAfterDelay(60, () -> {
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 3, 3));
+            slots(h, chest).setItem(2, new ItemStack(Items.COBBLESTONE, 20));
+        });
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(slots(h, chest).countItem(Items.COBBLESTONE) == 20, "a pig stands in the way");
+            pig.discard();
+        });
+        h.runAfterDelay(290, () -> {
+            h.assertTrue(filler.isDone(), "should finish");
+            BlockPos.betweenClosed(3, 3, 3, 5, 5, 5).forEach(pos -> h.assertBlockPresent(pos.getY() == 5 || pos.getX() == 4 && pos.getZ() == 4 ? Blocks.AIR : Blocks.COBBLESTONE, pos));
+            h.assertTrue(slots(h, chest).countItem(Items.COBBLESTONE) == 4, "16 blocks for two layers");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void fillerStopsWithRedstone(GameTestHelper h) {
+        BlockPos dirt = new BlockPos(4, 3, 4);
+        FillerBlockEntity filler = filler(h, FillerBlockEntity.Mode.CLEAR);
+        h.setBlock(new BlockPos(1, 3, 1), Blocks.REDSTONE_BLOCK);
+        h.setBlock(dirt, Blocks.DIRT);
+        h.runAfterDelay(40, () -> {
+            h.assertBlockPresent(Blocks.DIRT, dirt);
+            h.assertTrue(filler.energy.wanted() == 0, "should want no power");
+            h.setBlock(new BlockPos(1, 3, 1), Blocks.AIR);
+            h.runAfterDelay(50, () -> {
+                h.assertBlockPresent(Blocks.AIR, dirt);
+                h.assertBlockPresent(Blocks.STONE, dirt.below());
+                h.succeed();
+            });
+        });
+    }
+
+    /** By day, under the sky and through cables; not at night and not under a roof. */
+    @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)
+    public static void solarPanelNeedsSun(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        long time = level.getDayTime();
+        level.setDayTime(6000);
+        BlockPos at = h.absolutePos(new BlockPos(3, 0, 3)).atY(200), other = at.east(3);
+        for (BlockPos panel : new BlockPos[] {at, other}) {
+            level.setBlockAndUpdate(panel, ModBlocks.SOLAR_PANEL.get().defaultBlockState());
+        }
+        BlockPos.betweenClosed(other.offset(-1, 1, -1), other.offset(1, 1, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState()));
+        h.startSequence().thenWaitUntil(() -> { // light is worked out on another thread
+            h.assertTrue(SolarPanelBlockEntity.light(level, at) == 1, "should be in the sun");
+            h.assertTrue(SolarPanelBlockEntity.light(level, other) == 0, "should be in the shade");
+            h.assertTrue(((SolarPanelBlockEntity) level.getBlockEntity(at)).energy.energy() > 0, "should have made something");
+        }).thenExecute(() -> {
+            level.setDayTime(18000);
+            double night = SolarPanelBlockEntity.light(level, at);
+            level.setDayTime(time);
+            BlockPos.betweenClosed(at.offset(-1, 0, -1), other.offset(1, 1, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+            h.assertTrue(night == 0, "should do nothing at night");
+        }).thenSucceed();
     }
 
     /** Two cables that don't touch each other get no more out of it together than one would. */

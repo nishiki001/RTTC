@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_quarry": {
+    "has_circuit": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:quarry"
+            "items": "rttc:circuit"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_quarry"
+      "has_circuit"
     ]
   ],
   "rewards": {

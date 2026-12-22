@@ -9,7 +9,6 @@ import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.Output;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,8 +39,6 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
     public static final int HEIGHT = 4;
     /** Without landmarks, inside the frame. */
     private static final int DEFAULT_SIZE = 9;
-    /** From one landmark to the next. */
-    public static final int MAX_DISTANCE = 34;
     /** So many places with nothing to dig it can pass in a tick. */
     private static final int LOOK = 64;
     private static final int SHOW_INTERVAL = 4;
@@ -121,21 +118,13 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
         }
     }
 
-    /** Between three landmarks in an L, of which the middle one is beside the quarry. Without them it stays as it is; at first that is right behind it. */
+    /** Between the landmarks. Without them it stays as it is; at first that is right behind it. */
     private void measure(ServerLevel level) {
         Direction back = getBlockState().getValue(QuarryBlock.FACING).getOpposite();
         int y = this.worldPosition.getY() + HEIGHT - 1;
-        BoundingBox found = null;
-        for (Direction side : new Direction[] {back, back.getClockWise(), back.getCounterClockWise()}) {
-            BlockPos corner = this.worldPosition.relative(side);
-            if (isLandmark(level, corner)) {
-                BlockPos x = findLandmark(level, corner, Direction.EAST), z = findLandmark(level, corner, Direction.SOUTH);
-                if (x != null && z != null) {
-                    found = new BoundingBox(Math.min(corner.getX(), x.getX()) + 1, y, Math.min(corner.getZ(), z.getZ()) + 1,
-                            Math.max(corner.getX(), x.getX()) - 1, y, Math.max(corner.getZ(), z.getZ()) - 1);
-                    break;
-                }
-            }
+        BoundingBox found = Landmarks.find(level, this.worldPosition, back, back.getClockWise(), back.getCounterClockWise());
+        if (found != null) {
+            found = new BoundingBox(found.minX(), y, found.minZ(), found.maxX(), y, found.maxZ());
         }
         if (found == null && this.area != null) {
             return; // somebody has picked the landmarks up again
@@ -151,24 +140,6 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
         this.area = found;
         this.shown = -1;
         setChanged();
-    }
-
-    private static boolean isLandmark(ServerLevel level, BlockPos pos) {
-        LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
-        return chunk != null && chunk.getBlockState(pos).is(ModBlocks.LANDMARK);
-    }
-
-    /** This way or the opposite one. Not right beside it, or there would be nothing in between. */
-    @Nullable
-    private static BlockPos findLandmark(ServerLevel level, BlockPos from, Direction side) {
-        for (int distance = 2; distance <= MAX_DISTANCE; distance++) {
-            for (int way : new int[] {distance, -distance}) {
-                if (isLandmark(level, from.relative(side, way))) {
-                    return from.relative(side, way);
-                }
-            }
-        }
-        return null;
     }
 
     /** Also looks for landmarks again, as long as it hasn't begun. */
@@ -199,7 +170,7 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
         Vec3 target = Vec3.atCenterOf(place(this.next));
         this.lastHead = this.head == null ? target : this.head;
         Vec3 way = target.subtract(this.lastHead);
-        this.head = way.length() <= HEAD_SPEED || way.length() > MAX_DISTANCE ? target : this.lastHead.add(way.normalize().scale(HEAD_SPEED));
+        this.head = way.length() <= HEAD_SPEED || way.length() > Landmarks.MAX_DISTANCE ? target : this.lastHead.add(way.normalize().scale(HEAD_SPEED));
     }
 
     /** The middle of the drill's bit; null before the first tick. */

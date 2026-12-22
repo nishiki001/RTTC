@@ -85,8 +85,8 @@ M9, oil (talked over with Gemini, `consult-oil`):
 M10, mischief and comfort:
 36. [x] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
 37. [x] **Mining laser** with a few modes.
-38. [ ] **Filler** with landmarks: fill, clear, flatten.
-39. [ ] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
+38. [x] **Filler** with landmarks: fill, clear, flatten.
+39. [x] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
@@ -111,6 +111,6 @@ M10, mischief and comfort:
 - [x] M7 (23-28 above) Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [x] M8 (29-31 above) What all that power is for
 - [x] M9 (32-35 above) Oil
-- [ ] M10 (36-39 above) Mischief and comfort
+- [x] M10 (36-39 above) Mischief and comfort
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

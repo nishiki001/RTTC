@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "rttc:block/solar_panel"
+    }
+  }
+}

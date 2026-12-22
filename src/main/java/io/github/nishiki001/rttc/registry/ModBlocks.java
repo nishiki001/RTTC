@@ -8,12 +8,14 @@ import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
+import io.github.nishiki001.rttc.content.electric.FillerBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlock;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlock;
 import io.github.nishiki001.rttc.content.electric.QuarryBlock;
+import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
@@ -248,7 +250,9 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(10, 1200)));
     public static final DeferredBlock<TransparentBlock> REINFORCED_GLASS = ModRegistries.BLOCKS.register("reinforced_glass",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(5, 1200)));
-    /** Three of them mark what a quarry digs. */
+    public static final DeferredBlock<FillerBlock> FILLER = ModRegistries.BLOCKS.register("filler", () -> new FillerBlock(electricMachine()));
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = ModRegistries.BLOCKS.register("solar_panel", () -> new SolarPanelBlock(electricMachine().noOcclusion()));
+    /** Three of them mark what a quarry digs, or where a filler works. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));
     public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(electricMachine()));

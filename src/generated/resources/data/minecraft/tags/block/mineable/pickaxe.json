@@ -63,6 +63,8 @@
     "rttc:accumulator",
     "rttc:dynamo",
     "rttc:electric_lamp",
+    "rttc:filler",
+    "rttc:solar_panel",
     "rttc:macerator",
     "rttc:electric_furnace",
     "rttc:plate_press",
