@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
+import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -31,7 +32,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui));
+        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui));
         MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
 
@@ -39,12 +40,14 @@ public final class RTTCJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(MultiblockCategory.TYPE, MultiblockCategory.pages());
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
+        registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         MACHINES.forEach(m -> m.addRecipes(registration));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get());
+        registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
     }
 
@@ -52,5 +55,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(BloomeryScreen.class, BloomeryScreen.ARROW_X, BloomeryScreen.ARROW_Y,
                 BloomeryScreen.ARROW_W, BloomeryScreen.ARROW_H, BloomeryCategory.TYPE);
+        registration.addRecipeClickArea(CrucibleScreen.class, CrucibleScreen.ARROW_X, CrucibleScreen.ARROW_Y,
+                CrucibleScreen.ARROW_W, CrucibleScreen.ARROW_H, AlloyingCategory.type());
     }
 }

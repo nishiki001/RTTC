@@ -198,6 +198,16 @@ for y in range(16):
         flour.putpixel((x, y), (round(r * 0.97), round(g * 0.91), round(b * 0.76), a))
 flour.save(OUT.parent / "item" / "flour.png")
 
+lining = vanilla("iron_block").convert("RGBA")
+for y in range(16):
+    for x in range(16):
+        r, g, b, _ = lining.getpixel((x, y))
+        lining.putpixel((x, y), (round(r * 0.72), round(g * 0.72), round(b * 0.74), 255))
+ring(lining, iron, 0, 15, 0.35)
+for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+    lining.putpixel((x, y), (*shade(iron, 0.1), 255))  # rivets
+save("crucible_lining", [lining])
+
 # siding: three thin boards, each lapping over the one below
 planks = vanilla("oak_planks").convert("RGBA")
 siding = Image.new("RGBA", (16, 16))

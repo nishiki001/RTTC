@@ -35,6 +35,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MILLSTONE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
+        dropSelf(ModBlocks.CRUCIBLE_LINING.get());
+        add(ModBlocks.CRUCIBLE.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.SMOULDERING_LOG_PILE.get(), noDrop());
         add(ModBlocks.CHARCOAL_PILE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block,

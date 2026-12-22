@@ -41,6 +41,8 @@ stage is water and wind.
 5. **Windmill.** Wood, wool and siding from the saw. Machines on it work twice as fast, and high up it makes as much as three water wheels, but [finding the right place](Wind-Power.md) is a
    puzzle, and thunderstorms break wooden shafts.
 
-[Water Power](Water-Power.md) shows how to build it all. **Tin** is already in the ground, for the bronze that comes next: pale blue ore between y = -16 and 96, most of it around 40, a bit rarer
-than copper. It only appears in newly explored parts of a world, and it needs a stone pickaxe. Bronze comes next, then **steam**. They
-aren't in the mod yet.
+6. **Tin.** Pale blue ore between y = -16 and 96, most of it around 40, a bit rarer than copper. It needs a stone pickaxe and smelts in a furnace.
+   It only appears in newly explored parts of a world.
+7. **[Crucible](Crucible.md).** 6 iron plates and 24 Adobe Bricks blocks. With two bellows on a windmill it melts 3 copper and 1 tin into 4 **bronze**.
+
+[Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. **Steam** comes next, made with bronze. It isn't in the mod yet.

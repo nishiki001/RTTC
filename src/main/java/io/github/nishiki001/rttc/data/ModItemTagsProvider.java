@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-/** Item tags (tool tags, rttc:bloomery_ores, rttc:bloomery_fuel, rttc:fire_lighters). */
+/** Item tags (tool tags, rttc:bloomery_ores, rttc:hearth_fuel, rttc:fire_lighters). */
 public class ModItemTagsProvider extends ItemTagsProvider {
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                                CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, ExistingFileHelper files) {
@@ -29,7 +29,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.HOES).add(ModItems.FLINT_HOE.get());
         tag(ItemTags.SWORDS).add(ModItems.FLINT_SWORD.get());
         tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
-        tag(ModTags.BLOOMERY_FUEL).add(Items.CHARCOAL);
+        tag(ModTags.HEARTH_FUEL).add(Items.CHARCOAL);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
@@ -41,7 +41,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.RAW_TIN).add(ModItems.RAW_TIN.get());
         tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN);
         tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
-        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS);
+        tag(ModTags.BRONZE_INGOTS).add(ModItems.BRONZE_INGOT.get());
+        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS);
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }
 }

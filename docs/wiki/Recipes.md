@@ -109,6 +109,20 @@ The hammer makes 1 **Iron Plate** from 2 Iron Ingots, anywhere in the crafting g
 | Leather | Leather | Leather |
 | Planks | Wooden Shaft | Planks |
 
+## Crucible
+
+**Crucible Lining**
+
+| | | |
+|---|---|---|
+| Iron Plate | | Iron Plate |
+| Iron Plate | Iron Plate | Iron Plate |
+
+| Makes | From |
+|---|---|
+| 1 Crucible | 8 Adobe Bricks blocks around an Iron Plate |
+| 4 Bronze Ingots | 3 Copper Ingots and 1 Tin Ingot, in the [crucible](Crucible.md) |
+
 ## Changed vanilla recipes
 
 | Recipe | Change |

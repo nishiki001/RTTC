@@ -1,0 +1,279 @@
+package io.github.nishiki001.rttc.hearth;
+
+import io.github.nishiki001.rttc.kinetic.Stokable;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
+import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.stream.IntStream;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Inventory and fire of a {@link HearthBlock}. The slots are the inputs, then charcoal, then the output. Charcoal moves into the fuel bar
+ * whenever there is room. A machine says what its inputs become and what a tick of fire does.
+ */
+public abstract class HearthBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Stokable {
+    /** Why it can't be lit. */
+    public enum Problem { NONE, ALREADY_LIT, NO_INPUT, NO_FUEL, OUTPUT_FULL }
+
+    public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_PROBLEM = 2, DATA_HEAT = 3, DATA_COUNT = 4;
+    public static final int TICKS_PER_CHARCOAL = 300; // 15 s
+    /** The fuel bar holds this many charcoal. */
+    public static final int MAX_CHARCOAL = 16;
+    public static final int MAX_FUEL = MAX_CHARCOAL * TICKS_PER_CHARCOAL;
+
+    private final int inputs, ticks;
+    private final int[] inputSlots, outputSlots;
+    private NonNullList<ItemStack> items;
+    private int fuel; // in ticks
+    private int progress;
+    private long lastTick;
+    private int bellows; // that blew since the last tick
+    private final MultiblockWatch watch;
+    protected final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_FUEL -> fuel;
+                case DATA_PROGRESS -> progress;
+                case DATA_PROBLEM -> problem().ordinal();
+                default -> heat();
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {} // the server's values are never set through the menu
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
+
+    /** ticks of work for one result. */
+    protected HearthBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int inputs, int ticks) {
+        super(type, pos, state);
+        this.inputs = inputs;
+        this.ticks = ticks;
+        this.inputSlots = IntStream.rangeClosed(0, inputs).toArray(); // with the charcoal
+        this.outputSlots = new int[] {inputs + 1};
+        this.items = NonNullList.withSize(inputs + 2, ItemStack.EMPTY);
+        this.watch = new MultiblockWatch(pattern());
+    }
+
+    /** What the inputs become, or nothing. */
+    protected abstract ItemStack result();
+
+    /** Takes what one result needs out of the inputs. */
+    protected abstract void consume();
+
+    /** Whether something may go into an input slot. */
+    protected abstract boolean acceptsInput(int slot, ItemStack stack);
+
+    /** Every tick while lit. Calls {@link #burn}. */
+    protected abstract void tickLit(int bellows);
+
+    /** Every tick while not lit: must cost next to nothing. */
+    protected void tickUnlit() {}
+
+    /** In °C, for fires that have to get hot first. */
+    protected int heat() {
+        return 0;
+    }
+
+    void serverTick() {
+        this.lastTick = this.level.getGameTime();
+        ItemStack charcoal = this.items.get(this.inputs);
+        if (charcoal.is(ModTags.HEARTH_FUEL) && this.fuel + TICKS_PER_CHARCOAL <= MAX_FUEL) {
+            charcoal.shrink(1);
+            this.fuel += TICKS_PER_CHARCOAL;
+            setChanged();
+        }
+        int blowing = this.bellows;
+        this.bellows = 0;
+        if (!isLit()) {
+            tickUnlit();
+            return;
+        }
+        switch (this.watch.whileRunning(this.level, this.worldPosition, getBlockState().getValue(HearthBlock.FACING))) {
+            case UNLOADED -> {} // wait
+            case INCOMPLETE -> { // a wall was broken
+                this.level.playSound(null, this.worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
+                setLit(false);
+            }
+            case FORMED -> {
+                tickLit(blowing);
+                this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
+            }
+        }
+    }
+
+    /** Burns one tick of charcoal, and does one tick of work if it is hot enough. */
+    protected final void burn(boolean works) {
+        if (blocker() != Problem.NONE) {
+            setLit(false);
+            return;
+        }
+        this.fuel--;
+        if (works && ++this.progress >= this.ticks) {
+            this.progress = 0;
+            ItemStack made = result().copy(), output = this.items.get(this.inputs + 1);
+            consume();
+            if (output.isEmpty()) {
+                this.items.set(this.inputs + 1, made);
+            } else {
+                output.grow(made.getCount());
+            }
+            setChanged();
+        }
+    }
+
+    private Problem blocker() {
+        ItemStack made = result();
+        if (made.isEmpty()) {
+            return Problem.NO_INPUT;
+        }
+        if (this.fuel <= 0) {
+            return Problem.NO_FUEL;
+        }
+        ItemStack output = this.items.get(this.inputs + 1);
+        boolean room = output.isEmpty() || ItemStack.isSameItemSameComponents(output, made) && output.getCount() + made.getCount() <= output.getMaxStackSize();
+        return room ? Problem.NONE : Problem.OUTPUT_FULL;
+    }
+
+    /** Why it can't be lit. The shape is checked separately, see {@link #isFormed}. */
+    public Problem problem() {
+        return isLit() ? Problem.ALREADY_LIT : blocker();
+    }
+
+    public boolean canLight() {
+        return problem() == Problem.NONE;
+    }
+
+    private MultiblockPattern pattern() {
+        return ((HearthBlock) getBlockState().getBlock()).multiblock();
+    }
+
+    public boolean isFormed() {
+        return this.watch.now(this.level, this.worldPosition, getBlockState().getValue(HearthBlock.FACING)) == MultiblockPattern.Status.FORMED;
+    }
+
+    public boolean isLit() {
+        return getBlockState().getValue(HearthBlock.LIT);
+    }
+
+    public void setLit(boolean lit) {
+        if (this.level != null && isLit() != lit) {
+            this.level.setBlock(this.worldPosition, getBlockState().setValue(HearthBlock.LIT, lit), Block.UPDATE_ALL);
+        }
+        if (result().isEmpty()) {
+            this.progress = 0; // otherwise a half-done one continues after refilling
+        }
+        setChanged();
+    }
+
+    /** The bottom layer, all around. */
+    @Override
+    public boolean takesAirAt(BlockPos wall) {
+        return wall.getY() == this.worldPosition.getY() && pattern().isWall(this.worldPosition, getBlockState().getValue(HearthBlock.FACING), wall);
+    }
+
+    @Override
+    public boolean isBurning() {
+        return isLit() && this.level.getGameTime() - this.lastTick <= 1; // loaded, but may not tick
+    }
+
+    @Override
+    public void blow() {
+        this.bellows++;
+    }
+
+    /** The charcoal still in the fuel bar; a started one is lost. The slots are dropped by the block. */
+    void dropFuel(Level level, BlockPos pos) {
+        if (this.fuel >= TICKS_PER_CHARCOAL) {
+            Block.popResource(level, pos, new ItemStack(Items.CHARCOAL, this.fuel / TICKS_PER_CHARCOAL));
+        }
+        this.fuel = 0;
+    }
+
+    @Override
+    protected Component getDefaultName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    protected NonNullList<ItemStack> getItems() {
+        return this.items;
+    }
+
+    @Override
+    protected void setItems(NonNullList<ItemStack> items) {
+        this.items = items;
+    }
+
+    @Override
+    public int getContainerSize() {
+        return this.inputs + 2;
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return slot < this.inputs ? acceptsInput(slot, stack) : slot == this.inputs && stack.is(ModTags.HEARTH_FUEL);
+    }
+
+    @Override
+    public void clearContent() {
+        super.clearContent();
+        this.fuel = 0;
+    }
+
+    /** Only the mouth and the bottom can be reached, the walls cover the rest: things go in, and the result comes out below. */
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return side == Direction.DOWN ? this.outputSlots : this.inputSlots;
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot == this.inputs + 1;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ContainerHelper.saveAllItems(tag, this.items, registries);
+        tag.putInt("burn", this.fuel);
+        tag.putInt("progress", this.progress);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag, this.items, registries);
+        this.fuel = tag.getInt("burn");
+        this.progress = tag.getInt("progress");
+    }
+}

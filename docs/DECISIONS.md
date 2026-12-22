@@ -286,3 +286,9 @@
   - No gear ratios, or cheap wheels would become fast ones. Materials keep one limit (Nm); top speeds may come with bronze and steam.
   - Gemini preferred no speed at all and weaker or dearer water wheels. That only makes wheels worse and gives windmills no job of their own.
   - A windmill takes siding, which only the saw makes (Anton).
+- 2026-12-22: Crucible: 3x3x2 of adobe with an iron lining (5 plates, one for each side of an open cube) and a charcoal fire.
+  - Bloomery and crucible share `hearth/`: inventory, fuel, fire, menu, screen. Saved bloomeries load as before.
+  - Heat follows the bellows: 600, 800 or 1200 °C with none, one or two, 2 °C a tick up and 1 down; metal melts at 1000. So a lull pauses the work instead
+    of ruining it. `Stokable.airSpeed()` makes the bellows need 2 rad/s, which only a windmill has.
+  - Alloys are recipes (`rttc:alloying`, two sized ingredients). An input slot never takes what the other one holds, or one hopper would jam it.
+  - The molten metal is part of the controller's own model, which may reach one block further. So it needs no renderer and no second block to keep in step.

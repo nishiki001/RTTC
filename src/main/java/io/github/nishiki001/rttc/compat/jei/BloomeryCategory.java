@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.client.BloomeryScreen;
+import io.github.nishiki001.rttc.client.HearthScreen;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -43,7 +43,7 @@ final class BloomeryCategory extends AbstractRecipeCategory<BloomeryCategory.Sme
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Smelting recipe, IFocusGroup focuses) {
         builder.addInputSlot(7, 7).setStandardSlotBackground().addIngredients(Ingredient.of(ModTags.BLOOMERY_ORES));
-        builder.addInputSlot(7, 35).setStandardSlotBackground().addIngredients(Ingredient.of(ModTags.BLOOMERY_FUEL));
+        builder.addInputSlot(7, 35).setStandardSlotBackground().addIngredients(Ingredient.of(ModTags.HEARTH_FUEL));
         builder.addSlot(RecipeIngredientRole.CATALYST, 50, 35).setStandardSlotBackground().addIngredients(Ingredient.of(ModTags.FIRE_LIGHTERS))
                 .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable("jei.rttc.bloomery.lighter")));
         builder.addOutputSlot(100, 7).setOutputSlotBackground().addItemStack(new ItemStack(Items.IRON_INGOT));
@@ -57,6 +57,6 @@ final class BloomeryCategory extends AbstractRecipeCategory<BloomeryCategory.Sme
 
     @Override
     public void draw(Smelting recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        BloomeryScreen.drawArrow(g, ARROW_X, ARROW_Y, Util.getMillis() % MILLIS / (float) MILLIS);
+        HearthScreen.drawArrow(g, ARROW_X, ARROW_Y, Util.getMillis() % MILLIS / (float) MILLIS);
     }
 }

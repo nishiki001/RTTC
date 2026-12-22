@@ -28,6 +28,7 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
     @Nullable
     private BlockPos fire;
     private boolean searched, burning;
+    private int needsSpeed; // in rad/s, if the shafts are too slow for the fire, or 0
     private long lastTick;
     private int stroke, lastStroke; // client only
 
@@ -37,7 +38,7 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
 
     @Override
     public int demand() {
-        return this.burning && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
+        return this.burning && this.needsSpeed == 0 && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
     }
 
     @Nullable
@@ -45,6 +46,9 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
     public Component problem() {
         if (this.fire == null) {
             return Component.translatable("message.rttc.bellows.no_fire");
+        }
+        if (this.needsSpeed > 0) {
+            return Component.translatable("message.rttc.bellows.too_slow", this.needsSpeed);
         }
         return this.burning ? null : Component.translatable("message.rttc.bellows.unlit");
     }
@@ -59,7 +63,9 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
         Stokable target = this.fire == null ? null : stokable(level, this.fire);
         this.burning = target != null && target.isBurning();
         KineticNetwork network = this.burning ? KineticNetworks.at(level, this.worldPosition) : null;
-        boolean blowing = network != null && network.isTurning();
+        int speed = network == null ? 0 : network.sourceSpeed();
+        this.needsSpeed = speed > 0 && speed < target.airSpeed() ? target.airSpeed() : 0;
+        boolean blowing = this.needsSpeed == 0 && network != null && network.isTurning();
         if (blowing) {
             target.blow();
         }
@@ -68,7 +74,7 @@ public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
         }
     }
 
-    /** Bloomeries can share a wall, so one that burns goes first. */
+    /** Hearths can share a wall, so one that burns goes first. */
     @Nullable
     private BlockPos search(ServerLevel level) {
         BlockPos wall = this.worldPosition.relative(getBlockState().getValue(BellowsBlock.FACING));

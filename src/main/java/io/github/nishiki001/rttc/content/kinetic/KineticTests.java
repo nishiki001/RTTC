@@ -1,8 +1,10 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
+import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -14,6 +16,7 @@ import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
 import java.util.Objects;
@@ -495,16 +498,76 @@ public final class KineticTests {
         shaft(h, 1, KineticMaterial.WOOD);
         bellows(h, 2, Direction.EAST);
         BlockPos controller = new BlockPos(4, Y, Z - 1);
-        BloomeryBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
-            if (part.block() != null) {
-                h.setBlock(pos, part.block().get());
-            }
-        });
-        h.setBlock(controller, ModBlocks.BLOOMERY.get());
+        hearth(h, controller, ModBlocks.BLOOMERY.get());
         BloomeryBlockEntity bloomery = h.getBlockEntity(controller);
         bloomery.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 1));
         bloomery.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 1));
         return bloomery;
+    }
+
+    /** Facing north. */
+    private static void hearth(GameTestHelper h, BlockPos controller, HearthBlock block) {
+        block.multiblock().forEach(controller, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                h.setBlock(pos, part.block().get());
+            }
+        });
+        h.setBlock(controller, block);
+    }
+
+    /** Ready to be lit, and almost as hot as it gets without two bellows. */
+    private static CrucibleBlockEntity crucible(GameTestHelper h, BlockPos controller) {
+        hearth(h, controller, ModBlocks.CRUCIBLE.get());
+        CrucibleBlockEntity crucible = h.getBlockEntity(controller);
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("heat", 790);
+        crucible.loadWithComponents(tag, h.getLevel().registryAccess());
+        crucible.setItem(CrucibleBlockEntity.METAL_1, new ItemStack(Items.COPPER_INGOT, 3));
+        crucible.setItem(CrucibleBlockEntity.METAL_2, new ItemStack(ModItems.TIN_INGOT.get()));
+        crucible.setItem(CrucibleBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 2));
+        return crucible;
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void waterWheelIsTooSlowForTheCrucible(GameTestHelper h) {
+        wheels(h, 1);
+        shaft(h, 1, KineticMaterial.WOOD);
+        bellows(h, 2, Direction.EAST);
+        CrucibleBlockEntity crucible = crucible(h, new BlockPos(4, Y, Z - 1));
+        h.runAfterDelay(60, () -> crucible.setLit(true));
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(crucible.isLit(), "should burn");
+            h.assertBlockProperty(at(1), KineticPart.TURNING, true);
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, false);
+            status(h, at(2), "message.rttc.bellows.too_slow");
+            h.assertTrue(network(h, 1).demand() == 0, "bellows that stand still should need no power");
+            crucible.setLit(false);
+        });
+        h.runAfterDelay(90, () -> {
+            status(h, at(2), "message.rttc.bellows.unlit");
+            h.succeed();
+        });
+    }
+
+    /** Two bellows next to each other at one wall. */
+    @GameTest(template = EMPTY, batch = "windmillAndCrucible", timeoutTicks = 200)
+    public static void windmillHeatsTheCrucible(GameTestHelper h) {
+        BlockPos hub = new BlockPos(1, Wind.BEST_HEIGHT - h.absolutePos(BlockPos.ZERO).getY(), 4), gearbox = hub.east(2), controller = hub.offset(5, 0, -1);
+        h.assertTrue(windmill(h, hub, Direction.Axis.X).check(h.getLevel()), "everything around should be loaded");
+        h.setBlock(hub.east(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        for (BlockPos pos : List.of(gearbox, gearbox.south())) {
+            h.setBlock(pos, ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+            h.setBlock(pos.east(), ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
+        }
+        CrucibleBlockEntity crucible = crucible(h, controller);
+        h.runAfterDelay(5, () -> crucible.setLit(true));
+        h.runAfterDelay(125, () -> {
+            h.assertBlockProperty(gearbox.east(), BellowsBlock.BLOWING, true);
+            h.assertBlockProperty(gearbox.east().south(), BellowsBlock.BLOWING, true);
+            h.assertBlockProperty(controller, CrucibleBlock.HOT, true);
+            BlockPos.betweenClosed(hub.offset(0, 0, -1), hub.offset(6, 1, 1)).forEach(p -> h.setBlock(p, Blocks.AIR));
+            h.succeed();
+        });
     }
 
     private static void bellows(GameTestHelper h, int x, Direction facing) {
@@ -673,8 +736,8 @@ public final class KineticTests {
         h.succeed();
     }
 
-    /** High above the other tests, at the best height. Checks right away instead of waiting for the next look around. */
-    @GameTest(template = EMPTY)
+    /** High above the other tests, at the best height; in a batch of its own, because windmills steal each other's wind. Checks right away instead of waiting for the next look around. */
+    @GameTest(template = EMPTY, batch = "windmillAlone")
     public static void windmillLooksAround(GameTestHelper h) {
         BlockPos hub = new BlockPos(4, Wind.BEST_HEIGHT - h.absolutePos(BlockPos.ZERO).getY(), 4);
         WindmillBlockEntity mill = windmill(h, hub, Direction.Axis.X);
@@ -738,7 +801,7 @@ public final class KineticTests {
     }
 
     /** What a water wheel takes the whole time for, a windmill does in half of it. */
-    @GameTest(template = EMPTY)
+    @GameTest(template = EMPTY, batch = "windmillAndSaw")
     public static void windmillWorksTwiceAsFast(GameTestHelper h) {
         BlockPos hub = new BlockPos(4, Wind.BEST_HEIGHT - h.absolutePos(BlockPos.ZERO).getY(), 4), saw = hub.east();
         WindmillBlockEntity mill = windmill(h, hub, Direction.Axis.X);

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
@@ -32,17 +34,24 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CHARCOAL_PILE = ModRegistries.BLOCKS.register("charcoal_pile",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.0F).sound(SoundType.GRAVEL)));
 
-    /** Fired adobe: the walls of a bloomery. */
     public static final DeferredBlock<Block> TIN_ORE = ModRegistries.BLOCKS.register("tin_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = ModRegistries.BLOCKS.register("deepslate_tin_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_COPPER_ORE)));
+    /** Fired adobe: the walls of a bloomery or crucible. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
     /** The bloomery's controller; glows while lit. */
     public static final DeferredBlock<BloomeryBlock> BLOOMERY = ModRegistries.BLOCKS.register("bloomery",
             () -> new BloomeryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)
                     .lightLevel(s -> s.getValue(BloomeryBlock.LIT) ? 13 : 0)));
+
+    /** The crucible's controller, and the iron pot in its middle. */
+    public static final DeferredBlock<CrucibleBlock> CRUCIBLE = ModRegistries.BLOCKS.register("crucible",
+            () -> new CrucibleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)
+                    .lightLevel(s -> s.getValue(CrucibleBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<CrucibleLiningBlock> CRUCIBLE_LINING = ModRegistries.BLOCKS.register("crucible_lining",
+            () -> new CrucibleLiningBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
 
     public static final Map<KineticMaterial, DeferredBlock<ShaftBlock>> SHAFTS = perMaterial("shaft", ShaftBlock::new);
     public static final Map<KineticMaterial, DeferredBlock<GearboxBlock>> GEARBOXES = perMaterial("gearbox", GearboxBlock::new);

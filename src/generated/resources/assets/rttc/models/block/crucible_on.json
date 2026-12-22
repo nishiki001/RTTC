@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "rttc:block/crucible_front_on",
+    "side": "rttc:block/adobe_bricks",
+    "top": "rttc:block/adobe_bricks"
+  }
+}

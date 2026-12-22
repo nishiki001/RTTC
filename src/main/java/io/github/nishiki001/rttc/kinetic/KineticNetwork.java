@@ -110,6 +110,12 @@ public final class KineticNetwork {
         return isTurning() ? this.speed : 0;
     }
 
+    /** How fast the sources would turn it, in rad/s, even if it is stalled. 0 without a source, or if they disagree. */
+    public int sourceSpeed() {
+        update();
+        return this.speed;
+    }
+
     /** Whether the machines need more power than there is, so that nothing turns. */
     public boolean isStalled() {
         return this.supply > 0 && this.demand > this.supply;
@@ -191,7 +197,7 @@ public final class KineticNetwork {
         this.demand = needed;
         this.stuck = pushed && made == 0;
         this.mismatched = mismatched;
-        this.speed = speed;
+        this.speed = mismatched ? 0 : speed;
         show(this.supply > 0 && !isStalled(), alongX < 0, alongZ < 0);
         strain(now);
     }

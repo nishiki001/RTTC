@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adobe and the bloomery's front, from the sprites in scripts/art/gemini/.
+"""Adobe and the fronts of the bloomery and crucible, from the sprites in scripts/art/gemini/.
 
 Those were made with Gemini's image model after vanilla's brick item and stone brick layout, then shrunk to 16x16. This
 gives all of them one set of colours, so that a brick looks like the block it makes and unfired adobe like damp clay.
@@ -45,13 +45,13 @@ def recolour(name, ramp, straw, dark, light):
     return im
 
 
-def front(block, lit):
+def front(block, lit, left=4, top=7):
     """The block with an arched mouth in the lower middle."""
     im, rng = block.copy(), random.Random(11)
-    for y in range(7, 15):
-        for x in range(4, 12):
-            if y > 7 or 4 < x < 11:
-                heat = 0.3 + (y - 7) / 7 * 0.6 + rng.uniform(-0.25, 0.25)  # hottest at the bottom
+    for y in range(top, 15):
+        for x in range(left, 16 - left):
+            if y > top or left < x < 15 - left:
+                heat = 0.3 + (y - top) / (14 - top) * 0.6 + rng.uniform(-0.25, 0.25)  # hottest at the bottom
                 im.putpixel((x, y), (*(shade(GLOW, heat) if lit else shade(SOOT, rng.uniform(0.1, 0.7))), 255))
     return im
 
@@ -61,6 +61,8 @@ for name, im in {
     "block/adobe_bricks": bricks,
     "block/bloomery_front": front(bricks, False),
     "block/bloomery_front_on": front(bricks, True),
+    "block/crucible_front": front(bricks, False, 2, 10),
+    "block/crucible_front_on": front(bricks, True, 2, 10),
     "item/adobe": recolour("adobe", DAMP, DAMP_STRAW, 72, 215),
     "item/adobe_brick": recolour("adobe_brick", FIRED, STRAW, 42, 245),
 }.items():

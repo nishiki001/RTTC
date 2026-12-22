@@ -1,7 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
+import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
@@ -32,9 +33,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.TIN_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_TIN_ORE.get());
-        ModelFile bloomeryOff = models().orientable("bloomery", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front"), modLoc("block/adobe_bricks"));
-        ModelFile bloomeryOn = models().orientable("bloomery_on", modLoc("block/adobe_bricks"), modLoc("block/bloomery_front_on"), modLoc("block/adobe_bricks"));
-        horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(BloomeryBlock.LIT) ? bloomeryOn : bloomeryOff);
+        ModelFile bloomeryOff = hearth("bloomery", "bloomery_front"), bloomeryOn = hearth("bloomery_on", "bloomery_front_on");
+        horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(HearthBlock.LIT) ? bloomeryOn : bloomeryOff);
+        crucible();
         for (KineticMaterial material : KineticMaterial.values()) {
             shaft(material);
             gearbox(material);
@@ -45,6 +46,30 @@ public class ModBlockStateProvider extends BlockStateProvider {
         saw();
         millstone();
         bellows();
+    }
+
+    private BlockModelBuilder hearth(String name, String front) {
+        return models().orientable(name, modLoc("block/adobe_bricks"), modLoc("block/" + front), modLoc("block/adobe_bricks"));
+    }
+
+    /** While hot, the controller's model also has the molten metal in the lining, one block behind and above it. */
+    private void crucible() {
+        ModelFile off = hearth("crucible", "crucible_front"), on = hearth("crucible_on", "crucible_front_on");
+        BlockModelBuilder hot = models().withExistingParent("crucible_hot", mcLoc("block/block"))
+                .texture("bricks", modLoc("block/adobe_bricks")).texture("particle", "#bricks").texture("front", modLoc("block/crucible_front_on"))
+                .texture("metal", mcLoc("block/lava_still"));
+        hot.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) ->
+                builder.texture(face == Direction.NORTH ? "#front" : "#bricks").cullface(face)).end();
+        hot.element().from(2, 28, 18).to(14, 28, 30).shade(false).face(Direction.UP).uvs(2, 2, 14, 14).texture("#metal").emissivity(15, 15).end().end();
+        horizontalBlock(ModBlocks.CRUCIBLE.get(), state -> !state.getValue(HearthBlock.LIT) ? off : state.getValue(CrucibleBlock.HOT) ? hot : on);
+
+        BlockModelBuilder lining = models().withExistingParent("crucible_lining", mcLoc("block/block")).texture("iron", modLoc("block/crucible_lining"))
+                .texture("particle", "#iron");
+        int[][] boxes = {{0, 0, 0, 16, 2, 16}, {0, 2, 0, 16, 16, 2}, {0, 2, 14, 16, 16, 16}, {0, 2, 2, 2, 16, 14}, {14, 2, 2, 16, 16, 14}};
+        for (int[] b : boxes) {
+            lining.element().from(b[0], b[1], b[2]).to(b[3], b[4], b[5]).textureAll("#iron").end();
+        }
+        simpleBlock(ModBlocks.CRUCIBLE_LINING.get(), lining);
     }
 
     private void shaft(KineticMaterial material) {

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -21,10 +22,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
 public class ModRecipeProvider extends RecipeProvider {
@@ -81,6 +84,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('A', ModItems.ADOBE_BRICKS.get()).define('F', Items.FURNACE)
                 .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS.get()))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CRUCIBLE_LINING.get()) // one plate for each side but the top
+                .pattern("P P").pattern("PPP")
+                .define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CRUCIBLE.get())
+                .pattern("AAA").pattern("APA").pattern("AAA")
+                .define('A', ModItems.ADOBE_BRICKS.get()).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES))
+                .save(output);
+        output.accept(RTTC.id("alloying/bronze_ingot"), new AlloyingRecipe(SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
+                SizedIngredient.of(ModTags.TIN_INGOTS, 1), new ItemStack(ModItems.BRONZE_INGOT.get(), 4)), null);
         for (KineticMaterial material : KineticMaterial.values()) {
             var shaft = ModBlocks.SHAFTS.get(material).get();
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, shaft, 4)

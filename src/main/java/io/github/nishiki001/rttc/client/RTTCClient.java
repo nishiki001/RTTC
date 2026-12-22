@@ -23,7 +23,10 @@ public final class RTTCClient {
     public RTTCClient(IEventBus modBus, ModContainer container) {
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
-        modBus.addListener(RegisterMenuScreensEvent.class, e -> e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new));
+        modBus.addListener(RegisterMenuScreensEvent.class, e -> {
+            e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new);
+            e.register(ModMenus.CRUCIBLE.get(), CrucibleScreen::new);
+        });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), RotorRenderer.WaterWheel::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), RotorRenderer.Windmill::new);

@@ -5,4 +5,5 @@
 - [Bloomery](Bloomery.md)
 - [Water Power](Water-Power.md)
 - [Wind Power](Wind-Power.md)
+- [Crucible](Crucible.md)
 - [Classic World](Classic-World.md)

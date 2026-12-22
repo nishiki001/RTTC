@@ -33,12 +33,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.multiblock.count", "%s %s");
         add("message.rttc.multiblock.blocked", "Something is in the way. Smoke shows where.");
         add("message.rttc.multiblock.unloaded", "Part of it is too far away.");
-        add("gui.rttc.bloomery.fuel", "Charcoal: %s / %s");
-        add("gui.rttc.bloomery.ignite", "Click with a fire starter or flint and steel");
-        add("gui.rttc.bloomery.already_lit", "Burning");
-        add("gui.rttc.bloomery.no_ore", "Needs raw iron");
-        add("gui.rttc.bloomery.no_fuel", "Needs charcoal");
-        add("gui.rttc.bloomery.take_ingots", "Take the iron out first");
+        add("gui.rttc.hearth.fuel", "Charcoal: %s / %s");
+        add("gui.rttc.hearth.ignite", "Click with a fire starter or flint and steel");
+        add("gui.rttc.hearth.already_lit", "Burning");
+        add("gui.rttc.hearth.no_fuel", "Needs charcoal");
+        add("gui.rttc.hearth.output_full", "Take the metal out first");
+        add("gui.rttc.bloomery.no_input", "Needs raw iron");
+        add("gui.rttc.crucible.no_input", "Needs two metals, like 3 copper and 1 tin");
+        add("gui.rttc.crucible.heat", "Heat: %s \u00b0C");
+        add("gui.rttc.crucible.too_cold", "Metal melts at %s \u00b0C");
+        add("gui.rttc.crucible.bellows", "It takes a fire and two bellows at %s rad/s");
         for (KineticMaterial material : KineticMaterial.values()) {
             add("block.rttc." + material.prefix + "_shaft", material.englishName + " Shaft");
             add("block.rttc." + material.prefix + "_gearbox", material.englishName + " Gearbox");
@@ -57,10 +61,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
         add("item.rttc.raw_tin", "Raw Tin");
         add("item.rttc.tin_ingot", "Tin Ingot");
+        add("block.rttc.crucible", "Crucible");
+        add("block.rttc.crucible_lining", "Crucible Lining");
+        add("item.rttc.bronze_ingot", "Bronze Ingot");
         add("message.rttc.kinetic.mismatched", "Water wheels and windmills turn at different speeds and jam each other");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
-        add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery");
+        add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery or crucible");
+        add("message.rttc.bellows.too_slow", "Too slow: this fire needs %s rad/s, which takes a windmill");
         add("message.rttc.bellows.unlit", "The fire is out");
         add("message.rttc.kinetic.still", "No power");
         add("message.rttc.kinetic.disengaged", "Let go by a redstone signal");
@@ -82,6 +90,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.multiblock", "Multiblock Structure");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");
+        add("jei.rttc.crucible", "%s s at %s \u00b0C");
         add("jei.rttc.bloomery.time", "%s s");
     }
 }

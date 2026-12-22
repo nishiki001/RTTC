@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,hot=false,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 90
+    },
+    "facing=east,hot=false,lit=true": {
+      "model": "rttc:block/crucible_on",
+      "y": 90
+    },
+    "facing=east,hot=true,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 90
+    },
+    "facing=east,hot=true,lit=true": {
+      "model": "rttc:block/crucible_hot",
+      "y": 90
+    },
+    "facing=north,hot=false,lit=false": {
+      "model": "rttc:block/crucible"
+    },
+    "facing=north,hot=false,lit=true": {
+      "model": "rttc:block/crucible_on"
+    },
+    "facing=north,hot=true,lit=false": {
+      "model": "rttc:block/crucible"
+    },
+    "facing=north,hot=true,lit=true": {
+      "model": "rttc:block/crucible_hot"
+    },
+    "facing=south,hot=false,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 180
+    },
+    "facing=south,hot=false,lit=true": {
+      "model": "rttc:block/crucible_on",
+      "y": 180
+    },
+    "facing=south,hot=true,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 180
+    },
+    "facing=south,hot=true,lit=true": {
+      "model": "rttc:block/crucible_hot",
+      "y": 180
+    },
+    "facing=west,hot=false,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 270
+    },
+    "facing=west,hot=false,lit=true": {
+      "model": "rttc:block/crucible_on",
+      "y": 270
+    },
+    "facing=west,hot=true,lit=false": {
+      "model": "rttc:block/crucible",
+      "y": 270
+    },
+    "facing=west,hot=true,lit=true": {
+      "model": "rttc:block/crucible_hot",
+      "y": 270
+    }
+  }
+}

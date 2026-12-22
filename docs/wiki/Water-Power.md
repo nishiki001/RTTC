@@ -27,7 +27,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm at 1 rad/s |
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
-| Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast |
+| Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
@@ -60,6 +60,8 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 Place them against any Adobe Bricks block in the **bottom layer** of a bloomery: the nozzle points at the block you click. Then connect a shaft to the back, a side or the
 bottom. While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 7.5 seconds. More bellows don't make
 it faster still. They only use power while there is a fire.
+
+A [crucible](Crucible.md) needs two of them, and at 2 rad/s, so on a windmill.
 
 ## Millstone
 

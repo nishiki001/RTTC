@@ -10,6 +10,11 @@ public interface Stokable {
     /** Whether it burns right now. Bellows need no power otherwise. */
     boolean isBurning();
 
+    /** How fast bellows must turn to reach it with enough air, in rad/s. */
+    default int airSpeed() {
+        return 1;
+    }
+
     /** Every tick from each of the bellows. */
     void blow();
 }

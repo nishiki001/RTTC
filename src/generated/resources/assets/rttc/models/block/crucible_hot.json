@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bricks"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#bricks"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#bricks"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#bricks"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#bricks"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#metal",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        28,
+        18
+      ],
+      "shade": false,
+      "to": [
+        14,
+        28,
+        30
+      ]
+    }
+  ],
+  "textures": {
+    "bricks": "rttc:block/adobe_bricks",
+    "front": "rttc:block/crucible_front_on",
+    "metal": "minecraft:block/lava_still",
+    "particle": "#bricks"
+  }
+}

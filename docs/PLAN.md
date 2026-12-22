@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 step 5** (plan below): crucible, bronze.
+1. **M5 steam** (draft below): settle the design with Anton first.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -20,7 +20,7 @@
       spike  [x] 3 G1 biomes  [x] 4 G2 tags  [x] 5 review.
 - [x] **M3 Stone age** (accepted by Anton 2026-12-22, tried but no full playthrough): flint tools, charcoal pit, bloomery.
       Plan: `docs/plans/m3-stone-age.md`.
-- [ ] M4 Water and wind: shafts, water wheel, windmill, saw, bellows, millstone, crucible and bronze
+- [x] M4 Water and wind (built; Anton has not tried all of it yet): shafts, water wheel, windmill, saw, bellows, millstone, crucible and bronze
 - [ ] M5 Steam: boilers, engines, trip hammer, pump, drill; first visible-item pipes
 - [ ] M6 Rails and carts as main logistics; tunnel bore
 - [ ] M7 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
@@ -53,7 +53,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
   hopper takes 5 plates.
 - **Tin ore** in every world type, only in new chunks.
 - **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
-  inside it. Screen: metal slots, charcoal, heat, molten metal. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
+  inside it. Screen: two metal slots, charcoal, heat. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
   running at 2 rad/s, so from a windmill. Bronze is for steam parts, not tools.
 
 ### Code (`kinetic/`, shared by every machine)
@@ -71,7 +71,8 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 2. [x] Bellows, millstone, hammer, iron plates, hopper recipe, wheels that turn as one
 3. [x] Windmill with its formula and storms
 4. [x] Tin ore
-5. [ ] Crucible, bronze
+5. [x] Rotation speed, siding
+6. [x] Crucible, bronze
 
 ## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)
 - **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent water block. Made

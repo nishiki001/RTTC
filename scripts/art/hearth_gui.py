@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The bloomery's screen: textures/gui/bloomery.png and its moving parts in textures/gui/sprites/bloomery/.
+"""The screens of the bloomery and crucible: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
 
 A panel of the adobe block's own bricks, softened so that slots and text stay readable. On it an adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
-match BloomeryMenu and BloomeryScreen. Deterministic. Run adobe.py first. Usage: scripts/art/bloomery_gui.py
+match HearthMenu, HearthScreen and CrucibleScreen. Deterministic. Run adobe.py first. Usage: scripts/art/hearth_gui.py
 """
 import json
 import random
@@ -15,6 +15,7 @@ from adobe_colours import FIRED
 GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
 W, H = 200, 208
 FUEL, ARROW, FLAME = (21, 21, 22, 58), (87, 35, 52, 25), (101, 70, 24, 24)  # x, y, width, height
+HEAT, MELTS = (181, 21, 8, 58), (1000 - 20) / (1200 - 20)  # the thermometer, and how far up metal melts
 # the panel and its slots: vanilla's greys, but in clay
 PANEL, SLOT, WHITE, SHADE, DARK = (212, 196, 163), (150, 132, 104), (246, 240, 226), (112, 94, 69), (70, 57, 41)
 BLOCK = GUI.parent / "block/adobe_bricks.png"
@@ -55,7 +56,39 @@ def in_arrow(x, y, inset=0):
                if abs(dx) + abs(dy) <= inset)
 
 
-def background(rng):
+def chamber(im, rng, place, wall, notches):
+    """A wall of small adobe bricks around a sooty shaft."""
+    x0, y0, w, h = place
+    notch = 3 if w > 10 else 2
+    for y in range(-wall, h + wall):
+        for x in range(-wall, w + wall):
+            if 0 <= x < w and 0 <= y < h:
+                colour = shade(SOOT, rng.random())
+                if y in notches and (x < notch or x >= w - notch):
+                    colour = CLAY[0]
+            else:
+                row = (y + wall) // 4
+                joint = (y + wall) % 4 == 3 or (x + wall + (row % 2) * 4) % 8 == 7
+                colour = MORTAR if joint else shade(CLAY[1:], 0.55 + rng.uniform(-0.3, 0.3))
+            im.putpixel((x0 + x, y0 + y), (*colour, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((x0 - wall, y0 - wall, x0 + w + wall - 1, y0 + h + wall - 1), outline=CLAY[0])
+    d.rectangle((x0 - 1, y0 - 1, x0 + w, y0 + h), outline=CLAY[0])
+
+
+def thermometer(rng):
+    """From dull red at the bottom to white hot; the notch stays visible."""
+    _, _, w, h = HEAT
+    im = Image.new("RGBA", (w, h))
+    for y in range(h):
+        for x in range(w):
+            level = 1 - y / h + rng.uniform(-0.05, 0.05) - (0.12 if x in (0, w - 1) else 0)
+            notch = y == round(h * (1 - MELTS)) and (x < 2 or x >= w - 2)
+            im.putpixel((x, y), (*(CLAY[0] if notch else shade(GLOW, level)), 255))
+    return im
+
+
+def background(rng, inputs, heat=False):
     im = Image.new("RGBA", (256, 256))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, W - 1, H - 1), 3, fill=(0, 0, 0))
@@ -66,27 +99,14 @@ def background(rng):
         for x in range(3, W - 3):
             brick = bricks.getpixel(((x - 4) % 16, (y - 1) % 16))
             im.putpixel((x, y), (*(round(p + (b - p) * 0.55) for p, b in zip(PANEL, brick)), 255))
-    slots = [(62, 40), (24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
+    slots = inputs + [(24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
     for x, y in slots:
         box(d, x - 1, y - 1, 18, 18, SLOT, DARK, WHITE)
     box(d, 147, 35, 26, 26, SLOT, DARK, WHITE)
 
-    # the chamber: a wall of small adobe bricks around a sooty shaft
-    x0, y0, w, h = FUEL
-    wall = 5
-    for y in range(-wall, h + wall):
-        for x in range(-wall, w + wall):
-            if 0 <= x < w and 0 <= y < h:
-                colour = shade(SOOT, rng.random())
-                if y % 15 == 13 and (x < 3 or x >= w - 3):
-                    colour = CLAY[0]  # a notch for every 4 charcoal
-            else:
-                row = (y + wall) // 4
-                joint = (y + wall) % 4 == 3 or (x + wall + (row % 2) * 4) % 8 == 7
-                colour = MORTAR if joint else shade(CLAY[1:], 0.55 + rng.uniform(-0.3, 0.3))
-            im.putpixel((x0 + x, y0 + y), (*colour, 255))
-    d.rectangle((x0 - wall, y0 - wall, x0 + w + wall - 1, y0 + h + wall - 1), outline=CLAY[0])
-    d.rectangle((x0 - 1, y0 - 1, x0 + w, y0 + h), outline=CLAY[0])
+    chamber(im, rng, FUEL, 5, {y for y in range(FUEL[3]) if y % 15 == 13})  # a notch for every 4 charcoal
+    if heat:
+        chamber(im, rng, HEAT, 4, {round(HEAT[3] * (1 - MELTS))})
     return im
 
 
@@ -179,11 +199,13 @@ def save(name, im, frames=1, frametime=0, height=0, interpolate=False):
 
 
 hot = (GLOW[2], GLOW[3], GLOW[5])
-save("bloomery", background(random.Random(1)))
-save("sprites/bloomery/fuel", charcoal(random.Random(2), 1))
-save("sprites/bloomery/fuel_lit", charcoal(random.Random(2), 4), 4, 10, FUEL[3], True)
-save("sprites/bloomery/channel", channel(random.Random(4)))
-save("sprites/bloomery/progress", molten(random.Random(3)), 8, 3, ARROW[3])
-save("sprites/bloomery/flame_cold", flame_button(((112, 112, 112), (128, 128, 128), (150, 150, 150)), SLOT, False))
-save("sprites/bloomery/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))
-save("sprites/bloomery/flame_lit", flame_button(hot, (64, 36, 26), False, 2), 2, 6, FLAME[3])
+save("bloomery", background(random.Random(1), [(62, 40)]))
+save("crucible", background(random.Random(1), [(62, 31), (62, 49)], heat=True))
+save("sprites/hearth/heat", thermometer(random.Random(5)))
+save("sprites/hearth/fuel", charcoal(random.Random(2), 1))
+save("sprites/hearth/fuel_lit", charcoal(random.Random(2), 4), 4, 10, FUEL[3], True)
+save("sprites/hearth/channel", channel(random.Random(4)))
+save("sprites/hearth/progress", molten(random.Random(3)), 8, 3, ARROW[3])
+save("sprites/hearth/flame_cold", flame_button(((112, 112, 112), (128, 128, 128), (150, 150, 150)), SLOT, False))
+save("sprites/hearth/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))
+save("sprites/hearth/flame_lit", flame_button(hot, (64, 36, 26), False, 2), 2, 6, FLAME[3])

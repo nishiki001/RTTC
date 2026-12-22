@@ -13,8 +13,8 @@ public final class ModTags {
     public static final TagKey<Block> CHARCOAL_PIT_COVER = TagKey.create(Registries.BLOCK, RTTC.id("charcoal_pit_cover"));
     /** What the bloomery smelts into iron ingots (raw iron, iron ores). */
     public static final TagKey<Item> BLOOMERY_ORES = TagKey.create(Registries.ITEM, RTTC.id("bloomery_ores"));
-    /** What the bloomery burns (charcoal). */
-    public static final TagKey<Item> BLOOMERY_FUEL = TagKey.create(Registries.ITEM, RTTC.id("bloomery_fuel"));
+    /** What the bloomery and crucible burn (charcoal). */
+    public static final TagKey<Item> HEARTH_FUEL = TagKey.create(Registries.ITEM, RTTC.id("hearth_fuel"));
 
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
@@ -27,6 +27,7 @@ public final class ModTags {
     public static final TagKey<Item> TIN_ORE_ITEMS = TagKey.create(Registries.ITEM, TIN_ORES.location());
     public static final TagKey<Item> RAW_TIN = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/tin"));
     public static final TagKey<Item> TIN_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/tin"));
+    public static final TagKey<Item> BRONZE_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/bronze"));
 
     private ModTags() {}
 }
