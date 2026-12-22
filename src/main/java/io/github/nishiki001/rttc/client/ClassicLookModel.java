@@ -26,7 +26,7 @@ final class ClassicLookModel extends BakedModelWrapper<BakedModel> {
     private final boolean flatLit;
     private final Map<BakedQuad, BakedQuad> swapped = new ConcurrentHashMap<>(); // BakedQuad compares by identity
 
-    /** @param flatLit no smooth lighting while active; it darkens leaves, and Alpha didn't have it */
+    /** @param flatLit no smooth lighting while active; it darkens foliage, and Alpha didn't have it */
     ClassicLookModel(BakedModel original, Map<ResourceLocation, TextureAtlasSprite> bright, boolean flatLit) {
         super(original);
         this.bright = bright;

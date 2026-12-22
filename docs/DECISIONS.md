@@ -179,3 +179,11 @@
   and didn't exist in Alpha. Dev screenshots: add `@smooth` to the viewpoint file to see what players see.
   - Anton suggested saving recoloured Mojang textures in the mod. Kept load-time recolouring: any colour is reachable
     either way, and the repo is public, so it shouldn't contain Mojang's files.
+- 2026-12-22: Classic grass fitted to Alpha shade by shade (Anton: too yellow, too warm). The average already matched, but one tint
+  gives every shade the same hue, while Alpha's dark grass is greener and its light grass paler; our dark shades looked olive.
+  `rttc:brighten` now takes a gain and an exponent per channel, and grass uses fitted curves.
+  - The grass block is drawn without smooth lighting in Classic, like leaves: it darkened the grass towards olive.
+  - Every rttc: biome's grass_color got ×1.22 blue, and the curve takes it back out, so the lightest shades have room for blue
+    (without it they turn yellow). Average colours stay; lime is now #9DEE78. The vanilla swamp tint has no such correction.
+  - Birch leaves are darker and duller. Taiga keeps its blue-green (Anton: fine).
+  - Compare shades (percentiles) and hue, not only the mean: the mean hid this.

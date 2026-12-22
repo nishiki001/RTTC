@@ -27,24 +27,25 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 /**
  * The Alpha-style greens, only in Classic worlds: brightened copies of vanilla's foliage textures (see
- * {@link BrightenedTextures}), flat-lit leaves, and birch and spruce that follow the biome. Every other world keeps the
+ * {@link BrightenedTextures}), flat-lit grass and leaves, and birch and spruce that follow the biome. Every other world keeps the
  * plain look. The greens themselves are grass_color/foliage_color in the rttc: biomes.
  */
 public final class ClassicLook {
     /**
-     * Vanilla block textures and how much brighter the Classic copy is. Grass: vanilla's mean of 147 becomes the 204 the
-     * grass tints are calibrated for. Leaves: the brightest pixel (187, spruce 154) becomes white.
+     * Vanilla block textures and their Classic copies. Grass: curves fitted shade by shade to Alpha's grass (plus 5%, as daylight renders a bit dark), for the lime
+     * grass_color, whose blue is high enough that the lightest shades don't run out of it and turn yellow. Leaves: the brightest pixel (187, spruce 154) becomes white.
      */
-    public static final Map<Float, List<String>> BRIGHTENED = Map.of(
-            1.384F, List.of("grass_block_top", "grass_block_side_overlay", "short_grass", "tall_grass_top", "tall_grass_bottom",
-                    "fern", "large_fern_top", "large_fern_bottom"),
-            1.364F, List.of("oak_leaves", "birch_leaves", "jungle_leaves", "acacia_leaves", "dark_oak_leaves", "vine"),
-            1.656F, List.of("spruce_leaves"));
+    public static final List<BrightenedTextures> BRIGHTENED = List.of(
+            new BrightenedTextures(BrightenedTextures.blockTextures("grass_block_top", "grass_block_side_overlay", "short_grass",
+                    "tall_grass_top", "tall_grass_bottom", "fern", "large_fern_top", "large_fern_bottom"),
+                    List.of(1.316F, 1.35F, 1.073F), List.of(1.26F, 0.76F, 1.97F)),
+            BrightenedTextures.even(1.364F, "oak_leaves", "birch_leaves", "jungle_leaves", "acacia_leaves", "dark_oak_leaves", "vine"),
+            BrightenedTextures.even(1.656F, "spruce_leaves"));
     private static final List<Block> BLOCKS = List.of(Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN,
             Blocks.LARGE_FERN, Blocks.POTTED_FERN, Blocks.OAK_LEAVES, Blocks.BIRCH_LEAVES, Blocks.SPRUCE_LEAVES,
             Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES, Blocks.DARK_OAK_LEAVES, Blocks.VINE);
     /** For items: grass_color and foliage_color of data/rttc/worldgen/biome/plains.json. */
-    private static final int GRASS = 0x9DEE62;
+    private static final int GRASS = 0x9DEE78;
     private static final int FOLIAGE = 0x68FF4B;
 
     private static volatile boolean active; // read by chunk-building threads
@@ -65,12 +66,12 @@ public final class ClassicLook {
 
     static void wrapModels(ModelEvent.ModifyBakingResult event) {
         Map<ResourceLocation, TextureAtlasSprite> bright = new HashMap<>();
-        BRIGHTENED.values().stream().flatMap(List::stream).map(t -> ResourceLocation.withDefaultNamespace("block/" + t))
+        BRIGHTENED.stream().flatMap(b -> b.textures().stream())
                 .forEach(id -> bright.put(id, event.getTextureGetter().apply(
                         new Material(TextureAtlas.LOCATION_BLOCKS, BrightenedTextures.brightId(id)))));
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         for (Block block : BLOCKS) {
-            boolean flatLit = block instanceof LeavesBlock;
+            boolean flatLit = block instanceof LeavesBlock || block == Blocks.GRASS_BLOCK;
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (id, m) -> new ClassicLookModel(m, bright, flatLit));
             }
@@ -100,7 +101,7 @@ public final class ClassicLook {
     }
 
     private static int birch(int rgb) {
-        return shift(rgb, 1.25F, 1.0F, 1.0F); // a bit yellower
+        return shift(rgb, 1.1F, 0.85F, 1.1F); // a bit darker and duller
     }
 
     private static int spruce(int rgb) {
