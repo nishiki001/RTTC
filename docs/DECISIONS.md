@@ -172,3 +172,10 @@
   - Measured in Anton's test world at noon: grass mean (117,177,73), same as the reference; median green of a whole view
     136 vs 134. The brightening applies in every world type, the lime tints only in Classic.
   - Judge colours in a real world with trees and tufts, not on a flat grass scene: the flat scene had looked right.
+- 2026-12-22: The Alpha greens are Classic-only (Anton); this corrects the entry above, where brightening applied everywhere.
+  `rttc:brighten` now makes separate sprites (`rttc:classic/block/...`) and leaves the originals alone. The server tells the
+  client at login whether the world is Classic (`ClassicWorldPayload`), and `client/ClassicLook` + `ClassicLookModel` swap
+  the sprites, tints and item colours only then. In Classic, leaves are drawn without smooth lighting, which darkens them
+  and didn't exist in Alpha. Dev screenshots: add `@smooth` to the viewpoint file to see what players see.
+  - Anton suggested saving recoloured Mojang textures in the mod. Kept load-time recolouring: any colour is reachable
+    either way, and the repo is public, so it shouldn't contain Mojang's files.

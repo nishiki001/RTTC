@@ -16,6 +16,18 @@
     },
     {
       "type": "rttc:brighten",
+      "gain": 1.364,
+      "textures": [
+        "minecraft:block/oak_leaves",
+        "minecraft:block/birch_leaves",
+        "minecraft:block/jungle_leaves",
+        "minecraft:block/acacia_leaves",
+        "minecraft:block/dark_oak_leaves",
+        "minecraft:block/vine"
+      ]
+    },
+    {
+      "type": "rttc:brighten",
       "gain": 1.384,
       "textures": [
         "minecraft:block/grass_block_top",
@@ -26,18 +38,6 @@
         "minecraft:block/fern",
         "minecraft:block/large_fern_top",
         "minecraft:block/large_fern_bottom"
-      ]
-    },
-    {
-      "type": "rttc:brighten",
-      "gain": 1.364,
-      "textures": [
-        "minecraft:block/oak_leaves",
-        "minecraft:block/birch_leaves",
-        "minecraft:block/jungle_leaves",
-        "minecraft:block/acacia_leaves",
-        "minecraft:block/dark_oak_leaves",
-        "minecraft:block/vine"
       ]
     },
     {

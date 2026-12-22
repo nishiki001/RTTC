@@ -25,7 +25,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Dev-only scripted screenshots for comparing world-gen variants. Inactive unless the {@code rttc.devshots} system
  * property names a viewpoint file (see the {@code devshots} run in build.gradle). Each non-empty, non-# line is
  * {@code name x y z yaw pitch}; lines starting with {@code /} are server commands run right after the next shot's
- * teleport, once its chunks are loaded (e.g. to build a calibration scene). Smooth lighting and clouds are turned off. In a singleplayer world it switches to spectator, noon, clear weather, hides the HUD,
+ * teleport, once its chunks are loaded (e.g. to build a calibration scene). Clouds are turned off, and so is
+ * smooth lighting unless the file has a line {@code @smooth}. In a singleplayer world it switches to spectator, noon, clear weather, hides the HUD,
  * then for each viewpoint teleports, waits for the chunks to render and saves
  * {@code screenshots/<world>-<name>.png}. It quits the game after the last one. Test worlds carry world-gen
  * datapacks, which the game flags as experimental, so it also confirms that warning screen on its own.
@@ -40,6 +41,7 @@ public final class DevShots {
     private int index;
     private int wait = -1;
     private boolean prepared;
+    private static boolean smoothLighting;
     private int quitIn = -1;
 
     private DevShots(List<Shot> shots) {
@@ -58,6 +60,10 @@ public final class DevShots {
             for (String line : Files.readAllLines(Path.of(spec))) {
                 String l = line.strip();
                 if (l.isEmpty() || l.startsWith("#")) {
+                    continue;
+                }
+                if (l.equals("@smooth")) { // keep smooth lighting on, as players see it
+                    smoothLighting = true;
                     continue;
                 }
                 if (l.startsWith("/")) { // server command, run after the NEXT shot's teleport
@@ -111,7 +117,7 @@ public final class DevShots {
             this.prepared = true;
             mc.options.hideGui = true;
             mc.options.pauseOnLostFocus = false; // otherwise an unfocused window pauses and we shoot the menu
-            mc.options.ambientOcclusion().set(false); // smooth lighting off: flat Alpha-style face shading
+            mc.options.ambientOcclusion().set(smoothLighting); // default off: flat Alpha-style face shading
             mc.options.cloudStatus().set(CloudStatus.OFF); // clouds drift through calibration samples
             server.execute(() -> {
                 ServerLevel level = server.overworld();

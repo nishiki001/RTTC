@@ -18,8 +18,8 @@ import net.minecraft.server.packs.resources.ResourceMetadata;
 import net.minecraft.util.FastColor;
 
 /**
- * Atlas source {@code rttc:brighten}: replaces textures with a brighter copy of themselves, made while the atlas loads.
- * Vanilla's grey foliage textures are too dark for any biome tint to reach Alpha's greens (a tint can only darken).
+ * Atlas source {@code rttc:brighten}: adds a brighter copy of each texture as a separate sprite ({@link #brightId}), made
+ * while the atlas loads; the originals stay as they are. {@link ClassicLook} uses the copies. Vanilla's grey foliage textures are too dark for any biome tint to reach Alpha's greens (a tint can only darken).
  * Not for animated textures.
  */
 public record BrightenedTextures(List<ResourceLocation> textures, float gain) implements SpriteSource {
@@ -28,12 +28,17 @@ public record BrightenedTextures(List<ResourceLocation> textures, float gain) im
             Codec.FLOAT.fieldOf("gain").forGetter(BrightenedTextures::gain)).apply(i, BrightenedTextures::new));
     public static final SpriteSourceType TYPE = new SpriteSourceType(CODEC);
 
+    /** The sprite id of a texture's brighter copy: minecraft:block/oak_leaves becomes rttc:classic/block/oak_leaves. */
+    static ResourceLocation brightId(ResourceLocation id) {
+        return RTTC.id("classic/" + id.getPath());
+    }
+
     @Override
     public void run(ResourceManager resources, Output output) {
         for (ResourceLocation id : this.textures) {
             ResourceLocation file = TEXTURE_ID_CONVERTER.idToFile(id);
             resources.getResource(file).ifPresentOrElse(
-                    resource -> output.add(id, loader -> load(id, resource)), // same id: replaces the plain sprite
+                    resource -> output.add(brightId(id), loader -> load(brightId(id), resource)),
                     () -> RTTC.LOGGER.warn("Cannot brighten missing texture {}", file));
         }
     }
