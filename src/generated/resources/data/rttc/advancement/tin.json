@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/tin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.tin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:tin_ingot"
+    },
+    "title": {
+      "translate": "advancements.rttc.tin.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

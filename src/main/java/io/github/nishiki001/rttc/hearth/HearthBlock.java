@@ -2,11 +2,13 @@ package io.github.nishiki001.rttc.hearth;
 
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
+import io.github.nishiki001.rttc.registry.ModTriggers;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -81,6 +83,9 @@ public abstract class HearthBlock extends BaseEntityBlock implements MultiblockC
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof HearthBlockEntity hearth) {
             if (hearth.isFormed()) {
                 player.openMenu(hearth);
+                if (player instanceof ServerPlayer opener) {
+                    ModTriggers.MULTIBLOCK.get().trigger(opener, this);
+                }
             } else {
                 MultiblockFeedback.show(server, player, multiblock(), pos, state.getValue(FACING));
             }

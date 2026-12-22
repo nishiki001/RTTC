@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:adobe_brick",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:bloomery"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.bloomery.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:bloomery"
+    },
+    "title": {
+      "translate": "advancements.rttc.bloomery.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

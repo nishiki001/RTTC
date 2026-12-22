@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:steam_engine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:trip_hammer",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.trip_hammer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:trip_hammer"
+    },
+    "title": {
+      "translate": "advancements.rttc.trip_hammer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

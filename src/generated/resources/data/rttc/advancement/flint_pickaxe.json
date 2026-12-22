@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:flint_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.flint_pickaxe.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:flint_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.rttc.flint_pickaxe.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

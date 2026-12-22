@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:water_wheel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:bellows",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.bellows.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:bellows"
+    },
+    "title": {
+      "translate": "advancements.rttc.bellows.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

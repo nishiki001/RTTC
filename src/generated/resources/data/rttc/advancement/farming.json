@@ -1,0 +1,36 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rttc:flax_seeds",
+              "rttc:rice"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.farming.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:rice"
+    },
+    "title": {
+      "translate": "advancements.rttc.farming.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

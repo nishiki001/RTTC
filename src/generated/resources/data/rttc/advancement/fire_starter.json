@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:flint_pickaxe",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:fire_starter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fire_starter.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:fire_starter"
+    },
+    "title": {
+      "translate": "advancements.rttc.fire_starter.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

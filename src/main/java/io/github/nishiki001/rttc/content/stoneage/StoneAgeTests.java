@@ -7,11 +7,14 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.ServerAdvancementManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +30,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -312,5 +316,39 @@ public final class StoneAgeTests {
         } catch (IOException e) {
             return false;
         }
+    }
+
+    /** Every one is there with its parents, and a bloomery counts only when it is finished. */
+    @GameTest(template = EMPTY)
+    public static void advancementsFollowTheProgression(GameTestHelper h) {
+        ServerAdvancementManager all = h.getLevel().getServer().getAdvancements();
+        for (String last : List.of("farming", "charcoal", "metal_chest", "saw", "bellows", "agitated_vat", "tin", "trip_hammer", "steam_blower", "pump", "drill", "pipes")) {
+            AdvancementNode node = all.tree().get(RTTC.id(last));
+            h.assertTrue(node != null && node.root().holder().id().equals(RTTC.id("root")), last + " should be in the tab");
+        }
+        BloomeryBlockEntity bloomery = buildBloomery(h);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        try {
+            BlockPos wall = CONTROLLER.above();
+            BlockState brick = h.getBlockState(wall);
+            h.setBlock(wall, Blocks.AIR);
+            h.useBlock(CONTROLLER, player);
+            h.assertFalse(isDone(player, "bloomery"), "it isn't finished yet");
+            h.setBlock(wall, brick);
+            h.assertTrue(bloomery.isFormed(), "should be finished again");
+            h.useBlock(CONTROLLER, player);
+            h.assertTrue(isDone(player, "bloomery"), "should count now");
+            h.assertFalse(isDone(player, "iron"), "no iron yet");
+            player.getInventory().add(new ItemStack(Items.IRON_INGOT));
+            player.inventoryMenu.broadcastChanges();
+            h.assertTrue(isDone(player, "iron"), "an ingot should count");
+        } finally {
+            h.getLevel().getServer().getPlayerList().remove(player);
+        }
+        h.succeed();
+    }
+
+    private static boolean isDone(ServerPlayer player, String name) {
+        return player.getAdvancements().getOrStartProgress(player.server.getAdvancements().get(RTTC.id(name))).isDone();
     }
 }

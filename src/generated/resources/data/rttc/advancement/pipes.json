@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:bronze",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:extractor_pipe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.pipes.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:extractor_pipe"
+    },
+    "title": {
+      "translate": "advancements.rttc.pipes.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

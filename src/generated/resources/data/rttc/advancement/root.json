@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "rttc:textures/block/adobe_bricks.png",
+    "description": {
+      "translate": "advancements.rttc.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:flint_pickaxe"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rttc.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
+import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -33,6 +34,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
+    public static final DeferredRegister<CriterionTrigger<?>> TRIGGER_TYPES = DeferredRegister.create(Registries.TRIGGER_TYPE, RTTC.MODID);
 
     private ModRegistries() {}
 
@@ -44,6 +46,7 @@ public final class ModRegistries {
         ModMenus.init();
         ModRecipes.init();
         ModAttachments.init();
+        ModTriggers.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
         BLOCKS.register(modBus);
@@ -54,6 +57,7 @@ public final class ModRegistries {
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         ATTACHMENT_TYPES.register(modBus);
+        TRIGGER_TYPES.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

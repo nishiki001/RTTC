@@ -15,7 +15,7 @@ First bronze took Anton 2.5 hours, first iron 1.5 hours with detours: the pace i
    buckets of water, 1 tanning agent a bucket, rotten flesh; sneak-right-click seals it with a lid; leather after about 10 minutes. Stops turning =
    the batch starts over (default, not confirmed: ingredients are kept, 4 flesh a bucket -> 4 leather).
 6. [x] M5 steam (below): boiler, engine, trip hammer, pump, drill, item pipes, steam upgrades for bloomery and crucible.
-7. [ ] Advancements for the whole progression: flint tools, fire starter, bloomery, first iron, ... up to steam.
+7. [x] Advancements for the whole progression: flint tools, fire starter, bloomery, first iron, ... up to steam.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

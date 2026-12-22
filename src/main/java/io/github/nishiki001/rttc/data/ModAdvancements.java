@@ -1,0 +1,112 @@
+package io.github.nishiki001.rttc.data;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.storage.ChestMetal;
+import io.github.nishiki001.rttc.multiblock.MultiblockTrigger;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.data.AdvancementProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** One tab that follows the progression in the wiki. Each one says what to do next, and its texts go into the language file. */
+final class ModAdvancements implements AdvancementProvider.AdvancementGenerator {
+    private record Entry(String name, String parent, ItemLike icon, AdvancementType type, Criterion<?> criterion, String title, String description) {
+        String key(String part) {
+            return "advancements.rttc." + this.name + "." + part;
+        }
+    }
+
+    private static final String ROOT = "root";
+
+    private static List<Entry> entries() {
+        return List.of(
+                task(ROOT, "", ModItems.FLINT_PICKAXE, has(ItemTags.LOGS), "RTTC", "Punch a tree"),
+                task("flint_pickaxe", ROOT, ModItems.FLINT_PICKAXE, has(ModItems.FLINT_PICKAXE), "Rock Bottom", "Dig up flint from gravel and make a flint pickaxe"),
+                task("farming", ROOT, ModItems.RICE, has(ModItems.FLAX_SEEDS, ModItems.RICE), "Something in the Grass", "Find flax seeds or rice in tall grass"),
+                task("fire_starter", "flint_pickaxe", ModItems.FIRE_STARTER, has(ModItems.FIRE_STARTER), "Rub Two Sticks Together", "Make a fire starter"),
+                task("charcoal", "fire_starter", Items.CHARCOAL, has(Items.CHARCOAL), "Slow Burn", "Get charcoal from a furnace or a charcoal pit"),
+                task("adobe_brick", "flint_pickaxe", ModItems.ADOBE_BRICK, has(ModItems.ADOBE_BRICK), "Mud Pie", "Mix clay with sand and bake it into an adobe brick"),
+                task("bloomery", "adobe_brick", ModItems.BLOOMERY, MultiblockTrigger.finished(ModBlocks.BLOOMERY.get()), "Brick by Brick", "Build a whole bloomery and look inside"),
+                goal("iron", "bloomery", Items.IRON_INGOT, has(Items.IRON_INGOT), "The Iron Age", "Smelt raw iron with charcoal in the bloomery"),
+                task("plate", "iron", ModItems.IRON_PLATE, has(ModTags.IRON_PLATES), "Flat Out", "Hammer 2 iron ingots into a plate"),
+                task("metal_chest", "plate", ModBlocks.METAL_CHESTS.get(ChestMetal.IRON), has(ModBlocks.METAL_CHESTS.values().toArray(ItemLike[]::new)),
+                        "More Room", "Make a chest from metal plates"),
+                task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
+                task("saw", "water_wheel", ModBlocks.SAW, placed(ModBlocks.SAW.get()), "Six Planks a Log", "Set up a saw and turn it with a shaft"),
+                task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
+                task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),
+                task("agitated_vat", "millstone", ModBlocks.AGITATED_VAT, placed(ModBlocks.AGITATED_VAT.get()), "No Cows Needed", "Set up an agitated vat to make leather from rotten flesh"),
+                task("windmill", "water_wheel", ModBlocks.WINDMILL, placed(ModBlocks.WINDMILL.get()), "Up in the Air", "Put up a windmill, the higher the better"),
+                task("tin", "iron", ModItems.TIN_INGOT, has(ModTags.TIN_INGOTS), "Tin Can Do", "Find tin ore and smelt it"),
+                task("crucible", "windmill", ModItems.CRUCIBLE, MultiblockTrigger.finished(ModBlocks.CRUCIBLE.get()), "Melting Pot", "Build a whole crucible and look inside"),
+                goal("bronze", "crucible", ModItems.BRONZE_INGOT, has(ModTags.BRONZE_INGOTS), "Better Together", "Melt 3 copper and 1 tin into bronze"),
+                task("boiler", "bronze", ModBlocks.BOILER, placed(ModBlocks.BOILER.get()), "Under Pressure", "Set up a boiler"),
+                goal("steam_engine", "boiler", ModBlocks.STEAM_ENGINE, placed(ModBlocks.STEAM_ENGINE.get()), "Full Steam Ahead", "Set up a steam engine next to a boiler"),
+                task("trip_hammer", "steam_engine", ModBlocks.TRIP_HAMMER, placed(ModBlocks.TRIP_HAMMER.get()), "Stop! Hammer Time", "Set up a trip hammer, which makes 2 plates from 3 ingots"),
+                task("steam_blower", "boiler", ModBlocks.STEAM_BLOWER, placed(ModBlocks.STEAM_BLOWER.get()), "Blowing Off Steam", "Set up a steam blower for a bloomery or crucible"),
+                task("pump", "steam_engine", ModBlocks.PUMP, placed(ModBlocks.PUMP.get()), "Never Carry a Bucket", "Set up a pump to fill the boiler"),
+                goal("drill", "steam_engine", ModBlocks.DRILL, placed(ModBlocks.DRILL.get()), "Boring Work", "Let a steam drill dig for you"),
+                task("pipes", "bronze", ModItems.EXTRACTOR_PIPE, has(ModItems.EXTRACTOR_PIPE), "A Series of Tubes", "Make an extractor pipe to move items around"));
+    }
+
+    static void translations(BiConsumer<String, String> output) {
+        for (Entry entry : entries()) {
+            output.accept(entry.key("title"), entry.title);
+            output.accept(entry.key("description"), entry.description);
+        }
+    }
+
+    @Override
+    public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper files) {
+        Map<String, AdvancementHolder> made = new HashMap<>();
+        for (Entry entry : entries()) { // parents come first
+            boolean root = entry.name.equals(ROOT);
+            Advancement.Builder builder = Advancement.Builder.advancement().addCriterion("done", entry.criterion)
+                    .display(entry.icon, Component.translatable(entry.key("title")), Component.translatable(entry.key("description")),
+                            root ? RTTC.id("textures/block/adobe_bricks.png") : null, entry.type, !root, !root, false);
+            made.put(entry.name, (root ? builder : builder.parent(made.get(entry.parent))).save(saver, RTTC.id(entry.name), files));
+        }
+    }
+
+    private static Entry task(String name, String parent, ItemLike icon, Criterion<?> criterion, String title, String description) {
+        return new Entry(name, parent, icon, AdvancementType.TASK, criterion, title, description);
+    }
+
+    private static Entry goal(String name, String parent, ItemLike icon, Criterion<?> criterion, String title, String description) {
+        return new Entry(name, parent, icon, AdvancementType.GOAL, criterion, title, description);
+    }
+
+    /** One of them is enough. */
+    private static Criterion<?> has(ItemLike... items) {
+        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items));
+    }
+
+    private static Criterion<?> has(TagKey<Item> tag) {
+        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(tag));
+    }
+
+    private static Criterion<?> placed(Block block) {
+        return ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block);
+    }
+}

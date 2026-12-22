@@ -3,7 +3,7 @@
 The goal of the stone age is your **first iron ingot**. It should take less than an hour.
 
 For the old-style world, choose the world type **Classic** when you create it. See [Classic World](Classic-World.md).
-All recipes are on the [Recipes](Recipes.md) page.
+All recipes are on the [Recipes](Recipes.md) page. In the game, the **RTTC tab of the advancements** (key L) shows the same way, step by step.
 
 ## Stone age
 

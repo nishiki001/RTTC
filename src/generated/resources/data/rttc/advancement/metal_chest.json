@@ -1,0 +1,37 @@
+{
+  "parent": "rttc:plate",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rttc:copper_chest",
+              "rttc:iron_chest",
+              "rttc:bronze_chest"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.metal_chest.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:iron_chest"
+    },
+    "title": {
+      "translate": "advancements.rttc.metal_chest.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

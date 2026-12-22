@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:windmill",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:crucible"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.crucible.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:crucible"
+    },
+    "title": {
+      "translate": "advancements.rttc.crucible.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

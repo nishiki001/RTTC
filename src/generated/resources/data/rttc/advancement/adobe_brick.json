@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:flint_pickaxe",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:adobe_brick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.adobe_brick.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:adobe_brick"
+    },
+    "title": {
+      "translate": "advancements.rttc.adobe_brick.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

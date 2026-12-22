@@ -320,3 +320,5 @@
 - 2026-12-23: Item pipes: nearest inventory with room first, dead ends turn items round, nothing ever spills. The draft had items spilling at open
   ends like early BuildCraft; that only makes lag and lost items. Pipes ask each other directly, everything else goes through `ItemHandler`.
   Only a new route is sent to players, as a block entity packet without a block update.
+- 2026-12-23: Advancements: one tab along the progression, with vanilla's triggers (item in the inventory, block placed). Only "finished multiblock"
+  is our own trigger, fired when a player opens a complete one. Title and text sit next to each entry in `ModAdvancements`.

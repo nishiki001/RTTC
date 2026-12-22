@@ -16,6 +16,7 @@ public class ModLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         add("itemGroup.rttc", "RTTC");
         add("generator.rttc.classic", "Classic");
+        ModAdvancements.translations(this::add);
         add("item.rttc.flint_pickaxe", "Flint Pickaxe");
         add("item.rttc.flint_axe", "Flint Axe");
         add("item.rttc.flint_shovel", "Flint Shovel");

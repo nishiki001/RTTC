@@ -8,6 +8,7 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -31,6 +32,7 @@ public final class RTTCDataGen {
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(ModGrassLoot.Table::new, LootContextParamSets.BLOCK)), lookup));
         gen.addProvider(event.includeServer(), new ModGrassLoot.Modifiers(out, lookup));
+        gen.addProvider(event.includeServer(), new AdvancementProvider(out, lookup, files, List.of(new ModAdvancements())));
         gen.addProvider(event.includeServer(), new ModDataMapProvider(out, lookup));
         ModBlockTagsProvider blockTags = gen.addProvider(event.includeServer(), new ModBlockTagsProvider(out, lookup, files));
         gen.addProvider(event.includeServer(), new ModItemTagsProvider(out, lookup, blockTags.contentsGetter(), files));
