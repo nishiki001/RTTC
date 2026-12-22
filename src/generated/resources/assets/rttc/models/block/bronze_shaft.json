@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#shaft_end"
+        },
+        "east": {
+          "texture": "#shaft"
+        },
+        "north": {
+          "texture": "#shaft"
+        },
+        "south": {
+          "texture": "#shaft"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#shaft_end"
+        },
+        "west": {
+          "texture": "#shaft"
+        }
+      },
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "rttc:block/bronze_shaft",
+    "shaft": "rttc:block/bronze_shaft",
+    "shaft_end": "rttc:block/bronze_shaft_end"
+  }
+}

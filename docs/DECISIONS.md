@@ -308,3 +308,7 @@
 - 2026-12-23: Agitated vat (Anton's design). 10 minutes at 1 rad/s, 200 Nm only while sealed. Without power for 3 s the batch starts over and nothing is
   lost (our default, Anton was asked); if part of the network isn't loaded it only waits (`KineticNetwork.isComplete`, from Gemini's review).
   It uses NeoForge's `ItemStackHandler` and `FluidTank`, not `ProcessorBlockEntity`, because it has several inputs, water and no ejecting.
+- 2026-12-23: Steam (design ours with Gemini; Anton asked for it overnight). A boiler stores pressure and only burns while there is room for more, so it
+  needs no on/off switch and idle ones cost nothing. Users touch it, no steam pipes. Engine 2000 Nm at 4 rad/s. The trip hammer needs 4 rad/s
+  (`minSpeed` in `ProcessorBlockEntity`): that is what gates the 3 to 2 plates behind steam, because 800 Nm alone could come from water wheels.
+- 2026-12-23: Bronze blocks use `BRONZE_BLOCK`, redder than the ingot: in the ingot's colours they looked like oak planks.

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis=x,engaged=false,turning=false": {
+      "model": "rttc:block/bronze_clutch_apart",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,engaged=false,turning=true": {
+      "model": "rttc:block/bronze_clutch_apart",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,engaged=true,turning=false": {
+      "model": "rttc:block/bronze_clutch",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,engaged=true,turning=true": {
+      "model": "rttc:block/bronze_clutch_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,engaged=false,turning=false": {
+      "model": "rttc:block/bronze_clutch_apart"
+    },
+    "axis=y,engaged=false,turning=true": {
+      "model": "rttc:block/bronze_clutch_apart"
+    },
+    "axis=y,engaged=true,turning=false": {
+      "model": "rttc:block/bronze_clutch"
+    },
+    "axis=y,engaged=true,turning=true": {
+      "model": "rttc:block/bronze_clutch_turning"
+    },
+    "axis=z,engaged=false,turning=false": {
+      "model": "rttc:block/bronze_clutch_apart",
+      "x": 90
+    },
+    "axis=z,engaged=false,turning=true": {
+      "model": "rttc:block/bronze_clutch_apart",
+      "x": 90
+    },
+    "axis=z,engaged=true,turning=false": {
+      "model": "rttc:block/bronze_clutch",
+      "x": 90
+    },
+    "axis=z,engaged=true,turning=true": {
+      "model": "rttc:block/bronze_clutch_turning",
+      "x": 90
+    }
+  }
+}

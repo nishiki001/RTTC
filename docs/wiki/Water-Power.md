@@ -42,7 +42,7 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 - Let the water push all wheels in a row **the same way**. One that is pushed the other way takes its 200 Nm off instead, and the
   stronger side decides the direction. If both sides are equal, everything stands still.
 - **Too little power stops everything** on the shafts. Add a wheel or switch a machine off, and it goes on by itself.
-- **Too much power breaks things.** Wood takes 800 Nm, iron takes 3200. Above that, the weakest part near a wheel creaks, and
+- **Too much power breaks things.** Wood takes 800 Nm, iron takes 3200, bronze takes 8000. Above that, the weakest part near a wheel creaks, and
   after about 5 seconds it breaks and is lost. What counts is the power made, used or not. Four water wheels are fine on
   wood, five are not.
 - Right-click any part with an empty hand to see how much power is made and used.

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecipeCategory<RecipeHolder<R>> {
     /** Everything that differs between machines. */
     record Machine<R extends ProcessingRecipe>(Supplier<net.minecraft.world.item.crafting.RecipeType<R>> recipes, Supplier<? extends Block> block,
-            int ticks, int power) {
+            int ticks, int power, int speed) {
         RecipeType<RecipeHolder<R>> type() {
             return RecipeType.createFromVanilla(this.recipes.get());
         }
@@ -54,15 +55,16 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addInputSlot(23, 5).setStandardSlotBackground().addIngredients(recipe.value().getIngredients().getFirst());
+        builder.addInputSlot(23, 5).setStandardSlotBackground().addItemStacks(
+                Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(recipe.value().inputCount())).toList());
         builder.addOutputSlot(89, 5).setOutputSlotBackground()
                 .addItemStack(recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()));
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(51, 5);
-        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20, this.machine.power), WIDTH, 10)
+        builder.addAnimatedRecipeArrowWidget(this.machine.ticks / this.machine.speed).setPosition(51, 5);
+        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20 / this.machine.speed, this.machine.power, this.machine.speed), WIDTH, 10)
                 .setPosition(0, 30).setColor(0xFF808080);
     }
 }

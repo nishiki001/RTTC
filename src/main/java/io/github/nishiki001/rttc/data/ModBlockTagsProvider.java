@@ -29,7 +29,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
+                ModBlocks.TRIP_HAMMER.get());
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         for (var chest : ModBlocks.METAL_CHESTS.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(chest.get());

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "item": "rttc:bronze_shaft"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PTP",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steam_engine"
+  }
+}

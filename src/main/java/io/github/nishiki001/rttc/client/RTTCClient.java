@@ -35,6 +35,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), RotorRenderer.Windmill::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,
@@ -46,6 +48,8 @@ public final class RTTCClient {
             e.register(BellowsRenderer.LEATHER);
             e.register(BellowsRenderer.BOARD);
             e.register(AgitatedVatRenderer.PROPELLER);
+            e.register(SteamRenderers.FLYWHEEL);
+            e.register(SteamRenderers.HAMMER_HEAD);
         });
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);

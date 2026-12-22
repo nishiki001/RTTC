@@ -8,7 +8,7 @@ import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
-/** What a {@link ProcessorBlock} does: one item in, one kind of item out. Each machine has its own subclass and recipe type. */
+/** What a {@link ProcessorBlock} does: one kind of item in, one out. Each machine has its own subclass and recipe type. */
 public abstract class ProcessingRecipe extends SingleItemRecipe {
     protected ProcessingRecipe(RecipeType<?> type, RecipeSerializer<?> serializer, String group, Ingredient ingredient, ItemStack result) {
         super(type, serializer, group, ingredient, result);
@@ -17,6 +17,11 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
         return this.ingredient.test(input.item());
+    }
+
+    /** How many of the item it takes. */
+    public int inputCount() {
+        return 1;
     }
 
     /** Keeps it out of the recipe book, which has no page for it. */

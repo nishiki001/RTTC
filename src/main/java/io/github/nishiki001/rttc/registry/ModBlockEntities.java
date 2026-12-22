@@ -7,6 +7,9 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
+import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
+import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import net.minecraft.world.level.block.Block;
@@ -55,6 +58,18 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AgitatedVatBlockEntity>> AGITATED_VAT =
             ModRegistries.BLOCK_ENTITY_TYPES.register("agitated_vat",
                     () -> BlockEntityType.Builder.of(AgitatedVatBlockEntity::new, ModBlocks.AGITATED_VAT.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("boiler",
+                    () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, ModBlocks.BOILER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamEngineBlockEntity>> STEAM_ENGINE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("steam_engine",
+                    () -> BlockEntityType.Builder.of(SteamEngineBlockEntity::new, ModBlocks.STEAM_ENGINE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TripHammerBlockEntity>> TRIP_HAMMER =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("trip_hammer",
+                    () -> BlockEntityType.Builder.of(TripHammerBlockEntity::new, ModBlocks.TRIP_HAMMER.get()).build(null));
     /** All metal chests share it. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalChestBlockEntity>> METAL_CHEST =
@@ -70,6 +85,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, METAL_CHEST.get(), (chest, side) -> new InvWrapper(chest));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.tank);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.fuel);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.tank);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
     }
 
     private ModBlockEntities() {}

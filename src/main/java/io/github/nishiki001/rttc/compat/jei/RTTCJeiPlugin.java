@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
+import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
@@ -24,8 +26,10 @@ import net.minecraft.world.item.ItemStack;
 @JeiPlugin
 public final class RTTCJeiPlugin implements IModPlugin {
     private static final List<ProcessingCategory.Machine<?>> MACHINES = List.of(
-            new ProcessingCategory.Machine<>(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER),
-            new ProcessingCategory.Machine<>(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER));
+            new ProcessingCategory.Machine<>(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER, 1),
+            new ProcessingCategory.Machine<>(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER, 1),
+            new ProcessingCategory.Machine<>(ModRecipes.HAMMERING, ModBlocks.TRIP_HAMMER, TripHammerBlockEntity.TICKS, TripHammerBlockEntity.POWER,
+                    SteamEngineBlockEntity.SPEED));
 
     @Override
     public ResourceLocation getPluginUid() {

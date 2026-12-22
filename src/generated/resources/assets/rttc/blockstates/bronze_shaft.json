@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,turning=false": {
+      "model": "rttc:block/bronze_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,turning=false": {
+      "model": "rttc:block/bronze_shaft"
+    },
+    "axis=y,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning"
+    },
+    "axis=z,turning=false": {
+      "model": "rttc:block/bronze_shaft",
+      "x": 90
+    },
+    "axis=z,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning",
+      "x": 90
+    }
+  }
+}

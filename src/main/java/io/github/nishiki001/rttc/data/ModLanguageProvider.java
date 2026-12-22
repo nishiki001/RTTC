@@ -62,6 +62,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Sneak and right-click with empty hands to seal it");
         add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
+        add("block.rttc.boiler", "Boiler");
+        add("block.rttc.steam_engine", "Steam Engine");
+        add("block.rttc.trip_hammer", "Trip Hammer");
+        add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
+        add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
+        add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
+        add("message.rttc.steam_engine.no_boiler", "Its back must touch a boiler");
+        add("message.rttc.steam_engine.no_steam", "Waits until the boiler is at half pressure");
+        add("message.rttc.kinetic.too_slow", "Too slow: it needs %s rad/s, which takes a steam engine");
         add("block.rttc.flax", "Flax");
         add("item.rttc.flax_seeds", "Flax Seeds");
         add("block.rttc.rice", "Rice");
@@ -87,7 +96,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.crucible", "Crucible");
         add("block.rttc.crucible_lining", "Crucible Lining");
         add("item.rttc.bronze_ingot", "Bronze Ingot");
-        add("message.rttc.kinetic.mismatched", "Water wheels and windmills turn at different speeds and jam each other");
+        add("message.rttc.kinetic.mismatched", "Water wheels, windmills and steam engines turn at different speeds and jam each other");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
         add("message.rttc.bellows.no_hatch", "Point it at the grate of an air hatch");
@@ -110,7 +119,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.water_wheel.blocked", "Something is in the way of the wheel");
         add("message.rttc.water_wheel.too_close", "Too close to another water wheel");
         add("tooltip.rttc.kinetic.limit", "Takes up to %s Nm");
-        add("jei.rttc.kinetic", "%s s at %s Nm, 1 rad/s");
+        add("jei.rttc.kinetic", "%s s at %s Nm, %s rad/s");
         add("jei.rttc.multiblock", "Multiblock Structure");
         add("jei.rttc.multiblock.instead", "Optional: can replace a brick in the bottom layer, grate outwards. Bellows blow into it.");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");

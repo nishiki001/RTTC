@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "tag": "c:ingots/bronze"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "rttc:bronze_shaft"
+    }
+  },
+  "pattern": [
+    " R ",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:bronze_clutch"
+  }
+}

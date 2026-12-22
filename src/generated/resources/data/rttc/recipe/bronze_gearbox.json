@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "tag": "c:ingots/bronze"
+    },
+    "S": {
+      "item": "rttc:bronze_shaft"
+    }
+  },
+  "pattern": [
+    "MSM",
+    "S S",
+    "MSM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:bronze_gearbox"
+  }
+}

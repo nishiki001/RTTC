@@ -3,6 +3,7 @@
 - [Recipes](Recipes.md)
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
+- [Steam](Steam.md)
 - [Farming](Farming.md)
 - [Leather](Leather.md)
 - [Water Power](Water-Power.md)

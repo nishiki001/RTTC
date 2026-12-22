@@ -11,6 +11,9 @@ import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
+import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
@@ -82,6 +85,13 @@ public final class ModBlocks {
     public static final DeferredBlock<AgitatedVatBlock> AGITATED_VAT = ModRegistries.BLOCKS.register("agitated_vat",
             () -> new AgitatedVatBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
+    public static final DeferredBlock<BoilerBlock> BOILER = ModRegistries.BLOCKS.register("boiler",
+            () -> new BoilerBlock(steamMachine().lightLevel(s -> s.getValue(BoilerBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
+            () -> new SteamEngineBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
+            () -> new TripHammerBlock(steamMachine().noOcclusion()));
+
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** Two halves: under water, and above it what you harvest. */
@@ -91,6 +101,10 @@ public final class ModBlocks {
             () -> new RiceEarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
+
+    private static BlockBehaviour.Properties steamMachine() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
 
     private static Map<ChestMetal, DeferredBlock<MetalChestBlock>> metalChests() {
         Map<ChestMetal, DeferredBlock<MetalChestBlock>> chests = new EnumMap<>(ChestMetal.class);

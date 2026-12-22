@@ -1,0 +1,28 @@
+# Steam
+
+Steam is stronger and faster than wind: **2000 Nm at 4 rad/s** from one engine, whatever the weather. Everything that also runs on wheels works four
+times as fast on steam. You need bronze plates, so build a [crucible](Crucible.md) first.
+
+## Boiler
+
+Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal** by hand or hopper. It lights itself.
+
+- It builds up pressure, which takes about 50 seconds from cold to full. Machines start at half pressure.
+- It has no pipes: what uses the steam must **touch the boiler**.
+- One boiler makes enough for **two** steam users at full work. With more, the pressure drops.
+- When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
+- A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
+- Right-click with an empty hand to see how it is doing. It can't explode.
+
+## Steam Engine
+
+Place it against a boiler: its back touches the boiler and the shaft goes in at the front. It uses steam only while a machine needs its power.
+
+Two engines on one shaft make 4000 Nm. **Iron shafts break above 3200 Nm**, so use bronze ones, which take 8000 Nm.
+
+Don't connect an engine to water wheels or windmills: they turn at different speeds and jam.
+
+## Trip Hammer
+
+Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes
+3 seconds. Ingots go in at the top, by hand or by hopper, and plates come out at the front.

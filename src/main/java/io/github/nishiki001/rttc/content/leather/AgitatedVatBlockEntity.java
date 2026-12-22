@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -45,12 +46,11 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
     public static final int AGENT = 0, HIDES = 1, RESULT = 2, SLOTS = 3;
     /** Ticks without power that are forgiven, for example when a shaft is changed or the world has just loaded. */
     static final int GRACE = 60;
-    private static final float DEGREES_PER_TICK = 14;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, TanningRecipe> recipes = RecipeManager.createCheck(ModRecipes.TANNING.get());
     private int progress, stopped;
     private long lastTick;
-    private float angle, lastAngle; // client only
+    private final Spin propeller = new Spin(14);
 
     /** For buckets, pumps and pipes; closed while sealed. */
     public final FluidTank tank = new FluidTank(BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
@@ -148,11 +148,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
         return this.items.extractItem(RESULT, this.items.getSlotLimit(RESULT), false);
     }
 
-    /** Puts in what fits and returns the rest. The handler may keep the stack it is given, so it gets a copy. */
-    ItemStack insert(ItemStack stack, boolean simulate) {
-        return this.items.insertItem(HIDES, this.items.insertItem(AGENT, stack.copy(), simulate), simulate);
-    }
-
     void dropContents(Level level, BlockPos pos) {
         for (int slot = 0; slot < SLOTS; slot++) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), this.items.getStackInSlot(slot));
@@ -226,19 +221,12 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
     }
 
     void clientTick() {
-        this.lastAngle = this.angle;
-        if (getBlockState().getValue(KineticPart.TURNING)) {
-            this.angle += DEGREES_PER_TICK;
-            if (this.angle >= 360) {
-                this.angle -= 360;
-                this.lastAngle -= 360;
-            }
-        }
+        this.propeller.tick(getBlockState().getValue(KineticPart.TURNING));
     }
 
     /** Of the propeller, in degrees, for the renderer. */
     public float angle(float partialTick) {
-        return Mth.lerp(partialTick, this.lastAngle, this.angle);
+        return this.propeller.angle(partialTick);
     }
 
     @Override

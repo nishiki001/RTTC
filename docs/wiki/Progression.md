@@ -46,5 +46,7 @@ stage is water and wind.
 6. **Tin.** Pale blue ore between y = -16 and 96, most of it around 40, a bit rarer than copper. It needs a stone pickaxe and smelts in a furnace.
    It only appears in newly explored parts of a world.
 7. **[Crucible](Crucible.md).** 6 iron plates and 24 Adobe Bricks blocks. With two bellows on a windmill, each with an Air Hatch, it melts 3 copper and 1 tin into 3 **bronze**.
+8. **[Steam](Steam.md).** A boiler and a steam engine from 12 bronze plates, on bronze shafts. The first machine for it is the trip hammer, which makes
+   2 plates from 3 ingots.
 
-[Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. **Steam** comes next, made with bronze. It isn't in the mod yet.
+[Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

@@ -16,6 +16,9 @@ public final class ModTags {
     /** What the bloomery and crucible burn (charcoal). */
     public static final TagKey<Item> HEARTH_FUEL = TagKey.create(Registries.ITEM, RTTC.id("hearth_fuel"));
 
+    /** What a boiler burns (coal, charcoal, blocks of coal). */
+    public static final TagKey<Item> BOILER_FUEL = TagKey.create(Registries.ITEM, RTTC.id("boiler_fuel"));
+
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
 

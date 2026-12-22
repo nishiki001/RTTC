@@ -66,7 +66,7 @@ Use the Adobe Bricks **block** here. This is one block of the tower. You need 28
 
 ## Shafts and machines
 
-Any planks work. For iron parts, use iron ingots instead of planks and iron shafts instead of wooden ones.
+Any planks work. For iron or bronze parts, use those ingots instead of planks and shafts of the same metal.
 
 | Make | From |
 |---|---|
@@ -103,6 +103,32 @@ What the millstone grinds is listed under [Water Power](Water-Power.md#millstone
 | Wooden Siding | Wooden Shaft | Wooden Siding |
 
 The [vat](Leather.md) makes leather from rotten flesh.
+
+**Boiler**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Plate | Bronze Plate |
+| Bronze Plate | Bucket | Bronze Plate |
+| Bronze Plate | Furnace | Bronze Plate |
+
+**Steam Engine**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Plate | Bronze Plate |
+| Bronze Plate | Piston | Bronze Plate |
+| Iron Plate | Bronze Shaft | Iron Plate |
+
+**Trip Hammer**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Shaft | Bronze Plate |
+| Bronze Plate | Iron Hammer | Bronze Plate |
+| Iron Plate | Iron Plate | Iron Plate |
+
+What these three do is on the page [Steam](Steam.md).
 
 **Iron Hammer**
 

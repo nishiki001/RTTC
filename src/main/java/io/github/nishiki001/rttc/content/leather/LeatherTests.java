@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.leather;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
+import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -52,8 +53,8 @@ public final class LeatherTests {
 
     private static void fill(AgitatedVatBlockEntity vat, int buckets, int agent, int flesh) {
         vat.tank.fill(new FluidStack(Fluids.WATER, buckets * 1000), IFluidHandler.FluidAction.EXECUTE);
-        vat.insert(new ItemStack(ModItems.TANNING_AGENT.get(), agent), false);
-        vat.insert(new ItemStack(Items.ROTTEN_FLESH, flesh), false);
+        MachineFilling.insert(vat.items, new ItemStack(ModItems.TANNING_AGENT.get(), agent), false);
+        MachineFilling.insert(vat.items, new ItemStack(Items.ROTTEN_FLESH, flesh), false);
     }
 
     /** Skips most of the ten minutes. */

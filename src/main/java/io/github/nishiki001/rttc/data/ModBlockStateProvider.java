@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -57,6 +59,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         millstone();
         bellows();
         agitatedVat();
+        boiler();
+        steamEngine();
+        tripHammer();
     }
 
     /** Which of the textures each age shows. */
@@ -265,6 +270,72 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation side = modLoc("block/millstone_side" + suffix);
         return models().cube(name, side, modLoc("block/millstone_top" + suffix), modLoc("block/millstone_front"), side, side, side)
                 .texture("particle", mcLoc("block/stone"));
+    }
+
+    private void boiler() {
+        ResourceLocation casing = modLoc("block/bronze_casing"), top = modLoc("block/boiler_top");
+        ModelFile off = models().orientable("boiler", casing, modLoc("block/boiler_front"), top), on = models().orientable("boiler_on", casing, modLoc("block/boiler_front_on"), top);
+        horizontalBlock(ModBlocks.BOILER.get(), state -> state.getValue(BoilerBlock.LIT) ? on : off);
+    }
+
+    /** The shaft comes out at the north. The renderer draws the flywheel. */
+    private void steamEngine() {
+        ModelFile still = steamEngine("steam_engine", "bronze_shaft"), turning = steamEngine("steam_engine_turning", "bronze_shaft_turning");
+        horizontalBlock(ModBlocks.STEAM_ENGINE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+        flywheel(models().withExistingParent("steam_engine_flywheel", mcLoc("block/block")).texture("particle", modLoc("block/flywheel")));
+        flywheel(steamEngine("steam_engine_item", "bronze_shaft"));
+    }
+
+    private BlockModelBuilder steamEngine(String name, String shaft) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#casing").texture("casing", modLoc("block/bronze_casing"))
+                .texture("shaft", modLoc("block/" + shaft)).texture("shaft_end", modLoc("block/bronze_shaft_end"));
+        box(model, "#casing", 2, 0, 1, 14, 2, 16);
+        box(model, "#casing", 3, 3, 7, 13, 13, 16);
+        box(model, "#casing", 4, 2, 8, 12, 3, 15);
+        return model.element().from(5, 5, 0).to(11, 11, 7).allFaces((face, builder) -> {
+            switch (face.getAxis()) {
+                case Z -> builder.uvs(5, 5, 11, 11).texture("#shaft_end");
+                case Y -> builder.uvs(5, 0, 11, 7).texture("#shaft");
+                case X -> builder.uvs(5, 0, 11, 7).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).texture("#shaft");
+            }
+        }).end();
+    }
+
+    /** Nearly round: three boxes in each other. */
+    private static void flywheel(BlockModelBuilder model) {
+        model.texture("wheel", RTTC.id("block/flywheel"));
+        box(model, "#wheel", 4, 1, 3, 12, 15, 5);
+        box(model, "#wheel", 1, 4, 3.1F, 15, 12, 4.9F);
+        box(model, "#wheel", 2.5F, 2.5F, 3.2F, 13.5F, 13.5F, 4.8F);
+    }
+
+    /** The renderer draws the head, which hits the anvil. */
+    private void tripHammer() {
+        BlockModelBuilder frame = hammerFrame("trip_hammer");
+        horizontalBlock(ModBlocks.TRIP_HAMMER.get(), state -> frame);
+        hammerHead(models().withExistingParent("trip_hammer_head", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")), 0);
+        hammerHead(hammerFrame("trip_hammer_item"), 3);
+    }
+
+    private BlockModelBuilder hammerFrame(String name) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#casing").texture("casing", modLoc("block/bronze_casing"))
+                .texture("anvil", mcLoc("block/anvil"));
+        box(model, "#casing", 0, 0, 0, 16, 3, 16);
+        box(model, "#anvil", 4, 3, 4, 12, 6, 12);
+        box(model, "#casing", 0, 3, 3, 3, 12, 13);
+        box(model, "#casing", 13, 3, 3, 16, 12, 13);
+        box(model, "#casing", 0, 12, 0, 16, 16, 16);
+        return model;
+    }
+
+    private static void hammerHead(BlockModelBuilder model, int lift) {
+        model.texture("iron", ResourceLocation.withDefaultNamespace("block/iron_block"));
+        box(model, "#iron", 4.5F, 6 + lift, 4.5F, 11.5F, 9 + lift, 11.5F);
+        box(model, "#iron", 7, 9 + lift, 7, 9, 12 + lift, 9);
+    }
+
+    private static void box(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> builder.texture(texture)).end();
     }
 
     /** The renderer draws the propeller and what is in it. */

@@ -1,0 +1,202 @@
+package io.github.nishiki001.rttc.content.steam;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.KineticStatus;
+import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class SteamTests {
+    private static final String EMPTY = "empty";
+    private static final BlockPos BOILER = new BlockPos(1, 2, 2), ENGINE = BOILER.east(), SHAFT = ENGINE.east(), HAMMER = SHAFT.east();
+
+    private SteamTests() {}
+
+    private static BoilerBlockEntity boiler(GameTestHelper h, int steam, int water, int coal) {
+        h.setBlock(BOILER, ModBlocks.BOILER.get());
+        BoilerBlockEntity boiler = h.getBlockEntity(BOILER);
+        boiler.tank.fill(new FluidStack(Fluids.WATER, water), IFluidHandler.FluidAction.EXECUTE);
+        boiler.fuel.insertItem(0, new ItemStack(Items.COAL, coal), false);
+        set(h, boiler, "steam", steam);
+        return boiler;
+    }
+
+    private static void set(GameTestHelper h, BlockEntity machine, String key, int value) {
+        CompoundTag tag = machine.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt(key, value);
+        machine.loadWithComponents(tag, h.getLevel().registryAccess());
+    }
+
+    private static int get(GameTestHelper h, BlockEntity machine, String key) {
+        return machine.saveWithoutMetadata(h.getLevel().registryAccess()).getInt(key);
+    }
+
+    private static void engine(GameTestHelper h) {
+        h.setBlock(ENGINE, ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        h.setBlock(SHAFT, ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+    }
+
+    /** Its output goes south. */
+    private static TripHammerBlockEntity hammer(GameTestHelper h, int ingots) {
+        h.setBlock(HAMMER, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        TripHammerBlockEntity hammer = h.getBlockEntity(HAMMER);
+        hammer.insert(new ItemStack(Items.IRON_INGOT, ingots));
+        return hammer;
+    }
+
+    private static String status(GameTestHelper h, BlockPos pos) {
+        return ((TranslatableContents) KineticStatus.describe(h.getLevel(), h.absolutePos(pos)).getContents()).getKey();
+    }
+
+    private static void turning(GameTestHelper h, boolean turning) {
+        h.assertBlockProperty(SHAFT, KineticPart.TURNING, turning);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void boilerBurnsUntilFull(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.FULL - 500, 1000, 2);
+        h.runAfterDelay(20, () -> {
+            h.assertBlockProperty(BOILER, BoilerBlock.LIT, true);
+            h.assertTrue(boiler.fuel.getStackInSlot(0).getCount() == 1, "should burn one coal at a time");
+            set(h, boiler, "steam", BoilerBlockEntity.FULL - 70);
+        });
+        h.runAfterDelay(65, () -> {
+            h.assertBlockProperty(BOILER, BoilerBlock.LIT, false);
+            int left = get(h, boiler, "burning"), water = boiler.tank.getFluidAmount();
+            h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.FULL && water < 1000, "should be full of steam, and have used water");
+            h.runAfterDelay(30, () -> {
+                h.assertTrue(get(h, boiler, "burning") == left && boiler.tank.getFluidAmount() == water, "a full boiler should cost nothing");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void boilerNeedsWaterAndCoal(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, 0, 0, 1);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.runAfterDelay(10, () -> {
+            h.assertBlockProperty(BOILER, BoilerBlock.LIT, false);
+            h.assertTrue(boiler.fuel.getStackInSlot(0).getCount() == 1, "should not burn coal without water");
+            h.assertTrue(boiler.fuel.insertItem(0, new ItemStack(Items.OAK_PLANKS), true).getCount() == 1, "planks are no boiler fuel");
+            h.assertTrue(boiler.fuel.extractItem(0, 1, true).isEmpty(), "hoppers must not take the coal out");
+            ItemStack bucket = new ItemStack(Items.WATER_BUCKET);
+            player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
+            BlockPos pos = h.absolutePos(BOILER);
+            h.getLevel().getBlockState(pos).useItemOn(bucket, h.getLevel(), player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+            h.assertTrue(player.getMainHandItem().is(Items.BUCKET) && boiler.tank.getFluidAmount() == 1000, "should take the water");
+        });
+        h.runAfterDelay(20, () -> {
+            h.assertBlockProperty(BOILER, BoilerBlock.LIT, true);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void steamHammersPlates(GameTestHelper h) {
+        boiler(h, BoilerBlockEntity.FULL, 1000, 1);
+        engine(h);
+        TripHammerBlockEntity hammer = hammer(h, 5);
+        h.setBlock(HAMMER.south(), Blocks.CHEST);
+        h.runAfterDelay(120, () -> {
+            turning(h, true);
+            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(HAMMER.south()).countItem(ModItems.IRON_PLATE.get()) == 2,
+                    "3 ingots should make 2 plates");
+            h.assertTrue(hammer.getItem(ProcessorBlockEntity.INPUT).getCount() == 2, "2 ingots are not enough for another");
+            h.succeed();
+        });
+    }
+
+    /** Starts at half pressure, runs down to nothing, and then waits for half pressure again. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void engineRunsOutOfSteam(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.READY - 1, 0, 0);
+        engine(h);
+        hammer(h, 0);
+        h.runAfterDelay(15, () -> {
+            turning(h, false);
+            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam_engine.no_steam"), "should say that there is no steam, got " + status(h, ENGINE));
+            set(h, boiler, "steam", BoilerBlockEntity.READY);
+        });
+        h.runAfterDelay(30, () -> {
+            turning(h, true);
+            h.assertTrue(get(h, boiler, "steam") < BoilerBlockEntity.READY, "should use steam");
+            set(h, boiler, "steam", 5);
+        });
+        h.runAfterDelay(50, () -> {
+            turning(h, false);
+            h.assertTrue(get(h, boiler, "steam") == 0, "should use all of it");
+            h.setBlock(BOILER, Blocks.STONE);
+        });
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(status(h, ENGINE).equals("message.rttc.steam_engine.no_boiler"), "should miss the boiler, got " + status(h, ENGINE));
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void idleEngineUsesNoSteam(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.FULL, 0, 0);
+        engine(h);
+        h.runAfterDelay(40, () -> {
+            turning(h, true);
+            h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.FULL, "nothing needs its power");
+            var network = KineticNetworks.at(h.getLevel(), h.absolutePos(SHAFT));
+            h.assertTrue(network.supply() == SteamEngineBlockEntity.POWER && network.speed() == SteamEngineBlockEntity.SPEED, "wrong power or speed");
+            h.succeed();
+        });
+    }
+
+    /** With a water wheel the hammer does nothing, and asks for nothing. */
+    @GameTest(template = EMPTY)
+    public static void hammerNeedsSteam(GameTestHelper h) {
+        BlockPos wheel = ENGINE.above(), spring = wheel.offset(0, 2, 1);
+        h.setBlock(wheel, ModBlocks.WATER_WHEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X));
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            h.setBlock(spring.relative(side), Blocks.STONE);
+        }
+        h.setBlock(spring, Blocks.WATER);
+        Block shaft = ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get();
+        h.setBlock(wheel.east(), shaft.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        BlockPos at = wheel.east(2);
+        h.setBlock(at, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        TripHammerBlockEntity hammer = h.getBlockEntity(at);
+        hammer.insert(new ItemStack(Items.IRON_INGOT, 3));
+        h.runAfterDelay(90, () -> {
+            h.assertBlockProperty(wheel.east(), KineticPart.TURNING, true);
+            h.assertTrue(hammer.demand() == 0 && get(h, hammer, "progress") == 0, "should do nothing");
+            h.assertTrue(status(h, at).equals("message.rttc.kinetic.too_slow"), "should say why, got " + status(h, at));
+            h.succeed();
+        });
+    }
+}

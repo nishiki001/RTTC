@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.leather;
 
 import io.github.nishiki001.rttc.kinetic.KineticBlock;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +33,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jetbrains.annotations.Nullable;
 
 /** A wooden tub with a propeller at the bottom. Open, things go in and out; with its lid on, it works for as long as it turns. */
@@ -92,23 +92,7 @@ public class AgitatedVatBlock extends KineticBlock implements EntityBlock {
         if (!(level.getBlockEntity(pos) instanceof AgitatedVatBlockEntity vat)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (FluidUtil.getFluidHandler(stack.copyWithCount(1)).isPresent()) {
-            if (!level.isClientSide) {
-                FluidUtil.interactWithFluidHandler(player, hand, vat.tank);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide); // even when full, or the water would be poured over it
-        }
-        ItemStack rest = vat.insert(stack, true);
-        if (rest.getCount() == stack.getCount()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        if (!level.isClientSide) {
-            rest = vat.insert(stack, false);
-            if (!player.hasInfiniteMaterials()) {
-                player.setItemInHand(hand, rest);
-            }
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return MachineFilling.use(stack, level, player, hand, vat.tank, vat.items);
     }
 
     /** Sneaking puts the lid on or takes it off; otherwise takes out what is done, or tells how it is going. */
@@ -136,7 +120,7 @@ public class AgitatedVatBlock extends KineticBlock implements EntityBlock {
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide && !state.getValue(SEALED) && entity instanceof ItemEntity item && item.isAlive()
                 && level.getBlockEntity(pos) instanceof AgitatedVatBlockEntity vat) {
-            ItemStack rest = vat.insert(item.getItem(), false);
+            ItemStack rest = MachineFilling.insert(vat.items, item.getItem(), false);
             if (rest.isEmpty()) {
                 item.discard();
             } else if (rest.getCount() != item.getItem().getCount()) {

@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
+import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -165,6 +166,25 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         new SingleItemRecipeBuilder(RecipeCategory.MISC, TanningRecipe::new, Ingredient.of(Items.ROTTEN_FLESH), Items.LEATHER, 1)
                 .unlockedBy("has_flesh", has(Items.ROTTEN_FLESH)).save(output, RTTC.id("tanning/leather"));
+        var bronzeShaft = ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BOILER.get())
+                .pattern("PPP").pattern("PBP").pattern("PFP")
+                .define('P', ModTags.BRONZE_PLATES).define('B', Items.BUCKET).define('F', Items.FURNACE)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_ENGINE.get())
+                .pattern("PPP").pattern("PTP").pattern("ISI")
+                .define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TRIP_HAMMER.get())
+                .pattern("PSP").pattern("PHP").pattern("III")
+                .define('P', ModTags.BRONZE_PLATES).define('H', ModTags.HAMMERS).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
+                .save(output);
+        hammering(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
+        hammering(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
+        hammering(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
         plate(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         plate(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         plate(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -208,6 +228,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(ModTags.HAMMERS).requires(Ingredient.of(ingots), 2)
                 .unlockedBy("has_hammer", has(ModTags.HAMMERS))
                 .save(output);
+    }
+
+    /** 2 plates from {@link HammeringRecipe#INPUTS} ingots. */
+    private static void hammering(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, HammeringRecipe::new, Ingredient.of(ingots), plate, 2)
+                .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("hammering/" + getItemName(plate)));
     }
 
     /** Four plates around the next smaller chest. */

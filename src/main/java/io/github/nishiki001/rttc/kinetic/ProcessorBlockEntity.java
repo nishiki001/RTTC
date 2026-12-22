@@ -38,39 +38,51 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     private static final int[] SLOTS = {INPUT, OUTPUT};
     private static final int EJECT_INTERVAL = 8; // like a hopper
 
-    private final int power, ticks;
+    private final int power, ticks, minSpeed;
     private final SoundEvent sound;
     private final RecipeManager.CachedCheck<SingleRecipeInput, R> recipes;
     private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
     private int progress;
     private int ejectIn;
     private long lastTick;
+    private boolean tooSlow;
     /** The result of the item being worked on; empty if there is no recipe, null if it must be looked up. */
     @Nullable
     private ItemStack result;
+    private int needed = 1; // of the input, for that result
     @Nullable
     private RecipeManager foundIn;
     @Nullable
     private BlockCapabilityCache<IItemHandler, Direction> front;
 
-    /** power in Nm; ticks for one item at 1 rad/s. */
+    /** For machines that work at any speed. */
     protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, SoundEvent sound) {
+        this(type, pos, state, recipes, power, ticks, 1, sound);
+    }
+
+    /** power in Nm; ticks for one result at 1 rad/s; minSpeed in rad/s, below which it does nothing. */
+    protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, int minSpeed,
+            SoundEvent sound) {
         super(type, pos, state);
         this.recipes = RecipeManager.createCheck(recipes);
         this.power = power;
         this.ticks = ticks;
+        this.minSpeed = minSpeed;
         this.sound = sound;
     }
 
-    /** Always, because it always turns. */
+    /** Always, because it always turns; unless it is too slow to work at all. */
     @Override
     public int demand() {
-        return this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
+        return !this.tooSlow && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0; // loaded, but may not tick
     }
 
     @Nullable
     @Override
     public Component problem() {
+        if (this.tooSlow) {
+            return Component.translatable("message.rttc.kinetic.too_slow", this.minSpeed);
+        }
         return this.items.get(OUTPUT).isEmpty() || hasRoom() ? null : Component.translatable("message.rttc.kinetic.blocked");
     }
 
@@ -80,7 +92,12 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
             this.ejectIn = EJECT_INTERVAL;
             eject((ServerLevel) this.level);
         }
-        if (this.items.get(INPUT).isEmpty() || result().isEmpty() || !hasRoom()) {
+        if (this.minSpeed > 1) {
+            KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
+            int speed = network == null ? 0 : network.sourceSpeed();
+            this.tooSlow = speed > 0 && speed < this.minSpeed;
+        }
+        if (this.tooSlow || this.items.get(INPUT).isEmpty() || result().isEmpty() || this.items.get(INPUT).getCount() < this.needed || !hasRoom()) {
             return;
         }
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
@@ -97,7 +114,9 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
     private ItemStack result() {
         if (this.result == null || this.foundIn != this.level.getRecipeManager()) { // a reload makes a new one
             this.foundIn = this.level.getRecipeManager();
-            this.result = find(this.items.get(INPUT)).map(r -> r.value().getResultItem(this.level.registryAccess())).orElse(ItemStack.EMPTY);
+            Optional<RecipeHolder<R>> recipe = find(this.items.get(INPUT));
+            this.result = recipe.map(r -> r.value().getResultItem(this.level.registryAccess())).orElse(ItemStack.EMPTY);
+            this.needed = recipe.map(r -> r.value().inputCount()).orElse(1);
         }
         return this.result;
     }
@@ -121,7 +140,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, input.copyWithCount(1)), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
         level.playSound(null, this.worldPosition, this.sound, SoundSource.BLOCKS, 0.5F, 1.0F);
         this.progress = 0;
-        input.shrink(1);
+        input.shrink(this.needed);
         if (output.isEmpty()) {
             this.items.set(OUTPUT, made);
         } else {

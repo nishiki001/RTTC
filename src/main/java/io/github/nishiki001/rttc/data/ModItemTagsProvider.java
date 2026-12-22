@@ -30,6 +30,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.SWORDS).add(ModItems.FLINT_SWORD.get());
         tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
         tag(ModTags.HEARTH_FUEL).add(Items.CHARCOAL);
+        tag(ModTags.BOILER_FUEL).addTag(ItemTags.COALS).addTag(Tags.Items.STORAGE_BLOCKS_COAL);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
