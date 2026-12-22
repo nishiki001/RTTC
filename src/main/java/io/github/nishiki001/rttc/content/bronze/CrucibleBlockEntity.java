@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class CrucibleBlockEntity extends HearthBlockEntity {
     public static final int METAL_1 = 0, METAL_2 = 1, FUEL = 2, OUTPUT = 3, SLOTS = 4;
-    public static final int TICKS_PER_ALLOY = 200; // 10 s
+    public static final int TICKS_PER_ALLOY = 400; // 20 s
     /** The bellows must be this fast, in rad/s. */
     public static final int BELLOWS_SPEED = 2;
     /** In °C. */

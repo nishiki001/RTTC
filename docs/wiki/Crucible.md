@@ -38,8 +38,8 @@ From cold it takes about 25 seconds to get hot enough. Then you can see the molt
 
 ## Good to know
 
-- **3 copper + 1 tin = 3 bronze**, every 10 seconds. One ingot is lost: the crucible is a simple machine.
-- A charcoal burns for 15 seconds, hot or not. So get the windmill going before you light it, and fill in a lot of metal at once.
+- **3 copper + 1 tin = 3 bronze**, every 20 seconds. One ingot is lost: the crucible is a simple machine.
+- A charcoal burns for 30 seconds, hot or not. So get the windmill going before you light it, and fill in a lot of metal at once.
 - When the wind drops and the bellows stop, it stays hot for a while. If it gets too cold, the work waits and goes on later.
 - It goes out when it runs out of metal or charcoal, when there is no room for more bronze, or when a wall is broken. It then cools down slowly.
 - Hoppers work: one pointing into the mouth adds copper, tin and charcoal, and one under the Crucible block takes the bronze.

@@ -69,7 +69,7 @@ public final class CrucibleTests {
     }
 
     /** Starts cold, with the metals the other way around than in the recipe. */
-    @GameTest(template = EMPTY, timeoutTicks = 1100)
+    @GameTest(template = EMPTY, timeoutTicks = 1500)
     public static void crucibleMakesBronze(GameTestHelper h) {
         CrucibleBlockEntity be = build(h);
         fill(be, new ItemStack(ModItems.TIN_INGOT.get(), 2), new ItemStack(Items.COPPER_INGOT, 7), 4);
@@ -89,7 +89,7 @@ public final class CrucibleTests {
             h.assertBlockProperty(CONTROLLER, CrucibleBlock.HOT, true);
             h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).isEmpty(), "too fast");
         });
-        h.runAfterDelay(920, () -> {
+        h.runAfterDelay(1330, () -> {
             ItemStack made = be.getItem(CrucibleBlockEntity.OUTPUT);
             h.assertTrue(made.is(ModItems.BRONZE_INGOT.get()) && made.getCount() == 6, "should be 6 bronze, is " + made);
             h.assertTrue(be.getItem(CrucibleBlockEntity.METAL_1).isEmpty() && be.getItem(CrucibleBlockEntity.METAL_2).getCount() == 1, "1 copper should be left");
@@ -100,7 +100,7 @@ public final class CrucibleTests {
     }
 
     /** What happens when one of the bellows stops: it stays hot for a while, then the work waits and the fire burns on. */
-    @GameTest(template = EMPTY, timeoutTicks = 600)
+    @GameTest(template = EMPTY, timeoutTicks = 800)
     public static void crucibleWaitsWhenItIsTooCold(GameTestHelper h) {
         CrucibleBlockEntity be = build(h);
         fill(be, new ItemStack(Items.COPPER_INGOT, 3), new ItemStack(ModItems.TIN_INGOT.get()), 3);
@@ -118,7 +118,7 @@ public final class CrucibleTests {
             h.assertTrue(be.isLit() && be.getItem(CrucibleBlockEntity.OUTPUT).isEmpty(), "one of the bellows must not be enough");
             bellows[0] = 5; // as good as two; what was done is not lost
         });
-        h.runAfterDelay(520, () -> {
+        h.runAfterDelay(720, () -> {
             h.assertTrue(be.getItem(CrucibleBlockEntity.OUTPUT).getCount() == 3 && be.heat() <= CrucibleBlockEntity.MAX_HEAT, "should have finished, heat " + be.heat());
             h.succeed();
         });

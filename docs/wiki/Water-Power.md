@@ -63,7 +63,7 @@ They blow through an **Air Hatch** ([recipe](Recipes.md#shafts-and-machines)):
 2. Place the bellows against the grate: the nozzle points at the block you click.
 3. Connect a shaft to the back, a side or the bottom.
 
-While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 7.5 seconds. More bellows don't make
+While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 15 seconds. More bellows don't make
 it faster still. They only use power while there is a fire.
 
 A [crucible](Crucible.md) needs two of them, and at 2 rad/s, so on a windmill.

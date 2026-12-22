@@ -296,3 +296,5 @@
   - `MultiblockPattern` places can name a second block that is as good. The hatch is optional: a bloomery without bellows needs none.
   - It has a front, and only bellows at its grate work. 4 iron bars and a brick block, cheap because a crucible needs two.
 - 2026-12-22: The crucible gives 3 bronze for 4 ingots of metal (Anton), so that a later alloy furnace can be better. The bloomery still gives 1 for 1.
+- 2026-12-22: Bloomery and crucible work half as fast (Anton): 30 s an ingot, 20 s a batch of bronze, so that bellows are worth it. A charcoal also burns
+  twice as long (30 s), so nothing costs more fuel.
