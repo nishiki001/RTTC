@@ -26,6 +26,15 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache") // datagen cache files
 }
 
+// The wiki is also the manual in the game. Names of assets are in lower case.
+processResources {
+    from('docs/wiki') {
+        include '*.md'
+        into 'assets/rttc/manual'
+        rename { it.toLowerCase(Locale.ROOT) }
+    }
+}
+
 repositories {
     exclusiveContent {
         forRepository { maven { url = 'https://maven.blamejared.com' } }

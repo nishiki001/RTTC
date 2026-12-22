@@ -4,9 +4,11 @@ import io.github.nishiki001.rttc.network.BlockNetworks;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -86,6 +88,46 @@ final class Crater {
         return ways;
     }
 
+    /** Goes on where a saved one was. */
+    void load(CompoundTag tag) {
+        int[] strengths = tag.getIntArray("strength");
+        long[] places = tag.getLongArray("last");
+        if (strengths.length != RAYS || places.length != RAYS) {
+            return;
+        }
+        this.radius = tag.getInt("radius");
+        this.rim.clear();
+        for (int i = 0; i < RAYS; i++) {
+            this.strength[i] = Float.intBitsToFloat(strengths[i]);
+            this.last[i] = places[i];
+            if (this.strength[i] <= 0) {
+                this.rim.add(places[i]);
+            }
+        }
+    }
+
+    /** That is a few hundred kB, but only for the seconds that it takes. */
+    CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        int[] strengths = new int[RAYS];
+        for (int i = 0; i < RAYS; i++) {
+            strengths[i] = Float.floatToIntBits(this.strength[i]);
+        }
+        tag.putIntArray("strength", strengths);
+        tag.putLongArray("last", this.last);
+        tag.putInt("radius", this.radius);
+        return tag;
+    }
+
+    /** Whom it may hurt, according to whoever protects them. */
+    List<Entity> victims(List<Entity> near, double reach) {
+        List<Entity> victims = new ArrayList<>(near);
+        victims.removeIf(entity -> entity.ignoreExplosion(this.explosion));
+        this.explosion.clearToBlow();
+        EventHooks.onExplosionDetonate(this.level, this.explosion, victims, 2 * reach);
+        return victims;
+    }
+
     boolean isAllowed() {
         return this.allowed;
     }
@@ -101,8 +143,17 @@ final class Crater {
             }
             this.updates = this.rim.iterator();
         }
+        List<BlockPos> burning = new ArrayList<>();
         for (int i = 0; i < RIM_PER_TICK && this.updates.hasNext(); i++) {
-            settle(BlockPos.of(this.updates.nextLong()));
+            settle(BlockPos.of(this.updates.nextLong()), burning);
+        }
+        this.explosion.clearToBlow();
+        this.explosion.getToBlow().addAll(burning);
+        EventHooks.onExplosionDetonate(this.level, this.explosion, new ArrayList<>(), 0); // no fire in protected places either
+        for (BlockPos pos : this.explosion.getToBlow()) {
+            if (BaseFireBlock.canBePlacedAt(this.level, pos, Direction.UP)) {
+                this.level.setBlockAndUpdate(pos, BaseFireBlock.getState(this.level, pos));
+            }
         }
         return this.updates.hasNext();
     }
@@ -156,15 +207,20 @@ final class Crater {
     }
 
     /** What stands next to the hole notices it, and here and there it burns. */
-    private void settle(BlockPos pos) {
+    private void settle(BlockPos pos, List<BlockPos> burning) {
         if (BlockNetworks.loadedChunk(this.level, pos) == null) {
             return;
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (BlockNetworks.loadedChunk(this.level, pos.relative(side)) == null) {
+                return;
+            }
         }
         BlockState state = this.level.getBlockState(pos);
         this.level.updateNeighborsAt(pos, state.getBlock());
         state.updateNeighbourShapes(this.level, pos, Block.UPDATE_ALL);
-        if (state.isAir() && this.level.random.nextInt(FIRE) == 0 && BaseFireBlock.canBePlacedAt(this.level, pos, Direction.UP)) {
-            this.level.setBlockAndUpdate(pos, BaseFireBlock.getState(this.level, pos));
+        if (state.isAir() && this.level.random.nextInt(FIRE) == 0) {
+            burning.add(pos);
         }
     }
 }

@@ -421,3 +421,6 @@
 - 2026-12-23: The mining laser hits at once instead of shooting a slow projectile, stops at every block entity so that nobody shoots their own machines, and has no exploding mode (that is dynamite's job).
 - 2026-12-23: Filler: no screen and no inventory of its own, it works with the chests around it; it goes through its space once. Flatten leaves caves alone, or it would swallow stone without anybody seeing why. `Landmarks` finds the marked space for it and the quarry.
 - 2026-12-23: Solar panel: 200 W at noon, two thirds of a dynamo on two water wheels: for lamps or an outpost, not instead of steam.
+- 2026-12-23: The manual shows `docs/wiki` itself: the build copies the pages into the assets, `Manual` reads the bit of Markdown they use, and `ManualTests` checks every link and that recipe tables name real items. No Patchouli: it needs its own copy of every text.
+  The first manual is the reward of the root advancement (vanilla's own way).
+- 2026-12-23: A nuke that is saved halfway keeps all its rays, and asks the explosion events also for its fire and for whom it hurts.

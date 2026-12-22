@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
+import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -30,6 +31,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
@@ -170,6 +172,10 @@ public final class RTTCClient {
             return ClassicTextures.setOn(classic);
         };
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ClassicWorld.setActive(false));
+        ManualItem.open = ManualScreen::open;
+        modBus.addListener(RegisterKeyMappingsEvent.class, e -> e.register(ManualScreen.KEY));
+        NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
+        NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots
     }
 }

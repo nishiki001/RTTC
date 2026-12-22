@@ -4,7 +4,7 @@ All of these also light up when a **dispenser** fires them.
 
 ## Dynamite
 
-Right-click to throw it. It goes off after 3 seconds and makes a hole about 3 blocks wide, also in stone, where TNT is weak. **Everything it breaks drops**, so it is a quick way to mine a wall.
+Right-click to throw it. It goes off after 3 seconds and makes a hole about 5 blocks wide, also in stone, where TNT is weak. **Everything it breaks drops**, so it is a quick way to mine a wall.
 
 **Sticky Dynamite** stays where it hits something, for ceilings and cliffs.
 

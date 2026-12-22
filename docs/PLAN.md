@@ -1,10 +1,8 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. Anton tries out the night of 2026-12-23 (list below): pace of the steam stage, looks, sounds.
-2. Steam, second half (below).
-3. **M6 rails**: settle the design with Anton first.
-4. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
+1. Anton tries out what was built on 2026-12-23 (lists below): pace, looks, sounds, and which of it stays.
+2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
 ## Overnight 2026-12-23 (asked for by Anton; each step reviewed, tested, in the wiki and committed on its own)
@@ -88,6 +86,16 @@ M10, mischief and comfort:
 38. [x] **Filler** with landmarks: fill, clear, flatten.
 39. [x] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
 
+M11, factories (talked over with Gemini, `consult-nextbatch2`):
+40. [x] **Manual**: the wiki's own pages in the game, with search; H over an item looks it up. One with the first log.
+41. [ ] **Factory blocks**: steel beams, catwalk and railing, hazard stripes, corrugated iron and more, cheap and only for looks.
+42. [ ] **Gauge**: a dial that shows how full or fast the machine behind it is, with a redstone signal above a mark.
+43. [ ] **Radio**: wireless redstone on a frequency of three dyes.
+44. [ ] **Ore scanner** that says how much ore there is around, not where: to find a place for a quarry.
+45. [ ] **Steam cannon** for items, dynamite and players.
+46. [ ] **Hot air balloon**, small as a boat.
+    Not: linked chests (they would make trains pointless) and canned food (food stacks anyway).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -112,5 +120,6 @@ M10, mischief and comfort:
 - [x] M8 (29-31 above) What all that power is for
 - [x] M9 (32-35 above) Oil
 - [x] M10 (36-39 above) Mischief and comfort
+- [ ] M11 (40-46 above) Factories
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

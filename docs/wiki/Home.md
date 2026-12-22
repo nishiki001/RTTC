@@ -2,6 +2,8 @@
 
 RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old Minecraft and the Tekkit Classic days.
 
+You can read these pages in the game: you get a **manual** with your first log (or make one of Flint and 2 Leaves). Without it, press **H**. Over an item in your inventory, H looks that item up.
+
 - **[Progression](Progression.md)**: what to do, step by step. **Start here.**
 - **[Recipes](Recipes.md)**: every RTTC recipe, and which vanilla recipes changed
 - **[Charcoal Pit](Charcoal-Pit.md)**: lots of charcoal without a furnace

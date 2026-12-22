@@ -31,5 +31,10 @@
       "done"
     ]
   ],
+  "rewards": {
+    "loot": [
+      "rttc:rewards/manual"
+    ]
+  },
   "sends_telemetry_event": true
 }

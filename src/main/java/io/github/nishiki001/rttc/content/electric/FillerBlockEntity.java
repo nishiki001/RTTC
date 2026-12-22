@@ -25,6 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -210,6 +211,9 @@ public class FillerBlockEntity extends ElectricBlockEntity {
             return null;
         }
         BlockState state = item.getBlock().defaultBlockState();
+        if (state.hasProperty(LeavesBlock.PERSISTENT)) {
+            state = state.setValue(LeavesBlock.PERSISTENT, true); // as if a player had put them there
+        }
         return state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) ? state : null;
     }
 

@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.MiningLaserItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.mischief.DynamiteItem;
 import io.github.nishiki001.rttc.content.nuclear.FuelRodItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
@@ -137,6 +138,7 @@ public final class ModItems {
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
+    public static final DeferredItem<ManualItem> MANUAL = ModRegistries.ITEMS.registerItem("manual", ManualItem::new);
     public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));
     public static final DeferredItem<DynamiteItem> STICKY_DYNAMITE = ModRegistries.ITEMS.registerItem("sticky_dynamite", p -> new DynamiteItem(p, true));
     public static final List<DeferredItem<DynamiteItem>> DYNAMITES = List.of(DYNAMITE, STICKY_DYNAMITE);

@@ -241,11 +241,11 @@ public final class ModBlocks {
             () -> new WorkbenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<WorldAnchorBlock> WORLD_ANCHOR = ModRegistries.BLOCKS.register("world_anchor",
             () -> new WorldAnchorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).strength(20, 1200).pushReaction(PushReaction.BLOCK).lightLevel(s -> s.getValue(WorldAnchorBlock.LIT) ? 10 : 0)));
-    /** No explosion breaks these two. */
     public static final DeferredBlock<IndustrialTntBlock> INDUSTRIAL_TNT = ModRegistries.BLOCKS.register("industrial_tnt",
             () -> new IndustrialTntBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TNT).mapColor(MapColor.COLOR_YELLOW)));
     public static final DeferredBlock<NukeBlock> NUKE = ModRegistries.BLOCKS.register("nuke",
             () -> new NukeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)));
+    /** No explosion breaks these two. */
     public static final DeferredBlock<Block> REINFORCED_STONE = ModRegistries.BLOCKS.register("reinforced_stone",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(10, 1200)));
     public static final DeferredBlock<TransparentBlock> REINFORCED_GLASS = ModRegistries.BLOCKS.register("reinforced_glass",

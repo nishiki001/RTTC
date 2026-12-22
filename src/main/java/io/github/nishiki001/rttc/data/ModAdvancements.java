@@ -14,6 +14,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
@@ -130,6 +131,9 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
             Advancement.Builder builder = Advancement.Builder.advancement().addCriterion("done", entry.criterion)
                     .display(entry.icon, Component.translatable(entry.key("title")), Component.translatable(entry.key("description")),
                             root ? RTTC.id("textures/block/adobe_bricks.png") : null, entry.type, !root, !root, false);
+            if (root) {
+                builder.rewards(AdvancementRewards.Builder.loot(ModRewards.MANUAL));
+            }
             made.put(entry.name, (root ? builder : builder.parent(made.get(entry.parent))).save(saver, RTTC.id(entry.name), files));
         }
     }

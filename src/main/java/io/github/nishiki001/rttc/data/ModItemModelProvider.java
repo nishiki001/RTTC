@@ -72,6 +72,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());
+        basicItem(ModItems.MANUAL.get());
         ModItems.DYNAMITES.forEach(item -> basicItem(item.get()));
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
         ModItems.REINFORCED.forEach(item -> simpleBlockItem(item.get().getBlock()));

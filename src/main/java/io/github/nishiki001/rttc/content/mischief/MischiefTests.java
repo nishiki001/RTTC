@@ -10,15 +10,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -142,6 +148,60 @@ public final class MischiefTests {
             List.of(inside, outside, field).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
             BlockPos.betweenClosed(middle.offset(-16, -16, -16), middle.offset(16, 16, 16)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
             h.assertTrue(kept && gone, "field kept its block: " + kept + ", the other one went: " + gone);
+            h.succeed();
+        });
+    }
+
+    /** Even when the world is closed in the middle of it. */
+    @GameTest(template = EMPTY, batch = "nuke", timeoutTicks = 200)
+    public static void nukeGoesOnAfterReload(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos middle = h.absolutePos(new BlockPos(3, 0, 3)).atY(HIGH);
+        BlockPos near = middle.east(20), far = middle.above(34), beyond = middle.above(50) /* sideways it ends where the loaded chunks do */;
+        List.of(near, far, beyond).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
+        var golem = EntityType.IRON_GOLEM.create(level);
+        golem.setNoGravity(true);
+        golem.setNoAi(true);
+        golem.moveTo(Vec3.atCenterOf(middle.below(52)));
+        level.addFreshEntity(golem);
+        NukeBlast first = ModEntities.NUKE_BLAST.get().create(level);
+        first.setPos(Vec3.atCenterOf(middle));
+        for (int i = 0; i < 25; i++) {
+            first.tick();
+        }
+        float health = golem.getHealth();
+        boolean halfway = level.getBlockState(near).isAir() && !level.getBlockState(far).isAir();
+        NukeBlast second = ModEntities.NUKE_BLAST.get().create(level);
+        second.load(first.saveWithoutId(new CompoundTag()));
+        for (int i = 0; i < 80; i++) {
+            second.tick();
+        }
+        boolean finished = level.getBlockState(far).isAir() && !level.getBlockState(beyond).isAir(), done = second.saveWithoutId(new CompoundTag()).getBoolean("done");
+        float after = golem.getHealth();
+        golem.discard();
+        List.of(near, far, beyond).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+        h.assertTrue(halfway, "should have done half of it");
+        h.assertTrue(finished && done, "should do the rest and end");
+        h.assertTrue(health < golem.getMaxHealth() && health == after, "should hurt once: " + health + ", " + after);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, batch = "dispensers", timeoutTicks = 60)
+    public static void dispensersLightThem(GameTestHelper h) {
+        BlockPos one = new BlockPos(2, 1, 2), two = new BlockPos(5, 1, 2);
+        for (BlockPos pos : List.of(one, two)) {
+            h.setBlock(pos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.SOUTH));
+        }
+        h.<DispenserBlockEntity>getBlockEntity(one).setItem(0, ModItems.STICKY_DYNAMITE.toStack());
+        h.<DispenserBlockEntity>getBlockEntity(two).setItem(0, new ItemStack(ModBlocks.NUKE.get()));
+        BlockPos.betweenClosed(1, 1, 5, 6, 3, 5).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        h.setBlock(one.above(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(two.above(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(10, () -> {
+            var lit = h.getLevel().getEntitiesOfClass(PrimedTnt.class, h.getBounds().inflate(4)); // one may have rolled off
+            lit.forEach(Entity::discard);
+            h.assertTrue(lit.size() == 2 && lit.stream().anyMatch(e -> e instanceof Dynamite) && lit.stream().anyMatch(e -> e instanceof PrimedCharge), "should light both, but " + lit);
+            h.assertTrue(h.<DispenserBlockEntity>getBlockEntity(one).isEmpty(), "should use it up");
             h.succeed();
         });
     }

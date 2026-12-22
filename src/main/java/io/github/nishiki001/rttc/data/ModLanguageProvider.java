@@ -303,6 +303,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.mining_laser.tunnel", "Tunnel: 3×3, 4 blocks deep");
         add("item.rttc.mining_laser.empty", "Not enough energy");
         add("jei.rttc.mining_laser", "Right-click to shoot up to 32 blocks far. Sneak and right-click for another mode: Mining (2 kJ), Precise (0.5 kJ), Smelting (3 kJ) and Tunnel (8 kJ). It stops at chests and machines. Charge it in an accumulator or with a battery.");
+        add("item.rttc.manual", "RTTC Manual");
+        add("key.categories.rttc", "RTTC");
+        add("key.rttc.manual", "Open the manual, or look up an item");
+        add("gui.rttc.manual.search", "Search...");
+        add("gui.rttc.manual.back", "< Back");
+        add("gui.rttc.manual.found", "Everything about \"%s\"");
+        add("jei.rttc.manual", "Everything about RTTC. You get one with your first log. Without it, press H; over an item in your inventory that looks it up.");
         add("item.rttc.dynamite", "Dynamite");
         add("item.rttc.sticky_dynamite", "Sticky Dynamite");
         add("entity.rttc.dynamite", "Dynamite");
@@ -310,7 +317,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("entity.rttc.primed_charge", "Lit Explosive");
         add("entity.rttc.nuke_blast", "Nuclear Blast");
-        add("jei.rttc.dynamite", "Throw it: it goes off after 3 seconds and makes a hole about 3 blocks wide, also in stone. Everything it breaks drops.");
+        add("jei.rttc.dynamite", "Throw it: it goes off after 3 seconds and makes a hole about 5 blocks wide, also in stone. Everything it breaks drops.");
         add("jei.rttc.sticky_dynamite", "Dynamite that stays where it hits something.");
         add("jei.rttc.industrial_tnt", "Makes a hole about 9 blocks wide, also in stone, where TNT is weak. Everything it breaks drops.");
         add("jei.rttc.nuke", "20 seconds after it was lit, everything within about 26 blocks of stone is gone, and nothing drops. Obsidian, reinforced stone and force fields hold. Changed your mind? Right-click it with shears.");

@@ -10,15 +10,18 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TraceableEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-/** Works on its {@link Crater} on the server, and draws the cloud on the client. If the world is closed in between, it starts again from the middle. */
-public class NukeBlast extends Entity {
+/** Works on its {@link Crater} on the server, and draws the cloud on the client. If the world is closed in between, it goes on later. */
+public class NukeBlast extends Entity implements TraceableEntity {
     /** Through stone it gets about 26 blocks far, through the air 45. */
     private static final float STRENGTH = 45;
     private static final double REACH = 64;
@@ -29,6 +32,8 @@ public class NukeBlast extends Entity {
 
     @Nullable
     private Crater crater;
+    @Nullable
+    private CompoundTag saved; // the crater, until it can go on
     @Nullable
     private LivingEntity owner;
     private boolean done;
@@ -42,6 +47,17 @@ public class NukeBlast extends Entity {
         this.owner = owner;
     }
 
+    @Nullable
+    @Override
+    public Entity getOwner() {
+        return this.owner;
+    }
+
+    @Override
+    public boolean ignoreExplosion(Explosion explosion) {
+        return true;
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -52,7 +68,10 @@ public class NukeBlast extends Entity {
         if (!this.done) {
             if (this.crater == null) {
                 this.crater = new Crater(level, this, position(), STRENGTH);
-                if (this.crater.isAllowed()) {
+                if (this.saved != null) {
+                    this.crater.load(this.saved);
+                    this.saved = null;
+                } else if (this.crater.isAllowed()) {
                     hit(level);
                 }
             }
@@ -68,7 +87,7 @@ public class NukeBlast extends Entity {
         level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 16, 0.5F);
         level.playSound(null, blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 16, 0.5F);
         DamageSource source = damageSources().explosion(this, this.owner);
-        for (Entity entity : level.getEntities(this, getBoundingBox().inflate(REACH), e -> !(e instanceof NukeBlast))) {
+        for (Entity entity : this.crater.victims(level.getEntities(this, getBoundingBox().inflate(REACH), EntitySelector.NO_SPECTATORS), REACH)) {
             double distance = entity.position().distanceTo(position()) / REACH;
             if (distance >= 1) {
                 continue;
@@ -76,6 +95,9 @@ public class NukeBlast extends Entity {
             double force = (1 - distance) * (1 - distance) * Explosion.getSeenPercent(position(), entity);
             if (force > 0) {
                 entity.hurt(source, (float) (DAMAGE * force));
+                if (entity instanceof Player player && player.getAbilities().flying) {
+                    continue;
+                }
                 entity.push(entity.position().add(0, 1, 0).subtract(position()).normalize().scale(4 * force));
                 entity.hurtMarked = true;
             }
@@ -119,10 +141,16 @@ public class NukeBlast extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.done = tag.getBoolean("done");
+        this.saved = tag.contains("crater") ? tag.getCompound("crater") : null;
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putBoolean("done", this.done);
+        if (this.crater != null && !this.done) {
+            tag.put("crater", this.crater.save());
+        } else if (this.saved != null) {
+            tag.put("crater", this.saved);
+        }
     }
 }

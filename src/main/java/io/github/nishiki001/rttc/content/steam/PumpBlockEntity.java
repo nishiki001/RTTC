@@ -42,7 +42,9 @@ import org.jetbrains.annotations.Nullable;
 public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 200;
     private static final int INTERVAL = 10;
-    /** How long it waits after somebody, like spawn protection, has forbidden it to take a block. */
+    /** So many blocks that somebody, like spawn protection, doesn't let it take it skips in one go. */
+    private static final int MOST_REFUSED = 16;
+    /** How long it waits when it may take none at all. */
     private static final int REST = 200;
     /** In mB each time, at 1 rad/s. It waits until there is room for that much. */
     public static final int STROKE = 500;
@@ -57,6 +59,7 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     private int hose; // blocks of air below it; also on the client
     private boolean liquid, room;
     private long lastTick, forbiddenUntil;
+    private boolean allowed = true; // to take any of the sources it has listed
     private Fluid listed = Fluids.EMPTY; // what the sources are
 
     public PumpBlockEntity(BlockPos pos, BlockState state) {
@@ -93,6 +96,7 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         if (below != this.listed) { // or nothing is left
             this.listed = below;
             this.sources.clear();
+            this.allowed = true;
         }
         if (below != Fluids.EMPTY && !this.drawn.is(below)) {
             this.drawn = FluidStack.EMPTY; // the rest of something else would block it for ever
@@ -149,8 +153,15 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     /** Whether it got one more block of it. */
     private boolean take(ServerLevel level, BlockPos end, Fluid fluid) {
         if (this.sources.isEmpty()) {
+            if (!this.allowed) { // nothing in the whole list was
+                this.allowed = true;
+                this.forbiddenUntil = this.lastTick + REST;
+                return false;
+            }
             findSources(level, end, fluid);
+            this.allowed = false;
         }
+        int refused = 0;
         while (!this.sources.isEmpty()) {
             BlockPos pos = BlockPos.of(this.sources.removeLong(this.sources.size() - 1));
             LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
@@ -158,10 +169,12 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
                 continue;
             }
             if (Digging.drain(level, pos, chunk.getBlockState(pos))) {
+                this.allowed = true;
                 return true;
             }
-            this.sources.clear();
-            this.forbiddenUntil = this.lastTick + REST;
+            if (++refused >= MOST_REFUSED) {
+                return false;
+            }
         }
         return false;
     }

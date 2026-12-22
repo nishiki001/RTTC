@@ -234,3 +234,12 @@ draw("""
 .kddkk.kkk......
 .kdk............
 ..k.............""").save(OUT / "item/mining_laser.png", optimize=True)
+
+# the manual: vanilla's book in green with a gear on it
+im = Image.open(art.open("assets/minecraft/textures/item/book.png")).convert("RGBA")
+for x in range(16):
+    for y in range(16):
+        r, g, b, a = im.getpixel((x, y))
+        if a and r > 1.5 * b:
+            im.putpixel((x, y), (round(r * 0.35), round(r * 0.75), round(r * 0.4), a))
+im.save(OUT / "item/manual.png", optimize=True)

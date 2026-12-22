@@ -1,6 +1,8 @@
 # Recipes
 
-An empty box means an empty slot. In the game, recipes also appear in the recipe book once you pick up an ingredient.
+An empty box means an empty slot. Where it says Oak Planks or White Wool, any planks or wool will do. In the game, recipes also appear in the recipe book once you pick up an ingredient.
+
+**RTTC Manual**: Flint and 2 Leaves.
 
 ## Flint tools
 
@@ -87,7 +89,7 @@ Any planks work. For iron or bronze parts, use those ingots instead of planks an
 | | | |
 |---|---|---|
 | Iron Plate | Crafting Table | Iron Plate |
-| Redstone | Iron Gearbox | Redstone |
+| Redstone Dust | Iron Gearbox | Redstone Dust |
 | Iron Plate | Chest | Iron Plate |
 
 **Saw**
@@ -96,7 +98,7 @@ Any planks work. For iron or bronze parts, use those ingots instead of planks an
 |---|---|---|
 | | Iron Ingot | |
 | Iron Ingot | Iron Ingot | Iron Ingot |
-| Planks | Wooden Shaft | Planks |
+| Oak Planks | Wooden Shaft | Oak Planks |
 
 The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, a block of bamboo into 3, and a wooden slab into 2 **Wooden Siding**.
 
@@ -250,9 +252,9 @@ The hammer makes 1 **Plate** from 2 ingots of iron, copper or bronze, anywhere i
 
 | | | |
 |---|---|---|
-| Planks | Planks | Planks |
+| Oak Planks | Oak Planks | Oak Planks |
 | Leather | Leather | Leather |
-| Planks | Wooden Shaft | Planks |
+| Oak Planks | Wooden Shaft | Oak Planks |
 
 ## Crucible
 
@@ -307,9 +309,9 @@ Everything else is normal Minecraft, including log → charcoal in a furnace.
 
 | | | |
 |---|---|---|
-| Planks | Planks | Planks |
-| Planks | Creosote Bucket | Planks |
-| Planks | Planks | Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+| Oak Planks | Creosote Bucket | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
 
 You get the bucket back. Stairs and slabs are made like other wooden ones.
 
@@ -365,7 +367,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | | |
 |---|---|---|
 | Steel Plate | Steel Plate | Steel Plate |
-| Steel Plate | Drill | Steam Locomotive |
+| Steel Plate | Steam Drill | Steam Locomotive |
 | Steel Plate | Steel Plate | Steel Plate |
 
 **Steam Locomotive**
@@ -402,7 +404,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | | |
 |---|---|---|
 | Copper Cable | Copper Cable | Copper Cable |
-| Wool | Creosote Bucket | Wool |
+| White Wool | Creosote Bucket | White Wool |
 | Copper Cable | Copper Cable | Copper Cable |
 
 **Copper Coil**

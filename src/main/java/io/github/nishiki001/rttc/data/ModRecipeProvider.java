@@ -433,6 +433,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEUTRON_REFLECTOR)
                 .pattern("TST").pattern("SCS").pattern("TST").define('T', ModTags.TIN_INGOTS).define('S', ModTags.STEEL_PLATES).define('C', Items.COAL_BLOCK)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MANUAL).requires(Items.FLINT).requires(ItemTags.LEAVES).requires(ItemTags.LEAVES)
+                .unlockedBy("has_leaves", has(ItemTags.LEAVES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DYNAMITE, 4)
                 .pattern(" S ").pattern("PGP").pattern("PGP").define('S', Tags.Items.STRINGS).define('P', Items.PAPER).define('G', Tags.Items.GUNPOWDERS)
                 .unlockedBy("has_gunpowder", has(Tags.Items.GUNPOWDERS)).save(output);

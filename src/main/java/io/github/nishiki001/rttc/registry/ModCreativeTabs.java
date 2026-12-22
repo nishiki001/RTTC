@@ -13,6 +13,7 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.rttc"))
                     .icon(() -> ModItems.FLINT_PICKAXE.get().getDefaultInstance())
                     .displayItems((params, out) -> {
+                        out.accept(ModItems.MANUAL);
                         out.accept(ModItems.FLINT_PICKAXE.get());
                         out.accept(ModItems.FLINT_AXE.get());
                         out.accept(ModItems.FLINT_SHOVEL.get());

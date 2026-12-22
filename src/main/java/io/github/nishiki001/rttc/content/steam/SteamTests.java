@@ -422,7 +422,7 @@ public final class SteamTests {
         NeoForge.EVENT_BUS.addListener(guard);
         h.runAfterDelay(100, () -> {
             NeoForge.EVENT_BUS.unregister(guard);
-            h.assertTrue(asked[0] == 1, "should ask once, asked " + asked[0]);
+            h.assertTrue(asked[0] == 1, "should ask once in 10 seconds, asked " + asked[0]);
             h.assertBlockPresent(ModFluids.OIL.block.get(), oil);
             h.assertTrue(status(h, pump).equals("message.rttc.pump.forbidden") && h.<PumpBlockEntity>getBlockEntity(pump).demand() == 0, "should say so, says " + status(h, pump));
         });

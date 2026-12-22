@@ -68,7 +68,7 @@ Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 
 You need **7 Bronze Casings, 1 Block of Iron and 1 Trip Hammer block** ([recipes](Recipes.md#shafts-and-machines)). It is a frame one block thick. `C` is Bronze
 Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for the hammer. Seen from the front:
 
-| |
+| Front |
 |---|
 | `C I C` |
 | `C . C` |
