@@ -14,15 +14,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,7 +33,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /** One input, one output and the work between them, for every {@link ProcessorBlock}. A machine only adds its recipes and numbers. */
-public abstract class ProcessorBlockEntity<R extends SingleItemRecipe> extends BlockEntity implements KineticMachine, WorldlyContainer {
+public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends BlockEntity implements KineticMachine, WorldlyContainer {
     public static final int INPUT = 0, OUTPUT = 1;
     private static final int[] SLOTS = {INPUT, OUTPUT};
     private static final int EJECT_INTERVAL = 8; // like a hopper

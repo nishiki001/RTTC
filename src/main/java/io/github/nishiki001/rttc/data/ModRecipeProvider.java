@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -106,6 +107,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BELLOWS.get())
+                .pattern("PPP").pattern("LLL").pattern("PSP")
+                .define('P', ItemTags.PLANKS).define('L', Tags.Items.LEATHERS).define('S', woodenShaft)
+                .unlockedBy("has_shaft", has(woodenShaft))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MILLSTONE.get())
+                .pattern("TTT").pattern("TST").pattern("TTT")
+                .define('T', Items.STONE).define('S', woodenShaft)
+                .unlockedBy("has_shaft", has(woodenShaft))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 200)
+                .unlockedBy("has_flour", has(ModItems.FLOUR.get())).save(output, RTTC.id("bread_from_smelting_flour"));
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 100)
+                .unlockedBy("has_flour", has(ModItems.FLOUR.get())).save(output, RTTC.id("bread_from_smoking_flour"));
+
         sawing(output, ItemTags.OAK_LOGS, Items.OAK_PLANKS, 6);
         sawing(output, ItemTags.SPRUCE_LOGS, Items.SPRUCE_PLANKS, 6);
         sawing(output, ItemTags.BIRCH_LOGS, Items.BIRCH_PLANKS, 6);
@@ -117,6 +133,7 @@ public class ModRecipeProvider extends RecipeProvider {
         sawing(output, ItemTags.CRIMSON_STEMS, Items.CRIMSON_PLANKS, 6);
         sawing(output, ItemTags.WARPED_STEMS, Items.WARPED_PLANKS, 6);
         sawing(output, ItemTags.BAMBOO_BLOCKS, Items.BAMBOO_PLANKS, 3);
+        milling(output);
     }
 
     /** By hand it is 4 planks, or 2 for bamboo. */
@@ -124,5 +141,42 @@ public class ModRecipeProvider extends RecipeProvider {
         new SingleItemRecipeBuilder(RecipeCategory.BUILDING_BLOCKS, SawingRecipe::new, Ingredient.of(logs), planks, count)
                 .unlockedBy("has_log", has(logs))
                 .save(output, RTTC.id("sawing/" + getItemName(planks)));
+    }
+
+    /** Twice what crafting gives, for everything that crafting grinds. */
+    private static void milling(RecipeOutput output) {
+        milling(output, Items.BONE, Items.BONE_MEAL, 6);
+        milling(output, Items.BLAZE_ROD, Items.BLAZE_POWDER, 4);
+        milling(output, Items.SUGAR_CANE, Items.SUGAR, 2);
+        milling(output, Items.WHEAT, ModItems.FLOUR.get(), 1);
+        milling(output, Items.COBBLESTONE, Items.GRAVEL, 1);
+        milling(output, Items.GRAVEL, Items.SAND, 1);
+        milling(output, Items.DANDELION, Items.YELLOW_DYE, 2);
+        milling(output, Items.SUNFLOWER, Items.YELLOW_DYE, 4);
+        milling(output, Items.POPPY, Items.RED_DYE, 2);
+        milling(output, Items.RED_TULIP, Items.RED_DYE, 2);
+        milling(output, Items.BEETROOT, Items.RED_DYE, 2);
+        milling(output, Items.ROSE_BUSH, Items.RED_DYE, 4);
+        milling(output, Items.BLUE_ORCHID, Items.LIGHT_BLUE_DYE, 2);
+        milling(output, Items.ALLIUM, Items.MAGENTA_DYE, 2);
+        milling(output, Items.LILAC, Items.MAGENTA_DYE, 4);
+        milling(output, Items.AZURE_BLUET, Items.LIGHT_GRAY_DYE, 2);
+        milling(output, Items.OXEYE_DAISY, Items.LIGHT_GRAY_DYE, 2);
+        milling(output, Items.WHITE_TULIP, Items.LIGHT_GRAY_DYE, 2);
+        milling(output, Items.ORANGE_TULIP, Items.ORANGE_DYE, 2);
+        milling(output, Items.TORCHFLOWER, Items.ORANGE_DYE, 2);
+        milling(output, Items.PINK_TULIP, Items.PINK_DYE, 2);
+        milling(output, Items.PINK_PETALS, Items.PINK_DYE, 2);
+        milling(output, Items.PEONY, Items.PINK_DYE, 4);
+        milling(output, Items.CORNFLOWER, Items.BLUE_DYE, 2);
+        milling(output, Items.LILY_OF_THE_VALLEY, Items.WHITE_DYE, 2);
+        milling(output, Items.WITHER_ROSE, Items.BLACK_DYE, 2);
+        milling(output, Items.PITCHER_PLANT, Items.CYAN_DYE, 4);
+    }
+
+    private static void milling(RecipeOutput output, Item from, Item to, int count) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, MillingRecipe::new, Ingredient.of(from), to, count)
+                .unlockedBy("has_input", has(from))
+                .save(output, RTTC.id("milling/" + getItemName(from)));
     }
 }

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
@@ -24,10 +26,20 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SawBlockEntity>> SAW =
             ModRegistries.BLOCK_ENTITY_TYPES.register("saw", () -> BlockEntityType.Builder.of(SawBlockEntity::new, ModBlocks.SAW.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlockEntity>> BELLOWS =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("bellows",
+                    () -> BlockEntityType.Builder.of(BellowsBlockEntity::new, ModBlocks.BELLOWS.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MillstoneBlockEntity>> MILLSTONE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("millstone",
+                    () -> BlockEntityType.Builder.of(MillstoneBlockEntity::new, ModBlocks.MILLSTONE.get()).build(null));
+
     /** Lets pipes and other mods' machines reach our inventories, the way NeoForge does it for vanilla's. */
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOOMERY.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SAW.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILLSTONE.get(), SidedInvWrapper::new);
     }
 
     private ModBlockEntities() {}

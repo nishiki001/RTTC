@@ -38,6 +38,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
 
+    /** Milled wheat; bakes into bread. */
+    public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");
     /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */
     public static final List<DeferredItem<BlockItem>> KINETIC = kinetic();
 
@@ -50,6 +52,8 @@ public final class ModItems {
         }
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MILLSTONE));
         return List.copyOf(items);
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shafts, gearboxes, clutches and the saw, coloured from vanilla's Programmer Art planks and iron block.
+"""Shafts, gearboxes, clutches and the machines, coloured from vanilla's Programmer Art.
 
 Turning parts stand still as models; their textures move, like Better Than Wolves' axles did (drawn from scratch, nothing of it is
 used). A new material needs one line in MATERIALS. Usage: scripts/art/kinetic.py <programmer_art.zip>
@@ -122,3 +122,70 @@ for y in range(1, 15):
 save("saw_top", [top])
 save("saw_blade", [blade(0)])
 save("saw_blade_turning", [blade(f) for f in range(4)], 1)
+
+stone = ramp(vanilla("stone"))
+hide = Image.open(art.open("assets/minecraft/textures/item/leather.png")).convert("RGBA")
+leather = sorted({p[:3] for _, p in hide.getcolors() if p[3]}, key=sum)
+
+
+def runner(frame):
+    """The turning upper stone, seen from above: grooves that turn an eighth in 4 frames."""
+    im = vanilla("stone").convert("RGBA")
+    ring(im, wood, 0, 15, 0.3)
+    for y in range(1, 15):
+        for x in range(1, 15):
+            dx, dy = x - 7.5, y - 7.5
+            r, angle = math.hypot(dx, dy), (math.degrees(math.atan2(dy, dx)) - frame * 11.25) % 45
+            if r > 7:
+                colour = shade(wood, 0.0)
+            elif r < 2:
+                colour = shade(stone, 0.0)
+            elif angle < 9 + 14 / r:
+                colour = shade(stone, 0.15)
+            else:
+                continue
+            im.putpixel((x, y), (*colour, 255))
+    return im
+
+
+def mill_side(frame):
+    """Two stones on top of each other, with a bearing for the shaft."""
+    im = vanilla("stone").convert("RGBA")
+    ring(im, stone, 0, 15, 0.3)
+    for x in range(16):
+        im.putpixel((x, 3), (*shade(stone, 0.0), 255))
+    ring(im, wood, 4, 11, 0.0)
+    return hub(im, wood, frame)
+
+
+save("millstone_side", [mill_side(0)])
+save("millstone_side_turning", [mill_side(f) for f in range(4)], 3)
+front = vanilla("stone").convert("RGBA")
+ring(front, stone, 0, 15, 0.3)
+for x in range(16):
+    front.putpixel((x, 3), (*shade(stone, 0.0), 255))
+ring(front, wood, 3, 12, 0.5)
+for y in range(4, 12):
+    for x in range(4, 12):
+        front.putpixel((x, y), (*shade(wood, 0.0 if y > 4 else 0.1), 255))
+save("millstone_front", [front])
+save("millstone_top", [runner(0)])
+save("millstone_top_turning", [runner(f) for f in range(4)], 3)
+
+pleats, rng = Image.new("RGBA", (16, 16)), random.Random(5)
+for y in range(16):
+    for x in range(16):
+        pleats.putpixel((x, y), (*shade(leather, (0.9, 0.65, 0.4, 0.15)[y % 4] + rng.uniform(-0.12, 0.12)), 255))
+save("bellows_leather", [pleats])
+nozzle = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        nozzle.putpixel((x, y), (*shade(iron, 0.05 if 7 <= x <= 8 and 11 <= y <= 12 else 0.2 + rng.uniform(-0.05, 0.15)), 255))
+save("bellows_nozzle", [nozzle])
+
+flour = Image.open(art.open("assets/minecraft/textures/item/sugar.png")).convert("RGBA")
+for y in range(16):
+    for x in range(16):
+        r, g, b, a = flour.getpixel((x, y))
+        flour.putpixel((x, y), (round(r * 0.97), round(g * 0.91), round(b * 0.76), a))
+flour.save(OUT.parent / "item" / "flour.png")

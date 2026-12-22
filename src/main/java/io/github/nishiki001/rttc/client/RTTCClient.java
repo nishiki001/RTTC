@@ -24,9 +24,15 @@ public final class RTTCClient {
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
         modBus.addListener(RegisterMenuScreensEvent.class, e -> e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new));
-        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
-                e -> e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), WaterWheelRenderer::new));
-        modBus.addListener(ModelEvent.RegisterAdditional.class, e -> e.register(WaterWheelRenderer.WHEEL));
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
+            e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), WaterWheelRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
+        });
+        modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
+            e.register(WaterWheelRenderer.WHEEL);
+            e.register(BellowsRenderer.LEATHER);
+            e.register(BellowsRenderer.BOARD);
+        });
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         modBus.addListener(ClassicLook::itemColors);

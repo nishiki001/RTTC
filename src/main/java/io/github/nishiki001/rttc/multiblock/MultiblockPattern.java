@@ -76,6 +76,17 @@ public final class MultiblockPattern {
         }
     }
 
+    /** Whether this place belongs to a solid part of the shape, other than the controller. Doesn't look at the level. */
+    public boolean isWall(BlockPos controller, Direction facing, BlockPos pos) {
+        for (Cell cell : this.cells[facing.get2DDataValue()]) {
+            if (cell.part.block != null && pos.getX() == controller.getX() + cell.x && pos.getY() == controller.getY() + cell.y
+                    && pos.getZ() == controller.getZ() + cell.z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** How many of each block it takes besides the controller, in the order they appear from the bottom up. */
     public Map<Block, Integer> materials() {
         Map<Block, Integer> materials = new LinkedHashMap<>();

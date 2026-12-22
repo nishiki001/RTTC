@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.stoneage;
 
+import io.github.nishiki001.rttc.kinetic.Stokable;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The bloomery's inventory and fire. Charcoal from the fuel slot moves into the fuel bar whenever there is room. While lit,
  * each ore burns {@link #TICKS_PER_ORE} ticks of fuel and becomes an iron ingot.
  */
-public class BloomeryBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public class BloomeryBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Stokable {
     public static final int ORE = 0, FUEL = 1, OUTPUT = 2, SLOTS = 3;
     private static final int[] INPUT_SLOTS = {ORE, FUEL}, OUTPUT_SLOTS = {OUTPUT};
     public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_LIT = 2, DATA_COUNT = 3;
@@ -42,6 +43,9 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private int fuel; // in ticks
     private int progress;
+    private long lastTick;
+    private float air; // from bellows, since the last tick
+    private float extra; // work saved up from air, less than a tick's worth
     private final MultiblockWatch watch = new MultiblockWatch(BloomeryBlock.PATTERN);
     private final ContainerData data = new ContainerData() {
         @Override
@@ -67,6 +71,7 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBlockEntity be) {
+        be.lastTick = level.getGameTime();
         ItemStack charcoal = be.items.get(FUEL);
         if (charcoal.is(ModTags.BLOOMERY_FUEL) && be.fuel + TICKS_PER_CHARCOAL <= MAX_FUEL) {
             charcoal.shrink(1);
@@ -87,22 +92,51 @@ public class BloomeryBlockEntity extends BaseContainerBlockEntity implements Wor
             }
             case FORMED -> {}
         }
-        if (problem(be.items.get(ORE), be.fuel, be.items.get(OUTPUT), false) != null) {
-            be.setLit(false); // out of ore or fuel, or the output is full
+        be.extra += be.air;
+        be.air = 0;
+        be.burn();
+        if (be.extra >= 1) {
+            be.extra--;
+            be.burn();
+        }
+    }
+
+    /** One tick's worth of work. Air makes it go faster, not cheaper. */
+    private void burn() {
+        if (problem(this.items.get(ORE), this.fuel, this.items.get(OUTPUT), false) != null) {
+            setLit(false); // out of ore or fuel, or the output is full
             return;
         }
-        be.fuel--;
-        if (++be.progress >= TICKS_PER_ORE) {
-            be.progress = 0;
-            be.items.get(ORE).shrink(1);
-            ItemStack output = be.items.get(OUTPUT);
+        this.fuel--;
+        if (++this.progress >= TICKS_PER_ORE) {
+            this.progress = 0;
+            this.items.get(ORE).shrink(1);
+            ItemStack output = this.items.get(OUTPUT);
             if (output.isEmpty()) {
-                be.items.set(OUTPUT, new ItemStack(Items.IRON_INGOT));
+                this.items.set(OUTPUT, new ItemStack(Items.IRON_INGOT));
             } else {
                 output.grow(1);
             }
-            be.setChanged();
+            setChanged();
         }
+    }
+
+    /** The bottom layer, all around. */
+    @Override
+    public boolean takesAirAt(BlockPos wall) {
+        return BloomeryBlock.PATTERN.isWall(this.worldPosition, getBlockState().getValue(BloomeryBlock.FACING), wall)
+                && wall.getY() == this.worldPosition.getY();
+    }
+
+    @Override
+    public boolean isBurning() {
+        return isLit() && this.level.getGameTime() - this.lastTick <= 1; // loaded, but may not tick
+    }
+
+    /** Twice as fast at most, however many bellows there are. */
+    @Override
+    public void blow(float strength) {
+        this.air = Math.min(1, this.air + strength);
     }
 
     /** Why it can't be lit, as the end of a translation key, or null if it can. Also used by the screen. */

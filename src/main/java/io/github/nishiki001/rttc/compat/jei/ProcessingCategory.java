@@ -1,0 +1,66 @@
+package io.github.nishiki001.rttc.compat.jei;
+
+import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
+import java.util.function.Supplier;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.AbstractRecipeCategory;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Block;
+
+/** What a machine without a screen does, how long it takes and how much power it needs. The same page for all of them. */
+final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecipeCategory<RecipeHolder<R>> {
+    /** Everything that differs between machines. */
+    record Machine<R extends ProcessingRecipe>(Supplier<net.minecraft.world.item.crafting.RecipeType<R>> recipes, Supplier<? extends Block> block,
+            int ticks, int power) {
+        RecipeType<RecipeHolder<R>> type() {
+            return RecipeType.createFromVanilla(this.recipes.get());
+        }
+
+        ProcessingCategory<R> category(IGuiHelper gui) {
+            return new ProcessingCategory<>(gui, this);
+        }
+
+        void addRecipes(IRecipeRegistration registration) {
+            registration.addRecipes(type(), Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(this.recipes.get()));
+        }
+
+        void addCatalyst(IRecipeCatalystRegistration registration) {
+            registration.addRecipeCatalysts(type(), this.block.get());
+        }
+    }
+
+    private final Machine<R> machine;
+
+    private ProcessingCategory(IGuiHelper gui, Machine<R> machine) {
+        super(machine.type(), machine.block.get().getName(), gui.createDrawableItemLike(machine.block.get()), 100, 40);
+        this.machine = machine;
+    }
+
+    @Override
+    public ResourceLocation getRegistryName(RecipeHolder<R> recipe) {
+        return recipe.id();
+    }
+
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
+        builder.addInputSlot(8, 5).setStandardSlotBackground().addIngredients(recipe.value().getIngredients().getFirst());
+        builder.addOutputSlot(74, 5).setOutputSlotBackground()
+                .addItemStack(recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()));
+    }
+
+    @Override
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
+        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(36, 5);
+        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20, this.machine.power), 100, 10)
+                .setPosition(0, 30).setColor(0xFF808080);
+    }
+}

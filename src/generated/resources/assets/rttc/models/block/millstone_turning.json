@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/millstone_side_turning",
+    "east": "rttc:block/millstone_side_turning",
+    "north": "rttc:block/millstone_front",
+    "particle": "minecraft:block/stone",
+    "south": "rttc:block/millstone_side_turning",
+    "up": "rttc:block/millstone_top_turning",
+    "west": "rttc:block/millstone_side_turning"
+  }
+}

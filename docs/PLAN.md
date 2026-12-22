@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 step 2** (plan below): hammer, iron plates, hopper recipe, bellows.
+1. **M4 step 3** (plan below): windmill with its formula and storms.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -28,7 +28,7 @@
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade
 
 ## M4 plan: water and wind (design with Anton, checked with Gemini Neon, 2026-12-22; approved by Anton)
-iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, millstone → tin and the crucible → bronze → M5 steam.
+iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → windmill → tin and the crucible → bronze → M5 steam.
 
 ### Content
 - **Power:** one number, called Nm for the sound of it. Sources on a network add up; too little power slows everything equally.
@@ -44,13 +44,12 @@ iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, mi
 - **Water wheel, windmill:** the only things that really turn (block entity renderer). Forgiving about where the water is.
 - **Machines have no screen.** Right-click with an empty hand on any part shows for example "200 / 300 Nm (67%)". Items are thrown in,
   put in by hand or by hopper; the output goes into an inventory next to it, or drops. Blocked output pauses the machine.
-- **Saw:** 6 planks per log. **Millstone:** bone → 6 bone meal, cobblestone → gravel → sand (gravel sometimes gives flint), flowers → 2x
+- **Saw:** 6 planks per log. **Millstone:** bone → 6 bone meal, cobblestone → gravel → sand, flowers → 2x
   dye, sugar cane → 2 sugar, wheat → flour → more bread. No ore doubling: that is the macerator's job.
-- **Bellows:** next to the bottom layer of a bloomery, doubles its speed.
-- **Hammer** (one, iron; a tag so others can be added): 2 iron ingots + hammer → 1 iron plate in the crafting grid. The trip hammer
-  (steam) later makes 1 plate from 1 ingot. No GregTech-style tools from every material. Vanilla's hopper takes 5 plates.
+- **Bellows:** pointing at the bottom layer of a bloomery, doubles its speed for the same charcoal. Any fire can be `Stokable`.
+- **No hammer and no plates in M4 (Anton):** plates wait for steam (3 ingots → 2 plates) and electricity (1 → 1). The hopper stays vanilla.
 - **Tin ore** in every world type, only in new chunks.
-- **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
+- **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron ingots: plates need steam, which needs bronze) as a part
   inside it. Screen: metal slots, charcoal, heat, molten metal. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
   running, so one water wheel. Bronze is for steam parts, not tools.
 
@@ -66,13 +65,13 @@ iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, mi
 
 ### Steps (each one playable, reviewed and tested before its commit)
 1. [x] Network, materials, shaft, gearbox, clutch, water wheel, saw
-2. [ ] Hammer, iron plates, hopper recipe, bellows
-3. [ ] Windmill with its formula and storms, millstone
+2. [x] Bellows, millstone
+3. [ ] Windmill with its formula and storms
 4. [ ] Tin ore, crucible, bronze
 
 ## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)
 - **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent water block. Made
   with bronze. Engines feed the M4 shaft network.
-- **Machines that need steam:** trip hammer, pump, drill.
+- **Machines that need steam:** trip hammer (3 ingots → 2 plates; an electric machine in M7 makes 1 from 1), pump, drill.
 - **Pipes:** visible items, spilling at open ends. Exit chosen on entry, re-checked at the centre and the end; limited
   bounces, capped items per pipe. Current contents are sent to players who come into range.

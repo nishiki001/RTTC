@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/millstone_side",
+    "east": "rttc:block/millstone_side",
+    "north": "rttc:block/millstone_front",
+    "particle": "minecraft:block/stone",
+    "south": "rttc:block/millstone_side",
+    "up": "rttc:block/millstone_top",
+    "west": "rttc:block/millstone_side"
+  }
+}

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
+import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
@@ -45,6 +47,11 @@ public final class ModBlocks {
             () -> new WaterWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<SawBlock> SAW = ModRegistries.BLOCKS.register("saw",
             () -> new SawBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.5F).noOcclusion().pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<BellowsBlock> BELLOWS = ModRegistries.BLOCKS.register("bellows",
+            () -> new BellowsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<MillstoneBlock> MILLSTONE = ModRegistries.BLOCKS.register("millstone",
+            () -> new MillstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5F, 6.0F).pushReaction(PushReaction.BLOCK)));
 
     private static <B extends Block> Map<KineticMaterial, DeferredBlock<B>> perMaterial(String part, Function<KineticMaterial, B> block) {
         Map<KineticMaterial, DeferredBlock<B>> blocks = new EnumMap<>(KineticMaterial.class);

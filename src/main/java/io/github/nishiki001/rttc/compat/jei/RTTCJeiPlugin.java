@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
+import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
@@ -12,12 +14,15 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
 /** Only loaded by JEI, on the client. Nothing else may refer to this package: JEI is optional. */
 @JeiPlugin
 public final class RTTCJeiPlugin implements IModPlugin {
+    private static final List<ProcessingCategory.Machine<?>> MACHINES = List.of(
+            new ProcessingCategory.Machine<>(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER),
+            new ProcessingCategory.Machine<>(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER));
+
     @Override
     public ResourceLocation getPluginUid() {
         return RTTC.id("jei");
@@ -26,20 +31,21 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new SawingCategory(gui));
+        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui));
+        MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(MultiblockCategory.TYPE, MultiblockCategory.pages());
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
-        registration.addRecipes(SawingCategory.TYPE, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModRecipes.SAWING.get()));
+        MACHINES.forEach(m -> m.addRecipes(registration));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get());
-        registration.addRecipeCatalysts(SawingCategory.TYPE, ModBlocks.SAW.get());
+        MACHINES.forEach(m -> m.addCatalyst(registration));
     }
 
     @Override

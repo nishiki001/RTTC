@@ -1,0 +1,10 @@
+{
+  "type": "rttc:milling",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:bone_meal"
+  }
+}

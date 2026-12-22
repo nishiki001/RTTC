@@ -46,6 +46,11 @@ public class ModLanguageProvider extends LanguageProvider {
         }
         add("block.rttc.water_wheel", "Water Wheel");
         add("block.rttc.saw", "Saw");
+        add("block.rttc.bellows", "Bellows");
+        add("block.rttc.millstone", "Millstone");
+        add("item.rttc.flour", "Flour");
+        add("message.rttc.bellows.no_fire", "Point it at the bricks in the bottom layer of a bloomery");
+        add("message.rttc.bellows.unlit", "The fire is out");
         add("message.rttc.kinetic.still", "No power");
         add("message.rttc.kinetic.disengaged", "Let go by a redstone signal");
         add("message.rttc.kinetic.running", "%s / %s Nm used");

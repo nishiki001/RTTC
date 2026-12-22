@@ -29,7 +29,7 @@ block, `.` stays empty.
 4. Pick up a [fire starter](Recipes.md#fire-starter) or flint and steel and **click the flame icon** with it. A fire starter
    can fail, so click again.
 
-- **1 raw iron + 1 charcoal = 1 iron ingot**, every 15 seconds.
+- **1 raw iron + 1 charcoal = 1 iron ingot**, every 15 seconds. [Bellows](Water-Power.md#bellows) halve the time.
 - You can add more while it burns. It goes out when it runs out of iron or charcoal, when 64 ingots are waiting, or when a
   wall is broken. Then you have to light it again.
 - If you break the Bloomery block, everything in it drops, but a charcoal that was already burning is lost. Use a pickaxe, or

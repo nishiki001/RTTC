@@ -1,0 +1,115 @@
+package io.github.nishiki001.rttc.content.kinetic;
+
+import io.github.nishiki001.rttc.kinetic.KineticMachine;
+import io.github.nishiki001.rttc.kinetic.KineticNetwork;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.Stokable;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+/** Looks now and then for the fire behind the wall in front, and blows while it burns. */
+public class BellowsBlockEntity extends BlockEntity implements KineticMachine {
+    public static final int POWER = 100;
+    private static final int SEARCH_INTERVAL = 40;
+    /** From a wall to its controller: enough for a multiblock 3 wide. */
+    private static final int SEARCH_RANGE = 2;
+    private static final int STROKE = 40; // ticks up and down
+
+    @Nullable
+    private BlockPos fire;
+    private boolean searched, burning;
+    private long lastTick;
+    private int stroke, lastStroke; // client only
+
+    public BellowsBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.BELLOWS.get(), pos, state);
+    }
+
+    @Override
+    public int demand() {
+        return this.burning && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
+    }
+
+    @Nullable
+    @Override
+    public Component problem() {
+        if (this.fire == null) {
+            return Component.translatable("message.rttc.bellows.no_fire");
+        }
+        return this.burning ? null : Component.translatable("message.rttc.bellows.unlit");
+    }
+
+    void serverTick() {
+        ServerLevel level = (ServerLevel) this.level;
+        this.lastTick = level.getGameTime();
+        if (!this.searched || (this.lastTick + (this.worldPosition.hashCode() & 0xFF)) % SEARCH_INTERVAL == 0) {
+            this.searched = true;
+            this.fire = search(level);
+        }
+        Stokable target = this.fire == null ? null : stokable(level, this.fire);
+        this.burning = target != null && target.isBurning();
+        float speed = 0;
+        if (this.burning) {
+            KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
+            speed = network == null ? 0 : network.speed();
+            if (speed > 0) {
+                target.blow(speed);
+            }
+        }
+        if (getBlockState().getValue(BellowsBlock.BLOWING) != speed > 0) {
+            level.setBlock(this.worldPosition, getBlockState().setValue(BellowsBlock.BLOWING, speed > 0), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    /** Bloomeries can share a wall, so one that burns goes first. */
+    @Nullable
+    private BlockPos search(ServerLevel level) {
+        BlockPos wall = this.worldPosition.relative(getBlockState().getValue(BellowsBlock.FACING));
+        BlockPos unlit = null;
+        for (BlockPos pos : BlockPos.betweenClosed(wall.offset(-SEARCH_RANGE, 0, -SEARCH_RANGE), wall.offset(SEARCH_RANGE, 0, SEARCH_RANGE))) {
+            Stokable found = stokable(level, pos);
+            if (found != null && found.takesAirAt(wall)) {
+                if (found.isBurning()) {
+                    return pos.immutable();
+                }
+                unlit = unlit == null ? pos.immutable() : unlit;
+            }
+        }
+        return unlit;
+    }
+
+    @Nullable
+    private static Stokable stokable(ServerLevel level, BlockPos pos) {
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+        return chunk != null && chunk.getBlockState(pos).hasBlockEntity() && chunk.getBlockEntity(pos) instanceof Stokable fire ? fire : null;
+    }
+
+    void clientTick() {
+        this.lastStroke = this.stroke;
+        if (getBlockState().getValue(BellowsBlock.BLOWING)) {
+            if (++this.stroke == STROKE / 2) {
+                BlockPos pos = this.worldPosition;
+                this.level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.BLOCKS,
+                        0.15F, 0.6F, false);
+            } else if (this.stroke >= STROKE) {
+                this.stroke = 0;
+                this.lastStroke = -1;
+            }
+        }
+    }
+
+    /** How open it is, from 0 to 1, for the renderer. */
+    public float open(float partialTick) {
+        return 0.5F + 0.5F * Mth.cos(Mth.TWO_PI * Mth.lerp(partialTick, this.lastStroke, this.stroke) / STROKE);
+    }
+}

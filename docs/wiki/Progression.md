@@ -34,5 +34,8 @@ stage is water and wind.
 1. **Water wheel and shafts.** They only need wood. Put the wheel in flowing water.
 2. **Saw.** 4 iron. It cuts 6 planks from a log instead of 4, and works on its own with a hopper and a chest.
 
-[Water Power](Water-Power.md) shows how to build it. Bellows, windmill, millstone and bronze come next, then **steam**. They
+3. **Bellows.** 3 leather. They make the bloomery twice as fast.
+4. **Millstone.** 8 stone. Twice the bone meal, dye and sugar, 3 times the bread, and sand from cobblestone. It wants two water wheels.
+
+[Water Power](Water-Power.md) shows how to build it all. Windmill and bronze come next, then **steam**. They
 aren't in the mod yet.

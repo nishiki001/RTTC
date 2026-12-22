@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -13,6 +14,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("sawing", () -> RecipeType.simple(RTTC.id("sawing")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SawingRecipe>> SAWING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("sawing", () -> new Serializer<>(SawingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MillingRecipe>> MILLING =
+            ModRegistries.RECIPE_TYPES.register("milling", () -> RecipeType.simple(RTTC.id("milling")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MillingRecipe>> MILLING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("milling", () -> new Serializer<>(MillingRecipe::new));
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

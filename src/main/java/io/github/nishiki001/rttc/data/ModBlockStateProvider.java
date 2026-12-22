@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
@@ -38,6 +39,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         waterWheel();
         saw();
+        millstone();
+        bellows();
     }
 
     private void shaft(KineticMaterial material) {
@@ -163,5 +166,46 @@ public class ModBlockStateProvider extends BlockStateProvider {
                         .texture(face == Direction.NORTH ? "#front" : face == Direction.UP ? "#top" : "#side")).end()
                 .element().from(8, 8, 0).to(8, 24, 16).face(Direction.EAST).uvs(0, 0, 16, 16).texture("#blade").end()
                 .face(Direction.WEST).uvs(16, 0, 0, 16).texture("#blade").end().end();
+    }
+
+    private void millstone() {
+        ModelFile still = millstoneModel("millstone", ""), turning = millstoneModel("millstone_turning", "_turning");
+        horizontalBlock(ModBlocks.MILLSTONE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+    }
+
+    private ModelFile millstoneModel(String name, String suffix) {
+        ResourceLocation side = modLoc("block/millstone_side" + suffix);
+        return models().cube(name, side, modLoc("block/millstone_top" + suffix), modLoc("block/millstone_front"), side, side, side)
+                .texture("particle", mcLoc("block/stone"));
+    }
+
+    /** The nozzle points north. The renderer draws the leather and the upper board. */
+    private void bellows() {
+        ModelFile base = bellowsNozzle(bellowsBoard("bellows", 0));
+        horizontalBlock(ModBlocks.BELLOWS.get(), state -> base);
+        bellowsBoard("bellows_board", 0);
+        bellowsLeather(models().withExistingParent("bellows_leather", mcLoc("block/block")), 0, 1);
+        bellowsLeather(bellowsNozzle(bellowsBoard("bellows_item", 0)), 2, 12)
+                .element().from(0, 12, 0).to(16, 14, 16).allFaces((face, builder) -> builder.texture("#board")).end();
+    }
+
+    private BlockModelBuilder bellowsBoard(String name, int from) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("board", mcLoc("block/oak_planks"))
+                .element().from(0, from, 0).to(16, from + 2, 16).allFaces((face, builder) -> builder.texture("#board")).end();
+    }
+
+    private BlockModelBuilder bellowsNozzle(BlockModelBuilder model) {
+        return model.texture("nozzle", modLoc("block/bellows_nozzle"))
+                .element().from(6, 2, 0).to(10, 6, 2).allFaces((face, builder) -> builder.texture("#nozzle")).end();
+    }
+
+    private BlockModelBuilder bellowsLeather(BlockModelBuilder model, int from, int to) {
+        return model.texture("particle", modLoc("block/bellows_leather")).texture("leather", modLoc("block/bellows_leather"))
+                .element().from(2, from, 2).to(14, to, 15).allFaces((face, builder) -> {
+                    if (face.getAxis() != Direction.Axis.Y) {
+                        builder.uvs(2, 0, 14, 16);
+                    }
+                    builder.texture("#leather");
+                }).end();
     }
 }

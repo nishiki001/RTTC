@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "blowing=false,facing=east,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 90
+    },
+    "blowing=false,facing=east,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 90
+    },
+    "blowing=false,facing=north,turning=false": {
+      "model": "rttc:block/bellows"
+    },
+    "blowing=false,facing=north,turning=true": {
+      "model": "rttc:block/bellows"
+    },
+    "blowing=false,facing=south,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 180
+    },
+    "blowing=false,facing=south,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 180
+    },
+    "blowing=false,facing=west,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 270
+    },
+    "blowing=false,facing=west,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 270
+    },
+    "blowing=true,facing=east,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 90
+    },
+    "blowing=true,facing=east,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 90
+    },
+    "blowing=true,facing=north,turning=false": {
+      "model": "rttc:block/bellows"
+    },
+    "blowing=true,facing=north,turning=true": {
+      "model": "rttc:block/bellows"
+    },
+    "blowing=true,facing=south,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 180
+    },
+    "blowing=true,facing=south,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 180
+    },
+    "blowing=true,facing=west,turning=false": {
+      "model": "rttc:block/bellows",
+      "y": 270
+    },
+    "blowing=true,facing=west,turning=true": {
+      "model": "rttc:block/bellows",
+      "y": 270
+    }
+  }
+}

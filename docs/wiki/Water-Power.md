@@ -24,6 +24,8 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 | Gearbox | Connects all 6 sides: corners, splits and crossings |
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm |
+| Bellows | Needs 100 Nm. Makes a [bloomery](Bloomery.md) twice as fast |
+| Millstone | Needs 400 Nm, so two water wheels for full speed. Grinds one item in 5 seconds |
 | Saw | Needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
@@ -38,8 +40,30 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 - Right-click any part with an empty hand to see how much power is made and used.
 - Up to 512 parts can be connected.
 
-## Automating the saw
+## Bellows
 
-- Logs go in by hand, by hopper from any side, or by falling on top.
-- Planks go into a chest or other inventory in front of the opening. Without one they drop out.
-- If the opening is blocked or the chest is full, the saw waits. A hopper underneath can also take the planks.
+Place them against any Adobe Bricks block in the **bottom layer** of a bloomery: the nozzle points at the block you click. Then connect a shaft to the back, a side or the
+bottom. While the bloomery burns it works twice as fast, for the same charcoal: an ingot every 7.5 seconds. More bellows don't make
+it faster still. They only use power while there is a fire.
+
+## Millstone
+
+It gives twice the bone meal, dye, sugar and blaze powder you get by hand, and 3 times the bread.
+
+| Put in | Get |
+|---|---|
+| Bone | 6 Bone Meal |
+| Any flower that makes dye, or Beetroot | 2 dye, or 4 from flowers two blocks high |
+| Sugar Cane | 2 Sugar |
+| Wheat | 1 Flour. Bake it in a furnace or smoker for 1 Bread, instead of 3 Wheat |
+| Cobblestone | 1 Gravel |
+| Gravel | 1 Sand |
+| Blaze Rod | 4 Blaze Powder |
+
+It takes items and gives them out just like the saw.
+
+## Automating the saw and millstone
+
+- Items go in by hand, by hopper from any side, or by falling on top.
+- The result goes into a chest or other inventory in front of the opening. Without one it drops out.
+- If the opening is blocked or the chest is full, the machine waits. A hopper underneath can also take the result.

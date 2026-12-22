@@ -1,0 +1,10 @@
+{
+  "type": "rttc:milling",
+  "ingredient": {
+    "item": "minecraft:wheat"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:flour"
+  }
+}

@@ -29,6 +29,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.CLUTCHES.values().forEach(b -> dropSelf(b.get()));
         dropSelf(ModBlocks.WATER_WHEEL.get());
         dropSelf(ModBlocks.SAW.get());
+        dropSelf(ModBlocks.BELLOWS.get());
+        dropSelf(ModBlocks.MILLSTONE.get());
         add(ModBlocks.BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.SMOULDERING_LOG_PILE.get(), noDrop());
         add(ModBlocks.CHARCOAL_PILE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block,

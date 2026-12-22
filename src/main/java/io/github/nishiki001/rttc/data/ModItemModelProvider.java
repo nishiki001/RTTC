@@ -23,12 +23,17 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
+        basicItem(ModItems.FLOUR.get());
         for (String block : new String[] {"adobe_bricks", "bloomery"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
         for (var item : ModItems.KINETIC) {
             String name = item.getId().getPath();
-            withExistingParent(name, modLoc("block/" + (name.equals("water_wheel") ? "water_wheel_rotor" : name)));
+            withExistingParent(name, modLoc("block/" + switch (name) {
+                case "water_wheel" -> "water_wheel_rotor";
+                case "bellows" -> "bellows_item"; // with its moving parts
+                default -> name;
+            }));
         }
     }
 }

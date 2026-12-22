@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
+import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -433,6 +435,184 @@ public final class KineticTests {
                     .map(r -> r.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
             h.assertTrue(sawn.is(byHand.getItem()) && sawn.getCount() > byHand.getCount(), log + " should give more " + byHand + ", gives " + sawn);
         }
+        h.succeed();
+    }
+
+    /** One wheel, a shaft and bellows blowing into the side of a bloomery. The bottom layer is as high as the shaft. */
+    private static BloomeryBlockEntity bloomeryWithBellows(GameTestHelper h) {
+        wheels(h, 1);
+        shaft(h, 1, KineticMaterial.WOOD);
+        bellows(h, 2, Direction.EAST);
+        BlockPos controller = new BlockPos(4, Y, Z - 1);
+        BloomeryBlock.PATTERN.forEach(controller, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                h.setBlock(pos, part.block().get());
+            }
+        });
+        h.setBlock(controller, ModBlocks.BLOOMERY.get());
+        BloomeryBlockEntity bloomery = h.getBlockEntity(controller);
+        bloomery.setItem(BloomeryBlockEntity.ORE, new ItemStack(Items.RAW_IRON, 1));
+        bloomery.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 1));
+        return bloomery;
+    }
+
+    private static void bellows(GameTestHelper h, int x, Direction facing) {
+        h.setBlock(at(x), ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, facing));
+    }
+
+    /** Half the time for the same single charcoal, and the bellows stop with the fire. */
+    @GameTest(template = EMPTY, timeoutTicks = 60 + BloomeryBlockEntity.TICKS_PER_ORE * 2 / 3)
+    public static void bellowsDoubleTheBloomerysSpeed(GameTestHelper h) {
+        BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
+        h.runAfterDelay(60, () -> { // the wheel has started by now
+            problem(h, at(2), "message.rttc.bellows.unlit");
+            h.assertTrue(network(h, 1).demand() == 0, "bellows should need no power without a fire");
+            bloomery.setLit(true);
+        });
+        h.runAfterDelay(70, () -> {
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, true);
+            h.assertTrue(network(h, 1).demand() == BellowsBlockEntity.POWER, "bellows should use power, demand is " + network(h, 1).demand());
+        });
+        h.runAfterDelay(60 + BloomeryBlockEntity.TICKS_PER_ORE / 2 + 10, () -> {
+            h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).is(Items.IRON_INGOT), "1 charcoal should give an ingot in half the time");
+            h.assertFalse(bloomery.isLit(), "should be out of ore");
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, false);
+            h.succeed();
+        });
+    }
+
+    /** A saw takes its share: the bellows run at 2/3, so the bloomery works at 5/3 of its speed. */
+    @GameTest(template = EMPTY, timeoutTicks = BloomeryBlockEntity.TICKS_PER_ORE)
+    public static void weakBellowsHelpLess(GameTestHelper h) {
+        BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
+        h.setBlock(at(1), ModBlocks.GEARBOXES.get(KineticMaterial.WOOD).get());
+        BlockPos saw = at(1).north();
+        h.setBlock(saw, ModBlocks.SAW.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.NORTH));
+        ((SawBlockEntity) h.getBlockEntity(saw)).insert(new ItemStack(Items.OAK_LOG, 64));
+        int time = BloomeryBlockEntity.TICKS_PER_ORE * 3 / 5;
+        h.runAfterDelay(60, () -> bloomery.setLit(true));
+        h.runAfterDelay(60 + time - 10, () -> h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "too fast for weak bellows"));
+        h.runAfterDelay(60 + time + 10, () -> {
+            h.assertFalse(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "weak bellows should still help");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = BloomeryBlockEntity.TICKS_PER_ORE)
+    public static void bellowsWithoutPowerDoNothing(GameTestHelper h) {
+        BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
+        h.setBlock(at(1), Blocks.AIR);
+        h.runAfterDelay(10, () -> bloomery.setLit(true));
+        h.runAfterDelay(BloomeryBlockEntity.TICKS_PER_ORE - 20, () -> {
+            h.assertTrue(bloomery.isLit() && bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "should burn at normal speed");
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, false);
+            h.succeed();
+        });
+    }
+
+    /** The unlit one comes first in the search. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void bellowsPreferTheBurningBloomery(GameTestHelper h) {
+        BloomeryBlockEntity burning = bloomeryWithBellows(h);
+        h.setBlock(new BlockPos(2, Y, Z - 1), ModBlocks.BLOOMERY.get()); // its shape would share the wall
+        h.runAfterDelay(60, () -> burning.setLit(true));
+        h.runAfterDelay(110, () -> {
+            h.assertBlockProperty(at(2), BellowsBlock.BLOWING, true);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = BloomeryBlockEntity.TICKS_PER_ORE)
+    public static void moreBellowsDoNotHelp(GameTestHelper h) {
+        BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
+        h.setBlock(at(2), Blocks.AIR);
+        h.runAfterDelay(10, () -> bloomery.setLit(true));
+        h.onEachTick(() -> {
+            if (bloomery.isBurning()) {
+                bloomery.blow(1);
+                bloomery.blow(1);
+            }
+        });
+        h.runAfterDelay(10 + BloomeryBlockEntity.TICKS_PER_ORE / 2 - 10,
+                () -> h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "faster than twice"));
+        h.runAfterDelay(10 + BloomeryBlockEntity.TICKS_PER_ORE / 2 + 10, () -> {
+            h.assertFalse(bloomery.getItem(BloomeryBlockEntity.OUTPUT).isEmpty(), "slower than twice");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void bellowsMustPointAtTheBottomLayer(GameTestHelper h) {
+        BloomeryBlockEntity bloomery = bloomeryWithBellows(h);
+        BlockPos above = at(2).above();
+        h.setBlock(above, ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
+        h.runAfterDelay(10, () -> {
+            problem(h, at(2), "message.rttc.bellows.unlit");
+            problem(h, above, "message.rttc.bellows.no_fire");
+            bellows(h, 2, Direction.NORTH);
+        });
+        h.runAfterDelay(60, () -> { // it looks again now and then
+            problem(h, at(2), "message.rttc.bellows.no_fire");
+            bellows(h, 2, Direction.EAST);
+            h.destroyBlock(new BlockPos(4, Y, Z - 1));
+        });
+        h.runAfterDelay(110, () -> {
+            problem(h, at(2), "message.rttc.bellows.no_fire"); // no crash when the bloomery is gone
+            h.assertTrue(bloomery.isRemoved(), "the bloomery should be gone");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void bellowsPointAtWallsAndAwayFromShafts(GameTestHelper h) {
+        h.setBlock(at(5), ModBlocks.ADOBE_BRICKS.get());
+        useBellowsOn(h, at(5), Direction.WEST);
+        h.assertBlockProperty(at(4), BellowsBlock.FACING, Direction.EAST);
+        shaft(h, 1, KineticMaterial.WOOD);
+        useBellowsOn(h, at(1), Direction.EAST);
+        h.assertBlockProperty(at(2), BellowsBlock.FACING, Direction.EAST);
+        h.succeed();
+    }
+
+    private static void useBellowsOn(GameTestHelper h, BlockPos pos, Direction face) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.BELLOWS.get()));
+        BlockPos clicked = h.absolutePos(pos);
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(clicked).relative(face, 0.5), face, clicked, false)));
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 60 + 2 * MillstoneBlockEntity.TICKS + 60)
+    public static void millstoneGrinds(GameTestHelper h) {
+        wheels(h, 2);
+        shaft(h, 2, KineticMaterial.WOOD);
+        h.setBlock(at(3), ModBlocks.MILLSTONE.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.EAST));
+        MillstoneBlockEntity millstone = h.getBlockEntity(at(3));
+        h.assertTrue(!millstone.accepts(new ItemStack(Items.OAK_LOG)) && millstone.accepts(new ItemStack(Items.BONE)), "logs are for the saw");
+        millstone.insert(new ItemStack(Items.BONE, 2));
+        h.setBlock(at(4), Blocks.CHEST);
+        h.succeedWhen(() -> {
+            ChestBlockEntity chest = h.getBlockEntity(at(4));
+            h.assertTrue(chest.countItem(Items.BONE_MEAL) == 12, "2 bones should give 12 bone meal, got " + chest.countItem(Items.BONE_MEAL));
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void millingGivesTwiceAsMuchAsCrafting(GameTestHelper h) {
+        var recipes = h.getLevel().getRecipeManager();
+        int compared = 0;
+        for (var holder : recipes.getAllRecipesFor(ModRecipes.MILLING.get())) {
+            ItemStack input = holder.value().getIngredients().getFirst().getItems()[0];
+            ItemStack milled = holder.value().getResultItem(h.getLevel().registryAccess());
+            var crafting = CraftingInput.of(1, 1, List.of(input));
+            var crafted = recipes.getRecipeFor(RecipeType.CRAFTING, crafting, h.getLevel());
+            if (crafted.isPresent()) {
+                ItemStack byHand = crafted.get().value().assemble(crafting, h.getLevel().registryAccess());
+                h.assertTrue(ItemStack.isSameItem(milled, byHand) && milled.getCount() == 2 * byHand.getCount(), holder.id() + " gives " + milled + ", by hand " + byHand);
+                compared++;
+            }
+        }
+        h.assertTrue(compared >= 20, "only " + compared + " recipes to compare");
         h.succeed();
     }
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "rttc:wooden_shaft"
+    },
+    "T": {
+      "item": "minecraft:stone"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TST",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:millstone"
+  }
+}

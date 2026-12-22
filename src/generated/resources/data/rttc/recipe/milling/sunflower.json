@@ -1,0 +1,10 @@
+{
+  "type": "rttc:milling",
+  "ingredient": {
+    "item": "minecraft:sunflower"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:yellow_dye"
+  }
+}
