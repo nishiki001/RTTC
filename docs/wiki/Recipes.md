@@ -78,6 +78,8 @@ Any planks work. For iron parts, use iron ingots instead of planks and iron shaf
 | 1 Millstone | 8 Stone (smelted cobblestone) around a Wooden Shaft |
 | 1 Air Hatch | 4 Iron Bars around an Adobe Bricks block |
 | 1 Bread | 1 Flour, in a furnace or smoker |
+| 1 Rice Bread | 3 Rice in a row, see [Farming](Farming.md) |
+| 1 Rice Ball | 1 Rice, in a furnace or smoker |
 | 1 Tin Ingot | 1 Raw Tin or Tin Ore, in a furnace or blast furnace |
 
 **Saw**

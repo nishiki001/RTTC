@@ -25,6 +25,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ADOBE_BRICK.get());
         basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
+        basicItem(ModItems.FLAX_SEEDS.get());
+        basicItem(ModItems.RICE.get());
+        basicItem(ModItems.RICE_BREAD.get());
+        basicItem(ModItems.RICE_BALL.get());
         basicItem(ModItems.IRON_PLATE.get());
         basicItem(ModItems.COPPER_PLATE.get());
         basicItem(ModItems.BRONZE_PLATE.get());

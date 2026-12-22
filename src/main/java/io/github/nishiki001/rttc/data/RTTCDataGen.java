@@ -28,7 +28,10 @@ public final class RTTCDataGen {
 
         gen.addProvider(event.includeServer(), new ModRecipeProvider(out, lookup));
         gen.addProvider(event.includeServer(), new LootTableProvider(out, Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)), lookup));
+                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(ModGrassLoot.Table::new, LootContextParamSets.BLOCK)), lookup));
+        gen.addProvider(event.includeServer(), new ModGrassLoot.Modifiers(out, lookup));
+        gen.addProvider(event.includeServer(), new ModDataMapProvider(out, lookup));
         ModBlockTagsProvider blockTags = gen.addProvider(event.includeServer(), new ModBlockTagsProvider(out, lookup, files));
         gen.addProvider(event.includeServer(), new ModItemTagsProvider(out, lookup, blockTags.contentsGetter(), files));
     }

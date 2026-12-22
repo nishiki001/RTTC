@@ -2,6 +2,9 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
+import io.github.nishiki001.rttc.content.farming.FlaxBlock;
+import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
@@ -74,6 +77,14 @@ public final class ModBlocks {
             () -> new BellowsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = ModRegistries.BLOCKS.register("millstone",
             () -> new MillstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5F, 6.0F).pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
+            () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    /** Two halves: under water, and above it what you harvest. */
+    public static final DeferredBlock<RiceBlock> RICE = ModRegistries.BLOCKS.register("rice",
+            () -> new RiceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.WET_GRASS)));
+    public static final DeferredBlock<RiceEarsBlock> RICE_EARS = ModRegistries.BLOCKS.register("rice_ears",
+            () -> new RiceEarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
 

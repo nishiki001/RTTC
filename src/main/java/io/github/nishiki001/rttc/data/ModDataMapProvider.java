@@ -1,0 +1,24 @@
+package io.github.nishiki001.rttc.data;
+
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.DataMapProvider;
+import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+
+/** NeoForge's data maps: what our crops are worth in the composter, as much as vanilla's. */
+public class ModDataMapProvider extends DataMapProvider {
+    public ModDataMapProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
+        super(output, lookup);
+    }
+
+    @Override
+    protected void gather(HolderLookup.Provider provider) {
+        builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
+                .add(ModItems.RICE, new Compostable(0.3F), false)
+                .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
+    }
+}

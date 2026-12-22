@@ -7,10 +7,13 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -55,6 +58,15 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
+    public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.FLAX.get(), new Item.Properties()));
+    /** Its own seed. */
+    public static final DeferredItem<ItemNameBlockItem> RICE = ModRegistries.ITEMS.register("rice",
+            () -> new ItemNameBlockItem(ModBlocks.RICE.get(), new Item.Properties()));
+    public static final DeferredItem<Item> RICE_BREAD = ModRegistries.ITEMS.registerSimpleItem("rice_bread", new Item.Properties().food(Foods.BREAD));
+    public static final DeferredItem<Item> RICE_BALL = ModRegistries.ITEMS.registerSimpleItem("rice_ball",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).fast().build()));
+
     /** Milled wheat; bakes into bread. */
     public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");
     /** Shafts, gearboxes, clutches, then the machines: the order of the creative tab. */

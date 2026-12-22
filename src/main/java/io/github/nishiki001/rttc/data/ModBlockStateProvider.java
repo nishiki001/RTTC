@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.farming.FlaxBlock;
+import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -14,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -36,6 +39,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile bloomeryOff = hearth("bloomery", "bloomery_front"), bloomeryOn = hearth("bloomery_on", "bloomery_front_on");
         horizontalBlock(ModBlocks.BLOOMERY.get(), state -> state.getValue(HearthBlock.LIT) ? bloomeryOn : bloomeryOff);
         crucible();
+        crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
+        crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
+        crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
         ModBlocks.METAL_CHESTS.forEach((metal, block) -> // drawn by its renderer
                 simpleBlock(block.get(), models().getBuilder(metal.id()).texture("particle", modLoc("block/" + metal.id()))));
         horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front"));
@@ -49,6 +55,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         saw();
         millstone();
         bellows();
+    }
+
+    /** Which of the textures each age shows. */
+    private void crop(Block block, String name, IntegerProperty age, int... stages) {
+        getVariantBuilder(block).forAllStates(state -> {
+            String stage = name + "_stage" + stages[state.getValue(age)];
+            return ConfiguredModel.builder().modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout")).build();
+        });
     }
 
     private BlockModelBuilder hearth(String name, String front) {

@@ -1,0 +1,146 @@
+package io.github.nishiki001.rttc.content.farming;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class FarmingTests {
+    private static final String EMPTY = "empty";
+    private static final BlockPos GROUND = new BlockPos(3, 1, 3), WATER = GROUND.above(), TOP = WATER.above();
+
+    private FarmingTests() {}
+
+    /** One block of water in a stone basin with a dirt floor, and light. */
+    private static void paddy(GameTestHelper h) {
+        for (BlockPos pos : BlockPos.betweenClosed(GROUND.offset(-1, 0, -1), WATER.offset(1, 0, 1))) {
+            h.setBlock(pos, Blocks.STONE);
+        }
+        h.setBlock(GROUND, Blocks.DIRT);
+        h.setBlock(WATER, Blocks.WATER);
+        h.setBlock(TOP.east(), Blocks.GLOWSTONE);
+    }
+
+    /** As if the player clicked on top of the block. */
+    private static void use(GameTestHelper h, ItemStack stack, BlockPos pos) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos at = h.absolutePos(pos);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false)));
+    }
+
+    private static void randomTicks(GameTestHelper h, BlockPos pos, int count) {
+        for (int i = 0; i < count; i++) {
+            BlockState state = h.getBlockState(pos);
+            if (state.isRandomlyTicking()) {
+                state.randomTick(h.getLevel(), h.absolutePos(pos), h.getLevel().random);
+            }
+        }
+    }
+
+    @GameTest(template = EMPTY)
+    public static void hoesWorkUnderShallowWaterOnly(GameTestHelper h) {
+        paddy(h);
+        h.setBlock(TOP, Blocks.WATER);
+        use(h, new ItemStack(Items.IRON_HOE), GROUND);
+        h.assertBlockPresent(Blocks.DIRT, GROUND); // too deep
+        h.setBlock(TOP, Blocks.AIR);
+        use(h, new ItemStack(ModItems.FLINT_HOE.get()), GROUND);
+        h.assertBlockPresent(Blocks.FARMLAND, GROUND);
+        h.assertBlockPresent(Blocks.WATER, WATER);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void riceGrowsNewEarsAfterTheHarvest(GameTestHelper h) {
+        paddy(h);
+        ItemStack rice = new ItemStack(ModItems.RICE.get());
+        use(h, rice, GROUND);
+        h.assertBlockPresent(Blocks.WATER, WATER); // not on dirt
+        h.setBlock(GROUND, Blocks.FARMLAND);
+        use(h, rice, GROUND);
+        h.assertBlockPresent(ModBlocks.RICE.get(), WATER);
+        h.assertTrue(rice.isEmpty() && h.getBlockState(WATER).getFluidState().isSource(), "should be planted, and the water should stay");
+        h.runAfterDelay(20, () -> { // the light needs a moment
+            for (int harvest = 0; harvest < 2; harvest++) {
+                randomTicks(h, WATER, 400);
+                h.assertBlockPresent(ModBlocks.RICE_EARS.get(), TOP);
+                randomTicks(h, TOP, 400);
+                BlockState ears = h.getBlockState(TOP);
+                h.assertTrue(((CropBlock) ears.getBlock()).isMaxAge(ears), "the ears should be ripe");
+                h.assertTrue(Block.getDrops(ears, h.getLevel(), h.absolutePos(TOP), null).stream().allMatch(s -> s.is(ModItems.RICE.get())), "should give rice");
+                h.assertFalse(Block.getDrops(ears, h.getLevel(), h.absolutePos(TOP), null).isEmpty(), "ripe ears should give something");
+                h.destroyBlock(TOP);
+                h.assertBlockPresent(ModBlocks.RICE.get(), WATER);
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void brokenRiceLeavesTheWater(GameTestHelper h) {
+        paddy(h);
+        h.setBlock(GROUND, Blocks.FARMLAND);
+        h.setBlock(WATER, ModBlocks.RICE.get().defaultBlockState().setValue(RiceBlock.AGE, RiceBlock.MAX_AGE));
+        h.setBlock(TOP, ModBlocks.RICE_EARS.get());
+        h.destroyBlock(WATER);
+        h.assertBlockPresent(Blocks.WATER, WATER);
+        h.assertBlockPresent(Blocks.AIR, TOP);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void flaxGivesString(GameTestHelper h) {
+        h.setBlock(GROUND, Blocks.FARMLAND);
+        h.setBlock(WATER.east(), Blocks.GLOWSTONE);
+        use(h, new ItemStack(ModItems.FLAX_SEEDS.get()), GROUND);
+        h.assertBlockPresent(ModBlocks.FLAX.get(), WATER);
+        h.runAfterDelay(20, () -> {
+            h.setBlock(WATER, ModBlocks.FLAX.get().getStateForAge(CropBlock.MAX_AGE));
+            var drops = Block.getDrops(h.getBlockState(WATER), h.getLevel(), h.absolutePos(WATER), null);
+            h.assertTrue(drops.stream().anyMatch(s -> s.is(Items.STRING)) && drops.stream().allMatch(s -> s.is(Items.STRING) || s.is(ModItems.FLAX_SEEDS.get())),
+                    "should give string and seeds, got " + drops);
+            h.setBlock(WATER, ModBlocks.FLAX.get());
+            h.assertTrue(Block.getDrops(h.getBlockState(WATER), h.getLevel(), h.absolutePos(WATER), null).stream().allMatch(s -> s.is(ModItems.FLAX_SEEDS.get())),
+                    "young flax should give only its seed");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void grassDropsOurSeeds(GameTestHelper h) {
+        h.setBlock(GROUND, Blocks.GRASS_BLOCK);
+        h.setBlock(WATER, Blocks.SHORT_GRASS);
+        BlockState grass = h.getBlockState(WATER);
+        int flax = 0, rice = 0;
+        for (int i = 0; i < 1000; i++) {
+            for (ItemStack drop : Block.getDrops(grass, h.getLevel(), h.absolutePos(WATER), null)) {
+                flax += drop.is(ModItems.FLAX_SEEDS.get()) ? 1 : 0;
+                rice += drop.is(ModItems.RICE.get()) ? 1 : 0;
+            }
+            h.assertTrue(Block.getDrops(grass, h.getLevel(), h.absolutePos(WATER), null, null, new ItemStack(Items.SHEARS)).stream()
+                    .noneMatch(s -> s.is(ModItems.RICE.get())), "shears should only give the grass");
+        }
+        h.assertTrue(flax > 20 && flax < 130 && rice > 20 && rice < 130, "about 60 of 1000 each, got " + flax + " and " + rice);
+        h.succeed();
+    }
+}

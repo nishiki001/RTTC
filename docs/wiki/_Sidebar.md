@@ -3,6 +3,7 @@
 - [Recipes](Recipes.md)
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
+- [Farming](Farming.md)
 - [Water Power](Water-Power.md)
 - [Wind Power](Wind-Power.md)
 - [Crucible](Crucible.md)

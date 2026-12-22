@@ -1,0 +1,13 @@
+{
+  "values": {
+    "rttc:flax_seeds": {
+      "chance": 0.3
+    },
+    "rttc:rice": {
+      "chance": 0.3
+    },
+    "rttc:rice_bread": {
+      "chance": 0.85
+    }
+  }
+}

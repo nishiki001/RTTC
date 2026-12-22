@@ -56,6 +56,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.millstone", "Millstone");
         add("item.rttc.siding", "Wooden Siding");
         add("item.rttc.flour", "Flour");
+        add("block.rttc.flax", "Flax");
+        add("item.rttc.flax_seeds", "Flax Seeds");
+        add("block.rttc.rice", "Rice");
+        add("block.rttc.rice_ears", "Rice");
+        add("item.rttc.rice", "Rice");
+        add("item.rttc.rice_bread", "Rice Bread");
+        add("item.rttc.rice_ball", "Rice Ball");
+        add("jei.rttc.flax", "Sometimes drops from grass. Plant the seeds on farmland. Ripe flax gives string.");
+        add("jei.rttc.rice", "Sometimes drops from grass. Hoe the ground under water that is one block deep, and plant it there. "
+                + "Break only the ripe top above the water: the plant grows a new one.");
         add("item.rttc.hammer", "Iron Hammer");
         add("item.rttc.iron_plate", "Iron Plate");
         add("item.rttc.copper_plate", "Copper Plate");

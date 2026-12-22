@@ -173,6 +173,13 @@ public class ModRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 100)
                 .unlockedBy("has_flour", has(ModItems.FLOUR.get())).save(output, RTTC.id("bread_from_smoking_flour"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RICE_BREAD.get()).pattern("RRR").define('R', ModItems.RICE.get())
+                .unlockedBy("has_rice", has(ModItems.RICE.get())).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RICE.get()), RecipeCategory.FOOD, ModItems.RICE_BALL.get(), 0.1F, 200)
+                .unlockedBy("has_rice", has(ModItems.RICE.get())).save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RICE.get()), RecipeCategory.FOOD, ModItems.RICE_BALL.get(), 0.1F, 100)
+                .unlockedBy("has_rice", has(ModItems.RICE.get())).save(output, RTTC.id("rice_ball_from_smoking"));
+
         sawing(output, ItemTags.WOODEN_SLABS, ModItems.SIDING.get(), 2);
         sawing(output, ItemTags.OAK_LOGS, Items.OAK_PLANKS, 6);
         sawing(output, ItemTags.SPRUCE_LOGS, Items.SPRUCE_PLANKS, 6);

@@ -36,6 +36,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(Tags.Blocks.CHESTS, Tags.Items.CHESTS);
         tag(ModTags.COPPER_PLATES).add(ModItems.COPPER_PLATE.get());
         tag(ModTags.BRONZE_PLATES).add(ModItems.BRONZE_PLATE.get());
+        tag(Tags.Items.SEEDS).add(ModItems.FLAX_SEEDS.get(), ModItems.RICE.get());
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(ModItems.FLAX_SEEDS.get());
+        tag(ItemTags.CHICKEN_FOOD).add(ModItems.FLAX_SEEDS.get(), ModItems.RICE.get());
+        tag(Tags.Items.CROPS).add(ModItems.RICE.get());
+        tag(Tags.Items.FOODS_BREAD).add(ModItems.RICE_BREAD.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(Tags.Blocks.ORES, Tags.Items.ORES);

@@ -1,18 +1,25 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.farming.FlaxBlock;
+import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import java.util.Set;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -25,6 +32,15 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
+        var fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        var ripeFlax = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLAX.get())
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FlaxBlock.AGE, FlaxBlock.MAX_AGE));
+        add(ModBlocks.FLAX.get(), block -> createCropDrops(block, Items.STRING, ModItems.FLAX_SEEDS.get(), ripeFlax));
+        dropOther(ModBlocks.RICE.get(), ModItems.RICE.get());
+        add(ModBlocks.RICE_EARS.get(), block -> applyExplosionDecay(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(RiceBlock.AGE, RiceBlock.MAX_AGE)))
+                .add(LootItem.lootTableItem(ModItems.RICE.get()).apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
         ModBlocks.METAL_CHESTS.values().forEach(b -> add(b.get(), this::createNameableBlockEntityTable));
         dropSelf(ModBlocks.AIR_HATCH.get());
         ModBlocks.SHAFTS.values().forEach(b -> dropSelf(b.get()));

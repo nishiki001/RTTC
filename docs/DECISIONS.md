@@ -303,3 +303,5 @@
 - 2026-12-23: The hammer is vanilla's shovel handle with a plain block as its head, the plate a flat square (Anton: keep it simple).
 - 2026-12-23: Metal chests (Anton): copper 45, iron 63, bronze 84 slots, 4 plates around the chest before. Our own code and textures; the idea is Iron
   Chests'. They use vanilla's chest model, lid and renderer, and stay single. At most 7 rows, or the screen is higher than the smallest window.
+- 2026-12-23: Flax and rice (Anton). Rice is two blocks: the lower one contains its water like seagrass and stays, the ears above are the harvest. Hoes till
+  under exactly one block of water through NeoForge's tool event, because vanilla only tills under air. Both seeds come from grass (6% each).

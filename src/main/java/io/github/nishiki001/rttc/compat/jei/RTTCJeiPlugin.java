@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
@@ -15,7 +16,9 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 /** Only loaded by JEI, on the client. Nothing else may refer to this package: JEI is optional. */
 @JeiPlugin
@@ -41,6 +44,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(MultiblockCategory.TYPE, MultiblockCategory.pages());
         registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
+        registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
+        registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));
     }
 

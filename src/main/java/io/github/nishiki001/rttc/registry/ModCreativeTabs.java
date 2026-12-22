@@ -27,6 +27,10 @@ public final class ModCreativeTabs {
                         ModItems.KINETIC.forEach(out::accept);
                         out.accept(ModItems.SIDING.get());
                         out.accept(ModItems.FLOUR.get());
+                        out.accept(ModItems.FLAX_SEEDS.get());
+                        out.accept(ModItems.RICE.get());
+                        out.accept(ModItems.RICE_BREAD.get());
+                        out.accept(ModItems.RICE_BALL.get());
                         out.accept(ModItems.TIN_ORE.get());
                         out.accept(ModItems.DEEPSLATE_TIN_ORE.get());
                         out.accept(ModItems.RAW_TIN.get());
