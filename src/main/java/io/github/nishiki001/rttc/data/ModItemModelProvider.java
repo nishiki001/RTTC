@@ -19,7 +19,6 @@ public class ModItemModelProvider extends ItemModelProvider {
             existingFileHelper.trackGenerated(sprite, TEXTURE); // made at load time, so there is no file to find
             withExistingParent("flint_" + tool, mcLoc("item/handheld")).texture("layer0", sprite);
         }
-        withExistingParent("minecraft:item/grass_block", modLoc("block/grass_block"));
         withExistingParent("bloomery", modLoc("block/bloomery"));
     }
 }

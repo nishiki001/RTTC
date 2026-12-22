@@ -162,3 +162,13 @@
   stone wall would turn it into charcoal.
 - 2026-12-22: Player wiki in `docs/wiki/` (Anton), kept true with every content change, laid out so it can move to a
   GitHub wiki later.
+- 2026-12-22: Foliage matched to docs/reference/alpha.png again after Anton's play test (leaves were about half as bright as the
+  reference; this replaces the November choice of plain, darker Programmer Art leaves). Our atlas source
+  `rttc:brighten` (`client/BrightenedTextures`) brightens vanilla's textures in place at load time: grass block, grass
+  tufts and ferns ×1.384, leaves and vines ×1.364, spruce ×1.656. It replaces the grass block model/blockstate overrides.
+  - Birch and spruce follow the biome's foliage tint, slightly shifted (vanilla hardcodes an olive and a dark blue-green);
+    foliage items use the plains colours (`client/FoliageColors`).
+  - Lime grass #92E159 → #9DEE62; beach uses the lime group instead of its olive. Taiga, snowy, desert, swamp unchanged.
+  - Measured in Anton's test world at noon: grass mean (117,177,73), same as the reference; median green of a whole view
+    136 vs 134. The brightening applies in every world type, the lime tints only in Classic.
+  - Judge colours in a real world with trees and tufts, not on a flat grass scene: the flat scene had looked right.

@@ -8,8 +8,8 @@ Everything RTTC draws must sit next to vanilla's Programmer Art (pre-1.14 textur
 - No modern-style dark outlines around items/blocks; lighting from the top-left, lightly.
 - Machines: grey/iron bodies with simple faces (IC2-classic/BuildCraft era feel), not modern bevelled panels.
 - Prefer Minecraft's own textures. For a variant of something vanilla has, recolour the original at load time instead of
-  drawing a new sprite: add a palette in `scripts/art/palettes.py` and use it in `data/ModSpriteSourceProvider` (flint
-  tools are darkened stone tools). Never commit Mojang's pixels, edited or not; the repo is public.
+  drawing a new sprite: use `data/ModSpriteSourceProvider`, either with a palette from `scripts/art/palettes.py`
+  (flint tools are darkened stone tools) or `rttc:brighten` (grass and leaves). Never commit Mojang's pixels, edited or not; the repo is public.
 - Reference: compare against vanilla programmer_art textures in the client jar, not modern textures.
 
 ## Post-1.14 vanilla blocks needing a programmer-art texture
