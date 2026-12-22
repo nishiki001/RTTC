@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
+import io.github.nishiki001.rttc.content.steam.StampMillBlock;
 import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
@@ -116,6 +117,8 @@ public final class ModBlocks {
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<StampMillBlock> STAMP_MILL = ModRegistries.BLOCKS.register("stamp_mill",
+            () -> new StampMillBlock(steamMachine().noOcclusion()));
 
     /** The walls of a large boiler. */
     public static final DeferredBlock<Block> BRONZE_CASING = ModRegistries.BLOCKS.register("bronze_casing", () -> new Block(steamMachine()));

@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.PumpBlockEntity;
+import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
@@ -99,6 +100,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeamEngineBlockEntity>> BEAM_ENGINE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("beam_engine", () -> BlockEntityType.Builder.of(BeamEngineBlockEntity::new, ModBlocks.BEAM_ENGINE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StampMillBlockEntity>> STAMP_MILL =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("stamp_mill", () -> BlockEntityType.Builder.of(StampMillBlockEntity::new, ModBlocks.STAMP_MILL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBloomeryBlockEntity>> STEAM_BLOOMERY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("steam_bloomery",
                     () -> BlockEntityType.Builder.of(SteamBloomeryBlockEntity::new, ModBlocks.STEAM_BLOOMERY.get()).build(null));
@@ -176,6 +180,7 @@ public final class ModBlockEntities {
                 (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
                 ModBlocks.FLUID_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRILL.get(), // holds nothing, but pipes connect to its opening
                 (drill, side) -> side == drill.getBlockState().getValue(FacingMachineBlock.FACING) ? EmptyItemHandler.INSTANCE : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);

@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -475,6 +476,31 @@ public final class SteamTests {
             h.assertTrue(hammer.demand() == 0 && get(h, hammer, "progress") == 0, "should do nothing");
             h.assertTrue(status(h, at).equals("message.rttc.kinetic.too_slow"), "should say why, got " + status(h, at));
             h.succeed();
+        });
+    }
+
+    /** 2 raw ores make 3 crushed ones, a single one waits, and the bloomery takes them. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void stampMillCrushesOre(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 2), shaft = at.south(), engine = shaft.south();
+        build(h, at, Direction.NORTH, ModBlocks.STAMP_MILL.get());
+        h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        h.setBlock(engine, ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(engine.south(), ModBlocks.BOILER.get());
+        set(h, h.getBlockEntity(engine.south()), "steam", BoilerBlockEntity.FULL);
+        StampMillBlockEntity mill = h.getBlockEntity(at);
+        mill.insert(new ItemStack(Items.RAW_IRON, 5));
+        h.setBlock(at.north(), Blocks.CHEST);
+        ChestBlockEntity chest = h.getBlockEntity(at.north());
+        h.runAfterDelay(170, () -> {
+            h.assertTrue(chest.countItem(ModItems.CRUSHED_IRON.get()) == 6, "4 raw iron should make 6 crushed, made " + chest.countItem(ModItems.CRUSHED_IRON.get()));
+            h.assertTrue(mill.getItem(0).getCount() == 1, "one should be left");
+            h.assertTrue(new ItemStack(ModItems.CRUSHED_IRON.get()).is(ModTags.BLOOMERY_ORES), "the bloomery should smelt it");
+            h.setBlock(at.above(), Blocks.STONE);
+            h.runAfterDelay(25, () -> {
+                h.assertTrue(mill.demand() == 0, "should stop with a stamp stuck");
+                h.succeed();
+            });
         });
     }
 

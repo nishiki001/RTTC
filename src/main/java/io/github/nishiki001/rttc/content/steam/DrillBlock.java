@@ -2,22 +2,17 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /** Stands in front of a derrick, in which the drill goes down. What it digs comes out at the front. */
@@ -48,14 +43,6 @@ public class DrillBlock extends FacingMachineBlock implements MultiblockControll
     @Override
     public MultiblockPattern multiblock() {
         return PATTERN;
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && !MultiblockFeedback.check(server, player, this, pos, state.getValue(FACING))) {
-            return InteractionResult.CONSUME;
-        }
-        return super.useWithoutItem(state, level, pos, player, hit);
     }
 
     @Override

@@ -75,6 +75,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing");
         steamEngine();
         tripHammer();
+        stampMill();
         beamEngine();
         conveyorBelt();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
@@ -406,10 +407,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder frame = hammerFrame("trip_hammer");
         horizontalBlock(ModBlocks.TRIP_HAMMER.get(), state -> frame);
         BlockModelBuilder head = models().withExistingParent("trip_hammer_head", mcLoc("block/block")).texture("particle", "#iron").texture("iron", mcLoc("block/iron_block"));
-        box(head, "#iron", 2, 12, 2, 14, 22, 14);
-        box(head, "#iron", 6, 22, 6, 10, 32, 10);
+        largeBox(head, "#iron", 2, 12, 2, 14, 22, 14);
+        largeBox(head, "#iron", 6, 22, 6, 10, 32, 10);
         BlockModelBuilder item = hammerFrame("trip_hammer_item").texture("iron", mcLoc("block/iron_block"));
         box(item, "#iron", 4, 13, 4, 12, 18, 12);
+    }
+
+    /** The box the stamps fall into, with a chute at its front. */
+    private void stampMill() {
+        BlockModelBuilder box = models().withExistingParent("stamp_mill", mcLoc("block/block")).texture("particle", "#wood").texture("wood", modLoc("block/treated_planks"))
+                .texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        box(box, "#wood", 0, 0, 0, 16, 5, 16);
+        box(box, "#iron", 0, 5, 3, 16, 16, 16);
+        box(box, "#iron", 3, 5, 0, 13, 7, 3);
+        box(box, "#iron", 3, 7, 0, 5, 11, 3);
+        box(box, "#iron", 11, 7, 0, 13, 11, 3);
+        box(box, "#dark", 5, 7, 2, 11, 12, 3);
+        horizontalBlock(ModBlocks.STAMP_MILL.get(), state -> box);
+        BlockModelBuilder stamp = part("stamp_mill_stamp", "treated_planks").texture("iron", mcLoc("block/iron_block"));
+        box(stamp, "#iron", 3, 0, 3, 13, 9, 13);
+        largeBox(stamp, "#metal", 6, 9, 6, 10, 21, 10);
+        largeBox(part("stamp_mill_cams", "treated_planks"), "#metal", 0, 6, 6, 16, 10, 10);
     }
 
     /** The anvil on its base. */

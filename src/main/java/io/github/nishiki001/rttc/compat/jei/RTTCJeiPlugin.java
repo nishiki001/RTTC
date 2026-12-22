@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -30,7 +31,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
             new ProcessingCategory.Machine<>(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER, 1),
             new ProcessingCategory.Machine<>(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER, 1),
             new ProcessingCategory.Machine<>(ModRecipes.HAMMERING, ModBlocks.TRIP_HAMMER, TripHammerBlockEntity.TICKS, TripHammerBlockEntity.POWER,
-                    SteamEngineBlockEntity.SPEED));
+                    SteamEngineBlockEntity.SPEED),
+            new ProcessingCategory.Machine<>(ModRecipes.STAMPING, ModBlocks.STAMP_MILL, StampMillBlockEntity.TICKS, StampMillBlockEntity.POWER, StampMillBlockEntity.MIN_SPEED));
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -60,6 +62,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.BEAM_ENGINE.get()), Component.translatable("jei.rttc.beam_engine"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), Component.translatable("jei.rttc.conveyor_belt"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), Component.translatable("jei.rttc.trip_hammer"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), Component.translatable("jei.rttc.stamp_mill"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));

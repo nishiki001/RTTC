@@ -69,6 +69,9 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         return true;
     }
 
+    /** Called every tick in which it gets on with an item. */
+    protected void working(ServerLevel level) {}
+
     /** Always, because it always turns; unless it can't work at all. */
     @Override
     public int demand() {
@@ -103,6 +106,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends B
         int speed = network == null ? 0 : network.speed();
         if (speed > 0) {
             this.progress += speed;
+            working((ServerLevel) this.level);
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
             if (this.progress >= this.ticks) {
                 finish((ServerLevel) this.level);

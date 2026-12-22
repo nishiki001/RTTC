@@ -360,3 +360,5 @@
 - 2026-12-23: Conveyor belts are kinetic parts without a block entity; what lies on them stays an ordinary entity, moved in `entityInside` on both sides. The network writes its
   speed into the block state (`KineticPart.SPEED`) and `KineticPart.load()` is the power a part without a block entity takes. Machines lay their output onto belts and slabs instead of
   throwing it (`Ejector`).
+- 2026-12-23: Stamp mill: always 3 crushed from 2 raw, no luck and no washing. 1600 Nm at 2 rad/s, so steam or several windmills. Crushed ore is only a stand-in for raw ore. It
+  shares `PounderBlock(Entity)` with the trip hammer, and `FacingMachineBlock` now tells players what a multiblock is missing.

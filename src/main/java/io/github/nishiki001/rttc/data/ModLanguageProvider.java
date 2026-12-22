@@ -71,6 +71,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.steam.no_pipe", "Not enough steam. Lead a fluid pipe from a large boiler to the hatch at its back");
         add("jei.rttc.beam_engine", "16000 Nm, as much as eight steam engines. Needs all the steam of a large boiler at full work, less with less to do. Bronze shafts break: use steel ones.");
         add("block.rttc.trip_hammer", "Trip Hammer");
+        add("block.rttc.stamp_mill", "Stamp Mill");
+        add("jei.rttc.stamp_mill", "Crushes 2 raw ores into 3 crushed ores, which smelt like raw ones. Ore goes into the middle, crushed ore comes out at its front. Needs a shaft with 1600 Nm at its back that turns at 2 rad/s or more.");
         add("block.rttc.bronze_casing", "Bronze Casing");
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
@@ -169,6 +171,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.tin_ore", "Tin Ore");
         add("block.rttc.deepslate_tin_ore", "Deepslate Tin Ore");
         add("item.rttc.raw_tin", "Raw Tin");
+        add("item.rttc.crushed_iron", "Crushed Iron Ore");
+        add("item.rttc.crushed_copper", "Crushed Copper Ore");
+        add("item.rttc.crushed_gold", "Crushed Gold Ore");
+        add("item.rttc.crushed_tin", "Crushed Tin Ore");
         add("item.rttc.tin_ingot", "Tin Ingot");
         add("block.rttc.air_hatch", "Air Hatch");
         add("block.rttc.crucible", "Crucible");

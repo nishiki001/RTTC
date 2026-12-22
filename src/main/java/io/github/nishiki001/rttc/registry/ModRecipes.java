@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
+import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -37,6 +38,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("hammering", () -> RecipeType.simple(RTTC.id("hammering")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<HammeringRecipe>> HAMMERING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("hammering", () -> new Serializer<>(HammeringRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<StampingRecipe>> STAMPING =
+            ModRegistries.RECIPE_TYPES.register("stamping", () -> RecipeType.simple(RTTC.id("stamping")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StampingRecipe>> STAMPING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("stamping", () -> new Serializer<>(StampingRecipe::new));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<AlloyingRecipe>> ALLOYING =
             ModRegistries.RECIPE_TYPES.register("alloying", () -> RecipeType.simple(RTTC.id("alloying")));

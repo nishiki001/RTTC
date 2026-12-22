@@ -2,6 +2,7 @@
   "values": [
     "minecraft:raw_iron",
     "minecraft:iron_ore",
-    "minecraft:deepslate_iron_ore"
+    "minecraft:deepslate_iron_ore",
+    "rttc:crushed_iron"
   ]
 }

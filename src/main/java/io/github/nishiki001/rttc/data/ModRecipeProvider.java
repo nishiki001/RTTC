@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
+import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -138,12 +139,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', Items.STONE).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
-        for (ItemLike from : new ItemLike[] {ModItems.RAW_TIN, ModItems.TIN_ORE, ModItems.DEEPSLATE_TIN_ORE}) { // as much experience as copper
-            SimpleCookingRecipeBuilder.smelting(Ingredient.of(from), RecipeCategory.MISC, ModItems.TIN_INGOT.get(), 0.7F, 200).group("tin_ingot")
-                    .unlockedBy("has_tin", has(from)).save(output, RTTC.id("tin_ingot_from_smelting_" + getItemName(from)));
-            SimpleCookingRecipeBuilder.blasting(Ingredient.of(from), RecipeCategory.MISC, ModItems.TIN_INGOT.get(), 0.7F, 100).group("tin_ingot")
-                    .unlockedBy("has_tin", has(from)).save(output, RTTC.id("tin_ingot_from_blasting_" + getItemName(from)));
+        for (ItemLike from : new ItemLike[] {ModItems.RAW_TIN, ModItems.TIN_ORE, ModItems.DEEPSLATE_TIN_ORE, ModItems.CRUSHED_TIN}) { // as much experience as copper
+            smelting(output, from, ModItems.TIN_INGOT, 0.7F);
         }
+        smelting(output, ModItems.CRUSHED_COPPER, Items.COPPER_INGOT, 0.7F); // iron is for the bloomery
+        smelting(output, ModItems.CRUSHED_GOLD, Items.GOLD_INGOT, 1);
+        stamping(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
+        stamping(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
+        stamping(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
+        stamping(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STAMP_MILL)
+                .pattern("III").pattern("PSP")
+                .define('I', ModTags.IRON_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS))
+                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HAMMER.get())
                 .pattern("III").pattern("ISI").pattern(" S ")
                 .define('I', Tags.Items.INGOTS_IRON).define('S', Items.STICK)
@@ -300,6 +309,21 @@ public class ModRecipeProvider extends RecipeProvider {
     private static void hammering(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, HammeringRecipe::new, Ingredient.of(ingots), plate, 2)
                 .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("hammering/" + getItemName(plate)));
+    }
+
+    /** In a furnace and a blast furnace, both vanilla's. */
+    private static void smelting(RecipeOutput output, ItemLike from, ItemLike ingot, float experience) {
+        String name = getItemName(ingot);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(from), RecipeCategory.MISC, ingot, experience, 200).group(name)
+                .unlockedBy("has_ore", has(from)).save(output, RTTC.id(name + "_from_smelting_" + getItemName(from)));
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(from), RecipeCategory.MISC, ingot, experience, 100).group(name)
+                .unlockedBy("has_ore", has(from)).save(output, RTTC.id(name + "_from_blasting_" + getItemName(from)));
+    }
+
+    /** 3 crushed ores from {@link StampingRecipe#INPUTS} raw ones. */
+    private static void stamping(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, StampingRecipe::new, Ingredient.of(raw), crushed, 3)
+                .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("stamping/" + getItemName(crushed)));
     }
 
     private static void steamHearth(RecipeOutput output, ItemLike result, ItemLike hearth) {

@@ -29,7 +29,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.SHOVELS).add(ModItems.FLINT_SHOVEL.get());
         tag(ItemTags.HOES).add(ModItems.FLINT_HOE.get());
         tag(ItemTags.SWORDS).add(ModItems.FLINT_SWORD.get());
-        tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
+        tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, ModItems.CRUSHED_IRON.get());
         tag(ModTags.HEARTH_FUEL).add(Items.CHARCOAL);
         tag(ModTags.BOILER_FUEL).addTag(ItemTags.COALS).addTag(Tags.Items.STORAGE_BLOCKS_COAL);
         tag(ItemTags.PICKAXES).add(ModItems.STEEL_PICKAXE.get());

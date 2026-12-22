@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
+import io.github.nishiki001.rttc.content.steam.PounderBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -60,7 +61,7 @@ public abstract class SteamRenderers<T extends BlockEntity> extends MovingPartRe
 
         @Override
         protected void move(TripHammerBlockEntity hammer, float partialTick, PoseStack pose) {
-            pose.translate(0, STROKE * hammer.lift(partialTick), 0);
+            pose.translate(0, STROKE * PounderBlockEntity.lift(hammer.turn(partialTick)), 0);
         }
 
         /** It moves in the block above. */

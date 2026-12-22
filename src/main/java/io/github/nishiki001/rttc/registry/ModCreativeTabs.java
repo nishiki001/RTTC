@@ -42,6 +42,10 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TIN_ORE.get());
                         out.accept(ModItems.DEEPSLATE_TIN_ORE.get());
                         out.accept(ModItems.RAW_TIN.get());
+                        out.accept(ModItems.CRUSHED_IRON.get());
+                        out.accept(ModItems.CRUSHED_COPPER.get());
+                        out.accept(ModItems.CRUSHED_GOLD.get());
+                        out.accept(ModItems.CRUSHED_TIN.get());
                         out.accept(ModItems.TIN_INGOT.get());
                         out.accept(ModItems.CRUCIBLE.get());
                         out.accept(ModItems.CRUCIBLE_LINING.get());

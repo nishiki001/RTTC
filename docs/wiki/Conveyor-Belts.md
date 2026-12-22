@@ -14,7 +14,7 @@ A belt of leather between treated planks. It carries dropped items, animals, mon
 | Windmill | 2 blocks/s |
 | Steam engine, beam engine | 4 blocks/s |
 
-- At its end a belt puts items into the chest, tank or machine in front of it. What doesn't fit waits on the belt.
+- At its end a belt puts items into the chest or machine in front of it. What doesn't fit waits on the belt.
 - A saw, millstone or trip hammer that faces a belt lays its results onto it.
 - Sneak to stand still on a running belt.
 

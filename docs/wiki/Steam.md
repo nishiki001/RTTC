@@ -78,6 +78,22 @@ Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for th
 - Ingots go into that block, by hand, hopper or [pipe](Pipes.md), or thrown on top. Plates come out at its front.
 - Right-click it with an empty hand: it shows what is missing, or how it is doing.
 
+## Stamp Mill
+
+Three iron stamps in a wooden frame. It crushes **2 raw ores into 3 crushed ores**, so there is half as much metal again in everything you dig.
+
+You need **11 [Treated Planks](Coke-and-Steel.md), 2 Blocks of Iron and 1 Stamp Mill block** ([recipes](Recipes.md#shafts-and-machines)). `P` is Treated Planks, `I` a Block of Iron, `S` the
+Stamp Mill block; `.` stays empty for the stamps.
+
+| Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
+|---|---|---|
+| `P I S I P` | `P . . . P` | `P P P P P` |
+
+- **Power:** 1600 Nm on a shaft at the back, at **2 rad/s or more**. One steam engine is enough, or some windmills on an iron shaft.
+- 2 ores take 3 seconds with a steam engine, 6 with windmills.
+- It takes raw iron, copper, gold and tin, not whole ore blocks. Drop them in, right-click, or use pipes, hoppers or a [belt](Conveyor-Belts.md). Crushed ore comes out at the front.
+- Crushed iron goes into a [bloomery](Bloomery.md); crushed copper, gold and tin into a furnace.
+
 ## Steam Bloomery
 
 A [bloomery](Bloomery.md) on a base of bronze. Steam blows into the charcoal, which then burns much hotter.

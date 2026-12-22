@@ -1,0 +1,10 @@
+{
+  "type": "rttc:stamping",
+  "ingredient": {
+    "tag": "c:raw_materials/gold"
+  },
+  "result": {
+    "count": 3,
+    "id": "rttc:crushed_gold"
+  }
+}

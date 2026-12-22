@@ -59,6 +59,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TIN_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TIN_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_TIN_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_TIN_ORE);
     public static final DeferredItem<Item> RAW_TIN = ModRegistries.ITEMS.registerSimpleItem("raw_tin");
+    public static final DeferredItem<Item> CRUSHED_IRON = ModRegistries.ITEMS.registerSimpleItem("crushed_iron");
+    public static final DeferredItem<Item> CRUSHED_COPPER = ModRegistries.ITEMS.registerSimpleItem("crushed_copper");
+    public static final DeferredItem<Item> CRUSHED_GOLD = ModRegistries.ITEMS.registerSimpleItem("crushed_gold");
+    public static final DeferredItem<Item> CRUSHED_TIN = ModRegistries.ITEMS.registerSimpleItem("crushed_tin");
     public static final DeferredItem<Item> TIN_INGOT = ModRegistries.ITEMS.registerSimpleItem("tin_ingot");
 
     public static final DeferredItem<Item> SIDING = ModRegistries.ITEMS.registerSimpleItem("siding");
@@ -135,6 +139,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRIP_HAMMER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAMP_MILL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));
         return List.copyOf(items);

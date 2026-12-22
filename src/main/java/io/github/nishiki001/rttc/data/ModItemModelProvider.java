@@ -42,6 +42,10 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(chest.getId().getPath(), mcLoc("item/chest")).texture("particle", modLoc("block/" + chest.getId().getPath()));
         }
         basicItem(ModItems.RAW_TIN.get());
+        basicItem(ModItems.CRUSHED_IRON.get());
+        basicItem(ModItems.CRUSHED_COPPER.get());
+        basicItem(ModItems.CRUSHED_GOLD.get());
+        basicItem(ModItems.CRUSHED_TIN.get());
         basicItem(ModItems.TIN_INGOT.get());
         basicItem(ModItems.BRONZE_INGOT.get());
         basicItem(ModItems.COKE.get());
