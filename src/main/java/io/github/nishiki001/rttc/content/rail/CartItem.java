@@ -2,12 +2,10 @@ package io.github.nishiki001.rttc.content.rail;
 
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -18,9 +16,9 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 /** Puts one of our carts on a rail. Vanilla's MinecartItem only knows vanilla's carts. */
 public class CartItem extends Item {
-    private final Supplier<? extends EntityType<? extends AbstractMinecart>> type;
+    private final Supplier<? extends EntityType<? extends RailCart>> type;
 
-    public CartItem(Supplier<? extends EntityType<? extends AbstractMinecart>> type, Properties properties) {
+    public CartItem(Supplier<? extends EntityType<? extends RailCart>> type, Properties properties) {
         super(properties.stacksTo(1));
         this.type = type;
     }
@@ -35,10 +33,10 @@ public class CartItem extends Item {
         }
         ItemStack stack = context.getItemInHand();
         if (level instanceof ServerLevel server) {
-            AbstractMinecart cart = this.type.get().create(server);
+            RailCart cart = this.type.get().create(server);
             boolean slope = state.getBlock() instanceof BaseRailBlock rail && rail.getRailDirection(state, level, pos, null).isAscending();
             cart.moveTo(pos.getX() + 0.5, pos.getY() + 0.0625 + (slope ? 0.5 : 0), pos.getZ() + 0.5);
-            cart.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
+            cart.readItem(stack);
             server.addFreshEntity(cart);
             server.gameEvent(GameEvent.ENTITY_PLACE, pos, GameEvent.Context.of(context.getPlayer(), server.getBlockState(pos.below())));
         }

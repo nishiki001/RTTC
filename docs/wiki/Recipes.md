@@ -338,6 +338,18 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Bronze Plate | Piston | Bronze Plate |
 | | Steel Ingot | |
 
+**Station Rail** (2): 2 Rails, a Bronze Plate and Redstone Dust, in any order
+
+**Tank Cart**: a Minecart and a Copper Tank, in any order
+
+**Steel Rail** (16)
+
+| | | |
+|---|---|---|
+| Steel Ingot | | Steel Ingot |
+| Steel Ingot | Treated Planks | Steel Ingot |
+| Steel Ingot | | Steel Ingot |
+
 **Steam Locomotive**
 
 | | |

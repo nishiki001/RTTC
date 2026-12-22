@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.lift.LiftCage;
 import io.github.nishiki001.rttc.content.rail.Locomotive;
+import io.github.nishiki001.rttc.content.rail.TankCart;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -13,6 +14,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Locomotive>> LOCOMOTIVE = ModRegistries.ENTITY_TYPES.register("locomotive",
             () -> EntityType.Builder.<Locomotive>of(Locomotive::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("locomotive"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankCart>> TANK_CART = ModRegistries.ENTITY_TYPES.register("tank_cart",
+            () -> EntityType.Builder.<TankCart>of(TankCart::new, MobCategory.MISC).sized(0.98F, 0.7F).clientTrackingRange(8).build("tank_cart"));
 
     private ModEntities() {}
 

@@ -26,8 +26,14 @@ public final class TankRenderer implements BlockEntityRenderer<TankBlockEntity> 
 
     @Override
     public void render(TankBlockEntity tank, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        FluidStack fluid = tank.tank.getFluid();
-        if (fluid.isEmpty() || !(tank.getBlockState().getBlock() instanceof TankBlock)) {
+        if (tank.getBlockState().getBlock() instanceof TankBlock) {
+            draw(tank.tank.getFluid(), tank.level(), pose, buffers, light);
+        }
+    }
+
+    /** level is from 0 to 1. */
+    static void draw(FluidStack fluid, float level, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (fluid.isEmpty()) {
             return;
         }
         IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid.getFluid());
@@ -35,10 +41,10 @@ public final class TankRenderer implements BlockEntityRenderer<TankBlockEntity> 
         boolean gas = fluid.getFluidType().isLighterThanAir();
         int color = look.getTintColor(fluid);
         if (gas) {
-            color = FastColor.ARGB32.color((int) (FastColor.ARGB32.alpha(color) * (0.25F + 0.75F * tank.level())), color);
+            color = FastColor.ARGB32.color((int) (FastColor.ARGB32.alpha(color) * (0.25F + 0.75F * level)), color);
         }
         int glow = Math.max(fluid.getFluidType().getLightLevel(fluid), light >> 4 & 15) << 4 | light & 0xF00000;
-        float top = gas ? 1 - EDGE : EDGE + (1 - 2 * EDGE) * tank.level();
+        float top = gas ? 1 - EDGE : EDGE + (1 - 2 * EDGE) * level;
         VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
         for (Direction side : Direction.values()) {
             face(pose.last(), buffer, sprite, side, top, color, glow);

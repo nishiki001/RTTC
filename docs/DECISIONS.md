@@ -376,3 +376,5 @@
 - 2026-12-23: Trains. No springs or pulling between carts, which jitters and derails: the first cart moves with vanilla's rail code, and every other cart is put on the recorded way of the first,
   1.6 blocks behind the one before it (`Train`). Going backwards, the last cart becomes the first. Couplings are a synced attachment, so any mod's cart works. A train with a cart in an
   unloaded chunk stands still. `AbstractMinecartMixin` stops carts of one train from pushing each other. A driving locomotive keeps 3x3 chunks loaded.
+- 2026-12-23: Stations need no loader blocks: hoppers work as in vanilla, and actuators reach carts on a rail through NeoForge's entity capabilities (`Neighbours` with a cart capability). A
+  station only watches whether the cargo changes. At a dead end the locomotive turns round, so a single track is a line. Steel rails have no corners, because fast carts leave them.

@@ -27,7 +27,7 @@ public class TankItem extends BlockItem {
         return stack.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY);
     }
 
-    static Component describe(FluidStack fluid, TankMaterial material) {
+    public static Component describe(FluidStack fluid, TankMaterial material) {
         return fluid.isEmpty() ? Component.translatable("message.rttc.tank.empty", material.buckets)
                 : Component.translatable("message.rttc.tank.fluid", String.format(Locale.ROOT, "%.1f", fluid.getAmount() / (float) FluidType.BUCKET_VOLUME),
                         material.buckets, fluid.getHoverName());

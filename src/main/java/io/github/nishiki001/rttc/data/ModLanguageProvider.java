@@ -85,6 +85,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("block.rttc.station_rail", "Station Rail");
+        add("block.rttc.steel_rail", "Steel Rail");
+        add("item.rttc.tank_cart", "Tank Cart");
+        add("entity.rttc.tank_cart", "Tank Cart");
+        add("jei.rttc.tank_cart", "A minecart with a tank for 32 buckets. Use buckets on it, or an actuator next to the rail.");
+        add("jei.rttc.station_rail", "A train that drives onto it waits until nothing has been loaded or unloaded for 5 seconds, or until the rail gets a redstone signal. Where the rails end it goes back again.");
+        add("jei.rttc.steel_rail", "Twice as fast as other rails, but only goes straight, up and down.");
         add("item.rttc.locomotive", "Steam Locomotive");
         add("entity.rttc.locomotive", "Steam Locomotive");
         add("jei.rttc.locomotive", "Pulls or pushes minecarts. Fill it with coal and water, sneak and right-click to start or stop it, or get in and use the forward and back keys. Right-click a cart with a chain to couple it to the next one. A powered rail without power is a stop.");

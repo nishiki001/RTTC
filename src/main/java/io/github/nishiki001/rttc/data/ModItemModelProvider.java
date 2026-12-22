@@ -53,6 +53,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());
+        basicItem(ModItems.TANK_CART.get());
+        withExistingParent("station_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/station_rail"));
+        withExistingParent("steel_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/steel_rail"));
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "fluid_hatch",

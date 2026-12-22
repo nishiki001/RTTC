@@ -24,3 +24,27 @@ Or get in: **forward** drives the way you look, **back** stops. Get out and it g
 - While it drives, it **keeps the chunks around it loaded**, so the train arrives even when you are far away.
 - A **powered rail without power is a stop**: the whole train waits there. Give the rail power and it goes on.
 - If a part of the train is in a place that isn't loaded, the rest waits for it.
+
+## Stations
+
+A **Station Rail** makes a train wait when its first cart drives onto it. It leaves
+
+- when **nothing has been loaded or unloaded for 5 seconds**, or
+- at once when the rail gets a **redstone signal**.
+
+**Where the rails end behind the station, the locomotive turns round** and goes back. So one track with a station at each end is already a working line.
+
+Load and unload with
+
+- **hoppers** under or above the rails, as always, or
+- a **[Mechanical Actuator](Pipes.md) next to the rail**: with its mouth to the rail it empties carts, with its back to the rail it fills them. It moves items and fluids, and it can also
+  fill a locomotive with coal and water. Leave room for one actuator per cart: carts of a train are 1.6 blocks apart.
+
+## Tank Cart
+
+A Minecart and a Copper Tank: **32 buckets** of one fluid. Use buckets on it, or actuators. Broken, it keeps what is inside.
+
+## Steel Rail
+
+For long ways: carts can go **16 blocks per second** on it, twice as fast as on other rails. It only goes straight, up and down, so use normal rails for the corners; trains slow down for
+them by themselves. 16 rails from 6 Steel Ingots and Treated Planks.

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -7,11 +8,18 @@ import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Carts that hang together. The one in front moves on the rails like any cart of vanilla's; the others are put on the way it took, each
@@ -29,6 +37,9 @@ final class Train {
     /** Vanilla slows down a cart with somebody in it when it moves. */
     private static final double RIDDEN = 0.75;
     private static final double LITTLE = 1.0E-4, FAR = 3;
+    /** In a station: how often it looks into the carts, how long nothing must happen there, and how hard it pushes a train off. */
+    private static final int LOOK_INTERVAL = 20, QUIET = 100;
+    private static final double PUSH = 0.3;
 
     /** The first one is in front. */
     final List<AbstractMinecart> carts;
@@ -42,6 +53,13 @@ final class Train {
     private double[] behind;
     private Vec3 ahead; // which way the first one goes, horizontal
     private double speed;
+    private boolean stopped; // by a signal or in a station
+
+    /** Where the first cart is or has just been, whether it may leave, and how long nothing has changed in the carts. */
+    @Nullable
+    private BlockPos station;
+    private boolean mayLeave;
+    private int quiet, cargo;
 
     Train(List<AbstractMinecart> carts, boolean incomplete) {
         this.carts = carts;
@@ -78,8 +96,17 @@ final class Train {
             return;
         }
         AbstractMinecart first = this.carts.getFirst();
+        if (this.stopped) {
+            first.setPos(this.way.getFirst()); // or it would creep down a slope
+        }
         double moved = advance(first);
         double speed = speed(first, moved);
+        if (this.stopped) {
+            this.speed = 0;
+            first.setDeltaMovement(Vec3.ZERO);
+            follow(moved);
+            return;
+        }
         if (moved == 0 && speed == 0) {
             this.speed = 0;
             first.setDeltaMovement(0, first.getDeltaMovement().y, 0);
@@ -140,8 +167,11 @@ final class Train {
                 pull += heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        boolean stop = isStop(first);
-        if (pull != 0 && !stop && burn()) {
+        this.stopped = pull >= 0 && (waitsInStation(first, pull != 0) || pull > 0 && isSignal(first));
+        if (this.stopped) {
+            return 0;
+        }
+        if (pull != 0 && burn()) {
             double most = first.getMaxSpeedWithRail() / (first.isVehicle() ? RIDDEN : 1);
             double before = moved < this.speed * RIDDEN / 2 ? Math.min(moved, this.speed) : this.speed; // something is in the way
             before = speed < 0 ? speed : before;
@@ -151,8 +181,71 @@ final class Train {
         return Math.abs(speed) < LITTLE ? 0 : speed;
     }
 
+    /** Until nothing has been put into the carts or taken out for a while, or redstone says go. */
+    private boolean waitsInStation(AbstractMinecart first, boolean pulled) {
+        BlockPos pos = first.getCurrentRailPosition();
+        if (!first.level().getBlockState(pos).is(ModBlocks.STATION_RAIL)) {
+            this.station = null;
+            return false;
+        }
+        if (!pos.equals(this.station)) {
+            this.station = pos;
+            this.mayLeave = false;
+            this.quiet = 0;
+            this.cargo = cargo();
+        }
+        if (this.mayLeave) {
+            return false;
+        }
+        boolean signal = first.level().hasNeighborSignal(pos);
+        if (!signal && ++this.quiet % LOOK_INTERVAL == 0) {
+            int cargo = cargo();
+            if (cargo != this.cargo) {
+                this.cargo = cargo;
+                this.quiet = 0;
+            }
+        }
+        this.mayLeave = signal || this.quiet >= QUIET;
+        if (this.mayLeave) {
+            leave(first, pos, pulled);
+        }
+        return !this.mayLeave;
+    }
+
+    /** Back where it came from if the rails end here. Without a locomotive it gets a push. */
+    private void leave(AbstractMinecart first, BlockPos pos, boolean pulled) {
+        BlockPos next = pos.relative(Direction.getNearest(this.ahead.x, 0, this.ahead.z));
+        boolean ends = BlockPos.betweenClosedStream(next.below(), next.above()).noneMatch(p -> BaseRailBlock.isRail(first.level(), p));
+        if (pulled && ends) {
+            this.carts.forEach(c -> {
+                if (c instanceof Locomotive engine) {
+                    engine.turnAround();
+                }
+            });
+        } else if (!pulled) {
+            first.setDeltaMovement(this.ahead.scale(ends ? -PUSH : PUSH));
+        }
+    }
+
+    /** Changes when anything in the carts does. */
+    private int cargo() {
+        int hash = 0;
+        for (AbstractMinecart cart : this.carts) {
+            IItemHandler items = cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null);
+            for (int slot = 0; items != null && slot < items.getSlots(); slot++) {
+                ItemStack stack = items.getStackInSlot(slot);
+                hash = 31 * hash + (stack.isEmpty() ? 0 : stack.getItem().hashCode() + stack.getCount());
+            }
+            IFluidHandler fluids = cart.getCapability(Capabilities.FluidHandler.ENTITY, null);
+            for (int tank = 0; fluids != null && tank < fluids.getTanks(); tank++) {
+                hash = 31 * hash + fluids.getFluidInTank(tank).getAmount();
+            }
+        }
+        return hash;
+    }
+
     /** Like for all carts, a powered rail without power is a stop. */
-    private static boolean isStop(AbstractMinecart first) {
+    private static boolean isSignal(AbstractMinecart first) {
         BlockState rail = first.level().getBlockState(first.getCurrentRailPosition());
         return rail.getBlock() instanceof PoweredRailBlock powered && !powered.isActivatorRail() && !rail.getValue(PoweredRailBlock.POWERED);
     }

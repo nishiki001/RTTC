@@ -56,9 +56,10 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
 M6, rails (talked over with Gemini, `consult-rails`):
 16. [x] **Trains**: a chain couples any minecarts, up to 10. The first cart moves like vanilla's, the others follow the exact way it took.
 17. [x] **Steam locomotive**: coal and water, drives by itself or with a driver, keeps its chunks loaded while it drives.
-18. [ ] **Stations**: a rail where trains wait until nothing has been loaded or unloaded for a while. Actuators also reach carts (items, fluids, coal and water).
-19. [ ] **Tank cart**.
-20. [ ] **Steel rails** (faster on straight track) and a **routing switch** (by the locomotive's colour, or full/empty).
+18. [x] **Stations**: a rail where trains wait until nothing has been loaded or unloaded for a while. Actuators also reach carts (items, fluids, coal and water).
+19. [x] **Tank cart**.
+20. [x] **Steel rails**, faster on straight track.
+22. [ ] **Routing switch**: by the locomotive's colour, or full/empty.
 21. [ ] **Tunnel bore**: drives by itself, digs 3x3, lays rails, pulls chest carts.
 
 ## Milestones

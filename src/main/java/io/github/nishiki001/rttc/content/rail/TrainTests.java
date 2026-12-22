@@ -1,15 +1,22 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.MinecartChest;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ForcedChunksSavedData;
@@ -18,6 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.RailBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
@@ -48,12 +56,23 @@ public final class TrainTests {
         }
     }
 
-    private static void loop(GameTestHelper h) {
+    private static void special(GameTestHelper h, Block rail, int x, int z, RailShape shape) {
+        BlockPos pos = new BlockPos(x, Y, z);
+        h.setBlock(pos.below(), Blocks.STONE);
+        h.getLevel().setBlock(h.absolutePos(pos), rail.defaultBlockState().setValue(StraightRailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    private static void loop(GameTestHelper h, boolean steel) {
         for (int i = 1; i < 6; i++) {
-            rail(h, i, 0, RailShape.EAST_WEST);
-            rail(h, i, 6, RailShape.EAST_WEST);
-            rail(h, 0, i, RailShape.NORTH_SOUTH);
-            rail(h, 6, i, RailShape.NORTH_SOUTH);
+            for (int side : new int[] {0, 6}) {
+                if (steel) {
+                    special(h, ModBlocks.STEEL_RAIL.get(), i, side, RailShape.EAST_WEST);
+                    special(h, ModBlocks.STEEL_RAIL.get(), side, i, RailShape.NORTH_SOUTH);
+                } else {
+                    rail(h, i, side, RailShape.EAST_WEST);
+                    rail(h, side, i, RailShape.NORTH_SOUTH);
+                }
+            }
         }
         rail(h, 0, 0, RailShape.SOUTH_EAST);
         rail(h, 6, 0, RailShape.SOUTH_WEST);
@@ -87,7 +106,17 @@ public final class TrainTests {
     /** Around four corners again and again, without losing or pushing anybody. */
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void staysTogetherInCurves(GameTestHelper h) {
-        loop(h);
+        rounds(h, false);
+    }
+
+    /** Twice as fast on the straight parts, and still not off the rails. */
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void staysOnSteelRails(GameTestHelper h) {
+        rounds(h, true);
+    }
+
+    private static void rounds(GameTestHelper h, boolean steel) {
+        loop(h, steel);
         Locomotive locomotive = locomotive(h, 5, 0);
         List<AbstractMinecart> carts = new ArrayList<>(List.of(locomotive));
         for (double x : new double[] {3.4, 1.8, 0.9}) {
@@ -111,7 +140,7 @@ public final class TrainTests {
             }
         });
         h.runAfterDelay(240, () -> {
-            h.assertTrue(driven[0] > 60, "should have driven several rounds, but only " + driven[0]);
+            h.assertTrue(driven[0] > (steel ? 90 : 60) && (steel || driven[0] < 100), "should have driven several rounds, but only " + driven[0]);
             h.succeed();
         });
     }
@@ -138,6 +167,78 @@ public final class TrainTests {
                 });
             });
         });
+    }
+
+    /** Waits while something is loaded, then goes back, because the rails end behind the station. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void waitsInStation(GameTestHelper h) {
+        line(h);
+        h.setBlock(new BlockPos(7, Y, 3), Blocks.AIR);
+        special(h, ModBlocks.STATION_RAIL.get(), 6, 3, RailShape.EAST_WEST);
+        Locomotive locomotive = locomotive(h, 3, 3);
+        MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 1.4, 3);
+        couple(h, chest);
+        locomotive.start(EAST);
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(locomotive.getX() > h.absolutePos(new BlockPos(6, Y, 3)).getX(), "should be in the station, is at " + x(h, locomotive));
+            chest.setItem(0, new ItemStack(Items.COBBLESTONE));
+            h.runAfterDelay(80, () -> {
+                h.assertTrue(x(h, locomotive) > 6, "something was loaded, so it should wait longer");
+                h.runAfterDelay(80, () -> {
+                    h.assertTrue(x(h, locomotive) < 4, "should go back where it came from, is at " + x(h, locomotive));
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void redstoneSendsTrainOff(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.STATION_RAIL.get(), 4, 3, RailShape.EAST_WEST);
+        Locomotive locomotive = locomotive(h, 2, 3);
+        locomotive.start(EAST);
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(locomotive.blockPosition().equals(h.absolutePos(new BlockPos(4, Y, 3))), "should wait, is at " + x(h, locomotive));
+            h.setBlock(new BlockPos(4, Y - 1, 3), Blocks.REDSTONE_BLOCK);
+            h.runAfterDelay(20, () -> {
+                h.assertTrue(x(h, locomotive) > 5.5, "should go at once, is at " + x(h, locomotive));
+                h.succeed();
+            });
+        });
+    }
+
+    /** Out of a chest cart into a tank's neighbour and so on: what an actuator does with blocks it does with carts. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void actuatorsReachCarts(GameTestHelper h) {
+        rail(h, 3, 3, RailShape.EAST_WEST);
+        MinecartChest cart = cart(h, EntityType.CHEST_MINECART, 3.5, 3);
+        cart.setItem(5, new ItemStack(Items.COBBLESTONE, 10));
+        BlockPos actuator = new BlockPos(3, Y, 2), chest = actuator.north();
+        h.setBlock(chest, Blocks.CHEST);
+        h.setBlock(actuator, ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.SOUTH));
+        h.setBlock(actuator.east(), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.WEST));
+        h.setBlock(actuator.east(2), ModBlocks.BOILER.get());
+        var tag = h.getBlockEntity(actuator.east(2)).saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("steam", 2000);
+        h.getBlockEntity(actuator.east(2)).loadWithComponents(tag, h.getLevel().registryAccess());
+        h.succeedWhen(() -> {
+            ChestBlockEntity there = h.getBlockEntity(chest);
+            h.assertTrue(there.countItem(Items.COBBLESTONE) == 10 && cart.isEmpty(), "should empty the cart, moved " + there.countItem(Items.COBBLESTONE));
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void tankCartKeepsItsFluid(GameTestHelper h) {
+        line(h);
+        TankCart cart = cart(h, ModEntities.TANK_CART.get(), 3.5, 3);
+        cart.tank.fill(new FluidStack(Fluids.WATER, 5000), IFluidHandler.FluidAction.EXECUTE);
+        cart.destroy(cart.getDropItem());
+        ItemStack stack = h.getEntities(EntityType.ITEM).stream().map(ItemEntity::getItem).filter(s -> s.is(ModItems.TANK_CART)).findFirst().orElse(ItemStack.EMPTY);
+        TankCart again = cart(h, ModEntities.TANK_CART.get(), 5.5, 3);
+        again.readItem(stack);
+        h.assertTrue(again.tank.getFluidAmount() == 5000, "should still have 5 buckets, has " + again.tank.getFluidAmount());
+        h.succeed();
     }
 
     /** In the middle of the train it pushes one cart and pulls the other, whichever way it goes. */

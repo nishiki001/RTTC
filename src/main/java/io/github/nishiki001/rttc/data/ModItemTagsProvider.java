@@ -69,6 +69,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
         tag(ModTags.BRONZE_INGOTS).add(ModItems.BRONZE_INGOT.get());
         tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS);
+        copy(BlockTags.RAILS, ItemTags.RAILS);
         tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get());
         tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get());

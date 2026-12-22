@@ -40,8 +40,8 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
     public static final int STROKE = 40;
     private static final int LOOK_INTERVAL = 10;
 
-    private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
-    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
+    private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK, Capabilities.ItemHandler.ENTITY_AUTOMATION);
+    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK, Capabilities.FluidHandler.ENTITY);
     private final Spin crank = new Spin(18);
     private int force, progress;
     private boolean working;

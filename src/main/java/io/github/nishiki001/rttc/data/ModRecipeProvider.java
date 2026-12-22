@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.rail.TankCart;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
@@ -417,6 +418,14 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ROCK_DRILL)
                 .pattern("BTB").pattern("BPB").pattern(" S ")
                 .define('B', ModTags.BRONZE_PLATES).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('P', Items.PISTON).define('S', ModTags.STEEL_INGOTS)
+                .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TANK_CART).requires(Items.MINECART).requires(ModBlocks.TANKS.get(TankCart.MATERIAL))
+                .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.STATION_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEEL_RAIL, 16)
+                .pattern("S S").pattern("SPS").pattern("S S")
+                .define('S', ModTags.STEEL_INGOTS).define('P', ModBlocks.TREATED_PLANKS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LOCOMOTIVE)
                 .pattern("BE").pattern("PM")

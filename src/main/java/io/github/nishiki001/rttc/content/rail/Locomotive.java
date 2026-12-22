@@ -25,9 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -41,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
  * Pulls or pushes the {@link Train} it belongs to. While it is switched on and has fuel it keeps the chunks around it loaded, or a train
  * would stop as soon as nobody is near.
  */
-public class Locomotive extends AbstractMinecart {
+public class Locomotive extends RailCart {
     public static final TicketController TICKETS = new TicketController(RTTC.id("locomotive"));
     public static final int BUCKETS = 8;
     /** Ticks of driving for 1 mB of water: a bucket for 100 seconds, which is 800 blocks. */
@@ -91,6 +89,11 @@ public class Locomotive extends AbstractMinecart {
         }
         this.entityData.set(HEADING, yaw);
         this.entityData.set(RUNNING, true);
+    }
+
+    /** Goes on the other way. */
+    void turnAround() {
+        this.entityData.set(HEADING, this.entityData.get(HEADING) + 180);
     }
 
     void stop() {
@@ -219,13 +222,7 @@ public class Locomotive extends AbstractMinecart {
     }
 
     @Override
-    public ItemStack getPickResult() {
-        return new ItemStack(getDropItem());
-    }
-
-    @Override
-    public void destroy(Item dropItem) {
-        super.destroy(dropItem);
+    protected void dropContents() {
         spawnAtLocation(this.fuel.getStackInSlot(0).copy());
     }
 

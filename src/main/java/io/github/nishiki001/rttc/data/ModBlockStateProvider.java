@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -92,6 +94,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
         locomotive();
+        straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
+        straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
         whistle();
         harvester();
         treeSaw();
@@ -478,6 +482,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
         collar(actuatorBody("mechanical_actuator_item"));
         directional(ModBlocks.ACTUATOR.get(), body);
+    }
+
+    private void straightRail(Block block, String name) {
+        ResourceLocation texture = modLoc("block/" + name);
+        ModelFile flat = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", texture).renderType("cutout"),
+                up = models().withExistingParent(name + "_raised_ne", mcLoc("block/template_rail_raised_ne")).texture("rail", texture).renderType("cutout"),
+                down = models().withExistingParent(name + "_raised_sw", mcLoc("block/template_rail_raised_sw")).texture("rail", texture).renderType("cutout");
+        getVariantBuilder(block).forAllStatesExcept(state -> {
+            RailShape shape = state.getValue(StraightRailBlock.SHAPE);
+            boolean alongX = shape == RailShape.EAST_WEST || shape == RailShape.ASCENDING_EAST || shape == RailShape.ASCENDING_WEST;
+            ModelFile model = !shape.isAscending() ? flat : shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST ? up : down;
+            return ConfiguredModel.builder().modelFile(model).rotationY(alongX ? 90 : 0).build();
+        }, StraightRailBlock.WATERLOGGED);
     }
 
     /** Its front is north. The driver stands between the boiler and the coal. */

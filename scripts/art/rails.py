@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, GOLD, IRON, STEEL, shade
+from ramps import BRONZE, COPPER, GOLD, IRON, STEEL, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 DARK = [(16, 16, 18), (40, 40, 44), (72, 72, 78), (110, 110, 118)]
@@ -25,9 +25,9 @@ xkBbbbbbbBBBBbx.
 xkbdddddddddddx.
 .xxxxxxxxxxxxxx.
 xiiiiiiiiiiiiiix
-.xIIxxIIxxIIxx..
-.IixIIixIIixII..
-.xiixxiixxiix...
+.xIIx.xIIx.xIIx.
+.xiix.xiix.xiix.
+..xx...xx...xx..
 ................
 """.split()
 COLOURS = {"x": shade(DARK, 0.1), "k": shade(DARK, 0.7), "B": shade(BRONZE, 0.9), "b": shade(BRONZE, 0.6), "d": shade(BRONZE, 0.3),
@@ -43,4 +43,51 @@ def drawn(rows):
     return im
 
 
+TANK_CART = """
+................
+...cccccccccc...
+...c12212222c...
+...c1ww1www2c...
+...cwwwwwwwwc...
+...cwwwwwwwwc...
+...cwwwwwwwwc...
+.xxxxxxxxxxxxxx.
+.xIIIIIIIIIIIix.
+.xIiiiiiiiiiiix.
+.xIiiiiiiiiiiix.
+.xiiiiiiiiiiiix.
+.xxxxxxxxxxxxxx.
+..xIIx....xIIx..
+..xiix....xiix..
+................
+""".split()
+COLOURS |= {"c": shade(COPPER, 0.5), "1": (225, 240, 245), "2": (170, 200, 215), "w": (47, 86, 200)}
+
+
+def vanilla(name):
+    return Image.open(art.open(f"assets/minecraft/textures/block/{name}.png")).convert("RGBA")
+
+
+def recoloured(im, colour):
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            if a:
+                im.putpixel((x, y), (*colour(r, g, b), 255))
+    return im
+
+
+def is_metal(r, g, b):
+    return max(r, g, b) - min(r, g, b) < 12
+
+
+recoloured(vanilla("rail"), lambda r, g, b: shade(STEEL, 0.35 + 0.6 * r / 255) if is_metal(r, g, b) else (r * 11 // 20, g * 11 // 20, b * 11 // 20)) \
+    .save(OUT / "block/steel_rail.png", optimize=True)
+station = vanilla("detector_rail")
+for y in range(5, 11):
+    for x in range(5, 11):
+        edge = x in (5, 10) or y in (5, 10)
+        station.putpixel((x, y), (*(shade(BRONZE, 0.15) if edge else shade(BRONZE, 0.95 if x + y < 14 else 0.65)), 255))
+station.save(OUT / "block/station_rail.png", optimize=True)
+drawn(TANK_CART).save(OUT / "item/tank_cart.png", optimize=True)
 drawn(LOCOMOTIVE).save(OUT / "item/locomotive.png", optimize=True)

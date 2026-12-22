@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SPS",
+    "S S"
+  ],
+  "result": {
+    "count": 16,
+    "id": "rttc:steel_rail"
+  }
+}

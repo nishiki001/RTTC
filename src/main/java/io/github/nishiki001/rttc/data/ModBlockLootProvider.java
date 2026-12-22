@@ -61,6 +61,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
         dropSelf(ModBlocks.WHISTLE.get());
+        dropSelf(ModBlocks.STATION_RAIL.get());
+        dropSelf(ModBlocks.STEEL_RAIL.get());
         dropSelf(ModBlocks.STAMP_MILL.get());
         dropSelf(ModBlocks.BEAM_ENGINE.get());
         dropSelf(ModBlocks.BRONZE_CASING.get());
