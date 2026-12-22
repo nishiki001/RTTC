@@ -30,7 +30,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
-                ModBlocks.TRIP_HAMMER.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
+                ModBlocks.TRIP_HAMMER.get(), ModBlocks.WHISTLE.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
+import io.github.nishiki001.rttc.content.gear.BackpackMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
@@ -10,6 +11,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Menu types. Their screens are registered in the client entry point. */
@@ -29,6 +31,8 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<SortingPipeMenu>> SORTING_PIPE =
             ModRegistries.MENU_TYPES.register("sorting_pipe", () -> new MenuType<>(SortingPipeMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<BackpackMenu>> BACKPACK =
+            ModRegistries.MENU_TYPES.register("backpack", () -> IMenuTypeExtension.create(BackpackMenu::new));
     public static final Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> METAL_CHESTS = metalChests();
 
     private static Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> metalChests() {

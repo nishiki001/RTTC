@@ -85,6 +85,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("item.rttc.backpack", "Backpack");
+        add("item.rttc.diving_helmet", "Diving Helmet");
+        add("item.rttc.rock_drill", "Rock Drill");
+        add("block.rttc.whistle", "Steam Whistle");
+        add("tooltip.rttc.diving_helmet", "Air for %s:%s");
+        add("tooltip.rttc.rock_drill", "%s of %s mB steam");
+        add("message.rttc.whistle.no_steam", "It needs steam: put it on a boiler that is more than half full, or on a pipe");
+        add("subtitles.rttc.steam_whistle", "Steam whistle blows");
+        add("jei.rttc.backpack", "Right-click to open. Has room for 18 stacks, but not for another backpack. Can be dyed.");
+        add("jei.rttc.diving_helmet", "Holds air for 5 minutes under water, and fills up again above in a few seconds.");
+        add("jei.rttc.rock_drill", "Digs stone and earth faster than diamond, and never breaks. Uses 10 mB of steam for each block. Right-click a boiler or a tank of steam to fill it.");
+        add("jei.rttc.whistle", "Goes on top of a boiler or a fluid pipe with steam. Right-click or redstone blows it, sneak and right-click tunes it.");
         add("block.rttc.harvester", "Harvester");
         add("block.rttc.tree_saw", "Tree Saw");
         add("message.rttc.tree_saw.waiting", "Waiting for a tree in front of its blade");

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
+import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -9,7 +10,9 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModMenus;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -17,6 +20,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -36,6 +40,7 @@ public final class RTTCClient {
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
+            e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
@@ -112,6 +117,8 @@ public final class RTTCClient {
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         modBus.addListener(ClassicLook::itemColors);
+        modBus.addListener(RegisterColorHandlersEvent.Item.class,
+                e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
         modBus.addListener(ClassicTextures::onAddPackFinders);
         ClassicWorldPayload.clientHandler = classic -> {
             ClassicWorld.setActive(classic);

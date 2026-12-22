@@ -26,6 +26,7 @@ public final class RTTCDataGen {
         gen.addProvider(event.includeClient(), new ModBlockStateProvider(out, files));
         gen.addProvider(event.includeClient(), new ModItemModelProvider(out, files));
         gen.addProvider(event.includeClient(), new ModLanguageProvider(out));
+        gen.addProvider(event.includeClient(), new ModSoundProvider(out, files));
 
         gen.addProvider(event.includeServer(), new ModRecipeProvider(out, lookup));
         gen.addProvider(event.includeServer(), new LootTableProvider(out, Set.of(),

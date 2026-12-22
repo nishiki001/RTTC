@@ -130,6 +130,17 @@ public class BoilerBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Steam for a container, at most this many mB, all at once. */
+    public int draw(int most) {
+        int ticks = this.pressure ? Math.min(this.steam, most / MB) : 0;
+        if (ticks > 0) {
+            this.steam -= ticks;
+            this.pressure = this.steam > 0;
+            setChanged();
+        }
+        return ticks * MB;
+    }
+
     void serverTick() {
         int full = FULL * this.size;
         if (this.steam >= full) {

@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.fluid.TankItem;
+import io.github.nishiki001.rttc.content.gear.BackpackItem;
+import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
+import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
@@ -11,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
@@ -97,6 +101,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TREATED_PLANKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_PLANKS);
     public static final DeferredItem<BlockItem> TREATED_STAIRS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_STAIRS);
     public static final DeferredItem<BlockItem> TREATED_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREATED_SLAB);
+
+    public static final DeferredItem<BackpackItem> BACKPACK = ModRegistries.ITEMS.registerItem("backpack", BackpackItem::new);
+    public static final DeferredItem<DivingHelmetItem> DIVING_HELMET = ModRegistries.ITEMS.registerItem("diving_helmet",
+            p -> new DivingHelmetItem(ModArmorMaterials.DIVING, p.durability(ArmorItem.Type.HELMET.getDurability(15))));
+    public static final DeferredItem<RockDrillItem> ROCK_DRILL = ModRegistries.ITEMS.registerItem("rock_drill", RockDrillItem::new);
+    public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");

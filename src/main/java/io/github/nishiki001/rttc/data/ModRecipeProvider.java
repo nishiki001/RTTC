@@ -406,6 +406,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BBB").pattern("PWP")
                 .define('P', ModItems.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('W', ModBlocks.SAW)
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BACKPACK)
+                .pattern("LTL").pattern("LCL").pattern("LLL")
+                .define('L', Tags.Items.LEATHERS).define('T', Tags.Items.STRINGS).define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_leather", has(Tags.Items.LEATHERS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.DIVING_HELMET)
+                .pattern("BBB").pattern("BGB")
+                .define('B', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ROCK_DRILL)
+                .pattern("BTB").pattern("BPB").pattern(" S ")
+                .define('B', ModTags.BRONZE_PLATES).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('P', Items.PISTON).define('S', ModTags.STEEL_INGOTS)
+                .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.WHISTLE)
+                .pattern(" G ").pattern("BRB").pattern(" B ")
+                .define('B', ModTags.BRONZE_PLATES).define('G', Tags.Items.INGOTS_GOLD).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.CONVEYOR_BELT, 6)
                 .pattern("LLL").pattern("PSP")
                 .define('L', Tags.Items.LEATHERS).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

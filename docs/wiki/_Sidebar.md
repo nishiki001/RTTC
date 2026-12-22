@@ -10,6 +10,7 @@
 - [Tanks](Tanks.md)
 - [Farming](Farming.md)
 - [Leather](Leather.md)
+- [Gear](Gear.md)
 - [Water Power](Water-Power.md)
 - [Wind Power](Wind-Power.md)
 - [Crucible](Crucible.md)

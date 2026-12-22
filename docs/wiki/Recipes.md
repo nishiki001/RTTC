@@ -312,3 +312,36 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Fire Bricks | Fire Bricks | Fire Bricks |
 | Fire Bricks | Bloomery | Fire Bricks |
 | Fire Bricks | Fire Bricks | Fire Bricks |
+
+## Gear
+
+**Backpack** (a wooden chest in the middle)
+
+| | | |
+|---|---|---|
+| Leather | String | Leather |
+| Leather | Chest | Leather |
+| Leather | Leather | Leather |
+
+**Diving Helmet**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Plate | Bronze Plate |
+| Bronze Plate | Glass | Bronze Plate |
+
+**Rock Drill**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Glass Tank | Bronze Plate |
+| Bronze Plate | Piston | Bronze Plate |
+| | Steel Ingot | |
+
+**Steam Whistle**
+
+| | | |
+|---|---|---|
+| | Gold Ingot | |
+| Bronze Plate | Redstone Dust | Bronze Plate |
+| | Bronze Plate | |

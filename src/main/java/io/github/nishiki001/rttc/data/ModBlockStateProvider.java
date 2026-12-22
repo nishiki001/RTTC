@@ -91,6 +91,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         slabBlock(ModBlocks.TREATED_SLAB.get(), modLoc("block/treated_planks"), modLoc("block/treated_planks"));
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
+        whistle();
         harvester();
         treeSaw();
         fan();
@@ -476,6 +477,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
         collar(models().withExistingParent("mechanical_actuator_collar", mcLoc("block/block")).texture("particle", mcLoc("block/iron_block")));
         collar(actuatorBody("mechanical_actuator_item"));
         directional(ModBlocks.ACTUATOR.get(), body);
+    }
+
+    private void whistle() {
+        BlockModelBuilder model = part("whistle", "bronze_casing").texture("gold", mcLoc("block/gold_block"));
+        box(model, "#metal", 7, 0, 7, 9, 7, 9);
+        box(model, "#gold", 6, 3, 6, 10, 5, 10);
+        box(model, "#gold", 5, 7, 5, 11, 8, 11);
+        box(model, "#metal", 7, 8, 7, 9, 10, 9);
+        box(model, "#gold", 5, 10, 5, 11, 15, 11);
+        box(model, "#metal", 7, 15, 7, 9, 16, 9);
+        simpleBlock(ModBlocks.WHISTLE.get(), model);
     }
 
     /** The hub; the renderer draws the arms, three times as big as their model. */

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.FanBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
@@ -29,12 +30,14 @@ import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -115,6 +118,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreeSawBlockEntity>> TREE_SAW =
             ModRegistries.BLOCK_ENTITY_TYPES.register("tree_saw", () -> BlockEntityType.Builder.of(TreeSawBlockEntity::new, ModBlocks.TREE_SAW.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WhistleBlockEntity>> WHISTLE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StampMillBlockEntity>> STAMP_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("stamp_mill", () -> BlockEntityType.Builder.of(StampMillBlockEntity::new, ModBlocks.STAMP_MILL.get()).build(null));
@@ -197,8 +203,11 @@ public final class ModBlockEntities {
                 ModBlocks.FLUID_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRILL.get(), // holds nothing, but pipes connect to its opening
-                (drill, side) -> side == drill.getBlockState().getValue(FacingMachineBlock.FACING) ? EmptyItemHandler.INSTANCE : null);
+        for (var gatherer : List.of(DRILL, HARVESTER, TREE_SAW)) { // they hold nothing for others, but pipes connect to their opening
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
+        }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end

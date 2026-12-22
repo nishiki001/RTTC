@@ -39,7 +39,8 @@ public abstract class GathererBlockEntity extends BlockEntity implements Kinetic
         return true;
     }
 
-    protected Direction outlet() {
+    /** The side where things come out. */
+    public Direction outlet() {
         return getBlockState().getValue(FacingMachineBlock.FACING);
     }
 

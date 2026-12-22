@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import net.minecraft.core.BlockPos;
@@ -47,6 +48,12 @@ public class BoilerBlock extends FireboxBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
             BlockHitResult hit) {
+        if (stack.getItem() instanceof RockDrillItem && level.getBlockEntity(pos) instanceof BoilerBlockEntity boiler) {
+            if (!level.isClientSide) {
+                RockDrillItem.fill(stack, boiler, player);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         return level.getBlockEntity(pos) instanceof BoilerBlockEntity boiler ? MachineFilling.use(stack, level, player, hand, boiler.tank, boiler.fuel)
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc;
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -15,8 +16,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.slf4j.Logger;
 
 @Mod(RTTC.MODID)
@@ -36,6 +37,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RiceBlock::onToolUse);
+        NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
         NeoForge.EVENT_BUS.addListener(KineticNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);

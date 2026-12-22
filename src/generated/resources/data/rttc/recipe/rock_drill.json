@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "item": "rttc:glass_tank"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "BPB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:rock_drill"
+  }
+}

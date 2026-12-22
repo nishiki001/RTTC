@@ -368,3 +368,5 @@
   The winch does all the work and saves the direction, the cage is an ordinary saved entity that discards itself unless its winch claims it. Two stops only.
 - 2026-12-23: Harvester and tree saw. The harvester fits vanilla's 9x9 field with water in the middle. The tree saw only fells what has natural leaves, and tells trees apart by the
   leaves' own distance count. Both share `GathererBlockEntity` with the drill: break, hold, eject, need no power while full.
+- 2026-12-23: Gear. The backpack is a stack with vanilla's container component and `ChestMenu`; its own slot is locked while open. The diving helmet uses `LivingBreatheEvent`. The rock drill
+  takes steam in mB (`FluidHandlerItemStack`), only from boilers and tanks, never gives it back. Our first own sound (whistle) is made by a script, `scripts/sound/`, not downloaded.

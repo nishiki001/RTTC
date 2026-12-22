@@ -1,0 +1,11 @@
+{
+  "steam_whistle": {
+    "sounds": [
+      {
+        "attenuation_distance": 96,
+        "name": "rttc:steam_whistle"
+      }
+    ],
+    "subtitle": "subtitles.rttc.steam_whistle"
+  }
+}

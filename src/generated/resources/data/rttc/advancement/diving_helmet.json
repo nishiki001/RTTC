@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:bronze",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:diving_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.diving_helmet.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:diving_helmet"
+    },
+    "title": {
+      "translate": "advancements.rttc.diving_helmet.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

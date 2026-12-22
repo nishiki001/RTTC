@@ -51,7 +51,7 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
 12. [x] **Stamp mill**: 2 raw ore → 3 crushed. Loud, visible, no screen. The macerator (2 for 1) stays for electricity. No washing step.
 13. [x] **Lift** (rope and platform) and **fan** (pushes items and mobs, nothing else).
 14. [x] **Harvester**: a scythe rotor that cuts and replants crops. **Tree saw**.
-15. [ ] Fun: leather backpack, bronze diving helmet, steam whistle, handheld steam drill.
+15. [x] Fun: leather backpack, bronze diving helmet, steam whistle, rock drill (handheld, on steam).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

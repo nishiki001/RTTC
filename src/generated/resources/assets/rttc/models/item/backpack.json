@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/backpack",
+    "layer1": "rttc:item/backpack_overlay"
+  }
+}

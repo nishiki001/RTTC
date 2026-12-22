@@ -54,7 +54,7 @@ public class TreeSawBlockEntity extends GathererBlockEntity {
     }
 
     @Override
-    protected Direction outlet() {
+    public Direction outlet() {
         return getBlockState().getValue(FacingMachineBlock.FACING).getOpposite();
     }
 

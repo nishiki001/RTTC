@@ -1,0 +1,140 @@
+package io.github.nishiki001.rttc.content.gear;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.WhistleBlock;
+import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Backpack, diving helmet, rock drill and steam whistle. */
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class GearTests {
+    private static final String EMPTY = "empty";
+    private static final int HOTBAR = 9 * (BackpackItem.ROWS + 3); // the first of its slots in the menu
+
+    private GearTests() {}
+
+    private static BackpackMenu open(Player player, ItemStack backpack) {
+        return new BackpackMenu(1, player.getInventory(), backpack, InteractionHand.MAIN_HAND);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void backpackKeepsItsThings(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack backpack = new ItemStack(ModItems.BACKPACK.get());
+        player.getInventory().setItem(0, backpack);
+        player.getInventory().setItem(1, new ItemStack(Items.DIAMOND, 5));
+        player.getInventory().setItem(2, new ItemStack(ModItems.BACKPACK.get()));
+        BackpackMenu menu = open(player, backpack);
+        menu.clicked(HOTBAR + 1, 0, ClickType.QUICK_MOVE, player);
+        menu.clicked(HOTBAR + 2, 0, ClickType.QUICK_MOVE, player);
+        h.assertTrue(player.getInventory().getItem(1).isEmpty() && !player.getInventory().getItem(2).isEmpty(), "diamonds go in, another backpack doesn't");
+        h.assertTrue(open(player, backpack).getSlot(0).getItem().getCount() == 5, "should still be there when opened again");
+        h.assertTrue(open(player, backpack.copy()).getSlot(0).getItem().is(Items.DIAMOND), "and be part of the item");
+        h.succeed();
+    }
+
+    /** Or it could be put into itself, or be thrown away and still be emptied. */
+    @GameTest(template = EMPTY)
+    public static void openBackpackStaysInHand(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack backpack = new ItemStack(ModItems.BACKPACK.get());
+        player.getInventory().setItem(0, backpack);
+        BackpackMenu menu = open(player, backpack);
+        menu.clicked(HOTBAR, 0, ClickType.PICKUP, player);
+        menu.clicked(HOTBAR, 0, ClickType.QUICK_MOVE, player);
+        menu.clicked(HOTBAR, 1, ClickType.THROW, player);
+        menu.clicked(0, 0, ClickType.SWAP, player);
+        menu.clicked(HOTBAR + 5, 0, ClickType.SWAP, player);
+        h.assertTrue(player.getInventory().getItem(0) == backpack && menu.getCarried().isEmpty() && menu.stillValid(player), "should not move");
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        h.assertFalse(menu.stillValid(player), "should close when it is gone");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void divingHelmetGivesAir(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack helmet = new ItemStack(ModItems.DIVING_HELMET.get());
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        player.tickCount = 20;
+        h.assertTrue(breathes(player, false) && DivingHelmetItem.air(helmet) == DivingHelmetItem.AIR - 1, "should breathe from the helmet");
+        helmet.set(ModDataComponents.AIR.get(), 0);
+        h.assertFalse(breathes(player, false), "should be out of air");
+        h.assertTrue(breathes(player, true) && DivingHelmetItem.air(helmet) > 0, "should fill up above water");
+        h.succeed();
+    }
+
+    private static boolean breathes(Player player, boolean above) {
+        LivingBreatheEvent event = new LivingBreatheEvent(player, above, 1, 4);
+        DivingHelmetItem.onBreathe(event);
+        return event.canBreathe();
+    }
+
+    private static BoilerBlockEntity boiler(GameTestHelper h, BlockPos pos, int steam) {
+        h.setBlock(pos, ModBlocks.BOILER.get());
+        BoilerBlockEntity boiler = h.getBlockEntity(pos);
+        var tag = boiler.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("steam", steam);
+        boiler.loadWithComponents(tag, h.getLevel().registryAccess());
+        return boiler;
+    }
+
+    @GameTest(template = EMPTY)
+    public static void rockDrillRunsOnSteam(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack drill = new ItemStack(ModItems.ROCK_DRILL.get());
+        var stone = Blocks.STONE.defaultBlockState();
+        h.assertFalse(drill.isCorrectToolForDrops(stone), "should do nothing without steam");
+        RockDrillItem.fill(drill, boiler(h, new BlockPos(2, 2, 2), BoilerBlockEntity.FULL), player);
+        h.assertTrue(RockDrillItem.steam(drill) == RockDrillItem.CAPACITY, "a full boiler has enough for it");
+        h.assertTrue(drill.isCorrectToolForDrops(stone) && drill.getDestroySpeed(stone) > 8 && drill.getDestroySpeed(Blocks.DIRT.defaultBlockState()) > 8, "should be fast");
+        h.assertFalse(drill.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "is no diamond pickaxe");
+        drill.getItem().mineBlock(drill, h.getLevel(), stone, h.absolutePos(BlockPos.ZERO), player);
+        h.assertTrue(RockDrillItem.steam(drill) == RockDrillItem.CAPACITY - RockDrillItem.PER_BLOCK, "a block costs steam");
+        RockDrillItem.Tank tank = new RockDrillItem.Tank(drill);
+        h.assertTrue(tank.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty() && tank.fill(new FluidStack(Fluids.WATER, 5), IFluidHandler.FluidAction.EXECUTE) == 0,
+                "nothing comes out, and no water goes in");
+        h.succeed();
+    }
+
+    /** A boiler fills it; redstone blows it once, and each blow costs steam. */
+    @GameTest(template = EMPTY)
+    public static void whistleBlowsOnRedstone(GameTestHelper h) {
+        BlockPos boiler = new BlockPos(2, 2, 2), whistle = boiler.above();
+        boiler(h, boiler, BoilerBlockEntity.FULL);
+        h.setBlock(whistle, ModBlocks.WHISTLE.get());
+        WhistleBlockEntity steam = h.getBlockEntity(whistle);
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(steam.inlet.getFluidInTank(0).getAmount() == WhistleBlockEntity.CAPACITY, "the boiler should fill it");
+            h.setBlock(boiler, Blocks.STONE);
+            h.setBlock(whistle.east(), Blocks.REDSTONE_BLOCK);
+            h.assertBlockProperty(whistle, WhistleBlock.POWERED, true);
+            h.runAfterDelay(5, () -> {
+                h.assertTrue(steam.inlet.getFluidInTank(0).getAmount() == WhistleBlockEntity.CAPACITY - WhistleBlockEntity.BLOW, "should blow just once");
+                h.succeed();
+            });
+        });
+    }
+}

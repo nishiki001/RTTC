@@ -34,6 +34,7 @@ import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
+import io.github.nishiki001.rttc.content.steam.WhistleBlock;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlock;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
@@ -119,6 +120,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));
+    public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<StampMillBlock> STAMP_MILL = ModRegistries.BLOCKS.register("stamp_mill",

@@ -50,10 +50,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BRONZE_INGOT.get());
         basicItem(ModItems.COKE.get());
         basicItem(ModItems.CREOSOTE_BUCKET.get());
+        withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
+        basicItem(ModItems.DIVING_HELMET.get());
+        withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "fluid_hatch",
                 "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "treated_planks",
-                "treated_stairs", "treated_slab"}) {
+                "treated_stairs", "treated_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
         withExistingParent("fluid_pipe", modLoc("block/fluid_pipe_item"));

@@ -1,0 +1,21 @@
+package io.github.nishiki001.rttc.data;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModSounds;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.SoundDefinition;
+import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
+
+/** sounds.json */
+public class ModSoundProvider extends SoundDefinitionsProvider {
+    public ModSoundProvider(PackOutput output, ExistingFileHelper files) {
+        super(output, RTTC.MODID, files);
+    }
+
+    @Override
+    public void registerSounds() {
+        add(ModSounds.STEAM_WHISTLE, SoundDefinition.definition().subtitle("subtitles.rttc.steam_whistle")
+                .with(sound(RTTC.id("steam_whistle")).attenuationDistance(ModSounds.WHISTLE_RANGE)));
+    }
+}
