@@ -132,6 +132,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRIP_HAMMER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));

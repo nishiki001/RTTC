@@ -167,6 +167,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BEAM_ENGINE)
+                .pattern("PPP").pattern("PEP").pattern("PSP")
+                .define('P', ModTags.STEEL_PLATES).define('E', ModBlocks.STEAM_ENGINE).define('S', ModBlocks.SHAFTS.get(KineticMaterial.STEEL))
+                .unlockedBy("has_plate", has(ModTags.STEEL_PLATES))
+                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TRIP_HAMMER.get())
                 .pattern(" S ").pattern("PHP").pattern("III")
                 .define('P', ModTags.BRONZE_PLATES).define('H', ModTags.HAMMERS).define('I', ModTags.IRON_PLATES).define('S', bronzeShaft)

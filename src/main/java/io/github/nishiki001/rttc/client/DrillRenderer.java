@@ -5,21 +5,16 @@ import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 /** The rods in the derrick and in the hole, and the bit at their end. */
-public final class DrillRenderer implements BlockEntityRenderer<DrillBlockEntity> {
+public final class DrillRenderer extends MovingPartRenderer<DrillBlockEntity> {
     static final ModelResourceLocation ROD = ModelResourceLocation.standalone(RTTC.id("block/bronze_shaft"));
     static final ModelResourceLocation BIT = ModelResourceLocation.standalone(RTTC.id("block/drill_bit"));
     /** The derrick's open layers. */
@@ -36,11 +31,8 @@ public final class DrillRenderer implements BlockEntityRenderer<DrillBlockEntity
             pose.pushPose();
             pose.translate(hole.getX() + 0.5, -layer, hole.getZ() + 0.5);
             pose.mulPose(Axis.YP.rotationDegrees(drill.angle(partialTick)));
-            pose.translate(-0.5, 0, -0.5);
-            Minecraft minecraft = Minecraft.getInstance();
-            minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null,
-                    minecraft.getModelManager().getModel(bit ? BIT : ROD), 1, 1, 1, LevelRenderer.getLightColor(drill.getLevel(), pos), overlay, ModelData.EMPTY,
-                    RenderType.cutout());
+            pose.translate(0, 0.5, 0);
+            draw(bit ? BIT : ROD, pose, buffers, LevelRenderer.getLightColor(drill.getLevel(), pos), overlay);
             pose.popPose();
         }
     }

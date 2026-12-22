@@ -15,8 +15,9 @@ import org.jetbrains.annotations.Nullable;
 /** Steam for a machine: straight from a boiler that touches it, or else what pipes bring. */
 public final class SteamSupply {
     /** Enough for 2 seconds, because pipes bring it twice a second. */
-    private static final int BUFFER = 40 * BoilerBlockEntity.MB;
+    private static final int TICKS = 40;
 
+    private final int users;
     private final FluidTank buffer;
     /** For pipes. */
     public final IFluidHandler inlet;
@@ -25,7 +26,13 @@ public final class SteamSupply {
     private boolean running;
 
     public SteamSupply(BlockEntity machine) {
-        this.buffer = new FluidTank(BUFFER, f -> f.is(ModFluids.STEAM)) {
+        this(machine, 1);
+    }
+
+    /** For a machine that uses as much as several others. Steam for more than one only comes through pipes. */
+    public SteamSupply(BlockEntity machine, int users) {
+        this.users = users;
+        this.buffer = new FluidTank(TICKS * users * BoilerBlockEntity.MB, f -> f.is(ModFluids.STEAM)) {
             @Override
             protected void onContentsChanged() {
                 if (machine.getLevel() != null) {
@@ -38,9 +45,9 @@ public final class SteamSupply {
 
     /** Every tick, before anything else. */
     public void look(ServerLevel level, BlockPos pos) {
-        this.boiler = BoilerBlockEntity.at(level, pos);
+        this.boiler = this.users == 1 ? BoilerBlockEntity.at(level, pos) : null;
         this.running = this.boiler != null ? this.boiler.hasPressure()
-                : this.buffer.getFluidAmount() >= (this.running ? BoilerBlockEntity.MB : BUFFER / 2); // or too little of it would make it stutter
+                : this.buffer.getFluidAmount() >= (this.running ? this.users * BoilerBlockEntity.MB : this.buffer.getCapacity() / 2); // or too little of it would make it stutter
     }
 
     public boolean isRunning() {
@@ -49,14 +56,19 @@ public final class SteamSupply {
 
     /** One tick's worth of steam, right after {@link #look}. */
     public boolean use() {
+        return use(1);
+    }
+
+    /** As much as this many users need in a tick. */
+    public boolean use(int users) {
         this.running = this.running && (this.boiler != null ? this.boiler.takeSteam()
-                : this.buffer.drain(BoilerBlockEntity.MB, IFluidHandler.FluidAction.EXECUTE).getAmount() == BoilerBlockEntity.MB);
+                : this.buffer.drain(users * BoilerBlockEntity.MB, IFluidHandler.FluidAction.EXECUTE).getAmount() == users * BoilerBlockEntity.MB);
         return this.running;
     }
 
     @Nullable
     public Component problem() {
-        return this.running ? null : Component.translatable(this.boiler == null ? "message.rttc.steam.no_boiler" : "message.rttc.steam.no_steam");
+        return this.running ? null : Component.translatable(this.users > 1 ? "message.rttc.steam.no_pipe" : this.boiler == null ? "message.rttc.steam.no_boiler" : "message.rttc.steam.no_steam");
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

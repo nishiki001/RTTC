@@ -355,3 +355,5 @@
   smelted once more, so there is no new brick item. Coke doesn't burn in charcoal hearths.
 - 2026-12-23: The blast furnace is a hearth that burns coke (`HearthFuel`), so 1 iron + 1 coke = 1 steel falls out of the fuel bar. Steel tools are iron's textures with a
   palette, like flint. Steel gets tools, plates, blocks and shafts, but no chest, tank or armor: a tier on everything would be a grind.
+- 2026-12-23: Beam engine = 8 steam engines = one large boiler, so there is no counting. It is the reason for steel shafts. A steam engine's steam follows its share of the
+  work; for a single small engine that is still all or nothing. Moving parts of machines are drawn through `client/MovingPartRenderer`.

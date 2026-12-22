@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "rttc:steam_engine"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "rttc:steel_shaft"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PEP",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:beam_engine"
+  }
+}

@@ -43,6 +43,23 @@ Two engines on one shaft make 4000 Nm. **Iron shafts break above 3200 Nm**, so u
 
 Don't connect an engine to water wheels or windmills: they turn at different speeds and jam.
 
+## Beam Engine
+
+A steam engine as big as a house: **16000 Nm at 4 rad/s**, as much as eight steam engines. At full work it needs all the steam of a large boiler, with less to do it needs less.
+
+You need [steel](Coke-and-Steel.md#steel): **9 Bronze Casings, 2 Blocks of Steel, 1 Fluid Hatch and 1 Beam Engine block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze
+Casing, `H` the Fluid Hatch, `S` a Block of Steel, `E` the Beam Engine block. `.` stays empty for the beam and the flywheel; a blank doesn't matter.
+
+| Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
+|---|---|---|
+| `C H C` | `  C  ` | `  .  ` |
+| `C C C` | `  S .` | `  .  ` |
+| `C E C` | `  . .` | `  .  ` |
+
+- **Steam** comes in at the back, through a [fluid pipe](Pipes.md#fluid-pipes) from the top of a large boiler. A boiler that only touches it isn't enough.
+- The **shaft** comes out at the front. Use **steel shafts**: it breaks all the others, even when nothing needs its power.
+- Right-click the Beam Engine block with an empty hand to see what is missing.
+
 ## Trip Hammer
 
 Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes

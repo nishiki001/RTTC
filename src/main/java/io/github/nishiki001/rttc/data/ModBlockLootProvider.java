@@ -60,6 +60,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LARGE_BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
+        dropSelf(ModBlocks.BEAM_ENGINE.get());
         dropSelf(ModBlocks.BRONZE_CASING.get());
         dropSelf(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         dropSelf(ModBlocks.FLUID_HATCH.get());

@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
-import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -39,9 +38,6 @@ public class SteamEngineBlock extends FacingMachineBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != ModBlockEntities.STEAM_ENGINE.get()) {
-            return null;
-        }
         return level.isClientSide ? (l, pos, s, be) -> ((SteamEngineBlockEntity) be).clientTick() : (l, pos, s, be) -> ((SteamEngineBlockEntity) be).serverTick();
     }
 }

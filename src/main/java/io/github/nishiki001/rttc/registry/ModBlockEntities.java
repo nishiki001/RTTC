@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
+import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlockEntity;
@@ -94,6 +95,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TripHammerBlockEntity>> TRIP_HAMMER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("trip_hammer",
                     () -> BlockEntityType.Builder.of(TripHammerBlockEntity::new, ModBlocks.TRIP_HAMMER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeamEngineBlockEntity>> BEAM_ENGINE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("beam_engine", () -> BlockEntityType.Builder.of(BeamEngineBlockEntity::new, ModBlocks.BEAM_ENGINE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBloomeryBlockEntity>> STEAM_BLOOMERY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("steam_bloomery",

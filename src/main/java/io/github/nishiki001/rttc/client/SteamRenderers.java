@@ -7,22 +7,16 @@ import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** The moving part of a machine, on top of its ordinary block model. */
-public abstract class SteamRenderers<T extends BlockEntity> implements BlockEntityRenderer<T> {
+/** One moving part of a machine, on top of its ordinary block model. */
+public abstract class SteamRenderers<T extends BlockEntity> extends MovingPartRenderer<T> {
     static final ModelResourceLocation FLYWHEEL = ModelResourceLocation.standalone(RTTC.id("block/steam_engine_flywheel"));
     static final ModelResourceLocation HAMMER_HEAD = ModelResourceLocation.standalone(RTTC.id("block/trip_hammer_head"));
 
@@ -40,26 +34,10 @@ public abstract class SteamRenderers<T extends BlockEntity> implements BlockEnti
     @Override
     public void render(T machine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         pose.pushPose();
-        pose.translate(0.5, 0.5, 0.5);
-        turn(facing(machine.getBlockState()), pose);
+        toFront(facing(machine.getBlockState()), pose);
         move(machine, partialTick, pose);
-        pose.translate(-0.5, -0.5, -0.5);
-        Minecraft minecraft = Minecraft.getInstance();
-        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null,
-                minecraft.getModelManager().getModel(this.part), 1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.cutout());
+        draw(this.part, pose, buffers, light, overlay);
         pose.popPose();
-    }
-
-    protected Direction facing(BlockState state) {
-        return state.getValue(FacingMachineBlock.FACING);
-    }
-
-    private static void turn(Direction facing, PoseStack pose) {
-        if (facing.getAxis().isVertical()) {
-            pose.mulPose(Axis.XP.rotationDegrees(facing == Direction.UP ? 90 : -90));
-        } else {
-            pose.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
-        }
     }
 
     static final class Engine extends SteamRenderers<SteamEngineBlockEntity> {

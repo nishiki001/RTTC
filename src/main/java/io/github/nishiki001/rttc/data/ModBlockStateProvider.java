@@ -75,6 +75,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing");
         steamEngine();
         tripHammer();
+        beamEngine();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
@@ -351,6 +352,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#wheel", 2.5F, 2.5F, 3.2F, 13.5F, 13.5F, 4.8F);
     }
 
+    /** The renderer draws everything that moves. Their middle is where they turn, so they reach far out of the block. */
+    private void beamEngine() {
+        ModelFile still = beamEngine("beam_engine", "steel_gearbox"), turning = beamEngine("beam_engine_turning", "steel_gearbox_turning");
+        horizontalBlock(ModBlocks.BEAM_ENGINE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+        BlockModelBuilder beam = part("beam_engine_beam", "steel_block");
+        largeBox(beam, "#metal", 6, 5, -10, 10, 11, 26);
+        box(beam, "#metal", 5, 3, 5, 11, 13, 11);
+        BlockModelBuilder rod = part("beam_engine_rod", "steel_block");
+        box(rod, "#metal", 7, 0, 7, 9, 16, 9);
+        BlockModelBuilder crank = part("beam_engine_crank", "steel_block");
+        largeBox(crank, "#metal", -12, 7, 7, 5, 9, 9); // the axle of the flywheel
+        box(crank, "#metal", 4, 6, 6, 6, 15, 10);
+        box(crank, "#metal", 6, 12.6F, 7, 10, 14.6F, 9);
+    }
+
+    private ModelFile beamEngine(String name, String front) {
+        return models().orientable(name, modLoc("block/bronze_casing"), modLoc("block/" + front), modLoc("block/bronze_casing"));
+    }
+
+    private BlockModelBuilder part(String name, String texture) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#metal").texture("metal", modLoc("block/" + texture));
+    }
+
     /** The renderer draws the head, which hits the anvil. */
     private void tripHammer() {
         BlockModelBuilder frame = hammerFrame("trip_hammer");
@@ -453,6 +477,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private static void box(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
         model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> builder.texture(texture)).end();
+    }
+
+    /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
+    private static void largeBox(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        float dx = Math.min(16, x2 - x1), dy = Math.min(16, y2 - y1), dz = Math.min(16, z2 - z1);
+        model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> {
+            switch (face.getAxis()) {
+                case X -> builder.uvs(0, 0, dz, dy).texture(texture);
+                case Y -> builder.uvs(0, 0, dx, dz).texture(texture);
+                case Z -> builder.uvs(0, 0, dx, dy).texture(texture);
+            }
+        }).end();
     }
 
     /** The renderer draws the propeller and what is in it. */

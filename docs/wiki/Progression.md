@@ -50,5 +50,6 @@ stage is water and wind.
    2 plates from 3 ingots. Then a [Steam Crucible](Steam.md#steam-crucible) for 3 bronze instead of 2, a [Steam Bloomery](Steam.md#steam-bloomery) for faster iron, a [Large Boiler](Steam.md#large-boiler) when one boiler is no longer enough, a drill, and [pipes](Pipes.md) to connect it all.
 9. **[Coke](Coke-and-Steel.md).** Fire 30 Adobe Bricks blocks a second time and build a coke oven. Coke burns twice as long as coal, and creosote makes planks that never burn.
 10. **[Steel](Coke-and-Steel.md#blast-furnace).** Another bloomery and 39 Fire Bricks blocks become a blast furnace. Steel makes better tools and the strongest shafts.
+11. **[Beam engine](Steam.md#beam-engine).** Steel plates and 2 Blocks of Steel turn a large boiler's steam into the power of eight engines, enough for a whole factory on one steel shaft.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

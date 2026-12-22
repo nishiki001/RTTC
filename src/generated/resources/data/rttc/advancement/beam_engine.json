@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:steel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:beam_engine"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.beam_engine.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:beam_engine"
+    },
+    "title": {
+      "translate": "advancements.rttc.beam_engine.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

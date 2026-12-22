@@ -174,6 +174,36 @@ public final class SteamTests {
         });
     }
 
+    /** All of its power on one steel shaft, and no more steam than the work takes. */
+    @GameTest(template = EMPTY)
+    public static void beamEngineIsWorthEight(GameTestHelper h) {
+        BlockPos at = new BlockPos(5, 2, 4), shaft = at.north(), hammer = shaft.north();
+        build(h, at, Direction.NORTH, ModBlocks.BEAM_ENGINE.get());
+        h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.STEEL).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        h.setBlock(hammer, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH)); // without its frame it needs nothing
+        BlockEntity engine = h.getBlockEntity(at);
+        IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south(2)), Direction.SOUTH);
+        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 5000), IFluidHandler.FluidAction.EXECUTE) == 40 * 8 * BoilerBlockEntity.MB, "should hold 2 seconds of steam for eight");
+        h.runAfterDelay(20, () -> {
+            var network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
+            h.assertBlockProperty(shaft, KineticPart.TURNING, true);
+            h.assertTrue(network.supply() == 16000 && network.speed() == 4, "should make 16000 Nm, makes " + network.supply());
+            h.assertTrue(hatch.getFluidInTank(0).getAmount() == 1600, "should use no steam for nothing");
+            build(h, hammer, Direction.NORTH, ModBlocks.TRIP_HAMMER.get());
+            h.setBlock(shaft.above(), Blocks.AIR); // only room for the beam engine there
+            h.runAfterDelay(40, () -> {
+                int used = 1600 - hatch.getFluidInTank(0).getAmount();
+                h.assertTrue(used > 0 && used <= 42 * BoilerBlockEntity.MB, "a single hammer should take the steam of one engine, took " + used);
+                h.setBlock(at.above(3), Blocks.STONE);
+                h.runAfterDelay(25, () -> {
+                    h.assertBlockProperty(shaft, KineticPart.TURNING, false);
+                    h.assertTrue(engine != null && network.supply() == 0, "should stop when something is in the way of the beam");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
     @GameTest(template = EMPTY)
     public static void idleEngineUsesNoSteam(GameTestHelper h) {
         BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.FULL, 0, 0);
