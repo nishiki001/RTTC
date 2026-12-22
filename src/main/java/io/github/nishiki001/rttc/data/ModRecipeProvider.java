@@ -2,6 +2,9 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
+import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
+import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.fluid.TankUpgradeRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
@@ -371,6 +374,71 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    private static void electric(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModItems.COPPER_CABLE, 3).requires(ModTags.COPPER_PLATES)
+                .unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.INSULATED_COPPER_CABLE, 6)
+                .pattern("CCC").pattern("WBW").pattern("CCC")
+                .define('C', ModItems.COPPER_CABLE).define('W', ItemTags.WOOL).define('B', ModItems.CREOSOTE_BUCKET)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_COIL)
+                .pattern(" C ").pattern("CIC").pattern(" C ")
+                .define('C', ModItems.COPPER_CABLE).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT)
+                .pattern("CRC").pattern("TPT").pattern("CRC")
+                .define('C', ModItems.COPPER_CABLE).define('R', Tags.Items.DUSTS_REDSTONE).define('T', ModTags.TIN_INGOTS).define('P', ModItems.TREATED_PLANKS)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING)
+                .pattern("SIS").pattern("I I").pattern("SIS")
+                .define('S', ModTags.STEEL_PLATES).define('I', ModTags.IRON_PLATES)
+                .unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DYNAMO)
+                .pattern(" K ").pattern("SMS").pattern(" K ")
+                .define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ACCUMULATOR)
+                .pattern("CTC").pattern("RMR").pattern("CTC")
+                .define('C', Tags.Items.INGOTS_COPPER).define('T', ModTags.TIN_INGOTS).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_casing", has(ModItems.MACHINE_CASING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.LAMP, 2)
+                .pattern("GGG").pattern("GCG").pattern("ITI")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('C', ModItems.COPPER_COIL).define('I', ModTags.IRON_PLATES).define('T', ModTags.TIN_INGOTS)
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MACERATOR)
+                .pattern("FTF").pattern("KMK").pattern(" C ")
+                .define('F', Items.FLINT).define('T', ModBlocks.MILLSTONE).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTRIC_FURNACE)
+                .pattern(" F ").pattern("KMK").pattern(" C ")
+                .define('F', Items.FURNACE).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PLATE_PRESS)
+                .pattern("SPS").pattern("KMK").pattern(" C ")
+                .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
+        macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
+        macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
+        macerating(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
+        pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
+        pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
+        pressing(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, ElectricSmeltingRecipe::new, Ingredient.of(ModTags.BLOOMERY_ORES), Items.IRON_INGOT, 1)
+                .unlockedBy("has_ore", has(ModTags.BLOOMERY_ORES)).save(output, RTTC.id("electric_smelting/iron_ingot"));
+    }
+
+    private static void macerating(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, MaceratingRecipe::new, Ingredient.of(raw), crushed, 2)
+                .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("macerating/" + getItemName(crushed)));
+    }
+
+    private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, PressingRecipe::new, Ingredient.of(ingots), plate, 1)
+                .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("pressing/" + getItemName(plate)));
+    }
+
     private static void coking(RecipeOutput output) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.FIRE_BRICKS, 0.1F, 200)
                 .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS)).save(output);
@@ -419,6 +487,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BTB").pattern("BPB").pattern(" S ")
                 .define('B', ModTags.BRONZE_PLATES).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('P', Items.PISTON).define('S', ModTags.STEEL_INGOTS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        electric(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TANK_CART).requires(Items.MINECART).requires(ModBlocks.TANKS.get(TankCart.MATERIAL))
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.STATION_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Tags.Items.DUSTS_REDSTONE)

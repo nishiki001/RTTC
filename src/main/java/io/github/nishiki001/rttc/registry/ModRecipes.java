@@ -2,6 +2,9 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
+import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
+import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankUpgradeRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
@@ -53,6 +56,21 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("coking", () -> RecipeType.simple(RTTC.id("coking")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CokingRecipe>> COKING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("coking", CokingRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MaceratingRecipe>> MACERATING =
+            ModRegistries.RECIPE_TYPES.register("macerating", () -> RecipeType.simple(RTTC.id("macerating")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MaceratingRecipe>> MACERATING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("macerating", () -> new Serializer<>(MaceratingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<PressingRecipe>> PRESSING =
+            ModRegistries.RECIPE_TYPES.register("pressing", () -> RecipeType.simple(RTTC.id("pressing")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("pressing", () -> new Serializer<>(PressingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ElectricSmeltingRecipe>> ELECTRIC_SMELTING =
+            ModRegistries.RECIPE_TYPES.register("electric_smelting", () -> RecipeType.simple(RTTC.id("electric_smelting")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectricSmeltingRecipe>> ELECTRIC_SMELTING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("electric_smelting", () -> new Serializer<>(ElectricSmeltingRecipe::new));
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

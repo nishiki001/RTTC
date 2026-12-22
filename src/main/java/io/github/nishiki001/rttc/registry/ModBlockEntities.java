@@ -1,6 +1,12 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.DynamoBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
+import io.github.nishiki001.rttc.content.electric.LampBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -35,6 +41,7 @@ import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import java.util.List;
@@ -178,7 +185,33 @@ public final class ModBlockEntities {
                     ModBlocks.TANKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
     /** Lets pipes and other mods' machines reach our inventories, the way NeoForge does it for vanilla's. */
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DynamoBlockEntity>> DYNAMO = ModRegistries.BLOCK_ENTITY_TYPES.register("dynamo",
+            () -> BlockEntityType.Builder.of(DynamoBlockEntity::new, ModBlocks.DYNAMO.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AccumulatorBlockEntity>> ACCUMULATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("accumulator",
+            () -> BlockEntityType.Builder.of(AccumulatorBlockEntity::new, ModBlocks.ACCUMULATOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LampBlockEntity>> LAMP = ModRegistries.BLOCK_ENTITY_TYPES.register("electric_lamp",
+            () -> BlockEntityType.Builder.of(LampBlockEntity::new, ModBlocks.LAMP.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MaceratorBlockEntity>> MACERATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("macerator",
+            () -> BlockEntityType.Builder.of(MaceratorBlockEntity::new, ModBlocks.MACERATOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("electric_furnace",
+            () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, ModBlocks.ELECTRIC_FURNACE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlatePressBlockEntity>> PLATE_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("plate_press",
+            () -> BlockEntityType.Builder.of(PlatePressBlockEntity::new, ModBlocks.PLATE_PRESS.get()).build(null));
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LAMP.get(), (lamp, side) -> lamp.port);
+        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS)) {
+            event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
+        }
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOOMERY.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRUCIBLE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_BLOOMERY.get(), SidedInvWrapper::new);

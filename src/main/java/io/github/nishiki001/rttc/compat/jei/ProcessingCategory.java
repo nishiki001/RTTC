@@ -21,7 +21,18 @@ import net.minecraft.world.level.block.Block;
 final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecipeCategory<RecipeHolder<R>> {
     /** Everything that differs between machines. */
     record Machine<R extends ProcessingRecipe>(Supplier<net.minecraft.world.item.crafting.RecipeType<R>> recipes, Supplier<? extends Block> block,
-            int ticks, int power, int speed) {
+            int ticks, Component needs) {
+        /** On a shaft: ticks at 1 rad/s, the power in Nm and the lowest speed. */
+        static <R extends ProcessingRecipe> Machine<R> onShaft(Supplier<net.minecraft.world.item.crafting.RecipeType<R>> recipes, Supplier<? extends Block> block, int ticks,
+                int power, int speed) {
+            return new Machine<>(recipes, block, ticks / speed, Component.translatable("jei.rttc.kinetic", ticks / 20 / speed, power, speed));
+        }
+
+        static <R extends ProcessingRecipe> Machine<R> electric(Supplier<net.minecraft.world.item.crafting.RecipeType<R>> recipes, Supplier<? extends Block> block, int ticks,
+                int watts) {
+            return new Machine<>(recipes, block, ticks, Component.translatable("jei.rttc.electric", ticks / 20, watts));
+        }
+
         RecipeType<RecipeHolder<R>> type() {
             return RecipeType.createFromVanilla(this.recipes.get());
         }
@@ -63,8 +74,8 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addAnimatedRecipeArrowWidget(this.machine.ticks / this.machine.speed).setPosition(51, 5);
-        builder.addText(Component.translatable("jei.rttc.kinetic", this.machine.ticks / 20 / this.machine.speed, this.machine.power, this.machine.speed), WIDTH, 10)
+        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(51, 5);
+        builder.addText(this.machine.needs, WIDTH, 10)
                 .setPosition(0, 30).setColor(0xFF808080);
     }
 }

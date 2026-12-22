@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * All networks of one kind in a level: shafts, fluid pipes. A network is found when somebody asks for it, and forgotten when a block or a
+ * All networks of one kind in a level: shafts, fluid pipes, cables. A network is found when somebody asks for it, and forgotten when a block or a
  * chunk of it changes. Not saved. Never loads anything.
  */
 public abstract class BlockNetworks<N extends BlockNetwork> {
@@ -95,6 +95,7 @@ public abstract class BlockNetworks<N extends BlockNetwork> {
         if (event.getLevel() instanceof ServerLevel level) {
             long chunk = event.getChunk().getPos().toLong();
             level.getExistingData(ModAttachments.KINETIC_NETWORKS).ifPresent(networks -> dropIn(networks, chunk));
+            level.getExistingData(ModAttachments.ELECTRIC_NETWORKS).ifPresent(networks -> dropIn(networks, chunk));
             level.getExistingData(ModAttachments.FLUID_NETWORKS).ifPresent(networks -> dropIn(networks, chunk));
         }
     }

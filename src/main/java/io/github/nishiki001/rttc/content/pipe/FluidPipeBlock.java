@@ -16,7 +16,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Hands fluids on, see {@link FluidNetwork}. Pumps, boilers and actuators push into it. */
 public class FluidPipeBlock extends PipeShapeBlock {
     public FluidPipeBlock(Properties properties) {
-        super(Capabilities.FluidHandler.BLOCK, properties);
+        super(RADIUS, Capabilities.FluidHandler.BLOCK, properties);
     }
 
     @Override

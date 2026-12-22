@@ -19,7 +19,7 @@ public class ItemPipeBlock extends PipeShapeBlock implements EntityBlock {
     public final PipeMaterial material;
 
     public ItemPipeBlock(PipeMaterial material, Properties properties) {
-        super(Capabilities.ItemHandler.BLOCK, properties);
+        super(RADIUS, Capabilities.ItemHandler.BLOCK, properties);
         this.material = material;
     }
 

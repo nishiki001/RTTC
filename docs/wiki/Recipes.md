@@ -374,3 +374,71 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | Gold Ingot | |
 | Bronze Plate | Redstone Dust | Bronze Plate |
 | | Bronze Plate | |
+
+## Electricity
+
+**Copper Cable** (3): 1 Copper Plate
+
+**Insulated Copper Cable** (6)
+
+| | | |
+|---|---|---|
+| Copper Cable | Copper Cable | Copper Cable |
+| Wool | Creosote Bucket | Wool |
+| Copper Cable | Copper Cable | Copper Cable |
+
+**Copper Coil**
+
+| | | |
+|---|---|---|
+| | Copper Cable | |
+| Copper Cable | Iron Ingot | Copper Cable |
+| | Copper Cable | |
+
+**Circuit**
+
+| | | |
+|---|---|---|
+| Copper Cable | Redstone Dust | Copper Cable |
+| Tin Ingot | Treated Planks | Tin Ingot |
+| Copper Cable | Redstone Dust | Copper Cable |
+
+**Machine Casing**
+
+| | | |
+|---|---|---|
+| Steel Plate | Iron Plate | Steel Plate |
+| Iron Plate | | Iron Plate |
+| Steel Plate | Iron Plate | Steel Plate |
+
+**Dynamo**
+
+| | | |
+|---|---|---|
+| | Copper Coil | |
+| Iron Shaft | Machine Casing | Iron Shaft |
+| | Copper Coil | |
+
+**Accumulator**
+
+| | | |
+|---|---|---|
+| Copper Ingot | Tin Ingot | Copper Ingot |
+| Block of Redstone | Machine Casing | Block of Redstone |
+| Copper Ingot | Tin Ingot | Copper Ingot |
+
+**Electric Lamp** (2)
+
+| | | |
+|---|---|---|
+| Glass | Glass | Glass |
+| Glass | Copper Coil | Glass |
+| Iron Plate | Tin Ingot | Iron Plate |
+
+**Macerator, Electric Furnace, Plate Press**: a Machine Casing in the middle, a Copper Coil on each side of it, a Circuit below it, and on top
+
+| Machine | Top row |
+|---|---|
+| Macerator | Flint, Millstone, Flint |
+| Electric Furnace | Furnace in the middle |
+| Plate Press | Steel Plate, Piston, Steel Plate |

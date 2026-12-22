@@ -17,6 +17,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - **[Gear](Gear.md)**: backpack, diving helmet, rock drill and steam whistle
 - **[Coke and Steel](Coke-and-Steel.md)**: coke oven, creosote and blast furnace
 - **[Belts, Fans and Lifts](Conveyor-Belts.md)**: move things and yourself
+- **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator and more
 - **[Crucible](Crucible.md)**: bronze from copper and tin
 - **[Classic World](Classic-World.md)**: the old-style world type
 
@@ -28,13 +29,14 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 | Water and wind: shafts, water wheel, windmill, saw, bellows, millstone, crucible, bronze | Playable |
 | Steam: boilers, engines, item pipes | Playable |
 | Steel: coke oven, blast furnace, beam engine, belts, lift, stamp mill | Playable |
-| Rails: steam locomotive and trains | Playable, more to come |
-| Electricity: machines, cables, reactor | Planned |
+| Rails: steam locomotive, stations, tunnel bore | Playable |
+| Electricity: dynamo, cables, first machines | Playable, more to come |
+| Reactor | Planned |
 
 ## What's different from normal Minecraft
 
 - No wooden tools. Flint tools replace them.
-- Furnaces and blast furnaces can't make iron. You need a [bloomery](Bloomery.md).
+- Furnaces and blast furnaces can't make iron. You need a [bloomery](Bloomery.md), or much later an [Electric Furnace](Electricity.md#machines).
 - Gravel drops flint about 1 time in 3 (normally 1 in 10).
 - The game always uses the old "Programmer Art" textures.
 

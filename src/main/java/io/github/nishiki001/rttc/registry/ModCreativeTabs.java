@@ -68,6 +68,13 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROCK_DRILL.get());
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.LOCOMOTIVE.get());
+                        out.accept(ModItems.COPPER_COIL.get());
+                        out.accept(ModItems.CIRCUIT.get());
+                        out.accept(ModItems.MACHINE_CASING.get());
+                        out.accept(ModItems.COPPER_CABLE.get());
+                        out.accept(ModItems.INSULATED_COPPER_CABLE.get());
+                        out.accept(ModItems.ACCUMULATOR.get());
+                        ModItems.ELECTRIC.forEach(out::accept);
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());

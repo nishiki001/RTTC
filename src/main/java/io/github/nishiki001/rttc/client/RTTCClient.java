@@ -43,6 +43,7 @@ public final class RTTCClient {
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
+            e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });

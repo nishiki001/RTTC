@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.registry.ModRegistries;
 import java.util.Set;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -79,9 +80,12 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TREATED_STAIRS.get());
         add(ModBlocks.TREATED_SLAB.get(), this::createSlabItemTable);
         dropSelf(ModBlocks.PUMP.get());
-        ModBlocks.TANKS.values().forEach(b -> add(b.get(), LootTable.lootTable().withPool(applyExplosionCondition(b,
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(b).apply(CopyComponentsFunction
-                        .copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(ModDataComponents.FLUID.get())))))));
+        ModBlocks.TANKS.values().forEach(b -> dropWith(b.get(), ModDataComponents.FLUID.get()));
+        dropSelf(ModBlocks.COPPER_CABLE.get());
+        dropSelf(ModBlocks.INSULATED_COPPER_CABLE.get());
+        dropSelf(ModBlocks.MACHINE_CASING.get());
+        ModItems.ELECTRIC.forEach(item -> dropSelf(item.get().getBlock()));
+        dropWith(ModBlocks.ACCUMULATOR.get(), ModDataComponents.ENERGY.get());
         dropSelf(ModBlocks.DRILL.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> dropSelf(pipe.get()));
         dropSelf(ModBlocks.ACTUATOR.get());
@@ -100,6 +104,12 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.CHARCOAL_PILE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block,
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(Items.CHARCOAL).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))))));
+    }
+
+    /** Itself, and what is inside. */
+    private void dropWith(Block block, DataComponentType<?> content) {
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)
+                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(content))))));
     }
 
     @Override

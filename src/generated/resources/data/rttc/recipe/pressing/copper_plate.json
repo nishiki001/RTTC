@@ -1,0 +1,10 @@
+{
+  "type": "rttc:pressing",
+  "ingredient": {
+    "tag": "c:ingots/copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:copper_plate"
+  }
+}

@@ -1,0 +1,98 @@
+package io.github.nishiki001.rttc.electric;
+
+import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Turns one item into another with electricity. With less power than it wants it works slower. It only takes power while it works. */
+public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEntity implements MenuProvider {
+    static final int DATA_PROGRESS = 0, DATA_RECEIVED = 1, DATA_LOSS = 2, DATA_WORKING = 3, DATA_POWER = 4, DATA_SIZE = 5;
+    /** How long it looks busy after it last was, so that it doesn't flicker. */
+    private static final int GLOW = 10;
+
+    private final int watts;
+    private final EnergyStore energy;
+    public final StorePort port;
+    private boolean working;
+    private long litUntil;
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_PROGRESS -> (int) (progress() * 1000);
+                case DATA_RECEIVED -> port.received();
+                case DATA_LOSS -> (int) Math.round(port.loss() * 100);
+                case DATA_WORKING -> working ? 1 : 0;
+                default -> watts;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {}
+
+        @Override
+        public int getCount() {
+            return DATA_SIZE;
+        }
+    };
+
+    /** ticks is how long one result takes with full power. */
+    protected ElectricProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts, int ticks, SoundEvent sound) {
+        super(type, pos, state, watts / 20.0 * ticks, sound);
+        this.watts = watts;
+        this.energy = new EnergyStore(watts / 20.0 * 2, watts / 20.0);
+        this.energy.setOpen(false);
+        this.port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    }
+
+    void serverTick() {
+        this.working = canWork();
+        this.energy.setOpen(this.working);
+        long now = this.level.getGameTime();
+        if (this.working) {
+            double used = this.energy.use(this.watts / 20.0);
+            if (used > 0) {
+                this.litUntil = now + GLOW;
+                advance(used);
+            }
+        }
+        boolean lit = now < this.litUntil;
+        if (getBlockState().getValue(ElectricMachineBlock.LIT) != lit) {
+            this.level.setBlock(this.worldPosition, getBlockState().setValue(ElectricMachineBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new ElectricMenu(id, inventory, this, this.data);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putDouble("energy", this.energy.energy());
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.energy.set(tag.getDouble("energy"));
+    }
+}

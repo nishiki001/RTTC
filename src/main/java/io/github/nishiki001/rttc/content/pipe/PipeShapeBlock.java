@@ -13,11 +13,15 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
 /** A pipe's arms: to other pipes of its kind, and to everything that has the capability it carries things to. */
-abstract class PipeShapeBlock extends PipeBlock {
+public abstract class PipeShapeBlock extends PipeBlock {
+    /** Of pipes. */
+    protected static final int RADIUS = 4;
+
     private final BlockCapability<?, Direction> capability;
 
-    PipeShapeBlock(BlockCapability<?, Direction> capability, Properties properties) {
-        super(4 / 16F, properties);
+    /** radius is half of how thick it is, in pixels. */
+    protected PipeShapeBlock(int radius, BlockCapability<?, Direction> capability, Properties properties) {
+        super(radius / 16F, properties);
         this.capability = capability;
         BlockState state = this.stateDefinition.any();
         for (Direction side : Direction.values()) {
@@ -58,7 +62,7 @@ abstract class PipeShapeBlock extends PipeBlock {
         return isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) : level.getCapability(this.capability, next, side.getOpposite()) != null;
     }
 
-    static boolean isConnected(BlockState state, Direction side) {
+    public static boolean isConnected(BlockState state, Direction side) {
         return state.getValue(PROPERTY_BY_DIRECTION.get(side));
     }
 

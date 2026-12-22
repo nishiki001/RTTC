@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:steel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:dynamo",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.dynamo.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:dynamo"
+    },
+    "title": {
+      "translate": "advancements.rttc.dynamo.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

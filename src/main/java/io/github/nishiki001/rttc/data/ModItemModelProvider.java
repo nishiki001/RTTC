@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import net.minecraft.data.PackOutput;
@@ -54,6 +55,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());
         basicItem(ModItems.TANK_CART.get());
+        basicItem(ModItems.COPPER_CABLE.get());
+        basicItem(ModItems.INSULATED_COPPER_CABLE.get());
+        basicItem(ModItems.COPPER_COIL.get());
+        basicItem(ModItems.CIRCUIT.get());
+        simpleBlockItem(ModBlocks.MACHINE_CASING.get());
+        simpleBlockItem(ModBlocks.ACCUMULATOR.get());
+        ModItems.ELECTRIC.forEach(item -> simpleBlockItem(item.get().getBlock()));
         basicItem(ModItems.TUNNEL_BORE.get());
         withExistingParent("station_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/station_rail"));
         withExistingParent("routing_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/routing_rail")).texture("layer1", modLoc("block/routing_rail_plate"));

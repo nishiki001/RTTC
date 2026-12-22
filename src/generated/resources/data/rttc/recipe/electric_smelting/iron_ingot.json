@@ -1,0 +1,10 @@
+{
+  "type": "rttc:electric_smelting",
+  "ingredient": {
+    "tag": "rttc:bloomery_ores"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:iron_ingot"
+  }
+}

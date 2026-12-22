@@ -384,3 +384,10 @@
 - 2026-12-23, from a review of the trains: all locomotives of a train start, stop and pull together. Going through a portal takes a cart off its chain. The chunks a locomotive kept
   loaded are given back when it isn't there a minute after the world has started. Machines also ask before they place blocks (`Digging.place`). Known and left: a chain is lost when its
   second cart is not loaded while the first one is broken.
+- 2026-12-23: Electricity (M7), talked over with Gemini. Watts, volts and joules, honest with the shafts: a dynamo makes 3/4 of torque times speed. Two voltages, 100 V and 1000 V.
+  - No limit for the current in a cable (Gemini's point): it would throttle whole workshops for a reason nobody sees. Loss alone, 1% or 0.1% for each block, is what makes 1000 V worth it. It is counted from
+    every source by its share, so a small dynamo next to a machine can't hide that the power comes from far away.
+  - Too little power makes machines slower instead of stopping everything as on a shaft: progress is counted in joules, so this needs no rule of its own.
+  - `ElectricPort` is our own NeoForge block capability, no FE. One network runs once a tick, started by its sources and storages; a net without them costs nothing.
+  - The dynamo has a store of 2 seconds with a gap between on and off, so it needs torque only while something uses power, and doesn't flicker.
+  - The electric furnace smelts iron: whoever has steel has made enough iron in bloomeries.

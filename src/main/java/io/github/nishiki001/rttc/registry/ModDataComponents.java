@@ -16,6 +16,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> AIR = ModRegistries.DATA_COMPONENTS
             .registerComponentType("air", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Joules in a battery and everything that has one. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("energy", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private ModDataComponents() {}
 
     static void init() {}

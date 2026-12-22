@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "T": {
+      "item": "rttc:millstone"
+    }
+  },
+  "pattern": [
+    "FTF",
+    "KMK",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:macerator"
+  }
+}

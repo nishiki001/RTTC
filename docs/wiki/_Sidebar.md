@@ -5,6 +5,7 @@
 - [Bloomery](Bloomery.md)
 - [Steam](Steam.md)
 - [Coke and Steel](Coke-and-Steel.md)
+- [Electricity](Electricity.md)
 - [Pipes](Pipes.md)
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)

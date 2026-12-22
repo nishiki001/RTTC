@@ -35,12 +35,15 @@ The mod must be fast, free of bugs and uniform.
   controller's block implements `MultiblockController`, which also gives it a 3D page in JEI. Pipes connect to a `FluidHatchBlock`.
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
-- `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts and fluid pipes use it.
+- `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts, fluid pipes and cables use it.
 - `content/rail/`: trains. `Trains` finds them from the `Couplings` on minecarts, `Train` moves them. Our own carts are placed by `CartItem`.
 - `kinetic/`: the shared power system. Shafts and the like extend `TransmissionBlock` and come in every `KineticMaterial`; a source
   is a `KineticMachine`, and one with something big turning around it extends `RotorBlock`; a machine that turns one item into another extends `ProcessorBlock` and `ProcessorBlockEntity`.
   Shared helpers there: `Neighbours` (inventories and tanks next to a block), `Ejector` (output at the front), `MachineFilling` (right-click with items),
   `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
+- `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
+  that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
+- `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/electric_lamp"
+    },
+    "lit=true": {
+      "model": "rttc:block/electric_lamp_on"
+    }
+  }
+}

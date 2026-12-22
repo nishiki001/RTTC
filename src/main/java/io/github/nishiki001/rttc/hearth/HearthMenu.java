@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.hearth;
 
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
+import io.github.nishiki001.rttc.machine.MachineMenu;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -8,14 +9,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** Slots: inputs, fuel, output, then the player's inventory. Button {@link #IGNITE} is the flame icon. */
-public abstract class HearthMenu extends AbstractContainerMenu {
+public abstract class HearthMenu extends MachineMenu {
     public static final int IGNITE = 0;
     protected final Container hearth;
     private final ContainerData data;
@@ -32,14 +32,7 @@ public abstract class HearthMenu extends AbstractContainerMenu {
         }
         addSlot(new FilteredSlot(this.inputs, 24, 90));
         addSlot(new FilteredSlot(this.inputs + 1, 152, 40));
-        for (int row = 0; row < 3; row++) {
-            for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, 9 + row * 9 + column, 20 + column * 18, 126 + row * 18));
-            }
-        }
-        for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 20 + column * 18, 184));
-        }
+        addPlayerSlots(inventory, this.inputs + 1, 20, 126);
         addDataSlots(data);
     }
 
@@ -98,37 +91,6 @@ public abstract class HearthMenu extends AbstractContainerMenu {
             be.setLit(true);
         }
         return true;
-    }
-
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        Slot slot = this.slots.get(index);
-        if (!slot.hasItem()) {
-            return ItemStack.EMPTY;
-        }
-        int playerStart = this.inputs + 2, playerEnd = playerStart + 36;
-        ItemStack stack = slot.getItem();
-        ItemStack before = stack.copy();
-        boolean moved;
-        if (index < playerStart) {
-            moved = moveItemStackTo(stack, playerStart, playerEnd, true);
-        } else if (moveItemStackTo(stack, 0, this.inputs + 1, false)) { // not the output: merging ignores mayPlace
-            moved = true;
-        } else if (index < playerEnd - 9) {
-            moved = moveItemStackTo(stack, playerEnd - 9, playerEnd, false);
-        } else {
-            moved = moveItemStackTo(stack, playerStart, playerEnd - 9, false);
-        }
-        if (!moved) {
-            return ItemStack.EMPTY;
-        }
-        if (stack.isEmpty()) {
-            slot.setByPlayer(ItemStack.EMPTY);
-        } else {
-            slot.setChanged();
-        }
-        slot.onTake(player, stack);
-        return before;
     }
 
     @Override

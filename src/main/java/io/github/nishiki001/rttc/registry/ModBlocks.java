@@ -3,6 +3,12 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
+import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
+import io.github.nishiki001.rttc.content.electric.DynamoBlock;
+import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
+import io.github.nishiki001.rttc.content.electric.LampBlock;
+import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -43,6 +49,8 @@ import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
+import io.github.nishiki001.rttc.electric.CableBlock;
+import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
@@ -52,6 +60,7 @@ import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -178,6 +187,23 @@ public final class ModBlocks {
 
     public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
 
+    public static final DeferredBlock<CableBlock> COPPER_CABLE = ModRegistries.BLOCKS.register("copper_cable", () -> new CableBlock(false, cable().sound(SoundType.COPPER)));
+    public static final DeferredBlock<CableBlock> INSULATED_COPPER_CABLE = ModRegistries.BLOCKS.register("insulated_copper_cable",
+            () -> new CableBlock(true, cable().sound(SoundType.WOOL)));
+    /** What electric machines are built into. */
+    public static final DeferredBlock<Block> MACHINE_CASING = ModRegistries.BLOCKS.register("machine_casing", () -> new Block(electricMachine()));
+    public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(electricMachine()));
+    public static final DeferredBlock<AccumulatorBlock> ACCUMULATOR = ModRegistries.BLOCKS.register("accumulator", () -> new AccumulatorBlock(electricMachine()));
+    public static final DeferredBlock<LampBlock> LAMP = ModRegistries.BLOCKS.register("electric_lamp",
+            () -> new LampBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));
+    public static final DeferredBlock<ElectricMachineBlock> MACERATOR = ModRegistries.BLOCKS.register("macerator",
+            () -> new ElectricMachineBlock(MaceratorBlockEntity::new, () -> SoundEvents.GRINDSTONE_USE, electricMachine()));
+    public static final DeferredBlock<ElectricMachineBlock> ELECTRIC_FURNACE = ModRegistries.BLOCKS.register("electric_furnace",
+            () -> new ElectricMachineBlock(ElectricFurnaceBlockEntity::new, () -> SoundEvents.FURNACE_FIRE_CRACKLE,
+                    electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<ElectricMachineBlock> PLATE_PRESS = ModRegistries.BLOCKS.register("plate_press",
+            () -> new ElectricMachineBlock(PlatePressBlockEntity::new, () -> SoundEvents.PISTON_EXTEND, electricMachine()));
+
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** Two halves: under water, and above it what you harvest. */
@@ -203,6 +229,14 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties pipe() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties cable() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties electricMachine() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
     }
 
     private static BlockBehaviour.Properties treatedWood() {

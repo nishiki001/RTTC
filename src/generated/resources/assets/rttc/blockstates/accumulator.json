@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "charge=0,facing=east": {
+      "model": "rttc:block/accumulator",
+      "y": 90
+    },
+    "charge=0,facing=north": {
+      "model": "rttc:block/accumulator"
+    },
+    "charge=0,facing=south": {
+      "model": "rttc:block/accumulator",
+      "y": 180
+    },
+    "charge=0,facing=west": {
+      "model": "rttc:block/accumulator",
+      "y": 270
+    },
+    "charge=1,facing=east": {
+      "model": "rttc:block/accumulator_1",
+      "y": 90
+    },
+    "charge=1,facing=north": {
+      "model": "rttc:block/accumulator_1"
+    },
+    "charge=1,facing=south": {
+      "model": "rttc:block/accumulator_1",
+      "y": 180
+    },
+    "charge=1,facing=west": {
+      "model": "rttc:block/accumulator_1",
+      "y": 270
+    },
+    "charge=2,facing=east": {
+      "model": "rttc:block/accumulator_2",
+      "y": 90
+    },
+    "charge=2,facing=north": {
+      "model": "rttc:block/accumulator_2"
+    },
+    "charge=2,facing=south": {
+      "model": "rttc:block/accumulator_2",
+      "y": 180
+    },
+    "charge=2,facing=west": {
+      "model": "rttc:block/accumulator_2",
+      "y": 270
+    },
+    "charge=3,facing=east": {
+      "model": "rttc:block/accumulator_3",
+      "y": 90
+    },
+    "charge=3,facing=north": {
+      "model": "rttc:block/accumulator_3"
+    },
+    "charge=3,facing=south": {
+      "model": "rttc:block/accumulator_3",
+      "y": 180
+    },
+    "charge=3,facing=west": {
+      "model": "rttc:block/accumulator_3",
+      "y": 270
+    },
+    "charge=4,facing=east": {
+      "model": "rttc:block/accumulator_4",
+      "y": 90
+    },
+    "charge=4,facing=north": {
+      "model": "rttc:block/accumulator_4"
+    },
+    "charge=4,facing=south": {
+      "model": "rttc:block/accumulator_4",
+      "y": 180
+    },
+    "charge=4,facing=west": {
+      "model": "rttc:block/accumulator_4",
+      "y": 270
+    },
+    "charge=5,facing=east": {
+      "model": "rttc:block/accumulator_5",
+      "y": 90
+    },
+    "charge=5,facing=north": {
+      "model": "rttc:block/accumulator_5"
+    },
+    "charge=5,facing=south": {
+      "model": "rttc:block/accumulator_5",
+      "y": 180
+    },
+    "charge=5,facing=west": {
+      "model": "rttc:block/accumulator_5",
+      "y": 270
+    },
+    "charge=6,facing=east": {
+      "model": "rttc:block/accumulator_6",
+      "y": 90
+    },
+    "charge=6,facing=north": {
+      "model": "rttc:block/accumulator_6"
+    },
+    "charge=6,facing=south": {
+      "model": "rttc:block/accumulator_6",
+      "y": 180
+    },
+    "charge=6,facing=west": {
+      "model": "rttc:block/accumulator_6",
+      "y": 270
+    },
+    "charge=7,facing=east": {
+      "model": "rttc:block/accumulator_7",
+      "y": 90
+    },
+    "charge=7,facing=north": {
+      "model": "rttc:block/accumulator_7"
+    },
+    "charge=7,facing=south": {
+      "model": "rttc:block/accumulator_7",
+      "y": 180
+    },
+    "charge=7,facing=west": {
+      "model": "rttc:block/accumulator_7",
+      "y": 270
+    },
+    "charge=8,facing=east": {
+      "model": "rttc:block/accumulator_8",
+      "y": 90
+    },
+    "charge=8,facing=north": {
+      "model": "rttc:block/accumulator_8"
+    },
+    "charge=8,facing=south": {
+      "model": "rttc:block/accumulator_8",
+      "y": 180
+    },
+    "charge=8,facing=west": {
+      "model": "rttc:block/accumulator_8",
+      "y": 270
+    }
+  }
+}

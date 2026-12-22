@@ -4,6 +4,9 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
+import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
@@ -15,7 +18,9 @@ import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -23,16 +28,21 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Only loaded by JEI, on the client. Nothing else may refer to this package: JEI is optional. */
 @JeiPlugin
 public final class RTTCJeiPlugin implements IModPlugin {
     private static final List<ProcessingCategory.Machine<?>> MACHINES = List.of(
-            new ProcessingCategory.Machine<>(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER, 1),
-            new ProcessingCategory.Machine<>(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER, 1),
-            new ProcessingCategory.Machine<>(ModRecipes.HAMMERING, ModBlocks.TRIP_HAMMER, TripHammerBlockEntity.TICKS, TripHammerBlockEntity.POWER,
+            ProcessingCategory.Machine.onShaft(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER, 1),
+            ProcessingCategory.Machine.onShaft(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER, 1),
+            ProcessingCategory.Machine.onShaft(ModRecipes.HAMMERING, ModBlocks.TRIP_HAMMER, TripHammerBlockEntity.TICKS, TripHammerBlockEntity.POWER,
                     SteamEngineBlockEntity.SPEED),
-            new ProcessingCategory.Machine<>(ModRecipes.STAMPING, ModBlocks.STAMP_MILL, StampMillBlockEntity.TICKS, StampMillBlockEntity.POWER, StampMillBlockEntity.MIN_SPEED));
+            ProcessingCategory.Machine.onShaft(ModRecipes.STAMPING, ModBlocks.STAMP_MILL, StampMillBlockEntity.TICKS, StampMillBlockEntity.POWER, StampMillBlockEntity.MIN_SPEED),
+            ProcessingCategory.Machine.electric(ModRecipes.MACERATING, ModBlocks.MACERATOR, MaceratorBlockEntity.TICKS, MaceratorBlockEntity.WATTS),
+            ProcessingCategory.Machine.electric(ModRecipes.PRESSING, ModBlocks.PLATE_PRESS, PlatePressBlockEntity.TICKS, PlatePressBlockEntity.WATTS),
+            ProcessingCategory.Machine.electric(ModRecipes.ELECTRIC_SMELTING, ModBlocks.ELECTRIC_FURNACE, ElectricFurnaceBlockEntity.TICKS, ElectricFurnaceBlockEntity.WATTS));
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -68,8 +78,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), Component.translatable("jei.rttc.trip_hammer"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), Component.translatable("jei.rttc.stamp_mill"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
-        for (var item : List.of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.LOCOMOTIVE, ModItems.TANK_CART, ModItems.TUNNEL_BORE,
-                ModItems.STATION_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
+        for (DeferredHolder<?, ? extends ItemLike> item : List.<DeferredHolder<?, ? extends ItemLike>>of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.LOCOMOTIVE, ModItems.TANK_CART, ModItems.TUNNEL_BORE,
+                ModItems.COPPER_CABLE, ModItems.INSULATED_COPPER_CABLE, ModItems.ACCUMULATOR, ModBlocks.DYNAMO, ModBlocks.LAMP, ModItems.STATION_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
             registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
         }
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
@@ -85,6 +95,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipeCatalysts(CokingCategory.type(), ModBlocks.COKE_OVEN.get());
         registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
+        registration.addRecipeCatalysts(RecipeTypes.SMELTING, ModBlocks.ELECTRIC_FURNACE.get());
+        registration.addRecipeCatalysts(RecipeType.createFromVanilla(ModRecipes.MILLING.get()), ModBlocks.MACERATOR.get());
     }
 
     @Override

@@ -51,5 +51,7 @@ stage is water and wind.
 9. **[Coke](Coke-and-Steel.md).** Fire 30 Adobe Bricks blocks a second time and build a coke oven. Coke burns twice as long as coal, and creosote makes planks that never burn, for [conveyor belts, fans and a lift](Conveyor-Belts.md), machines that [farm](Farming.md#harvester) and [fell trees](Farming.md#tree-saw), and a [stamp mill](Steam.md#stamp-mill), which makes 3 ingots out of 2 ores.
 10. **[Steel](Coke-and-Steel.md#blast-furnace).** Another bloomery and 39 Fire Bricks blocks become a blast furnace. Steel makes better tools, a steam-powered [Rock Drill](Gear.md#rock-drill) and the strongest shafts.
 11. **[Beam engine](Steam.md#beam-engine).** Steel plates and 2 Blocks of Steel turn a large boiler's steam into the power of eight engines, enough for a whole factory on one steel shaft.
+12. **[Electricity](Electricity.md).** A Dynamo on a windmill or steam engine, some copper cables, and a Macerator that makes 2 ingots out of every ore. The Electric Furnace also smelts iron, so the
+    bloomery can retire, and the Plate Press makes a plate from every ingot.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

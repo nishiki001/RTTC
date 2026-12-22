@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
+import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
@@ -10,6 +12,7 @@ import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
@@ -19,7 +22,9 @@ import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +43,7 @@ import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** Blockstates and block models. */
 public class ModBlockStateProvider extends BlockStateProvider {
@@ -106,6 +112,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
         treeSaw();
         fan();
         winch();
+        cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
+        cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
+        simpleBlock(ModBlocks.MACHINE_CASING.get());
+        for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS)) {
+            String name = machine.getId().getPath();
+            ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
+            horizontalBlock(machine.get(), state -> state.getValue(ElectricMachineBlock.LIT) ? on : off);
+        }
+        ModelFile[] charges = IntStream.rangeClosed(0, AccumulatorBlock.FULL).mapToObj(i -> electricMachine(i == 0 ? "accumulator" : "accumulator_" + i, "accumulator_front_" + i))
+                .toArray(ModelFile[]::new);
+        horizontalBlock(ModBlocks.ACCUMULATOR.get(), state -> charges[state.getValue(AccumulatorBlock.CHARGE)]);
+        horizontalBlock(ModBlocks.DYNAMO.get(), models().cube("dynamo", modLoc("block/dynamo_side"), modLoc("block/dynamo_side"), modLoc("block/dynamo_front"), modLoc("block/dynamo_front"),
+                modLoc("block/dynamo_side"), modLoc("block/dynamo_side")).texture("particle", modLoc("block/machine_casing")));
+        ModelFile dark = models().cubeAll("electric_lamp", modLoc("block/electric_lamp")), light = models().cubeAll("electric_lamp_on", modLoc("block/electric_lamp_on"));
+        getVariantBuilder(ModBlocks.LAMP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LampBlock.LIT) ? light : dark).build());
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
@@ -473,6 +494,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 String arm = block instanceof SortingPipeBlock ? name + "_" + side.getSerializedName() : name;
                 pipe.part().modelFile(pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
             }
+        }
+    }
+
+    private ModelFile electricMachine(String name, String front) {
+        ResourceLocation casing = modLoc("block/machine_casing");
+        return models().orientable(name, casing, modLoc("block/" + front), casing);
+    }
+
+    /** radius is half of how thick it is. */
+    private void cable(Block block, String name, int radius) {
+        int from = 8 - radius, to = 8 + radius;
+        BlockModelBuilder middle = part(name, name), arm = part(name + "_arm", name);
+        box(middle, "#metal", from, from, from, to, to, to);
+        box(arm, "#metal", from, from, 0, to, to, from);
+        MultiPartBlockStateBuilder cable = getMultipartBuilder(block).part().modelFile(middle).addModel().end();
+        for (Direction side : Direction.values()) {
+            int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+            cable.part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).end();
         }
     }
 

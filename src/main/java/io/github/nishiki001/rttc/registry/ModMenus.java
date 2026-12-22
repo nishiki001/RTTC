@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
+import io.github.nishiki001.rttc.electric.ElectricMenu;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.flag.FeatureFlags;
@@ -28,6 +29,10 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<BlastFurnaceMenu>> BLAST_FURNACE =
             ModRegistries.MENU_TYPES.register("blast_furnace", () -> new MenuType<>(BlastFurnaceMenu::new, FeatureFlags.VANILLA_SET));
+
+    /** Of every electric machine with one input and one output. */
+    public static final DeferredHolder<MenuType<?>, MenuType<ElectricMenu>> ELECTRIC_MACHINE =
+            ModRegistries.MENU_TYPES.register("electric_machine", () -> new MenuType<>(ElectricMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<SortingPipeMenu>> SORTING_PIPE =
             ModRegistries.MENU_TYPES.register("sorting_pipe", () -> new MenuType<>(SortingPipeMenu::new, FeatureFlags.VANILLA_SET));

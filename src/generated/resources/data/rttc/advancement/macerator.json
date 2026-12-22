@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:dynamo",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:macerator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.macerator.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:macerator"
+    },
+    "title": {
+      "translate": "advancements.rttc.macerator.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

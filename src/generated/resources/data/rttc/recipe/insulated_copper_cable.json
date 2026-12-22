@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "rttc:creosote_bucket"
+    },
+    "C": {
+      "item": "rttc:copper_cable"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "WBW",
+    "CCC"
+  ],
+  "result": {
+    "count": 6,
+    "id": "rttc:insulated_copper_cable"
+  }
+}
