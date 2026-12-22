@@ -1,7 +1,7 @@
 # RTTC plan
 
 ## Next up (for local Claude Code)
-1. **M4 design**: settle with Anton what comes first (wind/water or steam) and which machines the shafts power, then plan mode.
+1. **M4 plan** below: get Anton's go, then step 1.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -20,21 +20,53 @@
       spike  [x] 3 G1 biomes  [x] 4 G2 tags  [x] 5 review.
 - [x] **M3 Stone age** (accepted by Anton 2026-12-22, tried but no full playthrough): flint tools, charcoal pit, bloomery.
       Plan: `docs/plans/m3-stone-age.md`.
-- [ ] M4 Steam: boilers, engines, shafts; first visible-item pipes
-- [ ] M5 Rails and carts as main logistics; tunnel bore
-- [ ] M6 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
+- [ ] M4 Water and wind: shafts, water wheel, windmill, saw, bellows, millstone, crucible and bronze
+- [ ] M5 Steam: boilers, engines, trip hammer, pump, drill; first visible-item pipes
+- [ ] M6 Rails and carts as main logistics; tunnel bore
+- [ ] M7 Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade
 
-## M4 draft (NOT approved; from a Claude + Gemini Neon discussion, 2026-12-22)
-Starting point for M4's plan mode, after the M3 play test.
-- **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent
-  water block.
-- **Shafts:** one power number, not speed + torque. Network per level, marked dirty and rebuilt lazily, never loading chunks and
-  never caching BlockEntity references. Too much demand slows all machines equally. Corner/gearbox block from the start.
-- **First machine:** mechanical saw (logs → planks, more than by hand). A bellows for the bloomery is a possible second.
+## M4 plan: water and wind (design with Anton, checked with Gemini Neon, 2026-12-22; awaiting his go)
+iron → water wheel, shafts, saw → bellows (faster bloomery) → windmill, millstone → tin and the crucible → bronze → M5 steam.
+
+### Content
+- **Power:** one number, called Nm for the sound of it. Sources on a network add up; too little power slows everything equally.
+  First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
+- **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. No direction of rotation. The gearbox
+  connects all 6 sides.
+- **Water wheel, windmill:** the only things that really turn (block entity renderer). Forgiving about where the water is.
+- **Machines have no screen.** Right-click with an empty hand on any part shows for example "200 / 300 Nm (67%)". Items are thrown in,
+  put in by hand or by hopper; the output goes into an inventory next to it, or drops. Blocked output pauses the machine.
+- **Saw:** 6 planks per log. **Millstone:** bone → 6 bone meal, cobblestone → gravel → sand (gravel sometimes gives flint), flowers → 2x
+  dye, sugar cane → 2 sugar, wheat → flour → more bread. No ore doubling: that is the macerator's job.
+- **Bellows:** next to the bottom layer of a bloomery, doubles its speed.
+- **Hammer** (one, iron; a tag so others can be added): 2 iron ingots + hammer → 1 iron plate in the crafting grid. The trip hammer
+  (steam) later makes 1 plate from 1 ingot. No GregTech-style tools from every material. Vanilla's hopper takes 5 plates.
+- **Tin ore** in every world type, only in new chunks.
+- **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
+  inside it. Screen: metal slots, charcoal, heat, molten metal. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
+  running, so one water wheel. Bronze is for steam parts, not tools.
+
+### Code (`kinetic/`, shared by every machine)
+- Shafts and gearboxes are plain blocks without block entities and can't be pushed by pistons. Only sources and machines have one.
+- `KineticNetworks`, one per level, not saved. A network is found by flood fill when somebody asks and nothing valid is cached. It
+  keeps the places only: shafts, sources, consumers. Supply and demand are added up at most once a tick, from those that work.
+- Never loads chunks. A network also remembers the unloaded chunks at its edge, and is dropped when any of its chunks loads or
+  unloads, or a block in or next to it changes.
+- Over 512 shafts it stops and says so, instead of silently splitting.
+- `POWERED` on shafts drives the animated texture and flips for the whole network at once (rare, only between none and some power).
+- Saw and millstone share one base and use real recipe types, with one JEI page kind.
+
+### Steps (each one playable, reviewed and tested before its commit)
+1. [ ] Network, shaft, gearbox, water wheel, saw
+2. [ ] Hammer, iron plates, hopper recipe, bellows
+3. [ ] Windmill, millstone
+4. [ ] Tin ore, crucible, bronze
+
+## M5 draft: steam (from a Claude + Gemini Neon discussion, 2026-12-22)
+- **Boiler:** single block, no steam pipes; engines touch it and share its steam evenly. Takes water from an adjacent water block. Made
+  with bronze. Engines feed the M4 shaft network.
+- **Machines that need steam:** trip hammer, pump, drill.
 - **Pipes:** visible items, spilling at open ends. Exit chosen on entry, re-checked at the centre and the end; limited
   bounces, capped items per pipe. Current contents are sent to players who come into range.
-- **Order:** shafts + saw (GameTests first), then boiler + engine, then pipes.
-- **Shafts look (Anton, 2026-12-22):** like Better Than Wolves' axles: the model stands still, the texture is animated.
-- **For Anton to decide:** wind/water power before steam (Anton's idea, leaning that way); which machines; screens or not.

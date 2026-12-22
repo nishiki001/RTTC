@@ -236,7 +236,7 @@
     reactors make this too slow, change `MultiblockWatch`; the machines won't notice.
   - Not loaded is its own answer: a machine on a chunk border pauses instead of going out.
   - Not vanilla's `BlockPattern`: it tries every orientation and can't say what is missing.
-  - Open for M6: walls that take cables or pipes need to know their controller, which this doesn't do yet.
+  - Open for M7 (electric; was M6): walls that take cables or pipes need to know their controller, which this doesn't do yet.
 - 2026-12-22: Adobe textures are made with Gemini's image model after vanilla's brick item and stone brick layout: big, calm,
   pale bricks with lighter mortar (Anton picked this over a recolour of vanilla's small bricks). `scripts/art/adobe.py` gives
   item, block and bloomery the same colours; unfired adobe is a step darker and greyer. Same in every world type.
@@ -249,3 +249,5 @@
   - Only JEI's API is in the build. To see it in a dev run, put JEI's jar in `run/mods`.
   - The screen's panel is softened adobe brick instead of vanilla's grey (Anton: it should match what the machine is made of).
 - 2026-12-22: M3 accepted. Shafts for M4 look like Better Than Wolves' axles: static model, animated texture (Anton).
+- 2026-12-22: Water and wind come before steam, as their own milestone M4 (Anton). Steam is M5, rails M6, electric M7; older entries
+  use the old numbers. Bronze is alloyed in a crucible stoked by bellows, not milled and mixed, so kinetic power leads to steam.
