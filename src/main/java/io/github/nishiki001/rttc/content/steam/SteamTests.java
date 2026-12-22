@@ -19,6 +19,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -39,6 +40,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -393,6 +396,38 @@ public final class SteamTests {
         h.runAfterDelay(300, () -> {
             h.assertTrue(filled.tank.getFluidAmount() == 18_000, "should get all 18 buckets, got " + filled.tank.getFluidAmount());
             h.assertTrue(status(h, pump).equals("message.rttc.pump.no_water") && pumping.hose() == 0 && pumping.demand() == 0, "should be done, says " + status(h, pump));
+            h.succeed();
+        });
+    }
+
+    /** Where nobody may break blocks it stops, asks once in a while, and goes on when it may. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void pumpRespectsProtection(GameTestHelper h) {
+        BlockPos pump = new BlockPos(3, 3, 3), oil = pump.below(), motor = pump.south();
+        BlockPos.betweenClosed(oil.offset(-1, -1, -1), oil.offset(1, 0, 1)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        h.setBlock(oil, ModFluids.OIL.block.get());
+        h.setBlock(pump, ModBlocks.PUMP.get());
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(pump.above(), ModBlocks.TANKS.get(TankMaterial.IRON).get());
+        MotorBlockEntity power = h.getBlockEntity(motor);
+        h.onEachTick(() -> power.energy.set(power.energy.capacity));
+        BlockPos forbidden = h.absolutePos(oil);
+        int[] asked = {0};
+        Consumer<BlockEvent.BreakEvent> guard = event -> {
+            if (event.getPos().equals(forbidden)) {
+                asked[0]++;
+                event.setCanceled(true);
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(guard);
+        h.runAfterDelay(100, () -> {
+            NeoForge.EVENT_BUS.unregister(guard);
+            h.assertTrue(asked[0] == 1, "should ask once, asked " + asked[0]);
+            h.assertBlockPresent(ModFluids.OIL.block.get(), oil);
+            h.assertTrue(status(h, pump).equals("message.rttc.pump.forbidden") && h.<PumpBlockEntity>getBlockEntity(pump).demand() == 0, "should say so, says " + status(h, pump));
+        });
+        h.runAfterDelay(300, () -> {
+            h.assertTrue(h.<TankBlockEntity>getBlockEntity(pump.above()).tank.getFluidAmount() == 1000, "should have tried again");
             h.succeed();
         });
     }

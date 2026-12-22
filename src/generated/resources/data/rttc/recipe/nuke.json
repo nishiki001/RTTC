@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "T": {
+      "item": "rttc:industrial_tnt"
+    },
+    "U": {
+      "tag": "c:ingots/uranium"
+    }
+  },
+  "pattern": [
+    "UTU",
+    "CMC",
+    "UTU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:nuke"
+  }
+}

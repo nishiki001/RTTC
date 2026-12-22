@@ -433,6 +433,16 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEUTRON_REFLECTOR)
                 .pattern("TST").pattern("SCS").pattern("TST").define('T', ModTags.TIN_INGOTS).define('S', ModTags.STEEL_PLATES).define('C', Items.COAL_BLOCK)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DYNAMITE, 4)
+                .pattern(" S ").pattern("PGP").pattern("PGP").define('S', Tags.Items.STRINGS).define('P', Items.PAPER).define('G', Tags.Items.GUNPOWDERS)
+                .unlockedBy("has_gunpowder", has(Tags.Items.GUNPOWDERS)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.STICKY_DYNAMITE).requires(ModItems.DYNAMITE).requires(Tags.Items.SLIMEBALLS)
+                .unlockedBy("has_dynamite", has(ModItems.DYNAMITE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.INDUSTRIAL_TNT, 8)
+                .pattern("TTT").pattern("TCT").pattern("TTT").define('T', Items.TNT).define('C', ModFluids.CREOSOTE.bucket).unlockedBy("has_creosote", has(ModFluids.CREOSOTE.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.NUKE)
+                .pattern("UTU").pattern("CMC").pattern("UTU").define('U', ModTags.URANIUM_INGOTS).define('T', ModBlocks.INDUSTRIAL_TNT).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_uranium", has(ModTags.URANIUM_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_STONE, 8)
                 .pattern("OOO").pattern("OPO").pattern("OOO").define('O', Items.STONE).define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_GLASS, 8)

@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.gear.ElectricToolItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.mischief.DynamiteItem;
 import io.github.nishiki001.rttc.content.nuclear.FuelRodItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
@@ -134,6 +135,10 @@ public final class ModItems {
                     ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
+    public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));
+    public static final DeferredItem<DynamiteItem> STICKY_DYNAMITE = ModRegistries.ITEMS.registerItem("sticky_dynamite", p -> new DynamiteItem(p, true));
+    public static final List<DeferredItem<DynamiteItem>> DYNAMITES = List.of(DYNAMITE, STICKY_DYNAMITE);
+    public static final List<DeferredItem<BlockItem>> CHARGES = Stream.of(ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ModRegistries.ITEMS.registerSimpleItem("raw_uranium");
     public static final DeferredItem<Item> CRUSHED_URANIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_uranium");

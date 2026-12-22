@@ -42,6 +42,8 @@ import org.jetbrains.annotations.Nullable;
 public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 200;
     private static final int INTERVAL = 10;
+    /** How long it waits after somebody, like spawn protection, has forbidden it to take a block. */
+    private static final int REST = 200;
     /** In mB each time, at 1 rad/s. It waits until there is room for that much. */
     public static final int STROKE = 500;
     /** How deep the hose goes, how far to the sides it gets liquids, and how many blocks it looks at for that. */
@@ -54,7 +56,8 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     private FluidStack drawn = FluidStack.EMPTY;
     private int hose; // blocks of air below it; also on the client
     private boolean liquid, room;
-    private long lastTick;
+    private long lastTick, forbiddenUntil;
+    private Fluid listed = Fluids.EMPTY; // what the sources are
 
     public PumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PUMP.get(), pos, state);
@@ -62,13 +65,17 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
 
     @Override
     public int demand() {
-        return this.liquid && this.room && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
+        return this.liquid && this.room && !isForbidden() && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? POWER : 0;
     }
 
     @Nullable
     @Override
     public Component problem() {
-        return !this.liquid ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+        return isForbidden() ? Component.translatable("message.rttc.pump.forbidden") : !this.liquid ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+    }
+
+    private boolean isForbidden() {
+        return this.lastTick < this.forbiddenUntil;
     }
 
     public int hose() {
@@ -83,6 +90,13 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         }
         BlockPos end = lower(level);
         Fluid below = end == null ? Fluids.EMPTY : level.getFluidState(end).getType();
+        if (below != this.listed) { // or nothing is left
+            this.listed = below;
+            this.sources.clear();
+        }
+        if (below != Fluids.EMPTY && !this.drawn.is(below)) {
+            this.drawn = FluidStack.EMPTY; // the rest of something else would block it for ever
+        }
         Fluid fluid = this.drawn.isEmpty() ? below : this.drawn.getFluid();
         this.liquid = fluid != Fluids.EMPTY;
         IFluidHandler tank = this.liquid ? findRoom(level, fluid) : null;
@@ -90,7 +104,7 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         this.room = tank != null;
         KineticNetwork network = asked && this.room ? KineticNetworks.at(level, this.worldPosition) : null;
         int speed = network == null ? 0 : network.speed();
-        if (speed == 0) {
+        if (speed == 0 || isForbidden()) {
             return;
         }
         int stroke = STROKE * speed;
@@ -140,9 +154,14 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
         while (!this.sources.isEmpty()) {
             BlockPos pos = BlockPos.of(this.sources.removeLong(this.sources.size() - 1));
             LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
-            if (chunk != null && isSource(chunk.getBlockState(pos), fluid) && Digging.drain(level, pos, chunk.getBlockState(pos))) {
+            if (chunk == null || !isSource(chunk.getBlockState(pos), fluid)) {
+                continue;
+            }
+            if (Digging.drain(level, pos, chunk.getBlockState(pos))) {
                 return true;
             }
+            this.sources.clear();
+            this.forbiddenUntil = this.lastTick + REST;
         }
         return false;
     }

@@ -8,6 +8,7 @@
 - [Electricity](Electricity.md)
 - [Nuclear Power](Nuclear.md)
 - [Oil](Oil.md)
+- [Explosives](Explosives.md)
 - [Pipes](Pipes.md)
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)

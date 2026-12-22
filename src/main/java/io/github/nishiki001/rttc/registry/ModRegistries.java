@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
 import java.util.List;
 import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
@@ -44,6 +45,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, RTTC.MODID);
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, RTTC.MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, RTTC.MODID);
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RTTC.MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, RTTC.MODID);
@@ -59,6 +61,7 @@ public final class ModRegistries {
         ModItems.init();
         ModBlockEntities.init();
         ModEntities.init();
+        ModParticles.init();
         ModSounds.init();
         ModArmorMaterials.init();
         ModMenus.init();
@@ -75,6 +78,7 @@ public final class ModRegistries {
         }
         BLOCKS.register(modBus);
         FEATURES.register(modBus);
+        PARTICLE_TYPES.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);

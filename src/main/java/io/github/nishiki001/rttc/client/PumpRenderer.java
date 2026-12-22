@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /** The hose, down into the liquid. */
 final class PumpRenderer extends MovingPartRenderer<PumpBlockEntity> {
@@ -23,6 +24,17 @@ final class PumpRenderer extends MovingPartRenderer<PumpBlockEntity> {
             draw(HOSE, pose, buffers, LevelRenderer.getLightColor(pump.getLevel(), pump.getBlockPos().below(i)), overlay);
             pose.popPose();
         }
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(PumpBlockEntity pump) {
+        return true;
+    }
+
+    /** Also from the bottom of a deep well. */
+    @Override
+    public boolean shouldRender(PumpBlockEntity pump, Vec3 camera) {
+        return Vec3.atCenterOf(pump.getBlockPos()).multiply(1, 0, 1).closerThan(camera.multiply(1, 0, 1), getViewDistance());
     }
 
     @Override

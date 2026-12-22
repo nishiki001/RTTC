@@ -415,3 +415,6 @@
   Fluid hatches give fluids to whatever stands next to them (`FluidHatchBlockEntity.push`) and take buckets. Each fluid with a block and a bucket is one `Liquid`.
 - 2026-12-23: Diesel locomotive: 1.5 times the speed the rail allows, but never more than 0.95 blocks a tick, or it could jump over a station or signal. Only the first cart's speed counts. Asphalt uses vanilla's `speedFactor`.
 - 2026-12-23: A force field projector that is loaded but not ticking still protects: accepted.
+- 2026-12-23: Nuke: vanilla's explosion does everything in one tick and drops every block, so `Crater` works in steps: 31,000 rays grow a block a tick, then the rim gets its updates. It posts NeoForge's explosion events for each step, so force fields and
+  claim mods protect as usual. Nothing drops. Shears disarm it (NeoForge's `SHEARS_DISARM`). Dynamite and industrial TNT count stone as much softer, or they would be no use for mining.
+- 2026-12-23: The tank of a machine is a `SavedTank`, which marks the chunk whoever changes it. The pump stops for 10 seconds when it isn't allowed to take a block.

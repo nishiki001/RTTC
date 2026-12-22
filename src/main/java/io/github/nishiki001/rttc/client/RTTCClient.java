@@ -11,9 +11,13 @@ import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModMenus;
+import io.github.nishiki001.rttc.registry.ModParticles;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -27,6 +31,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -59,6 +64,9 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
+            e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
+            e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
+            e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
@@ -102,6 +110,7 @@ public final class RTTCClient {
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
+        modBus.addListener(RegisterParticleProvidersEvent.class, e -> e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(RotorRenderer.Windmill.HUB);

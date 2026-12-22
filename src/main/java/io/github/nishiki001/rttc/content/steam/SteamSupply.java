@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
@@ -32,14 +33,7 @@ public final class SteamSupply {
     /** For a machine that uses as much as several others. Steam for more than one only comes through pipes. */
     public SteamSupply(BlockEntity machine, int users) {
         this.users = users;
-        this.buffer = new FluidTank(TICKS * users * BoilerBlockEntity.MB, f -> f.is(ModFluids.STEAM)) {
-            @Override
-            protected void onContentsChanged() {
-                if (machine.getLevel() != null) {
-                    machine.getLevel().blockEntityChanged(machine.getBlockPos());
-                }
-            }
-        };
+        this.buffer = new SavedTank(machine, TICKS * users * BoilerBlockEntity.MB, f -> f.is(ModFluids.STEAM));
         this.inlet = TankAccess.fillOnly(this.buffer);
     }
 

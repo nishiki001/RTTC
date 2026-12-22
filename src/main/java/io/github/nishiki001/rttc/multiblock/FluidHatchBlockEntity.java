@@ -33,14 +33,16 @@ public class FluidHatchBlockEntity extends BlockEntity {
         super(ModBlockEntities.FLUID_HATCH.get(), pos, state);
     }
 
-    /** For the controller: gives what is in the tank to the pipes and tanks around this hatch. */
-    public void push(ServerLevel level, IFluidHandler from) {
+    /** For the controller: gives what is in the tank to the pipes and tanks around this hatch. Returns whether they took any. */
+    public boolean push(ServerLevel level, IFluidHandler from) {
+        boolean taken = false;
         for (Direction side : Direction.values()) {
             IFluidHandler to = this.outside.at(level, side);
             if (to != null) {
-                FluidUtil.tryFluidTransfer(to, from, Integer.MAX_VALUE, true);
+                taken |= !FluidUtil.tryFluidTransfer(to, from, Integer.MAX_VALUE, true).isEmpty();
             }
         }
+        return taken;
     }
 
     private IFluidHandler findTank() {

@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.lift.LiftCage;
+import io.github.nishiki001.rttc.content.mischief.Dynamite;
+import io.github.nishiki001.rttc.content.mischief.NukeBlast;
+import io.github.nishiki001.rttc.content.mischief.PrimedCharge;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
 import io.github.nishiki001.rttc.content.rail.TankCart;
@@ -25,6 +28,15 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<TunnelBore>> TUNNEL_BORE = ModRegistries.ENTITY_TYPES.register("tunnel_bore",
             () -> EntityType.Builder.<TunnelBore>of(TunnelBore::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("tunnel_bore"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Dynamite>> DYNAMITE = ModRegistries.ENTITY_TYPES.register("dynamite",
+            () -> EntityType.Builder.<Dynamite>of(Dynamite::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(8).updateInterval(5).build("dynamite"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PrimedCharge>> PRIMED_CHARGE = ModRegistries.ENTITY_TYPES.register("primed_charge",
+            () -> EntityType.Builder.<PrimedCharge>of(PrimedCharge::new, MobCategory.MISC).sized(0.98F, 0.98F).fireImmune().clientTrackingRange(10).updateInterval(10).build("primed_charge"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<NukeBlast>> NUKE_BLAST = ModRegistries.ENTITY_TYPES.register("nuke_blast",
+            () -> EntityType.Builder.<NukeBlast>of(NukeBlast::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune().clientTrackingRange(32).updateInterval(20).build("nuke_blast"));
 
     private ModEntities() {}
 

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.nuclear;
 
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Digging;
@@ -100,14 +101,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     private FluidTank tank(Predicate<FluidStack> fluid) {
-        return new FluidTank(CAPACITY, fluid) {
-            @Override
-            protected void onContentsChanged() {
-                if (ReactorBlockEntity.this.level != null) {
-                    ReactorBlockEntity.this.level.blockEntityChanged(ReactorBlockEntity.this.worldPosition);
-                }
-            }
-        };
+        return new SavedTank(this, CAPACITY, fluid);
     }
 
     @Override

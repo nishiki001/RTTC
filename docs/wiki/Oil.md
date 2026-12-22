@@ -4,7 +4,7 @@
 
 Look for a **black fountain** that stands in a pool. Most are in **deserts**; elsewhere on land they are rare. Under the fountain, a narrow shaft leads down to a big ball of oil, 20 to 35 blocks deep.
 
-A well holds between **250 and 900 buckets**, and then it is empty. There is always another desert.
+A well holds between **300 and 1000 buckets**, and then it is empty. There is always another desert.
 
 ## Getting it out
 
@@ -18,7 +18,7 @@ Oil is thick and flows slowly. Don't fall in: you see nothing.
 
 ## Refinery
 
-Turns oil into **diesel** and **tar**. You need **15 Machine Casings, 8 Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` Glass, `H` a Fluid Hatch, `R` the
+Turns oil into **diesel** and **tar**. You need **13 Machine Casings, 8 Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` Glass, `H` a Fluid Hatch, `R` the
 Refinery block, which stands in front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |

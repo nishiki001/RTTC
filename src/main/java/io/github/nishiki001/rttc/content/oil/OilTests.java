@@ -19,6 +19,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -108,6 +109,22 @@ public final class OilTests {
                 h.succeed();
             });
         });
+    }
+
+    /** Also what a machine takes while it can't run must be there after a restart. */
+    @GameTest(template = EMPTY)
+    public static void tanksAreSaved(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 2);
+        h.setBlock(at, ModBlocks.REFINERY.get());
+        LevelChunk chunk = h.getLevel().getChunkAt(h.absolutePos(at));
+        chunk.setUnsaved(false);
+        h.<RefineryBlockEntity>getBlockEntity(at).oil.fill(new FluidStack(ModFluids.OIL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(chunk.isUnsaved(), "should be saved with its oil");
+        h.setBlock(at, ModBlocks.DIESEL_GENERATOR.get());
+        chunk.setUnsaved(false);
+        h.<DieselGeneratorBlockEntity>getBlockEntity(at).diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(chunk.isUnsaved(), "should be saved with its diesel");
+        h.succeed();
     }
 
     /** A bucket is worth a megajoule; it stops with redstone, and when nobody needs more. */

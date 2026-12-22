@@ -278,6 +278,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
         add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
+        add("item.rttc.dynamite", "Dynamite");
+        add("item.rttc.sticky_dynamite", "Sticky Dynamite");
+        add("entity.rttc.dynamite", "Dynamite");
+        add("block.rttc.industrial_tnt", "Industrial TNT");
+        add("block.rttc.nuke", "Nuke");
+        add("entity.rttc.primed_charge", "Lit Explosive");
+        add("entity.rttc.nuke_blast", "Nuclear Blast");
+        add("jei.rttc.dynamite", "Throw it: it goes off after 3 seconds and makes a hole about 3 blocks wide, also in stone. Everything it breaks drops.");
+        add("jei.rttc.sticky_dynamite", "Dynamite that stays where it hits something.");
+        add("jei.rttc.industrial_tnt", "Makes a hole about 9 blocks wide, also in stone, where TNT is weak. Everything it breaks drops.");
+        add("jei.rttc.nuke", "20 seconds after it was lit, everything within about 26 blocks of stone is gone, and nothing drops. Obsidian, reinforced stone and force fields hold. Changed your mind? Right-click it with shears.");
         add("block.rttc.oil", "Oil");
         add("block.rttc.diesel", "Diesel");
         add("block.rttc.tar", "Tar");
@@ -311,7 +322,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.diesel_locomotive.no_fuel", "It has no diesel");
         add("fluid_type.rttc.oil", "Oil");
         add("item.rttc.oil_bucket", "Oil Bucket");
-        add("jei.rttc.oil_bucket", "Look for a black fountain, mostly in deserts. Under it, a shaft leads down to a big ball of oil. Put a pump right over the shaft: it sucks up everything down to the bottom, 200 to 900 buckets.");
+        add("jei.rttc.oil_bucket", "Look for a black fountain, mostly in deserts. Under it, a shaft leads down to a big ball of oil. Put a pump right over the shaft: it sucks up everything down to the bottom, 300 to 1000 buckets.");
         add("block.rttc.stone_pipe", "Stone Pipe");
         add("block.rttc.item_pipe", "Bronze Pipe");
         add("block.rttc.iron_pipe", "Iron Pipe");
@@ -340,6 +351,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
+        add("message.rttc.pump.forbidden", "It isn't allowed to take blocks away here");
         add("message.rttc.pump.no_room", "Nothing next to it has room for more");
         add("message.rttc.drill.depth", "%s blocks deep, %s ores so far");
         add("message.rttc.drill.done", "Finished at %s blocks deep, with %s ores. Take it down and build it somewhere else");

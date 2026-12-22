@@ -43,14 +43,14 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
         for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-radius - 1, -radius - 1, -radius - 1), middle.offset(radius + 1, radius + 1, radius + 1))) {
             double distance = Math.sqrt(pos.distSqr(middle));
             if (distance <= radius) {
-                put(level, pos, oil);
+                put(level, pos, oil, false);
             } else if (distance <= radius + 1.8) { // no gaps at the corners
                 wall(level, pos);
             }
         }
         for (int y = middle.getY() + radius + 1; y <= ground.getY(); y++) {
             BlockPos pos = ground.atY(y);
-            put(level, pos, oil);
+            put(level, pos, oil, y == ground.getY());
             if (y < ground.getY()) {
                 Direction.Plane.HORIZONTAL.forEach(side -> wall(level, pos.relative(side)));
             }
@@ -59,7 +59,7 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = Mth.nextInt(random, 5, 10); i > 0; i--) {
             BlockPos pos = ground.above(i);
             if (level.getBlockState(pos).canBeReplaced() || level.getBlockState(pos).is(BlockTags.LEAVES)) {
-                put(level, pos, oil);
+                put(level, pos, oil, true);
             }
         }
         return true;
@@ -77,7 +77,7 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         for (BlockPos pos : pool) {
-            put(level, pos, oil);
+            put(level, pos, oil, true);
             level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); // no flowers on it
         }
     }
@@ -87,10 +87,13 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
         return state.isSolid() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES);
     }
 
-    private static void put(WorldGenLevel level, BlockPos pos, BlockState oil) {
+    /** Only what isn't walled in has to flow. */
+    private static void put(WorldGenLevel level, BlockPos pos, BlockState oil, boolean flows) {
         if (!level.getBlockState(pos).is(BlockTags.FEATURES_CANNOT_REPLACE)) {
             level.setBlock(pos, oil, Block.UPDATE_CLIENTS);
-            level.scheduleTick(pos.immutable(), ModFluids.OIL.source.get(), 0);
+            if (flows) {
+                level.scheduleTick(pos.immutable(), ModFluids.OIL.source.get(), 0);
+            }
         }
     }
 

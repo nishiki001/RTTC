@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.oil;
 
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -33,6 +34,8 @@ import org.jetbrains.annotations.Nullable;
 public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedMultiblock {
     public static final int WATTS = 4000;
     private static final int INTERVAL = 20;
+    /** How long it waits when there is nothing to do and nobody has taken what is in it. */
+    private static final int REST = 200;
     /** In mB, each time. */
     public static final int OIL = 100, DIESEL = 70, TAR = 20;
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
@@ -40,10 +43,12 @@ public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedM
     private static final int STEPS = 32;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
-    public final FluidTank oil = new FluidTank(CAPACITY, f -> f.is(ModFluids.OIL.source)), diesel = new FluidTank(CAPACITY), tar = new FluidTank(CAPACITY);
+    public final FluidTank oil = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.OIL.source)), diesel = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.DIESEL.source)),
+            tar = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.TAR.source));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.oil), dieselOutlet = TankAccess.drainOnly(this.diesel), tarOutlet = TankAccess.drainOnly(this.tar);
     private final MultiblockWatch watch = new MultiblockWatch(RefineryBlock.PATTERN);
     private boolean burningTar;
+    private long nextPush;
     private int shown; // what the clients know, as one number
 
     public RefineryBlockEntity(BlockPos pos, BlockState state) {
@@ -57,19 +62,17 @@ public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedM
             return;
         }
         Direction facing = getBlockState().getValue(RefineryBlock.FACING);
-        boolean formed = (!this.oil.isEmpty() || !this.diesel.isEmpty() || !this.tar.isEmpty())
-                && this.watch.now(level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED;
-        boolean works = formed && problem() == null;
+        boolean ready = problem() == null, pushes = (!this.diesel.isEmpty() || !this.tar.isEmpty()) && (ready || level.getGameTime() >= this.nextPush);
+        boolean formed = (ready || pushes) && this.watch.now(level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED;
+        boolean works = formed && ready;
         if (works) {
             this.energy.use(WATTS);
             this.oil.drain(OIL, IFluidHandler.FluidAction.EXECUTE);
             this.diesel.fill(new FluidStack(ModFluids.DIESEL.source, DIESEL), IFluidHandler.FluidAction.EXECUTE);
             this.burningTar = this.tar.fill(new FluidStack(ModFluids.TAR.source, TAR), IFluidHandler.FluidAction.EXECUTE) < TAR;
         }
-        if (formed) {
-            push(level, RefineryBlock.dieselHatch(this.worldPosition, facing), this.diesel);
-            push(level, RefineryBlock.tarHatch(this.worldPosition, facing), this.tar);
-            level.blockEntityChanged(this.worldPosition);
+        if (formed && !(push(level, RefineryBlock.dieselHatch(this.worldPosition, facing), this.diesel) | push(level, RefineryBlock.tarHatch(this.worldPosition, facing), this.tar))) {
+            this.nextPush = level.getGameTime() + REST;
         }
         if (getBlockState().getValue(RefineryBlock.LIT) != works) {
             level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(RefineryBlock.LIT, works));
@@ -85,10 +88,9 @@ public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedM
         return Mth.positiveCeilDiv(tank.getFluidAmount() * STEPS, tank.getCapacity());
     }
 
-    private static void push(ServerLevel level, BlockPos hatch, FluidTank tank) {
-        if (!tank.isEmpty() && level.isLoaded(hatch) && level.getBlockEntity(hatch) instanceof FluidHatchBlockEntity outlet) {
-            outlet.push(level, tank);
-        }
+    /** Whether somebody took some of it. */
+    private static boolean push(ServerLevel level, BlockPos hatch, FluidTank tank) {
+        return !tank.isEmpty() && level.isLoaded(hatch) && level.getBlockEntity(hatch) instanceof FluidHatchBlockEntity outlet && outlet.push(level, tank);
     }
 
     /** What a whole one lacks. */

@@ -630,3 +630,25 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Minecart | Steel Plate |
 
 **8 Asphalt**: a Tar Bucket with 8 Gravel around it. You get the bucket back. 3 Asphalt make 6 slabs.
+
+## Explosives
+
+**4 Dynamite**
+
+| | | |
+|---|---|---|
+| | String | |
+| Paper | Gunpowder | Paper |
+| Paper | Gunpowder | Paper |
+
+**Sticky Dynamite**: Dynamite and a Slimeball.
+
+**8 Industrial TNT**: a Creosote Bucket with 8 TNT around it. You get the bucket back.
+
+**Nuke**
+
+| | | |
+|---|---|---|
+| Uranium Ingot | Industrial TNT | Uranium Ingot |
+| Circuit | Machine Casing | Circuit |
+| Uranium Ingot | Industrial TNT | Uranium Ingot |

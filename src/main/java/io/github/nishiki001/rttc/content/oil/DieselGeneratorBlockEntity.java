@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.oil;
 
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Spin;
@@ -28,7 +29,7 @@ public class DieselGeneratorBlockEntity extends BlockEntity implements HatchedMu
     /** It takes a sip of diesel for so many ticks: 24 mB a second. */
     private static final int SIP = 6, SIP_TICKS = 5;
 
-    public final FluidTank diesel = new FluidTank(8 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.DIESEL.source));
+    public final FluidTank diesel = new SavedTank(this, 8 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.DIESEL.source));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.diesel);
     private final MultiblockWatch watch = new MultiblockWatch(DieselGeneratorBlock.PATTERN);
     /** On the client. */

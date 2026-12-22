@@ -83,7 +83,7 @@ M9, oil (talked over with Gemini, `consult-oil`):
 35. [x] **Diesel generator**: 24 kW with 1000 V, starts at once, stops with redstone. **Asphalt** from tar: walk faster on it. A **diesel locomotive**.
 
 M10, mischief and comfort:
-36. [ ] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
+36. [x] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
 37. [ ] **Mining laser** with a few modes.
 38. [ ] **Filler** with landmarks: fill, clear, flatten.
 39. [ ] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
@@ -110,6 +110,7 @@ M10, mischief and comfort:
 - [x] M6 (16-22 above) Rails and carts as main logistics; tunnel bore
 - [x] M7 (23-28 above) Electric tier (voltage tiers, cable loss, overvoltage explosions, macerator), then the reactor puzzle
 - [x] M8 (29-31 above) What all that power is for
-- [ ] M9 Oil, M10 Mischief and comfort (32-39 above)
+- [x] M9 (32-35 above) Oil
+- [ ] M10 (36-39 above) Mischief and comfort
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade
