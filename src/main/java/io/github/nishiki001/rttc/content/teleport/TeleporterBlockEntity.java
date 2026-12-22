@@ -1,0 +1,179 @@
+package io.github.nishiki001.rttc.content.teleport;
+
+import io.github.nishiki001.rttc.content.electric.LightningPayload;
+import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.StorePort;
+import io.github.nishiki001.rttc.electric.Voltage;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A player on it, or a redstone signal, starts the countdown; then everyone and everything on it goes at once, for one price. The other one needs no energy to receive.
+ * After that both have to be empty for a moment, or people would go back and forth all the time.
+ */
+public class TeleporterBlockEntity extends ElectricBlockEntity {
+    /** In W: the longest way takes 10 s to charge. */
+    public static final int WATTS = 50_000;
+    /** In J: for every jump, and for each block of the way. To another dimension it is always the most. */
+    public static final int LEAST = 50_000, PER_BLOCK = 50, MOST = 500_000;
+    private static final int LOOK_INTERVAL = 5;
+    /** So many looks until it goes. */
+    private static final int COUNTDOWN = 6;
+
+    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.HIGH, this.energy, true);
+    @Nullable
+    private GlobalPos target;
+    private int countdown;
+    private boolean ready; // not after a jump, until nobody is on it any more
+
+    public TeleporterBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.TELEPORTER.get(), pos, state, new EnergyStore(MOST, WATTS / 20.0));
+        this.energy.setOpen(false);
+    }
+
+    /** Null to forget it. */
+    void setTarget(@Nullable GlobalPos target) {
+        this.target = target;
+        this.energy.setOpen(target != null);
+        setChanged();
+    }
+
+    @Nullable
+    GlobalPos target() {
+        return this.target;
+    }
+
+    private GlobalPos here() {
+        return GlobalPos.of(this.level.dimension(), this.worldPosition);
+    }
+
+    static int cost(GlobalPos from, GlobalPos to) {
+        return !from.dimension().equals(to.dimension()) ? MOST : (int) Math.min(MOST, LEAST + PER_BLOCK * Math.sqrt(from.pos().distSqr(to.pos())));
+    }
+
+    @Override
+    public void serverTick() {
+        ServerLevel level = (ServerLevel) this.level;
+        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), LOOK_INTERVAL) != 0) {
+            return;
+        }
+        boolean charged = this.target != null && this.energy.energy() >= cost(here(), this.target);
+        if (getBlockState().getValue(TeleporterBlock.LIT) != charged) {
+            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(TeleporterBlock.LIT, charged));
+        }
+        if (this.target == null || this.ready && !charged) {
+            this.countdown = 0;
+            return;
+        }
+        List<Entity> there = level.getEntitiesOfClass(Entity.class, new AABB(this.worldPosition.above()), TeleporterBlockEntity::canGo);
+        if (there.isEmpty()) {
+            this.ready = true;
+            this.countdown = 0;
+        } else if (this.ready && (there.stream().anyMatch(e -> e instanceof Player) || level.hasNeighborSignal(this.worldPosition))) {
+            Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
+            level.sendParticles(ParticleTypes.PORTAL, top.x, top.y + 0.5, top.z, 30, 0.3, 0.5, 0.3, 0.5);
+            level.playSound(null, this.worldPosition, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.6F, 0.7F + 0.15F * this.countdown);
+            if (++this.countdown >= COUNTDOWN) {
+                this.countdown = 0;
+                jump(level, there);
+            }
+        } else {
+            this.countdown = 0;
+        }
+    }
+
+    /** Minecarts belong to trains, and riders to what they ride. */
+    private static boolean canGo(Entity entity) {
+        return entity.isAlive() && !entity.isSpectator() && !entity.isPassenger() && !entity.isVehicle() && (entity instanceof LivingEntity || entity instanceof ItemEntity);
+    }
+
+    private void jump(ServerLevel level, List<Entity> there) {
+        this.ready = false;
+        ServerLevel other = level.getServer().getLevel(this.target.dimension());
+        BlockPos to = this.target.pos();
+        // loads the place, as a portal does
+        if (other == null || !(other.getBlockEntity(to) instanceof TeleporterBlockEntity receiver)) {
+            tell(there, "message.rttc.teleporter.gone");
+            return;
+        }
+        if (!other.getBlockState(to.above()).getCollisionShape(other, to.above()).isEmpty() || !other.getBlockState(to.above(2)).getCollisionShape(other, to.above(2)).isEmpty()) {
+            tell(there, "message.rttc.teleporter.blocked");
+            return;
+        }
+        this.energy.use(cost(here(), this.target));
+        setChanged();
+        receiver.ready = false;
+        other.getChunkSource().addRegionTicket(TicketType.PORTAL, new ChunkPos(to), 3, to);
+        flash(level, this.worldPosition);
+        for (Entity entity : there) {
+            Vec3 offset = entity.position().subtract(Vec3.atLowerCornerOf(this.worldPosition));
+            entity.teleportTo(other, to.getX() + offset.x, to.getY() + offset.y, to.getZ() + offset.z, Set.of(), entity.getYRot(), entity.getXRot());
+        }
+        flash(other, to);
+    }
+
+    private static void tell(List<Entity> there, String message) {
+        there.forEach(e -> {
+            if (e instanceof Player player) {
+                player.displayClientMessage(Component.translatable(message), true);
+            }
+        });
+    }
+
+    private static void flash(ServerLevel level, BlockPos pos) {
+        Vec3 top = Vec3.atBottomCenterOf(pos.above());
+        for (int i = 0; i < 4; i++) {
+            double angle = Math.PI * (0.25 + 0.5 * i);
+            Vec3 corner = top.add(0.7 * Math.cos(angle), 0, 0.7 * Math.sin(angle));
+            LightningPayload.send(level, corner, corner.add(0, 2.2, 0));
+        }
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, top.x, top.y + 1, top.z, 40, 0.3, 0.6, 0.3, 0.1);
+        level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1, 0.8F);
+    }
+
+    Component describe() {
+        if (this.target == null) {
+            return Component.translatable("message.rttc.teleporter.not_linked");
+        }
+        BlockPos to = this.target.pos();
+        return Component.translatable("message.rttc.teleporter.linked", to.getX(), to.getY(), to.getZ(), (int) this.energy.energy() / 1000, cost(here(), this.target) / 1000);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (this.target != null) {
+            GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.target).ifSuccess(t -> tag.put("target", t));
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.target = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("target")).result().orElse(null);
+        this.energy.setOpen(this.target != null);
+    }
+}

@@ -85,6 +85,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("steam_turbine", "alternator", ModBlocks.STEAM_TURBINE, MultiblockTrigger.finished(ModBlocks.STEAM_TURBINE.get()), "Spin Doctor", "Build a whole steam turbine"),
                 task("uranium", "alternator", ModItems.RAW_URANIUM, has(ModItems.RAW_URANIUM), "Glow in the Dark", "Find uranium deep down"),
                 goal("reactor", "uranium", ModBlocks.REACTOR, MultiblockTrigger.finished(ModBlocks.REACTOR.get()), "What Could Go Wrong", "Build a whole nuclear reactor, and keep it below 100%"),
+                goal("teleporter", "transformer", ModBlocks.TELEPORTER, placed(ModBlocks.TELEPORTER.get()), "Beam Me Up", "Put down a teleporter"),
                 goal("tesla_coil", "transformer", ModBlocks.TESLA_COIL, MultiblockTrigger.finished(ModBlocks.TESLA_COIL.get()), "It's Super Effective", "Build a whole Tesla coil"),
                 task("electric_drill", "accumulator", ModItems.ELECTRIC_DRILL, has(ModItems.ELECTRIC_DRILL), "Can You Dig It", "Make an electric drill"),
                 task("chainsaw", "accumulator", ModItems.CHAINSAW, has(ModItems.CHAINSAW), "Timber!", "Make a chainsaw"),

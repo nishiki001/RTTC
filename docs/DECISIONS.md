@@ -402,3 +402,5 @@
 - 2026-12-23: Reactor: heat is counted for each rod by itself, so channels in a cold corner can't cool a hot middle (Gemini's point). No waste, no enrichment, no control rods: redstone stops it. Excess steam blows off, so only a bad core or
   no water leads to a meltdown, never a full battery. The meltdown is a crater of about 9 blocks, not IC2's; Gemini wanted a config switch for a bigger one, left out: one behaviour is enough. The screen counts the core itself with
   `ReactorCore`, so nothing about it needs to be sent. The turbine makes the alternator unnecessary for large boilers, on purpose: it comes later and costs more.
+- 2026-12-23: Teleporter: always in pairs, because a list of names would need a screen. A player starts it by standing on it, animals and items only with redstone, or every chicken would cost 50 kJ. It loads the other place like a portal.
+  Minecarts don't go, they belong to trains.

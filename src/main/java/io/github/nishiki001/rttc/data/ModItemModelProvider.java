@@ -63,6 +63,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.ELECTRIC_DRILL.get());
         handheldItem(ModItems.CHAINSAW.get());
         basicItem(ModItems.CIRCUIT.get());
+        handheldItem(ModItems.LINKING_TOOL.get());
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());

@@ -523,6 +523,16 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 **Landmark**: Torch, Lapis Lazuli
 
+**Teleporter**
+
+| | | |
+|---|---|---|
+| Circuit | Eye of Ender | Circuit |
+| Steel Plate | Machine Casing | Steel Plate |
+| Steel Plate | Copper Winding | Steel Plate |
+
+**Linking Tool**: Ender Pearl at the top right, Circuit at the bottom left
+
 ## Nuclear power
 
 **Empty Fuel Rod** (4): Steel Plate, Glass, Steel Plate, from top to bottom

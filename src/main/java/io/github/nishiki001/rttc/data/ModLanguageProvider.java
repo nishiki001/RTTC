@@ -163,6 +163,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");
+        add("block.rttc.teleporter", "Teleporter");
+        add("item.rttc.linking_tool", "Linking Tool");
+        add("tooltip.rttc.linking_tool", "From %s, %s, %s");
+        add("message.rttc.linking_tool.first", "Now click the other teleporter");
+        add("message.rttc.linking_tool.linked", "Linked");
+        add("message.rttc.teleporter.gone", "The other teleporter is gone");
+        add("message.rttc.teleporter.blocked", "Something is in the way at the other teleporter");
+        add("message.rttc.teleporter.not_linked", "Link it with another teleporter, with a Linking Tool");
+        add("message.rttc.teleporter.linked", "Leads to %s, %s, %s. It has %s kJ, and a jump takes %s kJ");
+        add("jei.rttc.teleporter", "Stand on it, and after a moment you are at the other one. A jump takes 50 kJ, and 5 kJ more for every 100 blocks, but never more than 500 kJ; as much as that to another dimension. Everything on it goes along. With a redstone signal it also sends animals and items by themselves. Needs 1000 V.");
+        add("jei.rttc.linking_tool", "Right-click one Teleporter and then another one to link them.");
         add("block.rttc.electric_motor", "Electric Motor");
         add("block.rttc.quarry", "Quarry");
         add("block.rttc.landmark", "Landmark");

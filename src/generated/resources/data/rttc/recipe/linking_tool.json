@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "E": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "pattern": [
+    " E",
+    "C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:linking_tool"
+  }
+}

@@ -82,6 +82,15 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 - It leaves chests and other blocks with something inside alone, and water and lava stay. It gets what a diamond pickaxe gets.
 - It only digs while its chunks are loaded.
 
+### Teleporter
+
+**Stand on it, and after a moment you are at the other one.** Link two of them with a **Linking Tool**: right-click the first, then the second. They always lead to each other, also in another dimension.
+
+- A jump takes **50 kJ, and 5 kJ more for every 100 blocks**, but never more than 500 kJ. To another dimension it is always 500 kJ. Only the one you leave from pays.
+- It takes 1000 V and charges with up to 50 kW, so the longest jump needs 10 seconds. It is lit when it has enough. Right-click it to see where it leads.
+- Everything that stands or lies on it goes along for the same price. With a redstone signal it also sends animals and items without you.
+- Step off before you want to go back. The other one needs two free blocks above it.
+
 ## Building it
 
 Electric machines are built into a **Machine Casing** of 4 steel plates and 4 iron plates, so you need [steel](Coke-and-Steel.md) first. Most also need **Copper Coils** and a **Circuit**.

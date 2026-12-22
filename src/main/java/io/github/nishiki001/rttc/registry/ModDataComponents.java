@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
@@ -23,6 +24,10 @@ public final class ModDataComponents {
     /** Seconds that a fuel rod was in a running reactor. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BURNT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("burnt", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The first of two teleporters that a linking tool was used on. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
     private ModDataComponents() {}
 

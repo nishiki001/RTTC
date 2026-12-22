@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
@@ -129,6 +130,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
         box(part("quarry_head", "machine_casing"), "#metal", 3, 4, 3, 13, 12, 13);
+        ModelFile teleporter = teleporter("teleporter"), charged = teleporter("teleporter_on");
+        getVariantBuilder(ModBlocks.TELEPORTER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(TeleporterBlock.LIT) ? charged : teleporter).build());
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         simpleBlock(ModBlocks.REACTOR_CASING.get());
@@ -530,6 +533,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 pipe.part().modelFile(pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
             }
         }
+    }
+
+    private ModelFile teleporter(String name) {
+        return models().cubeBottomTop(name, modLoc("block/" + name + "_side"), modLoc("block/machine_casing"), modLoc("block/" + name + "_top"));
     }
 
     private ModelFile electricMachine(String name, String front) {

@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
+import io.github.nishiki001.rttc.content.teleport.LinkingToolItem;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
 import java.util.ArrayList;
@@ -133,8 +134,9 @@ public final class ModItems {
     /** The electric blocks without anything special about their items. */
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ModRegistries.ITEMS.registerSimpleItem("raw_uranium");
     public static final DeferredItem<Item> CRUSHED_URANIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_uranium");
     public static final DeferredItem<Item> URANIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("uranium_ingot");

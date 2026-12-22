@@ -25,7 +25,7 @@ public record LightningPayload(Vector3f from, Vector3f to) implements CustomPack
         event.registrar("1").playToClient(TYPE, CODEC, (flash, context) -> clientHandler.accept(flash));
     }
 
-    static void send(ServerLevel level, Vec3 from, Vec3 to) {
+    public static void send(ServerLevel level, Vec3 from, Vec3 to) {
         PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new LightningPayload(from.toVector3f(), to.toVector3f()));
     }
 
