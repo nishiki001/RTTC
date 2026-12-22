@@ -39,6 +39,9 @@ public class FluidPipeBlock extends PipeShapeBlock {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (level instanceof ServerLevel server) {
             server.getData(ModAttachments.FLUID_NETWORKS).changed(pos);
+            if (!state.is(oldState.getBlock())) { // there is no block entity that would do it: boilers and pumps remember what was here
+                server.invalidateCapabilities(pos);
+            }
         }
     }
 
@@ -46,6 +49,7 @@ public class FluidPipeBlock extends PipeShapeBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (level instanceof ServerLevel server && !(newState.getBlock() instanceof FluidPipeBlock)) { // else onPlace does it
             server.getData(ModAttachments.FLUID_NETWORKS).changed(pos);
+            server.invalidateCapabilities(pos);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
@@ -54,8 +58,13 @@ public class FluidPipeBlock extends PipeShapeBlock {
     public record Entrance(Level level, BlockPos pos, Direction side) implements IFluidHandler {
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            return fill(resource, action, true);
+        }
+
+        /** Without storage, tanks get nothing. */
+        public int fill(FluidStack resource, FluidAction action, boolean storage) {
             FluidNetwork network = this.level instanceof ServerLevel server ? FluidNetworks.at(server, this.pos) : null;
-            return network == null ? 0 : network.fill(resource, action, this.pos.relative(this.side));
+            return network == null ? 0 : network.fill(resource, action, this.pos.relative(this.side), storage);
         }
 
         @Override

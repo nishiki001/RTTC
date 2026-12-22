@@ -1,23 +1,21 @@
 package io.github.nishiki001.rttc.content.steam;
 
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
-import io.github.nishiki001.rttc.content.fluid.TankMaterial;
-import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.registry.ModFluids;
-import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
-import io.github.nishiki001.rttc.hearth.HearthBlock;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
+import io.github.nishiki001.rttc.hearth.HearthBlock;
+import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,8 +36,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -440,6 +440,22 @@ public final class SteamTests {
     }
 
     /** Boiler, a pipe over it, and an engine that doesn't touch the boiler. */
+    /** The boiler notices a pipe that comes later, and keeps half of its steam for machines. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void tanksOnlyGetSpareSteam(GameTestHelper h) {
+        BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.FULL, 0, 0);
+        BlockPos pipe = h.absolutePos(BOILER.above()), tank = BOILER.above().east();
+        h.runAfterDelay(25, () -> {
+            h.setBlock(tank, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
+        });
+        h.runAfterDelay(110, () -> {
+            int stored = h.<TankBlockEntity>getBlockEntity(tank).tank.getFluidAmount(), left = get(h, boiler, "steam");
+            h.assertTrue(left == BoilerBlockEntity.READY && stored == BoilerBlockEntity.READY * BoilerBlockEntity.MB, "should store half, has " + stored + ", left " + left);
+            h.succeed();
+        });
+    }
+
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void pipesBringSteam(GameTestHelper h) {
         BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.READY - 1, 0, 0);

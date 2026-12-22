@@ -96,7 +96,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
         add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
         add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
-        add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam");
+        add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam, a large boiler gives it only at the top");
         add("message.rttc.steam.no_steam", "Waits until the boiler is at half pressure");
         add("message.rttc.kinetic.too_slow", "Too slow: it needs %s rad/s, which takes a steam engine");
         add("block.rttc.flax", "Flax");

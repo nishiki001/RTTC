@@ -48,8 +48,8 @@ final class FluidNetwork extends BlockNetwork {
         }
     }
 
-    /** Shares it out evenly, among the machines first, and returns how much was taken. Nothing goes back to {@code from}. */
-    int fill(FluidStack fluid, FluidAction action, BlockPos from) {
+    /** Shares it out evenly, among the machines first, and returns how much was taken. Nothing goes back to {@code from}, and without storage nothing into tanks. */
+    int fill(FluidStack fluid, FluidAction action, BlockPos from, boolean storage) {
         if (this.busy || fluid.isEmpty() || isTooLong() || !isValid()) { // busy: something at an end pushes it on into these pipes
             return 0;
         }
@@ -64,7 +64,7 @@ final class FluidNetwork extends BlockNetwork {
             });
             int taken = action.simulate() ? room(machines, fluid) : share(machines, fluid);
             FluidStack rest = fluid.copyWithAmount(fluid.getAmount() - taken);
-            return taken + (rest.isEmpty() ? 0 : action.simulate() ? room(tanks, rest) : share(tanks, rest));
+            return taken + (rest.isEmpty() || !storage ? 0 : action.simulate() ? room(tanks, rest) : share(tanks, rest));
         } finally {
             this.busy = false;
         }

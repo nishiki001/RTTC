@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.registry.ModAttachments;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,6 +61,8 @@ public abstract class BlockNetworks<N extends BlockNetwork> {
             Set<BlockNetwork> there = this.byChunk.get(c);
             if (there != null && there.remove(network) && there.isEmpty()) {
                 this.byChunk.remove(c);
+            } else if (there != null && network.isTooLong()) { // others may be parts of the same line, which could be short enough now
+                List.copyOf(there).stream().filter(n -> n.valid && n.isTooLong()).forEach(this::drop);
             }
         });
         dropped(network);

@@ -11,6 +11,7 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 - What uses the steam either **touches the boiler**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Steam goes into pipes only at the
   **top of the boiler**.
 - One boiler makes enough for **two** steam users at full work. With more, the pressure drops.
+- Machines come first: a [tank](Tanks.md) only gets the steam above half pressure.
 - When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
 - Right-click with an empty hand to see how it is doing. It can't explode.
@@ -72,7 +73,7 @@ Without steam it still works, but only as well as a plain bloomery. It has no pl
 
 ## Steam Crucible
 
-A [crucible](Crucible.md) on a base of bronze. The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
+A [crucible](Crucible.md) on a base of bronze ([recipes](Recipes.md#shafts-and-machines)). The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
 seconds instead of 2 bronze every 40. A charcoal still burns for a minute, so each bronze takes less of it. It needs no bellows.
 
 You need **7 Bronze-Encased Adobe Bricks, 1 Fluid Hatch, 8 Adobe Bricks blocks, 1 Crucible Lining and 1 Steam Crucible block**. `L` is the lining, `B` the Steam Crucible block. The space above the

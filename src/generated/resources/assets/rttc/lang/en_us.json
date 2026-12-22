@@ -190,7 +190,7 @@
   "message.rttc.multiblock.unloaded": "Part of it is too far away.",
   "message.rttc.pump.no_room": "Nothing next to it has room for water",
   "message.rttc.pump.no_water": "It must stand on a water source",
-  "message.rttc.steam.no_boiler": "No steam. Its back needs a boiler or a fluid pipe with steam",
+  "message.rttc.steam.no_boiler": "No steam. Its back needs a boiler or a fluid pipe with steam, a large boiler gives it only at the top",
   "message.rttc.steam.no_steam": "Waits until the boiler is at half pressure",
   "message.rttc.tank.empty": "Empty, holds %s buckets",
   "message.rttc.tank.fluid": "%s / %s buckets of %s",

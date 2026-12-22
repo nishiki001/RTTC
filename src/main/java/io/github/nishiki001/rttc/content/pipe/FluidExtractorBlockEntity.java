@@ -45,12 +45,12 @@ public class FluidExtractorBlockEntity extends BlockEntity {
 
     private static boolean move(IFluidHandler tank, FluidNetwork network, BlockPos from) {
         FluidStack offered = tank == null ? FluidStack.EMPTY : tank.drain(STROKE, FluidAction.SIMULATE);
-        int room = network.fill(offered, FluidAction.SIMULATE, from);
+        int room = network.fill(offered, FluidAction.SIMULATE, from, true);
         if (room <= 0) {
             return false;
         }
         FluidStack taken = tank.drain(offered.copyWithAmount(room), FluidAction.EXECUTE);
-        int left = taken.getAmount() - network.fill(taken, FluidAction.EXECUTE, from);
+        int left = taken.getAmount() - network.fill(taken, FluidAction.EXECUTE, from, true);
         if (left > 0) { // somebody promised too much
             tank.fill(taken.copyWithAmount(left), FluidAction.EXECUTE);
         }

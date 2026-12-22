@@ -47,6 +47,6 @@ stage is water and wind.
    It only appears in newly explored parts of a world.
 7. **[Crucible](Crucible.md).** 6 iron plates and 24 Adobe Bricks blocks. With two bellows on a windmill, each with an Air Hatch, it melts 3 copper and 1 tin into 2 **bronze**.
 8. **[Steam](Steam.md).** A boiler and a steam engine from 12 bronze plates, on bronze shafts. The first machine for it is the trip hammer, which makes
-   2 plates from 3 ingots. Then a [Steam Crucible](Steam.md#steam-crucible) for 3 bronze instead of 2, a [Steam Bloomery](Steam.md#steam-bloomery) for faster iron, a drill, and [pipes](Pipes.md) to connect it all.
+   2 plates from 3 ingots. Then a [Steam Crucible](Steam.md#steam-crucible) for 3 bronze instead of 2, a [Steam Bloomery](Steam.md#steam-bloomery) for faster iron, a [Large Boiler](Steam.md#large-boiler) when one boiler is no longer enough, a drill, and [pipes](Pipes.md) to connect it all.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

@@ -341,3 +341,5 @@
 - 2026-12-23: After Anton's look at the pictures: hammer with a symmetric head, rice ball without seaweed, metal chests are vanilla's old iron block in each metal, tanks
   are vanilla's old glass with a 1-pixel edge, the vat is oak with 1-pixel bands and a crank that turns on its lid. The base of both steam hearths is
   bronze-encased adobe bricks; plain bronze casing is only for the large boiler.
+- 2026-12-23: Boilers push steam into tanks only above half pressure; "machines first" within one push wasn't enough, a tank still emptied the boiler. Blocks
+  with a capability but no block entity (fluid pipes) must call `invalidateCapabilities` when they come and go, as vanilla's composter does.

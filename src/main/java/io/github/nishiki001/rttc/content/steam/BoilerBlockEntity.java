@@ -1,8 +1,7 @@
 package io.github.nishiki001.rttc.content.steam;
 
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import io.github.nishiki001.rttc.content.fluid.FillOnly;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -21,8 +20,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -96,7 +97,7 @@ public class BoilerBlockEntity extends BlockEntity {
         this.water = new FillOnly(this.tank);
     }
 
-    /** Whether nothing is missing of it. */
+    /** Whether nothing is missing of it. Only asked when it has something to do. */
     protected boolean isWhole() {
         return true;
     }
@@ -136,8 +137,8 @@ public class BoilerBlockEntity extends BlockEntity {
         } else if (this.steam <= full - REKINDLE * this.size) {
             this.heating = true;
         }
-        boolean whole = isWhole();
-        boolean lit = whole && this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || refuel());
+        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || !this.fuel.getStackInSlot(0).isEmpty())
+                && isWhole() && (this.burning > 0 || refuel());
         if (lit) {
             this.burning -= this.coal;
             int made = STEAM_PER_TICK * this.size;
@@ -150,7 +151,7 @@ public class BoilerBlockEntity extends BlockEntity {
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         }
         this.pressure |= this.steam >= READY * this.size;
-        if (whole && this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
+        if (this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
             push((ServerLevel) this.level);
         }
         if (getBlockState().getValue(BoilerBlock.LIT) != lit) {
@@ -158,21 +159,25 @@ public class BoilerBlockEntity extends BlockEntity {
         }
     }
 
-    /** Into what is on top of it: a pipe or a tank. */
+    /** Into what is on top of it: a pipe or a tank. Tanks only get what is above READY, or they would leave nothing for the engines. */
     private void push(ServerLevel level) {
         BlockPos outlet = outlet();
         if (this.above == null || !this.above.pos().equals(outlet)) {
             this.above = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, outlet, Direction.DOWN, () -> !isRemoved(), () -> {});
         }
         IFluidHandler above = this.above.getCapability();
-        if (above != null) {
-            FluidStack offered = new FluidStack(ModFluids.STEAM, Math.min(this.steam, PUSH * this.size) * MB);
-            int used = Mth.positiveCeilDiv(above.fill(offered, IFluidHandler.FluidAction.EXECUTE), MB);
-            if (used > 0) {
-                this.steam -= used;
-                this.pressure = this.steam > 0;
-                level.blockEntityChanged(this.worldPosition);
-            }
+        int most = Math.min(this.steam, PUSH * this.size) * MB, spare = Math.min(most, (this.steam - READY * this.size) * MB);
+        if (above == null || above.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.SIMULATE) <= 0 || !isWhole()) {
+            return;
+        }
+        int used = above instanceof FluidPipeBlock.Entrance pipe ? pipe.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.EXECUTE, false) : 0;
+        if (spare > used) {
+            used += above.fill(new FluidStack(ModFluids.STEAM, spare - used), IFluidHandler.FluidAction.EXECUTE);
+        }
+        if (used > 0) {
+            this.steam -= Mth.positiveCeilDiv(used, MB);
+            this.pressure = this.steam > 0;
+            level.blockEntityChanged(this.worldPosition);
         }
     }
 
