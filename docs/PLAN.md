@@ -33,7 +33,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 ### Content
 - **Power:** one number, called Nm for the sound of it. Sources on a network add up; too little power slows everything equally.
   First guess: water wheel 200, windmill 600, steam engine 2000; bellows 100, saw 200, millstone 400, trip hammer 800+.
-- **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. No direction of rotation. The gearbox
+- **Shaft, gearbox:** like Better Than Wolves' axles: static model, animated texture. Only wheels have a direction: opposite ones on the same axis cancel out. The gearbox
   connects all 6 sides.
 - **Materials (Anton):** shafts, gearboxes and clutches come in every `KineticMaterial` and all connect. Each has a limit: wood 800 Nm,
   iron 3200. More power than the weakest part takes breaks it after 5 seconds of creaking.
@@ -47,9 +47,10 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 - **Saw:** 6 planks per log. **Millstone:** bone → 6 bone meal, cobblestone → gravel → sand, flowers → 2x
   dye, sugar cane → 2 sugar, wheat → flour → more bread. No ore doubling: that is the macerator's job.
 - **Bellows:** pointing at the bottom layer of a bloomery, doubles its speed for the same charcoal. Any fire can be `Stokable`.
-- **No hammer and no plates in M4 (Anton):** plates wait for steam (3 ingots → 2 plates) and electricity (1 → 1). The hopper stays vanilla.
+- **Iron plates (Anton):** 2 ingots → 1 plate with an iron hammer (tag `rttc:hammers`), 3 → 2 with steam, 1 → 1 with electricity. Vanilla's
+  hopper takes 5 plates.
 - **Tin ore** in every world type, only in new chunks.
-- **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron ingots: plates need steam, which needs bronze) as a part
+- **Crucible:** wide, low adobe multiblock on `multiblock/`, with an iron lining (hollow cube, open top, iron plates) as a part
   inside it. Screen: metal slots, charcoal, heat, molten metal. 3 copper + 1 tin → 4 bronze. Gets hot enough only with two bellows
   running, so one water wheel. Bronze is for steam parts, not tools.
 
@@ -65,7 +66,7 @@ iron → water wheel, shafts, saw → bellows (faster bloomery), millstone → w
 
 ### Steps (each one playable, reviewed and tested before its commit)
 1. [x] Network, materials, shaft, gearbox, clutch, water wheel, saw
-2. [x] Bellows, millstone
+2. [x] Bellows, millstone, hammer, iron plates, hopper recipe, wheels that turn as one
 3. [ ] Windmill with its formula and storms
 4. [ ] Tin ore, crucible, bronze
 

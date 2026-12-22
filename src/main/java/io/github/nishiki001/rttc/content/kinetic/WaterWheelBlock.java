@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -25,8 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** The axle in the middle of a water wheel. The wheel itself, 3x3 around it, is only drawn. */
 public class WaterWheelBlock extends KineticBlock implements EntityBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
-    /** Which way the water pushes it, for the renderer. */
-    public static final BooleanProperty REVERSED = BooleanProperty.create("reversed");
 
     public WaterWheelBlock(Properties properties) {
         super(properties);

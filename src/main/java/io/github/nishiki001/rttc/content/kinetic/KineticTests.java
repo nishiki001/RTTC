@@ -52,6 +52,43 @@ public final class KineticTests {
 
     private KineticTests() {}
 
+    /** Water falls past x = 0 on one side and past x = 2 on the other, then a third wheel at x = 4 decides it. */
+    @GameTest(template = EMPTY, timeoutTicks = 250)
+    public static void wheelsOnOneShaftTurnTheSameWay(GameTestHelper h) {
+        wheels(h, 1);
+        shaft(h, 1, KineticMaterial.WOOD);
+        waterfallWheel(h, 2, -1);
+        shaft(h, 3, KineticMaterial.WOOD);
+        h.runAfterDelay(100, () -> {
+            problem(h, at(0), null);
+            problem(h, at(2), null);
+            h.assertTrue(network(h, 1).supply() == 0 && network(h, 1).isStuck(), "opposite wheels should cancel out");
+            turning(h, 1, false);
+            waterfallWheel(h, 4, 1);
+        });
+        h.runAfterDelay(200, () -> {
+            h.assertTrue(network(h, 1).supply() == WaterWheelBlockEntity.POWER, "two against one should leave one wheel's power");
+            boolean reversed = h.getBlockState(at(0)).getValue(KineticPart.REVERSED);
+            for (int x = 0; x <= 4; x += 2) {
+                turning(h, x, true);
+                h.assertBlockProperty(at(x), KineticPart.REVERSED, reversed);
+            }
+            problem(h, at(0), null);
+            problem(h, at(2), "message.rttc.water_wheel.against");
+            problem(h, at(4), null);
+            h.succeed();
+        });
+    }
+
+    /** One more wheel for {@link #wheels}, with the water falling past the side given by dz. */
+    private static void waterfallWheel(GameTestHelper h, int x, int dz) {
+        h.setBlock(at(x), ModBlocks.WATER_WHEEL.get());
+        for (BlockPos wall : List.of(new BlockPos(x, 5, Z), new BlockPos(x, 5, Z + 2 * dz), new BlockPos(x - 1, 5, Z + dz), new BlockPos(x + 1, 5, Z + dz))) {
+            h.setBlock(wall, Blocks.STONE);
+        }
+        h.setBlock(new BlockPos(x, 5, Z + dz), Blocks.WATER);
+    }
+
     @GameTest(template = EMPTY, timeoutTicks = 400)
     public static void waterWheelDrivesSaw(GameTestHelper h) {
         wheels(h, 1);
@@ -200,7 +237,7 @@ public final class KineticTests {
         h.runAfterDelay(100, () -> {
             WaterWheelBlockEntity wheel = h.getBlockEntity(at(4));
             h.assertTrue(wheel.supply() == WaterWheelBlockEntity.POWER, "should run");
-            boolean reversed = h.getBlockState(at(4)).getValue(WaterWheelBlock.REVERSED);
+            boolean reversed = h.getBlockState(at(4)).getValue(KineticPart.REVERSED);
             h.setBlock(new BlockPos(3, 5, Z), Blocks.STONE);
             h.setBlock(new BlockPos(5, 5, Z), Blocks.WATER);
             h.setBlock(new BlockPos(6, 5, Z), Blocks.STONE);
@@ -211,7 +248,7 @@ public final class KineticTests {
             loaded.loadWithComponents(wheel.saveWithoutMetadata(registries), registries);
             h.assertTrue(loaded.supply() == WaterWheelBlockEntity.POWER, "should still run after loading");
             h.runAfterDelay(90, () -> {
-                h.assertTrue(h.getBlockState(at(4)).getValue(WaterWheelBlock.REVERSED) != reversed, "water on the other side should turn it the other way");
+                h.assertTrue(h.getBlockState(at(4)).getValue(KineticPart.REVERSED) != reversed, "water on the other side should turn it the other way");
                 h.succeed();
             });
         });

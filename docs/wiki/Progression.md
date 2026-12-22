@@ -29,6 +29,8 @@ All recipes are on the [Recipes](Recipes.md) page.
 With iron you can make everything vanilla iron gives you: flint and steel that always works, a bucket, shears, iron tools, rails and so on. The next RTTC
 stage is water and wind.
 
+**Hoppers cost more:** they need 5 iron plates. Craft an iron hammer (5 iron, 2 sticks), and use it to make 1 plate from 2 ingots.
+
 ## Water and wind
 
 1. **Water wheel and shafts.** They only need wood. Put the wheel in flowing water.

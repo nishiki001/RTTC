@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,10 @@ public final class ModTags {
 
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
+
+    /** What hammers ingots into plates; it must come back from the crafting grid by itself. */
+    public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, RTTC.id("hammers"));
+    public static final TagKey<Item> IRON_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/iron"));
 
     private ModTags() {}
 }

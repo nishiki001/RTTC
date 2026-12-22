@@ -89,6 +89,16 @@ The [saw](Water-Power.md) turns any log, wood or stem into 6 planks, and a block
 
 What the millstone grinds is listed under [Water Power](Water-Power.md#millstone).
 
+**Iron Hammer**
+
+| | | |
+|---|---|---|
+| Iron Ingot | Iron Ingot | Iron Ingot |
+| Iron Ingot | Stick | Iron Ingot |
+| | Stick | |
+
+The hammer makes 1 **Iron Plate** from 2 Iron Ingots, anywhere in the crafting grid. It stays in the grid and lasts 128 plates.
+
 **Bellows**
 
 | | | |
@@ -103,6 +113,7 @@ What the millstone grinds is listed under [Water Power](Water-Power.md#millstone
 |---|---|
 | Wooden pickaxe, axe, shovel, hoe, sword | Removed. You can still find these tools as loot |
 | Cut, chiseled and waxed copper, copper grates, bulbs, doors and trapdoors | Removed in Classic worlds only. There, the only copper block is the plain one (9 ingots) |
+| Hopper | Takes 5 Iron Plates instead of 5 Iron Ingots |
 | Raw iron or iron ore → iron ingot in a furnace or blast furnace | Removed. Use the [bloomery](Bloomery.md) |
 
 Everything else is normal Minecraft, including log → charcoal in a furnace.

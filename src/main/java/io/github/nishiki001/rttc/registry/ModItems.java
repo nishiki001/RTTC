@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -37,6 +38,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
+
+    /** 2 ingots by hand; steam and electricity will do better. */
+    public static final DeferredItem<Item> IRON_PLATE = ModRegistries.ITEMS.registerSimpleItem("iron_plate");
+    public static final DeferredItem<HammerItem> HAMMER = ModRegistries.ITEMS.registerItem("hammer", HammerItem::new);
 
     /** Milled wheat; bakes into bread. */
     public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");

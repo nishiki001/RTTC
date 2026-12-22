@@ -17,6 +17,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 /**
@@ -40,8 +41,8 @@ public final class KineticNetwork {
 
     private long updated = Long.MIN_VALUE;
     private int supply, demand;
-    @Nullable
-    private Boolean turning; // null until the first update
+    private boolean stuck, turning, reversedX, reversedZ;
+    private boolean shown; // whether the blocks have been told how they turn
     private long nextEdgeCheck;
     @Nullable
     private BlockPos weakest;
@@ -120,6 +121,11 @@ public final class KineticNetwork {
         return this.limit;
     }
 
+    /** Whether there is power, but all of it cancels out. */
+    public boolean isStuck() {
+        return this.stuck;
+    }
+
     public boolean isTooLong() {
         return this.tooLong;
     }
@@ -142,7 +148,8 @@ public final class KineticNetwork {
                 return;
             }
         }
-        int made = 0, needed = 0;
+        int made = 0, alongX = 0, alongZ = 0, needed = 0;
+        boolean pushed = false;
         for (BlockPos pos : this.machines) {
             LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
             if (chunk == null) { // on its way out, before the unload event
@@ -150,13 +157,24 @@ public final class KineticNetwork {
                 return;
             }
             if (chunk.getBlockEntity(pos) instanceof KineticMachine machine) {
-                made += machine.supply();
+                int power = machine.supply();
+                BlockState state = power == 0 ? null : chunk.getBlockState(pos);
+                pushed |= power > 0;
+                if (state == null || !state.hasProperty(KineticPart.REVERSED)) {
+                    made += power;
+                } else if (state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X) {
+                    alongX += machine.pushesBackwards() ? -power : power;
+                } else {
+                    alongZ += machine.pushesBackwards() ? -power : power;
+                }
                 needed += machine.demand();
             }
         }
+        made += Math.abs(alongX) + Math.abs(alongZ);
         this.supply = this.tooLong ? 0 : made;
         this.demand = needed;
-        setTurning(this.supply > 0);
+        this.stuck = pushed && made == 0;
+        show(this.supply > 0, alongX < 0, alongZ < 0);
         strain(now);
     }
 
@@ -164,16 +182,26 @@ public final class KineticNetwork {
         return this.unloadedChunks.longStream().anyMatch(c -> this.level.getChunkSource().getChunkNow(ChunkPos.getX(c), ChunkPos.getZ(c)) != null);
     }
 
-    private void setTurning(boolean turning) {
-        if (this.turning != null && this.turning == turning) {
+    private void show(boolean turning, boolean reversedX, boolean reversedZ) {
+        if (this.shown && this.turning == turning && (!turning || this.reversedX == reversedX && this.reversedZ == reversedZ)) {
             return;
         }
+        this.shown = true;
         this.turning = turning;
+        this.reversedX = reversedX;
+        this.reversedZ = reversedZ;
         this.parts.forEach(p -> {
             BlockPos pos = BlockPos.of(p);
             BlockState state = loadedState(pos);
-            if (state != null && state.hasProperty(KineticPart.TURNING) && state.getValue(KineticPart.TURNING) != turning) {
-                this.level.setBlock(pos, state.setValue(KineticPart.TURNING, turning), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            if (state == null || !state.hasProperty(KineticPart.TURNING)) {
+                return;
+            }
+            BlockState now = state.setValue(KineticPart.TURNING, turning);
+            if (turning && state.hasProperty(KineticPart.REVERSED)) { // a stopped one stays as it was
+                now = now.setValue(KineticPart.REVERSED, state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X ? reversedX : reversedZ);
+            }
+            if (now != state) {
+                this.level.setBlock(pos, now, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
         });
     }

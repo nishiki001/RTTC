@@ -14,6 +14,7 @@ Shafts carry power from a water wheel to machines. Power is measured in **Nm**. 
 **It doesn't turn?** Right-click the wheel with an empty hand and it tells you why. The usual ones:
 - *Needs flowing water*: still water doesn't push.
 - *Pushes it both ways*: water poured on top runs down both sides and cancels out. Wall off one side.
+- *Its water pushes against the other wheels*, or *The wheels push against each other*: see [Power](#power).
 - *Something is in the way*: a solid block is where the paddles go.
 
 ## Parts
@@ -32,7 +33,9 @@ Shafts, gearboxes and clutches come in wood and iron, and they all fit together.
 
 ## Power
 
-- Wheels on the same shafts **add up**. Machines only use power while they work.
+- Wheels on the same shafts turn as one and **add up**. Machines only use power while they work.
+- Let the water push all wheels in a row **the same way**. One that is pushed the other way takes its 200 Nm off instead, and the
+  stronger side decides the direction. If both sides are equal, everything stands still.
 - **Too little power** slows all machines down equally. Nothing stops completely.
 - **Too much power breaks things.** Wood takes 800 Nm, iron takes 3200. Above that, the weakest part near a wheel creaks, and
   after about 5 seconds it breaks and is lost. What counts is the power made, used or not. Four water wheels are fine on

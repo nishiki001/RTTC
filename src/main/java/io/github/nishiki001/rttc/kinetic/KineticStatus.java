@@ -39,6 +39,9 @@ public final class KineticStatus {
         if (network.isTooLong()) {
             return Component.translatable("message.rttc.kinetic.too_long", KineticNetwork.MAX_PARTS);
         }
+        if (network.isStuck()) {
+            return Component.translatable("message.rttc.kinetic.stuck");
+        }
         if (network.supply() > network.limit()) {
             return Component.translatable("message.rttc.kinetic.overload", network.supply(), network.limit());
         }

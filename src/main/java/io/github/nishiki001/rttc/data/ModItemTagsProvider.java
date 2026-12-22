@@ -11,6 +11,7 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Item tags (tool tags, rttc:bloomery_ores, rttc:bloomery_fuel, rttc:fire_lighters). */
@@ -30,6 +31,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
         tag(ModTags.BLOOMERY_FUEL).add(Items.CHARCOAL);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
+        tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
+        tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
+        tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }
 }

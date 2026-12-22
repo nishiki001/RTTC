@@ -10,6 +10,11 @@ public interface KineticMachine {
         return 0;
     }
 
+    /** Which way a source with {@link KineticPart#REVERSED} is pushed. Those that lie along the same axis and disagree cancel out. */
+    default boolean pushesBackwards() {
+        return false;
+    }
+
     /** Power needed right now, in Nm; 0 while there is nothing to do. */
     default int demand() {
         return 0;

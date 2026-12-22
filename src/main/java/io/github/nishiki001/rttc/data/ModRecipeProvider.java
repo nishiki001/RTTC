@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -16,6 +17,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -117,6 +119,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', Items.STONE).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HAMMER.get())
+                .pattern("III").pattern("ISI").pattern(" S ")
+                .define('I', Tags.Items.INGOTS_IRON).define('S', Items.STICK)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.IRON_PLATE.get())
+                .requires(ModTags.HAMMERS).requires(Ingredient.of(Tags.Items.INGOTS_IRON), 2)
+                .unlockedBy("has_hammer", has(ModTags.HAMMERS))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.HOPPER) // replaces vanilla's
+                .pattern("P P").pattern("PCP").pattern(" P ")
+                .define('P', ModTags.IRON_PLATES).define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES))
+                .save(output, ResourceLocation.withDefaultNamespace("hopper"));
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 200)
                 .unlockedBy("has_flour", has(ModItems.FLOUR.get())).save(output, RTTC.id("bread_from_smelting_flour"));
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.FLOUR.get()), RecipeCategory.FOOD, Items.BREAD, 0.35F, 100)

@@ -15,7 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -33,13 +33,16 @@ public class WaterWheelBlockEntity extends BlockEntity implements KineticMachine
     /** One paddle's place in slanted flow is just enough. */
     private static final double MIN_PUSH = 0.5;
     private static final float DEGREES_PER_TICK = 3;
+    /** The wheel looks the same after this many degrees. */
+    private static final float SYMMETRY = 45;
+    private static final float CATCH_UP = 1.5F;
 
     private enum State {
         NO_WATER, BOTH_WAYS, RUNNING, BLOCKED, TOO_CLOSE
     }
 
     private State state = State.NO_WATER;
-    private boolean checked;
+    private boolean checked, backwards;
     private float angle, lastAngle; // client only
 
     public WaterWheelBlockEntity(BlockPos pos, BlockState state) {
@@ -51,11 +54,17 @@ public class WaterWheelBlockEntity extends BlockEntity implements KineticMachine
         return this.state == State.RUNNING ? POWER : 0;
     }
 
+    @Override
+    public boolean pushesBackwards() {
+        return this.backwards;
+    }
+
     @Nullable
     @Override
     public Component problem() {
         return switch (this.state) {
-            case RUNNING -> null;
+            case RUNNING -> getBlockState().getValue(KineticPart.TURNING) && getBlockState().getValue(KineticPart.REVERSED) != this.backwards
+                    ? Component.translatable("message.rttc.water_wheel.against") : null;
             case NO_WATER -> Component.translatable("message.rttc.water_wheel.no_water");
             case BOTH_WAYS -> Component.translatable("message.rttc.water_wheel.both_ways");
             case BLOCKED -> Component.translatable("message.rttc.water_wheel.blocked");
@@ -102,13 +111,10 @@ public class WaterWheelBlockEntity extends BlockEntity implements KineticMachine
         }
         if (found == State.NO_WATER && pushed) {
             found = Math.abs(push) >= MIN_PUSH ? State.RUNNING : State.BOTH_WAYS;
-            boolean reversed = push < 0;
-            if (getBlockState().getValue(WaterWheelBlock.REVERSED) != reversed) {
-                level.setBlock(pos, getBlockState().setValue(WaterWheelBlock.REVERSED, reversed), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-            }
         }
-        if (this.state != found) {
+        if (this.state != found || found == State.RUNNING && this.backwards != push < 0) {
             this.state = found;
+            this.backwards = push < 0;
             setChanged();
         }
     }
@@ -154,11 +160,15 @@ public class WaterWheelBlockEntity extends BlockEntity implements KineticMachine
                 : (paddle.getX() - pos.getX()) * flow.y - up * flow.x;
     }
 
+    /** All wheels follow the level's clock, so they turn as one. A wheel that starts somewhere else catches up smoothly. */
     void clientTick() {
         this.lastAngle = this.angle;
         BlockState state = getBlockState();
         if (state.getValue(KineticPart.TURNING)) {
-            this.angle += state.getValue(WaterWheelBlock.REVERSED) ? -DEGREES_PER_TICK : DEGREES_PER_TICK;
+            float step = state.getValue(KineticPart.REVERSED) ? -DEGREES_PER_TICK : DEGREES_PER_TICK;
+            float clock = this.level.getGameTime() % (long) (360 / DEGREES_PER_TICK) * step;
+            float behind = Mth.positiveModulo(clock - this.angle - step + SYMMETRY / 2, SYMMETRY) - SYMMETRY / 2;
+            this.angle += step + Mth.clamp(behind, -CATCH_UP, CATCH_UP);
             if (Math.abs(this.angle) >= 360) {
                 float turn = Math.copySign(360, this.angle);
                 this.angle -= turn;
@@ -176,11 +186,13 @@ public class WaterWheelBlockEntity extends BlockEntity implements KineticMachine
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putBoolean("running", this.state == State.RUNNING); // so that shafts don't stop for a moment after loading
+        tag.putBoolean("backwards", this.backwards);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.state = tag.getBoolean("running") ? State.RUNNING : State.NO_WATER;
+        this.backwards = tag.getBoolean("backwards");
     }
 }

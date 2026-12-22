@@ -24,6 +24,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
         basicItem(ModItems.FLOUR.get());
+        basicItem(ModItems.IRON_PLATE.get());
+        withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery"}) {
             withExistingParent(block, modLoc("block/" + block));
         }

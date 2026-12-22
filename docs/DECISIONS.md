@@ -265,9 +265,11 @@
 - 2026-12-22: Play test of M4 step 1 in survival (by Claude, with simulated keys and mouse): wheel on a natural waterfall, gearbox, clutch with a
   lever, saw into a chest, leaving and coming back, overload. All worked. Placing a shaft against a shaft's side turned it sideways,
   so shafts and clutches now continue the line, with scaffolding's `updatePlacementContext`.
-- 2026-12-22: No hammer tool (Anton). Iron plates come with steam (3 ingots → 2 plates) and get cheaper with electricity (1 → 1). So the
-  crucible's lining takes ingots, or bronze would need steam and steam bronze, and the hopper keeps its vanilla recipe.
 - 2026-12-22: Bellows look for a `Stokable` within 2 blocks of the wall they point at, every 2 seconds, so walls stay plain blocks. The
   bloomery does a second tick of work per tick of air: faster, not cheaper, and capped at twice however many bellows there are.
 - 2026-12-22: The millstone gives twice what crafting gives (a test checks this). Gravel gives only sand: vanilla's one-in-one-out recipe has no
   chances, and gravel already drops flint.
+- 2026-12-22: Iron plates (Anton): 2 ingots → 1 with the hammer, 3 → 2 with steam, 1 → 1 with electricity. They go into the hopper (10 iron
+  by hand) and the crucible's lining. The hammer can't be repaired: vanilla's repair recipe would also hand back both hammers.
+- 2026-12-22: Wheels on one network that lie along the same axis turn the same way, and opposite ones cancel out (Anton). Not traced through
+  gearboxes: one direction per axis is simple and looks right. All wheels take their angle from the level's clock.
