@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tin, bronze and steel: Programmer Art's iron ore, raw iron, ingot and block recoloured, tin to a pale, cold blue, bronze to a brownish gold, steel to a dark blue-grey.
+"""Tin, bronze, steel and uranium: Programmer Art's iron ore, raw iron, ingot and block recoloured, tin to a pale, cold blue, bronze to a brownish gold, steel to a dark blue-grey, uranium to green.
 
 Deepslate only exists in normal worlds, which keep vanilla's texture for it, so that one is the base there.
 Usage: scripts/art/metals.py <programmer_art.zip> <minecraft client resources.jar>
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COPPER, GOLD, IRON_ORE, STEEL, TIN, shade, tinted
+from ramps import BRONZE, COPPER, GOLD, IRON_ORE, STEEL, TIN, URANIUM, shade, tinted
 
 RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
 OUT = RESOURCES / "assets/rttc/textures"
@@ -34,16 +34,18 @@ def pixels(im):
 iron = image(art, "block/iron_ore")
 specks = {at: p for at, p in pixels(iron).items() if max(p[:3]) - min(p[:3]) > 12}
 low, high = min(map(brightness, specks.values())), max(map(brightness, specks.values()))
-for name, base in (("tin_ore", iron), ("deepslate_tin_ore", image(game, "block/deepslate"))):
+for name, base, ramp in (("tin_ore", iron, TIN), ("deepslate_tin_ore", image(game, "block/deepslate"), TIN), ("uranium_ore", iron, URANIUM),
+                         ("deepslate_uranium_ore", image(game, "block/deepslate"), URANIUM)):
     ore = base.copy()
     for at, p in specks.items():
-        ore.putpixel(at, (*shade(TIN, 0.45 + 0.55 * (brightness(p) - low) / (high - low)), 255))
+        ore.putpixel(at, (*shade(ramp, 0.45 + 0.55 * (brightness(p) - low) / (high - low)), 255))
     ore.save(OUT / f"block/{name}.png", optimize=True)
 
 for name, ramp, base in (("tin_ingot", TIN, image(art, "item/iron_ingot")), ("raw_tin", TIN, Image.open(RAW_IRON).convert("RGBA")),
+                         ("uranium_ingot", URANIUM, image(art, "item/iron_ingot")), ("raw_uranium", URANIUM, Image.open(RAW_IRON).convert("RGBA")),
                          ("bronze_ingot", BRONZE, image(art, "item/iron_ingot")), ("steel_ingot", STEEL, image(art, "item/iron_ingot")),
                          *((f"crushed_{metal}", ramp, image(art, "item/gunpowder")) for metal, ramp in
-                           (("iron", IRON_ORE), ("copper", COPPER), ("gold", GOLD), ("tin", TIN)))):
+                           (("iron", IRON_ORE), ("copper", COPPER), ("gold", GOLD), ("tin", TIN), ("uranium", URANIUM)))):
     solid = {at: p for at, p in pixels(base).items() if p[3]}
     dark, light = min(map(brightness, solid.values())), max(map(brightness, solid.values()))
     for at, p in solid.items():

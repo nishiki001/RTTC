@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** A block whose block entity has an {@link ElectricPort} and does something on the server every tick. */
+/** A block whose block entity does something on the server every tick, most of them with an {@link ElectricPort}. */
 public abstract class ElectricBlock extends BaseEntityBlock {
     /** For the block entity. */
     public interface Ticking {

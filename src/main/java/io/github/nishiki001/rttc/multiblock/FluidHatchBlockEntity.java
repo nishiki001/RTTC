@@ -14,8 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** Remembers which controller it belongs to, and looks for one only when somebody moves a fluid. */
 public class FluidHatchBlockEntity extends BlockEntity {
-    /** From a hatch to its controller: enough for a multiblock 3 wide and 3 high. Controllers are in the bottom layer. */
-    private static final int RANGE = 2;
+    /** From a hatch to its controller, which is never higher: enough for the reactor. */
+    private static final int RANGE = 4, DOWN = 2;
     private static final int SEARCH_INTERVAL = 20;
 
     /** What pipes and actuators see; what they may do with it is up to the machine. */
@@ -36,7 +36,7 @@ public class FluidHatchBlockEntity extends BlockEntity {
         if (tank == null && server.getGameTime() >= this.nextSearch) {
             this.nextSearch = server.getGameTime() + SEARCH_INTERVAL;
             this.controller = null;
-            for (BlockPos pos : BlockPos.betweenClosed(this.worldPosition.offset(-RANGE, -RANGE, -RANGE), this.worldPosition.offset(RANGE, 0, RANGE))) {
+            for (BlockPos pos : BlockPos.betweenClosed(this.worldPosition.offset(-RANGE, -DOWN, -RANGE), this.worldPosition.offset(RANGE, 0, RANGE))) {
                 tank = tankOf(server, pos);
                 if (tank != null) {
                     this.controller = pos.immutable();

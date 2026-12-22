@@ -48,6 +48,7 @@ public final class RTTCClient {
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
             e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
             e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
+            e.register(ModMenus.REACTOR.get(), ReactorScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });
@@ -68,6 +69,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRILL.get(), DrillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SORTING_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
@@ -130,6 +133,10 @@ public final class RTTCClient {
             e.register(DrillRenderer.ROD);
             e.register(DrillRenderer.BIT);
             e.register(QuarryRenderer.BEAM);
+            e.register(NuclearRenderers.FUEL_ROD);
+            e.register(NuclearRenderers.CHANNEL);
+            e.register(NuclearRenderers.REFLECTOR);
+            e.register(NuclearRenderers.BLADES);
             e.register(QuarryRenderer.HEAD);
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));

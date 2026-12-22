@@ -25,6 +25,8 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
@@ -228,8 +230,15 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY = ModRegistries.BLOCK_ENTITY_TYPES.register("quarry",
             () -> BlockEntityType.Builder.of(QuarryBlockEntity::new, ModBlocks.QUARRY.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReactorBlockEntity>> REACTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("nuclear_reactor",
+            () -> BlockEntityType.Builder.of(ReactorBlockEntity::new, ModBlocks.REACTOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamTurbineBlockEntity>> STEAM_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_turbine",
+            () -> BlockEntityType.Builder.of(SteamTurbineBlockEntity::new, ModBlocks.STEAM_TURBINE.get()).build(null));
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, QUARRY.get(), (quarry, side) -> quarry.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);

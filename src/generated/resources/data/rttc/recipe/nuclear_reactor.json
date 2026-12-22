@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "R": {
+      "item": "rttc:reactor_casing"
+    },
+    "U": {
+      "tag": "c:ingots/uranium"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "URU",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:nuclear_reactor"
+  }
+}

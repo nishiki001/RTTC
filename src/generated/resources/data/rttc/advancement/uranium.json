@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:alternator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:raw_uranium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.uranium.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:raw_uranium"
+    },
+    "title": {
+      "translate": "advancements.rttc.uranium.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

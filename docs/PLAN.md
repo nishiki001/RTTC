@@ -68,7 +68,12 @@ M7, electricity (talked over with Gemini, `consult-electric`):
 25. [x] **1000 V**: transformer, alternator (multiblock for the beam engine), overvoltage bangs, Tesla coil, breaker switch.
 26. [x] **Electric motor**. It also drives the mechanical actuator, so pipes need no gates of their own.
 27. [x] **Quarry** with a visible frame and drill head.
-28. [ ] **Reactor**: uranium, and a grid puzzle inside.
+28. [x] **Reactor** (`consult-reactor`): uranium, a 5x5 core of rods, channels and reflectors, meltdown, and a steam turbine (96 kW, 1000 V).
+
+M8, what all that power is for:
+29. [ ] **Teleporter**: pads in pairs, a big gulp of energy for each jump, more for a longer way.
+30. [ ] **Tesla dome**: keeps monsters and explosions out of a base while it has power.
+31. [ ] **Conveniences**: automatic workbench, gearbox, flywheel.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

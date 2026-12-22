@@ -1,0 +1,45 @@
+# Nuclear power
+
+The strongest source of electricity, and the only one that can take your base along. You need [1000 V](Electricity.md) and steel in quantity first.
+
+## Uranium
+
+**Uranium Ore** is deep down, from the bottom of the world up to height 16, in small veins. It takes an iron pickaxe. Smelt the Raw Uranium in any furnace, or crush it first in a stamp mill or macerator like other ores.
+
+## The reactor
+
+A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): walls of **Reactor Casing**, windows of plain glass, and two **Fluid Hatches**.
+
+- **Water** goes in at the hatch at the back, **steam** comes out of the hatch at the top, into pipes.
+- Right-click the controller for the core: 5×5 places for three kinds of parts.
+
+| Part | What it does |
+|---|---|
+| **Fuel Rod** | Makes 4 heat, and **4 more for each** rod or reflector beside it |
+| **Coolant Channel** | Takes 6 heat from **each** rod beside it. That heat becomes steam: 30 mB a second, out of 1 mB of water |
+| **Neutron Reflector** | Counts as a rod for its neighbours, but burns no fuel |
+
+"Beside" means left, right, above and below, not across corners. Rods on **green** are cooled, rods on **red** are too hot. The screen also says how many turbines the steam is enough for, already while you are planning.
+
+A rod burns for an hour whether it works hard or not. So rods close together give much more for the same uranium, but only as many as the channels can cool. A square of four rods with channels around it is
+a good start: 48 heat, nearly enough for a turbine. The best cores drive more than two.
+
+### Heat
+
+Heat that no channel takes away stays in the reactor. **At 100 % it melts down**: a big explosion, and lava where it stood.
+
+- From 70 % it sounds an **alarm**.
+- A **redstone signal** at the controller stops it, and it cools down by itself.
+- A **comparator** at the controller reads the heat. The alarm begins at 10. Together they make a reactor that switches itself off.
+- **Without water nothing is cooled.** A full tank lasts two minutes even for the best cores.
+- Steam that nobody uses blows off at the top. That is a waste, but not dangerous.
+
+### Changing the rods
+
+Put fresh rods into the upper slot at the side. They take the place of empty ones by themselves, and the empty ones go into the lower slot. Pipes and hoppers only reach these two slots. An empty rod can be filled with
+uranium again.
+
+## Steam turbine
+
+A multiblock 3 wide, 3 high and 4 deep. Steam goes in at the top, and a cable at the **Power Terminal** at the back gets **96 kW with 1000 V**: twice as much as an alternator, and no shaft in between. It uses 1600 mB of steam a
+second, as much as two large boilers make, so it works without a reactor too. While nobody needs power it uses no steam.

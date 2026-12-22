@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "S",
+    "G",
+    "S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:empty_fuel_rod"
+  }
+}

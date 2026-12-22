@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.gear.ElectricToolItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.nuclear.FuelRodItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
@@ -132,8 +133,17 @@ public final class ModItems {
     /** The electric blocks without anything special about their items. */
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.LANDMARK)
+                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<Item> RAW_URANIUM = ModRegistries.ITEMS.registerSimpleItem("raw_uranium");
+    public static final DeferredItem<Item> CRUSHED_URANIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_uranium");
+    public static final DeferredItem<Item> URANIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("uranium_ingot");
+    public static final DeferredItem<Item> EMPTY_FUEL_ROD = ModRegistries.ITEMS.registerSimpleItem("empty_fuel_rod");
+    public static final DeferredItem<FuelRodItem> FUEL_ROD = ModRegistries.ITEMS.registerItem("fuel_rod", FuelRodItem::new);
+    public static final DeferredItem<Item> COOLANT_CHANNEL = ModRegistries.ITEMS.registerSimpleItem("coolant_channel");
+    public static final DeferredItem<Item> NEUTRON_REFLECTOR = ModRegistries.ITEMS.registerSimpleItem("neutron_reflector");
+    /** Everything around the reactor that isn't a block. */
+    public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
 

@@ -522,3 +522,48 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Electric Drill | Steel Plate |
 
 **Landmark**: Torch, Lapis Lazuli
+
+## Nuclear power
+
+**Empty Fuel Rod** (4): Steel Plate, Glass, Steel Plate, from top to bottom
+
+**Fuel Rod**: Empty Fuel Rod, Uranium Ingot
+
+**Coolant Channel**
+
+| | | |
+|---|---|---|
+| Copper Plate | Fluid Pipe | Copper Plate |
+| Copper Plate | Fluid Pipe | Copper Plate |
+
+**Neutron Reflector**
+
+| | | |
+|---|---|---|
+| Tin Ingot | Steel Plate | Tin Ingot |
+| Steel Plate | Block of Coal | Steel Plate |
+| Tin Ingot | Steel Plate | Tin Ingot |
+
+**Reactor Casing** (8)
+
+| | | |
+|---|---|---|
+| Steel Plate | Bricks | Steel Plate |
+| Bricks | Machine Casing | Bricks |
+| Steel Plate | Bricks | Steel Plate |
+
+**Nuclear Reactor**
+
+| | | |
+|---|---|---|
+| Circuit | Diamond | Circuit |
+| Uranium Ingot | Reactor Casing | Uranium Ingot |
+| Circuit | Diamond | Circuit |
+
+**Steam Turbine**
+
+| | | |
+|---|---|---|
+| Steel Plate | Fan | Steel Plate |
+| Circuit | Machine Casing | Circuit |
+| Steel Plate | Copper Winding | Steel Plate |

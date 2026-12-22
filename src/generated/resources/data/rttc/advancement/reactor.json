@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:uranium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:nuclear_reactor"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.reactor.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:nuclear_reactor"
+    },
+    "title": {
+      "translate": "advancements.rttc.reactor.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

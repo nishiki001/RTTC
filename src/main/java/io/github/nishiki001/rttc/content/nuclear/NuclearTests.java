@@ -1,0 +1,183 @@
+package io.github.nishiki001.rttc.content.nuclear;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class NuclearTests {
+    private static final String EMPTY = "empty";
+    private static final BlockPos REACTOR = new BlockPos(3, 2, 1);
+    /** Four rods in the middle, channels around them: every rod has two of each. */
+    private static final String SQUARE = "..C.. .CRC. CRRC. .CC.. .....";
+
+    private NuclearTests() {}
+
+    private static ItemStack part(char symbol) {
+        return switch (symbol) {
+            case 'R' -> ModItems.FUEL_ROD.toStack();
+            case 'C' -> ModItems.COOLANT_CHANNEL.toStack();
+            case '#' -> ModItems.NEUTRON_REFLECTOR.toStack();
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    private static ReactorCore core(String rows) {
+        String places = rows.replace(" ", "");
+        return new ReactorCore(i -> part(places.charAt(i)));
+    }
+
+    private static ReactorBlockEntity reactor(GameTestHelper h, String rows) {
+        ElectricTests.build(h, REACTOR, ModBlocks.REACTOR.get());
+        ReactorBlockEntity reactor = h.getBlockEntity(REACTOR);
+        String places = rows.replace(" ", "");
+        for (int i = 0; i < ReactorCore.SIZE; i++) {
+            reactor.setItem(ReactorBlockEntity.CORE + i, part(places.charAt(i)));
+        }
+        return reactor;
+    }
+
+    private static void setHeat(GameTestHelper h, ReactorBlockEntity reactor, int heat) {
+        var tag = reactor.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("heat", heat);
+        reactor.loadWithComponents(tag, h.getLevel().registryAccess());
+    }
+
+    @GameTest(template = EMPTY)
+    public static void coreCountsNeighbours(GameTestHelper h) {
+        ReactorCore alone = core("..... ..... ..R.. ..... .....");
+        h.assertTrue(alone.heat() == 4 && alone.excess() == 4 && alone.cooled() == 0, "a rod by itself");
+        ReactorCore square = core(".CC.. CRRC. CRRC. .CC.. .....");
+        h.assertTrue(square.heat() == 48 && square.excess() == 0, "a square of four is just cooled: " + square.heat() + ", " + square.excess());
+        ReactorCore reflector = core("..... .CC.. #RR#. .CC.. .....");
+        h.assertTrue(reflector.heat() == 24 && reflector.excess() == 0, "a reflector counts as a rod but makes no heat: " + reflector.heat() + ", " + reflector.excess());
+        ReactorCore edge = core("....R R.... ..... ..... .....");
+        h.assertTrue(edge.heat() == 8, "the end of a row doesn't touch the start of the next");
+        ReactorCore full = core("RRRRR RRRRR RRRRR RRRRR RRRRR");
+        h.assertTrue(full.heat() == 25 * 4 + 80 * 4 && full.excess() == full.heat(), "all rods: " + full.heat());
+        h.succeed();
+    }
+
+    /** Water in at the back and steam out of the top, rods burn down, and redstone stops all of that. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void reactorBoilsWater(GameTestHelper h) {
+        ReactorBlockEntity reactor = reactor(h, ".CC.. CRRC. CRRC. .CC.. .....");
+        BlockPos water = REACTOR.south(4), steam = REACTOR.south(2).above(2);
+        h.setBlock(steam.above(), ModBlocks.TANKS.values().iterator().next().get());
+        IFluidHandler inlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(water), Direction.SOUTH);
+        h.assertTrue(inlet.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "should take water at the back");
+        h.runAfterDelay(90, () -> {
+            int used = 1000 - reactor.water.getFluidAmount();
+            h.assertTrue(reactor.state() == ReactorBlockEntity.State.RUNNING && used >= 4 * 48 && used % 48 == 0, "should boil 48 mB in a second, used " + used);
+            h.assertTrue(reactor.heat() == 0, "and stay cool");
+            int burnt = reactor.getItem(ReactorBlockEntity.CORE + 6).getOrDefault(ModDataComponents.BURNT, 0);
+            h.assertTrue(burnt == used / 48, "the rods should have burnt as long: " + burnt);
+            FluidStack made = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(steam.above()), Direction.DOWN).getFluidInTank(0);
+            h.assertTrue(made.is(ModFluids.STEAM) && made.getAmount() + reactor.steam.getFluidAmount() == used * ReactorBlockEntity.STEAM, "the steam should be in the tank above");
+            h.setBlock(REACTOR.north(), Blocks.REDSTONE_BLOCK);
+            h.runAfterDelay(25, () -> {
+                int left = reactor.water.getFluidAmount();
+                h.assertTrue(reactor.state() == ReactorBlockEntity.State.STOPPED, "redstone should stop it");
+                h.runAfterDelay(40, () -> {
+                    h.assertTrue(reactor.water.getFluidAmount() == left, "and then it uses nothing");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** Without water nothing is cooled. Redstone still saves it, and it cools down by itself. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void reactorHeatsUpWithoutWater(GameTestHelper h) {
+        ReactorBlockEntity reactor = reactor(h, SQUARE);
+        h.runAfterDelay(70, () -> {
+            int heat = reactor.heat();
+            h.assertTrue(reactor.state() == ReactorBlockEntity.State.NO_WATER && heat >= 3 * 24, "should heat up, has " + heat);
+            h.assertTrue(reactor.signal() == 1, "a comparator should see it");
+            h.setBlock(REACTOR.north(), Blocks.REDSTONE_BLOCK);
+            h.runAfterDelay(90, () -> {
+                h.assertTrue(reactor.heat() < heat, "should cool down again");
+                h.succeed();
+            });
+        });
+    }
+
+    /** An empty rod goes out, a fresh one takes its place; and pipes can't touch the core. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void reactorChangesEmptyRods(GameTestHelper h) {
+        ReactorBlockEntity reactor = reactor(h, SQUARE);
+        ItemStack old = ModItems.FUEL_ROD.toStack();
+        old.set(ModDataComponents.BURNT, FuelRodItem.LIFE - 1);
+        reactor.setItem(ReactorBlockEntity.CORE + 7, old);
+        var pipe = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(REACTOR), Direction.NORTH);
+        h.assertTrue(pipe.getSlots() == 2 && pipe.insertItem(0, ModItems.FUEL_ROD.toStack(3), false).isEmpty(), "should take fresh rods");
+        h.assertTrue(pipe.insertItem(0, ModItems.COOLANT_CHANNEL.toStack(), true).getCount() == 1 && pipe.extractItem(0, 1, true).isEmpty(), "and nothing else, and keep them");
+        h.runAfterDelay(65, () -> {
+            h.assertTrue(reactor.getItem(ReactorBlockEntity.CORE + 7).is(ModItems.FUEL_ROD) && reactor.getItem(ReactorBlockEntity.FRESH).getCount() == 2, "should put in a fresh rod");
+            h.assertTrue(pipe.extractItem(1, 1, false).is(ModItems.EMPTY_FUEL_ROD), "and give the empty one back");
+            h.succeed();
+        });
+    }
+
+    /** By itself, because it takes everything around it along. */
+    @GameTest(template = EMPTY, batch = "meltdown", timeoutTicks = 100)
+    public static void reactorMeltsDown(GameTestHelper h) {
+        ReactorBlockEntity reactor = reactor(h, SQUARE);
+        setHeat(h, reactor, ReactorBlockEntity.MAX_HEAT - 1);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(reactor.isRemoved(), "should be gone");
+            h.assertBlockNotPresent(ModBlocks.REACTOR_CASING.get(), REACTOR.above(2));
+            h.assertItemEntityNotPresent(ModItems.FUEL_ROD.get(), REACTOR, 12);
+            h.killAllEntities();
+            h.succeed();
+        });
+    }
+
+    /** Uses steam only as long as the terminal has room. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void turbineFillsItsTerminal(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 1);
+        ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL));
+        IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south().above()), Direction.UP);
+        int[] used = {0};
+        h.onEachTick(() -> used[0] += hatch.fill(new FluidStack(ModFluids.STEAM, 10_000), IFluidHandler.FluidAction.EXECUTE));
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(terminal.energy.energy() > 10 * SteamTurbineBlockEntity.WATTS / 20.0, "should make 96 kW, has " + terminal.energy.energy());
+            h.assertTrue(h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "and turn");
+            terminal.energy.set(terminal.energy.capacity);
+            h.runAfterDelay(5, () -> {
+                int before = used[0];
+                h.runAfterDelay(20, () -> {
+                    h.assertTrue(used[0] == before && !h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "should use no steam when it is full");
+                    terminal.energy.set(0);
+                    h.setBlock(at.above(), Blocks.AIR);
+                    h.runAfterDelay(25, () -> {
+                        double energy = terminal.energy.energy();
+                        h.runAfterDelay(10, () -> {
+                            h.assertTrue(terminal.energy.energy() == energy, "and stand still when something is missing");
+                            h.succeed();
+                        });
+                    });
+                });
+            });
+        });
+    }
+}

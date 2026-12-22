@@ -146,12 +146,16 @@ public class ModRecipeProvider extends RecipeProvider {
         for (ItemLike from : new ItemLike[] {ModItems.RAW_TIN, ModItems.TIN_ORE, ModItems.DEEPSLATE_TIN_ORE, ModItems.CRUSHED_TIN}) { // as much experience as copper
             smelting(output, from, ModItems.TIN_INGOT, 0.7F);
         }
+        for (ItemLike from : new ItemLike[] {ModItems.RAW_URANIUM, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE, ModItems.CRUSHED_URANIUM}) {
+            smelting(output, from, ModItems.URANIUM_INGOT, 1);
+        }
         smelting(output, ModItems.CRUSHED_COPPER, Items.COPPER_INGOT, 0.7F); // iron is for the bloomery
         smelting(output, ModItems.CRUSHED_GOLD, Items.GOLD_INGOT, 1);
         stamping(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
         stamping(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
         stamping(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         stamping(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        stamping(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STAMP_MILL)
                 .pattern("III").pattern("PSP")
                 .define('I', ModTags.IRON_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
@@ -412,6 +416,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" K ").pattern("CMC").pattern("KRK")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
                 .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EMPTY_FUEL_ROD, 4)
+                .pattern("S").pattern("G").pattern("S").define('S', ModTags.STEEL_PLATES).define('G', Items.GLASS)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FUEL_ROD).requires(ModItems.EMPTY_FUEL_ROD).requires(ModTags.URANIUM_INGOTS)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COOLANT_CHANNEL)
+                .pattern("CPC").pattern("CPC").define('C', ModTags.COPPER_PLATES).define('P', ModItems.FLUID_PIPE)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEUTRON_REFLECTOR)
+                .pattern("TST").pattern("SCS").pattern("TST").define('T', ModTags.TIN_INGOTS).define('S', ModTags.STEEL_PLATES).define('C', Items.COAL_BLOCK)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REACTOR_CASING, 8)
+                .pattern("SBS").pattern("BMB").pattern("SBS").define('S', ModTags.STEEL_PLATES).define('B', Items.BRICKS).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REACTOR)
+                .pattern("CDC").pattern("URU").pattern("CDC").define('C', ModItems.CIRCUIT).define('D', Tags.Items.GEMS_DIAMOND).define('U', ModTags.URANIUM_INGOTS).define('R', ModBlocks.REACTOR_CASING)
+                .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_TURBINE)
+                .pattern("SFS").pattern("CMC").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('F', ModBlocks.FAN).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
+                .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MOTOR)
                 .pattern("KKK").pattern("CMA").pattern("KKK")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('A', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
@@ -466,6 +490,7 @@ public class ModRecipeProvider extends RecipeProvider {
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         macerating(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM);
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);

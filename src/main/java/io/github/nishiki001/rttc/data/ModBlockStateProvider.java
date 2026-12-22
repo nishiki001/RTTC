@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
@@ -128,6 +129,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
         box(part("quarry_head", "machine_casing"), "#metal", 3, 4, 3, 13, 12, 13);
+        simpleBlock(ModBlocks.URANIUM_ORE.get());
+        simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
+        simpleBlock(ModBlocks.REACTOR_CASING.get());
+        ResourceLocation wall = modLoc("block/reactor_casing");
+        ModelFile reactor = models().orientable("nuclear_reactor", wall, modLoc("block/reactor_front"), wall), running = models().orientable("nuclear_reactor_on", wall, modLoc("block/reactor_front_on"), wall);
+        horizontalBlock(ModBlocks.REACTOR.get(), state -> state.getValue(ReactorBlock.LIT) ? running : reactor);
+        ModelFile turbine = electricMachine("steam_turbine", "steam_turbine_front");
+        horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
+        for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
+            box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);
+        }
+        BlockModelBuilder blades = part("turbine_blades", "steel_block").texture("iron", mcLoc("block/iron_block"));
+        box(blades, "#metal", 6, 6, 4, 10, 10, 12);
+        box(blades, "#iron", 0.5F, 6.5F, 7, 15.5F, 9.5F, 9);
+        box(blades, "#iron", 6.5F, 0.5F, 7.1F, 9.5F, 15.5F, 8.9F);
         ModelFile alternator = electricMachine("alternator", "alternator_front");
         horizontalBlock(ModBlocks.ALTERNATOR.get(), state -> alternator);
         ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),

@@ -278,8 +278,8 @@ public final class ElectricTests {
         return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), side);
     }
 
-    private static void build(GameTestHelper h, BlockPos at, Block controller) {
-        ((MultiblockController) controller).multiblock().forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
+    public static void build(GameTestHelper h, BlockPos at, Block controller) {
+        ((MultiblockController) controller).multiblock().forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
         BlockState state = controller.defaultBlockState();
         h.setBlock(at, state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? state.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH) : state);
     }

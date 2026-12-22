@@ -51,6 +51,9 @@
     "rttc:tesla_coil",
     "rttc:electric_motor",
     "rttc:quarry",
+    "rttc:reactor_casing",
+    "rttc:nuclear_reactor",
+    "rttc:steam_turbine",
     "rttc:accumulator",
     "rttc:dynamo",
     "rttc:electric_lamp",
@@ -65,6 +68,7 @@
     "rttc:copper_chest",
     "rttc:iron_chest",
     "rttc:bronze_chest",
-    "#c:ores/tin"
+    "#c:ores/tin",
+    "#c:ores/uranium"
   ]
 }

@@ -31,6 +31,8 @@ import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lift.WinchBlock;
+import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
@@ -96,6 +98,10 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = ModRegistries.BLOCKS.register("deepslate_tin_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_COPPER_ORE)));
+    public static final DeferredBlock<Block> URANIUM_ORE = ModRegistries.BLOCKS.register("uranium_ore",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)));
+    public static final DeferredBlock<Block> DEEPSLATE_URANIUM_ORE = ModRegistries.BLOCKS.register("deepslate_uranium_ore",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)));
     /** Fired adobe: the walls of a bloomery or crucible. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
@@ -210,6 +216,10 @@ public final class ModBlocks {
     public static final DeferredBlock<TeslaCoilBlock> TESLA_COIL = ModRegistries.BLOCKS.register("tesla_coil", () -> new TeslaCoilBlock(electricMachine()));
     public static final DeferredBlock<MotorBlock> MOTOR = ModRegistries.BLOCKS.register("electric_motor", () -> new MotorBlock(electricMachine()));
     public static final DeferredBlock<QuarryBlock> QUARRY = ModRegistries.BLOCKS.register("quarry", () -> new QuarryBlock(electricMachine()));
+    public static final DeferredBlock<Block> REACTOR_CASING = ModRegistries.BLOCKS.register("reactor_casing", () -> new Block(electricMachine()));
+    public static final DeferredBlock<ReactorBlock> REACTOR = ModRegistries.BLOCKS.register("nuclear_reactor",
+            () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
+    public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
     /** Three of them mark what a quarry digs. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));

@@ -399,3 +399,6 @@
   Lightning is one small packet with two ends; the client draws the zigzag itself (dust particles looked like a dotted line). A casing recipe gives 2, because the alternator takes 10.
 - 2026-12-23: Quarry: the frame and the head are only drawn, so nothing has to be cleaned up when it is broken or its chunk unloads. Landmarks as in BuildCraft, because everybody knows them. It doesn't keep chunks loaded: its power
   has to come from loaded chunks anyway. Every block costs the same, so nobody needs to think about hardness. No gates for pipes: the motor on an actuator does it.
+- 2026-12-23: Reactor: heat is counted for each rod by itself, so channels in a cold corner can't cool a hot middle (Gemini's point). No waste, no enrichment, no control rods: redstone stops it. Excess steam blows off, so only a bad core or
+  no water leads to a meltdown, never a full battery. The meltdown is a crater of about 9 blocks, not IC2's; Gemini wanted a config switch for a bigger one, left out: one behaviour is enough. The screen counts the core itself with
+  `ReactorCore`, so nothing about it needs to be sent. The turbine makes the alternator unnecessary for large boilers, on purpose: it comes later and costs more.

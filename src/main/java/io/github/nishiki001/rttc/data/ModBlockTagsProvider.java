@@ -36,7 +36,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.STEEL_BLOCK.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(),
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get());
@@ -60,6 +60,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES).addTag(ModTags.TIN_ORES);
         tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.TIN_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_TIN_ORE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.URANIUM_ORES);
+        tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.URANIUM_ORES);
+        tag(ModTags.URANIUM_ORES).add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get());
+        tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
+        tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.URANIUM_ORE.get());
+        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);
     }

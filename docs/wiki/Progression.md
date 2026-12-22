@@ -54,5 +54,6 @@ stage is water and wind.
 12. **[Electricity](Electricity.md).** A Dynamo on a windmill or steam engine, some copper cables, and a Macerator that makes 2 ingots out of every ore. The Electric Furnace also smelts iron, so the
     bloomery can retire, and the Plate Press makes a plate from every ingot. Then come [battery tools](Gear.md#battery) and a jetpack.
 13. **[1000 volts](Electricity.md#1000-volts).** An alternator turns the beam engine into 48 kW, transformers bring that to every corner of the base, a Tesla Coil guards it, and a [Quarry](Electricity.md#quarry) digs for you.
+14. **[Nuclear power](Nuclear.md).** Uranium from deep down, a hall of Reactor Casing, and a core that you lay out yourself. A good one drives two Steam Turbines with 96 kW each. A bad one leaves a crater.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

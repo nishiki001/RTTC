@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
 import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
 import io.github.nishiki001.rttc.content.gear.BackpackMenu;
+import io.github.nishiki001.rttc.content.nuclear.ReactorMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
@@ -37,6 +38,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<AccumulatorMenu>> ACCUMULATOR =
             ModRegistries.MENU_TYPES.register("accumulator", () -> new MenuType<>(AccumulatorMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ReactorMenu>> REACTOR =
+            ModRegistries.MENU_TYPES.register("nuclear_reactor", () -> new MenuType<>(ReactorMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<SortingPipeMenu>> SORTING_PIPE =
             ModRegistries.MENU_TYPES.register("sorting_pipe", () -> new MenuType<>(SortingPipeMenu::new, FeatureFlags.VANILLA_SET));

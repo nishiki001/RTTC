@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """The electric machines: riveted steel plates with something to look at in front, cables, and the one screen they share.
 Usage: scripts/art/electric.py <programmer_art.zip>"""
+import math
 import sys
 import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import COPPER, GOLD, IRON, STEEL, TIN, shade, tinted
+from ramps import COPPER, GOLD, IRON, STEEL, TIN, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -308,6 +309,87 @@ for y in range(16):
             mark.putpixel((x, y), (g // 2, (r + g) // 3, r, a))
 save(mark, "landmark")
 
+REACTOR = tinted(CASING, STEEL, 0.18, 0.62)
+for x, y in ((7, 2), (8, 2), (7, 13), (8, 13), (2, 7), (2, 8), (13, 7), (13, 8)):
+    REACTOR.putpixel((x, y), (*shade(STEEL, 0.1), 255))
+save(REACTOR, "reactor_casing")
+for on, name in ((False, "reactor_front"), (True, "reactor_front_on")):
+    im = REACTOR.copy()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            if (x in (3, 12)) + (y in (3, 12)) == 2:
+                continue
+            dx, dy = x - 7.5, y - 7.5
+            far = (dx * dx + dy * dy) ** 0.5
+            angle = (math.degrees(math.atan2(dy, dx)) + 360) % 360
+            blade = 1.9 < far < 4.9 and (angle < 30 or angle > 330 or 90 < angle < 150 or 210 < angle < 270)
+            dot = far < 1
+            im.putpixel((x, y), (*(BLACK if blade or dot else (252, 220, 60) if on else (190, 148, 32)), 255))
+    if on:
+        for x in range(5, 11):
+            im.putpixel((x, 14), (*COLOURS["G"], 255))
+    save(im, name)
+save(draw("""
+................
+................
+.....kkkkkk.....
+...kkIkSSkIkk...
+...kSkIkkIkSk...
+..kSSkkIIkkSSk..
+..kIkSkIIkSkIk..
+..kkIIIYYIIIkk..
+..kkIIIYYIIIkk..
+..kIkSkIIkSkIk..
+..kSSkkIIkkSSk..
+...kSkIkkIkSk...
+...kkIkSSkIkk...
+.....kkkkkk.....
+................
+................""", CASING), "steam_turbine_front")
+for name, ramp, band in (("reactor_fuel_rod", URANIUM, 0.7), ("reactor_channel", COPPER, 0.35), ("reactor_reflector", STEEL, 0.2)):
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            level = band + 0.3 * (1 - abs(x - 7.5) / 3) if 5 <= x <= 10 else band
+            colour = shade(STEEL, 0.55 if y in (0, 15) else 0.3) if y in (0, 1, 14, 15) else (90, 130, 240) if name == "reactor_channel" and y % 4 < 2 else shade(ramp, level)
+            im.putpixel((x, y), (*colour, 255))
+    save(im, name)
+
+
+def rod(inside, caps, wide=2):
+    """An item like a rod from the lower left to the upper right."""
+    im = Image.new("RGBA", (16, 16))
+    for i in range(2, 14):
+        for w in range(-wide - 1, wide + 2):
+            for x, y in ((i + (w + 20) // 2 - 10, 15 - i + (w + 21) // 2 - 10),):
+                if 0 <= x < 16 and 0 <= y < 16:
+                    end = i in (2, 3, 12, 13)
+                    edge = abs(w) == wide + 1 or i in (2, 13)
+                    im.putpixel((x, y), (*(BLACK if edge else shade(caps, 0.75 if w < 0 else 0.45) if end else inside(i, w)), 255))
+    return im
+
+
+save(rod(lambda i, w: shade(URANIUM, 0.95 if w < 0 else 0.75 if w == 0 else 0.5), STEEL), "fuel_rod", "item")
+save(rod(lambda i, w: shade(STEEL, 0.2 if w else 0.3), STEEL), "empty_fuel_rod", "item")
+save(rod(lambda i, w: (98, 140, 250) if i % 3 == 0 else shade(COPPER, 0.8 if w < 0 else 0.5), COPPER), "coolant_channel", "item")
+save(draw("""
+................
+................
+..kkkkkkkkkkkk..
+..kSSSSSSSSSsk..
+..kSnnnnnnnnsk..
+..kSnkkkkkknsk..
+..kSnkddddknsk..
+..kSnkdkkdknsk..
+..kSnkdkkdknsk..
+..kSnkddddknsk..
+..kSnkkkkkknsk..
+..kSnnnnnnnnsk..
+..kssssssssssk..
+..kkkkkkkkkkkk..
+................
+................""".replace("n", "t")), "neutron_reflector", "item")
+
 lamp = Image.new("RGBA", (16, 16))
 for lit in (False, True):
     for y in range(16):
@@ -397,22 +479,8 @@ save(draw("""
 
 # the screen: steel plates with rivets, slots as in vanilla
 W, H = 176, 166
-gui = Image.new("RGBA", (256, 256))
-plate = tinted(vanilla("iron_block"), STEEL, 0.82, 0.86)
-for y in range(H):
-    for x in range(W):
-        gui.putpixel((x, y), plate.getpixel((x % 16, y % 16)))
-d = ImageDraw.Draw(gui)
 light, dark, darker = shade(STEEL, 1), shade(STEEL, 0.4), shade(STEEL, 0.1)
-d.rectangle((0, 0, W - 1, H - 1), outline=darker)
-d.rectangle((1, 1, W - 2, H - 2), outline=dark)
-d.line((1, 1, W - 3, 1), fill=light)
-d.line((1, 1, 1, H - 3), fill=light)
-for x, y in ((4, 4), (W - 6, 4), (4, H - 6), (W - 6, H - 6), (4, 78), (W - 6, 78)):
-    d.rectangle((x, y, x + 1, y + 1), fill=light)
-    d.line((x, y + 2, x + 1, y + 2), fill=darker)
-for p in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1)):
-    gui.putpixel(p, (0, 0, 0, 0))
+plate = tinted(vanilla("iron_block"), STEEL, 0.82, 0.86)
 
 
 def slot(x, y, size=18):
@@ -423,11 +491,32 @@ def slot(x, y, size=18):
     d.line((x + 1, y + size - 1, x + size - 1, y + size - 1), fill=light)
 
 
-for row in range(3):
+def screen(height):
+    """With the player's inventory at the bottom. slot() draws on the last one."""
+    global d
+    gui = Image.new("RGBA", (256, 256))
+    for y in range(height):
+        for x in range(W):
+            gui.putpixel((x, y), plate.getpixel((x % 16, y % 16)))
+    d = ImageDraw.Draw(gui)
+    d.rectangle((0, 0, W - 1, height - 1), outline=darker)
+    d.rectangle((1, 1, W - 2, height - 2), outline=dark)
+    d.line((1, 1, W - 3, 1), fill=light)
+    d.line((1, 1, 1, height - 3), fill=light)
+    for x, y in ((4, 4), (W - 6, 4), (4, height - 6), (W - 6, height - 6), (4, height - 88), (W - 6, height - 88)):
+        d.rectangle((x, y, x + 1, y + 1), fill=light)
+        d.line((x, y + 2, x + 1, y + 2), fill=darker)
+    for p in ((0, 0), (W - 1, 0), (0, height - 1), (W - 1, height - 1)):
+        gui.putpixel(p, (0, 0, 0, 0))
+    for row in range(3):
+        for column in range(9):
+            slot(7 + column * 18, height - 83 + row * 18)
     for column in range(9):
-        slot(7 + column * 18, 83 + row * 18)
-for column in range(9):
-    slot(7 + column * 18, 141)
+        slot(7 + column * 18, height - 25)
+    return gui
+
+
+gui = screen(H)
 gui.save(OUT / "gui/inventory_steel.png", optimize=True)
 plain = gui.copy()
 slot(55, 34)
@@ -445,8 +534,28 @@ d.rectangle((82, 15, 93, 18), fill=shade(COPPER, 0.6))
 d.line((82, 15, 93, 15), fill=shade(COPPER, 0.95))
 plain.save(OUT / "gui/accumulator.png", optimize=True)
 
+gui = screen(224)
+for i in range(25):
+    slot(32 + i % 5 * 18, 17 + i // 5 * 18)
+slot(129, 26)
+slot(129, 80)
+for x in (11, 153):
+    d.rectangle((x - 1, 18, x + 12, 107), fill=darker)
+    d.rectangle((x - 2, 17, x + 13, 108), outline=dark)
+for y in range(52, 72):  # from the fresh rods to the empty ones
+    half = 1 if y < 64 else 71 - y if y < 71 else 0
+    d.line((137 - half, y, 138 + half, y), fill=dark)
+gui.save(OUT / "gui/reactor.png", optimize=True)
+
 SPRITES = OUT / "gui/sprites/electric"
 SPRITES.mkdir(parents=True, exist_ok=True)
+for name, height, colours in (("heat", 88, ((232, 40, 24), (244, 150, 32), (250, 220, 90))), ("water", 88, ((56, 84, 216), (72, 108, 236), (98, 134, 250)))):
+    im = Image.new("RGBA", (12, height))
+    for y in range(height):
+        for x in range(12):
+            c = colours[min(2, 3 * y // height)] if name == "heat" else colours[(x // 3 + y // 4) % 3]
+            im.putpixel((x, y), (*(tuple(round(v * 0.7) for v in c) if y % 4 == 3 or x == 11 else c), 255))
+    im.save(SPRITES / f"{name}.png", optimize=True)
 gauge = Image.new("RGBA", (12, 48))
 for y in range(48):
     for x in range(12):

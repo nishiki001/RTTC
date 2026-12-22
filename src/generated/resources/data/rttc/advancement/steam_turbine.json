@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:alternator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:steam_turbine"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.steam_turbine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:steam_turbine"
+    },
+    "title": {
+      "translate": "advancements.rttc.steam_turbine.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
