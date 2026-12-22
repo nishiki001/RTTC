@@ -9,23 +9,29 @@ It's NOT a copy of them and NOT a realism/GregTech/TFC mod. The name RTTC is nev
   `docs/art-bible.md`. Never produce modern-style textures.
 - Keep it casual: no long processing chains, no realism grind.
 - Read `docs/PLAN.md` at the start of a session; update it and `docs/DECISIONS.md` when things change.
+  `DECISIONS.md` is long: search it for the topic at hand. Finished milestone plans move to `docs/plans/`.
 
 ## Layout (`io.github.nishiki001.rttc`)
 - `RTTC` main class (`MODID`, `LOGGER`, `RTTC.id(path)`).
 - `registry/`: `ModRegistries` holds all DeferredRegisters. Content goes in `ModBlocks`, `ModItems`, etc.
 - `client/`: client-only code (`RTTCClient` is a `dist = CLIENT` @Mod). Common code never imports from here.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
-- `world/`, `content/<stage>/` as they appear. Mixins in `mixin/` (add `rttc.mixins.json` when first needed).
+- `content/<stage>/`: gameplay by stage (`stoneage/` so far), with its GameTests next to it.
+- `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
+- `mixin/`: mixins, listed in `rttc.mixins.json`.
 
 ## Commands
 - `./gradlew build`: compile and test (CI runs this on push).
+- `./gradlew runGameTestServer`: GameTests. Also run it after any block or registry change: `build` never
+  instantiates blocks, so a startup crash passes it.
 - `./gradlew runClient` / `runServer` / `runData`.
 
 ## Working efficiently
 - Use plan mode per milestone; keep plans in `docs/PLAN.md`, not in chat.
-- Delegate: `build-runner` for any gradle run (never read raw build logs yourself), `explorer` for searching
-  the repo or the decompiled MC/NeoForge sources, `reviewer` before committing a milestone, `gemini-delegate`
+- Delegate: `build-runner` for any gradle run (never read raw build logs yourself), `explorer` for broad
+  searches of the repo or the decompiled MC/NeoForge sources, `reviewer` before committing a milestone, `gemini-delegate`
   for bulk well-specified work (JSON, lang, datagen, repetitive registrations, tags).
+  Do small lookups and edits directly.
 - Keep for yourself: architecture, mixins, world gen, energy/network systems, rendering hooks, and reviewing
   Gemini's output.
 - Don't re-read large files you already summarised. Never dump build/run logs or other bulk output from
