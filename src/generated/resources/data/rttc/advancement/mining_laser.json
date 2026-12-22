@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:transformer",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:mining_laser"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.mining_laser.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:mining_laser"
+    },
+    "title": {
+      "translate": "advancements.rttc.mining_laser.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

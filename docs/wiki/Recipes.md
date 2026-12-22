@@ -485,6 +485,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Steel Plate | Circuit |
 | | | Battery |
 
+**Mining Laser**
+
+| | | |
+|---|---|---|
+| Block of Diamond | Reinforced Glass | Reinforced Glass |
+| Steel Plate | Circuit | Copper Winding |
+| | Battery | Battery |
+
 **Jetpack**
 
 | | | |

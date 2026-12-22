@@ -18,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -176,6 +178,76 @@ public final class GearTests {
         battery.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         h.assertTrue(EnergyItem.room(jetpack) == 0 && EnergyItem.room(drill) == 0, "should charge both");
         h.assertTrue(EnergyItem.energy(battery) == 30_000 && EnergyItem.energy(other) == 0, "should have 30 kJ left, has " + EnergyItem.energy(battery));
+        h.succeed();
+    }
+
+    /** Looks along +z from x = 3.5, with the eyes in the middle of y = 2. */
+    private static ServerPlayer shooter(GameTestHelper h, MiningLaserItem.Mode mode) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "shooter"));
+        Vec3 at = h.absoluteVec(new Vec3(3.5, 2.5 - player.getEyeHeight(), 0.5));
+        player.moveTo(at.x, at.y, at.z, 0, 0);
+        ItemStack laser = EnergyItem.full(ModItems.MINING_LASER.toStack());
+        laser.set(ModDataComponents.MODE, mode.ordinal());
+        player.setItemInHand(InteractionHand.MAIN_HAND, laser);
+        return player;
+    }
+
+    private static void shoot(ServerPlayer player) {
+        player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
+    }
+
+    /** Goes on until its strength is used up, and never through what has something inside. */
+    @GameTest(template = EMPTY)
+    public static void laserStopsAtChests(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 2, 2), Blocks.IRON_ORE);
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 2, 4), Blocks.CHEST);
+        h.setBlock(new BlockPos(3, 2, 5), Blocks.STONE);
+        ServerPlayer player = shooter(h, MiningLaserItem.Mode.SMELTING);
+        shoot(player);
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 2, 2));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 2, 3));
+        h.assertBlockPresent(Blocks.CHEST, new BlockPos(3, 2, 4));
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 2, 5));
+        h.assertItemEntityPresent(Items.IRON_INGOT, new BlockPos(3, 2, 2), 2);
+        h.assertItemEntityPresent(Items.STONE, new BlockPos(3, 2, 3), 2);
+        h.assertTrue(EnergyItem.energy(player.getMainHandItem()) == MiningLaserItem.CAPACITY - MiningLaserItem.Mode.SMELTING.joules, "a shot costs energy");
+        h.killAllEntities();
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void laserModes(GameTestHelper h) {
+        BlockPos.betweenClosed(1, 1, 2, 6, 6, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        h.setBlock(new BlockPos(3, 2, 2), Blocks.OBSIDIAN);
+        shoot(shooter(h, MiningLaserItem.Mode.MINING));
+        h.assertBlockPresent(Blocks.OBSIDIAN, new BlockPos(3, 2, 2));
+        shoot(shooter(h, MiningLaserItem.Mode.PRECISE));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 2, 2));
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 2, 3));
+        shoot(shooter(h, MiningLaserItem.Mode.TUNNEL));
+        BlockPos.betweenClosed(2, 1, 3, 4, 3, 6).forEach(pos -> h.assertBlockPresent(Blocks.AIR, pos));
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 2, 7));
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 4, 4));
+        h.killAllEntities();
+        ServerPlayer player = shooter(h, MiningLaserItem.Mode.TUNNEL);
+        player.setShiftKeyDown(true);
+        shoot(player);
+        h.assertTrue(MiningLaserItem.mode(player.getMainHandItem()) == MiningLaserItem.Mode.MINING && EnergyItem.room(player.getMainHandItem()) == 0, "sneaking only changes the mode");
+        player.setShiftKeyDown(false);
+        player.getMainHandItem().remove(ModDataComponents.ENERGY);
+        shoot(player);
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 2, 7));
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void laserHurts(GameTestHelper h) {
+        var golem = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(3, 1, 4));
+        h.setBlock(new BlockPos(3, 2, 6), Blocks.STONE);
+        shoot(shooter(h, MiningLaserItem.Mode.MINING));
+        h.assertTrue(golem.getHealth() == golem.getMaxHealth() - 10, "should hurt, has " + golem.getHealth());
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 2, 6));
         h.succeed();
     }
 

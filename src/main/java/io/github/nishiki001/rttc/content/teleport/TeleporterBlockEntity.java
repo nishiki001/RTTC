@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.content.teleport;
 
-import io.github.nishiki001.rttc.content.electric.LightningPayload;
+import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -149,7 +149,7 @@ public class TeleporterBlockEntity extends ElectricBlockEntity {
         for (int i = 0; i < 4; i++) {
             double angle = Math.PI * (0.25 + 0.5 * i);
             Vec3 corner = top.add(0.7 * Math.cos(angle), 0, 0.7 * Math.sin(angle));
-            LightningPayload.send(level, corner, corner.add(0, 2.2, 0));
+            FlashPayload.send(level, corner, corner.add(0, 2.2, 0), FlashPayload.Look.LIGHTNING);
         }
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, top.x, top.y + 1, top.z, 40, 0.3, 0.6, 0.3, 0.1);
         level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1, 0.8F);

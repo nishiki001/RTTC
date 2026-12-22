@@ -63,7 +63,7 @@ public class TeslaCoilBlockEntity extends ElectricBlockEntity {
                 struck++;
                 this.energy.use(STRIKE);
                 monster.hurt(level.damageSources().source(CableBlock.SHOCK), DAMAGE);
-                LightningPayload.send(level, ball, at);
+                FlashPayload.send(level, ball, at, FlashPayload.Look.LIGHTNING);
             }
         }
         if (struck > 0) {

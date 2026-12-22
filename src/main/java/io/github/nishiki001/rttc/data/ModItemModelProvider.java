@@ -66,6 +66,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.JETPACK.get());
         handheldItem(ModItems.ELECTRIC_DRILL.get());
         handheldItem(ModItems.CHAINSAW.get());
+        handheldItem(ModItems.MINING_LASER.get());
         basicItem(ModItems.CIRCUIT.get());
         handheldItem(ModItems.LINKING_TOOL.get());
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));

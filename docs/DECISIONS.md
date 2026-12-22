@@ -418,3 +418,4 @@
 - 2026-12-23: Nuke: vanilla's explosion does everything in one tick and drops every block, so `Crater` works in steps: 31,000 rays grow a block a tick, then the rim gets its updates. It posts NeoForge's explosion events for each step, so force fields and
   claim mods protect as usual. Nothing drops. Shears disarm it (NeoForge's `SHEARS_DISARM`). Dynamite and industrial TNT count stone as much softer, or they would be no use for mining.
 - 2026-12-23: The tank of a machine is a `SavedTank`, which marks the chunk whoever changes it. The pump stops for 10 seconds when it isn't allowed to take a block.
+- 2026-12-23: The mining laser hits at once instead of shooting a slow projectile, stops at every block entity so that nobody shoots their own machines, and has no exploding mode (that is dynamite's job).

@@ -13,24 +13,26 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.joml.Vector3f;
 
 /** A flash between two places, only to look at. */
-public record LightningPayload(Vector3f from, Vector3f to) implements CustomPacketPayload {
-    public static final Type<LightningPayload> TYPE = new Type<>(RTTC.id("lightning"));
-    private static final StreamCodec<ByteBuf, LightningPayload> CODEC =
-            StreamCodec.composite(ByteBufCodecs.VECTOR3F, LightningPayload::from, ByteBufCodecs.VECTOR3F, LightningPayload::to, LightningPayload::new);
+public record FlashPayload(Vector3f from, Vector3f to, boolean laser) implements CustomPacketPayload {
+    public enum Look { LIGHTNING, LASER }
+
+    public static final Type<FlashPayload> TYPE = new Type<>(RTTC.id("flash"));
+    private static final StreamCodec<ByteBuf, FlashPayload> CODEC =
+            StreamCodec.composite(ByteBufCodecs.VECTOR3F, FlashPayload::from, ByteBufCodecs.VECTOR3F, FlashPayload::to, ByteBufCodecs.BOOL, FlashPayload::laser, FlashPayload::new);
     private static final double VISIBLE = 64;
     /** Set by the client entry point. */
-    public static Consumer<LightningPayload> clientHandler = flash -> {};
+    public static Consumer<FlashPayload> clientHandler = flash -> {};
 
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(TYPE, CODEC, (flash, context) -> clientHandler.accept(flash));
     }
 
-    public static void send(ServerLevel level, Vec3 from, Vec3 to) {
-        PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new LightningPayload(from.toVector3f(), to.toVector3f()));
+    public static void send(ServerLevel level, Vec3 from, Vec3 to, Look look) {
+        PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new FlashPayload(from.toVector3f(), to.toVector3f(), look == Look.LASER));
     }
 
     @Override
-    public Type<LightningPayload> type() {
+    public Type<FlashPayload> type() {
         return TYPE;
     }
 }

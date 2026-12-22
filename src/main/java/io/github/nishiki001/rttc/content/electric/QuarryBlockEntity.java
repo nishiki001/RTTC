@@ -21,7 +21,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -109,7 +108,7 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
             }
             this.next++;
             BlockState state = chunk.getBlockState(pos);
-            if (state.isAir() || state.getBlock() instanceof LiquidBlock || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) {
+            if (!Digging.isDiggable(level, pos, state)) {
                 continue;
             }
             List<ItemStack> drops = Digging.take(level, pos, state, TOOL);

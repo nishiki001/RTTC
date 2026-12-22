@@ -2,7 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
-import io.github.nishiki001.rttc.content.electric.LightningPayload;
+import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -147,8 +147,8 @@ public final class RTTCClient {
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
-        LightningPayload.clientHandler = LightningRenderer::add;
-        NeoForge.EVENT_BUS.addListener(LightningRenderer::render);
+        FlashPayload.clientHandler = FlashRenderer::add;
+        NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onJoin);

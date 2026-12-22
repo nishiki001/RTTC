@@ -21,6 +21,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = ModRegistries.DATA_COMPONENTS
             .registerComponentType("energy", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Which mode a tool is in, counted from 0. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MODE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("mode", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** Seconds that a fuel rod was in a running reactor. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BURNT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("burnt", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));

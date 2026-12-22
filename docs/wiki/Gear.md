@@ -35,6 +35,19 @@ Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidia
 Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a
 diamond axe, as long as it has energy.
 
+## Mining Laser
+
+**Right-click to shoot**, up to 32 blocks far. **Sneak and right-click** for another mode:
+
+| Mode | A shot costs | What it does |
+|---|---|---|
+| Mining | 2 kJ | Goes through 10 blocks of stone in a line |
+| Precise | 0.5 kJ | Breaks one block, even obsidian |
+| Smelting | 3 kJ | Like Mining, but everything comes out smelted, iron ore too |
+| Tunnel | 8 kJ | A hole of 3×3 blocks, 4 deep |
+
+It stops at chests, machines and everything else that has something inside. It also hurts, 5 hearts a shot, and Smelting sets on fire. A full one holds 200 kJ.
+
 ## World Anchor
 
 Machines stop when nobody is near. A world anchor **keeps the 3x3 chunks around it loaded**, so a quarry, a farm or a station goes on without you. It burns an **ender pearl every 4 hours**: right-click it with pearls, or

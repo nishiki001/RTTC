@@ -278,6 +278,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
         add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
+        add("item.rttc.mining_laser", "Mining Laser");
+        add("item.rttc.mining_laser.mining", "Mining: through 10 blocks of stone");
+        add("item.rttc.mining_laser.precise", "Precise: one block, however hard");
+        add("item.rttc.mining_laser.smelting", "Smelting: what it breaks comes out smelted");
+        add("item.rttc.mining_laser.tunnel", "Tunnel: 3×3, 4 blocks deep");
+        add("item.rttc.mining_laser.empty", "Not enough energy");
+        add("jei.rttc.mining_laser", "Right-click to shoot up to 32 blocks far. Sneak and right-click for another mode: Mining (2 kJ), Precise (0.5 kJ), Smelting (3 kJ) and Tunnel (8 kJ). It stops at chests and machines. Charge it in an accumulator or with a battery.");
         add("item.rttc.dynamite", "Dynamite");
         add("item.rttc.sticky_dynamite", "Sticky Dynamite");
         add("entity.rttc.dynamite", "Dynamite");

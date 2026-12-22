@@ -84,7 +84,7 @@ M9, oil (talked over with Gemini, `consult-oil`):
 
 M10, mischief and comfort:
 36. [x] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
-37. [ ] **Mining laser** with a few modes.
+37. [x] **Mining laser** with a few modes.
 38. [ ] **Filler** with landmarks: fill, clear, flatten.
 39. [ ] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
 
