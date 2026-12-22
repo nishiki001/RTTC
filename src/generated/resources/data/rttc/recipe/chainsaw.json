@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SSK",
+    "SSC",
+    "  B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:chainsaw"
+  }
+}

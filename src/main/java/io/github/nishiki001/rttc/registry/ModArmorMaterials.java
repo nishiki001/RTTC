@@ -14,6 +14,10 @@ public final class ModArmorMaterials {
             () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 2), 9, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(ModTags.BRONZE_INGOTS),
                     List.of(new ArmorMaterial.Layer(RTTC.id("diving"))), 0, 0));
 
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> JETPACK = ModRegistries.ARMOR_MATERIALS.register("jetpack",
+            () -> new ArmorMaterial(Map.of(ArmorItem.Type.CHESTPLATE, 4), 0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY,
+                    List.of(new ArmorMaterial.Layer(RTTC.id("jetpack"))), 0, 0));
+
     private ModArmorMaterials() {}
 
     static void init() {}

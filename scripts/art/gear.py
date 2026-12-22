@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Backpack, diving helmet and rock drill. Usage: scripts/art/gear.py <programmer_art.zip>"""
+"""Backpack, diving helmet, rock drill, and everything with a battery. Usage: scripts/art/gear.py <programmer_art.zip>"""
 import sys
 import zipfile
 from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COPPER, IRON, STEEL, shade
+from ramps import BRONZE, COPPER, IRON, STEEL, TIN, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 GLASS = [(38, 78, 104), (70, 128, 160), (120, 184, 212), (196, 234, 246)]
@@ -113,3 +113,107 @@ helmet().save(OUT / "item/diving_helmet.png", optimize=True)
 rock_drill().save(OUT / "item/rock_drill.png", optimize=True)
 (OUT / "models/armor").mkdir(parents=True, exist_ok=True)
 worn().save(OUT / "models/armor/diving_layer_1.png", optimize=True)
+
+COLOURS = {
+    "k": (24, 24, 28), "d": shade(STEEL, 0.15), "s": shade(STEEL, 0.45), "S": shade(STEEL, 0.75), "w": shade(STEEL, 1), "i": shade(IRON, 0.35), "I": shade(IRON, 0.9),
+    "c": shade(COPPER, 0.35), "C": shade(COPPER, 0.6), "o": shade(COPPER, 0.9), "g": (32, 96, 40), "G": (72, 200, 80), "l": (52, 160, 64), "t": shade(TIN, 0.5), "T": shade(TIN, 0.85),
+    "r": (110, 24, 16), "R": (190, 48, 32), "p": (224, 92, 60), "y": (255, 214, 64),
+}
+
+
+def draw(rows):
+    im = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows.split()):
+        assert len(row) == 16, (y, row)
+        for x, c in enumerate(row):
+            if c != ".":
+                im.putpixel((x, y), (*COLOURS[c], 255))
+    return im
+
+
+draw("""
+................
+......kkkk......
+......koCk......
+....kkkkkkkk....
+....kTTTTttk....
+....kTTTTttk....
+....kkkkkkkk....
+....kGlllggk....
+....kGllyggk....
+....kGlyyggk....
+....kGyyyygk....
+....kGlyyggk....
+....kGlylggk....
+....kGlllggk....
+....kkkkkkkk....
+................""").save(OUT / "item/battery.png", optimize=True)
+draw("""
+..............kk
+............kkwk
+..........kkwSk.
+.........kwSsk..
+.......kkkSsk...
+......kpRkkk....
+.....kpRRRrk....
+....kpRyRRrk....
+...kpRyyyRrk....
+...kRRRyRrk.....
+...kRRRRrk......
+..kkkrrrk.......
+.kIikkkk........
+.kiikGgk........
+kIikkkkk........
+kkk.............""").save(OUT / "item/electric_drill.png", optimize=True)
+draw("""
+............kkk.
+...........kwSwk
+..........kSkkSk
+.........kwkSkwk
+........kSkSkSk.
+.......kwkSkwk..
+......kSkSkSk...
+.....kwkSkwk....
+...kkkkSkSk.....
+..kpRRkkwk......
+.kpRyRRkk.......
+.kRyyyRrk.......
+kkkRyRRrk.......
+kIikRrrkk.......
+.kIikkkGk.......
+..kkk.kkk.......""").save(OUT / "item/chainsaw.png", optimize=True)
+draw("""
+................
+..kkkk....kkkk..
+.kpRRrk..kpRRrk.
+.kwSSsk..kwSSsk.
+.kwSSskkkkwSSsk.
+.kwSSskGgkwSSsk.
+.kwSSskGgkwSSsk.
+.kwSSskkkkwSSsk.
+.kwSSskoCkwSSsk.
+.kwSSskkkkwSSsk.
+.kpRRrk..kpRRrk.
+..kkkk....kkkk..
+..kiik....kiik..
+.kiIIik..kiIIik.
+.kkkkkk..kkkkkk.
+................""").save(OUT / "item/jetpack.png", optimize=True)
+
+# worn: straps in front, two bottles at the back
+worn = Image.new("RGBA", (64, 32))
+for y in range(20, 32):
+    for x in (21, 26):  # the front of the body is 20-27
+        worn.putpixel((x, y), (*COLOURS["d" if y % 4 == 3 else "s"], 255))
+    for left in (32, 37):  # its back is 32-39
+        for i, c in enumerate("wSs" if 21 < y < 28 else "pRr" if y < 30 else "iIi"):
+            worn.putpixel((left + i, y), (*COLOURS[c], 255))
+    if 22 < y < 27:
+        for x in (35, 36):
+            worn.putpixel((x, y), (*COLOURS["l" if x == 35 else "g"], 255))
+for x in range(20, 28):
+    worn.putpixel((x, 26), (*COLOURS["d"], 255))
+for x in (21, 26):  # over the shoulders
+    for y in range(16, 20):
+        worn.putpixel((x, y), (*COLOURS["s"], 255))
+worn.save(OUT / "models/armor/jetpack_layer_1.png", optimize=True)

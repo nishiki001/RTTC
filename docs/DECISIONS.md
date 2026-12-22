@@ -391,3 +391,6 @@
   - `ElectricPort` is our own NeoForge block capability, no FE. One network runs once a tick, started by its sources and storages; a net without them costs nothing.
   - The dynamo has a store of 2 seconds with a gap between on and off, so it needs torque only while something uses power, and doesn't flicker.
   - The electric furnace smelts iron: whoever has steel has made enough iron in bloomeries.
+- 2026-12-23: Battery tools: `EnergyItem` for everything with a battery, `PoweredToolItem` for tools that run on something (the rock drill moved onto it). Charging happens in the accumulator, no charger of its own.
+  The chainsaw breaks each log as its player, so claims and spawn protection hold; tree and house are told apart by `Trees`, shared with the tree saw.
+  The jetpack moves the player on the client, like all movement in vanilla. The server hears only "on" and "off", uses the energy itself and resets the counter that kicks for floating (accessor mixin, no other way in).

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "rttc:fan"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "BSB",
+    "F F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:jetpack"
+  }
+}

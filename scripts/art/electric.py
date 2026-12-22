@@ -281,11 +281,21 @@ for row in range(3):
 for column in range(9):
     slot(7 + column * 18, 141)
 gui.save(OUT / "gui/inventory_steel.png", optimize=True)
+plain = gui.copy()
 slot(55, 34)
 slot(111, 30, 26)
 d.rectangle((24, 19, 37, 68), fill=darker)  # the gauge
 d.rectangle((23, 18, 38, 69), outline=dark)
 gui.save(OUT / "gui/electric_machine.png", optimize=True)
+
+d = ImageDraw.Draw(plain)
+slot(25, 34)
+slot(133, 34)
+d.rectangle((75, 19, 100, 68), fill=darker)
+d.rectangle((74, 18, 101, 69), outline=dark)
+d.rectangle((82, 15, 93, 18), fill=shade(COPPER, 0.6))
+d.line((82, 15, 93, 15), fill=shade(COPPER, 0.95))
+plain.save(OUT / "gui/accumulator.png", optimize=True)
 
 SPRITES = OUT / "gui/sprites/electric"
 SPRITES.mkdir(parents=True, exist_ok=True)
@@ -296,6 +306,11 @@ for y in range(48):
         colour = (232, 72, 32) if level < 0.25 else (244, 196, 48) if level < 0.6 else (88, 208, 88)
         gauge.putpixel((x, y), (*(tuple(round(c * 0.6) for c in colour) if y % 4 == 3 or x == 11 else colour), 255))
 gauge.save(SPRITES / "gauge.png", optimize=True)
+charge = Image.new("RGBA", (24, 48))
+for y in range(48):
+    for x in range(24):
+        charge.putpixel((x, y), (*(COLOURS["g"] if y % 6 == 5 else COLOURS["G"] if x < 6 else (52, 160, 64)), 255))
+charge.save(SPRITES / "charge.png", optimize=True)
 for name, fill, rim in (("arrow", shade(STEEL, 0.5), shade(STEEL, 0.25)), ("arrow_full", (255, 214, 64), (200, 120, 16))):
     arrow = Image.new("RGBA", (24, 17))
     for y in range(17):

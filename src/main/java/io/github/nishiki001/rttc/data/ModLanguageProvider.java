@@ -108,7 +108,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.electric.short", "%s V: %s W used, %s W of that lost on the way, %s W too little");
         add("message.rttc.dynamo.running", "Makes %s W");
         add("message.rttc.dynamo.idle", "Turns freely, because nothing uses its electricity");
-        add("message.rttc.accumulator", "%s of %s kJ");
+        add("tooltip.rttc.energy", "%s of %s kJ");
+        add("item.rttc.battery", "Battery");
+        add("item.rttc.electric_drill", "Electric Drill");
+        add("item.rttc.chainsaw", "Chainsaw");
+        add("item.rttc.jetpack", "Jetpack");
+        add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
+        add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
+        add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");
+        add("jei.rttc.jetpack", "Hold jump to fly for up to 100 seconds. It also stops a fall, but it needs a moment. Charge it in an accumulator or with a battery.");
         add("gui.rttc.electric.idle", "Nothing to do. It uses %s W while it works");
         add("gui.rttc.electric.no_power", "No electricity: it needs %s W");
         add("gui.rttc.electric.power", "Gets %s of %s W. %s%% was lost on the way");

@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
+import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.lift.LiftCage;
 import io.github.nishiki001.rttc.content.rail.Locomotive;
 import io.github.nishiki001.rttc.content.rail.Trains;
@@ -35,6 +36,7 @@ public final class RTTC {
         modBus.addListener((RegisterTicketControllersEvent event) -> event.register(Locomotive.TICKETS));
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener(ClassicWorldPayload::register);
+        modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);
@@ -43,6 +45,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RiceBlock::onToolUse);
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
+        NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LiftCage::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
         NeoForge.EVENT_BUS.addListener(Trains::onJoin);

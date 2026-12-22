@@ -442,3 +442,35 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Macerator | Flint, Millstone, Flint |
 | Electric Furnace | Furnace in the middle |
 | Plate Press | Steel Plate, Piston, Steel Plate |
+
+**Battery**
+
+| | | |
+|---|---|---|
+| | Insulated Copper Cable | |
+| Tin Ingot | Redstone Dust | Tin Ingot |
+| Tin Ingot | Redstone Dust | Tin Ingot |
+
+**Electric Drill**
+
+| | | |
+|---|---|---|
+| Steel Plate | Diamond | Steel Plate |
+| Copper Coil | Circuit | Copper Coil |
+| | Battery | |
+
+**Chainsaw**
+
+| | | |
+|---|---|---|
+| Steel Plate | Steel Plate | Copper Coil |
+| Steel Plate | Steel Plate | Circuit |
+| | | Battery |
+
+**Jetpack**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Battery | Steel Plate | Battery |
+| Fan | | Fan |

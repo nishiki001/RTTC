@@ -417,6 +417,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SPS").pattern("KMK").pattern(" C ")
                 .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BATTERY)
+                .pattern(" C ").pattern("TRT").pattern("TRT")
+                .define('C', ModItems.INSULATED_COPPER_CABLE).define('T', ModTags.TIN_INGOTS).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_cable", has(ModItems.INSULATED_COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ELECTRIC_DRILL)
+                .pattern("SDS").pattern("KCK").pattern(" B ")
+                .define('S', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.CHAINSAW)
+                .pattern("SSK").pattern("SSC").pattern("  B")
+                .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.JETPACK)
+                .pattern("SCS").pattern("BSB").pattern("F F")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY).define('F', ModBlocks.FAN)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);

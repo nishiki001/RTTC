@@ -1,16 +1,22 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.WhistleBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -19,8 +25,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -136,5 +145,102 @@ public final class GearTests {
                 h.succeed();
             });
         });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void electricDrillNeedsCharge(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack drill = new ItemStack(ModItems.ELECTRIC_DRILL.get());
+        var obsidian = Blocks.OBSIDIAN.defaultBlockState();
+        h.assertFalse(drill.isCorrectToolForDrops(obsidian), "should do nothing while empty");
+        EnergyItem.full(drill);
+        h.assertTrue(drill.isCorrectToolForDrops(obsidian), "is as good as diamond");
+        drill.getItem().mineBlock(drill, h.getLevel(), obsidian, h.absolutePos(BlockPos.ZERO), player);
+        h.assertTrue(EnergyItem.energy(drill) == ElectricToolItem.CAPACITY - ElectricToolItem.PER_BLOCK, "a block costs energy");
+        h.succeed();
+    }
+
+    /** What the battery loses is what the others get, and another battery gets nothing. */
+    @GameTest(template = EMPTY)
+    public static void batteryChargesTools(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack battery = EnergyItem.full(new ItemStack(ModItems.BATTERY.get())), other = new ItemStack(ModItems.BATTERY.get());
+        ItemStack drill = new ItemStack(ModItems.ELECTRIC_DRILL.get()), jetpack = new ItemStack(ModItems.JETPACK.get());
+        player.getInventory().setItem(0, battery);
+        player.getInventory().setItem(1, drill);
+        player.getInventory().setItem(2, other);
+        player.getInventory().setItem(3, new ItemStack(Items.DIAMOND));
+        EnergyItem.charge(jetpack, 180_000);
+        player.setItemSlot(EquipmentSlot.CHEST, jetpack);
+        player.getInventory().selected = 0;
+        battery.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(EnergyItem.room(jetpack) == 0 && EnergyItem.room(drill) == 0, "should charge both");
+        h.assertTrue(EnergyItem.energy(battery) == 30_000 && EnergyItem.energy(other) == 0, "should have 30 kJ left, has " + EnergyItem.energy(battery));
+        h.succeed();
+    }
+
+    private static void tree(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.DIRT);
+        for (int y = 2; y < 6; y++) {
+            h.setBlock(new BlockPos(3, y, 3), Blocks.OAK_LOG);
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            h.setBlock(new BlockPos(3, 5, 3).relative(side), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
+        }
+    }
+
+    private static ServerPlayer lumberjack(GameTestHelper h, int joules) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "lumberjack"));
+        ItemStack saw = new ItemStack(ModItems.CHAINSAW.get());
+        EnergyItem.charge(saw, joules);
+        player.setItemInHand(InteractionHand.MAIN_HAND, saw);
+        return player;
+    }
+
+    @GameTest(template = EMPTY)
+    public static void chainsawFellsTheTree(GameTestHelper h) {
+        tree(h);
+        ServerPlayer player = lumberjack(h, 1000);
+        player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
+        for (int y = 2; y < 6; y++) {
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(3, y, 3));
+        }
+        h.assertItemEntityCountIs(Items.OAK_LOG, new BlockPos(3, 3, 3), 5, 4);
+        h.assertTrue(EnergyItem.energy(player.getMainHandItem()) == 600, "every log costs energy");
+        h.succeed();
+    }
+
+    /** Not more than it has energy for, and only one while sneaking. */
+    @GameTest(template = EMPTY)
+    public static void chainsawStopsWhenEmptyOrSneaking(GameTestHelper h) {
+        tree(h);
+        lumberjack(h, 200).gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 3, 3));
+        h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 4, 3));
+        ServerPlayer sneaking = lumberjack(h, 1000);
+        sneaking.setShiftKeyDown(true);
+        sneaking.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 4, 3)));
+        h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 5, 3));
+        h.succeed();
+    }
+
+    /** The server's part: it takes the energy and forgives the fall, but only with something in it. */
+    @GameTest(template = EMPTY)
+    public static void jetpackUsesEnergy(GameTestHelper h) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "pilot"));
+        ItemStack jetpack = new ItemStack(ModItems.JETPACK.get());
+        EnergyItem.charge(jetpack, JetpackItem.PER_TICK);
+        player.setItemSlot(EquipmentSlot.CHEST, jetpack);
+        player.fallDistance = 10;
+        JetpackItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(jetpack) == JetpackItem.PER_TICK && player.fallDistance == 10, "it is off");
+        player.setData(ModAttachments.JETS_ON, true);
+        JetpackItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(jetpack) == 0 && player.fallDistance == 0, "should cost energy and stop the fall");
+        player.fallDistance = 10;
+        JetpackItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(player.fallDistance == 10, "an empty one can't");
+        h.assertFalse(JetpackItem.fly(player, true, 0, 0), "nor lift anybody");
+        h.succeed();
     }
 }

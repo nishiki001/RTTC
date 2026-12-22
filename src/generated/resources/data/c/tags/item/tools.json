@@ -1,6 +1,8 @@
 {
   "values": [
     "rttc:hammer",
-    "rttc:rock_drill"
+    "rttc:rock_drill",
+    "rttc:electric_drill",
+    "rttc:chainsaw"
   ]
 }

@@ -41,6 +41,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Couplings>> COUPLINGS = ModRegistries.ATTACHMENT_TYPES.register("couplings",
             () -> AttachmentType.builder(() -> Couplings.NONE).serialize(Couplings.CODEC, c -> !c.equals(Couplings.NONE)).sync(Couplings.STREAM_CODEC).build());
 
+    /** On players: whether they hold jump with a jetpack that works. The client sets its own and tells the server. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> JETS_ON =
+            ModRegistries.ATTACHMENT_TYPES.register("jets_on", () -> AttachmentType.builder(() -> false).build());
+
     private ModAttachments() {}
 
     static void init() {}

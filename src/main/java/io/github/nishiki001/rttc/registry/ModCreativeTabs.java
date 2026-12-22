@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.electric.EnergyItem;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -75,6 +77,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.INSULATED_COPPER_CABLE.get());
                         out.accept(ModItems.ACCUMULATOR.get());
                         ModItems.ELECTRIC.forEach(out::accept);
+                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.JETPACK).forEach(i -> out.accept(EnergyItem.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());

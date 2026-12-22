@@ -58,6 +58,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.COPPER_CABLE.get());
         basicItem(ModItems.INSULATED_COPPER_CABLE.get());
         basicItem(ModItems.COPPER_COIL.get());
+        basicItem(ModItems.BATTERY.get());
+        basicItem(ModItems.JETPACK.get());
+        handheldItem(ModItems.ELECTRIC_DRILL.get());
+        handheldItem(ModItems.CHAINSAW.get());
         basicItem(ModItems.CIRCUIT.get());
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());

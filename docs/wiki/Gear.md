@@ -1,6 +1,6 @@
 # Gear
 
-Things to carry and wear. The [recipes](Recipes.md#gear) are easy; the Rock Drill needs [steel](Coke-and-Steel.md).
+Things to carry and wear. The [recipes](Recipes.md#gear) are easy; the Rock Drill needs [steel](Coke-and-Steel.md), and everything from the Battery on needs [electricity](Electricity.md).
 
 ## Backpack
 
@@ -20,3 +20,22 @@ It runs on steam: right-click a [boiler](Steam.md) that has pressure. A full dri
 
 Put it on top of a boiler or a fluid pipe with steam. Right-click it or give it a redstone signal to blow it; you can hear it 96 blocks away. Sneak and right-click to tune it: there are
 5 notes. A blow takes 200 mB of steam, and it holds enough for 4.
+
+## Battery
+
+Holds **100 kJ**. Charge it in an [accumulator](Electricity.md#accumulator), and right-click with it to charge everything electric that you wear and have in the hotbar. A second accumulator can empty it again, so it also
+carries electricity to a place without cables.
+
+## Electric Drill
+
+Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. A full one holds 50 kJ, enough for **500 blocks**.
+
+## Chainsaw
+
+Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a
+diamond axe, as long as it has energy.
+
+## Jetpack
+
+**Hold jump to fly.** A full one (200 kJ) lasts for **100 seconds** in the air. It also stops a fall, but it needs a moment for that, so don't wait too long. It doesn't work under water. What is left is shown beside the
+hotbar.

@@ -26,7 +26,10 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 ## Accumulator
 
 Keeps up to **500 kJ** of what the dynamos have left over, and gives up to 2000 W when they can't keep up. The front shows how full it is, a comparator reads it, and it stays charged when you break it.
-So a single windmill can fill it at night for a whole workshop in the morning.
+Right-click it to **charge** a [battery, drill, chainsaw or jetpack](Gear.md#battery) in the right slot, with 2000 W, or to empty a battery in the left one. Hoppers and pipes put batteries to empty in at the top
+and things to charge at the sides, and take what is done out at the bottom.
+
+A single windmill can fill it at night for a whole workshop in the morning.
 
 ## Machines
 

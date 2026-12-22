@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
@@ -25,8 +26,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -242,5 +245,31 @@ public final class ElectricTests {
                 });
             });
         });
+    }
+
+    /** What one item gives and the other gets is what the accumulator gains and loses. Through hoppers and pipes, only what is done comes out. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void accumulatorChargesAndEmpties(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        AccumulatorBlockEntity accumulator = accumulator(h, at, 50_000);
+        ItemStack drill = new ItemStack(ModItems.ELECTRIC_DRILL.get()), battery = new ItemStack(ModItems.BATTERY.get());
+        EnergyItem.charge(battery, 1000);
+        IItemHandler top = items(h, at, Direction.UP), side = items(h, at, Direction.NORTH), bottom = items(h, at, Direction.DOWN);
+        h.assertFalse(top.insertItem(0, drill, true).isEmpty(), "only batteries are emptied");
+        h.assertTrue(top.insertItem(0, battery, false).isEmpty() && side.insertItem(0, drill, false).isEmpty(), "both should fit");
+        h.assertTrue(bottom.extractItem(0, 1, true).isEmpty() && bottom.extractItem(1, 1, true).isEmpty(), "nothing is done yet");
+        h.runAfterDelay(40, () -> {
+            int charged = EnergyItem.energy(accumulator.getItem(AccumulatorBlockEntity.CHARGED));
+            h.assertTrue(charged >= 3900 && charged <= 4200, "should charge with 2000 W, has " + charged);
+            near(h, accumulator.energy.energy() + charged, 51_000, "all of it");
+            h.assertTrue(bottom.extractItem(1, 1, false).is(ModItems.BATTERY), "the battery is empty");
+            EnergyItem.full(accumulator.getItem(AccumulatorBlockEntity.CHARGED));
+            h.assertTrue(bottom.extractItem(0, 1, false).is(ModItems.ELECTRIC_DRILL), "the drill is full");
+            h.succeed();
+        });
+    }
+
+    private static IItemHandler items(GameTestHelper h, BlockPos pos, Direction side) {
+        return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), side);
     }
 }

@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:electric_drill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.electric_drill.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:electric_drill"
+    },
+    "title": {
+      "translate": "advancements.rttc.electric_drill.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

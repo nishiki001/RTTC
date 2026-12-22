@@ -24,10 +24,12 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only entry point. Never referenced from common code. */
@@ -44,6 +46,7 @@ public final class RTTCClient {
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
             e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
+            e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });
@@ -125,6 +128,8 @@ public final class RTTCClient {
             e.register(DrillRenderer.ROD);
             e.register(DrillRenderer.BIT);
         });
+        modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));
+        NeoForge.EVENT_BUS.addListener(WornGear::onInput);
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onJoin);
