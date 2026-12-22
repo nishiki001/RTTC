@@ -84,6 +84,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         windmill();
         saw();
         millstone();
+        ResourceLocation workbench = modLoc("block/automatic_workbench_side");
+        ModelFile workbenchModel = models().cube("automatic_workbench", mcLoc("block/oak_planks"), modLoc("block/automatic_workbench_top"), modLoc("block/automatic_workbench_front"), workbench, workbench, workbench)
+                .texture("particle", workbench);
+        horizontalBlock(ModBlocks.WORKBENCH.get(), state -> workbenchModel);
         bellows();
         agitatedVat();
         boiler(ModBlocks.BOILER.get(), "boiler", "boiler_top");

@@ -82,6 +82,14 @@ Any planks work. For iron or bronze parts, use those ingots instead of planks an
 | 1 Rice Ball | 1 Rice, in a furnace or smoker |
 | 1 Tin Ingot | 1 Raw Tin or Tin Ore, in a furnace or blast furnace |
 
+**Automatic Workbench**
+
+| | | |
+|---|---|---|
+| Iron Plate | Crafting Table | Iron Plate |
+| Redstone | Iron Gearbox | Redstone |
+| Iron Plate | Chest | Iron Plate |
+
 **Saw**
 
 | | | |

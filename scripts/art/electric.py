@@ -578,12 +578,12 @@ save(draw("""
 
 # the screen: steel plates with rivets, slots as in vanilla
 W, H = 176, 166
-light, dark, darker = shade(STEEL, 1), shade(STEEL, 0.4), shade(STEEL, 0.1)
+light, dark, darker, middle = shade(STEEL, 1), shade(STEEL, 0.4), shade(STEEL, 0.1), shade(STEEL, 0.55)
 plate = tinted(vanilla("iron_block"), STEEL, 0.82, 0.86)
 
 
 def slot(x, y, size=18):
-    d.rectangle((x, y, x + size - 1, y + size - 1), fill=shade(STEEL, 0.55))
+    d.rectangle((x, y, x + size - 1, y + size - 1), fill=middle)
     d.line((x, y, x + size - 2, y), fill=darker)
     d.line((x, y, x, y + size - 2), fill=darker)
     d.line((x + size - 1, y + 1, x + size - 1, y + size - 1), fill=light)
@@ -632,6 +632,28 @@ d.rectangle((74, 18, 101, 69), outline=dark)
 d.rectangle((82, 15, 93, 18), fill=shade(COPPER, 0.6))
 d.line((82, 15, 93, 15), fill=shade(COPPER, 0.95))
 plain.save(OUT / "gui/accumulator.png", optimize=True)
+
+# the workbench is made of planks
+steel = light, dark, darker, middle, plate
+planks = vanilla("oak_planks")
+light, dark, darker, middle = (222, 190, 130), (104, 80, 44), (52, 38, 20), (150, 120, 74)
+average = tuple(sum(p[c] for p in planks.getdata()) // 256 for c in range(3))
+plate = Image.blend(planks, Image.new("RGBA", (16, 16), (*average, 255)), 0.6)  # calm enough to read on
+gui = screen(H)
+for i in range(9):
+    slot(29 + i % 3 * 18, 16 + i // 3 * 18)
+slot(119, 30, 26)
+gui.save(OUT / "gui/automatic_workbench.png", optimize=True)
+light, dark, darker, middle, plate = steel
+(OUT / "gui/sprites/workbench").mkdir(parents=True, exist_ok=True)
+for name, back in (("clear", (150, 120, 74)), ("clear_highlighted", (196, 164, 108))):
+    im = Image.new("RGBA", (12, 12), (*back, 255))
+    ImageDraw.Draw(im).rectangle((0, 0, 11, 11), outline=(52, 38, 20))
+    for i in range(3, 9):
+        for x in (i, 11 - i):
+            im.putpixel((x, i), (150, 24, 16, 255))
+            im.putpixel((x, i + (1 if i < 8 else 0)), (150, 24, 16, 255))
+    im.save(OUT / f"gui/sprites/workbench/{name}.png", optimize=True)
 
 gui = screen(224)
 for i in range(25):

@@ -54,6 +54,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WATER_WHEEL.get());
         dropSelf(ModBlocks.WINDMILL.get());
         dropSelf(ModBlocks.SAW.get());
+        dropSelf(ModBlocks.WORKBENCH.get());
         dropSelf(ModBlocks.BELLOWS.get());
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.AGITATED_VAT.get());

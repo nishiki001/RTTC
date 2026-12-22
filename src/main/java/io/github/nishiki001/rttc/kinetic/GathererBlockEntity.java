@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** A machine that breaks blocks in the world and puts what they drop out at its {@link #outlet}. It waits, and needs no power, while that is full. */
+/** A machine that gets things, mostly by breaking blocks in the world, and puts them out at its {@link #outlet}. It waits, and needs no power, while that is full. */
 public abstract class GathererBlockEntity extends BlockEntity implements KineticMachine {
     private final int power;
     private final Output output = new Output(this);

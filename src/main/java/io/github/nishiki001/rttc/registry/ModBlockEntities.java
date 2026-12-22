@@ -51,6 +51,7 @@ import io.github.nishiki001.rttc.content.steel.CokeOvenBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlockEntity;
+import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
@@ -244,8 +245,12 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProjectorBlockEntity>> PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("force_field_projector",
             () -> BlockEntityType.Builder.of(ProjectorBlockEntity::new, ModBlocks.PROJECTOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WorkbenchBlockEntity>> WORKBENCH = ModRegistries.BLOCK_ENTITY_TYPES.register("automatic_workbench",
+            () -> BlockEntityType.Builder.of(WorkbenchBlockEntity::new, ModBlocks.WORKBENCH.get()).build(null));
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORKBENCH.get(), (workbench, side) -> workbench.grid);
         event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);

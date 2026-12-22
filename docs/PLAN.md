@@ -73,7 +73,8 @@ M7, electricity (talked over with Gemini, `consult-electric`):
 M8, what all that power is for:
 29. [x] **Teleporter**: pads in pairs, a big gulp of energy for each jump, more for a longer way.
 30. [x] **Force field**: keeps monsters and explosions out of a base while it has power.
-31. [ ] **Conveniences**: automatic workbench, gearbox, flywheel.
+31. [x] **Automatic workbench** on a shaft; its grid remembers the pattern.
+32. [ ] **Gears**: slower and stronger, or faster and weaker.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

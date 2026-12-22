@@ -54,6 +54,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                         "More Room", "Make a chest from metal plates"),
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
                 task("saw", "water_wheel", ModBlocks.SAW, placed(ModBlocks.SAW.get()), "Six Planks a Log", "Set up a saw and turn it with a shaft"),
+                task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),
                 task("agitated_vat", "millstone", ModBlocks.AGITATED_VAT, placed(ModBlocks.AGITATED_VAT.get()), "No Cows Needed", "Set up an agitated vat to make leather from rotten flesh"),

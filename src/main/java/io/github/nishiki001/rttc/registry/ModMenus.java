@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
+import io.github.nishiki001.rttc.content.workbench.WorkbenchMenu;
 import io.github.nishiki001.rttc.electric.ElectricMenu;
 import java.util.EnumMap;
 import java.util.Map;
@@ -38,6 +39,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<AccumulatorMenu>> ACCUMULATOR =
             ModRegistries.MENU_TYPES.register("accumulator", () -> new MenuType<>(AccumulatorMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<WorkbenchMenu>> WORKBENCH =
+            ModRegistries.MENU_TYPES.register("automatic_workbench", () -> new MenuType<>(WorkbenchMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ReactorMenu>> REACTOR =
             ModRegistries.MENU_TYPES.register("nuclear_reactor", () -> new MenuType<>(ReactorMenu::new, FeatureFlags.VANILLA_SET));

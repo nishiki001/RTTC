@@ -182,6 +182,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MILLSTONE));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WORKBENCH));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AGITATED_VAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACTUATOR));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CONVEYOR_BELT));

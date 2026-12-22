@@ -129,6 +129,24 @@ save("saw_top", [top])
 save("saw_blade", [blade(0)])
 save("saw_blade_turning", [blade(f) for f in range(4)], 1)
 
+# the crafting table on a shaft: iron corners, and a hole for what it made
+for side in ("front", "side", "top"):
+    im = vanilla("crafting_table_" + side).convert("RGBA")
+    for x in range(16):
+        for y in range(16):
+            edge = min(x, 15 - x), min(y, 15 - y)
+            if max(edge) < 5 and min(edge) < 2:
+                im.putpixel((x, y), (*shade(iron, 0.25 if max(edge) == 4 or min(edge) == 1 else 0.8 if edge == (0, 2) or edge == (2, 0) else 0.55), 255))
+    if side == "front":
+        for y in range(6, 13):
+            for x in range(4, 12):
+                rim = x in (4, 11) or y in (6, 12)
+                im.putpixel((x, y), (*(shade(iron, 0.7 if y == 6 or x == 4 else 0.3) if rim else shade(wood, 0.0)), 255))
+    if side == "side":
+        ring(im, iron, 4, 11, 0.3)
+        hub(im, iron, 0)
+    save("automatic_workbench_" + side, [im])
+
 stone = ramp(vanilla("stone"))
 hide = Image.open(art.open("assets/minecraft/textures/item/leather.png")).convert("RGBA")
 leather = sorted({p[:3] for _, p in hide.getcolors() if p[3]}, key=sum)

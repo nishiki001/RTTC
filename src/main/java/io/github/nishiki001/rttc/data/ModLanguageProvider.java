@@ -54,6 +54,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.water_wheel", "Water Wheel");
         add("block.rttc.windmill", "Windmill");
         add("block.rttc.saw", "Saw");
+        add("block.rttc.automatic_workbench", "Automatic Workbench");
+        add("gui.rttc.workbench.clear", "Take everything out and forget the pattern");
+        add("gui.rttc.workbench.no_recipe", "Lay out something to craft");
+        add("gui.rttc.workbench.missing", "Something is missing");
+        add("gui.rttc.workbench.blocked", "No room in front");
+        add("gui.rttc.workbench.no_power", "It needs a shaft with %s Nm");
+        add("gui.rttc.workbench.working", "Working");
+        add("jei.rttc.automatic_workbench", "Crafts again and again while a shaft turns it: 4 seconds each at 1 rad/s, with 200 Nm. It remembers the pattern, so hoppers and pipes put things where they belong. The result comes out of the front, tools stay inside. Click an empty slot with an empty hand to forget what belongs there.");
         add("block.rttc.bellows", "Bellows");
         add("block.rttc.millstone", "Millstone");
         add("item.rttc.siding", "Wooden Siding");

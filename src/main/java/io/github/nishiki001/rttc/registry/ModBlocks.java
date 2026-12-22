@@ -60,6 +60,7 @@ import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
+import io.github.nishiki001.rttc.content.workbench.WorkbenchBlock;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
@@ -226,6 +227,8 @@ public final class ModBlocks {
             () -> new TeleporterBlock(electricMachine().lightLevel(s -> s.getValue(TeleporterBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<ProjectorBlock> PROJECTOR = ModRegistries.BLOCKS.register("force_field_projector",
             () -> new ProjectorBlock(electricMachine().lightLevel(s -> s.getValue(ProjectorBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<WorkbenchBlock> WORKBENCH = ModRegistries.BLOCKS.register("automatic_workbench",
+            () -> new WorkbenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     /** Three of them mark what a quarry digs. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));

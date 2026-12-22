@@ -128,6 +128,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WORKBENCH)
+                .pattern("PTP").pattern("RGR").pattern("PCP")
+                .define('P', ModTags.IRON_PLATES).define('T', Items.CRAFTING_TABLE).define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('G', ModBlocks.GEARBOXES.get(KineticMaterial.IRON)).define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WINDMILL.get())
                 .pattern("WPW").pattern("PSP").pattern("WPW")
                 .define('W', ItemTags.WOOL).define('P', ModItems.SIDING.get()).define('S', woodenShaft)

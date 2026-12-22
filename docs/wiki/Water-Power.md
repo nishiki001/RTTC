@@ -30,6 +30,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
+| Automatic Workbench | Needs 200 Nm while it crafts, see [below](#automatic-workbench) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit together.
@@ -85,6 +86,18 @@ It gives twice the bone meal, dye, sugar and blaze powder you get by hand, and 3
 | Any log or stem | 1 Tanning Agent, for [leather](Leather.md) |
 
 It takes items and gives them out just like the saw.
+
+## Automatic Workbench
+
+A crafting table that a shaft turns: **one craft in 4 seconds** at 1 rad/s, with 200 Nm. It needs no power while it waits.
+
+1. Lay out a recipe in its grid, as on a crafting table. In JEI, the **+** does that for you.
+2. Turn it. The result comes out of the front, into a chest if there is one.
+3. The grid **remembers the pattern**. Hoppers and pipes can fill it from every side, and everything goes only where it belongs, spread evenly.
+
+- Empty buckets come out with the result. A tool that is used up slowly, like the hammer, stays in its place until it breaks.
+- Click an empty slot with an empty hand to forget what belongs there. The **red cross** takes everything out and forgets it all.
+- If there is no room in front, it waits.
 
 ## Automating the saw and millstone
 

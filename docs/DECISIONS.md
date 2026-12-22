@@ -406,3 +406,5 @@
   Minecarts don't go, they belong to trains.
 - 2026-12-23: Force field: a ball of 16 blocks that only stops monsters, their shots, and explosions from outside. Not other players: that is for claim mods. An explosion inside still breaks everything, or it would make the reactor harmless.
   Review of M7: a block's power limit now holds for all cables that touch it together; a quarry keeps its size when the landmarks are picked up.
+- 2026-12-23: Automatic workbench: one grid that remembers what lay where, instead of a separate blueprint and store (BuildCraft) or slots to lock (vanilla's crafter). It takes power only while it crafts, and tools stay in their slot.
+  No flywheel: machines need the same power all the time, so there is nothing for it to even out.
