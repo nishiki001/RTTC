@@ -411,3 +411,7 @@
 - 2026-12-23: World anchor: ender pearls instead of electricity, so that it also serves steam and trains; the pearls are what limits how many a server has.
 - 2026-12-23: Oil wells are finite and only on land. They don't burn: a lightning bolt would empty one before anybody sees it. The pump stays the one from the steam age, but has a hose now; it also takes lava. It finds the liquid once with a flood fill of at
   most 4096 blocks and then works through that list from the top.
+- 2026-12-23: Refinery: tar that has no room is burnt off instead of stopping it (a second output that blocks the first is the most common annoyance in tech mods). Diesel is worth 1 MJ a bucket, so one refinery feeds almost three generators.
+  Fluid hatches give fluids to whatever stands next to them (`FluidHatchBlockEntity.push`) and take buckets. Each fluid with a block and a bucket is one `Liquid`.
+- 2026-12-23: Diesel locomotive: 1.5 times the speed the rail allows, but never more than 0.95 blocks a tick, or it could jump over a station or signal. Only the first cart's speed counts. Asphalt uses vanilla's `speedFactor`.
+- 2026-12-23: A force field projector that is loaded but not ticking still protects: accepted.

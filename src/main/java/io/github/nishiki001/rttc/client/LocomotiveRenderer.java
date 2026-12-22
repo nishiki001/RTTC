@@ -14,17 +14,33 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ModelEvent;
 
 /** Stands on the rails like vanilla's carts, but knows its front from its back. */
 class LocomotiveRenderer<T extends Locomotive> extends EntityRenderer<T> {
-    static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(RTTC.id("block/locomotive"));
-    static final ModelResourceLocation BODY = ModelResourceLocation.standalone(RTTC.id("block/locomotive_body"));
-    static final ModelResourceLocation PAINTED = ModelResourceLocation.standalone(RTTC.id("block/locomotive_painted"));
+    /** The body has the colour somebody painted it in, or is as it was built. */
+    record Parts(ModelResourceLocation frame, ModelResourceLocation body, ModelResourceLocation painted) {
+        private static Parts of(String name) {
+            return new Parts(ModelResourceLocation.standalone(RTTC.id("block/" + name)), ModelResourceLocation.standalone(RTTC.id("block/" + name + "_body")),
+                    ModelResourceLocation.standalone(RTTC.id("block/" + name + "_painted")));
+        }
+
+        void register(ModelEvent.RegisterAdditional event) {
+            event.register(this.frame);
+            event.register(this.body);
+            event.register(this.painted);
+        }
+    }
+
+    static final Parts STEAM = Parts.of("locomotive"), DIESEL = Parts.of("diesel_locomotive");
     /** From the middle to where it touches the rails, like vanilla's. */
     private static final double AXLE = 0.3;
 
-    LocomotiveRenderer(EntityRendererProvider.Context context) {
+    private final Parts parts;
+
+    LocomotiveRenderer(EntityRendererProvider.Context context, Parts parts) {
         super(context);
+        this.parts = parts;
         this.shadowRadius = 0.7F;
     }
 
@@ -51,9 +67,9 @@ class LocomotiveRenderer<T extends Locomotive> extends EntityRenderer<T> {
             pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, locomotive.getDamage() - partialTick) / 10 * locomotive.getHurtDir()));
         }
         pose.translate(0, 0.5, 0);
-        MovingPartRenderer.draw(MODEL, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        MovingPartRenderer.draw(this.parts.frame, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         int color = locomotive.color();
-        MovingPartRenderer.draw(color == 0 ? BODY : PAINTED, color == 0 ? 0xFFFFFF : DyeColor.byId(color - 1).getTextureDiffuseColor(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        MovingPartRenderer.draw(color == 0 ? this.parts.body : this.parts.painted, color == 0 ? 0xFFFFFF : DyeColor.byId(color - 1).getTextureDiffuseColor(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
         renderMore(locomotive, partialTick, pose, buffers, light);
         pose.popPose();
     }

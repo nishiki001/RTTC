@@ -80,6 +80,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TREATED_PLANKS.get());
         dropSelf(ModBlocks.TREATED_STAIRS.get());
         add(ModBlocks.TREATED_SLAB.get(), this::createSlabItemTable);
+        add(ModBlocks.ASPHALT_SLAB.get(), this::createSlabItemTable);
+        dropSelf(ModBlocks.ASPHALT.get());
         dropSelf(ModBlocks.PUMP.get());
         ModBlocks.TANKS.values().forEach(b -> dropWith(b.get(), ModDataComponents.FLUID.get()));
         dropSelf(ModBlocks.COPPER_CABLE.get());

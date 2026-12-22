@@ -120,3 +120,23 @@ COLOURS |= {"s": shade(STEEL, 0.6)}
 drawn(TUNNEL_BORE).save(OUT / "item/tunnel_bore.png", optimize=True)
 drawn(TANK_CART).save(OUT / "item/tank_cart.png", optimize=True)
 drawn(LOCOMOTIVE).save(OUT / "item/locomotive.png", optimize=True)
+COLOURS |= {"y": (222, 164, 32), "Y": (248, 200, 64), "o": (176, 122, 20)}
+DIESEL_LOCOMOTIVE = """
+................
+................
+....x..x........
+....x..x........
+.xxxxxxxxx......
+.xYYYYYYYx..xxx.
+xsxyyyyyyx..xyx.
+xIsyyyyyyxxxxyx.
+xsxxxxxxxxxxxxx.
+xIsoooooooooyox.
+.xxxxxxxxxxxxxx.
+xiiiiiiiiiiiiiix
+.xIIx.xIIx.xIIx.
+.xiix.xiix.xiix.
+..xx...xx...xx..
+................
+""".split()
+drawn(DIESEL_LOCOMOTIVE).save(OUT / "item/diesel_locomotive.png", optimize=True)

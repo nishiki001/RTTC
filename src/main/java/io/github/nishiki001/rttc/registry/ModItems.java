@@ -131,8 +131,9 @@ public final class ModItems {
     /** The electric blocks without anything special about their items. */
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ModRegistries.ITEMS.registerSimpleItem("raw_uranium");
     public static final DeferredItem<Item> CRUSHED_URANIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_uranium");
@@ -148,6 +149,7 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
+    public static final DeferredItem<CartItem> DIESEL_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("diesel_locomotive", p -> new CartItem(ModEntities.DIESEL_LOCOMOTIVE, p));
 
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");

@@ -19,7 +19,7 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 - **[Belts, Fans and Lifts](Conveyor-Belts.md)**: move things and yourself
 - **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator, quarry and more
 - **[Nuclear Power](Nuclear.md)**: a reactor you lay out yourself, and the steam turbine
-- **[Oil](Oil.md)**: black fountains, and how to pump them dry
+- **[Oil](Oil.md)**: black fountains, how to pump them dry, and what to do with diesel and tar
 - **[Crucible](Crucible.md)**: bronze from copper and tin
 - **[Classic World](Classic-World.md)**: the old-style world type
 

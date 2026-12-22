@@ -35,6 +35,8 @@ import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lift.WinchBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
+import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlock;
+import io.github.nishiki001.rttc.content.oil.RefineryBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
@@ -222,6 +224,11 @@ public final class ModBlocks {
     public static final DeferredBlock<ReactorBlock> REACTOR = ModRegistries.BLOCKS.register("nuclear_reactor",
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
+    public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));
+    public static final DeferredBlock<DieselGeneratorBlock> DIESEL_GENERATOR = ModRegistries.BLOCKS.register("diesel_generator", () -> new DieselGeneratorBlock(electricMachine()));
+    /** One walks about 40 % faster on it. */
+    public static final DeferredBlock<Block> ASPHALT = ModRegistries.BLOCKS.register("asphalt", () -> new Block(asphalt()));
+    public static final DeferredBlock<SlabBlock> ASPHALT_SLAB = ModRegistries.BLOCKS.register("asphalt_slab", () -> new SlabBlock(asphalt()));
     public static final DeferredBlock<TeleporterBlock> TELEPORTER = ModRegistries.BLOCKS.register("teleporter",
             () -> new TeleporterBlock(electricMachine().lightLevel(s -> s.getValue(TeleporterBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<ProjectorBlock> PROJECTOR = ModRegistries.BLOCKS.register("force_field_projector",
@@ -283,6 +290,10 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties electricMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties asphalt() {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK).speedFactor(1.25F);
     }
 
     private static BlockBehaviour.Properties treatedWood() {

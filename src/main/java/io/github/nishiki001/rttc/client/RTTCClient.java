@@ -61,7 +61,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
-            e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
+            e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
+            e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.DIESEL));
             e.registerEntityRenderer(ModEntities.TUNNEL_BORE.get(), TunnelBoreRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HARVESTER.get(), HarvesterRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
@@ -73,6 +74,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), OilRenderers.Refinery::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.DIESEL_GENERATOR.get(), OilRenderers.Generator::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SORTING_PIPE.get(), ItemPipeRenderer::new);
@@ -94,6 +97,8 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class, e -> {
             e.registerFluidType(LiquidLook.tinted(0xFF6B4220), ModFluids.CREOSOTE.type);
             e.registerFluidType(new LiquidLook(RTTC.id("block/oil_still"), RTTC.id("block/oil_flow"), 0xFFFFFFFF, 0xFF101014), ModFluids.OIL.type);
+            e.registerFluidType(LiquidLook.tinted(0xFFD09A30), ModFluids.DIESEL.type);
+            e.registerFluidType(new LiquidLook(RTTC.id("block/tar_still"), RTTC.id("block/tar_flow"), 0xFFFFFFFF, 0xFF1A130C), ModFluids.TAR.type);
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
@@ -111,13 +116,13 @@ public final class RTTCClient {
             e.register(FanRenderer.BLADES);
             e.register(HarvesterRenderer.ARMS);
             e.register(TunnelBoreRenderer.HEAD);
-            e.register(LocomotiveRenderer.MODEL);
-            e.register(LocomotiveRenderer.BODY);
-            e.register(LocomotiveRenderer.PAINTED);
+            LocomotiveRenderer.STEAM.register(e);
+            LocomotiveRenderer.DIESEL.register(e);
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);
             e.register(PumpRenderer.HOSE);
+            e.register(OilRenderers.PISTON);
             e.register(StampMillRenderer.CAMS);
             e.register(BeamEngineRenderer.BEAM);
             e.register(BeamEngineRenderer.CRANK);

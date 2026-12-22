@@ -45,7 +45,7 @@ import org.jetbrains.annotations.Nullable;
  * A locomotive that goes on where the rails end: it digs a tunnel 3 wide and 3 high and lays rails in it. Rails, and blocks to bridge gaps
  * and to keep water and lava out, come from the carts of its train, and what it digs goes into them.
  */
-public class TunnelBore extends Locomotive {
+public class TunnelBore extends SteamLocomotive {
     private static final EntityDataAccessor<Boolean> DIGGING = SynchedEntityData.defineId(TunnelBore.class, EntityDataSerializers.BOOLEAN);
     private static final ItemStack TOOL = new ItemStack(Items.IRON_PICKAXE);
     private static final int SIZE = 3;
@@ -106,7 +106,7 @@ public class TunnelBore extends Locomotive {
         } else if (burn()) {
             this.problem = work(level, train, next, ahead, along);
         }
-        if (this.problem == null && isSteaming()) {
+        if (this.problem == null && isPulling()) {
             this.dugAt = level.getGameTime();
             this.entityData.set(DIGGING, true);
         }

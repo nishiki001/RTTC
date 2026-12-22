@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/asphalt_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/asphalt"
+    },
+    "type=top": {
+      "model": "rttc:block/asphalt_slab_top"
+    }
+  }
+}

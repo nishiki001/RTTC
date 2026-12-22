@@ -37,7 +37,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.STEEL_BLOCK.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.TELEPORTER.get(), ModBlocks.PROJECTOR.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.TELEPORTER.get(), ModBlocks.PROJECTOR.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(), ModBlocks.REFINERY.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.ASPHALT.get(), ModBlocks.ASPHALT_SLAB.get(),
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get());
         for (var item : ModItems.REINFORCED) {
@@ -52,6 +52,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.HARVESTER.get(), ModBlocks.TREE_SAW.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
+        tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         ModBlocks.TANKS.values().forEach(tank -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tank.get()));

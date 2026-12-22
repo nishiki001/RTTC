@@ -446,6 +446,18 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REACTOR)
                 .pattern("CDC").pattern("URU").pattern("CDC").define('C', ModItems.CIRCUIT).define('D', Tags.Items.GEMS_DIAMOND).define('U', ModTags.URANIUM_INGOTS).define('R', ModBlocks.REACTOR_CASING)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REFINERY)
+                .pattern("SCS").pattern("KMK").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER))
+                .define('M', ModItems.MACHINE_CASING).define('P', ModItems.COPPER_COIL).unlockedBy("has_oil", has(ModFluids.OIL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DIESEL_GENERATOR)
+                .pattern("PPP").pattern("CMC").pattern("SWS").define('P', Items.PISTON).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES)
+                .define('W', ModBlocks.WINDING).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT, 8)
+                .pattern("GGG").pattern("GTG").pattern("GGG").define('G', Items.GRAVEL).define('T', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT_SLAB, ModItems.ASPHALT);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DIESEL_LOCOMOTIVE)
+                .pattern("PPK").pattern("SMS").define('P', Items.PISTON).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER)).define('S', ModTags.STEEL_PLATES).define('M', Items.MINECART)
+                .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_TURBINE)
                 .pattern("SFS").pattern("CMC").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('F', ModBlocks.FAN).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);

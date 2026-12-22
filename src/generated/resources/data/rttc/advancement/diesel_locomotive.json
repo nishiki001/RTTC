@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:refinery",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:diesel_locomotive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.diesel_locomotive.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:diesel_locomotive"
+    },
+    "title": {
+      "translate": "advancements.rttc.diesel_locomotive.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

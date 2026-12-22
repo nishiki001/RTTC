@@ -52,9 +52,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.COKE.get());
         basicItem(ModFluids.CREOSOTE.bucket.get());
         basicItem(ModFluids.OIL.bucket.get());
+        basicItem(ModFluids.DIESEL.bucket.get());
+        basicItem(ModFluids.TAR.bucket.get());
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());
+        basicItem(ModItems.DIESEL_LOCOMOTIVE.get());
         basicItem(ModItems.TANK_CART.get());
         basicItem(ModItems.COPPER_CABLE.get());
         basicItem(ModItems.INSULATED_COPPER_CABLE.get());
@@ -79,7 +82,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "fluid_hatch",
                 "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "treated_planks",
-                "treated_stairs", "treated_slab", "whistle"}) {
+                "treated_stairs", "treated_slab", "asphalt", "asphalt_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
         withExistingParent("fluid_pipe", modLoc("block/fluid_pipe_item"));

@@ -29,6 +29,8 @@ import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
+import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlockEntity;
+import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
@@ -241,6 +243,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamTurbineBlockEntity>> STEAM_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_turbine",
             () -> BlockEntityType.Builder.of(SteamTurbineBlockEntity::new, ModBlocks.STEAM_TURBINE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryBlockEntity>> REFINERY = ModRegistries.BLOCK_ENTITY_TYPES.register("refinery",
+            () -> BlockEntityType.Builder.of(RefineryBlockEntity::new, ModBlocks.REFINERY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselGeneratorBlockEntity>> DIESEL_GENERATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("diesel_generator",
+            () -> BlockEntityType.Builder.of(DieselGeneratorBlockEntity::new, ModBlocks.DIESEL_GENERATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporterBlockEntity>> TELEPORTER = ModRegistries.BLOCK_ENTITY_TYPES.register("teleporter",
             () -> BlockEntityType.Builder.of(TeleporterBlockEntity::new, ModBlocks.TELEPORTER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -257,6 +263,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORLD_ANCHOR.get(), (anchor, side) -> anchor.pearls);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORKBENCH.get(), (workbench, side) -> workbench.grid);
         event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, REFINERY.get(), (refinery, side) -> refinery.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);
@@ -304,6 +311,7 @@ public final class ModBlockEntities {
             event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, locomotive.get(), (engine, side) -> engine.fuel);
             event.registerEntity(Capabilities.FluidHandler.ENTITY, locomotive.get(), (engine, side) -> engine.water);
         }
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);

@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:oil",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:refinery"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.refinery.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:refinery"
+    },
+    "title": {
+      "translate": "advancements.rttc.refinery.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

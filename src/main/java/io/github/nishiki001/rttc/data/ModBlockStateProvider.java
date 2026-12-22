@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
+import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
@@ -107,6 +108,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.STEEL_BLOCK.get());
         simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
+        simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
+        simpleBlock(ModFluids.DIESEL.block.get(), models().getBuilder("diesel").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModBlocks.ASPHALT.get());
+        slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR)) {
+            String name = machine.getId().getPath();
+            ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
+            horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
+        }
+        BlockModelBuilder piston = part("diesel_piston", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        box(piston, "#iron", 3, 9, 5, 13, 11, 11);
+        box(piston, "#dark", 3.5F, 8, 5.5F, 12.5F, 9, 10.5F);
+        box(piston, "#metal", 3, 5, 5, 13, 8, 11);
+        box(piston, "#iron", 7, 0, 7, 9, 5, 9);
         box(part("pump_hose", "pump_hose"), "#metal", 6, 0, 6, 10, 16, 10);
         simpleBlock(ModBlocks.TREATED_PLANKS.get());
         stairsBlock(ModBlocks.TREATED_STAIRS.get(), modLoc("block/treated_planks"));
@@ -114,6 +129,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.ITEM_PIPES.forEach((material, pipe) -> pipe(pipe.get(), material.id));
         actuator();
         locomotive();
+        dieselLocomotive();
         tunnelBoreHead();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
@@ -635,9 +651,41 @@ public class ModBlockStateProvider extends BlockStateProvider {
         locomotiveBody(part("locomotive_body", "bronze_casing"));
         BlockModelBuilder painted = part("locomotive_painted", "bronze_casing").texture("metal", mcLoc("block/iron_block"));
         locomotiveBody(painted);
+        tint(painted);
+    }
+
+    private static void tint(BlockModelBuilder painted) {
         for (int i = 0; i < painted.getElementCount(); i++) {
             painted.element(i).faces((side, face) -> face.tintindex(0));
         }
+    }
+
+    /** A long hood with the engine under it, and a place to stand behind. */
+    private void dieselLocomotive() {
+        BlockModelBuilder model = part("diesel_locomotive", "machine_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("grille", modLoc("block/diesel_grille"));
+        largeBox(model, "#dark", 2, 3, -3, 14, 5, 18);
+        for (int z : new int[] {-1, 5, 12}) {
+            largeBox(model, "#iron", 1, 0, z, 3, 4, z + 4);
+            largeBox(model, "#iron", 13, 0, z, 15, 4, z + 4);
+        }
+        largeBox(model, "#iron", 2, 2, -4, 14, 4, -3);
+        largeBox(model, "#grille", 4, 6, -2.1F, 12, 13, -2);
+        largeBox(model, "#dark", 5, 14, 1, 7, 18, 3);
+        largeBox(model, "#dark", 9, 14, 1, 11, 18, 3);
+        box(model, "#dark", 4, 5, 15, 12, 9, 16);
+        dieselLocomotiveBody(part("diesel_locomotive_body", "diesel_paint"));
+        BlockModelBuilder painted = part("diesel_locomotive_painted", "machine_casing").texture("metal", mcLoc("block/iron_block"));
+        dieselLocomotiveBody(painted);
+        tint(painted);
+    }
+
+    private static void dieselLocomotiveBody(BlockModelBuilder model) {
+        largeBox(model, "#metal", 3, 5, -2, 13, 14, 8);
+        largeBox(model, "#metal", 2, 5, 8, 14, 12, 9);
+        box(model, "#metal", 2, 5, 9, 3, 10, 16);
+        box(model, "#metal", 13, 5, 9, 14, 10, 16);
+        largeBox(model, "#metal", 2, 5, 16, 14, 10, 17);
     }
 
     /** 3 blocks wide: a cross and a ring, with teeth. It turns around z. */

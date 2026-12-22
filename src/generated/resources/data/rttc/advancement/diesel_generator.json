@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:refinery",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:diesel_generator"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.diesel_generator.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:diesel_generator"
+    },
+    "title": {
+      "translate": "advancements.rttc.diesel_generator.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

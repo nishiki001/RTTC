@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_tank"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:copper_coil"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "KMK",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:refinery"
+  }
+}

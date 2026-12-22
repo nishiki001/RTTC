@@ -15,7 +15,7 @@ final class TunnelBoreRenderer extends LocomotiveRenderer<TunnelBore> {
     private static final float DEGREES_PER_TICK = 9;
 
     TunnelBoreRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, STEAM);
     }
 
     @Override

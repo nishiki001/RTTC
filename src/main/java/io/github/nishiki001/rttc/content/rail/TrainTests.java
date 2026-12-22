@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,11 +94,11 @@ public final class TrainTests {
         return cart;
     }
 
-    private static Locomotive locomotive(GameTestHelper h, double x, int z) {
+    private static SteamLocomotive locomotive(GameTestHelper h, double x, int z) {
         return fuelled(cart(h, ModEntities.LOCOMOTIVE.get(), x, z));
     }
 
-    private static <T extends Locomotive> T fuelled(T locomotive) {
+    private static <T extends SteamLocomotive> T fuelled(T locomotive) {
         locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
         locomotive.water.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
         return locomotive;
@@ -124,9 +125,51 @@ public final class TrainTests {
         rounds(h, true);
     }
 
+    /** Half as fast again, with no water, also through the corners. */
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void dieselIsFaster(GameTestHelper h) {
+        loop(h, false);
+        rounds(h, diesel(h, 5, 0), 95, 160);
+    }
+
+    /** Never more than a block in a tick, even on steel rails, or it would miss the station. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void dieselStopsInStations(GameTestHelper h) {
+        loop(h, true);
+        special(h, ModBlocks.STATION_RAIL.get(), 3, 6, RailShape.EAST_WEST);
+        DieselLocomotive locomotive = diesel(h, 5, 0);
+        locomotive.start(EAST);
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(locomotive.blockPosition().equals(h.absolutePos(new BlockPos(3, Y, 6))), "should wait in the station, is at " + locomotive.position().subtract(h.absoluteVec(Vec3.ZERO)));
+            h.succeed();
+        });
+    }
+
+    /** Without diesel it stays where it is, and takes nothing else. */
+    @GameTest(template = EMPTY)
+    public static void dieselNeedsDiesel(GameTestHelper h) {
+        line(h);
+        DieselLocomotive locomotive = cart(h, ModEntities.DIESEL_LOCOMOTIVE.get(), 3, 3);
+        h.assertTrue(locomotive.diesel.fill(new FluidStack(ModFluids.OIL.source, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "shouldn't take oil");
+        locomotive.start(EAST);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(Math.abs(x(h, locomotive) - 3) < 0.1, "should stay, is at " + x(h, locomotive));
+            h.succeed();
+        });
+    }
+
+    private static DieselLocomotive diesel(GameTestHelper h, double x, int z) {
+        DieselLocomotive locomotive = cart(h, ModEntities.DIESEL_LOCOMOTIVE.get(), x, z);
+        locomotive.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        return locomotive;
+    }
+
     private static void rounds(GameTestHelper h, boolean steel) {
         loop(h, steel);
-        Locomotive locomotive = locomotive(h, 5, 0);
+        rounds(h, locomotive(h, 5, 0), steel ? 90 : 60, steel ? 240 : 100);
+    }
+
+    private static void rounds(GameTestHelper h, Locomotive locomotive, int least, int most) {
         List<AbstractMinecart> carts = new ArrayList<>(List.of(locomotive));
         for (double x : new double[] {3.4, 1.8, 0.9}) {
             carts.add(x == 1.8 ? cart(h, EntityType.MINECART, x, 0) : cart(h, EntityType.CHEST_MINECART, x, 0));
@@ -149,7 +192,7 @@ public final class TrainTests {
             }
         });
         h.runAfterDelay(240, () -> {
-            h.assertTrue(driven[0] > (steel ? 90 : 60) && (steel || driven[0] < 100), "should have driven several rounds, but only " + driven[0]);
+            h.assertTrue(driven[0] > least && driven[0] < most, "should have driven several rounds, but drove " + driven[0]);
             h.succeed();
         });
     }
@@ -160,7 +203,7 @@ public final class TrainTests {
         line(h);
         BlockPos signal = new BlockPos(5, Y, 3);
         h.setBlock(signal, Blocks.POWERED_RAIL.defaultBlockState().setValue(PoweredRailBlock.SHAPE, RailShape.EAST_WEST));
-        Locomotive locomotive = locomotive(h, 2, 3);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
         AbstractMinecart cart = cart(h, EntityType.CHEST_MINECART, 0.7, 3);
         couple(h, cart);
         locomotive.start(EAST);
@@ -184,7 +227,7 @@ public final class TrainTests {
         line(h);
         h.setBlock(new BlockPos(7, Y, 3), Blocks.AIR);
         special(h, ModBlocks.STATION_RAIL.get(), 6, 3, RailShape.EAST_WEST);
-        Locomotive locomotive = locomotive(h, 3, 3);
+        SteamLocomotive locomotive = locomotive(h, 3, 3);
         MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 1.4, 3);
         couple(h, chest);
         locomotive.start(EAST);
@@ -220,7 +263,7 @@ public final class TrainTests {
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void locomotivesPullTogether(GameTestHelper h) {
         line(h);
-        Locomotive first = locomotive(h, 2.6, 3), second = locomotive(h, 1, 3);
+        SteamLocomotive first = locomotive(h, 2.6, 3), second = locomotive(h, 1, 3);
         couple(h, second);
         second.start(WEST);
         second.stop();
@@ -237,7 +280,7 @@ public final class TrainTests {
     public static void redstoneSendsTrainOff(GameTestHelper h) {
         line(h);
         special(h, ModBlocks.STATION_RAIL.get(), 4, 3, RailShape.EAST_WEST);
-        Locomotive locomotive = locomotive(h, 2, 3);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
         locomotive.start(EAST);
         h.runAfterDelay(40, () -> {
             h.assertTrue(locomotive.blockPosition().equals(h.absolutePos(new BlockPos(4, Y, 3))), "should wait, is at " + x(h, locomotive));
@@ -290,7 +333,7 @@ public final class TrainTests {
         special(h, ModBlocks.ROUTING_RAIL.get(), 3, 3, RailShape.EAST_WEST);
         special(h, ModBlocks.ROUTING_RAIL.get(), 4, 3, RailShape.EAST_WEST);
         h.getLevel().setBlock(h.absolutePos(color), h.getBlockState(color).setValue(RoutingRailBlock.COLOR, DyeColor.RED.getId() + 1), Block.UPDATE_CLIENTS);
-        Locomotive locomotive = locomotive(h, 2, 3);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
         MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 0.6, 3);
         couple(h, chest);
         locomotive.setColor(DyeColor.RED.getId() + 1);
@@ -379,7 +422,7 @@ public final class TrainTests {
     public static void goesBothWays(GameTestHelper h) {
         line(h);
         AbstractMinecart west = cart(h, EntityType.CHEST_MINECART, 1.7, 3), east = cart(h, EntityType.CHEST_MINECART, 4.9, 3);
-        Locomotive locomotive = locomotive(h, 3.3, 3);
+        SteamLocomotive locomotive = locomotive(h, 3.3, 3);
         couple(h, west);
         couple(h, east);
         locomotive.start(EAST);
@@ -398,7 +441,7 @@ public final class TrainTests {
     @GameTest(template = EMPTY)
     public static void needsCoalAndWater(GameTestHelper h) {
         line(h);
-        Locomotive locomotive = cart(h, ModEntities.LOCOMOTIVE.get(), 2, 3);
+        SteamLocomotive locomotive = cart(h, ModEntities.LOCOMOTIVE.get(), 2, 3);
         locomotive.start(EAST);
         h.runAfterDelay(20, () -> {
             h.assertTrue(Math.abs(x(h, locomotive) - 2) < 0.01, "should stand still");
@@ -441,7 +484,7 @@ public final class TrainTests {
     @GameTest(template = EMPTY)
     public static void waitsForMissingCart(GameTestHelper h) {
         line(h);
-        Locomotive locomotive = locomotive(h, 4, 3);
+        SteamLocomotive locomotive = locomotive(h, 4, 3);
         AbstractMinecart cart = cart(h, EntityType.MINECART, 2.7, 3);
         couple(h, cart);
         h.runAfterDelay(3, () -> {
@@ -465,7 +508,7 @@ public final class TrainTests {
     @GameTest(template = EMPTY, batch = "locomotive_chunks")
     public static void keepsChunksLoadedWhileItDrives(GameTestHelper h) {
         line(h);
-        Locomotive locomotive = locomotive(h, 2, 3);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
         h.runAfterDelay(2, () -> {
             h.assertFalse(keepsLoaded(h), "not while it stands");
             locomotive.start(EAST);
@@ -474,9 +517,9 @@ public final class TrainTests {
                 ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
                 Entity there = locomotive.changeDimension(new DimensionTransition(nether, new Vec3(0.5, 100, 0.5), Vec3.ZERO, 0, 0, DimensionTransition.DO_NOTHING));
                 h.assertFalse(keepsLoaded(h), "not when it is in another dimension");
-                h.assertTrue(there instanceof Locomotive l && l.fuel.count() > 0, "should take its coal along");
+                h.assertTrue(there instanceof SteamLocomotive l && l.fuel.count() > 0, "should take its coal along");
                 there.discard();
-                Locomotive another = locomotive(h, 2, 3);
+                SteamLocomotive another = locomotive(h, 2, 3);
                 another.start(EAST);
                 h.runAfterDelay(3, () -> {
                     h.assertTrue(keepsLoaded(h), "the other one drives");

@@ -603,3 +603,30 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Fan | Steel Plate |
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Copper Winding | Steel Plate |
+
+## Oil
+
+**Refinery**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Copper Tank | Machine Casing | Copper Tank |
+| Steel Plate | Copper Coil | Steel Plate |
+
+**Diesel Generator**
+
+| | | |
+|---|---|---|
+| Piston | Piston | Piston |
+| Circuit | Machine Casing | Circuit |
+| Steel Plate | Copper Winding | Steel Plate |
+
+**Diesel Locomotive**
+
+| | | |
+|---|---|---|
+| Piston | Piston | Copper Tank |
+| Steel Plate | Minecart | Steel Plate |
+
+**8 Asphalt**: a Tar Bucket with 8 Gravel around it. You get the bucket back. 3 Asphalt make 6 slabs.

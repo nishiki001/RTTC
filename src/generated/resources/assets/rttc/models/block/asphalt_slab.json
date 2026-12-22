@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "rttc:block/asphalt",
+    "side": "rttc:block/asphalt",
+    "top": "rttc:block/asphalt"
+  }
+}

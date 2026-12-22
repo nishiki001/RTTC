@@ -7,9 +7,13 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, shade
+from ramps import BRONZE, STEEL, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
+TAR = [(12, 8, 6), (24, 17, 12), (38, 28, 20), (62, 48, 34)]
+DIESEL = [(110, 70, 12), (164, 112, 24), (212, 158, 48), (240, 200, 96)]
+ASPHALT = [(22, 22, 25), (38, 38, 42), (54, 54, 59), (74, 74, 80)]
+YELLOW = [(120, 78, 12), (176, 122, 20), (222, 164, 32), (248, 200, 64)]
 OIL = [(6, 6, 8), (14, 14, 18), (24, 24, 30), (44, 44, 54)]
 art, game = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 
@@ -18,14 +22,15 @@ def vanilla(name, source=art):
     return Image.open(io.BytesIO(source.read(f"assets/minecraft/textures/{name}.png"))).convert("RGBA")
 
 
-for flow in ("still", "flow"):
-    water = vanilla(f"block/water_{flow}", game)
-    levels = [sum(p[:3]) for p in water.get_flattened_data()]
-    low, high = min(levels), max(levels)
-    oil = Image.new("RGBA", water.size)
-    oil.putdata([(*shade(OIL, (v - low) / max(1, high - low)), 255) for v in levels])
-    oil.save(OUT / f"block/oil_{flow}.png", optimize=True)
-    (OUT / f"block/oil_{flow}.png.mcmeta").write_bytes(game.read(f"assets/minecraft/textures/block/water_{flow}.png.mcmeta"))
+def liquid(name, colours):
+    for flow in ("still", "flow"):
+        water = vanilla(f"block/water_{flow}", game)
+        levels = [sum(p[:3]) for p in water.get_flattened_data()]
+        low, high = min(levels), max(levels)
+        im = Image.new("RGBA", water.size)
+        im.putdata([(*shade(colours, (v - low) / max(1, high - low)), 255) for v in levels])
+        im.save(OUT / f"block/{name}_{flow}.png", optimize=True)
+        (OUT / f"block/{name}_{flow}.png.mcmeta").write_bytes(game.read(f"assets/minecraft/textures/block/water_{flow}.png.mcmeta"))
 
 
 def bucket(name, colours):
@@ -38,7 +43,26 @@ def bucket(name, colours):
     im.save(OUT / f"item/{name}_bucket.png", optimize=True)
 
 
-bucket("oil", OIL)
+for name, colours in (("oil", OIL), ("tar", TAR)):
+    liquid(name, colours)
+    bucket(name, colours)
+bucket("diesel", DIESEL)
+
+gravel = vanilla("block/gravel")
+asphalt = Image.new("RGBA", (16, 16))
+asphalt.putdata([(*shade(ASPHALT, sum(p[:3]) / 3 / 190), 255) for p in gravel.get_flattened_data()])
+asphalt.save(OUT / "block/asphalt.png", optimize=True)
+
+grille = Image.new("RGBA", (16, 16))
+grille.putdata([(*shade(STEEL, 0.1 if y % 2 else 0.75), 255) for y in range(16) for x in range(16)])
+grille.save(OUT / "block/diesel_grille.png", optimize=True)
+paint = Image.new("RGBA", (16, 16))
+iron = vanilla("block/iron_block")
+for y in range(16):
+    for x in range(16):
+        level = sum(iron.getpixel((x, y))[:3]) / 765
+        paint.putpixel((x, y), (*shade(YELLOW if y not in (5, 6) else OIL, level if y not in (5, 6) else 0.6), 255))
+paint.save(OUT / "block/diesel_paint.png", optimize=True)
 
 hose = Image.new("RGBA", (16, 16))
 for y in range(16):
