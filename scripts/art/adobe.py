@@ -80,6 +80,8 @@ for name, im in {
     "block/fire_bricks": fire_bricks,
     "block/coke_oven_front": front(fire_bricks, False, 5, 8),
     "block/coke_oven_front_on": front(fire_bricks, True, 5, 8),
+    "block/blast_furnace_front": front(fire_bricks, False, 3, 8),
+    "block/blast_furnace_front_on": front(fire_bricks, True, 3, 8),
     "item/adobe": recolour("adobe", DAMP, DAMP_STRAW, 72, 215),
     "item/adobe_brick": recolour("adobe_brick", FIRED, STRAW, 42, 245),
 }.items():

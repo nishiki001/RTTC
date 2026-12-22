@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "F": {
+    "M": {
       "item": "minecraft:flint"
     },
     "S": {
@@ -10,7 +10,7 @@
     }
   },
   "pattern": [
-    "FF",
+    "MM",
     " S",
     " S"
   ],

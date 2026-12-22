@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.hearth;
 
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
-import io.github.nishiki001.rttc.registry.ModTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,7 +14,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Slots: inputs, charcoal, output, then the player's inventory. Button {@link #IGNITE} is the flame icon. */
+/** Slots: inputs, fuel, output, then the player's inventory. Button {@link #IGNITE} is the flame icon. */
 public abstract class HearthMenu extends AbstractContainerMenu {
     public static final int IGNITE = 0;
     protected final Container hearth;
@@ -46,6 +45,10 @@ public abstract class HearthMenu extends AbstractContainerMenu {
 
     /** The same rule as {@link HearthBlockEntity#acceptsInput}, but on both sides. */
     protected abstract boolean acceptsInput(int slot, ItemStack stack);
+
+    public HearthFuel fuelKind() {
+        return HearthFuel.CHARCOAL;
+    }
 
     public int fuel() {
         return this.data.get(HearthBlockEntity.DATA_FUEL);
@@ -141,7 +144,7 @@ public abstract class HearthMenu extends AbstractContainerMenu {
         @Override
         public boolean mayPlace(ItemStack stack) {
             int slot = getContainerSlot();
-            return slot < HearthMenu.this.inputs ? acceptsInput(slot, stack) : slot == HearthMenu.this.inputs && stack.is(ModTags.HEARTH_FUEL);
+            return slot < HearthMenu.this.inputs ? acceptsInput(slot, stack) : slot == HearthMenu.this.inputs && stack.is(fuelKind().tag);
         }
     }
 }

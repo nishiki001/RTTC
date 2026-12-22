@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.fluid.TankItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -71,6 +72,20 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
     public static final DeferredItem<BlockItem> FIRE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FIRE_BRICKS);
     public static final DeferredItem<BlockItem> COKE_OVEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COKE_OVEN);
+    public static final DeferredItem<BlockItem> BLAST_FURNACE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLAST_FURNACE);
+    public static final DeferredItem<Item> STEEL_INGOT = ModRegistries.ITEMS.registerSimpleItem("steel_ingot");
+    public static final DeferredItem<Item> STEEL_PLATE = ModRegistries.ITEMS.registerSimpleItem("steel_plate");
+    public static final DeferredItem<BlockItem> STEEL_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BLOCK);
+    public static final DeferredItem<PickaxeItem> STEEL_PICKAXE = ModRegistries.ITEMS.register("steel_pickaxe",
+            () -> new PickaxeItem(SteelTier.STEEL, new Item.Properties().attributes(PickaxeItem.createAttributes(SteelTier.STEEL, 1.0F, -2.8F))));
+    public static final DeferredItem<AxeItem> STEEL_AXE = ModRegistries.ITEMS.register("steel_axe",
+            () -> new AxeItem(SteelTier.STEEL, new Item.Properties().attributes(AxeItem.createAttributes(SteelTier.STEEL, 5.5F, -3.05F))));
+    public static final DeferredItem<ShovelItem> STEEL_SHOVEL = ModRegistries.ITEMS.register("steel_shovel",
+            () -> new ShovelItem(SteelTier.STEEL, new Item.Properties().attributes(ShovelItem.createAttributes(SteelTier.STEEL, 1.5F, -3.0F))));
+    public static final DeferredItem<HoeItem> STEEL_HOE = ModRegistries.ITEMS.register("steel_hoe",
+            () -> new HoeItem(SteelTier.STEEL, new Item.Properties().attributes(HoeItem.createAttributes(SteelTier.STEEL, -2.5F, -0.5F))));
+    public static final DeferredItem<SwordItem> STEEL_SWORD = ModRegistries.ITEMS.register("steel_sword",
+            () -> new SwordItem(SteelTier.STEEL, new Item.Properties().attributes(SwordItem.createAttributes(SteelTier.STEEL, 3, -2.4F))));
     /** Burns twice as long as coal, see ModDataMapProvider, and makes steel. */
     public static final DeferredItem<Item> COKE = ModRegistries.ITEMS.registerSimpleItem("coke");
     public static final DeferredItem<BucketItem> CREOSOTE_BUCKET = ModRegistries.ITEMS.register("creosote_bucket",

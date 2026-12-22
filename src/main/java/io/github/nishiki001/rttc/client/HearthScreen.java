@@ -60,12 +60,12 @@ public abstract class HearthScreen<M extends HearthMenu> extends AbstractContain
                 case NONE -> Component.translatable("gui.rttc.hearth.ignite");
                 case ALREADY_LIT -> Component.translatable("gui.rttc.hearth.already_lit");
                 case NO_INPUT -> this.noInput;
-                case NO_FUEL -> Component.translatable("gui.rttc.hearth.no_fuel");
+                case NO_FUEL -> Component.translatable("gui.rttc.hearth.no_fuel", fuelName());
                 case OUTPUT_FULL -> Component.translatable("gui.rttc.hearth.output_full");
             }, mouseX, mouseY);
         } else if (isHovering(FUEL_X, FUEL_Y, FUEL_W, FUEL_H, mouseX, mouseY)) {
-            int charcoal = Mth.positiveCeilDiv(this.menu.fuel(), HearthBlockEntity.TICKS_PER_CHARCOAL);
-            g.renderTooltip(this.font, Component.translatable("gui.rttc.hearth.fuel", charcoal, HearthBlockEntity.MAX_CHARCOAL), mouseX, mouseY);
+            int pieces = Mth.positiveCeilDiv(this.menu.fuel(), HearthBlockEntity.TICKS_PER_FUEL);
+            g.renderTooltip(this.font, Component.translatable("gui.rttc.hearth.fuel", fuelName(), pieces, HearthBlockEntity.MAX_FUEL_ITEMS), mouseX, mouseY);
         } else if (this.steam && isHovering(MIX_X, MIX_Y, MIX_W, MIX_H, mouseX, mouseY)) {
             g.renderTooltip(this.font, Component.translatable(!this.menu.steam() ? "gui.rttc.hearth.no_steam"
                     : this.menu.lit() ? "gui.rttc.hearth.steam" : "gui.rttc.hearth.steam_ready"), mouseX, mouseY);
@@ -84,6 +84,10 @@ public abstract class HearthScreen<M extends HearthMenu> extends AbstractContain
         }
         ResourceLocation flame = this.menu.lit() ? FLAME_LIT : this.menu.problem() == HearthBlockEntity.Problem.NONE ? FLAME_READY : FLAME_COLD;
         g.blitSprite(flame, x + FLAME_X, y + FLAME_Y, FLAME_SIZE, FLAME_SIZE);
+    }
+
+    private Component fuelName() {
+        return this.menu.fuelKind().item().getDescription();
     }
 
     /** The lowest {@code filled} pixels of an upright bar. */

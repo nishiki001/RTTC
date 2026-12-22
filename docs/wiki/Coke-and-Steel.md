@@ -31,3 +31,26 @@ Oven block, `.` stays empty.
 ## Creosote
 
 Dark oil. 1 bucket and 8 planks make 8 **Treated Planks**, which never burn. There are stairs and slabs of them too. A bucket of creosote also burns as long as 3 coal in a furnace.
+
+## Blast Furnace
+
+Turns **iron ingots and coke into steel**, 1 steel from 1 iron and 1 coke.
+
+You need **31 Fire Bricks blocks, 1 Fluid Hatch and 1 Blast Furnace block** ([recipes](Recipes.md#coke-and-steel)), which takes a bloomery. `F` is Fire Bricks, `H` the
+Fluid Hatch, `B` the Blast Furnace block, `.` stays empty.
+
+| Layer 1 (ground) | Layers 2 and 3 | Layers 4 and 5 (top) |
+|---|---|---|
+| `F H F` | `F F F` | `. F .` |
+| `F F F` | `F . F` | `F . F` |
+| `F B F` | `F F F` | `. F .` |
+
+- It works like a [bloomery](Bloomery.md), but burns coke instead of charcoal: put in iron and coke and click the flame icon.
+- An ingot takes **60 seconds**, or **20 with steam**. Steam comes in at the back: put a boiler against the hatch, or lead a [fluid pipe](Pipes.md#fluid-pipes) to it. It uses as
+  much steam as one engine.
+
+## Steel
+
+- **Tools** last three times as long as iron ones (750 uses) and dig faster, but can't dig obsidian. They use the usual shapes.
+- **Shafts, gearboxes and clutches** take 20000 Nm, more than twice as much as bronze.
+- **Plates** come from the hammer or the [trip hammer](Steam.md#trip-hammer), like all others. 9 ingots make a block, which also works under a beacon.

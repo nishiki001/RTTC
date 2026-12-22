@@ -33,6 +33,7 @@ public final class RTTCClient {
             e.register(ModMenus.CRUCIBLE.get(), CrucibleScreen::new);
             e.register(ModMenus.STEAM_BLOOMERY.get(), BloomeryScreen::steam);
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
+            e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
         });

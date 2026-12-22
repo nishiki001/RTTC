@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
@@ -39,7 +40,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new MultiblockCategory(gui), new BloomeryCategory(gui), new AlloyingCategory(gui), new TanningCategory(gui),
+        registration.addRecipeCategories(new MultiblockCategory(gui), new SmeltingCategory(gui, SmeltingCategory.BLOOMERY, ModBlocks.BLOOMERY.get()),
+                new SmeltingCategory(gui, SmeltingCategory.BLAST_FURNACE, ModBlocks.BLAST_FURNACE.get()), new AlloyingCategory(gui), new TanningCategory(gui),
                 new CokingCategory(gui));
         MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
@@ -47,7 +49,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(MultiblockCategory.TYPE, MultiblockCategory.pages());
-        registration.addRecipes(BloomeryCategory.TYPE, List.of(BloomeryCategory.Smelting.INSTANCE));
+        registration.addRecipes(SmeltingCategory.BLOOMERY, List.of(SmeltingCategory.iron()));
+        registration.addRecipes(SmeltingCategory.BLAST_FURNACE, List.of(SmeltingCategory.steel()));
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addRecipes(CokingCategory.type(), CokingCategory.recipes());
@@ -63,7 +66,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalysts(BloomeryCategory.TYPE, ModBlocks.BLOOMERY.get(), ModBlocks.STEAM_BLOOMERY.get());
+        registration.addRecipeCatalysts(SmeltingCategory.BLAST_FURNACE, ModBlocks.BLAST_FURNACE.get());
+        registration.addRecipeCatalysts(SmeltingCategory.BLOOMERY, ModBlocks.BLOOMERY.get(), ModBlocks.STEAM_BLOOMERY.get());
         registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_CRUCIBLE.get());
         registration.addRecipeCatalysts(CokingCategory.type(), ModBlocks.COKE_OVEN.get());
         registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
@@ -73,7 +77,9 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(BloomeryScreen.class, BloomeryScreen.ARROW_X, BloomeryScreen.ARROW_Y,
-                BloomeryScreen.ARROW_W, BloomeryScreen.ARROW_H, BloomeryCategory.TYPE);
+                BloomeryScreen.ARROW_W, BloomeryScreen.ARROW_H, SmeltingCategory.BLOOMERY);
+        registration.addRecipeClickArea(BlastFurnaceScreen.class, BlastFurnaceScreen.ARROW_X, BlastFurnaceScreen.ARROW_Y,
+                BlastFurnaceScreen.ARROW_W, BlastFurnaceScreen.ARROW_H, SmeltingCategory.BLAST_FURNACE);
         registration.addRecipeClickArea(CrucibleScreen.class, CrucibleScreen.ARROW_X, CrucibleScreen.ARROW_Y,
                 CrucibleScreen.ARROW_W, CrucibleScreen.ARROW_H, AlloyingCategory.type());
     }

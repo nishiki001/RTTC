@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
+import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlock;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
@@ -130,6 +131,10 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ)));
     public static final DeferredBlock<CokeOvenBlock> COKE_OVEN = ModRegistries.BLOCKS.register("coke_oven",
             () -> new CokeOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(CokeOvenBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<BlastFurnaceBlock> BLAST_FURNACE = ModRegistries.BLOCKS.register("blast_furnace",
+            () -> new BlastFurnaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(BlastFurnaceBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<Block> STEEL_BLOCK = ModRegistries.BLOCKS.register("steel_block",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)));
     public static final DeferredBlock<LiquidBlock> CREOSOTE = ModRegistries.BLOCKS.register("creosote",
             () -> new LiquidBlock(ModFluids.CREOSOTE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_BROWN)));
     /** Wood soaked in creosote doesn't burn. */

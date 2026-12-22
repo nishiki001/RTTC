@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The screens of the bloomery and crucible and their steam versions: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
+"""The screens of the bloomery and crucible, their steam versions and the blast furnace: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
 
 A panel of the adobe block's own bricks, softened so that slots and text stay readable. On it an adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
 match HearthMenu, HearthScreen and CrucibleScreen. Deterministic. Run adobe.py and steam.py first. Usage: scripts/art/hearth_gui.py
@@ -223,6 +223,7 @@ save("crucible", background(random.Random(1), [(62, 31), (62, 49)], heat=True))
 BRONZE = BLOCK.with_name("bronze_casing.png")
 save("steam_bloomery", background(random.Random(1), [(62, 40)], block=BRONZE, strength=0.4))
 save("steam_crucible", background(random.Random(1), [(62, 31), (62, 49)], heat=True, block=BRONZE, strength=0.4))
+save("blast_furnace", background(random.Random(1), [(62, 40)], block=BLOCK.with_name("fire_bricks.png"), strength=0.7))
 save("sprites/hearth/mix_channel", channel(random.Random(4), MIX))
 save("sprites/hearth/mix", mix(random.Random(6)), 8, 3, MIX[3])
 save("sprites/hearth/heat", thermometer(random.Random(5)))

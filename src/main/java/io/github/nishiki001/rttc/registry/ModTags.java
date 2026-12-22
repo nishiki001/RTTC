@@ -38,6 +38,10 @@ public final class ModTags {
     public static final TagKey<Item> TIN_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/tin"));
     public static final TagKey<Item> BRONZE_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/bronze"));
 
+    public static final TagKey<Item> STEEL_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"));
+    public static final TagKey<Item> STEEL_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/steel"));
+    public static final TagKey<Block> STEEL_BLOCKS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/steel"));
+    public static final TagKey<Item> STEEL_BLOCK_ITEMS = TagKey.create(Registries.ITEM, STEEL_BLOCKS.location());
     public static final TagKey<Item> COKE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "coal_coke"));
 
     private ModTags() {}

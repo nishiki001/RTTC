@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -50,31 +51,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLINT_PICKAXE.get())
-                .pattern("FFF").pattern(" S ").pattern(" S ")
-                .define('F', Items.FLINT).define('S', Items.STICK)
-                .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLINT_AXE.get())
-                .pattern("FF").pattern("FS").pattern(" S")
-                .define('F', Items.FLINT).define('S', Items.STICK)
-                .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLINT_SHOVEL.get())
-                .pattern("F").pattern("S").pattern("S")
-                .define('F', Items.FLINT).define('S', Items.STICK)
-                .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLINT_HOE.get())
-                .pattern("FF").pattern(" S").pattern(" S")
-                .define('F', Items.FLINT).define('S', Items.STICK)
-                .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLINT_SWORD.get())
-                .pattern("F").pattern("F").pattern("S")
-                .define('F', Items.FLINT).define('S', Items.STICK)
-                .unlockedBy("has_flint", has(Items.FLINT))
-                .save(output);
+        tools(output, Ingredient.of(Items.FLINT), has(Items.FLINT), ModItems.FLINT_PICKAXE, ModItems.FLINT_AXE, ModItems.FLINT_SHOVEL, ModItems.FLINT_HOE, ModItems.FLINT_SWORD);
+        tools(output, Ingredient.of(ModTags.STEEL_INGOTS), has(ModTags.STEEL_INGOTS), ModItems.STEEL_PICKAXE, ModItems.STEEL_AXE, ModItems.STEEL_SHOVEL, ModItems.STEEL_HOE,
+                ModItems.STEEL_SWORD);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.FIRE_STARTER.get())
                 .requires(Items.STICK, 2)
                 .unlockedBy("has_stick", has(Items.STICK))
@@ -242,6 +221,8 @@ public class ModRecipeProvider extends RecipeProvider {
         plate(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         plate(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         plate(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
+        hammering(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
+        plate(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TANKS.get(TankMaterial.GLASS).get())
                 .pattern("GGG").pattern("GPG").pattern("GGG")
                 .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.COPPER_PLATES)
@@ -284,6 +265,23 @@ public class ModRecipeProvider extends RecipeProvider {
         sawing(output, ItemTags.WARPED_STEMS, Items.WARPED_PLANKS, 6);
         sawing(output, ItemTags.BAMBOO_BLOCKS, Items.BAMBOO_PLANKS, 3);
         milling(output);
+    }
+
+    /** Vanilla's shapes. */
+    private static void tools(RecipeOutput output, Ingredient material, Criterion<?> has, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike sword) {
+        tool(output, RecipeCategory.TOOLS, pickaxe, material, has, "MMM", " S ", " S ");
+        tool(output, RecipeCategory.TOOLS, axe, material, has, "MM", "MS", " S");
+        tool(output, RecipeCategory.TOOLS, shovel, material, has, "M", "S", "S");
+        tool(output, RecipeCategory.TOOLS, hoe, material, has, "MM", " S", " S");
+        tool(output, RecipeCategory.COMBAT, sword, material, has, "M", "M", "S");
+    }
+
+    private static void tool(RecipeOutput output, RecipeCategory category, ItemLike tool, Ingredient material, Criterion<?> has, String... rows) {
+        ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(category, tool).define('M', material).define('S', Items.STICK).unlockedBy("has_material", has);
+        for (String row : rows) {
+            recipe.pattern(row);
+        }
+        recipe.save(output);
     }
 
     private static void plate(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
@@ -352,6 +350,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("FPF").pattern("F F").pattern("FPF")
                 .define('F', ModItems.FIRE_BRICKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_fire_bricks", has(ModItems.FIRE_BRICKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLAST_FURNACE)
+                .pattern("FFF").pattern("FBF").pattern("FFF")
+                .define('F', ModItems.FIRE_BRICKS).define('B', ModItems.BLOOMERY)
+                .unlockedBy("has_coke", has(ModTags.COKE)).save(output);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.STEEL_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.STEEL_BLOCK);
         output.accept(RTTC.id("coking/coke"), new CokingRecipe(Ingredient.of(Items.COAL), new ItemStack(ModItems.COKE.get()), 250), null);
         output.accept(RTTC.id("coking/charcoal"), new CokingRecipe(Ingredient.of(ItemTags.LOGS_THAT_BURN), new ItemStack(Items.CHARCOAL), 100), null);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.TREATED_PLANKS, 8)

@@ -353,3 +353,5 @@
 - 2026-12-23: Coke oven: no screen, no fuel, one front, creosote out of a fluid hatch on top. When its tank is full it goes on and the rest is lost, because an oven
   that stops because of its waste is a chore. Hatches now also let fluids out; what they allow is up to the machine (`TankAccess`). Fire bricks are adobe blocks
   smelted once more, so there is no new brick item. Coke doesn't burn in charcoal hearths.
+- 2026-12-23: The blast furnace is a hearth that burns coke (`HearthFuel`), so 1 iron + 1 coke = 1 steel falls out of the fuel bar. Steel tools are iron's textures with a
+  palette, like flint. Steel gets tools, plates, blocks and shafts, but no chest, tank or armor: a tier on everything would be a grind.

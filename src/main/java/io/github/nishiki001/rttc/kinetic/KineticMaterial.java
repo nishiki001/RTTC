@@ -16,7 +16,8 @@ import net.neoforged.neoforge.common.Tags;
 public enum KineticMaterial {
     WOOD("wooden", "Wooden", 800, Blocks.OAK_PLANKS, BlockTags.MINEABLE_WITH_AXE, ItemTags.PLANKS),
     IRON("iron", "Iron", 3200, Blocks.IRON_BLOCK, BlockTags.MINEABLE_WITH_PICKAXE, Tags.Items.INGOTS_IRON),
-    BRONZE("bronze", "Bronze", 8000, Blocks.COPPER_BLOCK, BlockTags.MINEABLE_WITH_PICKAXE, ModTags.BRONZE_INGOTS);
+    BRONZE("bronze", "Bronze", 8000, Blocks.COPPER_BLOCK, BlockTags.MINEABLE_WITH_PICKAXE, ModTags.BRONZE_INGOTS),
+    STEEL("steel", "Steel", 20000, Blocks.IRON_BLOCK, BlockTags.MINEABLE_WITH_PICKAXE, ModTags.STEEL_INGOTS);
 
     /** Start of the block ids: wooden_shaft. */
     public final String prefix;

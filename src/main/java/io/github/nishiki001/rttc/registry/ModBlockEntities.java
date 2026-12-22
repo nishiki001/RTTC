@@ -23,6 +23,7 @@ import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
+import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
@@ -130,6 +131,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CokeOvenBlockEntity>> COKE_OVEN =
             ModRegistries.BLOCK_ENTITY_TYPES.register("coke_oven", () -> BlockEntityType.Builder.of(CokeOvenBlockEntity::new, ModBlocks.COKE_OVEN.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlastFurnaceBlockEntity>> BLAST_FURNACE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("blast_furnace",
+                    () -> BlockEntityType.Builder.of(BlastFurnaceBlockEntity::new, ModBlocks.BLAST_FURNACE.get()).build(null));
+
     /** All metal chests share it. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetalChestBlockEntity>> METAL_CHEST =
@@ -149,6 +155,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_CRUCIBLE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_HATCH.get(), (hatch, side) -> hatch.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COKE_OVEN.get(), (oven, side) -> oven.items);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLAST_FURNACE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SAW.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILLSTONE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, METAL_CHEST.get(), (chest, side) -> new InvWrapper(chest));

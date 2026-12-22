@@ -50,6 +50,15 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.COKE_OVEN.get());
                         out.accept(ModItems.COKE.get());
                         out.accept(ModItems.CREOSOTE_BUCKET.get());
+                        out.accept(ModItems.BLAST_FURNACE.get());
+                        out.accept(ModItems.STEEL_INGOT.get());
+                        out.accept(ModItems.STEEL_PLATE.get());
+                        out.accept(ModItems.STEEL_BLOCK.get());
+                        out.accept(ModItems.STEEL_PICKAXE.get());
+                        out.accept(ModItems.STEEL_AXE.get());
+                        out.accept(ModItems.STEEL_SHOVEL.get());
+                        out.accept(ModItems.STEEL_HOE.get());
+                        out.accept(ModItems.STEEL_SWORD.get());
                         out.accept(ModItems.TREATED_PLANKS.get());
                         out.accept(ModItems.TREATED_STAIRS.get());
                         out.accept(ModItems.TREATED_SLAB.get());

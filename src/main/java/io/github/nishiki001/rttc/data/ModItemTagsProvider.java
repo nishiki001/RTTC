@@ -32,6 +32,16 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE);
         tag(ModTags.HEARTH_FUEL).add(Items.CHARCOAL);
         tag(ModTags.BOILER_FUEL).addTag(ItemTags.COALS).addTag(Tags.Items.STORAGE_BLOCKS_COAL);
+        tag(ItemTags.PICKAXES).add(ModItems.STEEL_PICKAXE.get());
+        tag(ItemTags.AXES).add(ModItems.STEEL_AXE.get());
+        tag(ItemTags.SHOVELS).add(ModItems.STEEL_SHOVEL.get());
+        tag(ItemTags.HOES).add(ModItems.STEEL_HOE.get());
+        tag(ItemTags.SWORDS).add(ModItems.STEEL_SWORD.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(ModItems.STEEL_PICKAXE.get());
+        tag(ModTags.STEEL_INGOTS).add(ModItems.STEEL_INGOT.get());
+        tag(ModTags.STEEL_PLATES).add(ModItems.STEEL_PLATE.get());
+        copy(ModTags.STEEL_BLOCKS, ModTags.STEEL_BLOCK_ITEMS);
+        copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         tag(ModTags.COKE).add(ModItems.COKE.get());
         tag(ModTags.BOILER_FUEL).addTag(ModTags.COKE);
         copy(BlockTags.PLANKS, ItemTags.PLANKS);
@@ -58,7 +68,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN);
         tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
         tag(ModTags.BRONZE_INGOTS).add(ModItems.BRONZE_INGOT.get());
-        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS);
+        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS);
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }
 }

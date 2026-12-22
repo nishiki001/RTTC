@@ -13,10 +13,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE_BLOCK, tinted
+from ramps import BRONZE_BLOCK, STEEL, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
-MATERIALS = {"wooden": "oak_planks", "iron": "iron_block", "bronze": "bronze"}
+MATERIALS = {"wooden": "oak_planks", "iron": "iron_block", "bronze": "bronze", "steel": "steel"}
 # around the shaft, 6 pixels to a side: a lit edge and a dark groove, so that turning can be seen
 AROUND = [0.05, 0.75, 0.95, 0.6, 0.45, 0.3]
 art = zipfile.ZipFile(sys.argv[1])
@@ -25,6 +25,8 @@ art = zipfile.ZipFile(sys.argv[1])
 def vanilla(name):
     if name == "bronze":  # vanilla has none
         return tinted(vanilla("iron_block"), BRONZE_BLOCK, 0.4, 0.75).convert("RGB")
+    if name == "steel":
+        return tinted(vanilla("iron_block"), STEEL, 0.3, 0.75).convert("RGB")
     return Image.open(art.open(f"assets/minecraft/textures/block/{name}.png")).convert("RGB")
 
 

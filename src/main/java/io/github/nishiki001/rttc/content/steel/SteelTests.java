@@ -141,6 +141,47 @@ public final class SteelTests {
         h.succeed();
     }
 
+    private static BlastFurnaceBlockEntity blastFurnace(GameTestHelper h, int progress) {
+        BlastFurnaceBlockEntity furnace = build(h, ModBlocks.BLAST_FURNACE.get());
+        furnace.setItem(BlastFurnaceBlockEntity.IRON, new ItemStack(Items.IRON_INGOT, 2));
+        furnace.setItem(BlastFurnaceBlockEntity.FUEL, new ItemStack(ModItems.COKE.get(), 2));
+        set(h, furnace, "progress", progress);
+        return furnace;
+    }
+
+    @GameTest(template = EMPTY)
+    public static void blastFurnaceMakesSteel(GameTestHelper h) {
+        BlastFurnaceBlockEntity furnace = blastFurnace(h, BlastFurnaceBlockEntity.TICKS_PER_INGOT - 10);
+        h.assertFalse(furnace.canPlaceItem(BlastFurnaceBlockEntity.FUEL, new ItemStack(Items.CHARCOAL)), "charcoal isn't hot enough");
+        h.assertFalse(furnace.canPlaceItem(BlastFurnaceBlockEntity.IRON, new ItemStack(Items.RAW_IRON)), "it takes ingots, not ore");
+        h.runAfterDelay(3, () -> { // the coke has moved into the bar
+            h.assertTrue(furnace.isFormed() && furnace.canLight(), "should be ready");
+            furnace.setLit(true);
+            h.runAfterDelay(20, () -> {
+                ItemStack made = furnace.getItem(BlastFurnaceBlockEntity.OUTPUT);
+                h.assertTrue(made.is(ModItems.STEEL_INGOT) && made.getCount() == 1, "should make 1 steel, made " + made);
+                h.assertTrue(furnace.getItem(BlastFurnaceBlockEntity.IRON).getCount() == 1, "should use 1 iron");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void steamMakesSteelFaster(GameTestHelper h) {
+        BlastFurnaceBlockEntity furnace = blastFurnace(h, 0);
+        IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(CONTROLLER.south(2)), Direction.SOUTH);
+        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 200), IFluidHandler.FluidAction.EXECUTE) == 200, "should take steam at the back");
+        h.runAfterDelay(3, () -> {
+            furnace.setLit(true);
+            int before = furnace.saveWithoutMetadata(h.getLevel().registryAccess()).getInt("progress");
+            h.runAfterDelay(20, () -> {
+                int done = furnace.saveWithoutMetadata(h.getLevel().registryAccess()).getInt("progress") - before;
+                h.assertTrue(done >= 57 && done <= 63, "20 ticks of steam should do the work of 60, did " + done);
+                h.succeed();
+            });
+        });
+    }
+
     @GameTest(template = EMPTY)
     public static void cokeBurnsLong(GameTestHelper h) {
         int coke = new ItemStack(ModItems.COKE.get()).getBurnTime(RecipeType.SMELTING), coal = new ItemStack(Items.COAL).getBurnTime(RecipeType.SMELTING);

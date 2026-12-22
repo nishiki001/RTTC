@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.content.steam.SteamSupply;
 import io.github.nishiki001.rttc.kinetic.Stokable;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
-import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -22,7 +21,6 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -30,7 +28,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Inventory and fire of a {@link HearthBlock}. The slots are the inputs, then charcoal, then the output. Charcoal moves into the fuel bar
+ * Inventory and fire of a {@link HearthBlock}. The slots are the inputs, then fuel, then the output. Fuel moves into the fuel bar
  * whenever there is room. A machine says what its inputs become and what a tick of fire does.
  */
 public abstract class HearthBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Stokable, HatchedMultiblock {
@@ -38,10 +36,10 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     public enum Problem { NONE, ALREADY_LIT, NO_INPUT, NO_FUEL, OUTPUT_FULL }
 
     public static final int DATA_FUEL = 0, DATA_PROGRESS = 1, DATA_PROBLEM = 2, DATA_HEAT = 3, DATA_STEAM = 4, DATA_COUNT = 5;
-    public static final int TICKS_PER_CHARCOAL = 1200; // 1 min
-    /** The fuel bar holds this many charcoal. */
-    public static final int MAX_CHARCOAL = 16;
-    public static final int MAX_FUEL = MAX_CHARCOAL * TICKS_PER_CHARCOAL;
+    public static final int TICKS_PER_FUEL = 1200; // 1 min
+    /** The fuel bar holds this many pieces. */
+    public static final int MAX_FUEL_ITEMS = 16;
+    public static final int MAX_FUEL = MAX_FUEL_ITEMS * TICKS_PER_FUEL;
 
     private final int inputs, ticks;
     private final int[] inputSlots, outputSlots;
@@ -80,11 +78,16 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         super(type, pos, state);
         this.inputs = inputs;
         this.ticks = ticks;
-        this.inputSlots = IntStream.rangeClosed(0, inputs).toArray(); // with the charcoal
+        this.inputSlots = IntStream.rangeClosed(0, inputs).toArray(); // with the fuel
         this.outputSlots = new int[] {inputs + 1};
         this.items = NonNullList.withSize(inputs + 2, ItemStack.EMPTY);
         this.watch = new MultiblockWatch(pattern());
         this.steam = steam ? new SteamSupply(this) : null;
+    }
+
+    /** Must be the same as in its {@link HearthMenu}. */
+    protected HearthFuel fuelKind() {
+        return HearthFuel.CHARCOAL;
     }
 
     /** What the inputs become, or nothing. */
@@ -109,10 +112,10 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
 
     void serverTick() {
         this.lastTick = this.level.getGameTime();
-        ItemStack charcoal = this.items.get(this.inputs);
-        if (charcoal.is(ModTags.HEARTH_FUEL) && this.fuel + TICKS_PER_CHARCOAL <= MAX_FUEL) {
-            charcoal.shrink(1);
-            this.fuel += TICKS_PER_CHARCOAL;
+        ItemStack added = this.items.get(this.inputs);
+        if (added.is(fuelKind().tag) && this.fuel + TICKS_PER_FUEL <= MAX_FUEL) {
+            added.shrink(1);
+            this.fuel += TICKS_PER_FUEL;
             setChanged();
         }
         int blowing = this.bellows;
@@ -157,7 +160,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         return hasSteam() && this.steam.use();
     }
 
-    /** Burns one tick of charcoal, and does this many ticks of work. */
+    /** Burns one tick of fuel, and does this many ticks of work. */
     protected final void burn(int work) {
         if (blocker() != Problem.NONE) {
             setLit(false);
@@ -238,10 +241,10 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         this.bellows++;
     }
 
-    /** The charcoal still in the fuel bar; a started one is lost. The slots are dropped by the block. */
+    /** What is still in the fuel bar; a started one is lost. The slots are dropped by the block. */
     void dropFuel(Level level, BlockPos pos) {
-        if (this.fuel >= TICKS_PER_CHARCOAL) {
-            Block.popResource(level, pos, new ItemStack(Items.CHARCOAL, this.fuel / TICKS_PER_CHARCOAL));
+        if (this.fuel >= TICKS_PER_FUEL) {
+            Block.popResource(level, pos, new ItemStack(fuelKind().item(), this.fuel / TICKS_PER_FUEL));
         }
         this.fuel = 0;
     }
@@ -268,7 +271,7 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot < this.inputs ? acceptsInput(slot, stack) : slot == this.inputs && stack.is(ModTags.HEARTH_FUEL);
+        return slot < this.inputs ? acceptsInput(slot, stack) : slot == this.inputs && stack.is(fuelKind().tag);
     }
 
     @Override

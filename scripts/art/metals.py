@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tin and bronze: Programmer Art's iron ore, raw iron and ingot recoloured, tin to a pale, cold blue and bronze to a brownish gold.
+"""Tin, bronze and steel: Programmer Art's iron ore, raw iron, ingot and block recoloured, tin to a pale, cold blue, bronze to a brownish gold, steel to a dark blue-grey.
 
 Deepslate only exists in normal worlds, which keep vanilla's texture for it, so that one is the base there.
 Usage: scripts/art/metals.py <programmer_art.zip> <minecraft client resources.jar>
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, TIN, shade
+from ramps import BRONZE, STEEL, TIN, shade, tinted
 
 RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
 OUT = RESOURCES / "assets/rttc/textures"
@@ -41,9 +41,10 @@ for name, base in (("tin_ore", iron), ("deepslate_tin_ore", image(game, "block/d
     ore.save(OUT / f"block/{name}.png", optimize=True)
 
 for name, ramp, base in (("tin_ingot", TIN, image(art, "item/iron_ingot")), ("raw_tin", TIN, Image.open(RAW_IRON).convert("RGBA")),
-                         ("bronze_ingot", BRONZE, image(art, "item/iron_ingot"))):
+                         ("bronze_ingot", BRONZE, image(art, "item/iron_ingot")), ("steel_ingot", STEEL, image(art, "item/iron_ingot"))):
     solid = {at: p for at, p in pixels(base).items() if p[3]}
     dark, light = min(map(brightness, solid.values())), max(map(brightness, solid.values()))
     for at, p in solid.items():
         base.putpixel(at, (*shade(ramp, (brightness(p) - dark) / (light - dark)), p[3]))
     base.save(OUT / f"item/{name}.png", optimize=True)
+tinted(image(art, "block/iron_block"), STEEL, 0.35, 0.75).save(OUT / "block/steel_block.png", optimize=True)

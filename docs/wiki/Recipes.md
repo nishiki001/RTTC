@@ -252,3 +252,11 @@ Everything else is normal Minecraft, including log → charcoal in a furnace.
 | Planks | Planks | Planks |
 
 You get the bucket back. Stairs and slabs are made like other wooden ones.
+
+**Blast Furnace**
+
+| | | |
+|---|---|---|
+| Fire Bricks | Fire Bricks | Fire Bricks |
+| Fire Bricks | Bloomery | Fire Bricks |
+| Fire Bricks | Fire Bricks | Fire Bricks |

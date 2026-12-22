@@ -34,7 +34,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.STEEL_BLOCK.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get());
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
+        tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
+        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS);
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());

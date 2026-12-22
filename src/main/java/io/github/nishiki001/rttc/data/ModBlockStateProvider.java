@@ -80,6 +80,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.FLUID_HATCH.get());
         simpleBlock(ModBlocks.FIRE_BRICKS.get());
         cokeOven();
+        bloomery(ModBlocks.BLAST_FURNACE.get(), "blast_furnace", "fire_bricks");
+        simpleBlock(ModBlocks.STEEL_BLOCK.get());
         simpleBlock(ModBlocks.CREOSOTE.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.TREATED_PLANKS.get());
         stairsBlock(ModBlocks.TREATED_STAIRS.get(), modLoc("block/treated_planks"));

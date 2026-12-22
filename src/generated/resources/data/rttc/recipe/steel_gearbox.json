@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "tag": "c:ingots/steel"
+    },
+    "S": {
+      "item": "rttc:steel_shaft"
+    }
+  },
+  "pattern": [
+    "MSM",
+    "S S",
+    "MSM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steel_gearbox"
+  }
+}

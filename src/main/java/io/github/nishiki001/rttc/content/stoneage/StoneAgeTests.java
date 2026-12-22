@@ -322,7 +322,7 @@ public final class StoneAgeTests {
     @GameTest(template = EMPTY)
     public static void advancementsFollowTheProgression(GameTestHelper h) {
         ServerAdvancementManager all = h.getLevel().getServer().getAdvancements();
-        for (String last : List.of("farming", "charcoal", "metal_chest", "saw", "bellows", "agitated_vat", "tin", "trip_hammer", "large_boiler", "steam_bloomery", "steam_crucible", "pump", "drill", "coke_oven", "pipes")) {
+        for (String last : List.of("farming", "charcoal", "metal_chest", "saw", "bellows", "agitated_vat", "tin", "trip_hammer", "large_boiler", "steam_bloomery", "steam_crucible", "pump", "drill", "steel", "pipes")) {
             AdvancementNode node = all.tree().get(RTTC.id(last));
             h.assertTrue(node != null && node.root().holder().id().equals(RTTC.id("root")), last + " should be in the tab");
         }

@@ -17,10 +17,11 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         for (String tool : ModSpriteSourceProvider.TOOLS) {
-            ResourceLocation sprite = ModSpriteSourceProvider.flintTool(tool);
-            existingFileHelper.trackGenerated(sprite, TEXTURE); // made at load time, so there is no file to find
-            withExistingParent("flint_" + tool, mcLoc("item/handheld")).texture("layer0", sprite);
+            tool("flint_" + tool, ModSpriteSourceProvider.flintTool(tool));
+            tool("steel_" + tool, ModSpriteSourceProvider.steelTool(tool));
         }
+        basicItem(ModItems.STEEL_INGOT.get());
+        basicItem(ModItems.STEEL_PLATE.get());
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
@@ -65,5 +66,10 @@ public class ModItemModelProvider extends ItemModelProvider {
                 default -> name;
             }));
         }
+    }
+
+    private void tool(String name, ResourceLocation sprite) {
+        existingFileHelper.trackGenerated(sprite, TEXTURE); // made at load time, so there is no file to find
+        withExistingParent(name, mcLoc("item/handheld")).texture("layer0", sprite);
     }
 }

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
+import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
@@ -22,6 +23,9 @@ public final class ModMenus {
             ModRegistries.MENU_TYPES.register("crucible", () -> new MenuType<>((id, inventory) -> new CrucibleMenu(ModMenus.CRUCIBLE.get(), id, inventory), FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> STEAM_CRUCIBLE = ModRegistries.MENU_TYPES.register("steam_crucible",
             () -> new MenuType<>((id, inventory) -> new CrucibleMenu(ModMenus.STEAM_CRUCIBLE.get(), id, inventory), FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<BlastFurnaceMenu>> BLAST_FURNACE =
+            ModRegistries.MENU_TYPES.register("blast_furnace", () -> new MenuType<>(BlastFurnaceMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<SortingPipeMenu>> SORTING_PIPE =
             ModRegistries.MENU_TYPES.register("sorting_pipe", () -> new MenuType<>(SortingPipeMenu::new, FeatureFlags.VANILLA_SET));

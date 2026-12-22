@@ -15,6 +15,7 @@ OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/text
 PALETTES = {
     "grey": lambda v: (v, v, v),
     "flint": lambda v: (v * 0.52, v * 0.52, v * 0.57),  # darker stone, slightly blue like the flint item
+    "steel": lambda v: (v * 0.62, v * 0.69, v * 0.78),  # darker and bluer than iron
 }
 
 OUT.mkdir(parents=True, exist_ok=True)

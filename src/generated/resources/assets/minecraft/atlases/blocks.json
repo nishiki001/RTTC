@@ -15,6 +15,20 @@
       ]
     },
     {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "rttc:palette/grey",
+      "permutations": {
+        "rttc_steel": "rttc:palette/steel"
+      },
+      "textures": [
+        "minecraft:item/iron_pickaxe",
+        "minecraft:item/iron_axe",
+        "minecraft:item/iron_shovel",
+        "minecraft:item/iron_hoe",
+        "minecraft:item/iron_sword"
+      ]
+    },
+    {
       "type": "rttc:brighten",
       "exponent": [
         1.26,

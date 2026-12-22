@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Each ore burns {@link #TICKS_PER_ORE} ticks of charcoal and becomes an iron ingot. */
 public class BloomeryBlockEntity extends HearthBlockEntity {
     public static final int ORE = 0, FUEL = 1, OUTPUT = 2, SLOTS = 3;
-    public static final int TICKS_PER_ORE = TICKS_PER_CHARCOAL;
+    public static final int TICKS_PER_ORE = TICKS_PER_FUEL;
     private static final int BELLOWS_SPEED = 2;
     private static final ItemStack RESULT = new ItemStack(Items.IRON_INGOT);
 
