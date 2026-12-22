@@ -3,6 +3,8 @@
 A casual old-Minecraft tech mod for Minecraft 1.21.1 (NeoForge): forced Programmer Art, lime grass,
 Beta-style worlds, and a steam → rails → electricity progression inspired by the Tekkit Classic era.
 
+New here? Read the [player wiki](docs/wiki/Home.md): progression, recipes and how things work.
+
 Work in progress. See `docs/PLAN.md`.
 
 Developed with Claude Code and Gemini.

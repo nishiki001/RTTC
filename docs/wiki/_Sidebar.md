@@ -1,0 +1,6 @@
+- [Home](Home.md)
+- [Progression](Progression.md)
+- [Recipes](Recipes.md)
+- [Charcoal Pit](Charcoal-Pit.md)
+- [Bloomery](Bloomery.md)
+- [Classic World](Classic-World.md)

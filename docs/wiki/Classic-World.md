@@ -1,0 +1,16 @@
+# Classic World
+
+A world type with terrain in the style of Minecraft Beta. On the Create New World screen, open the **World** tab and set
+the world type to **Classic**. RTTC also works in normal worlds.
+
+- **Lime green grass** and bright leaves, like in Alpha.
+- **Beta-style hills and cliffs**, but with today's world height (-64 to 320).
+- **Stone all the way down**: no deepslate. Only old-style caves and ravines, and they are dry.
+- **Old biomes only:** plains, forest, birch forest, taiga, swamp, desert, jungle, windswept hills, snowy plains, snowy
+  taiga, mushroom fields, beach, rivers and oceans.
+- **Structures you can find:** villages, desert and jungle temples, witch huts, igloos, mineshafts, dungeons,
+  strongholds and ocean monuments.
+- **Not in Classic:** newer structures such as ancient cities, trial chambers, pillager outposts, mansions, shipwrecks and
+  ruined portals, and newer animals such as bees, foxes, pandas and frogs.
+
+The Nether and the End are the normal ones.

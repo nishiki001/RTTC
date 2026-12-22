@@ -109,7 +109,8 @@ public final class StoneAgeTests {
             h.assertTrue(recipes.byKey(ResourceLocation.withDefaultNamespace(gone)).isEmpty(), gone + " should be disabled; top copy is from "
                     + stack.get(stack.size() - 1).sourcePackId() + " (stack " + stack.stream().map(Resource::sourcePackId).toList() + ")");
         }
-        for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "bloomery"}) {
+        for (String present : new String[] {"flint_pickaxe", "flint_axe", "flint_shovel", "flint_hoe", "flint_sword", "bloomery",
+                "flint_and_steel_from_raw_iron"}) {
             h.assertTrue(recipes.byKey(RTTC.id(present)).isPresent(), "rttc:" + present + " recipe missing");
         }
         h.succeed();

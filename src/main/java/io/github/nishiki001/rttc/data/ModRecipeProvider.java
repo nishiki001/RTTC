@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -8,6 +9,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Items;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
@@ -48,5 +50,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.BRICK).define('C', Items.CHARCOAL)
                 .unlockedBy("has_brick", has(Items.BRICK))
                 .save(output);
+        // vanilla's recipe needs an ingot, but lighting the bloomery is how you get the first one
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, Items.FLINT_AND_STEEL)
+                .requires(Items.RAW_IRON).requires(Items.FLINT)
+                .unlockedBy("has_raw_iron", has(Items.RAW_IRON))
+                .save(output, RTTC.id("flint_and_steel_from_raw_iron"));
     }
 }

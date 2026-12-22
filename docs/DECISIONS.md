@@ -156,3 +156,9 @@
   `paletted_permutations` atlas source, so no Mojang file is shipped. Flint = Programmer Art stone tools with the greys
   darkened. Grass = vanilla's grass_block_top and Programmer Art's side overlay, brightened ×1.384 to the mean of 204 the
   calibrated lime tints assume, so the biome colours stay the same. Our drawn flint and grass textures are gone.
+- 2026-12-22: Extra recipe raw iron + flint → flint and steel. Vanilla's needs an iron ingot, but the bloomery (the only
+  early source of ingots) is lit with flint and steel, so first iron was unreachable in normal play. Found while writing
+  the wiki; the GameTests had lit the bloomery from code. Torches were rejected as a lighter: placing one on a log in a
+  stone wall would turn it into charcoal.
+- 2026-12-22: Player wiki in `docs/wiki/` (Anton), kept true with every content change, laid out so it can move to a
+  GitHub wiki later.

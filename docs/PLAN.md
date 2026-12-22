@@ -2,8 +2,8 @@
 
 ## Next up (for local Claude Code)
 1. **M3 play test (Anton)**: from a fresh world, play to first iron. Check flint from gravel → flint tools →
-   charcoal pit (logs covered by dirt/stone/sand, light the vent face) → bricks → bloomery. Aim for under
-   an hour. Also look at the darkened stone tools (flint) and the original-texture grass.
+   stone tools → raw iron → flint and steel → bricks → bloomery, and try a charcoal pit. The steps are in
+   `docs/wiki/Progression.md`. Aim for under an hour. Also look at the darkened stone tools (flint) and the original-texture grass.
 2. Small leftover check (Anton, whenever convenient): Options → Resource Packs shows "Programmer Art" directly above
    Default and it can't be removed or moved. In-game textures already confirm it's active.
 
@@ -44,7 +44,7 @@ These rules are global, since RTTC is the whole game. Unlike the Classic biomes,
 
 ### Player loop (target ~30–60 min)
 punch logs → planks/sticks → gravel → flint (drop chance raised) → **flint tools** → stone → stone tools →
-**charcoal pit** (logs → charcoal) → clay → bricks (vanilla furnace)
+raw iron + flint = **flint and steel** → **charcoal pit** (logs → charcoal) → clay → bricks (vanilla furnace)
 → **bloomery** → **iron ingots**.
 
 ### Content (package `content/stoneage/`, entries via `registry/ModBlocks`, `ModItems`, `ModBlockEntities`)

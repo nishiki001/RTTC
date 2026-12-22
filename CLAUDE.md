@@ -9,6 +9,8 @@ It's NOT a copy of them and NOT a realism/GregTech/TFC mod. The name RTTC is nev
   `docs/art-bible.md`. Never produce modern-style textures.
 - Keep it casual: no long processing chains, no realism grind.
 - Read `docs/PLAN.md` at the start of a session; update it and `docs/DECISIONS.md` when things change.
+  Keep the player wiki in `docs/wiki/` true: any change to recipes, items, numbers or progression updates it in the same
+  commit. Check each fact against the code or data, and that every step is reachable from the one before.
   `DECISIONS.md` is long: search it for the topic at hand. Finished milestone plans move to `docs/plans/`.
 
 ## Layout (`io.github.nishiki001.rttc`)
