@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/electric_motor",
+    "east": "rttc:block/electric_motor",
+    "north": "rttc:block/dynamo_front",
+    "particle": "rttc:block/machine_casing",
+    "south": "rttc:block/machine_casing",
+    "up": "rttc:block/electric_motor",
+    "west": "rttc:block/electric_motor"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/quarry",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/quarry"
+    },
+    "facing=south": {
+      "model": "rttc:block/quarry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/quarry",
+      "y": 270
+    }
+  }
+}

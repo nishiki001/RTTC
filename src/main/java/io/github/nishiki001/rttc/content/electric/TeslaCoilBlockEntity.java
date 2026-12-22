@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.electric.CableBlock;
-import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
@@ -11,8 +11,6 @@ import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -20,7 +18,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -28,17 +25,16 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /** Once a second it strikes the nearest monsters that it can see. It uses nothing while there are none. */
-public class TeslaCoilBlockEntity extends BlockEntity implements ElectricBlock.Ticking {
+public class TeslaCoilBlockEntity extends ElectricBlockEntity {
     /** In J for each strike. */
     public static final int STRIKE = 5000;
     public static final int RANGE = 10, TARGETS = 3;
     private static final int INTERVAL = 20, DAMAGE = 10;
 
-    final EnergyStore energy = new EnergyStore(STRIKE * TARGETS * 2, STRIKE * TARGETS / 20.0);
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.HIGH, this.energy, true);
 
     public TeslaCoilBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TESLA_COIL.get(), pos, state);
+        super(ModBlockEntities.TESLA_COIL.get(), pos, state, new EnergyStore(STRIKE * TARGETS * 2, STRIKE * TARGETS / 20.0));
     }
 
     @Override
@@ -85,17 +81,5 @@ public class TeslaCoilBlockEntity extends BlockEntity implements ElectricBlock.T
     Component describe() {
         return this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.tesla_coil.off")
                 : this.energy.energy() < STRIKE ? Component.translatable("message.rttc.tesla_coil.empty") : Component.translatable("message.rttc.tesla_coil.ready");
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putDouble("energy", this.energy.energy());
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.energy.set(tag.getDouble("energy"));
     }
 }

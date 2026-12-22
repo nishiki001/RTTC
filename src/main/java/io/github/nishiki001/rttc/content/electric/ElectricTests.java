@@ -421,4 +421,85 @@ public final class ElectricTests {
             });
         });
     }
+
+    /** It turns a millstone, which needs less than half of its power, and pays only for that. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void motorTurnsShafts(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), dynamo = at.north();
+        AccumulatorBlockEntity accumulator = accumulator(h, new BlockPos(3, 2, 5), 200_000);
+        cables(h, ModBlocks.COPPER_CABLE.get(), new BlockPos(3, 2, 4), 1);
+        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        place(h, new BlockPos(3, 2, 4), ModBlocks.COPPER_CABLE.get());
+        h.setBlock(dynamo, ModBlocks.DYNAMO.get());
+        MotorBlockEntity motor = h.getBlockEntity(at);
+        h.runAfterDelay(60, () -> {
+            var network = KineticNetworks.at(h.getLevel(), h.absolutePos(dynamo));
+            h.assertTrue(network.supply() == MotorBlockEntity.POWER && network.speed() == MotorBlockEntity.SPEED, "should turn the shaft");
+            double before = accumulator.energy.energy() + motor.port(null).wanted();
+            accumulator(h, dynamo.north().east(), 0); // somewhere for the dynamo's power to go
+            cables(h, ModBlocks.COPPER_CABLE.get(), dynamo.east(), 1);
+            h.runAfterDelay(100, () -> {
+                double used = before - accumulator.energy.energy();
+                h.assertTrue(network(h, dynamo.east()) != null, "a cable should be there");
+                h.assertTrue(used > 8000 && used < 14_000, "400 of 1000 Nm for 5 s should take about 10 kJ, took " + used);
+                double made = h.<AccumulatorBlockEntity>getBlockEntity(dynamo.north().east()).energy.energy();
+                h.assertTrue(made > 4000 && made < used * 0.65, "and the dynamo should get back much less, got " + made);
+                h.succeed();
+            });
+        });
+    }
+
+    /** Landmarks around 3 by 3 blocks. It leaves the chest there alone, and the ground around them. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void quarryDigsBetweenLandmarks(GameTestHelper h) {
+        BlockPos corner = new BlockPos(2, 3, 2), at = corner.north();
+        for (int x = 1; x < 7; x++) {
+            for (int z = 0; z < 7; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+        }
+        h.setBlock(new BlockPos(4, 2, 4), Blocks.CHEST);
+        h.setBlock(new BlockPos(3, 3, 3), Blocks.OBSIDIAN);
+        for (BlockPos mark : new BlockPos[] {corner, corner.east(4), corner.south(4)}) {
+            h.setBlock(mark, ModBlocks.LANDMARK.get());
+        }
+        h.setBlock(at.north(), Blocks.CHEST);
+        h.setBlock(at, ModBlocks.QUARRY.get());
+        QuarryBlockEntity quarry = h.getBlockEntity(at);
+        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity));
+        h.runAfterDelay(100, () -> {
+            var area = quarry.area();
+            h.assertTrue(area.getXSpan() == 3 && area.getZSpan() == 3, "should dig 3 by 3, not " + area);
+            for (int x = 1; x < 7; x++) {
+                for (int z = 1; z < 7; z++) {
+                    boolean inside = x > 2 && x < 6 && z > 2 && z < 6, chest = x == 4 && z == 4;
+                    h.assertBlockPresent(chest ? Blocks.CHEST : inside ? Blocks.AIR : Blocks.STONE, new BlockPos(x, 2, z));
+                }
+            }
+            h.assertTrue(slots(h, at.north()).countItem(Items.COBBLESTONE) >= 16, "the stone should be in the chest in front");
+            h.assertTrue(slots(h, at.north()).countItem(Items.OBSIDIAN) == 1, "and the obsidian");
+            h.setBlock(at, Blocks.AIR); // before it gets out of the test's space
+            h.succeed();
+        });
+    }
+
+    /** Behind it, 9 by 9, if there are no landmarks; and it waits while its output is blocked. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void quarryWaitsForRoom(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 4, 1);
+        h.setBlock(at.north(), Blocks.STONE);
+        h.setBlock(at.south(3), Blocks.DIRT);
+        h.setBlock(at.south(4), Blocks.DIRT);
+        h.setBlock(at, ModBlocks.QUARRY.get());
+        QuarryBlockEntity quarry = h.getBlockEntity(at);
+        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity));
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(quarry.area().getXSpan() == 9 && quarry.area().getZSpan() == 9, "should be 9 by 9");
+            h.assertFalse(quarry.output.isEmpty(), "should hold the first block");
+            h.assertTrue(quarry.energy.wanted() == 0, "and want no power");
+            h.setBlock(at, Blocks.AIR);
+            h.succeed();
+        });
+    }
 }

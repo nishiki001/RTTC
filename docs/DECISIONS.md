@@ -397,3 +397,5 @@
 - 2026-12-23: 1000 V. The voltage of a net is that of its strongest source; machines for less blow up, machines for more do nothing. An idle alternator already counts, so a mistake shows at once.
   `ElectricBlock` is the base of blocks with a port, `GeneratorBlockEntity` of dynamo and alternator. The Power Terminal holds the energy and is the source, so the reactor can use it as well.
   Lightning is one small packet with two ends; the client draws the zigzag itself (dust particles looked like a dotted line). A casing recipe gives 2, because the alternator takes 10.
+- 2026-12-23: Quarry: the frame and the head are only drawn, so nothing has to be cleaned up when it is broken or its chunk unloads. Landmarks as in BuildCraft, because everybody knows them. It doesn't keep chunks loaded: its power
+  has to come from loaded chunks anyway. Every block costs the same, so nobody needs to think about hardness. No gates for pipes: the motor on an actuator does it.

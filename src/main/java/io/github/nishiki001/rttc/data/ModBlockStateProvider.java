@@ -121,8 +121,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.WINDING.get(), models().cubeColumn("copper_winding", modLoc("block/copper_winding"), modLoc("block/copper_winding_top")));
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
         simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
+        ModelFile motor = models().cube("electric_motor", modLoc("block/electric_motor"), modLoc("block/electric_motor"), modLoc("block/dynamo_front"), modLoc("block/machine_casing"),
+                modLoc("block/electric_motor"), modLoc("block/electric_motor")).texture("particle", modLoc("block/machine_casing"));
+        horizontalBlock(ModBlocks.MOTOR.get(), state -> motor);
+        horizontalBlock(ModBlocks.QUARRY.get(), electricMachine("quarry", "quarry_front"));
+        simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
+        box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
+        box(part("quarry_head", "machine_casing"), "#metal", 3, 4, 3, 13, 12, 13);
         ModelFile alternator = electricMachine("alternator", "alternator_front");
-        horizontalBlock(ModBlocks.ALTERNATOR.get(), alternator);
+        horizontalBlock(ModBlocks.ALTERNATOR.get(), state -> alternator);
         ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),
                 modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/" + name)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
         directional(ModBlocks.TRANSFORMER.get(), state -> transformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);

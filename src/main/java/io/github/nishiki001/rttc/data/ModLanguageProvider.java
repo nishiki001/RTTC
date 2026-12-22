@@ -136,6 +136,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.transformer", "Changes 1000 V at the marked side into 100 V at all others, up to 10 kW. With a redstone signal it makes 1000 V from 100 V. Cables lose only a tenth as much with 1000 V.");
         add("jei.rttc.power_switch", "Right-click it to cut the cable or connect it again. A redstone signal cuts it, too.");
         add("jei.rttc.tesla_coil", "Strikes up to 3 monsters within 10 blocks every second. Each strike takes 5 kJ. Needs 1000 V. A redstone signal turns it off.");
+        add("block.rttc.electric_motor", "Electric Motor");
+        add("block.rttc.quarry", "Quarry");
+        add("block.rttc.landmark", "Landmark");
+        add("message.rttc.motor.empty", "Not enough electricity");
+        add("message.rttc.quarry.done", "Finished: %s blocks dug");
+        add("message.rttc.quarry.digging", "%s×%s, now at height %s: %s blocks dug, with %s W");
+        add("message.rttc.quarry.no_power", "%s×%s, at height %s: %s blocks dug. It needs power with 1000 V");
+        add("jei.rttc.electric_motor", "Turns a shaft at its front with 1000 Nm at 4 rad/s, half as much as a steam engine. That takes 5 kW, and less when the machines need less.");
+        add("jei.rttc.quarry", "Digs everything away behind it down to bedrock: 9×9 blocks, or as much as three Landmarks say. What it digs comes out at its front. Every block takes 2 kJ, so 16 kW dig 8 blocks a second. Needs 1000 V.");
+        add("jei.rttc.landmark", "Put three of them in an L, up to 34 blocks apart, and the Quarry right beside the middle one. It digs what is between them.");
         add("jei.rttc.electric", "%s s, %s W");
         add("jei.rttc.copper_cable", "Carries electricity from dynamos to machines. At 100 V, 1% is lost with every block. It hurts to touch while it carries power, so insulate it where people walk.");
         add("jei.rttc.insulated_copper_cable", "Carries electricity like the bare cable, but doesn't hurt anybody.");

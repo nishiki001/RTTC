@@ -66,8 +66,8 @@ M7, electricity (talked over with Gemini, `consult-electric`):
 23. [x] **Basics**: dynamo, bare and insulated cables, accumulator, macerator, electric furnace, plate press, lamp. 100 V, 1% lost for each block.
 24. [x] **Battery tools**: battery, charging in the accumulator, electric drill, chainsaw, jetpack.
 25. [x] **1000 V**: transformer, alternator (multiblock for the beam engine), overvoltage bangs, Tesla coil, breaker switch.
-26. [ ] **Electric motor**, and **gates** for item pipes that work by themselves.
-27. [ ] **Quarry** with a visible frame and drill head.
+26. [x] **Electric motor**. It also drives the mechanical actuator, so pipes need no gates of their own.
+27. [x] **Quarry** with a visible frame and drill head.
 28. [ ] **Reactor**: uranium, and a grid puzzle inside.
 
 ## Milestones

@@ -267,6 +267,47 @@ for name, light, dark in (("power_switch", "G", "g"), ("power_switch_off", "R", 
 ................""", CASING), name)
 
 COLOURS |= {"r": (150, 32, 16), "b": (70, 52, 34), "B": (108, 82, 52), "n": (46, 36, 28)}
+im = CASING.copy()
+for y in range(3, 13):
+    for x in range(1, 15):
+        im.putpixel((x, y), (*shade(STEEL, (0.15, 0.55, 0.85)[y % 3]), 255))
+for y, row in enumerate(["..yy", ".yy.", "yyyy", ".yy.", "yy.."]):
+    for x, c in enumerate(row):
+        if c == "y":
+            im.putpixel((6 + x, 5 + y), (*COLOURS["y"], 255))
+save(im, "electric_motor")
+save(draw("""
+................
+.yykkyykkyykkyy.
+.kyykkyykkyykky.
+................
+......SSSS......
+......swwS......
+.....dSwSSd.....
+.....kssSSk.....
+......kwSk......
+......ksSk......
+.......ks.......
+.......kk.......
+................
+.yykkyykkyykkyy.
+.kyykkyykkyykky.
+................""", CASING), "quarry_front")
+frame = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        yellow = (x + y) % 8 < 4
+        level = 1 - 0.18 * ((x * 7 + y * 13) % 5 == 0) - (0.2 if (x + y) % 4 == 3 else 0)
+        frame.putpixel((x, y), (*(round(c * level) for c in ((236, 180, 40) if yellow else (52, 50, 54))), 255))
+save(frame, "quarry_frame")
+mark = vanilla("redstone_torch")
+for y in range(16):
+    for x in range(16):
+        r, g, b, a = mark.getpixel((x, y))
+        if a and r > 1.6 * g:
+            mark.putpixel((x, y), (g // 2, (r + g) // 3, r, a))
+save(mark, "landmark")
+
 lamp = Image.new("RGBA", (16, 16))
 for lit in (False, True):
     for y in range(16):

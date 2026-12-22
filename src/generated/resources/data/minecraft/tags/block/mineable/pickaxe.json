@@ -49,6 +49,8 @@
     "rttc:alternator",
     "rttc:transformer",
     "rttc:tesla_coil",
+    "rttc:electric_motor",
+    "rttc:quarry",
     "rttc:accumulator",
     "rttc:dynamo",
     "rttc:electric_lamp",

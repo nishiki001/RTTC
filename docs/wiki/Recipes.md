@@ -504,3 +504,21 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | Copper Coil | |
 | Circuit | Machine Casing | Circuit |
 | Copper Coil | Block of Redstone | Copper Coil |
+
+**Electric Motor**
+
+| | | |
+|---|---|---|
+| Copper Coil | Copper Coil | Copper Coil |
+| Circuit | Machine Casing | Iron Shaft |
+| Copper Coil | Copper Coil | Copper Coil |
+
+**Quarry**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Copper Winding | Machine Casing | Copper Winding |
+| Steel Plate | Electric Drill | Steel Plate |
+
+**Landmark**: Torch, Lapis Lazuli

@@ -67,6 +67,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BEAM_ENGINE.get(), BeamEngineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), SteamRenderers.TripHammer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRILL.get(), DrillRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SORTING_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
@@ -128,6 +129,8 @@ public final class RTTCClient {
             e.register(BeamEngineRenderer.ROD);
             e.register(DrillRenderer.ROD);
             e.register(DrillRenderer.BIT);
+            e.register(QuarryRenderer.BEAM);
+            e.register(QuarryRenderer.HEAD);
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);

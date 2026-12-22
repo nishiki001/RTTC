@@ -4,7 +4,6 @@ import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -12,24 +11,18 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** An {@link ElectricProcessorBlockEntity} with a front and a screen. Cables connect to every side. */
-public class ElectricMachineBlock extends ElectricBlock {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+public class ElectricMachineBlock extends FacingElectricBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     private final BiFunction<BlockPos, BlockState, ? extends ElectricProcessorBlockEntity> blockEntity;
@@ -40,7 +33,7 @@ public class ElectricMachineBlock extends ElectricBlock {
         super(properties);
         this.blockEntity = blockEntity;
         this.hum = hum;
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+        registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
     @Override
@@ -50,12 +43,8 @@ public class ElectricMachineBlock extends ElectricBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LIT);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        super.createBlockStateDefinition(builder);
+        builder.add(LIT);
     }
 
     @Override
@@ -82,15 +71,5 @@ public class ElectricMachineBlock extends ElectricBlock {
         if (state.getValue(LIT) && random.nextInt(4) == 0) {
             level.playLocalSound(pos, this.hum.get(), SoundSource.BLOCKS, 0.3F, 0.8F + random.nextFloat() * 0.2F, false);
         }
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 }

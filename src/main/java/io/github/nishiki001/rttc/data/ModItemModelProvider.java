@@ -65,7 +65,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CIRCUIT.get());
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());
-        ModItems.ELECTRIC.forEach(item -> simpleBlockItem(item.get().getBlock()));
+        ModItems.ELECTRIC.stream().filter(item -> item.get().getBlock() != ModBlocks.LANDMARK.get()).forEach(item -> simpleBlockItem(item.get().getBlock()));
+        withExistingParent("landmark", "item/generated").texture("layer0", modLoc("block/landmark"));
         basicItem(ModItems.TUNNEL_BORE.get());
         withExistingParent("station_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/station_rail"));
         withExistingParent("routing_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/routing_rail")).texture("layer1", modLoc("block/routing_rail_plate"));

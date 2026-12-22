@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "item": "rttc:electric_drill"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "WMW",
+    "SDS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:quarry"
+  }
+}

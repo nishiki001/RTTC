@@ -9,8 +9,10 @@ import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MotorBlock;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlock;
+import io.github.nishiki001.rttc.content.electric.QuarryBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
@@ -65,6 +67,7 @@ import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -72,6 +75,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -204,6 +208,11 @@ public final class ModBlocks {
     public static final DeferredBlock<TransformerBlock> TRANSFORMER = ModRegistries.BLOCKS.register("transformer", () -> new TransformerBlock(electricMachine()));
     public static final DeferredBlock<SwitchBlock> SWITCH = ModRegistries.BLOCKS.register("power_switch", () -> new SwitchBlock(cable().sound(SoundType.METAL)));
     public static final DeferredBlock<TeslaCoilBlock> TESLA_COIL = ModRegistries.BLOCKS.register("tesla_coil", () -> new TeslaCoilBlock(electricMachine()));
+    public static final DeferredBlock<MotorBlock> MOTOR = ModRegistries.BLOCKS.register("electric_motor", () -> new MotorBlock(electricMachine()));
+    public static final DeferredBlock<QuarryBlock> QUARRY = ModRegistries.BLOCKS.register("quarry", () -> new QuarryBlock(electricMachine()));
+    /** Three of them mark what a quarry digs. */
+    public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
+            () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));
     public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(electricMachine()));
     public static final DeferredBlock<AccumulatorBlock> ACCUMULATOR = ModRegistries.BLOCKS.register("accumulator", () -> new AccumulatorBlock(electricMachine()));
     public static final DeferredBlock<LampBlock> LAMP = ModRegistries.BLOCKS.register("electric_lamp",

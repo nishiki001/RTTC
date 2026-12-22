@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:iron_shaft"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "CMA",
+    "KKK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:electric_motor"
+  }
+}

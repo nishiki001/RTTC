@@ -42,6 +42,7 @@ them from every side.
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |
+| **Electric Motor** | up to 5 kW | | Turns a shaft at its front with **1000 Nm at 4 rad/s**, half as much as a steam engine. With less to do it uses less |
 
 **Power Switch:** a piece of cable that you cut and connect again with a right-click. A redstone signal cuts it, too.
 
@@ -69,6 +70,17 @@ power of some dynamos a long way without an alternator.
 
 **Strikes monsters with lightning**: up to 3 of them every second, within 10 blocks, if it can see them. Each strike does 5 hearts of damage and takes 5 kJ. It needs 1000 V, and nothing while there are no monsters. A
 redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and a Block of Copper.
+
+### Quarry
+
+**Digs everything away, down to bedrock**, and puts it out at its front: into a chest, a pipe or a conveyor belt. Yellow and black beams show what it will dig, and the space between them is cleared as well.
+
+- Without anything else it digs the **9×9 blocks** behind it.
+- For another size, put **three Landmarks in an L**, up to 34 blocks apart, and the Quarry right beside the middle one, facing away from the L. It digs what is between them, up to 33×33 blocks. Right-click it before it
+  begins if you put down the landmarks later.
+- Every block takes 2 kJ. With its full 16 kW it digs **8 blocks a second**, with less power it is slower. It needs 1000 V.
+- It leaves chests and other blocks with something inside alone, and water and lava stay. It gets what a diamond pickaxe gets.
+- It only digs while its chunks are loaded.
 
 ## Building it
 

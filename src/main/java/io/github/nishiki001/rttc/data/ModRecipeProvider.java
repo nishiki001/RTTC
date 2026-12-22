@@ -412,6 +412,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" K ").pattern("CMC").pattern("KRK")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
                 .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MOTOR)
+                .pattern("KKK").pattern("CMA").pattern("KKK")
+                .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('A', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.QUARRY)
+                .pattern("SCS").pattern("WMW").pattern("SDS")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('D', ModItems.ELECTRIC_DRILL)
+                .unlockedBy("has_drill", has(ModItems.ELECTRIC_DRILL)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.LANDMARK).requires(Items.TORCH).requires(Tags.Items.GEMS_LAPIS)
+                .unlockedBy("has_quarry", has(ModBlocks.QUARRY)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DYNAMO)
                 .pattern(" K ").pattern("SMS").pattern(" K ")
                 .define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
