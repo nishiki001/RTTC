@@ -77,6 +77,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.DYNAMITES.forEach(item -> basicItem(item.get()));
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("gauge", modLoc("block/gauge_5"));
+        simpleBlockItem(ModBlocks.RADIO.get());
         simpleBlockItem(ModBlocks.CATWALK.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();

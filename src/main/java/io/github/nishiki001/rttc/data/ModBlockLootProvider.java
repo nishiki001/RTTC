@@ -85,6 +85,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ASPHALT.get());
         dropSelf(ModBlocks.CATWALK.get());
         dropSelf(ModBlocks.GAUGE.get());
+        dropSelf(ModBlocks.RADIO.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();
             add(block, block instanceof SlabBlock ? createSlabItemTable(block) : createSingleItemTable(block));

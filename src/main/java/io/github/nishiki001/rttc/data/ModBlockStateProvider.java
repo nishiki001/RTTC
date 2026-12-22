@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
@@ -166,6 +167,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
         factory();
         gauge();
+        radio();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
@@ -980,6 +982,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     .rotationY(facing.getAxis().isVertical() ? 0 : (int) facing.getOpposite().toYRot()).addModel()
                     .condition(GaugeBlock.FACING, facing).condition(property, value).end();
         }
+    }
+
+    private void radio() {
+        ModelFile off = radio("radio", "radio_front"), on = radio("radio_on", "radio_front_on");
+        horizontalBlock(ModBlocks.RADIO.get(), state -> state.getValue(RadioBlock.POWER) > 0 ? on : off);
+    }
+
+    /** The knobs are tinted, each with an index of its own. */
+    private ModelFile radio(String name, String front) {
+        BlockModelBuilder model = part(name, "radio_side").texture("front", modLoc("block/" + front)).texture("knob", modLoc("block/radio_knob")).texture("iron", mcLoc("block/iron_block"));
+        model.element().from(1, 0, 4).to(15, 10, 12).allFaces((face, builder) -> {
+            if (face == Direction.NORTH) {
+                builder.uvs(1, 6, 15, 16);
+            }
+            builder.texture(face == Direction.NORTH ? "#front" : "#metal");
+        }).end();
+        box(model, "#iron", 12, 10, 9, 13, 16, 10); // the aerial
+        for (int i = 0; i < RadioBlock.KNOBS; i++) {
+            int knob = i;
+            float x = 11 - 4 * i;
+            model.element().from(x, 1, 3).to(x + 2, 3, 4).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture("#knob").tintindex(knob)).end();
+        }
+        return model;
     }
 
     private void factory() {

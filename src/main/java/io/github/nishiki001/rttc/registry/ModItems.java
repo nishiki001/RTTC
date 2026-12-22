@@ -157,6 +157,7 @@ public final class ModItems {
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
+    public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     /** The other factory blocks. */
     public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(

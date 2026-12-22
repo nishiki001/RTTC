@@ -471,6 +471,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.GAUGE, 2)
                 .pattern(" P ").pattern("PGP").pattern(" R ").define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADIO, 2)
+                .pattern("TCT").pattern("RIR").pattern("TTT").define('T', ModItems.TREATED_PLANKS).define('C', ModItems.COPPER_COIL).define('R', Tags.Items.DUSTS_REDSTONE).define('I', ModTags.IRON_PLATES)
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
         factory(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DIESEL_LOCOMOTIVE)
                 .pattern("PPK").pattern("SMS").define('P', Items.PISTON).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER)).define('S', ModTags.STEEL_PLATES).define('M', Items.MINECART)

@@ -41,6 +41,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.FILLER.get(), ModBlocks.SOLAR_PANEL.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CATWALK.get(), ModBlocks.GAUGE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RADIO.get());
         ModItems.FACTORY.forEach(item -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock()));
         ModBlocks.SHEETS.forEach(sheet -> {
             tag(BlockTags.STAIRS).add(sheet.stairs().get());

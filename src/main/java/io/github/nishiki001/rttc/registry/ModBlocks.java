@@ -51,6 +51,7 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
@@ -276,6 +277,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RadioBlock> RADIO = ModRegistries.BLOCKS.register("radio",
+            () -> new RadioBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion()));
     // for the looks of a factory
     public static final DeferredBlock<SteelBeamBlock> STEEL_BEAM = ModRegistries.BLOCKS.register("steel_beam", () -> new SteelBeamBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));

@@ -318,6 +318,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
         add("block.rttc.gauge", "Gauge");
+        add("block.rttc.radio", "Radio");
+        add("message.rttc.radio.sends", "Sends on %s, %s, %s");
+        add("message.rttc.radio.receives", "Receives on %s, %s, %s");
+        add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");
         add("message.rttc.gauge.energy", "%s%% charged: %s of %s kJ");

@@ -40,6 +40,7 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
+import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
@@ -238,6 +239,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FillerBlockEntity>> FILLER = ModRegistries.BLOCK_ENTITY_TYPES.register("filler",
             () -> BlockEntityType.Builder.of(FillerBlockEntity::new, ModBlocks.FILLER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO = ModRegistries.BLOCK_ENTITY_TYPES.register("radio",
+            () -> BlockEntityType.Builder.of(RadioBlockEntity::new, ModBlocks.RADIO.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL = ModRegistries.BLOCK_ENTITY_TYPES.register("solar_panel",
             () -> BlockEntityType.Builder.of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY = ModRegistries.BLOCK_ENTITY_TYPES.register("quarry",

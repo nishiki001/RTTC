@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:copper_coil"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "RIR",
+    "TTT"
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:radio"
+  }
+}
