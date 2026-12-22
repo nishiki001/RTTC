@@ -120,6 +120,13 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Bronze Plate | Piston | Bronze Plate |
 | Iron Plate | Bronze Shaft | Iron Plate |
 
+**6 Conveyor Belts**
+
+| | | |
+|---|---|---|
+| Leather | Leather | Leather |
+| Treated Planks | Wooden Shaft | Treated Planks |
+
 **Beam Engine**
 
 | | | |

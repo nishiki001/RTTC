@@ -366,6 +366,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PPP").pattern("PCP").pattern("PPP")
                 .define('P', ItemTags.PLANKS).define('C', ModItems.CREOSOTE_BUCKET)
                 .unlockedBy("has_creosote", has(ModItems.CREOSOTE_BUCKET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.CONVEYOR_BELT, 6)
+                .pattern("LLL").pattern("PSP")
+                .define('L', Tags.Items.LEATHERS).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         stairBuilder(ModItems.TREATED_STAIRS, Ingredient.of(ModItems.TREATED_PLANKS)).unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.TREATED_SLAB, ModItems.TREATED_PLANKS);
     }

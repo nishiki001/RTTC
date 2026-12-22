@@ -80,6 +80,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.DRILL.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> dropSelf(pipe.get()));
         dropSelf(ModBlocks.ACTUATOR.get());
+        dropSelf(ModBlocks.CONVEYOR_BELT.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));

@@ -81,6 +81,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.creosote_bucket", "Creosote Bucket");
         add("block.rttc.creosote", "Creosote");
         add("fluid_type.rttc.creosote", "Creosote");
+        add("block.rttc.conveyor_belt", "Conveyor Belt");
+        add("jei.rttc.conveyor_belt", "Carries items, animals and you. Items go into the chest or machine at its end. Turn one belt with a shaft from the side or below: belts pass the power on, and each needs 10 Nm. A faster shaft makes a faster belt. Sneak to stand still.");
         add("block.rttc.treated_planks", "Treated Planks");
         add("block.rttc.treated_stairs", "Treated Stairs");
         add("block.rttc.treated_slab", "Treated Slab");

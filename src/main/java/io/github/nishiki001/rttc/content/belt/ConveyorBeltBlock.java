@@ -1,0 +1,120 @@
+package io.github.nishiki001.rttc.content.belt;
+
+import io.github.nishiki001.rttc.kinetic.KineticBlock;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * Moves whatever lies or stands on it, and puts items into the inventory at its end. Belts pass the power of a shaft on to each other.
+ * There is no block entity: the things on it are ordinary entities, which call {@link #entityInside} on both sides.
+ */
+public class ConveyorBeltBlock extends KineticBlock {
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    /** In Nm, for each belt. */
+    public static final int POWER = 10;
+    private static final double HEIGHT = 0.5;
+    /** Blocks a tick at 1 rad/s: 1 a second. */
+    private static final double SPEED_PER_RAD = 0.05;
+    /** What a tick on the ground leaves of the speed, before it moves again. */
+    private static final double FRICTION = 0.546, ITEM_FRICTION = 0.588;
+    private static final int INSERT_INTERVAL = 4;
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16 * HEIGHT, 16);
+
+    public ConveyorBeltBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(SPEED, 1));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING, SPEED);
+    }
+
+    @Override
+    public boolean connects(BlockState state, Direction side) {
+        return side != Direction.UP;
+    }
+
+    @Override
+    public int load() {
+        return POWER;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (!state.getValue(TURNING) || !pos.equals(entity.blockPosition()) || !entity.onGround() || entity.isShiftKeyDown() || entity.isPassenger()) {
+            return; // on two belts at once, only the one under its middle counts
+        }
+        Direction ahead = state.getValue(FACING);
+        double speed = SPEED_PER_RAD * state.getValue(SPEED);
+        Vec3 fromMiddle = entity.position().subtract(Vec3.atBottomCenterOf(pos));
+        Vec3 now = entity.getDeltaMovement();
+        if (!(entity instanceof ItemEntity item)) {
+            double push = speed / FRICTION - speed;
+            entity.setDeltaMovement(now.add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
+            return;
+        }
+        double toMiddleX = Mth.clamp(-fromMiddle.x, -speed, speed) * Math.abs(ahead.getStepZ()), toMiddleZ = Mth.clamp(-fromMiddle.z, -speed, speed) * Math.abs(ahead.getStepX());
+        item.setDeltaMovement((ahead.getStepX() * speed + toMiddleX) / ITEM_FRICTION, now.y, (ahead.getStepZ() * speed + toMiddleZ) / ITEM_FRICTION);
+        boolean atEnd = fromMiddle.x * ahead.getStepX() + fromMiddle.z * ahead.getStepZ() > 0.2;
+        if (atEnd && level instanceof ServerLevel server && (item.tickCount + item.getId()) % INSERT_INTERVAL == 0) {
+            insert(server, pos.relative(ahead), ahead.getOpposite(), item);
+        }
+    }
+
+    private static void insert(ServerLevel level, BlockPos pos, Direction side, ItemEntity item) {
+        IItemHandler inventory = KineticNetworks.loadedChunk(level, pos) == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        if (inventory == null || item.isRemoved()) {
+            return;
+        }
+        ItemStack stack = item.getItem(), rest = ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), false);
+        if (rest.isEmpty()) {
+            item.discard();
+        } else if (rest.getCount() != stack.getCount()) {
+            item.setItem(rest);
+        }
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+}

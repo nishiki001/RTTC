@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "PSP"
+  ],
+  "result": {
+    "count": 6,
+    "id": "rttc:conveyor_belt"
+  }
+}

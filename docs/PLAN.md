@@ -47,7 +47,7 @@ Then new content (talked over with Gemini, `consult-nextbatch`); when the list i
 9. [x] **Blast furnace** (3x3x4 of fire bricks, a hearth): iron ingot + coke → steel, faster with steam. Steel ingot, block, plate, shaft line (20000 Nm), tools.
    No steel chests or tanks.
 10. [x] **Beam engine**: a big visible steam engine multiblock for a large boiler, which makes steel shafts worth it.
-11. [ ] **Conveyor belts** of treated planks and leather on a shaft: carry items, mobs and players; faster shaft, faster belt.
+11. [x] **Conveyor belts** of treated planks and leather on a shaft: carry items, mobs and players; faster shaft, faster belt.
 12. [ ] **Stamp mill**: 2 raw ore → 3 crushed. Loud, visible, no screen. The macerator (2 for 1) stays for electricity. No washing step.
 13. [ ] **Lift** (rope and platform) and **fan** (pushes items and mobs, nothing else).
 14. [ ] **Harvester**: a scythe rotor that cuts and replants crops. **Tree saw**.

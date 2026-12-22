@@ -26,9 +26,10 @@ public final class KineticNetwork extends BlockNetwork {
     private final KineticNetworks owner;
     private final List<BlockPos> machines = new ArrayList<>();
     private int limit = Integer.MAX_VALUE;
+    private int load; // of the parts that aren't machines
 
     private long updated = Long.MIN_VALUE;
-    private int supply, demand, speed;
+    private int supply, demand, speed, shownSpeed;
     private boolean stuck, mismatched, turning, reversedX, reversedZ;
     private boolean shown; // whether the blocks have been told how they turn
     @Nullable
@@ -48,6 +49,7 @@ public final class KineticNetwork extends BlockNetwork {
     @Override
     protected void found(BlockPos pos, BlockState part) {
         this.limit = Math.min(this.limit, ((KineticPart) part.getBlock()).limit());
+        this.load += ((KineticPart) part.getBlock()).load();
         if (part.getBlock() instanceof EntityBlock) {
             this.machines.add(pos);
         }
@@ -109,7 +111,7 @@ public final class KineticNetwork extends BlockNetwork {
             return;
         }
         this.updated = now;
-        int made = 0, alongX = 0, alongZ = 0, needed = 0, speed = 0;
+        int made = 0, alongX = 0, alongZ = 0, needed = this.load, speed = 0;
         boolean pushed = false, mismatched = false;
         for (BlockPos pos : this.machines) {
             LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
@@ -146,11 +148,12 @@ public final class KineticNetwork extends BlockNetwork {
     }
 
     private void show(boolean turning, boolean reversedX, boolean reversedZ) {
-        if (this.shown && this.turning == turning && (!turning || this.reversedX == reversedX && this.reversedZ == reversedZ)) {
+        if (this.shown && this.turning == turning && (!turning || this.shownSpeed == this.speed && this.reversedX == reversedX && this.reversedZ == reversedZ)) {
             return;
         }
         this.shown = true;
         this.turning = turning;
+        this.shownSpeed = this.speed;
         this.reversedX = reversedX;
         this.reversedZ = reversedZ;
         this.parts.forEach(p -> {
@@ -162,6 +165,9 @@ public final class KineticNetwork extends BlockNetwork {
             BlockState now = state.setValue(KineticPart.TURNING, turning);
             if (turning && state.hasProperty(KineticPart.REVERSED)) { // a stopped one stays as it was
                 now = now.setValue(KineticPart.REVERSED, state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X ? reversedX : reversedZ);
+            }
+            if (turning && state.hasProperty(KineticPart.SPEED)) {
+                now = now.setValue(KineticPart.SPEED, this.speed);
             }
             if (now != state) {
                 this.level.setBlock(pos, now, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);

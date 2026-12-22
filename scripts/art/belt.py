@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""The conveyor belt: leather with seams that run north, between treated planks. Run creosote.py first. Usage: scripts/art/belt.py <programmer_art.zip>"""
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+from PIL import Image
+
+from ramps import IRON, shade, tinted
+
+OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
+LEATHER = [(38, 24, 16), (66, 42, 28), (92, 60, 40), (112, 76, 52), (134, 94, 66)]
+art = zipfile.ZipFile(sys.argv[1])
+wood = Image.open(OUT / "treated_planks.png").convert("RGBA")
+hide = tinted(Image.open(art.open("assets/minecraft/textures/block/terracotta.png")), LEATHER, 0.35, 0.75)
+
+
+def top(shift):
+    """A seam every 8 pixels; shift moves it to the top edge, which is ahead."""
+    im = wood.copy()
+    for y in range(16):
+        for x in range(2, 14):
+            along = (y + shift) % 8
+            colour = shade(LEATHER, 0.1) if along == 0 else shade(LEATHER, 0.95) if along == 1 else hide.getpixel((x, (y + shift) % 16))[:3]
+            im.putpixel((x, y), (*colour, 255))
+        for x in (2, 13):
+            im.putpixel((x, y), (*shade(LEATHER, 0), 255))
+    return im
+
+
+def side():
+    """The lower half: a plank with the ends of three rollers."""
+    im = wood.copy()
+    for middle in (3, 8, 13):
+        for x, y, level in ((-1, 0, 0.4), (0, 0, 0.75), (-1, 1, 0.2), (0, 1, 0.45)):
+            im.putpixel((middle + x, 11 + y), (*shade(IRON, level), 255))
+    return im
+
+
+def end():
+    """The belt going around its last roller."""
+    im = wood.copy()
+    for y in range(8, 16):
+        for x in range(2, 14):
+            im.putpixel((x, y), (*shade(LEATHER, (0.9, 0.75, 0.6, 0.45, 0.3, 0.15, 0.05, 0)[y - 8]), 255))
+    return im
+
+
+top(0).save(OUT / "conveyor_belt_top.png", optimize=True)
+for name, step, frametime in (("slow", 1, 1), ("medium", 2, 1), ("fast", 4, 1)):  # 0.8, 1.6 and 3.2 pixels a tick would be right
+    frames = [top(f * step) for f in range(16 // step)]
+    strip = Image.new("RGBA", (16, 16 * len(frames)))
+    for i, frame in enumerate(frames):
+        strip.paste(frame, (0, 16 * i))
+    path = OUT / f"conveyor_belt_top_{name}.png"
+    strip.save(path, optimize=True)
+    Path(f"{path}.mcmeta").write_text(json.dumps({"animation": {"frametime": frametime}}) + "\n")
+side().save(OUT / "conveyor_belt_side.png", optimize=True)
+end().save(OUT / "conveyor_belt_end.png", optimize=True)

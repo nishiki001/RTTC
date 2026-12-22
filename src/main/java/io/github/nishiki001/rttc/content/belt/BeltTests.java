@@ -1,0 +1,162 @@
+package io.github.nishiki001.rttc.content.belt;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class BeltTests {
+    private static final String EMPTY = "empty";
+
+    private BeltTests() {}
+
+    private static void belt(GameTestHelper h, BlockPos pos, Direction facing) {
+        h.setBlock(pos, ModBlocks.CONVEYOR_BELT.get().defaultBlockState().setValue(ConveyorBeltBlock.FACING, facing));
+    }
+
+    /** An engine with steam, on a shaft that ends at this place. */
+    private static void turn(GameTestHelper h, BlockPos belt) {
+        h.setBlock(belt.south(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        h.setBlock(belt.south(2), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(belt.south(3), ModBlocks.BOILER.get());
+        var boiler = h.getBlockEntity(belt.south(3));
+        var tag = boiler.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("steam", 2000);
+        boiler.loadWithComponents(tag, h.getLevel().registryAccess());
+    }
+
+    private static ItemEntity drop(GameTestHelper h, BlockPos pos, ItemStack stack) {
+        ItemEntity item = new ItemEntity(h.getLevel(), 0, 0, 0, stack, 0, 0, 0);
+        item.setPos(h.absoluteVec(pos.getBottomCenter().add(0, 0.6, 0.3)));
+        h.getLevel().addFreshEntity(item);
+        return item;
+    }
+
+    /** Along a belt, around a corner and into a chest. */
+    @GameTest(template = EMPTY)
+    public static void carriesItemsIntoChest(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 2, 3), corner = start.east(3), chest = corner.north(2);
+        for (int x = 0; x < 3; x++) {
+            belt(h, start.east(x), Direction.EAST);
+        }
+        belt(h, corner, Direction.NORTH);
+        belt(h, corner.north(), Direction.NORTH);
+        h.setBlock(chest, Blocks.CHEST);
+        turn(h, start);
+        drop(h, start, new ItemStack(Items.COBBLESTONE, 20));
+        h.runAfterDelay(10, () -> {
+            h.assertBlockProperty(corner, KineticPart.TURNING, true);
+            h.assertBlockProperty(corner, KineticPart.SPEED, 4);
+            int demand = KineticNetworks.at(h.getLevel(), h.absolutePos(start)).demand();
+            h.assertTrue(demand == 5 * ConveyorBeltBlock.POWER, "5 belts should need 50 Nm, need " + demand);
+        });
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(chest).countItem(Items.COBBLESTONE) == 20, "all of it should be in the chest");
+            h.assertEntityNotPresent(EntityType.ITEM);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void standsStillWithoutPower(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 2, 2);
+        belt(h, pos, Direction.EAST);
+        ItemEntity item = drop(h, pos, new ItemStack(Items.COBBLESTONE));
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(item.blockPosition().equals(h.absolutePos(pos)), "nothing should move it");
+            h.succeed();
+        });
+    }
+
+    /** 1 block a second for every rad/s. */
+    @GameTest(template = EMPTY)
+    public static void isAsFastAsItsShaft(GameTestHelper h) {
+        BlockPos start = new BlockPos(0, 2, 2);
+        for (int x = 0; x < 7; x++) {
+            belt(h, start.east(x), Direction.EAST);
+        }
+        turn(h, start);
+        ItemEntity item = drop(h, start, new ItemStack(Items.COBBLESTONE));
+        h.runAfterDelay(10, () -> {
+            double from = item.getX();
+            h.runAfterDelay(20, () -> {
+                double moved = item.getX() - from;
+                h.assertTrue(Math.abs(moved - 4) < 0.3, "should move 4 blocks a second, moved " + moved);
+                h.succeed();
+            });
+        });
+    }
+
+    /** What doesn't fit stays on the belt. */
+    @GameTest(template = EMPTY)
+    public static void waitsAtFullChest(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 2, 2);
+        belt(h, pos, Direction.EAST);
+        h.setBlock(pos.east(), Blocks.CHEST);
+        ChestBlockEntity chest = h.getBlockEntity(pos.east());
+        for (int i = 0; i < chest.getContainerSize(); i++) {
+            chest.setItem(i, new ItemStack(Items.COBBLESTONE, i == 0 ? 60 : 64));
+        }
+        turn(h, pos);
+        ItemEntity item = drop(h, pos, new ItemStack(Items.COBBLESTONE, 10));
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest");
+            h.assertTrue(item.isAlive() && item.getItem().getCount() == 6 && item.blockPosition().equals(h.absolutePos(pos)), "6 should wait on the belt");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void carriesAnimals(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 2, 2);
+        for (int x = 0; x < 5; x++) {
+            belt(h, start.east(x), Direction.EAST);
+        }
+        turn(h, start);
+        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, start.above());
+        h.runAfterDelay(35, () -> {
+            double moved = pig.getX() - h.absoluteVec(start.getBottomCenter()).x;
+            h.assertTrue(moved > 3, "the pig should ride along, moved " + moved);
+            h.succeed();
+        });
+    }
+
+    /** Machines at the end of a belt get its power too, and what they make lands on the next belt. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void feedsMachines(GameTestHelper h) {
+        BlockPos in = new BlockPos(1, 2, 2), saw = in.east(), out = saw.east();
+        belt(h, in, Direction.EAST);
+        h.setBlock(saw, ModBlocks.SAW.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        belt(h, out, Direction.EAST);
+        h.setBlock(out.east(), Blocks.CHEST);
+        turn(h, in);
+        h.setBlock(out.south(), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+        h.setBlock(saw.south(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        h.setBlock(in.south(), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+        drop(h, in, new ItemStack(Items.OAK_LOG, 2));
+        h.succeedWhen(() -> {
+            h.assertTrue(h.<ProcessorBlockEntity<?>>getBlockEntity(saw).isEmpty(), "still sawing");
+            int planks = h.<ChestBlockEntity>getBlockEntity(out.east()).countItem(Items.OAK_PLANKS);
+            h.assertTrue(planks == 12, "12 planks should arrive, not " + planks);
+        });
+    }
+}

@@ -4,9 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -33,10 +36,17 @@ public final class Ejector {
         if (inventory != null) {
             return ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), false);
         }
-        if (level.getBlockState(target).isFaceSturdy(level, target, facing.getOpposite())) {
+        BlockState front = level.getBlockState(target);
+        if (front.isFaceSturdy(level, target, facing.getOpposite())) {
             return stack;
         }
-        DefaultDispenseItemBehavior.spawnItem(level, stack.copy(), 2, facing, Vec3.atCenterOf(pos).relative(facing, 0.7));
+        VoxelShape floor = front.getCollisionShape(level, target);
+        if (!floor.isEmpty() && floor.max(Direction.Axis.Y) < 1) { // laid onto a slab or belt: thrown, it would fly over it
+            Vec3 middle = Vec3.atBottomCenterOf(target);
+            level.addFreshEntity(new ItemEntity(level, middle.x, middle.y + floor.max(Direction.Axis.Y), middle.z, stack.copy(), 0, 0, 0));
+        } else {
+            DefaultDispenseItemBehavior.spawnItem(level, stack.copy(), 2, facing, Vec3.atCenterOf(pos).relative(facing, 0.7));
+        }
         return ItemStack.EMPTY;
     }
 }

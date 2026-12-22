@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,speed=1,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 90
+    },
+    "facing=east,speed=1,turning=true": {
+      "model": "rttc:block/conveyor_belt_slow",
+      "y": 90
+    },
+    "facing=east,speed=2,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 90
+    },
+    "facing=east,speed=2,turning=true": {
+      "model": "rttc:block/conveyor_belt_medium",
+      "y": 90
+    },
+    "facing=east,speed=3,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 90
+    },
+    "facing=east,speed=3,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 90
+    },
+    "facing=east,speed=4,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 90
+    },
+    "facing=east,speed=4,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 90
+    },
+    "facing=north,speed=1,turning=false": {
+      "model": "rttc:block/conveyor_belt"
+    },
+    "facing=north,speed=1,turning=true": {
+      "model": "rttc:block/conveyor_belt_slow"
+    },
+    "facing=north,speed=2,turning=false": {
+      "model": "rttc:block/conveyor_belt"
+    },
+    "facing=north,speed=2,turning=true": {
+      "model": "rttc:block/conveyor_belt_medium"
+    },
+    "facing=north,speed=3,turning=false": {
+      "model": "rttc:block/conveyor_belt"
+    },
+    "facing=north,speed=3,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast"
+    },
+    "facing=north,speed=4,turning=false": {
+      "model": "rttc:block/conveyor_belt"
+    },
+    "facing=north,speed=4,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast"
+    },
+    "facing=south,speed=1,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 180
+    },
+    "facing=south,speed=1,turning=true": {
+      "model": "rttc:block/conveyor_belt_slow",
+      "y": 180
+    },
+    "facing=south,speed=2,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 180
+    },
+    "facing=south,speed=2,turning=true": {
+      "model": "rttc:block/conveyor_belt_medium",
+      "y": 180
+    },
+    "facing=south,speed=3,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 180
+    },
+    "facing=south,speed=3,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 180
+    },
+    "facing=south,speed=4,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 180
+    },
+    "facing=south,speed=4,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 180
+    },
+    "facing=west,speed=1,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 270
+    },
+    "facing=west,speed=1,turning=true": {
+      "model": "rttc:block/conveyor_belt_slow",
+      "y": 270
+    },
+    "facing=west,speed=2,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 270
+    },
+    "facing=west,speed=2,turning=true": {
+      "model": "rttc:block/conveyor_belt_medium",
+      "y": 270
+    },
+    "facing=west,speed=3,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 270
+    },
+    "facing=west,speed=3,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 270
+    },
+    "facing=west,speed=4,turning=false": {
+      "model": "rttc:block/conveyor_belt",
+      "y": 270
+    },
+    "facing=west,speed=4,turning=true": {
+      "model": "rttc:block/conveyor_belt_fast",
+      "y": 270
+    }
+  }
+}

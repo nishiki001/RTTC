@@ -357,3 +357,6 @@
   palette, like flint. Steel gets tools, plates, blocks and shafts, but no chest, tank or armor: a tier on everything would be a grind.
 - 2026-12-23: Beam engine = 8 steam engines = one large boiler, so there is no counting. It is the reason for steel shafts. A steam engine's steam follows its share of the
   work; for a single small engine that is still all or nothing. Moving parts of machines are drawn through `client/MovingPartRenderer`.
+- 2026-12-23: Conveyor belts are kinetic parts without a block entity; what lies on them stays an ordinary entity, moved in `entityInside` on both sides. The network writes its
+  speed into the block state (`KineticPart.SPEED`) and `KineticPart.load()` is the power a part without a block entity takes. Machines lay their output onto belts and slabs instead of
+  throwing it (`Ejector`).

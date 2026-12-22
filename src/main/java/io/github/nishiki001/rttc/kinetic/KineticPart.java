@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.kinetic;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
  * A block that power goes through: shafts and gearboxes, and the machines at their ends. Two neighbours are connected if both say
@@ -16,10 +17,18 @@ public interface KineticPart {
     /** On sources with a visible direction, next to HORIZONTAL_AXIS: which way it turns. Set by the network, the same for all that lie along one axis. */
     BooleanProperty REVERSED = BooleanProperty.create("reversed");
 
+    /** On parts whose look or work on the client depends on it: how fast it turns, in rad/s. Set by the network, and kept while it stands still. */
+    IntegerProperty SPEED = IntegerProperty.create("speed", 1, 4);
+
     boolean connects(BlockState state, Direction side);
 
     /** The most power it takes, in Nm. Machines take any. */
     default int limit() {
         return Integer.MAX_VALUE;
+    }
+
+    /** Power it takes just to turn, in Nm. For parts without a block entity; machines say what they need themselves. */
+    default int load() {
+        return 0;
     }
 }

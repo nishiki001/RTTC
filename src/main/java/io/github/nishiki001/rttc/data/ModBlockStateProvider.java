@@ -76,6 +76,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         steamEngine();
         tripHammer();
         beamEngine();
+        conveyorBelt();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
@@ -350,6 +351,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#wheel", 4, 1, 3, 12, 15, 5);
         box(model, "#wheel", 1, 4, 3.1F, 15, 12, 4.9F);
         box(model, "#wheel", 2.5F, 2.5F, 3.2F, 13.5F, 13.5F, 4.8F);
+    }
+
+    /** Facing north. The faster ones only have a faster texture. */
+    private void conveyorBelt() {
+        ModelFile still = conveyorBelt("conveyor_belt", "conveyor_belt_top");
+        ModelFile slow = conveyorBelt("conveyor_belt_slow", "conveyor_belt_top_slow"), medium = conveyorBelt("conveyor_belt_medium", "conveyor_belt_top_medium"),
+                fast = conveyorBelt("conveyor_belt_fast", "conveyor_belt_top_fast");
+        horizontalBlock(ModBlocks.CONVEYOR_BELT.get(), state -> !state.getValue(KineticPart.TURNING) ? still : switch (state.getValue(KineticPart.SPEED)) {
+            case 1 -> slow;
+            case 2 -> medium;
+            default -> fast;
+        });
+    }
+
+    private ModelFile conveyorBelt(String name, String top) {
+        return models().withExistingParent(name, mcLoc("block/block"))
+                .texture("particle", modLoc("block/treated_planks")).texture("top", modLoc("block/" + top)).texture("side", modLoc("block/conveyor_belt_side"))
+                .texture("end", modLoc("block/conveyor_belt_end"))
+                .element().from(0, 0, 0).to(16, 8, 16).allFaces((face, builder) -> {
+                    switch (face.getAxis()) {
+                        case Y -> builder.texture("#top").uvs(0, 0, 16, 16);
+                        case X -> builder.texture("#side").uvs(0, 8, 16, 16).cullface(face);
+                        case Z -> builder.texture("#end").uvs(0, 8, 16, 16).cullface(face);
+                    }
+                }).end();
     }
 
     /** The renderer draws everything that moves. Their middle is where they turn, so they reach far out of the block. */
