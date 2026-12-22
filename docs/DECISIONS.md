@@ -394,3 +394,6 @@
 - 2026-12-23: Battery tools: `EnergyItem` for everything with a battery, `PoweredToolItem` for tools that run on something (the rock drill moved onto it). Charging happens in the accumulator, no charger of its own.
   The chainsaw breaks each log as its player, so claims and spawn protection hold; tree and house are told apart by `Trees`, shared with the tree saw.
   The jetpack moves the player on the client, like all movement in vanilla. The server hears only "on" and "off", uses the energy itself and resets the counter that kicks for floating (accessor mixin, no other way in).
+- 2026-12-23: 1000 V. The voltage of a net is that of its strongest source; machines for less blow up, machines for more do nothing. An idle alternator already counts, so a mistake shows at once.
+  `ElectricBlock` is the base of blocks with a port, `GeneratorBlockEntity` of dynamo and alternator. The Power Terminal holds the energy and is the source, so the reactor can use it as well.
+  Lightning is one small packet with two ends; the client draws the zigzag itself (dust particles looked like a dotted line). A casing recipe gives 2, because the alternator takes 10.

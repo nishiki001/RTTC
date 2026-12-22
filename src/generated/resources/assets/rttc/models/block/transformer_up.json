@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/transformer_up",
+    "east": "rttc:block/transformer_up",
+    "north": "rttc:block/transformer_front",
+    "particle": "rttc:block/machine_casing",
+    "south": "rttc:block/machine_casing",
+    "up": "rttc:block/transformer_up",
+    "west": "rttc:block/transformer_up"
+  }
+}

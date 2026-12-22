@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
+import io.github.nishiki001.rttc.content.electric.SwitchBlock;
+import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
@@ -25,6 +27,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -114,6 +117,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         winch();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
+        powerSwitch();
+        simpleBlock(ModBlocks.WINDING.get(), models().cubeColumn("copper_winding", modLoc("block/copper_winding"), modLoc("block/copper_winding_top")));
+        simpleBlock(ModBlocks.POWER_TERMINAL.get());
+        simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
+        ModelFile alternator = electricMachine("alternator", "alternator_front");
+        horizontalBlock(ModBlocks.ALTERNATOR.get(), alternator);
+        ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),
+                modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/" + name)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
+        directional(ModBlocks.TRANSFORMER.get(), state -> transformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
         simpleBlock(ModBlocks.MACHINE_CASING.get());
         for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS)) {
             String name = machine.getId().getPath();
@@ -502,13 +514,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return models().orientable(name, casing, modLoc("block/" + front), casing);
     }
 
+    /** An insulated cable through a box with a lamp. */
+    private void powerSwitch() {
+        BlockModelBuilder on = part("power_switch", "power_switch"), off = part("power_switch_off", "power_switch_off");
+        box(on, "#metal", 3, 3, 3, 13, 13, 13);
+        box(off, "#metal", 3, 3, 3, 13, 13, 13);
+        MultiPartBlockStateBuilder box = getMultipartBuilder(ModBlocks.SWITCH.get()).part().modelFile(on).addModel().condition(SwitchBlock.OPEN, false).condition(SwitchBlock.POWERED, false).end()
+                .part().modelFile(off).addModel().condition(SwitchBlock.OPEN, true).end()
+                .part().modelFile(off).addModel().condition(SwitchBlock.OPEN, false).condition(SwitchBlock.POWERED, true).end();
+        arms(box, models().getExistingFile(modLoc("block/insulated_copper_cable_arm")));
+    }
+
     /** radius is half of how thick it is. */
     private void cable(Block block, String name, int radius) {
         int from = 8 - radius, to = 8 + radius;
         BlockModelBuilder middle = part(name, name), arm = part(name + "_arm", name);
         box(middle, "#metal", from, from, from, to, to, to);
         box(arm, "#metal", from, from, 0, to, to, from);
-        MultiPartBlockStateBuilder cable = getMultipartBuilder(block).part().modelFile(middle).addModel().end();
+        arms(getMultipartBuilder(block).part().modelFile(middle).addModel().end(), arm);
+    }
+
+    private static void arms(MultiPartBlockStateBuilder cable, ModelFile arm) {
         for (Direction side : Direction.values()) {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
             cable.part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).end();
@@ -699,9 +725,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** For a model that faces north. */
     private void directional(Block block, ModelFile model) {
+        directional(block, state -> model);
+    }
+
+    private void directional(Block block, Function<BlockState, ModelFile> models) {
         getVariantBuilder(block).forAllStates(state -> {
             Direction facing = state.getValue(DirectionalMachineBlock.FACING);
-            return ConfiguredModel.builder().modelFile(model).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
+            return ConfiguredModel.builder().modelFile(models.apply(state)).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
                     .rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
         });
     }

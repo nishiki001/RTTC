@@ -62,7 +62,7 @@ public final class ElectricNetwork extends BlockNetwork {
 
     @Override
     protected boolean connects(BlockState part, Direction side) {
-        return PipeShapeBlock.isConnected(part, side);
+        return PipeShapeBlock.isConnected(part, side) && ((CableBlock) part.getBlock()).carries(part);
     }
 
     @Override
@@ -87,9 +87,10 @@ public final class ElectricNetwork extends BlockNetwork {
         }
         this.sources = Group.of(ports, ElectricPort.Role.SOURCE);
         this.storages = Group.of(ports, ElectricPort.Role.STORAGE);
-        this.machines = Group.of(ports, ElectricPort.Role.MACHINE);
         this.voltage = Voltage.LOW;
         ports.keySet().stream().filter(p -> p.role() != ElectricPort.Role.MACHINE && p.voltage().compareTo(this.voltage) > 0).forEach(p -> this.voltage = p.voltage());
+        ports.keySet().removeIf(p -> p.voltage().compareTo(this.voltage) > 0); // machines for more volts do nothing
+        this.machines = Group.of(ports, ElectricPort.Role.MACHINE);
         int[][] next = nextParts();
         this.sourceToMachine = losses(next, this.sources, this.machines);
         this.storageToMachine = losses(next, this.storages, this.machines);

@@ -6,9 +6,12 @@ import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -26,6 +29,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -271,5 +276,149 @@ public final class ElectricTests {
 
     private static IItemHandler items(GameTestHelper h, BlockPos pos, Direction side) {
         return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), side);
+    }
+
+    private static void build(GameTestHelper h, BlockPos at, Block controller) {
+        ((MultiblockController) controller).multiblock().forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
+        BlockState state = controller.defaultBlockState();
+        h.setBlock(at, state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? state.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH) : state);
+    }
+
+    private static void transformer(GameTestHelper h, BlockPos pos, Direction high) {
+        h.setBlock(pos, ModBlocks.TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, high));
+    }
+
+    /** An accumulator, 1000 V in between, and a machine: up with redstone, down without. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void transformersStepUpAndDown(GameTestHelper h) {
+        BlockPos up = new BlockPos(1, 2, 3), down = new BlockPos(5, 2, 3), press = new BlockPos(5, 3, 4);
+        AccumulatorBlockEntity accumulator = accumulator(h, new BlockPos(1, 2, 5), 100_000);
+        h.setBlock(up.below(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(up, ModBlocks.TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, Direction.EAST).setValue(TransformerBlock.POWERED, true));
+        transformer(h, down, Direction.WEST);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), up.south(), 1);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), up.east(), 3);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), down.above(), 1);
+        place(h, press, ModBlocks.PLATE_PRESS.get());
+        slots(h, press).setItem(INPUT, new ItemStack(Items.IRON_INGOT, 8));
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(network(h, up.east()).voltage() == Voltage.HIGH && network(h, up.south()).voltage() == Voltage.LOW && network(h, down.above()).voltage() == Voltage.LOW, "voltages");
+            h.assertTrue(slots(h, press).getItem(OUTPUT).getCount() == 1, "the press should run at the other end");
+            h.assertTrue(h.<PlatePressBlockEntity>getBlockEntity(press).port.received() == PlatePressBlockEntity.WATTS, "with all it wants");
+            h.assertTrue(accumulator.energy.energy() < 95_000, "and the power has to come from somewhere");
+            h.setBlock(up.below(), Blocks.AIR);
+            h.runAfterDelay(20, () -> {
+                h.assertTrue(network(h, up.east()).voltage() == Voltage.LOW, "without redstone nothing makes 1000 V");
+                h.succeed();
+            });
+        });
+    }
+
+    /** The bang takes the machine, but nothing else. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void tooManyVoltsDestroyMachines(GameTestHelper h) {
+        BlockPos terminal = new BlockPos(1, 2, 3), lamp = new BlockPos(3, 2, 3), macerator = new BlockPos(2, 3, 3);
+        h.setBlock(terminal, ModBlocks.POWER_TERMINAL.get());
+        place(h, macerator, ModBlocks.MACERATOR.get());
+        slots(h, macerator).setItem(INPUT, new ItemStack(Items.RAW_IRON, 7));
+        place(h, lamp, ModBlocks.LAMP.get());
+        h.setBlock(lamp.above(), Blocks.DIRT);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), terminal.east(), 1);
+        h.runAfterDelay(40, () -> {
+            h.assertBlockPresent(Blocks.AIR, macerator);
+            h.assertBlockPresent(Blocks.AIR, lamp);
+            h.assertBlockPresent(Blocks.DIRT, lamp.above());
+            h.assertBlockPresent(ModBlocks.INSULATED_COPPER_CABLE.get(), terminal.east());
+            h.assertItemEntityCountIs(ModItems.MACHINE_CASING.get(), macerator, 6, 1);
+            h.assertItemEntityCountIs(Items.RAW_IRON, macerator, 6, 7);
+            h.succeed();
+        });
+    }
+
+    /** It needs its shape and a strong shaft. Driven by hand here, because no engine that is strong enough fits. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void alternatorFillsItsTerminal(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), shaft = at.north();
+        build(h, at, ModBlocks.ALTERNATOR.get());
+        AlternatorBlockEntity alternator = h.getBlockEntity(at);
+        h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.STEEL).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(AlternatorBlock.TERMINAL));
+        h.runAfterDelay(30, () -> {
+            var network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
+            h.assertTrue(alternator.store() == terminal.energy, "should find its terminal");
+            h.assertTrue(network.demand() == AlternatorBlockEntity.POWER, "should want 16000 Nm, wants " + network.demand());
+            terminal.energy.set(terminal.energy.capacity);
+            h.runAfterDelay(5, () -> {
+                h.assertTrue(alternator.demand() == 0, "should rest when it is full");
+                terminal.energy.set(0);
+                h.setBlock(at.above(), Blocks.AIR);
+                h.runAfterDelay(25, () -> {
+                    h.assertTrue(alternator.demand() == 0 && alternator.store() == null, "should stop when something is missing");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** By hand, by redstone, and back. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void switchCutsTheCable(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), machine = new BlockPos(5, 2, 3);
+        accumulator(h, new BlockPos(1, 2, 3), 100_000);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), new BlockPos(2, 2, 3), 1);
+        place(h, at, ModBlocks.SWITCH.get());
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), new BlockPos(4, 2, 3), 1);
+        place(h, machine, ModBlocks.MACERATOR.get());
+        MaceratorBlockEntity macerator = h.getBlockEntity(machine);
+        macerator.setItem(INPUT, new ItemStack(Items.RAW_IRON, 8));
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(macerator.port.received() > 0, "should run");
+            h.useBlock(at);
+            h.runAfterDelay(25, () -> {
+                h.assertTrue(macerator.port.received() == 0, "should be cut off");
+                h.useBlock(at);
+                h.runAfterDelay(25, () -> {
+                    h.assertTrue(macerator.port.received() > 0, "should run again");
+                    h.setBlock(at.above(), Blocks.REDSTONE_BLOCK);
+                    h.runAfterDelay(25, () -> {
+                        h.assertTrue(macerator.port.received() == 0, "redstone should cut it, too");
+                        h.succeed();
+                    });
+                });
+            });
+        });
+    }
+
+    /** Only monsters, only those it can see, and only while there is no redstone signal. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void teslaCoilStrikesMonsters(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 2, 1);
+        build(h, at, ModBlocks.TESLA_COIL.get());
+        for (int x = 2; x < 7; x++) {
+            for (int z = 0; z < 7; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        for (int y = 2; y < 7; y++) { // a hiding place in the corner
+            h.setBlock(new BlockPos(5, y, 6), Blocks.STONE);
+            h.setBlock(new BlockPos(5, y, 5), Blocks.STONE);
+            h.setBlock(new BlockPos(6, y, 5), Blocks.STONE);
+        }
+        h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+        TeslaCoilBlockEntity coil = h.getBlockEntity(at);
+        coil.energy.set(coil.energy.capacity);
+        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 2, 1));
+        var hidden = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 6));
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3));
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(husk.getHealth() == husk.getMaxHealth(), "it is turned off");
+            h.setBlock(at.west(), Blocks.AIR);
+            h.runAfterDelay(25, () -> {
+                h.assertTrue(husk.getHealth() < husk.getMaxHealth(), "should strike");
+                h.assertTrue(hidden.getHealth() == hidden.getMaxHealth() && pig.getHealth() == pig.getMaxHealth(), "nobody else");
+                h.assertTrue(coil.energy.energy() < coil.energy.capacity, "which costs energy");
+                h.succeed();
+            });
+        });
     }
 }

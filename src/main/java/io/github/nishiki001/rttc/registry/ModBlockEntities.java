@@ -2,11 +2,15 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.AlternatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.DynamoBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LampBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.electric.TeslaCoilBlockEntity;
+import io.github.nishiki001.rttc.content.electric.TransformerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -204,7 +208,23 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlatePressBlockEntity>> PLATE_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("plate_press",
             () -> BlockEntityType.Builder.of(PlatePressBlockEntity::new, ModBlocks.PLATE_PRESS.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerTerminalBlockEntity>> POWER_TERMINAL = ModRegistries.BLOCK_ENTITY_TYPES.register("power_terminal",
+            () -> BlockEntityType.Builder.of(PowerTerminalBlockEntity::new, ModBlocks.POWER_TERMINAL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlternatorBlockEntity>> ALTERNATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("alternator",
+            () -> BlockEntityType.Builder.of(AlternatorBlockEntity::new, ModBlocks.ALTERNATOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransformerBlockEntity>> TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("transformer",
+            () -> BlockEntityType.Builder.of(TransformerBlockEntity::new, ModBlocks.TRANSFORMER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeslaCoilBlockEntity>> TESLA_COIL = ModRegistries.BLOCK_ENTITY_TYPES.register("tesla_coil",
+            () -> BlockEntityType.Builder.of(TeslaCoilBlockEntity::new, ModBlocks.TESLA_COIL.get()).build(null));
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, TESLA_COIL.get(), (coil, side) -> coil.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);

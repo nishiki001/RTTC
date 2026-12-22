@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:steel_shaft"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    }
+  },
+  "pattern": [
+    " K ",
+    "CMC",
+    " A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:alternator"
+  }
+}

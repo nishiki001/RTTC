@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:transformer",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:tesla_coil"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.tesla_coil.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:tesla_coil"
+    },
+    "title": {
+      "translate": "advancements.rttc.tesla_coil.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

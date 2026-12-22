@@ -4,11 +4,16 @@ import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
+import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PowerTerminalBlock;
+import io.github.nishiki001.rttc.content.electric.SwitchBlock;
+import io.github.nishiki001.rttc.content.electric.TeslaCoilBlock;
+import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -192,6 +197,13 @@ public final class ModBlocks {
             () -> new CableBlock(true, cable().sound(SoundType.WOOL)));
     /** What electric machines are built into. */
     public static final DeferredBlock<Block> MACHINE_CASING = ModRegistries.BLOCKS.register("machine_casing", () -> new Block(electricMachine()));
+    /** Copper wire on an iron core, a part of multiblocks. */
+    public static final DeferredBlock<Block> WINDING = ModRegistries.BLOCKS.register("copper_winding", () -> new Block(electricMachine().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)));
+    public static final DeferredBlock<PowerTerminalBlock> POWER_TERMINAL = ModRegistries.BLOCKS.register("power_terminal", () -> new PowerTerminalBlock(electricMachine()));
+    public static final DeferredBlock<AlternatorBlock> ALTERNATOR = ModRegistries.BLOCKS.register("alternator", () -> new AlternatorBlock(electricMachine()));
+    public static final DeferredBlock<TransformerBlock> TRANSFORMER = ModRegistries.BLOCKS.register("transformer", () -> new TransformerBlock(electricMachine()));
+    public static final DeferredBlock<SwitchBlock> SWITCH = ModRegistries.BLOCKS.register("power_switch", () -> new SwitchBlock(cable().sound(SoundType.METAL)));
+    public static final DeferredBlock<TeslaCoilBlock> TESLA_COIL = ModRegistries.BLOCKS.register("tesla_coil", () -> new TeslaCoilBlock(electricMachine()));
     public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(electricMachine()));
     public static final DeferredBlock<AccumulatorBlock> ACCUMULATOR = ModRegistries.BLOCKS.register("accumulator", () -> new AccumulatorBlock(electricMachine()));
     public static final DeferredBlock<LampBlock> LAMP = ModRegistries.BLOCKS.register("electric_lamp",

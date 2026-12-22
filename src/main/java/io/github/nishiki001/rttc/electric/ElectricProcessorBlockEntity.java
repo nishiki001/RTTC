@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Turns one item into another with electricity. With less power than it wants it works slower. It only takes power while it works. */
-public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEntity implements MenuProvider {
+public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEntity implements MenuProvider, ElectricBlock.Ticking {
     static final int DATA_PROGRESS = 0, DATA_RECEIVED = 1, DATA_LOSS = 2, DATA_WORKING = 3, DATA_POWER = 4, DATA_SIZE = 5;
     /** How long it looks busy after it last was, so that it doesn't flicker. */
     private static final int GLOW = 10;
@@ -57,7 +57,8 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
         this.port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     }
 
-    void serverTick() {
+    @Override
+    public void serverTick() {
         this.working = canWork();
         this.energy.setOpen(this.working);
         long now = this.level.getGameTime();

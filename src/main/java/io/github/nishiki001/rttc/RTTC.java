@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
+import io.github.nishiki001.rttc.content.electric.LightningPayload;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
@@ -37,6 +38,7 @@ public final class RTTC {
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
+        modBus.addListener(LightningPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);

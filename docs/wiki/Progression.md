@@ -52,6 +52,7 @@ stage is water and wind.
 10. **[Steel](Coke-and-Steel.md#blast-furnace).** Another bloomery and 39 Fire Bricks blocks become a blast furnace. Steel makes better tools, a steam-powered [Rock Drill](Gear.md#rock-drill) and the strongest shafts.
 11. **[Beam engine](Steam.md#beam-engine).** Steel plates and 2 Blocks of Steel turn a large boiler's steam into the power of eight engines, enough for a whole factory on one steel shaft.
 12. **[Electricity](Electricity.md).** A Dynamo on a windmill or steam engine, some copper cables, and a Macerator that makes 2 ingots out of every ore. The Electric Furnace also smelts iron, so the
-    bloomery can retire, and the Plate Press makes a plate from every ingot.
+    bloomery can retire, and the Plate Press makes a plate from every ingot. Then come [battery tools](Gear.md#battery) and a jetpack.
+13. **[1000 volts](Electricity.md#1000-volts).** An alternator turns the beam engine into 48 kW, transformers bring that to every corner of the base, and a Tesla Coil guards it.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

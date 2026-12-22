@@ -43,6 +43,33 @@ them from every side.
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |
 
+**Power Switch:** a piece of cable that you cut and connect again with a right-click. A redstone signal cuts it, too.
+
+## 1000 volts
+
+Everything so far runs on 100 V. With 1000 V, cables lose **only 0.1%** for each block instead of 1%, so power can come from far away. But **machines for 100 V blow up** when they are on the same cable: only the
+casing is left. A bare cable with 1000 V hurts six times as much, too.
+
+### Alternator
+
+Turns the 16000 Nm of a whole [beam engine](Steam.md#beam-engine) into **48 kW** with 1000 V, as much as 40 dynamos. The steel shaft goes in at the front of the controller, and the cable connects to the Power Terminal at
+the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1 Power Terminal:
+
+| Layer | Back | Middle | Front |
+|---|---|---|---|
+| Bottom | Casing, **Terminal**, Casing | Winding, Block of Steel, Winding | Casing, **Alternator**, Casing |
+| Top | 3 Casings | 3 Windings | 3 Casings |
+
+### Transformer
+
+The front, with the yellow stripes, is for 1000 V, all other sides are for 100 V. It makes 100 V out of 1000 V, up to 10 kW. **With a redstone signal** it does the opposite and makes 1000 V, so you can also send the
+power of some dynamos a long way without an alternator.
+
+### Tesla Coil
+
+**Strikes monsters with lightning**: up to 3 of them every second, within 10 blocks, if it can see them. Each strike does 5 hearts of damage and takes 5 kJ. It needs 1000 V, and nothing while there are no monsters. A
+redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and a Block of Copper.
+
 ## Building it
 
 Electric machines are built into a **Machine Casing** of 4 steel plates and 4 iron plates, so you need [steel](Coke-and-Steel.md) first. Most also need **Copper Coils** and a **Circuit**.

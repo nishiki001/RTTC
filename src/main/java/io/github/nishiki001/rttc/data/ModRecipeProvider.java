@@ -389,10 +389,29 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CRC").pattern("TPT").pattern("CRC")
                 .define('C', ModItems.COPPER_CABLE).define('R', Tags.Items.DUSTS_REDSTONE).define('T', ModTags.TIN_INGOTS).define('P', ModItems.TREATED_PLANKS)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING, 2)
                 .pattern("SIS").pattern("I I").pattern("SIS")
                 .define('S', ModTags.STEEL_PLATES).define('I', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WINDING)
+                .pattern("KK").pattern("KK").define('K', ModItems.COPPER_COIL)
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.POWER_TERMINAL).requires(ModItems.MACHINE_CASING).requires(ModItems.COPPER_COIL).requires(Items.BRICK, 2)
+                .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ALTERNATOR)
+                .pattern(" K ").pattern("CMC").pattern(" A ")
+                .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('A', ModBlocks.SHAFTS.get(KineticMaterial.STEEL))
+                .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TRANSFORMER)
+                .pattern("KIK").pattern("KMK").pattern("BIB")
+                .define('K', ModItems.COPPER_COIL).define('I', ModTags.IRON_PLATES).define('M', ModItems.MACHINE_CASING).define('B', Items.BRICK)
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.SWITCH).requires(Items.LEVER).requires(ModItems.INSULATED_COPPER_CABLE).requires(ModTags.IRON_PLATES)
+                .unlockedBy("has_cable", has(ModItems.INSULATED_COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TESLA_COIL)
+                .pattern(" K ").pattern("CMC").pattern("KRK")
+                .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
+                .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DYNAMO)
                 .pattern(" K ").pattern("SMS").pattern(" K ")
                 .define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))

@@ -36,7 +36,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.STEEL_BLOCK.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.MACERATOR.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(),
+                ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());

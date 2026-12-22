@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
@@ -11,7 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Has a second of light in store, so that it doesn't flicker. */
-public class LampBlockEntity extends BlockEntity {
+public class LampBlockEntity extends BlockEntity implements ElectricBlock.Ticking {
     public static final int WATTS = 40;
 
     private final EnergyStore energy = new EnergyStore(WATTS, WATTS / 10.0);
@@ -21,7 +22,8 @@ public class LampBlockEntity extends BlockEntity {
         super(ModBlockEntities.LAMP.get(), pos, state);
     }
 
-    void serverTick() {
+    @Override
+    public void serverTick() {
         boolean on = !this.level.hasNeighborSignal(this.worldPosition);
         boolean lit = getBlockState().getValue(LampBlock.LIT);
         this.energy.setOpen(on);

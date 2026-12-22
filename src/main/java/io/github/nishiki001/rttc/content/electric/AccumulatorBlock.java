@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.electric.ElectricBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
@@ -12,20 +13,16 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
 
 /** Keeps electricity for later, also when it is broken and put down somewhere else. Its front shows how full it is. */
-public class AccumulatorBlock extends BaseEntityBlock {
+public class AccumulatorBlock extends ElectricBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final int FULL = 8;
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, FULL);
@@ -51,19 +48,8 @@ public class AccumulatorBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AccumulatorBlockEntity(pos, state);
-    }
-
-    @Nullable
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (l, pos, s, be) -> ((AccumulatorBlockEntity) be).serverTick();
     }
 
     @Override

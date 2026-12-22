@@ -1,0 +1,36 @@
+package io.github.nishiki001.rttc.content.electric;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.netty.buffer.ByteBuf;
+import java.util.function.Consumer;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import org.joml.Vector3f;
+
+/** A flash between two places, only to look at. */
+public record LightningPayload(Vector3f from, Vector3f to) implements CustomPacketPayload {
+    public static final Type<LightningPayload> TYPE = new Type<>(RTTC.id("lightning"));
+    private static final StreamCodec<ByteBuf, LightningPayload> CODEC =
+            StreamCodec.composite(ByteBufCodecs.VECTOR3F, LightningPayload::from, ByteBufCodecs.VECTOR3F, LightningPayload::to, LightningPayload::new);
+    private static final double VISIBLE = 64;
+    /** Set by the client entry point. */
+    public static Consumer<LightningPayload> clientHandler = flash -> {};
+
+    public static void register(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(TYPE, CODEC, (flash, context) -> clientHandler.accept(flash));
+    }
+
+    static void send(ServerLevel level, Vec3 from, Vec3 to) {
+        PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new LightningPayload(from.toVector3f(), to.toVector3f()));
+    }
+
+    @Override
+    public Type<LightningPayload> type() {
+        return TYPE;
+    }
+}

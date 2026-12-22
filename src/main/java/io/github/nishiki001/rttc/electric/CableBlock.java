@@ -35,6 +35,11 @@ public class CableBlock extends PipeShapeBlock {
         return simpleCodec(p -> new CableBlock(this.insulated, p));
     }
 
+    /** Whether power gets through. */
+    protected boolean carries(BlockState state) {
+        return true;
+    }
+
     @Override
     protected boolean isPipe(Block block) {
         return block instanceof CableBlock;

@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "rttc:block/transformer",
+      "x": 90
+    },
+    "facing=down,powered=true": {
+      "model": "rttc:block/transformer_up",
+      "x": 90
+    },
+    "facing=east,powered=false": {
+      "model": "rttc:block/transformer",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "rttc:block/transformer_up",
+      "y": 90
+    },
+    "facing=north,powered=false": {
+      "model": "rttc:block/transformer"
+    },
+    "facing=north,powered=true": {
+      "model": "rttc:block/transformer_up"
+    },
+    "facing=south,powered=false": {
+      "model": "rttc:block/transformer",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "rttc:block/transformer_up",
+      "y": 180
+    },
+    "facing=up,powered=false": {
+      "model": "rttc:block/transformer",
+      "x": 270
+    },
+    "facing=up,powered=true": {
+      "model": "rttc:block/transformer_up",
+      "x": 270
+    },
+    "facing=west,powered=false": {
+      "model": "rttc:block/transformer",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "rttc:block/transformer_up",
+      "y": 270
+    }
+  }
+}

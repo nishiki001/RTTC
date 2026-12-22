@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.content.gear.BatteryItem;
+import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -28,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** Charges the item in one slot, and empties the battery in the other. */
-public class AccumulatorBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public class AccumulatorBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, ElectricBlock.Ticking {
     /** In J: an hour of a lamp, or 14 minutes of a macerator. */
     public static final int CAPACITY = 500_000;
     /** How much goes in or out, in W. */
@@ -67,7 +68,8 @@ public class AccumulatorBlockEntity extends BaseContainerBlockEntity implements 
         super(ModBlockEntities.ACCUMULATOR.get(), pos, state);
     }
 
-    void serverTick() {
+    @Override
+    public void serverTick() {
         this.outlets.run();
         if (isCharging()) {
             this.energy.use(EnergyItem.charge(this.items.get(CHARGED), (int) this.energy.available()));

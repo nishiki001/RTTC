@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    }
+  },
+  "pattern": [
+    "KIK",
+    "KMK",
+    "BIB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:transformer"
+  }
+}

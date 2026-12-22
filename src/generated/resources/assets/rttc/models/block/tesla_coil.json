@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/machine_casing",
+    "side": "rttc:block/tesla_coil",
+    "top": "rttc:block/copper_winding_top"
+  }
+}

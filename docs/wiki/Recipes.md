@@ -403,7 +403,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Tin Ingot | Treated Planks | Tin Ingot |
 | Copper Cable | Redstone Dust | Copper Cable |
 
-**Machine Casing**
+**Machine Casing** (2)
 
 | | | |
 |---|---|---|
@@ -474,3 +474,33 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Circuit | Steel Plate |
 | Battery | Steel Plate | Battery |
 | Fan | | Fan |
+
+**Power Switch**: Lever, Insulated Copper Cable, Iron Plate
+
+**Copper Winding**: 4 Copper Coils in a square
+
+**Power Terminal**: Machine Casing, Copper Coil, 2 Bricks (the item)
+
+**Alternator**
+
+| | | |
+|---|---|---|
+| | Copper Coil | |
+| Circuit | Machine Casing | Circuit |
+| | Steel Shaft | |
+
+**Transformer**
+
+| | | |
+|---|---|---|
+| Copper Coil | Iron Plate | Copper Coil |
+| Copper Coil | Machine Casing | Copper Coil |
+| Brick | Iron Plate | Brick |
+
+**Tesla Coil**
+
+| | | |
+|---|---|---|
+| | Copper Coil | |
+| Circuit | Machine Casing | Circuit |
+| Copper Coil | Block of Redstone | Copper Coil |
