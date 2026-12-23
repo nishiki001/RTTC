@@ -349,6 +349,12 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Raid siren**: calls monsters in waves, only when somebody asks for it, so that turrets, coils, wire and mines get something to do.
 - Not: submarine and deep sea (rejected twice), a project of the whole server in stages (that is the export depot), pipes that fetch things on request (slow, and nobody is keen on it).
 
+**R16, played by machine** (Claude, 2026-12-25): whole chains that nobody has tried by hand (`docs/LOG.md`), run for a long time as a simulation, as with the raids. Fix what comes up; no new blocks before that.
+- [ ] A. Cultivator to biofuel engine for some hours: does anything fill up or run dry?
+- [ ] B. A long oil railway with several scheduled trains and signals, also through a portal.
+- [ ] C. The fuel supply of the fusion reactor, and the Core Laser on it.
+- [ ] D. The bee family tree from wild bees to Void Bees in a Grand Apiary.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
