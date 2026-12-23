@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:steel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:sunshine_rocket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.weather_rocket.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:sunshine_rocket"
+    },
+    "title": {
+      "translate": "advancements.rttc.weather_rocket.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

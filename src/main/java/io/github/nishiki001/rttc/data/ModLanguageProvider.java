@@ -362,6 +362,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.alarm.3", "Two-tone");
         add("subtitles.rttc.alarm", "Alarm howls");
         add("jei.rttc.alarm", "Howls as long as it gets a redstone signal, and is heard 64 blocks away. Right-click to change the sound.");
+        add("item.rttc.sunshine_rocket", "Sunshine Rocket");
+        add("item.rttc.storm_rocket", "Storm Rocket");
+        add("entity.rttc.weather_rocket", "Weather Rocket");
+        add("jei.rttc.sunshine_rocket", "Right-click the ground under the open sky: it ends rain and storms, and the next day stays dry.");
+        add("jei.rttc.storm_rocket", "Right-click the ground under the open sky: it brings a thunderstorm for ten minutes. Mind your wooden shafts!");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

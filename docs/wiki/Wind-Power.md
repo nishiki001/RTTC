@@ -36,7 +36,7 @@ Some heights with everything else perfect:
 ## Storms
 
 One windmill at its best makes up to 780 Nm in rain, and wooden shafts take 800. In a **thunderstorm** it makes up to 1200, and
-wood breaks. Use iron shafts, or a clutch that you open when a storm comes. Two of the best windmills far
+wood breaks. Use iron shafts, a [sunshine rocket](Weather-Rockets.md), or a clutch that you open when a storm comes. Two of the best windmills far
 enough apart are too much for wood even in clear weather.
 
 ## Good to know

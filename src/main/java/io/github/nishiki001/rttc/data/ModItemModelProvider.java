@@ -90,6 +90,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        basicItem(ModItems.SUNSHINE_ROCKET.get());
+        basicItem(ModItems.STORM_ROCKET.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
         simpleBlockItem(ModBlocks.CATWALK.get());

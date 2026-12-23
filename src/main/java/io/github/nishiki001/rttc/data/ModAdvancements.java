@@ -119,6 +119,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("jetpack", "accumulator", ModItems.JETPACK, has(ModItems.JETPACK), "Up, Up and Away", "Make a jetpack"),
                 task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
                 task("steam_cannon", "steam_engine", ModItems.STEAM_CANNON, placed(ModBlocks.STEAM_CANNON.get()), "Air Mail", "Set up a steam cannon"),
+                task("weather_rocket", "steel", ModItems.SUNSHINE_ROCKET, has(ModItems.SUNSHINE_ROCKET), "Weather Forecast", "Make a sunshine rocket"),
                 task("zip_line", "iron", ModItems.ZIP_ROPE, has(ModItems.ZIP_ROPE), "Weeeee!", "Make a rope for a zip line"),
                 task("hot_air_balloon", "iron", ModItems.HOT_AIR_BALLOON, has(ModItems.HOT_AIR_BALLOON), "Around the World", "Make a hot air balloon. It may take more than 80 days"),
                 task("ruin", "root", ModItems.ADOBE_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.LOOT), "Finders Keepers", "Open the chest in an old ruin"),

@@ -491,6 +491,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.STEAM_CANNON)
                 .pattern("P P").pattern("PTP").pattern("CCC").define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('C', ModItems.BRONZE_CASING)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SUNSHINE_ROCKET).pattern(" P ").pattern("GSG").pattern("GFG").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GUNPOWDERS)
+                .define('S', Tags.Items.DUSTS_GLOWSTONE).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_rocket", has(Items.FIREWORK_ROCKET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORM_ROCKET).pattern(" P ").pattern("GWG").pattern("GFG").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GUNPOWDERS)
+                .define('W', Items.WATER_BUCKET).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_rocket", has(Items.FIREWORK_ROCKET)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_POST, 2).pattern("I").pattern("F").pattern("F").define('I', Tags.Items.INGOTS_IRON).define('F', ItemTags.WOODEN_FENCES)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)

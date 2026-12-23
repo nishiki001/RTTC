@@ -68,6 +68,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
+            e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);

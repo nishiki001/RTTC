@@ -26,6 +26,7 @@ import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import io.github.nishiki001.rttc.content.storage.CrateItem;
 import io.github.nishiki001.rttc.content.teleport.LinkingToolItem;
+import io.github.nishiki001.rttc.content.weather.WeatherRocketItem;
 import io.github.nishiki001.rttc.content.zipline.ZipRopeItem;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
@@ -168,6 +169,8 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
+    public static final DeferredItem<WeatherRocketItem> SUNSHINE_ROCKET = ModRegistries.ITEMS.registerItem("sunshine_rocket", p -> new WeatherRocketItem(p, false));
+    public static final DeferredItem<WeatherRocketItem> STORM_ROCKET = ModRegistries.ITEMS.registerItem("storm_rocket", p -> new WeatherRocketItem(p, true));
     public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
     public static final DeferredItem<ZipRopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", ZipRopeItem::new);
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);

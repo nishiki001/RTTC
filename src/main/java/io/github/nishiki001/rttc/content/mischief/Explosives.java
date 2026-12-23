@@ -67,6 +67,8 @@ public final class Explosives {
 
     public static void onSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            DispenserBlock.registerProjectileBehavior(ModItems.SUNSHINE_ROCKET);
+            DispenserBlock.registerProjectileBehavior(ModItems.STORM_ROCKET);
             ModItems.CHARGES.forEach(charge -> DispenserBlock.registerBehavior(charge, new DefaultDispenseItemBehavior() {
                 @Override
                 protected ItemStack execute(BlockSource source, ItemStack stack) {

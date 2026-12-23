@@ -17,6 +17,7 @@
 - [Hot Air Balloon](Balloon.md)
 - [Storage Crates](Crates.md)
 - [Logic and Cables](Logic.md)
+- [Weather Rockets](Weather-Rockets.md)
 - [Zip Line](Zip-Line.md)
 - [Ruins](Ruins.md)
 - [Gear](Gear.md)

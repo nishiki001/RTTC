@@ -98,6 +98,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
                         out.accept(ModItems.ENDER_POUCH.get());
+                        out.accept(ModItems.SUNSHINE_ROCKET.get());
+                        out.accept(ModItems.STORM_ROCKET.get());
                         out.accept(ModItems.ZIP_POST.get());
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());

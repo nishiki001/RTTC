@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "minecraft:firework_rocket"
+    },
+    "G": {
+      "tag": "c:gunpowders"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    " P ",
+    "GWG",
+    "GFG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:storm_rocket"
+  }
+}
