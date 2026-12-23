@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.machine;
 
+import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
@@ -69,6 +70,9 @@ public interface Described {
         }
         if (entity instanceof KineticMachine || KineticNetworks.at(level, pos) != null) {
             return KineticStatus.describe(level, pos);
+        }
+        if (state.getBlock() instanceof SolarPanelBlock panel) {
+            return panel.describe(level, pos);
         }
         ElectricNetwork cables = ElectricNetworks.at(level, pos);
         return cables == null ? null : cables.describe();

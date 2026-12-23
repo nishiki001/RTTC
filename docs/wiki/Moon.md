@@ -86,7 +86,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 You aren't the first. About one every 250 blocks stands what others have left:
 
 - **A lander**, with a flag beside it. The chest is in the cabin.
-- **An outpost** out of moon bricks, with a hole in its roof. The life support, the accumulator and four solar panels are still good.
+- **An outpost** out of moon bricks, with a hole in its roof. The life support, the accumulator four solar panels and their inverter are still good.
 - **A black monolith**, very rarely. Look below it.
 
 There is canned food, coffee, circuits, steel plates and batteries, and always one better thing: moon crystals, diamonds, a [diving helmet](Gear.md#diving-helmet), moon boots, a [magnet](Gear.md#magnet) or a record.
@@ -99,7 +99,7 @@ There is canned food, coffee, circuits, steel plates and batteries, and always o
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Battery | Steel Plate |
 
-Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels keep it going.
+Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
 
 ### Moon Field
 

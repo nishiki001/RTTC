@@ -395,6 +395,17 @@ for x in range(16):  # only the lowest 6 rows show
     for y, level in ((10, 0.9), (11, 0.6), (12, 0.6), (13, 0.55), (14, 0.5), (15, 0.25)):
         side.putpixel((x, y), (*shade(STEEL, level - (0.25 if x % 4 == 1 and 10 < y < 15 else 0)), 255))
 save(side, "solar_panel_side")
+inverter = CASING.copy()
+for y in range(4, 12):
+    for x in range(2, 14):
+        edge = x in (2, 13) or y in (4, 11)
+        inverter.putpixel((x, y), (*(shade(STEEL, 0.2) if edge else (16, 36, 26)), 255))
+for x, y in enumerate((8, 7, 6, 6, 7, 8, 9, 9, 8, 7)):
+    inverter.putpixel((x + 3, y), (*COLOURS["G"], 255))
+for x in range(4, 12, 3):
+    inverter.putpixel((x, 13), (*COLOURS["y"], 255))
+    inverter.putpixel((x + 1, 13), (*COLOURS["y"], 255))
+save(inverter, "inverter")
 frame = Image.new("RGBA", (16, 16))
 for y in range(16):
     for x in range(16):

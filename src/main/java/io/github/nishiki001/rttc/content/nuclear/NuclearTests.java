@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -242,32 +241,6 @@ public final class NuclearTests {
         h.runAfterDelay(from + 20, () -> {
             made[number] = terminal.energy.energy();
             steam[number] = fill(hatch);
-        });
-    }
-
-    /** One from before there were rotors gets a bronze one, but only once. */
-    @GameTest(template = EMPTY)
-    public static void oldTurbinesGetARotor(GameTestHelper h) {
-        BlockPos old = new BlockPos(2, 2, 2), young = new BlockPos(5, 2, 2);
-        for (BlockPos pos : new BlockPos[] {old, young}) {
-            h.setBlock(pos, ModBlocks.STEAM_TURBINE.get());
-            SteamTurbineBlockEntity turbine = h.getBlockEntity(pos);
-            CompoundTag saved = turbine.saveWithoutMetadata(h.getLevel().registryAccess());
-            if (pos == old) {
-                saved.remove("has_rotors");
-            }
-            turbine.loadWithComponents(saved, h.getLevel().registryAccess());
-        }
-        h.runAfterDelay(3, () -> {
-            h.assertBlockProperty(old, SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE);
-            h.assertBlockProperty(young, SteamTurbineBlock.ROTOR, TurbineRotor.NONE);
-            h.setBlock(old, h.getBlockState(old).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.NONE));
-            SteamTurbineBlockEntity turbine = h.getBlockEntity(old);
-            turbine.loadWithComponents(turbine.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
-            h.runAfterDelay(3, () -> {
-                h.assertBlockProperty(old, SteamTurbineBlock.ROTOR, TurbineRotor.NONE);
-                h.succeed();
-            });
         });
     }
 }

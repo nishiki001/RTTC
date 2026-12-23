@@ -1,24 +1,28 @@
 package io.github.nishiki001.rttc.content.electric;
 
-import com.mojang.serialization.MapCodec;
-import io.github.nishiki001.rttc.electric.ElectricBlock;
-import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.content.moon.Moon;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A little electricity for nothing, as long as the sun shines on it. */
-public class SolarPanelBlock extends ElectricBlock {
+/** A little electricity for nothing, as long as the sun shines on it. Part of a {@link SolarField}, which an inverter connects to the cables. */
+public class SolarPanelBlock extends Block {
     public static final int HEIGHT = 6;
+    /** At noon, and under a full moon; without clouds. */
+    public static final int WATTS = 200, MOON_WATTS = 400;
+    private static final double RAIN = 0.3, NEW_MOON = 0.4;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, HEIGHT, 16);
 
     /** Whether it runs on moonlight. */
@@ -29,9 +33,52 @@ public class SolarPanelBlock extends ElectricBlock {
         this.moon = moon;
     }
 
+    /** What it makes now. */
+    public double watts(Level level, BlockPos pos) {
+        return this.moon ? moonlight(level, pos) * MOON_WATTS : light(level, pos) * WATTS;
+    }
+
+    /** From 0 at night to 1 at noon. It must see the sky. */
+    public static double light(Level level, BlockPos pos) {
+        return sky(level, pos, 1);
+    }
+
+    /** From 0 by day to 1 at midnight under a full moon; less with each night until the new moon. */
+    public static double moonlight(Level level, BlockPos pos) {
+        return sky(level, pos, -1) * Mth.lerp(level.getMoonBrightness(), NEW_MOON, 1);
+    }
+
+    /** up: 1 for the sun, -1 for the moon, which is on the other side. */
+    private static double sky(Level level, BlockPos pos, int up) {
+        if (!level.dimensionType().hasSkyLight() || level.getBrightness(LightLayer.SKY, pos) < level.getMaxLightLevel()) {
+            return 0;
+        }
+        double height = Mth.clamp(2 * up * Mth.cos(level.getSunAngle(1)), 0, 1); // full power for most of the time
+        return Moon.isMoon(level) ? height : height * Mth.lerp(level.getRainLevel(1), 1, RAIN); // no clouds up there
+    }
+
+    /** For the player. */
+    public Component describe(ServerLevel level, BlockPos pos) {
+        long watts = Math.round(watts(level, pos));
+        SolarField field = SolarFields.at(level, pos);
+        String key = field == null || !field.hasInverter() ? "no_inverter" : watts > 0 ? "running" : "dark";
+        return Component.translatable("message.rttc.solar_panel." + key, watts);
+    }
+
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(p -> new SolarPanelBlock(this.moon, p));
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (level instanceof ServerLevel server) {
+            server.getData(ModAttachments.SOLAR_FIELDS).changed(pos);
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (level instanceof ServerLevel server) {
+            server.getData(ModAttachments.SOLAR_FIELDS).changed(pos);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -45,12 +92,13 @@ public class SolarPanelBlock extends ElectricBlock {
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new SolarPanelBlockEntity(pos, state);
-    }
-
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return Described.use(level, pos, player);
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel server) {
+            player.displayClientMessage(describe(server, pos), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

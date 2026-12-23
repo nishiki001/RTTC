@@ -161,12 +161,20 @@ ten times as fast. 100 V. Put it in front of your door.
 
 ![Solar panels, moon panels, a lightning collector and a weather station](images/sky.png)
 
-Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
-to it from below and from the sides.
+Makes up to **200 W** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky.
+
+**Cables don't connect to it.** Panels that touch each other are one field, and it needs an [inverter](#inverter).
+
+### Inverter
+
+![A field of solar and moon panels, the inverter and a cable](images/inverter.png)
+
+Goes **between solar panels and cables**. Put it beside or under any panel of a field, and it collects what the whole field makes and gives it to the cables, with **100 V**. One lets 10 kW through, as much as 50 solar panels make; two at
+one field share it. A field can have up to 512 panels, solar and [moon panels](#moon-panel) mixed. A right-click says how much it gets and from how many panels.
 
 ### Moon Panel
 
-1 Solar Panel and 4 [Moon Rocks](Moon.md#what-it-brings) make 1. It works at night: up to **400 W with 100 V** under a full moon, less each night after that, and still 160 W at new moon. By day it makes nothing, so put it next to your solar panels.
+1 Solar Panel and 4 [Moon Rocks](Moon.md#what-it-brings) make 1. It works at night: up to **400 W** under a full moon, less each night after that, and still 160 W at new moon. By day it makes nothing, so put it next to your solar panels: they are one field then, with the same inverter.
 
 ### Item Collector
 

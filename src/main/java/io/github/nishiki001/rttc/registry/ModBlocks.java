@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
+import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -412,6 +413,7 @@ public final class ModBlocks {
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(5, 1200)));
     public static final DeferredBlock<BuilderBlock> BUILDER = ModRegistries.BLOCKS.register("builder", () -> new BuilderBlock(electricMachine()));
     public static final DeferredBlock<FillerBlock> FILLER = ModRegistries.BLOCKS.register("filler", () -> new FillerBlock(electricMachine()));
+    public static final DeferredBlock<InverterBlock> INVERTER = ModRegistries.BLOCKS.register("inverter", () -> new InverterBlock(electricMachine()));
     public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = ModRegistries.BLOCKS.register("solar_panel", () -> new SolarPanelBlock(false, electricMachine().noOcclusion()));
     /** Three of them mark what a quarry digs, or where a filler works. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",

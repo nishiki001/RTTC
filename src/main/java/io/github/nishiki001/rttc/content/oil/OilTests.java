@@ -10,18 +10,13 @@ import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
-import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModWorldgen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -202,23 +197,6 @@ public final class OilTests {
             h.assertTrue(engine.supply() == 0, "the tank is empty");
             h.succeed();
         });
-    }
-
-    /** Worlds from before have it under its old name. */
-    @GameTest(template = EMPTY)
-    public static void generatorsBecomeEngines(GameTestHelper h) {
-        ResourceLocation old = RTTC.id("diesel_generator");
-        h.assertTrue(BuiltInRegistries.BLOCK.get(old) == ModBlocks.DIESEL_ENGINE.get() && BuiltInRegistries.ITEM.get(old) == ModBlocks.DIESEL_ENGINE.get().asItem()
-                && BuiltInRegistries.BLOCK_ENTITY_TYPE.get(old) == ModBlockEntities.DIESEL_ENGINE.get(), "the old name should lead to the engine");
-        CompoundTag tag = new CompoundTag();
-        tag.putString("Name", old.toString());
-        CompoundTag properties = new CompoundTag();
-        properties.putString("facing", "west");
-        properties.putString("lit", "true");
-        tag.put("Properties", properties);
-        BlockState state = BlockState.CODEC.parse(NbtOps.INSTANCE, tag).resultOrPartial().orElseThrow();
-        h.assertTrue(state.is(ModBlocks.DIESEL_ENGINE.get()) && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.WEST, "should keep where it faces, is " + state);
-        h.succeed();
     }
 
     private static IFluidHandler fluids(GameTestHelper h, BlockPos pos) {

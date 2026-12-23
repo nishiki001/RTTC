@@ -266,6 +266,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             simpleBlock(winding.get(), models().cubeColumn(name, modLoc("block/" + name), modLoc("block/" + name + "_top")));
         }
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
+        simpleBlock(ModBlocks.INVERTER.get(), models().cubeColumn("inverter", modLoc("block/inverter"), modLoc("block/machine_casing")));
         simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
         ModelFile motor = models().cube("electric_motor", modLoc("block/electric_motor"), modLoc("block/electric_motor"), modLoc("block/dynamo_front"), modLoc("block/machine_casing"),
                 modLoc("block/electric_motor"), modLoc("block/electric_motor")).texture("particle", modLoc("block/machine_casing"));

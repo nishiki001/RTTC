@@ -114,6 +114,7 @@
     "rttc:filler",
     "rttc:builder",
     "rttc:solar_panel",
+    "rttc:inverter",
     "rttc:macerator",
     "rttc:electric_furnace",
     "rttc:plate_press",

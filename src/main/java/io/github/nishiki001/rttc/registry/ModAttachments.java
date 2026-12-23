@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.electric.SolarFields;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
 import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
@@ -26,6 +27,11 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<FluidNetworks>> FLUID_NETWORKS =
             ModRegistries.ATTACHMENT_TYPES.register("fluid_networks",
                     () -> AttachmentType.builder(level -> new FluidNetworks((ServerLevel) level)).build());
+
+    /** Server levels only, like the ones above. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SolarFields>> SOLAR_FIELDS =
+            ModRegistries.ATTACHMENT_TYPES.register("solar_fields",
+                    () -> AttachmentType.builder(level -> new SolarFields((ServerLevel) level)).build());
 
     /** Server levels only, like the ones above. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<ElectricNetworks>> ELECTRIC_NETWORKS =

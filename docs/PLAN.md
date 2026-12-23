@@ -263,11 +263,11 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - Later (the user's idea, to talk over first): a **greenhouse**, a glass house around the field in which everything grows faster, together with the Cultivator.
 
 **R6, power** (talked over with Gemini on 2026-12-23), one commit for each step, with tests:
-- [x] A. **Diesel Engine** instead of the diesel generator: 16000 Nm at 4 rad/s, as strong as a beam engine, so it turns one alternator. 48 mB of diesel a second at full load, less with less to do. Built ones become engines (registry alias).
+- [x] A. **Diesel Engine** instead of the diesel generator: 16000 Nm at 4 rad/s, as strong as a beam engine, so it turns one alternator. 48 mB of diesel a second at full load, less with less to do.
 - [x] B. **Dynamos in three tiers by their magnets**: iron as now, cobalt, neodymium. Better ones get more out of the same shaft and take more torque. No new ore in the Overworld that explored worlds would lack: the metals come out of the macerator (cobalt from iron and copper ore, neodymium from uranium ore). Maybe later an electrolyzer as a second way to neodymium.
 - [x] C. **Alternator coils** to choose: copper, gold, superconducting (copper, neodymium and Moon Crystal). Mixed ones count one by one, so they can be replaced one at a time.
-- [x] D. **Turbine rotors** to choose: bronze 96 kW, steel 110 kW from the same steam. The best one (about 122 kW) comes with the Moon metal in R9. Turbines that stood before have a bronze one.
-- [ ] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.
+- [x] D. **Turbine rotors** to choose: bronze 96 kW, steel 110 kW from the same steam. The best one (about 122 kW) comes with the Moon metal in R9.
+- [x] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.
 - [ ] F. **Power lines** with 10,000 V and a line transformer at each end, strong enough for a turbine. Insulators don't connect to ordinary cables. Very long, little loss.
 - [ ] G. **Reactor sizes**: a small one with 3x3 places and a large one with 7x7; the one there is stays as it is, with its fuel.
 - [ ] H. **Lightning tower**: the taller the mast, the more strikes; coils around its foot keep more of each. Looked at when something changes, not every tick.

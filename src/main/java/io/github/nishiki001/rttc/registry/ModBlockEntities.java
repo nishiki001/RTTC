@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlockEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -48,7 +49,6 @@ import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerPoleBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.electric.QuarryBlockEntity;
-import io.github.nishiki001.rttc.content.electric.SolarPanelBlockEntity;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlockEntity;
 import io.github.nishiki001.rttc.content.electric.TransformerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
@@ -106,7 +106,6 @@ import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.content.zipline.ZipPostBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
@@ -388,8 +387,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamCannonBlockEntity>> STEAM_CANNON = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_cannon",
             () -> BlockEntityType.Builder.of(SteamCannonBlockEntity::new, ModBlocks.STEAM_CANNON.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL = ModRegistries.BLOCK_ENTITY_TYPES.register("solar_panel",
-            () -> BlockEntityType.Builder.of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get(), ModBlocks.MOON_PANEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InverterBlockEntity>> INVERTER = ModRegistries.BLOCK_ENTITY_TYPES.register("inverter",
+            () -> BlockEntityType.Builder.of(InverterBlockEntity::new, ModBlocks.INVERTER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY = ModRegistries.BLOCK_ENTITY_TYPES.register("quarry",
             () -> BlockEntityType.Builder.of(QuarryBlockEntity::new, ModBlocks.QUARRY.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -430,7 +429,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, FILLER.get(), (filler, side) -> filler.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BUILDER.get(), (builder, side) -> builder.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, SOLAR_PANEL.get(), (panel, side) -> panel.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, INVERTER.get(), (inverter, side) -> inverter.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, QUARRY.get(), (quarry, side) -> quarry.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);

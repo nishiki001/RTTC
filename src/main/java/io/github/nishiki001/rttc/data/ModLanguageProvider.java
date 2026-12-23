@@ -284,8 +284,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.filler", "Works between three Landmarks in an L, right beside the middle one. Sneak and right-click to choose: Flatten, Clear, Fill or Walls. It takes blocks from chests next to it, and what it digs comes out at its front. Every block takes 0.5 kJ. A redstone signal stops it.");
         add("block.rttc.solar_panel", "Solar Panel");
         add("message.rttc.solar_panel.running", "Makes %s W");
-        add("message.rttc.solar_panel.dark", "No sun");
-        add("jei.rttc.solar_panel", "Makes 200 W with 100 V while the sun shines on it, less in the morning, in the evening and in the rain, and nothing at night. Put cables under it.");
+        add("message.rttc.solar_panel.dark", "No light");
+        add("message.rttc.solar_panel.no_inverter", "Makes %s W, but no Inverter touches these panels");
+        add("block.rttc.inverter", "Inverter");
+        add("message.rttc.inverter.running", "%s W from %s panels");
+        add("message.rttc.inverter.dark", "%s W from %s panels: no light");
+        add("message.rttc.inverter.full", "%s W from %s panels, but it only lets %s W through");
+        add("message.rttc.inverter.no_panels", "Needs a solar panel next to it or on top of it");
+        add("message.rttc.inverter.too_many", "More than %s panels in one field");
+        add("jei.rttc.inverter", "Connects solar and moon panels with cables. Panels that touch each other are one field, and one Inverter beside or under it is enough for all of them. It gives 100 V and lets 10 kW through, as much as 50 solar panels make.");
+        add("jei.rttc.solar_panel", "Makes 200 W with 100 V while the sun shines on it, less in the morning, in the evening and in the rain, and nothing at night. Panels that touch each other work together, and cables need an Inverter next to them.");
         add("message.rttc.motor.empty", "Not enough electricity");
         add("message.rttc.quarry.done", "Finished: %s blocks dug");
         add("message.rttc.quarry.digging", "%s×%s, now at height %s: %s blocks dug, with %s W");
@@ -498,7 +506,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.recall_device.no_power", "Too little power for that way");
         add("message.rttc.monster_machine.alone", "Waits until somebody is within 120 blocks");
         add("block.rttc.moon_panel", "Moon Panel");
-        add("jei.rttc.moon_panel", "Makes up to 400 W out of moonlight. Best under a full moon, still 160 W at new moon, and nothing by day.");
+        add("jei.rttc.moon_panel", "Makes up to 400 W out of moonlight. Best under a full moon, still 160 W at new moon, and nothing by day. Like a Solar Panel it needs an Inverter.");
         add("block.rttc.weather_station", "Weather Station");
         add("jei.rttc.weather_station", "Knows the weather and when it will change. Redstone: 7 for rain, 15 for a thunderstorm.");
         add("message.rttc.weather_station.clear", "Clear for at least %s minutes");

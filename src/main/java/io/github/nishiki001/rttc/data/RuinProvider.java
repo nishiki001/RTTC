@@ -155,14 +155,14 @@ final class RuinProvider implements DataProvider {
     /** Somebody wanted to stay. Then a stone fell through the roof. */
     private static Drawing outpost() {
         return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MOON_BRICKS.get()).with('g', Blocks.GLASS).with('L', ModBlocks.LIFE_SUPPORT.get()).with('A', ModBlocks.ACCUMULATOR.get()).with('l', ModBlocks.MOON_LAMP.get())
-                .with('p', ModBlocks.SOLAR_PANEL.get()).with('s', ModBlocks.MOON_STONE.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT))
+                .with('p', ModBlocks.SOLAR_PANEL.get()).with('v', ModBlocks.INVERTER.get()).with('s', ModBlocks.MOON_STONE.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT))
                 .with('P', Blocks.POTTED_DEAD_BUSH).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.MOON_LOOT))
                 .layer("...........", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bblbbbbbb.", ".bbbbbbsbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".....b.....")
                 .layer("___________", "_bbbbbbbbb_", "_bn_kkt_Rb_", "_bu_____Pb_", "_b____sssb_", "_b_____s_b_", "_bLA_____b_", "_bbbb_bbbb_")
                 .layer("___________", "_bbgggggbb_", "_b_______b_", "_g_______g_", "_g____s__g_", "_g_______b_", "_b________s", "_bbbb_bbbb_")
                 .layer("___________", "_bbbbbbbbb_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_bbbbbbbbb_")
                 .layer("___________", "_bbbbbbbbb_", "_bbbbbbbbb_", "_bbbbb__bb_", "_bbbb____b_", "_bbbbb__bb_", "_bbbbbbbbb_", "_bbbbbbbbb_")
-                .layer("___________", "___________", "__pp_______", "__pp_______", "___________", "___________", "___________", "___________");
+                .layer("___________", "___________", "__ppv______", "__pp_______", "___________", "___________", "___________", "___________");
     }
 
     /** One by four by nine. It has always been here. */

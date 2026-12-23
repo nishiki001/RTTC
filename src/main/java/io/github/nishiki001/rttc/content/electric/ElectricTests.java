@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -723,31 +725,88 @@ public final class ElectricTests {
         });
     }
 
-    /** By day, under the sky and through cables; not at night and not under a roof. */
+    /** By day and under the sky; not at night and not under a roof. Three panels and an inverter are one field, and the one in the shade adds nothing. */
     @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)
-    public static void solarPanelNeedsSun(GameTestHelper h) {
+    public static void solarFieldNeedsSun(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         long time = level.getDayTime();
         level.setDayTime(6000);
-        BlockPos at = h.absolutePos(new BlockPos(3, 0, 3)).atY(200), other = at.east(3);
-        for (BlockPos panel : new BlockPos[] {at, other}) {
-            level.setBlockAndUpdate(panel, ModBlocks.SOLAR_PANEL.get().defaultBlockState());
+        BlockPos at = h.absolutePos(new BlockPos(2, 0, 3)).atY(200), other = at.east(2), inverter = at.below();
+        for (int i = 0; i < 3; i++) {
+            level.setBlockAndUpdate(at.east(i), ModBlocks.SOLAR_PANEL.get().defaultBlockState());
         }
-        BlockPos.betweenClosed(other.offset(-1, 1, -1), other.offset(1, 1, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState()));
+        level.setBlockAndUpdate(inverter, ModBlocks.INVERTER.get().defaultBlockState());
+        level.setBlockAndUpdate(other.above(), Blocks.STONE.defaultBlockState());
+        InverterBlockEntity entity = (InverterBlockEntity) level.getBlockEntity(inverter);
         h.startSequence().thenWaitUntil(() -> { // light is worked out on another thread
-            h.assertTrue(SolarPanelBlockEntity.light(level, at) == 1, "should be in the sun");
-            h.assertTrue(SolarPanelBlockEntity.light(level, other) == 0, "should be in the shade");
-            h.assertTrue(((SolarPanelBlockEntity) level.getBlockEntity(at)).energy.energy() > 0, "should have made something");
+            h.assertTrue(SolarPanelBlock.light(level, at) == 1, "should be in the sun");
+            h.assertTrue(SolarPanelBlock.light(level, other) == 0, "should be in the shade");
+            h.assertTrue(entity.energy.energy() > 0, "should have made something");
+            h.assertTrue(Math.abs(SolarFields.at(level, at).share() - 2 * SolarPanelBlock.WATTS) < 1e-6, "two of three have sun, makes " + SolarFields.at(level, at).share());
         }).thenExecute(() -> {
             level.setDayTime(18000);
-            double night = SolarPanelBlockEntity.light(level, at), moon = SolarPanelBlockEntity.moonlight(level, at);
+            double night = SolarPanelBlock.light(level, at), moon = SolarPanelBlock.moonlight(level, at);
             level.setDayTime(18000 + 4 * 24000);
-            double newMoon = SolarPanelBlockEntity.moonlight(level, at);
+            double newMoon = SolarPanelBlock.moonlight(level, at);
             level.setDayTime(time);
-            BlockPos.betweenClosed(at.offset(-1, 0, -1), other.offset(1, 1, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+            BlockPos.betweenClosed(inverter, other.above()).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
             h.assertTrue(night == 0, "should do nothing at night");
             h.assertTrue(moon == 1 && Math.abs(newMoon - 0.4) < 1e-6, "full moon " + moon + ", new moon " + newMoon);
         }).thenSucceed();
+    }
+
+    /** Cables never connect to a panel. Fields join and split, and two inverters at one field share it. */
+    @GameTest(template = EMPTY)
+    public static void invertersConnectFields(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos first = new BlockPos(1, 2, 3), last = first.east(4);
+        for (int i = 0; i < 5; i++) {
+            h.setBlock(first.east(i), i == 2 ? ModBlocks.MOON_PANEL.get() : ModBlocks.SOLAR_PANEL.get());
+        }
+        place(h, first.below(), ModBlocks.COPPER_CABLE.get());
+        place(h, first.north(), ModBlocks.COPPER_CABLE.get());
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(first.below()), Direction.UP) || PipeShapeBlock.isConnected(h.getBlockState(first.north()), Direction.SOUTH), "cables should not connect to panels");
+        h.assertTrue(level.getCapability(ElectricPort.CAPABILITY, h.absolutePos(first), Direction.DOWN) == null, "a panel has no port");
+        SolarField field = SolarFields.at(level, h.absolutePos(first));
+        h.assertTrue(field.size() == 5 && !field.hasInverter(), "both kinds are one field, is " + field.size());
+        BlockPos inverter = last.east();
+        h.setBlock(inverter, ModBlocks.INVERTER.get());
+        place(h, inverter.above(), ModBlocks.COPPER_CABLE.get());
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(inverter.above()), Direction.DOWN), "cables connect to the inverter");
+        h.assertTrue(SolarFields.at(level, h.absolutePos(first)).hasInverter(), "the field knows its inverter");
+        h.setBlock(first.east(2), Blocks.AIR);
+        h.assertTrue(!SolarFields.at(level, h.absolutePos(first)).hasInverter() && SolarFields.at(level, h.absolutePos(last)).hasInverter(), "two fields now, and one has no inverter");
+        h.setBlock(inverter, Blocks.AIR);
+        h.assertFalse(SolarFields.at(level, h.absolutePos(last)).hasInverter(), "the inverter is gone");
+        h.setBlock(last.above(), ModBlocks.INVERTER.get());
+        h.assertFalse(SolarFields.at(level, h.absolutePos(last)).hasInverter(), "nothing connects at the glass on top");
+        h.succeed();
+    }
+
+    /** Under the sky: two inverters share a field, and one lets only so much through. */
+    @GameTest(template = EMPTY, batch = "solar_panel_large", timeoutTicks = 1000)
+    public static void invertersShareAField(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        long time = level.getDayTime();
+        level.setDayTime(6000);
+        BlockPos corner = h.absolutePos(BlockPos.ZERO).atY(200), end = corner.offset(7, 0, 7);
+        BlockPos.betweenClosed(corner, end).forEach(pos -> level.setBlockAndUpdate(pos, ModBlocks.SOLAR_PANEL.get().defaultBlockState()));
+        level.setBlockAndUpdate(corner.below(), ModBlocks.INVERTER.get().defaultBlockState());
+        InverterBlockEntity inverter = (InverterBlockEntity) level.getBlockEntity(corner.below());
+        double all = 64 * SolarPanelBlock.WATTS;
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(BlockPos.betweenClosedStream(corner, end).allMatch(pos -> SolarPanelBlock.light(level, pos) == 1), "no light yet"))
+                .thenIdle(SolarField.INTERVAL * 2).thenExecute(() -> {
+                    h.assertTrue(Math.abs(SolarFields.at(level, corner).share() - all) < 1e-6, "one gets all of it");
+                    inverter.energy.set(0);
+                }).thenExecuteAfter(1, () -> {
+                    double made = inverter.energy.energy() * 20;
+                    level.setBlockAndUpdate(end.below(), ModBlocks.INVERTER.get().defaultBlockState());
+                    double share = SolarFields.at(level, corner).share();
+                    level.setDayTime(time);
+                    BlockPos.betweenClosed(corner.below(), end).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+                    h.assertTrue(Math.abs(made - InverterBlockEntity.WATTS) < 1e-6, "only 10 kW get through, is " + made);
+                    h.assertTrue(Math.abs(share - all / 2) < 1e-6, "two share it, is " + share);
+                }).thenSucceed();
     }
 
     /** Two cables that don't touch each other get no more out of it together than one would. */

@@ -679,6 +679,13 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Copper Coil | Machine Casing | Copper Coil |
 | Steel Plate | Circuit | Steel Plate |
 
+**Inverter**
+
+| | | |
+|---|---|---|
+| Copper Coil | Circuit | Copper Coil |
+| Steel Plate | Machine Casing | Steel Plate |
+
 **Solar Panel**
 
 | | | |

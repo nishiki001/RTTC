@@ -29,7 +29,7 @@ Electricity always begins with something that you already know:
 
 **A dynamo and an alternator do the same job.** The [dynamo](Electricity.md#dynamo) is one block and makes 100 V. The [alternator](Electricity.md#alternator) is a big machine, as good as 40 dynamos, and makes 1000 V. It isn't only for the Tesla coil: behind a [transformer](Electricity.md#transformer) it feeds everything you have.
 
-Some sources need no shaft at all: [solar panels](Electricity.md#solar-panel), the [lava generator](Electricity.md#lava-generator), both with 100 V.
+Some sources need no shaft at all: [solar panels](Electricity.md#solar-panel) with an [inverter](Electricity.md#inverter), and the [lava generator](Electricity.md#lava-generator), both with 100 V.
 
 ## 1. The first workshop
 
