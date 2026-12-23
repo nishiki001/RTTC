@@ -119,6 +119,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### One-Way Signals, and Trains Played for Hours
 - **What:** a Wrench turns a Signal Rail into a one-way signal with an arrow. Trains with a schedule plan their way by it, so two tracks side by side are a real passing place.
 - **Simulated for half an hour:** three diesel trains with four Tank Carts on 600 blocks of single track bring 110 buckets a minute, with nobody there. Without the arrows they blocked each other for ever.
+- **Also simulated, without a fault:** a fusion reactor at 4 MW for 40 minutes on five electrolyzers and one freezer, with a Core Laser on it (about 400 finds a minute), and all breeds of bees from wild ones to Void Bees in one Grand Apiary (twelve times five minutes).
 - **Bugs that this found, all fixed:** diesel trains now and then turned round in a curve; two trains could meet head-on on a long new line; trains could wait for each other on both sides of a portal; one last seed blocked the Fermenter for ever; the Cultivator said "It is working" over bare stone.
 - **How to get it:** Signal Rail and Wrench.
 - **Not tried by hand:** a real line of yours with several trains and portals.

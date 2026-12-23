@@ -55,7 +55,7 @@ In the **lowest layer**, on the outside, any shell can be something else:
 | **Lithium** | 1 a minute | [Clay](Lightning.md#battery-cells) in an electrolyzer |
 | **Liquid nitrogen** | 20 mB a second, also while it heats up | A [Freezer](Electricity.md#freezer) and an air compressor |
 
-Five electrolyzers keep it going, or a single one on Mars. If nobody needs its power, it only simmers on a tenth of the deuterium and lithium.
+Five electrolyzers keep it going, or a single one on Mars. They can hang on one pipe that also brings their water, but give the freezer a pipe of its own, or it fills up with water and makes ice. If nobody needs its power, it only simmers on a tenth of the deuterium and lithium.
 
 ## Lighting It
 

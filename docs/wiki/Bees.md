@@ -188,6 +188,8 @@ These are bred **and work only in a Grand Apiary**. Everything else is as in a B
 | Fallout | Ember and Gilded | hot | Raw Uranium, 10 of 100 |
 | Void | Dusk and Crystal | cold | Ender Pearl, 10 of 100 |
 
+From wild bees to **Void Bees** it takes twelve pairs, so an hour of breeding.
+
 **Frost and Ember Bees** like opposite climates. Set it to *Mild*, and both work at half speed; with an **Insulated Frame** both work at full speed.
 
 ## What else to make

@@ -352,8 +352,8 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R16, played by machine** (Claude, 2026-12-25): whole chains that nobody has tried by hand (`docs/LOG.md`), run for a long time as a simulation, as with the raids. Fix what comes up; no new blocks before that.
 - [x] A. Cultivator to biofuel engine for some hours: does anything fill up or run dry? Three hours at full speed, after a fix: one last seed blocked the Fermenter for ever.
 - [x] B. A long oil railway with several scheduled trains and signals, also through a portal. Fixed: fast locomotives turned round in curves, two first trains met on a long stretch, trains blocked each other at passing places (one-way signals) and in portals.
-- [ ] C. The fuel supply of the fusion reactor, and the Core Laser on it.
-- [ ] D. The bee family tree from wild bees to Void Bees in a Grand Apiary.
+- [x] C. The fuel supply of the fusion reactor, and the Core Laser on it: 40 minutes at 4 MW with five electrolyzers, one freezer and one air compressor. Nothing to fix.
+- [x] D. The bee family tree from wild bees to Void Bees in a Grand Apiary: twelve pairs, an hour in all. Nothing to fix; it is a test now (`familyTreeReachesVoidBees`).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

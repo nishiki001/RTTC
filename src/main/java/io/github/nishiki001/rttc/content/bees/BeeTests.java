@@ -13,6 +13,8 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
 import java.util.Map;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -352,6 +354,44 @@ public final class BeeTests {
         tower.items.setStackInSlot(0, ModItems.SWARMS.get(BeeBreed.SMOKY).toStack());
         h.assertTrue(new HiveReport(((HiveMenu) tower.createMenu(1, player(h, "keeper").getInventory(), player(h, "keeper"))).report.data(), tower.tier).state(0) == HiveReport.State.PICKY, "and they don't work there");
         h.succeed();
+    }
+
+    /** The whole family tree in one building: from wild bees to Void Bees, each pair in some climate that the button offers, and with an insulated frame. */
+    @GameTest(template = EMPTY)
+    public static void familyTreeReachesVoidBees(GameTestHelper h) {
+        GrandApiaryBlockEntity apiary = grand(h);
+        BlockPos hatch = new BlockPos(1, 1, 1);
+        h.setBlock(hatch, ModBlocks.ENERGY_HATCH.get());
+        EnergyHatchBlockEntity power = h.getBlockEntity(hatch);
+        Set<BeeBreed> bred = EnumSet.copyOf(BeeBreed.WILD);
+        for (BeeBreed breed : BeeBreed.values()) {
+            if (BeeBreed.WILD.contains(breed)) {
+                continue;
+            }
+            h.assertTrue(bred.contains(breed.mother) && bred.contains(breed.father), breed + " needs bees that nobody has yet");
+            Item young = ModItems.SWARMS.get(breed).get();
+            for (int setting = 0; setting < 4 && count(apiary, young) == 0; setting++) {
+                clear(apiary);
+                apiary.items.setStackInSlot(0, ModItems.SWARMS.get(breed.mother).toStack());
+                apiary.items.setStackInSlot(1, ModItems.SWARMS.get(breed.father).toStack());
+                apiary.items.setStackInSlot(apiary.tier.swarms, ModItems.INSULATED_FRAME.toStack());
+                for (int steps = 0; steps < HiveBlockEntity.BROOD; steps++) {
+                    power.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+                    apiary.work(h.getLevel(), true, false);
+                }
+                apiary.nextClimate();
+            }
+            h.assertTrue(count(apiary, young) == 1, breed + " never come");
+            bred.add(breed);
+        }
+        h.assertTrue(bred.contains(BeeBreed.VOID) && bred.size() == BeeBreed.values().length, "all of them");
+        h.succeed();
+    }
+
+    private static void clear(HiveBlockEntity hive) {
+        for (int slot = 0; slot < hive.items.getSlots(); slot++) {
+            hive.items.setStackInSlot(slot, ItemStack.EMPTY);
+        }
     }
 
     /** Frames take turns, hatches carry items, and with a hole in the wall everybody stops. */
