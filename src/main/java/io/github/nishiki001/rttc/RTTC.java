@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc;
 
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
+import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.Graves;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
@@ -110,6 +111,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(ElectricGear::onChange);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onTravel);
         NeoForge.EVENT_BUS.addListener(LiftCage::onDismount);
+        NeoForge.EVENT_BUS.addListener(CableCar::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
         NeoForge.EVENT_BUS.addListener(Carrier::onLogout);
         NeoForge.EVENT_BUS.addListener(CrateBlock::onLeftClick);

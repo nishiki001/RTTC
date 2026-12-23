@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:steel_beam"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "PPP",
+    " B ",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:cable_pylon"
+  }
+}

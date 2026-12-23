@@ -2,7 +2,7 @@
 
 ![A power line above, a zip line below](images/power_line.png)
 
-**Slide from your base down to the farm.** It only needs iron and string, so it is the first fast way to travel.
+**Slide from your base down to the farm.** It only needs iron and string, so it is the first fast way to travel. With steel, a [cable car](Cable-Car.md) also goes up.
 
 **Zip Line Post**, gives 2 (any wooden fence will do)
 

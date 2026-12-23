@@ -67,6 +67,10 @@ public class RopeItem extends Item {
         if (other.isFull()) {
             return "full";
         }
+        String objection = other.objection(level, post);
+        if (objection != null) {
+            return objection;
+        }
         post.tie(other, rope);
         if (!free) {
             rope.shrink(1);

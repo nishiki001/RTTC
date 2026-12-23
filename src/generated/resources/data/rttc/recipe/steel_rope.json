@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "rttc:zip_rope"
+    }
+  },
+  "pattern": [
+    " PP",
+    "PSP",
+    "PP "
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:steel_rope"
+  }
+}

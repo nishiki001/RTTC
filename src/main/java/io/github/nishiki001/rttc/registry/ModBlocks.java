@@ -15,6 +15,8 @@ import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlock;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
+import io.github.nishiki001.rttc.content.cablecar.CableCarStationBlock;
+import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
 import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
@@ -557,6 +559,8 @@ public final class ModBlocks {
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE = ModRegistries.BLOCKS.register("power_pole", () -> new PowerPoleBlock(cable().strength(1.5F).sound(SoundType.STONE)));
     public static final DeferredBlock<GarlandHookBlock> GARLAND_HOOK = ModRegistries.BLOCKS.register("garland_hook", () -> new GarlandHookBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.3F)
             .sound(SoundType.LANTERN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(GarlandHookBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<CableCarStationBlock> CABLE_CAR_STATION = ModRegistries.BLOCKS.register("cable_car_station", () -> new CableCarStationBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<CablePylonBlock> CABLE_PYLON = ModRegistries.BLOCKS.register("cable_pylon", () -> new CablePylonBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));

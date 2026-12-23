@@ -35,7 +35,13 @@ public abstract class Carrier extends Entity {
             if (this.lerpSteps > 0) {
                 setPos(position().lerp(this.target, 1.0 / this.lerpSteps--));
             }
-        } else if (getFirstPassenger() instanceof LivingEntity rider) {
+        } else {
+            serverTick(level);
+        }
+    }
+
+    protected void serverTick(ServerLevel level) {
+        if (getFirstPassenger() instanceof LivingEntity rider) {
             carry(level, rider);
         } else {
             discard();
@@ -58,7 +64,7 @@ public abstract class Carrier extends Entity {
         }
     }
 
-    private void release(LivingEntity rider) {
+    protected void release(LivingEntity rider) {
         rider.stopRiding();
         rider.resetFallDistance();
         discard();

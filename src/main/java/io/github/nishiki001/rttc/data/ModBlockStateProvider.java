@@ -383,6 +383,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
         logicPlate();
         zipPost();
+        cableCar();
         garlands();
         redstoneCables();
         neonTubes();
@@ -2297,6 +2298,50 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder flag = models().withExistingParent("garland_flag", mcLoc("block/block")).texture("particle", "#flag").texture("flag", modLoc("block/garland_flag"));
         flag.element().from(3, -2, 8).to(13, 8, 8).face(Direction.NORTH).uvs(3, 0, 13, 10).texture("#flag").end().face(Direction.SOUTH).uvs(3, 0, 13, 10).texture("#flag").end().end();
         tint(flag);
+    }
+
+    /** The renderer draws the wheel, the arm, the ropes and the cabin, which is 13 pixels too low here: a model ends at 32. */
+    private void cableCar() {
+        BlockModelBuilder station = part("cable_car_station", "steel_block");
+        box(station, "#metal", 0, 0, 0, 16, 9, 16);
+        box(station, "#metal", 3, 9, 3, 13, 11, 13);
+        box(station, "#metal", 6, 11, 6, 10, 13, 10);
+        simpleBlock(ModBlocks.CABLE_CAR_STATION.get(), station);
+        BlockModelBuilder pylon = part("cable_pylon", "steel_block");
+        box(pylon, "#metal", 5, 0, 5, 11, 16, 11);
+        simpleBlock(ModBlocks.CABLE_PYLON.get(), pylon);
+        BlockModelBuilder arm = part("cable_pylon_arm", "steel_block").texture("iron", mcLoc("block/iron_block"));
+        largeBox(arm, "#metal", -16, 15.5F, 6, 32, 18.5F, 10);
+        largeBox(arm, "#iron", -16, 14, 4, -14, 16, 12);
+        largeBox(arm, "#iron", 30, 14, 4, 32, 16, 12);
+        box(part("steel_rope", "steel_block"), "#metal", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
+        BlockModelBuilder wheel = part("cable_car_wheel", "steel_block").texture("iron", mcLoc("block/iron_block")).texture("red", mcLoc("block/red_wool"));
+        largeBox(wheel, "#red", -14, 13.5F, 7, 30, 15.5F, 9);
+        largeBox(wheel, "#red", 7, 13.5F, -14, 9, 15.5F, 30);
+        for (int angle : new int[] {0, 45}) { // the rim, with eight sides
+            for (float[] side : new float[][] {{-16, -1.5F, -13.5F, 17.5F}, {29.5F, -1.5F, 32, 17.5F}, {-1.5F, -16, 17.5F, -13.5F}, {-1.5F, 29.5F, 17.5F, 32}}) {
+                wheel.element().from(side[0], 13, side[1]).to(side[2], 16, side[3]).rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(angle).end()
+                        .allFaces((face, builder) -> builder.uvs(0, 0, 16, 3).texture("#iron")).end();
+            }
+        }
+        BlockModelBuilder cabin = part("cable_car", "steel_block").texture("red", mcLoc("block/red_wool")).texture("iron", mcLoc("block/iron_block")).texture("floor", modLoc("block/treated_planks"))
+                .texture("glass", mcLoc("block/glass"));
+        largeBox(cabin, "#floor", -7, -13, -7, 23, -11.5F, 23);
+        largeBox(cabin, "#red", -7, 18, -7, 23, 20.5F, 23);
+        largeBox(cabin, "#iron", -3, 20.5F, -3, 19, 21.5F, 19);
+        for (int far : new int[] {-7, 22}) {
+            largeBox(cabin, "#red", far, -11.5F, -6, far + 1, 0, 22);
+            largeBox(cabin, "#red", -6, -11.5F, far, 22, 0, far + 1);
+            largeBox(cabin, "#iron", far, 0, -6, far + 1, 1, 22);
+            largeBox(cabin, "#iron", -6, 0, far, 22, 1, far + 1);
+            largeBox(cabin, "#iron", far, 0, 7.5F, far + 1, 18, 8.5F);
+            largeBox(cabin, "#iron", 7.5F, 0, far, 8.5F, 18, far + 1);
+            for (int other : new int[] {-7, 22}) {
+                largeBox(cabin, "#iron", far, -11.5F, other, far + 1, 18, other + 1);
+            }
+        }
+        largeBox(cabin, "#metal", 7, 21.5F, 6, 9, 31, 10);
+        largeBox(cabin, "#iron", 6.5F, 30, 3, 9.5F, 32, 13);
     }
 
     private void zipPost() {

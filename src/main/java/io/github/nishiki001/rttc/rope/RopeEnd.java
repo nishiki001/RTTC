@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.network.BlockNetworks;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -38,6 +39,17 @@ public abstract class RopeEnd extends BlockEntity {
     /** The same curve for whoever draws the rope and whoever slides down on it. */
     public RopeLine line(BlockPos other) {
         return RopeLine.between(this.worldPosition, other);
+    }
+
+    /** What is drawn for one rope: usually just that. */
+    public List<RopeLine> lines(BlockPos other) {
+        return List.of(line(other));
+    }
+
+    /** Why it can't be tied to that one, as the end of a message, or null. */
+    @Nullable
+    protected String objection(ServerLevel level, RopeEnd other) {
+        return null;
     }
 
     /** Called for both ends, on the server. */

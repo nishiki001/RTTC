@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
+import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
@@ -454,6 +455,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LaserProjectorBlockEntity::new, ModBlocks.LASER_PROJECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GarlandHookBlockEntity>> GARLAND_HOOK = ModRegistries.BLOCK_ENTITY_TYPES.register("garland_hook",
             () -> BlockEntityType.Builder.of(GarlandHookBlockEntity::new, ModBlocks.GARLAND_HOOK.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CablePostBlockEntity>> CABLE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("cable_post",
+            () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationClockBlockEntity>> STATION_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("station_clock",

@@ -89,6 +89,13 @@ for y in range(16):
             edge = far > 5.4 or 2.6 < far < 3.2
             coil.putpixel((x, y), ((104, 76, 42) if edge or strand == 0 else (164, 126, 74) if strand == 1 else (190, 152, 96)) + (255,))
 coil.save(OUT.parent / "item" / "zip_rope.png", optimize=True)
+steel = coil.copy()
+for y in range(16):
+    for x in range(16):
+        r, g, b, a = coil.getpixel((x, y))
+        grey = int((r * 3 + g * 5 + b * 2) / 10)
+        steel.putpixel((x, y), (min(255, int(grey * 1.15)), min(255, int(grey * 1.22)), min(255, int(grey * 1.32)), a))
+steel.save(OUT.parent / "item" / "steel_rope.png", optimize=True)
 tinted_coil(coil).save(OUT.parent / "item" / "power_line.png", optimize=True)
 
 # records: black, with grooves and a paper label

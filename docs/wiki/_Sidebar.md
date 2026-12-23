@@ -57,6 +57,7 @@
 ## Getting around
 
 - [Zip Line](Zip-Line.md)
+- [Cable Car](Cable-Car.md)
 - [Hot Air Balloon](Balloon.md)
 - [Steamboat](Steamboat.md)
 - [Roads](Roads.md)

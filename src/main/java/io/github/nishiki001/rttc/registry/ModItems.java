@@ -404,6 +404,8 @@ public final class ModItems {
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);
     public static final DeferredItem<GarlandItem> STRING_LIGHTS = ModRegistries.ITEMS.registerItem("string_lights", p -> new GarlandItem(true, p));
     public static final DeferredItem<GarlandItem> BUNTING = ModRegistries.ITEMS.registerItem("bunting", p -> new GarlandItem(false, p));
+    public static final DeferredItem<BlockItem> CABLE_CAR_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_CAR_STATION), CABLE_PYLON = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_PYLON);
+    public static final DeferredItem<RopeItem> STEEL_ROPE = ModRegistries.ITEMS.registerItem("steel_rope", p -> new RopeItem("cable_car", p));
     public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
     public static final DeferredItem<RopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", p -> new RopeItem("zip_line", p));
     public static final DeferredItem<BlockItem> POWER_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POWER_POLE);

@@ -227,6 +227,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("builders_wand", "plate", ModItems.BUILDERS_WAND, has(ModItems.BUILDERS_WAND), "Swish and Flick", "Make a builder's wand"),
                 task("sprinkler", "steam_engine", ModItems.SPRINKLER, placed(ModBlocks.SPRINKLER.get()), "Scattered Showers", "Put down a sprinkler"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
+                task("cable_car", "steel", ModItems.CABLE_CAR_STATION, placed(ModBlocks.CABLE_CAR_STATION.get()), "High Society", "Put up a station for a cable car"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),
                 task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Deep Breath", "Make a diving helmet"),
                 task("winch", "coke_oven", ModBlocks.WINCH, placed(ModBlocks.WINCH.get()), "Going Down", "Hang a winch over a mine shaft and ride its cage"),

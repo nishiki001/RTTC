@@ -84,6 +84,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
+            e.registerEntityRenderer(ModEntities.CABLE_CAR.get(), CableCarRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ROCKET_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.GRAPPLE_HOOK.get(), GrappleHookRenderer::new);
@@ -98,6 +99,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.SHOWCASE.get(), ShowcaseRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
@@ -209,6 +211,10 @@ public final class RTTCClient {
             e.register(HotAirBalloonRenderer.CLOTH);
             e.register(HotAirBalloonRenderer.FLAME);
             e.register(LiftCageRenderer.CAGE);
+            e.register(CableCarRenderer.CABIN);
+            e.register(CablePostRenderer.ROPE);
+            e.register(CablePostRenderer.ARM);
+            e.register(CablePostRenderer.WHEEL);
             e.register(LiftCageRenderer.ROPE);
             e.register(RopeRenderer.WIRE);
             e.register(GarlandRenderer.STRING);

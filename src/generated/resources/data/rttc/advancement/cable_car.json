@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:steel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:cable_car_station",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.cable_car.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:cable_car_station"
+    },
+    "title": {
+      "translate": "advancements.rttc.cable_car.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

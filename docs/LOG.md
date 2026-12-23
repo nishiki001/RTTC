@@ -59,3 +59,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 
 ### Fewer Chores
 - **What:** the Agitated Vat makes leather in 5 minutes instead of 10, and waits when the power stops instead of starting over. The Large Rocket has four seats instead of two, and brings Moon Dust home by itself: 6 to 8 titanium a flight.
+
+### Cable Car
+- **What:** a red cabin for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
+- **How to get it:** steel plates, steel beams and steel shafts; 200 Nm at each station.
+- **Not tried by hand:** four real players in one cabin, and a very long line over many pylons.

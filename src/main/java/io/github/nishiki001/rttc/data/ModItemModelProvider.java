@@ -259,6 +259,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        basicItem(ModItems.STEEL_ROPE.get());
         withExistingParent("garland_hook", modLoc("block/garland_hook"));
         for (String garland : List.of("string_lights", "bunting")) {
             ItemModelBuilder model = withExistingParent(garland, mcLoc("item/generated")).texture("layer0", modLoc("item/" + garland));
@@ -274,6 +275,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SUNSHINE_ROCKET.get());
         basicItem(ModItems.STORM_ROCKET.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
+        simpleBlockItem(ModBlocks.CABLE_CAR_STATION.get());
+        simpleBlockItem(ModBlocks.CABLE_PYLON.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
         withExistingParent("sentry_gun", modLoc("block/sentry_gun_item"));
         simpleBlockItem(ModBlocks.CATWALK.get());

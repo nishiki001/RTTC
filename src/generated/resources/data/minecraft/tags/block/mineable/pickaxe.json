@@ -1,5 +1,7 @@
 {
   "values": [
+    "rttc:cable_car_station",
+    "rttc:cable_pylon",
     "rttc:bronze_trophy",
     "rttc:gold_trophy",
     "rttc:titanium_trophy",
