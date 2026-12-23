@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Advancement;
@@ -781,6 +782,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.PAINT_SPRAYER).pattern(" B ").pattern("PGP").pattern(" P ").define('B', Items.STONE_BUTTON).define('G', Items.GLASS_BOTTLE).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PHONOGRAPH).pattern("C C").pattern(" C ").pattern("PSP").define('C', ModTags.COPPER_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        List<TagKey<Item>> labels = List.of(Tags.Items.DYES_ORANGE, Tags.Items.DYES_BLUE, Tags.Items.DYES_RED);
+        for (int i = 0; i < labels.size(); i++) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.RECORDS.get(i)).requires(ModFluids.TAR.bucket).requires(Items.PAPER).requires(labels.get(i))
+                    .unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
+        }
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

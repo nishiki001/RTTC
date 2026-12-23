@@ -25,5 +25,9 @@ public final class ModSounds {
 
     private ModSounds() {}
 
+    /** Tunes on records. */
+    public static final List<DeferredHolder<SoundEvent, SoundEvent>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line")
+            .map(name -> ModRegistries.SOUND_EVENTS.register("record." + name, id -> SoundEvent.createVariableRangeEvent(id))).toList();
+
     static void init() {}
 }

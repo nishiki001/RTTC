@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:coke_oven",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:phonograph",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.phonograph.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:phonograph"
+    },
+    "title": {
+      "translate": "advancements.rttc.phonograph.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

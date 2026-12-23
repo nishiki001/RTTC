@@ -366,6 +366,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.phonograph", "Phonograph");
+        add("item.rttc.record_waltz", "Record of the Steam Waltz");
+        add("item.rttc.record_night_shift", "Record of the Night Shift");
+        add("item.rttc.record_assembly_line", "Record of the Assembly Line");
+        add("jukebox_song.rttc.waltz", "RTTC - Steam Waltz");
+        add("jukebox_song.rttc.night_shift", "RTTC - Night Shift");
+        add("jukebox_song.rttc.assembly_line", "RTTC - Assembly Line");
+        add("jei.rttc.phonograph", "Plays a record again and again. A redstone signal stops it. Every music disc fits, and ours fit in a jukebox.");
         add("item.rttc.paint_sprayer", "Paint Sprayer");
         add("message.rttc.paint_sprayer.empty", "Empty. Hold a dye in your other hand");
         add("message.rttc.paint_sprayer.left", "%s, enough for %s blocks");

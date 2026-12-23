@@ -90,3 +90,18 @@ for y in range(16):
             coil.putpixel((x, y), ((104, 76, 42) if edge or strand == 0 else (164, 126, 74) if strand == 1 else (190, 152, 96)) + (255,))
 coil.save(OUT.parent / "item" / "zip_rope.png", optimize=True)
 tinted_coil(coil).save(OUT.parent / "item" / "power_line.png", optimize=True)
+
+# records: black, with grooves and a paper label
+for name, label in (("waltz", (222, 130, 40)), ("night_shift", (60, 84, 190)), ("assembly_line", (190, 44, 38))):
+    disc = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            far = math.hypot(x - 7.5, (y - 7.5) * 1.15)
+            if far < 1:
+                disc.putpixel((x, y), (20, 20, 20, 255))
+            elif far < 3:
+                disc.putpixel((x, y), (*label, 255) if x + y < 15 else (*(int(c * 0.75) for c in label), 255))
+            elif far < 7.4:
+                grey = 16 if far > 6.4 else 74 if abs(x - y) < 2 and int(far) % 2 else 34 + 14 * (int(far * 1.3) % 2)
+                disc.putpixel((x, y), (grey, grey, grey, 255))
+    disc.save(OUT.parent / "item" / f"record_{name}.png", optimize=True)

@@ -44,6 +44,30 @@
     ],
     "subtitle": "subtitles.rttc.calliope"
   },
+  "record.assembly_line": {
+    "sounds": [
+      {
+        "name": "rttc:record/assembly_line",
+        "stream": true
+      }
+    ]
+  },
+  "record.night_shift": {
+    "sounds": [
+      {
+        "name": "rttc:record/night_shift",
+        "stream": true
+      }
+    ]
+  },
+  "record.waltz": {
+    "sounds": [
+      {
+        "name": "rttc:record/waltz",
+        "stream": true
+      }
+    ]
+  },
   "steam_whistle": {
     "sounds": [
       {

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
@@ -172,6 +173,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        phonograph();
         livestock();
         simpleBlock(ModBlocks.FLOOD_GATE.get(), models().cubeBottomTop("flood_gate", modLoc("block/flood_gate_side"), modLoc("block/flood_gate_bottom"), modLoc("block/boiler_top")));
         levelCrossing();
@@ -719,6 +721,40 @@ public class ModBlockStateProvider extends BlockStateProvider {
             shearer.element().from(7, 11, z).to(9, 16, z + 0.5F).rotation().origin(8, 11, 8).axis(Direction.Axis.Z).angle(angle).end().allFaces((face, builder) -> builder.texture("#iron")).end();
         }
         horizontalBlock(ModBlocks.SHEARER.get(), state -> shearer);
+    }
+
+    private void phonograph() {
+        ModelFile[] phonographs = new ModelFile[2];
+        for (int record = 0; record < 2; record++) {
+            BlockModelBuilder model = part(record == 1 ? "phonograph_playing" : "phonograph", "treated_planks").texture("horn", mcLoc("block/gold_block")).texture("dark", mcLoc("block/coal_block")).texture("label", mcLoc("block/red_wool")).texture("inside", mcLoc("block/orange_terracotta"));
+            box(model, "#metal", 1, 0, 1, 15, 5, 15);
+            box(model, "#dark", 2, 5, 2, 12, 5.5F, 12); // the plate
+            box(model, "#horn", 12.5F, 5, 12.5F, 13.5F, 11, 13.5F);
+            box(model, "#horn", 7, 10, 12, 13.5F, 11, 13.5F);
+            box(model, "#horn", 6.5F, 6, 7, 7.5F, 6.5F, 13); // the arm with the needle
+            box(model, "#horn", 6, 9, 8, 10, 13, 12);
+            box(model, "#horn", 5, 8, 5, 11, 14, 8);
+            // the mouth: round, as far as boxes can be, and hollow
+            box(model, "#horn", 4.5F, 6.5F, 3, 11.5F, 15.5F, 5);
+            box(model, "#horn", 3.5F, 7.5F, 3, 12.5F, 14.5F, 5);
+            box(model, "#horn", 5, 6, 2, 11, 7, 3);
+            box(model, "#horn", 5, 15, 2, 11, 16, 3);
+            box(model, "#horn", 3, 8, 2, 4, 14, 3);
+            box(model, "#horn", 12, 8, 2, 13, 14, 3);
+            for (int x : new int[] {4, 11}) {
+                box(model, "#horn", x, 7, 2, x + 1, 8, 3);
+                box(model, "#horn", x, 14, 2, x + 1, 15, 3);
+            }
+            box(model, "#inside", 4, 8, 2.8F, 12, 14, 3);
+            box(model, "#inside", 5, 7, 2.8F, 11, 15, 3);
+            box(model, "#dark", 6.5F, 9.5F, 2.7F, 9.5F, 12.5F, 2.8F);
+            if (record == 1) {
+                box(model, "#dark", 2.5F, 5.5F, 2.5F, 11.5F, 6, 11.5F);
+                box(model, "#label", 5.5F, 6, 5.5F, 8.5F, 6.1F, 8.5F);
+            }
+            phonographs[record] = model;
+        }
+        horizontalBlock(ModBlocks.PHONOGRAPH.get(), state -> phonographs[state.getValue(PhonographBlock.HAS_RECORD) ? 1 : 0]);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

@@ -98,6 +98,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        simpleBlockItem(ModBlocks.PHONOGRAPH.get());
         simpleBlockItem(ModBlocks.SHEARER.get());
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.FLOOD_GATE.get());
@@ -112,6 +113,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        ModItems.RECORDS.forEach(record -> basicItem(record.get()));
         basicItem(ModItems.POWER_LINE.get());
         simpleBlockItem(ModBlocks.POWER_POLE.get());
         basicItem(ModItems.SCRAP.get());

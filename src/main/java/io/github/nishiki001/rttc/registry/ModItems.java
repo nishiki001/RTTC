@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.RTTC;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Rarity;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.boat.SteamboatItem;
@@ -140,6 +144,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
     public static final DeferredItem<BlockItem> SHEARER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHEARER);
     public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
+    public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

@@ -99,6 +99,24 @@ Shows the time of day on a wall, and glows a little. **Nine of them in a square*
 - **Sneak** to walk over it. A **redstone signal** stops it.
 - You aren't hurt by falling back to the height of the pad, only by what is deeper.
 
+## Phonograph
+
+| | | |
+|---|---|---|
+| Copper Plate | | Copper Plate |
+| | Copper Plate | |
+| Treated Planks | Iron Shaft | Treated Planks |
+
+**A jukebox that begins again** when the record is over. Right-click with a music disc to put it on, with an empty hand to take it off. It is quiet as long as it gets a redstone signal, and hoppers and pipes can change the record.
+
+The game's own discs fit, and there are three of **our own records**, which also fit in a jukebox. Press them out of [tar](Oil.md) in a crafting grid. You get the bucket back:
+
+| Record | From |
+|---|---|
+| Record of the Steam Waltz | Tar Bucket, Paper, Orange Dye |
+| Record of the Night Shift | Tar Bucket, Paper, Blue Dye |
+| Record of the Assembly Line | Tar Bucket, Paper, Red Dye |
+
 ## Neon Tubes
 
 **8 Neon Tubes** in any of the 16 colours

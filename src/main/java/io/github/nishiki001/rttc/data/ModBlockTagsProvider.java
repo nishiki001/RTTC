@@ -60,14 +60,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS);
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.HARVESTER.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.TREE_SAW.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.HARVESTER.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.TREE_SAW.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         tag(ModTags.REDSTONE_CABLES_REACH).addTags(BlockTags.DOORS, BlockTags.TRAPDOORS, BlockTags.FENCE_GATES).add(Blocks.REDSTONE_LAMP, Blocks.PISTON, Blocks.STICKY_PISTON, Blocks.DISPENSER, Blocks.DROPPER,
-                Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.ALARM.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
+                Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.ALARM.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
                 ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.REACTOR.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> tag(ModTags.REDSTONE_CABLES_REACH).add(tube.get()));
         ModBlocks.CLUTCHES.values().forEach(clutch -> tag(ModTags.REDSTONE_CABLES_REACH).add(clutch.get()));

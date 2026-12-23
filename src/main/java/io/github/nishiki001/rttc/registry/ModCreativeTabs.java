@@ -80,6 +80,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
+                        out.accept(ModItems.PHONOGRAPH.get());
+                        ModItems.RECORDS.forEach(out::accept);
                         out.accept(ModItems.SHEARER.get());
                         out.accept(ModItems.FEEDING_TROUGH.get());
                         out.accept(ModItems.FLOOD_GATE.get());

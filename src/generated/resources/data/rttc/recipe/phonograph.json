@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "S": {
+      "item": "rttc:iron_shaft"
+    }
+  },
+  "pattern": [
+    "C C",
+    " C ",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:phonograph"
+  }
+}
