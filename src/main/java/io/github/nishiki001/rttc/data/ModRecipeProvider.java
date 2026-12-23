@@ -459,6 +459,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.SWITCH).requires(Items.LEVER).requires(ModItems.INSULATED_COPPER_CABLE).requires(ModTags.IRON_PLATES)
                 .unlockedBy("has_cable", has(ModItems.INSULATED_COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BULLET, 16)
+                .pattern("I").pattern("G").pattern("C").define('I', Tags.Items.INGOTS_IRON).define('G', Tags.Items.GUNPOWDERS).define('C', ModTags.COPPER_PLATES)
+                .unlockedBy("has_gun", has(ModBlocks.SENTRY_GUN)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SENTRY_GUN)
                 .pattern(" D ").pattern("CMC").pattern("SSS")
                 .define('D', Items.DISPENSER).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES)
@@ -914,7 +917,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FREEZER).pattern("WCW").pattern("PMP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("BCB").pattern("DMD").pattern("BCB").define('B', Items.IRON_BARS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.GEMS_DIAMOND)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("SCS").pattern("DMD").pattern("SES")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', Items.ENDER_EYE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EXPERIENCE_DRAIN).pattern("BBB").pattern("LGL").pattern("PPP").define('B', Items.IRON_BARS).define('L', Tags.Items.GEMS_LAPIS).define('G', Items.GLASS_BOTTLE).define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);

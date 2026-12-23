@@ -65,7 +65,9 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.SLIME_BALL.builtInRegistryHolder(), EntityType.SLIME, false)
                 .add(Items.ENDER_PEARL.builtInRegistryHolder(), EntityType.ENDERMAN, false)
                 .add(Items.MAGMA_CREAM.builtInRegistryHolder(), EntityType.MAGMA_CUBE, false)
-                .add(Items.BLAZE_ROD.builtInRegistryHolder(), EntityType.BLAZE, false);
+                .add(Items.BLAZE_ROD.builtInRegistryHolder(), EntityType.BLAZE, false)
+                .add(Items.BREEZE_ROD.builtInRegistryHolder(), EntityType.BREEZE, false)
+                .add(Items.WITHER_SKELETON_SKULL.builtInRegistryHolder(), EntityType.WITHER_SKELETON, false);
         builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(ModItems.COKE, new FurnaceFuel(3200), false)
                 .add(ModFluids.CREOSOTE.bucket, new FurnaceFuel(4800), false)

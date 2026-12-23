@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "G": {
+      "tag": "c:gunpowders"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "I",
+    "G",
+    "C"
+  ],
+  "result": {
+    "count": 16,
+    "id": "rttc:bullet"
+  }
+}

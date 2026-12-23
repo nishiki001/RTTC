@@ -75,6 +75,27 @@ public final class TubeTests {
         });
     }
 
+    /** Round and round without an end, two up in every eight: the air is enough for four rounds and a half, and then they are back at the entrance. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void tubeAirRunsOut(GameTestHelper h) {
+        put(h, START);
+        BlockPos.betweenClosed(START.east(), START.offset(3, 2, 0)).forEach(pos -> {
+            if (!pos.equals(START.offset(2, 1, 0))) {
+                put(h, pos);
+            }
+        });
+        LivingEntity rider = ride(h, -90, 0);
+        int[] ticks = new int[1];
+        h.onEachTick(() -> {
+            ticks[0]++;
+            if (!rider.isPassenger()) {
+                h.assertTrue(ticks[0] > 50 && ticks[0] < 75, "one up counts as four, took " + ticks[0]);
+                h.assertTrue(rider.blockPosition().equals(h.absolutePos(START.west())), "should be at the entrance");
+                h.succeed();
+            }
+        });
+    }
+
     @GameTest(template = EMPTY)
     public static void tubeLetsGoWhenBroken(GameTestHelper h) {
         tubes(h);

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Barbed wire, the land mine and the neon tube, which the game colours. Usage: scripts/art/defence.py"""
+"""Barbed wire, the land mine, bullets and the neon tube, which the game colours. Usage: scripts/art/defence.py"""
 import math
 from pathlib import Path
 
 from PIL import Image
 
-from ramps import STEEL, shade
+from ramps import COPPER, GOLD, STEEL, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 wire = Image.new("RGBA", (16, 16))
@@ -36,3 +36,15 @@ for name, rows in (("neon_tube", (190, 255, 255, 170)), ("neon_tube_off", (84, 1
         for x in range(16):
             tube.putpixel((x, y), (*(rows[(y + 2) % 4],) * 3, 255))
     tube.save(OUT / f"{name}.png", optimize=True)
+
+bullets = Image.new("RGBA", (16, 16))
+for left, top in ((2, 6), (10, 5), (6, 3)):  # the middle one stands in front
+    for y in range(top, top + 10):
+        for x in range(left, left + 4):
+            row = y - top
+            if row == 0 and x in (left, left + 3):
+                continue
+            light = (0.55, 0.95, 0.7, 0.3)[x - left]
+            colour = shade(COPPER, light) if row < 3 else shade(GOLD, light * (0.55 if row in (3, 8) else 0.85))
+            bullets.putpixel((x, y), (*colour, 255))
+bullets.save(OUT.parent / "item/bullet.png", optimize=True)

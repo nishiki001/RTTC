@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -25,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
 public class TubeRide extends Carrier {
     /** In blocks a tick. */
     static final double SPEED = 0.6;
+    /** So many tubes far the air carries somebody, and one that goes up counts as so many. For high up there is the lift. */
+    static final int AIR = 64, CLIMB = 4;
     /** From the middle of a tube down to somebody who lies in it. */
     private static final double BELOW = 0.3;
     private static final double POP = 0.5;
@@ -34,6 +37,7 @@ public class TubeRide extends Carrier {
     private Direction startWay = Direction.NORTH, way = Direction.NORTH;
     /** From the last one to the next. */
     private double part;
+    private int spent;
 
     public TubeRide(EntityType<?> type, Level level) {
         super(type, level);
@@ -92,11 +96,16 @@ public class TubeRide extends Carrier {
         if (this.part >= 1) {
             this.part -= 1;
             this.last = next;
+            this.spent += this.way == Direction.UP ? CLIMB : 1;
             Direction back = this.way.getOpposite();
             Vec3 look = rider.getLookAngle();
             List<Direction> ways = PassengerTubeBlock.ways(state).stream().filter(side -> side != back).toList();
             if (ways.isEmpty()) {
                 leave(level, rider);
+                return;
+            }
+            if (this.spent >= AIR) {
+                fallBack(level, rider);
                 return;
             }
             this.way = ways.stream().max(Comparator.comparingDouble(side -> look.dot(Vec3.atLowerCornerOf(side.getNormal())))).orElseThrow();
@@ -113,6 +122,19 @@ public class TubeRide extends Carrier {
         rider.setDeltaMovement(Vec3.atLowerCornerOf(this.way.getNormal()).scale(POP));
         rider.hurtMarked = true;
         level.playSound(null, this.last, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.BLOCKS, 0.6F, 1.3F);
+    }
+
+    /** The air is used up: out at the entrance. */
+    private void fallBack(ServerLevel level, LivingEntity rider) {
+        this.last = this.start;
+        this.way = this.startWay.getOpposite();
+        this.part = 0;
+        setPos(place());
+        letGo(rider);
+        if (rider instanceof Player player) {
+            player.displayClientMessage(Component.translatable("message.rttc.passenger_tube.too_far"), true);
+        }
+        level.playSound(null, this.start, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.BLOCKS, 0.6F, 0.6F);
     }
 
     /** Out of a tube that ends that way, or back at the entrance if it is walled in, or at worst inside the glass, where nobody suffocates. */

@@ -163,7 +163,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("fruit", "farming", ModItems.MANGO, has(ModItems.LEMON, ModItems.MANGO), "Low-Hanging Fruit", "Find a lemon in birch leaves or a mango in jungle leaves"),
                 task("passenger_tube", "bronze", ModItems.PASSENGER_TUBE, placed(ModBlocks.PASSENGER_TUBE.get()), "Good News, Everyone", "Build a tube for people"),
                 task("freezer", "accumulator", ModItems.FREEZER, placed(ModBlocks.FREEZER.get()), "Ice, Ice", "Put up a freezer"),
-                task("monster_machine", "accumulator", ModItems.MONSTER_MACHINE, placed(ModBlocks.MONSTER_MACHINE.get()), "What Could Go Wrong?", "Put up a monster machine"),
+                task("monster_machine", "transformer", ModItems.MONSTER_MACHINE, placed(ModBlocks.MONSTER_MACHINE.get()), "What Could Go Wrong?", "Put up a monster machine"),
                 task("experience_drain", "bronze", ModItems.EXPERIENCE_DRAIN, placed(ModBlocks.EXPERIENCE_DRAIN.get()), "Brain Drain", "Put down an experience drain"),
                 task("neon_sign", "accumulator", ModItems.NEON_SIGN, placed(ModBlocks.NEON_SIGN.get()), "Open All Night", "Hang up a neon sign"),
                 task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),

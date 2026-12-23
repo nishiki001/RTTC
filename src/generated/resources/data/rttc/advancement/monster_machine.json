@@ -1,5 +1,5 @@
 {
-  "parent": "rttc:accumulator",
+  "parent": "rttc:transformer",
   "criteria": {
     "done": {
       "conditions": {

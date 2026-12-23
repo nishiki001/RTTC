@@ -487,7 +487,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAVA_GENERATOR.get(), (generator, side) -> generator.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LAVA_GENERATOR.get(), (generator, side) -> generator.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.bullets);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);

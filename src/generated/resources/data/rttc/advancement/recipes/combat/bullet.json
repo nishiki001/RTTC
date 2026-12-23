@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gun": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:sentry_gun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:bullet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gun"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:bullet"
+    ]
+  }
+}

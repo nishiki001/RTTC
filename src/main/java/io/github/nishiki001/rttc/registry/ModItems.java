@@ -292,6 +292,7 @@ public final class ModItems {
     public static final DeferredItem<Item> SCRAP = ModRegistries.ITEMS.registerSimpleItem("scrap");
     public static final DeferredItem<ScrapBoxItem> SCRAP_BOX = ModRegistries.ITEMS.registerItem("scrap_box", ScrapBoxItem::new);
     public static final DeferredItem<Item> COPPER_COIL = ModRegistries.ITEMS.registerSimpleItem("copper_coil");
+    public static final DeferredItem<Item> BULLET = ModRegistries.ITEMS.registerSimpleItem("bullet");
     public static final DeferredItem<Item> CIRCUIT = ModRegistries.ITEMS.registerSimpleItem("circuit");
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));

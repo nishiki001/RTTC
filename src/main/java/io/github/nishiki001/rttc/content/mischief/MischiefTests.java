@@ -157,12 +157,12 @@ public final class MischiefTests {
     public static void nukeGoesOnAfterReload(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos middle = h.absolutePos(new BlockPos(3, 0, 3)).atY(HIGH);
-        BlockPos near = middle.east(20), far = middle.above(34), beyond = middle.above(50) /* sideways it ends where the loaded chunks do */;
+        BlockPos near = middle.east(20), far = middle.above(68), beyond = middle.above(100) /* sideways it ends where the loaded chunks do */;
         List.of(near, far, beyond).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
         var golem = EntityType.IRON_GOLEM.create(level);
         golem.setNoGravity(true);
         golem.setNoAi(true);
-        golem.moveTo(Vec3.atCenterOf(middle.below(52)));
+        golem.moveTo(Vec3.atCenterOf(middle.below(100)));
         level.addFreshEntity(golem);
         NukeBlast first = ModEntities.NUKE_BLAST.get().create(level);
         first.setPos(Vec3.atCenterOf(middle));
@@ -173,7 +173,7 @@ public final class MischiefTests {
         boolean halfway = level.getBlockState(near).isAir() && !level.getBlockState(far).isAir();
         NukeBlast second = ModEntities.NUKE_BLAST.get().create(level);
         second.load(first.saveWithoutId(new CompoundTag()));
-        for (int i = 0; i < 80; i++) {
+        for (int i = 0; i < 300 && !second.saveWithoutId(new CompoundTag()).getBoolean("done"); i++) {
             second.tick();
         }
         boolean finished = level.getBlockState(far).isAir() && !level.getBlockState(beyond).isAir(), done = second.saveWithoutId(new CompoundTag()).getBoolean("done");

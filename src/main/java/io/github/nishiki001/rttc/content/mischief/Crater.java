@@ -25,19 +25,19 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * An explosion much too big for vanilla's, which does everything in one tick and drops every block. Rays go out in all directions, all of them
- * one block further a tick, until what is in their way has used up their strength. Blocks just vanish. Then the rim gets its updates, a few
+ * one block further a tick (or in a few ticks, where that would break too much at once), until what is in their way has used up their strength. Blocks just vanish. Then the rim gets its updates, a few
  * at a time, so that water flows in and sand falls. Nothing is loaded for it: it ends where the loaded chunks do.
  */
 final class Crater {
     /** Rays along the edge of a cube around the middle: less than about a block apart at the end. */
-    private static final int EDGE = 72;
+    private static final int EDGE = 144;
     private static final int RAYS = 6 * EDGE * EDGE;
     private static final float[] WAYS = ways();
     /** What a block costs a ray is 1 + (resistance + 2) / 12: 1 for air, 1.2 for dirt, 1.7 for stone, and 101 for obsidian. */
     private static final float SOFTNESS = 12, BASE = 2;
     private static final float UNEVEN = 0.12F;
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
-    private static final int RIM_PER_TICK = 1500;
+    private static final int RIM_PER_TICK = 4000, BREAK_PER_TICK = 8000;
     private static final int FIRE = 14; // one of so many
 
     private final ServerLevel level;
@@ -50,6 +50,9 @@ final class Crater {
     @Nullable
     private LongIterator updates;
     private int radius;
+    /** The ray that goes on with this block of the way, and whether any before it got through. */
+    private int next;
+    private boolean more;
     @Nullable
     private LevelChunk chunk;
 
@@ -96,6 +99,8 @@ final class Crater {
             return;
         }
         this.radius = tag.getInt("radius");
+        this.next = tag.getInt("next");
+        this.more = tag.getBoolean("more");
         this.rim.clear();
         for (int i = 0; i < RAYS; i++) {
             this.strength[i] = Float.intBitsToFloat(strengths[i]);
@@ -106,7 +111,7 @@ final class Crater {
         }
     }
 
-    /** That is a few hundred kB, but only for the seconds that it takes. */
+    /** That is one and a half MB before it is packed, but only for the seconds that it takes. */
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         int[] strengths = new int[RAYS];
@@ -116,6 +121,8 @@ final class Crater {
         tag.putIntArray("strength", strengths);
         tag.putLongArray("last", this.last);
         tag.putInt("radius", this.radius);
+        tag.putInt("next", this.next);
+        tag.putBoolean("more", this.more);
         return tag;
     }
 
@@ -160,9 +167,9 @@ final class Crater {
 
     private boolean grow() {
         LongOpenHashSet broken = new LongOpenHashSet();
-        boolean more = false;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < RAYS; i++) {
+        for (; this.next < RAYS && broken.size() < BREAK_PER_TICK; this.next++) {
+            int i = this.next;
             if (this.strength[i] <= 0) {
                 continue;
             }
@@ -174,16 +181,22 @@ final class Crater {
                 this.rim.add(this.last[i]);
                 continue;
             }
-            more = true;
+            this.more = true;
             this.last[i] = pos.asLong();
             if (!state.isAir()) {
                 broken.add(this.last[i]);
             }
         }
-        this.radius++;
         clear(broken);
         this.chunk = null;
-        return more;
+        if (this.next < RAYS) {
+            return true;
+        }
+        boolean goesOn = this.more;
+        this.radius++;
+        this.next = 0;
+        this.more = false;
+        return goesOn;
     }
 
     /** Null where nothing is loaded. Air outside of the world. */

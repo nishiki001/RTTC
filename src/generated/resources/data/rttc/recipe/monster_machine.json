@@ -2,23 +2,26 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
-    },
     "C": {
       "item": "rttc:circuit"
     },
     "D": {
-      "tag": "c:gems/diamond"
+      "tag": "c:storage_blocks/diamond"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
     },
     "M": {
       "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
-    "BCB",
+    "SCS",
     "DMD",
-    "BCB"
+    "SES"
   ],
   "result": {
     "count": 1,

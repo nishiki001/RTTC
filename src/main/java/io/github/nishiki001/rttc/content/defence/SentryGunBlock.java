@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 
-/** Shoots arrows at monsters. Sneak and right-click to take the arrows out; a redstone signal turns it off. */
+/** Shoots bullets at monsters. Sneak and right-click to take them out; a redstone signal turns it off. */
 public class SentryGunBlock extends ElectricBlock {
     private static final VoxelShape SHAPE = box(2, 0, 2, 14, 15, 14);
 
@@ -45,7 +45,7 @@ public class SentryGunBlock extends ElectricBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return level.getBlockEntity(pos) instanceof SentryGunBlockEntity gun ? MachineFilling.use(stack, level, player, hand, EmptyFluidHandler.INSTANCE, gun.arrows)
+        return level.getBlockEntity(pos) instanceof SentryGunBlockEntity gun ? MachineFilling.use(stack, level, player, hand, EmptyFluidHandler.INSTANCE, gun.bullets)
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -57,7 +57,7 @@ public class SentryGunBlock extends ElectricBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof SentryGunBlockEntity gun) {
-            popResource(level, pos, gun.arrows.getStackInSlot(0));
+            popResource(level, pos, gun.bullets.getStackInSlot(0));
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

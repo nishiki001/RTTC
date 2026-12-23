@@ -13,12 +13,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.joml.Vector3f;
 
 /** A flash between two places, only to look at. */
-public record FlashPayload(Vector3f from, Vector3f to, boolean laser) implements CustomPacketPayload {
-    public enum Look { LIGHTNING, LASER }
+public record FlashPayload(Vector3f from, Vector3f to, Look look) implements CustomPacketPayload {
+    public enum Look { LIGHTNING, LASER, BULLET }
 
     public static final Type<FlashPayload> TYPE = new Type<>(RTTC.id("flash"));
     private static final StreamCodec<ByteBuf, FlashPayload> CODEC =
-            StreamCodec.composite(ByteBufCodecs.VECTOR3F, FlashPayload::from, ByteBufCodecs.VECTOR3F, FlashPayload::to, ByteBufCodecs.BOOL, FlashPayload::laser, FlashPayload::new);
+            StreamCodec.composite(ByteBufCodecs.VECTOR3F, FlashPayload::from, ByteBufCodecs.VECTOR3F, FlashPayload::to, ByteBufCodecs.idMapper(i -> Look.values()[i], Look::ordinal), FlashPayload::look, FlashPayload::new);
     private static final double VISIBLE = 64;
     /** Set by the client entry point. */
     public static Consumer<FlashPayload> clientHandler = flash -> {};
@@ -28,7 +28,7 @@ public record FlashPayload(Vector3f from, Vector3f to, boolean laser) implements
     }
 
     public static void send(ServerLevel level, Vec3 from, Vec3 to, Look look) {
-        PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new FlashPayload(from.toVector3f(), to.toVector3f(), look == Look.LASER));
+        PacketDistributor.sendToPlayersNear(level, null, from.x, from.y, from.z, VISIBLE, new FlashPayload(from.toVector3f(), to.toVector3f(), look));
     }
 
     @Override

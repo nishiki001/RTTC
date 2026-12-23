@@ -564,3 +564,7 @@
   fuel of kerosene, 1:1; an oxidizer can come with the electrolyzer in R9. `RefiningBlockEntity` is what both share. **Gas** goes into large boilers: 1 mB is a tick of a small boiler's fire, so one tower heats one bronze boiler.
 - 2026-12-23: Anton on the distillation tower: corners of **steel beams**, not copper scaffolding, and it needs **steam** too: 50 mB a second for each level, so a small boiler is enough for four. Oil at the back of the foot and steam at its
   sides, so that no hatch has to tell two fluids apart.
+- 2026-12-24: R8, balance. **Nuke**: twice as far (about 50 blocks of stone, 90 of air), so four times the rays, and at most 8000 blocks a tick, because a whole shell of that size at once would stop the server for a moment.
+- 2026-12-24: The **sentry gun** needs our own Bullets instead of arrows, and 1 kJ a shot. They hit at once, like the Tesla coil, so all the aiming ahead is gone, and Endermen feel them. **Monster machine**: 1000 V and 16 kW, one in 4 seconds, up to
+  16 of a kind, and diamond blocks and an Eye of Ender in its recipe. **Passenger tube**: 64 tubes far, one upwards counts as 4 (Anton: endless ones would make the lift useless); whoever runs out of air is back at the entrance, so nobody is
+  stuck in a shaft. Counted during the ride, so nothing has to search the tubes beforehand.

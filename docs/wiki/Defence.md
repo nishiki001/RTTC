@@ -43,11 +43,11 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 | | | |
 |---|---|---|
-| Iron Bars | Circuit | Iron Bars |
-| Diamond | Machine Casing | Diamond |
-| Iron Bars | Circuit | Iron Bars |
+| Steel Plate | Circuit | Steel Plate |
+| Block of Diamond | Machine Casing | Block of Diamond |
+| Steel Plate | Eye of Ender | Steel Plate |
 
-**Put in what a monster drops, and out comes the monster.** One item makes 4 of them, one every 10 seconds, up to 3 blocks away. Build a room around it, with a [sentry gun](#sentry-gun) or a [Tesla coil](Electricity.md#tesla-coil) and hoppers in the floor.
+**Put in what a monster drops, and out comes the monster.** One item makes 4 of them, one every 4 seconds, up to 3 blocks away. Build a room around it, with a [sentry gun](#sentry-gun) or a [Tesla coil](Electricity.md#tesla-coil) and hoppers in the floor.
 
 | Item | Monster |
 |---|---|
@@ -59,9 +59,11 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 | Ender Pearl | Enderman |
 | Magma Cream | Magma Cube |
 | Blaze Rod | Blaze |
+| Breeze Rod | Breeze |
+| Wither Skeleton Skull | Wither Skeleton |
 
-- It needs **100 V and 4 kW**. Light doesn't matter, but somebody has to be **within 120 blocks**: the game takes monsters away when everybody is further off.
-- It waits when there are 8 of the kind within 8 blocks, or when there is no floor with room around it.
+- It needs **[1000 V](Electricity.md#1000-volts) and 16 kW**. Light doesn't matter, but somebody has to be **within 120 blocks**: the game takes monsters away when everybody is further off.
+- It waits when there are 16 of the kind within 8 blocks, or when there is no floor with room around it.
 - A **redstone signal stops it**. Right-click for its slot.
 
 ## Sentry Gun
@@ -74,8 +76,16 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Steel Plate | Steel Plate |
 
-**Shoots Arrows at monsters** within 16 blocks, twice a second. It doesn't shoot through blocks, or when you, an animal or a villager are in the way.
+**Shoots Bullets at monsters** within 24 blocks, twice a second, and never misses. Three kill a zombie. It doesn't shoot through blocks, or when you, an animal or a villager are in the way.
 
-- Right-click it with Arrows of any kind, also with potions on them. A hopper or an [item pipe](Pipes.md) can bring them, too. You can pick up the ones that missed.
-- It needs 100 V, and 0.5 kJ for every shot. See [Electricity](Electricity.md).
-- A redstone signal turns it off. Right-click for its slot, to put Arrows in or take them out.
+- Right-click it with Bullets. A hopper or an [item pipe](Pipes.md) can bring them, too. For Gunpowder without end, put a [monster machine](#monster-machine) for Creepers in front of it.
+- It needs 100 V, and 1 kJ for every shot. See [Electricity](Electricity.md).
+- A redstone signal turns it off. Right-click for its slot, to put Bullets in or take them out.
+
+**16 Bullets**
+
+| |
+|---|
+| Iron Ingot |
+| Gunpowder |
+| Copper Plate |

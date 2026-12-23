@@ -20,13 +20,13 @@ final class BlastSmokeParticle extends TextureSheetParticle {
         this.friction = 1;
         this.hasPhysics = false;
         this.lifetime = LIFE - this.random.nextInt(FADE);
-        this.quadSize = 2.5F + 2 * this.random.nextFloat();
+        this.quadSize = 5 + 4 * this.random.nextFloat();
         this.roll = this.oRoll = Mth.HALF_PI * this.random.nextInt(4);
         color();
     }
 
     private void color() {
-        float heat = Math.max(0, 1 - this.age / (float) BURN), grey = 0.25F + 0.1F * (this.quadSize - 2.5F);
+        float heat = Math.max(0, 1 - this.age / (float) BURN), grey = 0.25F + 0.05F * (this.quadSize - 5);
         setColor(Mth.lerp(heat, grey, 1), Mth.lerp(heat, grey, 0.75F), Mth.lerp(heat * heat, grey, 0.3F));
         setAlpha(Math.min(1, (this.lifetime - this.age) / (float) FADE));
     }

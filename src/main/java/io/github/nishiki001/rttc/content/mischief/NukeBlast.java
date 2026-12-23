@@ -22,13 +22,13 @@ import org.jetbrains.annotations.Nullable;
 
 /** Works on its {@link Crater} on the server, and draws the cloud on the client. If the world is closed in between, it goes on later. */
 public class NukeBlast extends Entity implements TraceableEntity {
-    /** Through stone it gets about 26 blocks far, through the air 45. */
-    private static final float STRENGTH = 45;
-    private static final double REACH = 64;
-    private static final float DAMAGE = 250;
+    /** Through stone it gets about 50 blocks far, through the air 90. */
+    private static final float STRENGTH = 90;
+    private static final double REACH = 128;
+    private static final float DAMAGE = 500;
     private static final int LIFE = 120;
     private static final int HAT = 20, STEM = 110;
-    private static final double RISE = 0.45;
+    private static final double RISE = 0.9;
 
     @Nullable
     private Crater crater;
@@ -111,17 +111,17 @@ public class NukeBlast extends Entity implements TraceableEntity {
             show(ParticleTypes.FLASH, Vec3.ZERO, Vec3.ZERO);
         }
         if (age < HAT) {
-            show(ParticleTypes.EXPLOSION_EMITTER, around(age * 1.5, 0), Vec3.ZERO);
-            for (int i = 0; i < 12; i++) {
+            show(ParticleTypes.EXPLOSION_EMITTER, around(age * 3, 0), Vec3.ZERO);
+            for (int i = 0; i < 24; i++) {
                 double out = 0.05 + 0.11 * this.random.nextDouble();
-                Vec3 at = around(2, 4 * this.random.nextDouble());
+                Vec3 at = around(4, 8 * this.random.nextDouble());
                 show(ModParticles.BLAST_SMOKE.get(), at, new Vec3(at.x / 2 * out, RISE, at.z / 2 * out));
-                Vec3 ring = around(3, 1);
-                show(ModParticles.BLAST_SMOKE.get(), ring, new Vec3(ring.x / 3 * 0.3, 0.02, ring.z / 3 * 0.3));
+                Vec3 ring = around(6, 1);
+                show(ModParticles.BLAST_SMOKE.get(), ring, new Vec3(ring.x / 6 * 0.6, 0.02, ring.z / 6 * 0.6));
             }
         } else if (age < STEM) {
-            for (int i = 0; i < 4; i++) {
-                show(ModParticles.BLAST_SMOKE.get(), around(2.5 * this.random.nextDouble(), 0), new Vec3(0, RISE, 0));
+            for (int i = 0; i < 6; i++) {
+                show(ModParticles.BLAST_SMOKE.get(), around(5 * this.random.nextDouble(), 0), new Vec3(0, RISE, 0));
             }
         }
     }

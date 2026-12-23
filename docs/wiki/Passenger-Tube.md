@@ -20,5 +20,5 @@
 
 - **Sneak** to get out on the way.
 - It needs no power. Trains are faster and take your things along; a [zip line](Zip-Line.md) is cheaper, but only leads down well.
-- If it goes in a circle without an end, you go round until you sneak.
+- **The air carries you 64 tubes far, and one that goes up counts as 4**, so 16 straight up at most. If that isn't enough, or if it goes in a circle, you are back at the entrance. Longer ways need a second line, where you get in again. For high up, build a [lift](Conveyor-Belts.md#lift).
 - Leave room at the ends: one block in front, two high.

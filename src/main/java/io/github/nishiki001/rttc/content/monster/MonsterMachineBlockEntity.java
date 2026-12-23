@@ -28,18 +28,18 @@ import net.minecraft.world.phys.AABB;
 
 /** Works once a second. Unlike a spawner it doesn't need the dark or somebody right beside it, only much power. */
 public class MonsterMachineBlockEntity extends ElectricBlockEntity implements Described {
-    public static final int WATTS = 4000;
+    public static final int WATTS = 16000;
     /** For one monster. */
-    public static final int SECONDS = 10;
+    public static final int SECONDS = 4;
     /** From one item. */
     public static final int MONSTERS = 4;
     /** No more of a kind so close. */
-    public static final int MOST = 8, AROUND = 8;
+    public static final int MOST = 16, AROUND = 8;
     /** Vanilla takes monsters away at once when everybody is further off than this. */
     private static final int PLAYER = 120;
     private static final int INTERVAL = 20, REACH = 3, TRIES = 12;
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.HIGH, this.energy, true);
     /** Pipes and hoppers only put something in. */
     public final InputSlot bait = new InputSlot(this, stack -> MonsterBait.of(stack) != null);
     /** What it is making, how many of them are left from that item, and the seconds spent on the next one. */

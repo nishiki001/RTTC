@@ -92,6 +92,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.MAGNET.get());
         basicItem(ModItems.BLUEPRINT.get());
         basicItem(ModItems.ENDER_POUCH.get());
+        basicItem(ModItems.BULLET.get());
         basicItem(ModItems.CIRCUIT.get());
         handheldItem(ModItems.LINKING_TOOL.get());
         handheldItem(ModItems.BUILDERS_WAND.get());
