@@ -5,6 +5,14 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -111,5 +119,40 @@ public final class GaugeTests {
     private static void expect(GameTestHelper h, double part, String what) {
         Reading reading = Reading.of(h.getLevel(), h.absolutePos(BLOCK), Direction.SOUTH);
         h.assertTrue(part < 0 ? reading == null : reading != null && Math.abs(reading.part() - part) < 0.01, what + ": " + reading);
+    }
+
+    /** One on the chest, one on a wall that is linked to it. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void displayBoardsShowNearAndFar(GameTestHelper h) {
+        BlockPos wall = new BlockPos(6, 2, 6), far = wall.north();
+        h.setBlock(BLOCK, Blocks.CHEST);
+        h.setBlock(wall, Blocks.STONE);
+        fill(h, 27);
+        h.setBlock(GAUGE, ModBlocks.DISPLAY_BOARD.get().defaultBlockState().setValue(GaugeBlock.FACING, Direction.SOUTH));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.DISPLAY_BOARD.get(), 2));
+        player.setShiftKeyDown(true);
+        click(h, player, BLOCK, Direction.UP);
+        h.assertTrue(player.getMainHandItem().has(ModDataComponents.LINK) && player.getMainHandItem().getCount() == 2, "should remember the chest");
+        click(h, player, wall, Direction.NORTH);
+        h.assertBlockPresent(ModBlocks.DISPLAY_BOARD.get(), far);
+        h.assertFalse(player.getMainHandItem().has(ModDataComponents.LINK), "the next one starts anew");
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(percent(h, GAUGE) == 100 && percent(h, far) == 100, "both should show 100, show " + percent(h, GAUGE) + " and " + percent(h, far));
+            h.setBlock(BLOCK, Blocks.STONE);
+        });
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(percent(h, far) == DisplayBoardBlockEntity.NOTHING, "nothing to measure any more");
+            h.succeed();
+        });
+    }
+
+    private static int percent(GameTestHelper h, BlockPos board) {
+        return ((DisplayBoardBlockEntity) h.getBlockEntity(board)).percent();
+    }
+
+    private static void click(GameTestHelper h, Player player, BlockPos pos, Direction side) {
+        BlockPos at = h.absolutePos(pos);
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).relative(side, 0.5), side, at, false)));
     }
 }

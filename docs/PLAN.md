@@ -111,8 +111,8 @@ M13 (talked over with Gemini, topic `m13`): things to connect, to travel with an
 54. [x] **Redstone cable**: insulated, in 16 colours, climbs walls.
 55. [x] **Zip line**: slide down a rope between two posts.
 56. [x] **Ender pouch**: your own ender chest in your pocket. No linked chests: trains must stay worth it.
-57. [ ] **Display board**: shows what a gauge measures, big enough to read from afar.
-58. [ ] **Alarm**: a howler for reactors, with a choice of sounds.
+57. [x] **Display board**: shows what a gauge measures, big enough to read from afar.
+58. [x] **Alarm**: a howler for reactors, with a choice of sounds.
 59. [ ] **Weather rocket**: ends a thunderstorm, or begins one.
 60. [x] **Magnet**: pulls in what lies around.
 61. [ ] **Bunker**: a rare big ruin underground.

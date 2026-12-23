@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " R ",
+    "SNS",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:alarm"
+  }
+}

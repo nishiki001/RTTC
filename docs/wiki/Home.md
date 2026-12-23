@@ -23,6 +23,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Nuclear Power](Nuclear.md)**: a reactor you lay out yourself, and the steam turbine
 - **[Oil](Oil.md)**: black fountains, how to pump them dry, and what to do with diesel and tar
 - **[Gauge](Gauge.md)**: shows how full or busy a machine is, also to redstone
+- **[Control Room](Control-Room.md)**: big display boards for your machines, and an alarm
 - **[Radio](Radio.md)**: redstone through the air
 - **[Zip Line](Zip-Line.md)**: slide down a rope between two posts
 - **[Ruins](Ruins.md)**: old sheds, a derailed train and a brickworks to find

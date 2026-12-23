@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "rttc:block/display_board",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "rttc:block/display_board",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/display_board"
+    },
+    "facing=south": {
+      "model": "rttc:block/display_board",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "rttc:block/display_board",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "rttc:block/display_board",
+      "y": 270
+    }
+  }
+}

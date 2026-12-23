@@ -351,6 +351,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.ender_pouch", "Ender Pouch");
         add("jei.rttc.magnet", "Right-click to switch it on: items and experience within 7 blocks fly to you. Sneak to leave them where they are. Runs on electricity.");
         add("jei.rttc.ender_pouch", "Right-click to open your own ender chest, wherever you are.");
+        add("block.rttc.display_board", "Display Board");
+        add("message.rttc.display_board.first", "Now hang it up, up to %s blocks away");
+        add("message.rttc.display_board.too_far", "That is too far away: %s blocks at most");
+        add("jei.rttc.display_board", "Shows what a gauge would, in big numbers. It measures the block it hangs on. To show something else, sneak and right-click that first, then hang the board up to 64 blocks away.");
+        add("block.rttc.alarm", "Alarm");
+        add("message.rttc.alarm.0", "Siren");
+        add("message.rttc.alarm.1", "Klaxon");
+        add("message.rttc.alarm.2", "Beeper");
+        add("message.rttc.alarm.3", "Two-tone");
+        add("subtitles.rttc.alarm", "Alarm howls");
+        add("jei.rttc.alarm", "Howls as long as it gets a redstone signal, and is heard 64 blocks away. Right-click to change the sound.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

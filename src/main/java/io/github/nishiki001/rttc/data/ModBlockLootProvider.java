@@ -86,6 +86,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ASPHALT.get());
         dropSelf(ModBlocks.CATWALK.get());
         dropSelf(ModBlocks.GAUGE.get());
+        dropSelf(ModBlocks.DISPLAY_BOARD.get());
+        dropSelf(ModBlocks.ALARM.get());
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.ZIP_POST.get());

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
@@ -182,6 +183,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
         factory();
         gauge();
+        displayBoard();
+        alarm();
         radio();
         hotAirBalloon();
         logicPlate();
@@ -1000,6 +1003,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
             mark.element().from(2, 2, 13.98F).to(14, 14, 13.98F).face(Direction.NORTH).texture("#mark").end().end();
             everyWay(gauge, mark, GaugeBlock.MARK, i);
         }
+    }
+
+    private void displayBoard() {
+        BlockModelBuilder model = part("display_board", "machine_casing").texture("front", modLoc("block/display_board"));
+        model.element().from(0, 0, 14).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
+        directional(ModBlocks.DISPLAY_BOARD.get(), model);
+    }
+
+    private void alarm() {
+        ModelFile off = alarm("alarm"), on = alarm("alarm_on");
+        directional(ModBlocks.ALARM.get(), state -> state.getValue(AlarmBlock.POWERED) ? on : off);
+    }
+
+    /** A steel foot with a lens on it. */
+    private ModelFile alarm(String name) {
+        BlockModelBuilder model = part(name, "machine_casing").texture("lens", modLoc("block/" + name));
+        box(model, "#metal", 4, 4, 13, 12, 12, 16);
+        box(model, "#lens", 5, 5, 10, 11, 11, 13);
+        box(model, "#lens", 6, 6, 9, 10, 10, 10);
+        return model;
     }
 
     private static void everyWay(MultiPartBlockStateBuilder block, ModelFile model, IntegerProperty property, int value) {

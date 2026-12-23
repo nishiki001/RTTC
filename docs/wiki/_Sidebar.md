@@ -25,6 +25,7 @@
 - [Explosives](Explosives.md)
 - [Nuclear Power](Nuclear.md)
 - [Gauge](Gauge.md)
+- [Control Room](Control-Room.md)
 - [Radio](Radio.md)
 - [Factory Blocks](Factory.md)
 - [Classic World](Classic-World.md)

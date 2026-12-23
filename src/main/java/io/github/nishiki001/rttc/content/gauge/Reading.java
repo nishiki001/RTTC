@@ -59,7 +59,19 @@ public record Reading(double part, Component text) {
         return level;
     }
 
-    /** Null if there is nothing to measure. The block has to be loaded. */
+    /** From whichever side there is something to measure. */
+    @Nullable
+    static Reading of(ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.values()) {
+            Reading reading = of(level, pos, side);
+            if (reading != null) {
+                return reading;
+            }
+        }
+        return null;
+    }
+
+    /** Null if there is nothing to measure, or the block isn't loaded. */
     @Nullable
     static Reading of(ServerLevel level, BlockPos pos, Direction side) {
         LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);

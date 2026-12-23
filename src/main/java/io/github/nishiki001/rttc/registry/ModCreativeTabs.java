@@ -102,6 +102,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());
                         out.accept(ModItems.GAUGE.get());
+                        out.accept(ModItems.DISPLAY_BOARD.get());
+                        out.accept(ModItems.ALARM.get());
                         out.accept(ModItems.LOGIC_PLATE.get());
                         ModItems.REDSTONE_CABLES.forEach(out::accept);
                         out.accept(ModItems.RADIO.get());

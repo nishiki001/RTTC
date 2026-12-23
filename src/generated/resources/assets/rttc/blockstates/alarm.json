@@ -1,0 +1,188 @@
+{
+  "variants": {
+    "facing=down,powered=false,sound=0": {
+      "model": "rttc:block/alarm",
+      "x": 90
+    },
+    "facing=down,powered=false,sound=1": {
+      "model": "rttc:block/alarm",
+      "x": 90
+    },
+    "facing=down,powered=false,sound=2": {
+      "model": "rttc:block/alarm",
+      "x": 90
+    },
+    "facing=down,powered=false,sound=3": {
+      "model": "rttc:block/alarm",
+      "x": 90
+    },
+    "facing=down,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on",
+      "x": 90
+    },
+    "facing=down,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on",
+      "x": 90
+    },
+    "facing=down,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on",
+      "x": 90
+    },
+    "facing=down,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on",
+      "x": 90
+    },
+    "facing=east,powered=false,sound=0": {
+      "model": "rttc:block/alarm",
+      "y": 90
+    },
+    "facing=east,powered=false,sound=1": {
+      "model": "rttc:block/alarm",
+      "y": 90
+    },
+    "facing=east,powered=false,sound=2": {
+      "model": "rttc:block/alarm",
+      "y": 90
+    },
+    "facing=east,powered=false,sound=3": {
+      "model": "rttc:block/alarm",
+      "y": 90
+    },
+    "facing=east,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on",
+      "y": 90
+    },
+    "facing=east,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on",
+      "y": 90
+    },
+    "facing=east,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on",
+      "y": 90
+    },
+    "facing=east,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on",
+      "y": 90
+    },
+    "facing=north,powered=false,sound=0": {
+      "model": "rttc:block/alarm"
+    },
+    "facing=north,powered=false,sound=1": {
+      "model": "rttc:block/alarm"
+    },
+    "facing=north,powered=false,sound=2": {
+      "model": "rttc:block/alarm"
+    },
+    "facing=north,powered=false,sound=3": {
+      "model": "rttc:block/alarm"
+    },
+    "facing=north,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on"
+    },
+    "facing=north,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on"
+    },
+    "facing=north,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on"
+    },
+    "facing=north,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on"
+    },
+    "facing=south,powered=false,sound=0": {
+      "model": "rttc:block/alarm",
+      "y": 180
+    },
+    "facing=south,powered=false,sound=1": {
+      "model": "rttc:block/alarm",
+      "y": 180
+    },
+    "facing=south,powered=false,sound=2": {
+      "model": "rttc:block/alarm",
+      "y": 180
+    },
+    "facing=south,powered=false,sound=3": {
+      "model": "rttc:block/alarm",
+      "y": 180
+    },
+    "facing=south,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on",
+      "y": 180
+    },
+    "facing=south,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on",
+      "y": 180
+    },
+    "facing=south,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on",
+      "y": 180
+    },
+    "facing=south,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on",
+      "y": 180
+    },
+    "facing=up,powered=false,sound=0": {
+      "model": "rttc:block/alarm",
+      "x": 270
+    },
+    "facing=up,powered=false,sound=1": {
+      "model": "rttc:block/alarm",
+      "x": 270
+    },
+    "facing=up,powered=false,sound=2": {
+      "model": "rttc:block/alarm",
+      "x": 270
+    },
+    "facing=up,powered=false,sound=3": {
+      "model": "rttc:block/alarm",
+      "x": 270
+    },
+    "facing=up,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on",
+      "x": 270
+    },
+    "facing=up,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on",
+      "x": 270
+    },
+    "facing=up,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on",
+      "x": 270
+    },
+    "facing=up,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on",
+      "x": 270
+    },
+    "facing=west,powered=false,sound=0": {
+      "model": "rttc:block/alarm",
+      "y": 270
+    },
+    "facing=west,powered=false,sound=1": {
+      "model": "rttc:block/alarm",
+      "y": 270
+    },
+    "facing=west,powered=false,sound=2": {
+      "model": "rttc:block/alarm",
+      "y": 270
+    },
+    "facing=west,powered=false,sound=3": {
+      "model": "rttc:block/alarm",
+      "y": 270
+    },
+    "facing=west,powered=true,sound=0": {
+      "model": "rttc:block/alarm_on",
+      "y": 270
+    },
+    "facing=west,powered=true,sound=1": {
+      "model": "rttc:block/alarm_on",
+      "y": 270
+    },
+    "facing=west,powered=true,sound=2": {
+      "model": "rttc:block/alarm_on",
+      "y": 270
+    },
+    "facing=west,powered=true,sound=3": {
+      "model": "rttc:block/alarm_on",
+      "y": 270
+    }
+  }
+}

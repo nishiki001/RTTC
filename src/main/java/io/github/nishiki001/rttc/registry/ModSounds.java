@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -10,6 +12,11 @@ public final class ModSounds {
     public static final int WHISTLE_RANGE = 96;
     public static final DeferredHolder<SoundEvent, SoundEvent> STEAM_WHISTLE =
             ModRegistries.SOUND_EVENTS.register("steam_whistle", () -> SoundEvent.createFixedRangeEvent(RTTC.id("steam_whistle"), WHISTLE_RANGE));
+
+    /** In blocks. */
+    public static final int ALARM_RANGE = 64;
+    public static final List<DeferredHolder<SoundEvent, SoundEvent>> ALARMS = Stream.of("alarm_siren", "alarm_klaxon", "alarm_beeper", "alarm_two_tone")
+            .map(name -> ModRegistries.SOUND_EVENTS.register(name, () -> SoundEvent.createFixedRangeEvent(RTTC.id(name), ALARM_RANGE))).toList();
 
     private ModSounds() {}
 

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
 import io.github.nishiki001.rttc.content.factory.CatwalkItem;
 import io.github.nishiki001.rttc.content.fluid.TankItem;
+import io.github.nishiki001.rttc.content.gauge.DisplayBoardItem;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.gear.BatteryItem;
 import io.github.nishiki001.rttc.content.gear.ChainsawItem;
@@ -173,6 +174,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> REDSTONE_CABLES = ModBlocks.REDSTONE_CABLES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> LOGIC_PLATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOGIC_PLATE);
+    public static final DeferredItem<DisplayBoardItem> DISPLAY_BOARD = ModRegistries.ITEMS.registerItem("display_board", DisplayBoardItem::new);
+    public static final DeferredItem<BlockItem> ALARM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALARM);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     /** The other factory blocks. */

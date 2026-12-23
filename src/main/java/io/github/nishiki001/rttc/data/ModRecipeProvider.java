@@ -479,6 +479,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT, 8)
                 .pattern("GGG").pattern("GTG").pattern("GGG").define('G', Items.GRAVEL).define('T', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT_SLAB, ModItems.ASPHALT);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.DISPLAY_BOARD, 2).pattern("SPS").pattern("LGL").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('G', ModItems.GAUGE).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.ALARM).pattern(" R ").pattern("SNS").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('R', Tags.Items.DYES_RED).define('N', Items.NOTE_BLOCK).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.GAUGE, 2)
                 .pattern(" P ").pattern("PGP").pattern(" R ").define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);

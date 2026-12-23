@@ -75,6 +75,8 @@
     "rttc:catwalk",
     "rttc:steam_cannon",
     "rttc:gauge",
+    "rttc:display_board",
+    "rttc:alarm",
     "rttc:steel_beam",
     "rttc:roller_shutter",
     "rttc:hazard_block",

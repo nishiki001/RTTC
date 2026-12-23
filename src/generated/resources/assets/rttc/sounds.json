@@ -1,4 +1,40 @@
 {
+  "alarm_beeper": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "rttc:alarm_beeper"
+      }
+    ],
+    "subtitle": "subtitles.rttc.alarm"
+  },
+  "alarm_klaxon": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "rttc:alarm_klaxon"
+      }
+    ],
+    "subtitle": "subtitles.rttc.alarm"
+  },
+  "alarm_siren": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "rttc:alarm_siren"
+      }
+    ],
+    "subtitle": "subtitles.rttc.alarm"
+  },
+  "alarm_two_tone": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "rttc:alarm_two_tone"
+      }
+    ],
+    "subtitle": "subtitles.rttc.alarm"
+  },
   "steam_whistle": {
     "sounds": [
       {
