@@ -172,4 +172,30 @@ public final class GaugeTests {
         }
         h.succeed();
     }
+
+    /** Nine become one, whichever comes last, a tenth stays small, and without one of them all are small again. */
+    @GameTest(template = "empty")
+    public static void stationClocksJoin(GameTestHelper h) {
+        BlockPos.betweenClosed(1, 1, 5, 5, 5, 5).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        var clock = ModBlocks.STATION_CLOCK.get().defaultBlockState().setValue(StationClockBlock.FACING, Direction.NORTH);
+        BlockPos last = new BlockPos(3, 2, 4);
+        BlockPos.betweenClosed(2, 2, 4, 4, 4, 4).forEach(pos -> {
+            if (!pos.equals(last)) {
+                h.setBlock(pos, clock);
+            }
+        });
+        h.setBlock(new BlockPos(1, 2, 4), clock);
+        h.assertBlockProperty(new BlockPos(3, 3, 4), StationClockBlock.PART, StationClockBlock.SMALL);
+        h.setBlock(last, clock);
+        // who looks at it looks south, so east is left
+        h.assertBlockProperty(new BlockPos(4, 4, 4), StationClockBlock.PART, 1);
+        h.assertBlockProperty(new BlockPos(3, 3, 4), StationClockBlock.PART, StationClockBlock.MIDDLE);
+        h.assertBlockProperty(new BlockPos(2, 2, 4), StationClockBlock.PART, 9);
+        h.assertBlockProperty(new BlockPos(1, 2, 4), StationClockBlock.PART, StationClockBlock.SMALL);
+        h.setBlock(new BlockPos(4, 4, 5), Blocks.AIR); // the wall behind the first
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 4, 4));
+        BlockPos.betweenClosed(2, 2, 4, 3, 4, 4).forEach(pos -> h.assertBlockProperty(pos, StationClockBlock.PART, StationClockBlock.SMALL));
+        h.assertTrue(StationClockBlock.hours(0) == 6 && StationClockBlock.hours(6000) == 12 && StationClockBlock.hours(24000 * 5 + 18500) == 0.5F, "the time");
+        h.succeed();
+    }
 }

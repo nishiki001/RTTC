@@ -1,0 +1,234 @@
+{
+  "variants": {
+    "facing=down,part=0": {
+      "model": "rttc:block/station_clock",
+      "x": 90
+    },
+    "facing=down,part=1": {
+      "model": "rttc:block/station_clock_1",
+      "x": 90
+    },
+    "facing=down,part=2": {
+      "model": "rttc:block/station_clock_2",
+      "x": 90
+    },
+    "facing=down,part=3": {
+      "model": "rttc:block/station_clock_3",
+      "x": 90
+    },
+    "facing=down,part=4": {
+      "model": "rttc:block/station_clock_4",
+      "x": 90
+    },
+    "facing=down,part=5": {
+      "model": "rttc:block/station_clock_5",
+      "x": 90
+    },
+    "facing=down,part=6": {
+      "model": "rttc:block/station_clock_6",
+      "x": 90
+    },
+    "facing=down,part=7": {
+      "model": "rttc:block/station_clock_7",
+      "x": 90
+    },
+    "facing=down,part=8": {
+      "model": "rttc:block/station_clock_8",
+      "x": 90
+    },
+    "facing=down,part=9": {
+      "model": "rttc:block/station_clock_9",
+      "x": 90
+    },
+    "facing=east,part=0": {
+      "model": "rttc:block/station_clock",
+      "y": 90
+    },
+    "facing=east,part=1": {
+      "model": "rttc:block/station_clock_1",
+      "y": 90
+    },
+    "facing=east,part=2": {
+      "model": "rttc:block/station_clock_2",
+      "y": 90
+    },
+    "facing=east,part=3": {
+      "model": "rttc:block/station_clock_3",
+      "y": 90
+    },
+    "facing=east,part=4": {
+      "model": "rttc:block/station_clock_4",
+      "y": 90
+    },
+    "facing=east,part=5": {
+      "model": "rttc:block/station_clock_5",
+      "y": 90
+    },
+    "facing=east,part=6": {
+      "model": "rttc:block/station_clock_6",
+      "y": 90
+    },
+    "facing=east,part=7": {
+      "model": "rttc:block/station_clock_7",
+      "y": 90
+    },
+    "facing=east,part=8": {
+      "model": "rttc:block/station_clock_8",
+      "y": 90
+    },
+    "facing=east,part=9": {
+      "model": "rttc:block/station_clock_9",
+      "y": 90
+    },
+    "facing=north,part=0": {
+      "model": "rttc:block/station_clock"
+    },
+    "facing=north,part=1": {
+      "model": "rttc:block/station_clock_1"
+    },
+    "facing=north,part=2": {
+      "model": "rttc:block/station_clock_2"
+    },
+    "facing=north,part=3": {
+      "model": "rttc:block/station_clock_3"
+    },
+    "facing=north,part=4": {
+      "model": "rttc:block/station_clock_4"
+    },
+    "facing=north,part=5": {
+      "model": "rttc:block/station_clock_5"
+    },
+    "facing=north,part=6": {
+      "model": "rttc:block/station_clock_6"
+    },
+    "facing=north,part=7": {
+      "model": "rttc:block/station_clock_7"
+    },
+    "facing=north,part=8": {
+      "model": "rttc:block/station_clock_8"
+    },
+    "facing=north,part=9": {
+      "model": "rttc:block/station_clock_9"
+    },
+    "facing=south,part=0": {
+      "model": "rttc:block/station_clock",
+      "y": 180
+    },
+    "facing=south,part=1": {
+      "model": "rttc:block/station_clock_1",
+      "y": 180
+    },
+    "facing=south,part=2": {
+      "model": "rttc:block/station_clock_2",
+      "y": 180
+    },
+    "facing=south,part=3": {
+      "model": "rttc:block/station_clock_3",
+      "y": 180
+    },
+    "facing=south,part=4": {
+      "model": "rttc:block/station_clock_4",
+      "y": 180
+    },
+    "facing=south,part=5": {
+      "model": "rttc:block/station_clock_5",
+      "y": 180
+    },
+    "facing=south,part=6": {
+      "model": "rttc:block/station_clock_6",
+      "y": 180
+    },
+    "facing=south,part=7": {
+      "model": "rttc:block/station_clock_7",
+      "y": 180
+    },
+    "facing=south,part=8": {
+      "model": "rttc:block/station_clock_8",
+      "y": 180
+    },
+    "facing=south,part=9": {
+      "model": "rttc:block/station_clock_9",
+      "y": 180
+    },
+    "facing=up,part=0": {
+      "model": "rttc:block/station_clock",
+      "x": 270
+    },
+    "facing=up,part=1": {
+      "model": "rttc:block/station_clock_1",
+      "x": 270
+    },
+    "facing=up,part=2": {
+      "model": "rttc:block/station_clock_2",
+      "x": 270
+    },
+    "facing=up,part=3": {
+      "model": "rttc:block/station_clock_3",
+      "x": 270
+    },
+    "facing=up,part=4": {
+      "model": "rttc:block/station_clock_4",
+      "x": 270
+    },
+    "facing=up,part=5": {
+      "model": "rttc:block/station_clock_5",
+      "x": 270
+    },
+    "facing=up,part=6": {
+      "model": "rttc:block/station_clock_6",
+      "x": 270
+    },
+    "facing=up,part=7": {
+      "model": "rttc:block/station_clock_7",
+      "x": 270
+    },
+    "facing=up,part=8": {
+      "model": "rttc:block/station_clock_8",
+      "x": 270
+    },
+    "facing=up,part=9": {
+      "model": "rttc:block/station_clock_9",
+      "x": 270
+    },
+    "facing=west,part=0": {
+      "model": "rttc:block/station_clock",
+      "y": 270
+    },
+    "facing=west,part=1": {
+      "model": "rttc:block/station_clock_1",
+      "y": 270
+    },
+    "facing=west,part=2": {
+      "model": "rttc:block/station_clock_2",
+      "y": 270
+    },
+    "facing=west,part=3": {
+      "model": "rttc:block/station_clock_3",
+      "y": 270
+    },
+    "facing=west,part=4": {
+      "model": "rttc:block/station_clock_4",
+      "y": 270
+    },
+    "facing=west,part=5": {
+      "model": "rttc:block/station_clock_5",
+      "y": 270
+    },
+    "facing=west,part=6": {
+      "model": "rttc:block/station_clock_6",
+      "y": 270
+    },
+    "facing=west,part=7": {
+      "model": "rttc:block/station_clock_7",
+      "y": 270
+    },
+    "facing=west,part=8": {
+      "model": "rttc:block/station_clock_8",
+      "y": 270
+    },
+    "facing=west,part=9": {
+      "model": "rttc:block/station_clock_9",
+      "y": 270
+    }
+  }
+}

@@ -456,3 +456,5 @@
 - 2026-12-23: The sprinkler wets 8 random places a second instead of going through its field. Whistle and calliope share `BlownBlock`.
 - 2026-12-23: From the review of M14: the id of a blueprint is a hash of its blocks, so copies of one building share a file. The sentry hurts what touches its muzzle directly, because an arrow never hits what it starts in.
   Paintings stay hand-written JSON, made by `scripts/art/paintings.py` together with their pictures.
+- 2026-12-23: The keypad's buttons go to the server as vanilla's menu buttons (as in the enchanting table), and the client only hears how many digits were typed. There is no owner: whoever breaks it can set a new code, like with everything here.
+  Food is canned in a crafting grid, not in a machine, so the Automatic Workbench does it too. The nine clocks of a big one know their place from a block state; nothing ticks.

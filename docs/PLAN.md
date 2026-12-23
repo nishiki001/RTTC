@@ -136,9 +136,9 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 71. [x] **Electric gear**: goggles for the dark, leggings to run, spring boots. The jetpack stays the chest piece.
 72. [x] **Sprinkler**: on a fluid pipe; wets fields, puts out fires, helps crops a little.
 73. [x] **Steam calliope**: pipes that play notes with redstone.
-74. [ ] **Steel door and trapdoor, keypad** with a code that only the server knows.
-75. [ ] **Station clock**: 1x1, or 3x3 out of the same block.
-76. [ ] **Tin cans**: small bites that stack, packed by a machine.
+74. [x] **Steel door and trapdoor, keypad** with a code that only the server knows.
+75. [x] **Station clock**: 1x1, or 3x3 out of the same block.
+76. [x] **Tin cans**: small bites that stack, packed by a machine.
     Not: parachute, loading crane, brewery, floodlight (invisible light blocks would be left behind in unloaded chunks).
 
 ## Milestones

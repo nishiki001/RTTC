@@ -1,24 +1,25 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
-import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.boat.SteamboatItem;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
 import io.github.nishiki001.rttc.content.factory.CatwalkItem;
+import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankItem;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardItem;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.gear.BatteryItem;
 import io.github.nishiki001.rttc.content.gear.ChainsawItem;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
+import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.gear.ElectricToolItem;
 import io.github.nishiki001.rttc.content.gear.EnderPouchItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.MagnetItem;
 import io.github.nishiki001.rttc.content.gear.MiningLaserItem;
 import io.github.nishiki001.rttc.content.gear.OreScannerItem;
+import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
@@ -43,6 +44,7 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -200,6 +202,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOGIC_PLATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOGIC_PLATE);
     public static final DeferredItem<DisplayBoardItem> DISPLAY_BOARD = ModRegistries.ITEMS.registerItem("display_board", DisplayBoardItem::new);
     public static final DeferredItem<BlockItem> ALARM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALARM);
+    public static final DeferredItem<BlockItem> STATION_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STATION_CLOCK);
+    public static final DeferredItem<BlockItem> KEYPAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
+    public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));
+    public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     /** The other factory blocks. */
@@ -222,6 +228,11 @@ public final class ModItems {
     public static final DeferredItem<Item> RICE_BREAD = ModRegistries.ITEMS.registerSimpleItem("rice_bread", new Item.Properties().food(Foods.BREAD));
     public static final DeferredItem<Item> RICE_BALL = ModRegistries.ITEMS.registerSimpleItem("rice_ball",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).fast().build()));
+
+    public static final DeferredItem<Item> TIN_CAN = ModRegistries.ITEMS.registerSimpleItem("tin_can");
+    /** Small and quick to eat, and the can is left. */
+    public static final DeferredItem<Item> CANNED_FOOD = ModRegistries.ITEMS.registerItem("canned_food",
+            p -> new Item(p.food(new FoodProperties.Builder().nutrition(CanningRecipe.NUTRITION).saturationModifier(0.6F).fast().usingConvertsTo(TIN_CAN).build())));
 
     /** Milled wheat; bakes into bread. */
     public static final DeferredItem<Item> FLOUR = ModRegistries.ITEMS.registerSimpleItem("flour");

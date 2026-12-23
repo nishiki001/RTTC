@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
+import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
@@ -25,11 +26,11 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -38,6 +39,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -827,6 +829,15 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static void factory(RecipeOutput output) {
         Block checker = ModBlocks.SHEETS.get(0).block().get(), corrugated = ModBlocks.SHEETS.get(1).block().get(), rusty = ModBlocks.SHEETS.get(2).block().get();
+        building(ModItems.STEEL_DOOR, 3).pattern("PP").pattern("PP").pattern("PP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        building(ModItems.STEEL_TRAPDOOR, 2).pattern("PPP").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.KEYPAD).pattern("BBB").pattern("PCP").pattern(" R ")
+                .define('B', Items.STONE_BUTTON).define('P', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        building(ModItems.STATION_CLOCK, 3).pattern("PGP").pattern("GCG").pattern("PGP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_PANES).define('C', Items.CLOCK)
+                .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.TIN_CAN, 8).pattern("T T").pattern(" T ").define('T', ModTags.TIN_INGOTS).unlockedBy("has_tin", has(ModTags.TIN_INGOTS)).save(output);
+        SpecialRecipeBuilder.special(CanningRecipe::new).save(output, RTTC.id("canning"));
         building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         building(ModBlocks.SHUTTER, 6).pattern("CCC").pattern("CCC").pattern(" R ").define('C', corrugated).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_sheet", has(corrugated)).save(output);

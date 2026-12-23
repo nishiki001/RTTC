@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
+import io.github.nishiki001.rttc.content.door.KeypadMenu;
 import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
 import io.github.nishiki001.rttc.content.gear.BackpackMenu;
 import io.github.nishiki001.rttc.content.nuclear.ReactorMenu;
@@ -42,6 +43,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<WorkbenchMenu>> WORKBENCH =
             ModRegistries.MENU_TYPES.register("automatic_workbench", () -> new MenuType<>(WorkbenchMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<KeypadMenu>> KEYPAD =
+            ModRegistries.MENU_TYPES.register("keypad", () -> new MenuType<>(KeypadMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ReactorMenu>> REACTOR =
             ModRegistries.MENU_TYPES.register("nuclear_reactor", () -> new MenuType<>(ReactorMenu::new, FeatureFlags.VANILLA_SET));

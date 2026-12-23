@@ -23,6 +23,20 @@ It grows in water and is two blocks tall. You harvest only the top, and the plan
 
 Bone meal works on both crops. Seeds and rice go into the composter, and chickens like them.
 
+## Canned Food
+
+**8 Tin Cans**
+
+| | | |
+|---|---|---|
+| Tin Ingot | | Tin Ingot |
+| | Tin Ingot | |
+
+Put **any food** into a crafting grid together with Tin Cans: **one can for every 2 drumsticks** that all the food together is worth. A Steak fills 2 cans, 4 Carrots fill 3. You may mix foods.
+
+- A can gives 2 drumsticks, you eat it **twice as fast** as other food, and all cans stack, whatever is in them. You get the empty can back.
+- What comes in a bowl or a bottle can't go into a can, and neither can food with an effect, like Rotten Flesh or a Golden Apple.
+
 ## Sprinkler
 
 **Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it.

@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.farming;
 
+import java.util.stream.IntStream;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.CraftingInput;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -165,5 +168,26 @@ public final class FarmingTests {
                     .filter(s -> s.is(ModItems.FLAX_SEEDS.get()) || s.is(ModItems.RICE.get())).count();
         }
         return seeds;
+    }
+
+    @GameTest(template = "empty")
+    public static void foodGoesIntoCans(GameTestHelper h) {
+        ItemStack can = ModItems.TIN_CAN.toStack(), beef = new ItemStack(Items.COOKED_BEEF), carrot = new ItemStack(Items.CARROT);
+        h.assertTrue(canned(h, beef, can, can) == 2, "8 points are 2 cans");
+        h.assertTrue(canned(h, beef, can) == 0 && canned(h, beef, can, can, can) == 0, "neither fewer nor more");
+        h.assertTrue(canned(h, carrot, carrot, can) == 1 && canned(h, carrot, can) == 0, "6 points are 1 can, 3 are none");
+        h.assertTrue(canned(h, new ItemStack(Items.MUSHROOM_STEW), can) == 0 && canned(h, new ItemStack(Items.ROTTEN_FLESH), can) == 0
+                && canned(h, new ItemStack(Items.GOLDEN_APPLE), can) == 0 && canned(h, new ItemStack(Items.STICK), can) == 0, "not everything");
+        h.assertTrue(canned(h, ModItems.CANNED_FOOD.toStack(), can) == 0, "only once");
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.getFoodData().setFoodLevel(10);
+        ItemStack left = ModItems.CANNED_FOOD.toStack().finishUsingItem(h.getLevel(), player);
+        h.assertTrue(left.is(ModItems.TIN_CAN) && player.getFoodData().getFoodLevel() == 14, "should be eaten, but not the can");
+        h.succeed();
+    }
+
+    private static int canned(GameTestHelper h, ItemStack... stacks) {
+        CraftingInput input = CraftingInput.of(2, 2, IntStream.range(0, 4).mapToObj(i -> i < stacks.length ? stacks[i] : ItemStack.EMPTY).toList());
+        return h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).map(r -> r.value().assemble(input, h.getLevel().registryAccess()).getCount()).orElse(0);
     }
 }

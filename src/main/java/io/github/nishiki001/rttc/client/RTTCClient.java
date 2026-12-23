@@ -58,6 +58,7 @@ public final class RTTCClient {
             e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
             e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
             e.register(ModMenus.REACTOR.get(), ReactorScreen::new);
+            e.register(ModMenus.KEYPAD.get(), KeypadScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));
@@ -76,6 +77,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new ZipPostRenderer());
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);

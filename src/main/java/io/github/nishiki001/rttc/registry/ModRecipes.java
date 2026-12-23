@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
+import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
@@ -15,6 +16,7 @@ import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import io.github.nishiki001.rttc.content.storage.UpgradeRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -37,6 +39,8 @@ public final class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<UpgradeRecipe>> UPGRADE_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("upgrade", UpgradeRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CanningRecipe>> CANNING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("canning", () -> new SimpleCraftingRecipeSerializer<>(CanningRecipe::new));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<HammeringRecipe>> HAMMERING =
             ModRegistries.RECIPE_TYPES.register("hammering", () -> RecipeType.simple(RTTC.id("hammering")));

@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
+import io.github.nishiki001.rttc.content.door.KeypadBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
@@ -13,6 +14,7 @@ import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
+import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
@@ -196,6 +198,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         radio();
         hotAirBalloon();
         steamboat();
+        stationClock();
+        keypad();
+        doorBlockWithRenderType(ModBlocks.STEEL_DOOR.get(), modLoc("block/steel_door_bottom"), modLoc("block/steel_door_top"), "cutout");
+        trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
         logicPlate();
         zipPost();
         redstoneCables();
@@ -1059,6 +1065,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder model = part("display_board", "machine_casing").texture("front", modLoc("block/display_board"));
         model.element().from(0, 0, 14).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
         directional(ModBlocks.DISPLAY_BOARD.get(), model);
+    }
+
+    /** A small one, and nine parts of a big one. */
+    private void stationClock() {
+        ModelFile[] parts = new ModelFile[10];
+        for (int i = 0; i < parts.length; i++) {
+            int part = i;
+            float third = 16 / 3F, left = part == 0 ? 0 : (part - 1) % 3 * third, top = part == 0 ? 0 : (part - 1) / 3 * third, size = part == 0 ? 16 : third;
+            BlockModelBuilder model = part(part == 0 ? "station_clock" : "station_clock_" + part, "machine_casing").texture("front", modLoc(part == 0 ? "block/station_clock" : "block/station_clock_big"));
+            model.element().from(0, 0, 14).to(16, 16, 16).allFaces((face, builder) -> {
+                if (face == Direction.NORTH) {
+                    builder.uvs(left, top, left + size, top + size).texture("#front");
+                } else {
+                    builder.texture("#metal");
+                }
+            }).end();
+            parts[i] = model;
+        }
+        directional(ModBlocks.STATION_CLOCK.get(), state -> parts[state.getValue(StationClockBlock.PART)]);
+    }
+
+    private void keypad() {
+        ModelFile[] models = new ModelFile[2];
+        for (int i = 0; i < models.length; i++) {
+            BlockModelBuilder model = part(i == 0 ? "keypad" : "keypad_on", "machine_casing").texture("front", modLoc(i == 0 ? "block/keypad" : "block/keypad_on"));
+            model.element().from(4, 4, 14).to(12, 12, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
+            models[i] = model;
+        }
+        directional(ModBlocks.KEYPAD.get(), state -> models[state.getValue(KeypadBlock.POWERED) ? 1 : 0]);
     }
 
     private void alarm() {

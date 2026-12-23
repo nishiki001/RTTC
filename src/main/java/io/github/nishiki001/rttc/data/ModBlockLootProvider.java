@@ -90,6 +90,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GAUGE.get());
         dropSelf(ModBlocks.DISPLAY_BOARD.get());
         dropSelf(ModBlocks.ALARM.get());
+        dropSelf(ModBlocks.STATION_CLOCK.get());
+        dropSelf(ModBlocks.KEYPAD.get());
+        dropSelf(ModBlocks.STEEL_TRAPDOOR.get());
+        add(ModBlocks.STEEL_DOOR.get(), this::createDoorTable);
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.ZIP_POST.get());

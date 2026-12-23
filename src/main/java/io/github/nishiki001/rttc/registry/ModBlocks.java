@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.builder.BuilderBlock;
 import io.github.nishiki001.rttc.content.defence.BarbedWireBlock;
 import io.github.nishiki001.rttc.content.defence.LandMineBlock;
 import io.github.nishiki001.rttc.content.defence.SentryGunBlock;
+import io.github.nishiki001.rttc.content.door.KeypadBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ChargingPadBlock;
@@ -41,6 +42,7 @@ import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
+import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlock;
@@ -112,13 +114,16 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -126,6 +131,8 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** Blocks (each with a block item registered in {@link ModItems}). */
 public final class ModBlocks {
+    /** As good as obsidian. */
+    private static final float STEEL_DOOR_RESISTANCE = 1200;
     /** A log in a lit charcoal pit; glows faintly, drops nothing. */
     public static final DeferredBlock<SmoulderingLogPileBlock> SMOULDERING_LOG_PILE = ModRegistries.BLOCKS.register("smouldering_log_pile",
             () -> new SmoulderingLogPileBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F)
@@ -333,6 +340,14 @@ public final class ModBlocks {
     public static final DeferredBlock<AlarmBlock> ALARM = ModRegistries.BLOCKS.register("alarm",
             () -> new AlarmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(AlarmBlock.POWERED) ? 9 : 0)));
+    public static final DeferredBlock<StationClockBlock> STATION_CLOCK = ModRegistries.BLOCKS.register("station_clock",
+            () -> new StationClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> 6)));
+    public static final DeferredBlock<KeypadBlock> KEYPAD = ModRegistries.BLOCKS.register("keypad",
+            () -> new KeypadBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(5, STEEL_DOOR_RESISTANCE).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<DoorBlock> STEEL_DOOR = ModRegistries.BLOCKS.register("steel_door",
+            () -> new DoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).strength(10, STEEL_DOOR_RESISTANCE)));
+    public static final DeferredBlock<TrapDoorBlock> STEEL_TRAPDOOR = ModRegistries.BLOCKS.register("steel_trapdoor",
+            () -> new TrapDoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_TRAPDOOR).strength(10, STEEL_DOOR_RESISTANCE)));
     public static final DeferredBlock<RadioBlock> RADIO = ModRegistries.BLOCKS.register("radio",
             () -> new RadioBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion()));
     // for the looks of a factory

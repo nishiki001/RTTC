@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "rttc:block/keypad",
+      "x": 90
+    },
+    "facing=down,powered=true": {
+      "model": "rttc:block/keypad_on",
+      "x": 90
+    },
+    "facing=east,powered=false": {
+      "model": "rttc:block/keypad",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "rttc:block/keypad_on",
+      "y": 90
+    },
+    "facing=north,powered=false": {
+      "model": "rttc:block/keypad"
+    },
+    "facing=north,powered=true": {
+      "model": "rttc:block/keypad_on"
+    },
+    "facing=south,powered=false": {
+      "model": "rttc:block/keypad",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "rttc:block/keypad_on",
+      "y": 180
+    },
+    "facing=up,powered=false": {
+      "model": "rttc:block/keypad",
+      "x": 270
+    },
+    "facing=up,powered=true": {
+      "model": "rttc:block/keypad_on",
+      "x": 270
+    },
+    "facing=west,powered=false": {
+      "model": "rttc:block/keypad",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "rttc:block/keypad_on",
+      "y": 270
+    }
+  }
+}

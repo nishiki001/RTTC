@@ -34,6 +34,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RICE.get());
         basicItem(ModItems.RICE_BREAD.get());
         basicItem(ModItems.RICE_BALL.get());
+        basicItem(ModItems.TIN_CAN.get());
+        basicItem(ModItems.CANNED_FOOD.get());
         basicItem(ModItems.IRON_PLATE.get());
         basicItem(ModItems.COPPER_PLATE.get());
         basicItem(ModItems.BRONZE_PLATE.get());
@@ -90,6 +92,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.RADIO.get());
         simpleBlockItem(ModBlocks.DISPLAY_BOARD.get());
         simpleBlockItem(ModBlocks.ALARM.get());
+        simpleBlockItem(ModBlocks.STATION_CLOCK.get());
+        simpleBlockItem(ModBlocks.KEYPAD.get());
+        basicItem(ModItems.STEEL_DOOR.get());
+        withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
         withExistingParent("calliope", modLoc("block/calliope_1"));
         ModItems.NEON_TUBES.forEach(tube -> withExistingParent(tube.getId().getPath(), modLoc("block/neon_tube")));

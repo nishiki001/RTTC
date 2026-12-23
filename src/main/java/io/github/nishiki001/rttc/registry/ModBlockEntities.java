@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.builder.BuilderBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SentryGunBlockEntity;
+import io.github.nishiki001.rttc.content.door.KeypadBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ChargingPadBlockEntity;
@@ -26,6 +27,7 @@ import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardBlockEntity;
+import io.github.nishiki001.rttc.content.gauge.StationClockBlockEntity;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
@@ -280,6 +282,10 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationClockBlockEntity>> STATION_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("station_clock",
+            () -> BlockEntityType.Builder.of(StationClockBlockEntity::new, ModBlocks.STATION_CLOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KeypadBlockEntity>> KEYPAD = ModRegistries.BLOCK_ENTITY_TYPES.register("keypad",
+            () -> BlockEntityType.Builder.of(KeypadBlockEntity::new, ModBlocks.KEYPAD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DisplayBoardBlockEntity>> DISPLAY_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("display_board",
             () -> BlockEntityType.Builder.of(DisplayBoardBlockEntity::new, ModBlocks.DISPLAY_BOARD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO = ModRegistries.BLOCK_ENTITY_TYPES.register("radio",

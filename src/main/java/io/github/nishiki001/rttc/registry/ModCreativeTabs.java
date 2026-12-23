@@ -42,6 +42,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.RICE.get());
                         out.accept(ModItems.RICE_BREAD.get());
                         out.accept(ModItems.RICE_BALL.get());
+                        out.accept(ModItems.TIN_CAN.get());
+                        out.accept(ModItems.CANNED_FOOD.get());
                         out.accept(ModItems.TIN_ORE.get());
                         out.accept(ModItems.DEEPSLATE_TIN_ORE.get());
                         out.accept(ModItems.RAW_TIN.get());
@@ -111,6 +113,10 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.DISPLAY_BOARD.get());
                         out.accept(ModItems.ALARM.get());
+                        out.accept(ModItems.STATION_CLOCK.get());
+                        out.accept(ModItems.STEEL_DOOR.get());
+                        out.accept(ModItems.STEEL_TRAPDOOR.get());
+                        out.accept(ModItems.KEYPAD.get());
                         out.accept(ModItems.LOGIC_PLATE.get());
                         ModItems.REDSTONE_CABLES.forEach(out::accept);
                         ModItems.NEON_TUBES.forEach(out::accept);

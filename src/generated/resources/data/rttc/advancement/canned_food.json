@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:steam_engine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:canned_food"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.canned_food.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:canned_food"
+    },
+    "title": {
+      "translate": "advancements.rttc.canned_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

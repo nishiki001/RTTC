@@ -37,6 +37,52 @@ A grate to walk on, high above your machines. **It gets railings by itself** whe
 
 A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. When it is open, only the roll at its top is left.
 
+## Steel Door
+
+**3 Steel Doors**
+
+| | |
+|---|---|
+| Steel Plate | Steel Plate |
+| Steel Plate | Steel Plate |
+| Steel Plate | Steel Plate |
+
+**2 Steel Trapdoors**
+
+| | | |
+|---|---|---|
+| Steel Plate | Steel Plate | Steel Plate |
+| Steel Plate | Steel Plate | Steel Plate |
+
+They open **only with redstone**, like iron ones, and **explosions don't break them**: put one in a wall of [reinforced stone](Nuclear.md).
+
+## Keypad
+
+| | | |
+|---|---|---|
+| Stone Button | Stone Button | Stone Button |
+| Steel Plate | Circuit | Steel Plate |
+| | Redstone Dust | |
+
+**A button that needs a code.** Hang it next to a Steel Door.
+
+1. Right-click it and type a **new code**, 1 to 8 digits, then **OK**. Your keyboard works too: digits, Enter and Backspace.
+2. From now on it opens the door for **3 seconds** for everybody who knows the code.
+
+After a wrong code it doesn't listen for a second. To change the code, break the keypad and place it again. It gives a redstone signal to everything around it and around the block it hangs on, so no other wiring is needed.
+
+## Station Clock
+
+**3 Station Clocks**
+
+| | | |
+|---|---|---|
+| Iron Plate | Glass Pane | Iron Plate |
+| Glass Pane | Clock | Glass Pane |
+| Iron Plate | Glass Pane | Iron Plate |
+
+Shows the time of day on a wall, and glows a little. **Nine of them in a square**, 3x3, become **one big clock** that you can read from far away. Right-click it for the exact time. You can sleep from about 18:30.
+
 ## Neon Tubes
 
 **8 Neon Tubes** in any of the 16 colours

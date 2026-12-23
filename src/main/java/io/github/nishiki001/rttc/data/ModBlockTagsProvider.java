@@ -40,7 +40,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.TELEPORTER.get(), ModBlocks.PROJECTOR.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(), ModBlocks.REFINERY.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.ASPHALT.get(), ModBlocks.ASPHALT_SLAB.get(),
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.SOLAR_PANEL.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get(), ModBlocks.RECYCLER.get(), ModBlocks.CHARGING_PAD.get(), ModBlocks.MATTER_FABRICATOR.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CATWALK.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.GAUGE.get(), ModBlocks.BARBED_WIRE.get(), ModBlocks.DISPLAY_BOARD.get(), ModBlocks.ALARM.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CATWALK.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.GAUGE.get(), ModBlocks.BARBED_WIRE.get(), ModBlocks.DISPLAY_BOARD.get(), ModBlocks.ALARM.get(),
+                ModBlocks.STATION_CLOCK.get(), ModBlocks.KEYPAD.get(), ModBlocks.STEEL_DOOR.get(), ModBlocks.STEEL_TRAPDOOR.get());
+        tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
+        tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
         ModItems.FACTORY.forEach(item -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock()));
         ModBlocks.SHEETS.forEach(sheet -> {
