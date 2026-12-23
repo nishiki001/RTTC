@@ -10,12 +10,15 @@
     },
     "P": {
       "tag": "c:plates/copper"
+    },
+    "W": {
+      "item": "rttc:waxed_adobe_bricks"
     }
   },
   "pattern": [
-    " G ",
-    "PCP",
-    " P "
+    "PGP",
+    "CWC",
+    "PPP"
   ],
   "result": {
     "count": 1,

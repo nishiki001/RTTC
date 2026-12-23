@@ -1496,42 +1496,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SPRINKLER.get(), model);
     }
 
-    /** The controller, and what stands on the roof. */
+    /** The controller, and what is in the walls. */
     private void cultivator() {
-        ResourceLocation bricks = mcLoc("block/bricks");
+        ResourceLocation bricks = modLoc("block/waxed_adobe_bricks");
         ModelFile off = models().orientable("cultivator", bricks, modLoc("block/cultivator_front"), bricks), on = models().orientable("cultivator_on", bricks, modLoc("block/cultivator_front_on"), bricks);
         horizontalBlock(ModBlocks.CULTIVATOR.get(), state -> state.getValue(CultivatorBlock.LIT) ? on : off);
-        BlockModelBuilder boom = part("cultivator_boom", "steel_beam").texture("iron", mcLoc("block/iron_block"));
-        box(boom, "#iron", 4, 0, 4, 12, 2, 12);
-        box(boom, "#metal", 6, 2, 6, 10, 13, 10);
-        largeBox(boom, "#metal", -14, 10, 7, 30, 12, 9);
-        largeBox(boom, "#metal", 7, 10, -14, 9, 12, 30);
-        for (int end : new int[] {-14, 28}) {
-            largeBox(boom, "#iron", end, 6, 7, end + 2, 10, 9);
-            largeBox(boom, "#iron", 7, 6, end, 9, 10, end + 2);
+        simpleBlock(ModBlocks.WAXED_ADOBE_BRICKS.get());
+        simpleBlock(ModBlocks.ENERGY_HATCH.get());
+        simpleBlock(ModBlocks.ITEM_HATCH.get());
+        for (var block : List.of(ModBlocks.DIFFUSER, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR, ModBlocks.CULTIVATOR_MOTOR)) {
+            String name = block.getId().getPath();
+            simpleBlock(block.get(), models().cubeColumn(name, modLoc("block/" + name), bricks));
         }
-        simpleBlock(ModBlocks.CULTIVATOR_BOOM.get(), boom);
-        BlockModelBuilder hygrometer = roofBox("hygrometer");
-        box(hygrometer, "#iron", 7, 8, 7, 9, 13, 9);
-        box(hygrometer, "#iron", 4, 13, 4, 12, 14, 12);
-        simpleBlock(ModBlocks.HYGROMETER.get(), hygrometer);
-        BlockModelBuilder sensor = roofBox("acidity_sensor");
-        box(sensor, "#iron", 4, 8, 4, 5, 14, 5);
-        box(sensor, "#iron", 11, 8, 11, 12, 11, 12);
-        simpleBlock(ModBlocks.ACIDITY_SENSOR.get(), sensor);
-        BlockModelBuilder motor = part("second_motor", "machine_casing").texture("winding", modLoc("block/copper_winding")).texture("iron", mcLoc("block/iron_block"));
-        box(motor, "#metal", 3, 0, 3, 13, 3, 13);
-        box(motor, "#winding", 4, 3, 4, 12, 10, 12);
-        box(motor, "#metal", 3, 10, 3, 13, 12, 13);
-        box(motor, "#iron", 7, 12, 7, 9, 14, 9);
-        simpleBlock(ModBlocks.SECOND_MOTOR.get(), motor);
-    }
-
-    /** A box with a dial on each side. */
-    private BlockModelBuilder roofBox(String name) {
-        BlockModelBuilder model = part(name, "machine_casing").texture("iron", mcLoc("block/iron_block")).texture("dial", modLoc("block/" + name));
-        return model.element().from(3, 0, 3).to(13, 8, 13).allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#metal" : "#dial")
-                .uvs(3, side.getAxis().isVertical() ? 3 : 8, 13, side.getAxis().isVertical() ? 13 : 16)).end();
     }
 
     /** A drum of rope in a wooden box; and the cage that hangs on it, which an entity renderer draws. */

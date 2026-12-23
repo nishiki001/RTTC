@@ -34,7 +34,7 @@ The mod must be fast, free of bugs and uniform.
 - `machine/HangingBlock`: small things on a wall, floor or ceiling (gauge, display board, alarm, neon tube).
 - `rope/`: ropes and wires between two blocks: what they hang on extends `RopeEnd` (zip line post, power line insulator).
 - `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
-  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI. Pipes connect to a `FluidHatchBlock`.
+  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI; it can have several `sizes`. Pipes and cables connect to a `FluidHatchBlock`, `ItemHatchBlock` or `electric/EnergyHatchBlock`.
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
 - `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts, fluid pipes and cables use it.
@@ -45,7 +45,7 @@ The mod must be fast, free of bugs and uniform.
   `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
 - `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
   that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
-- `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Roof` the blocks that help.
+- `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Tower` what is in its walls.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe. A picture in `images/structures/`
   is named after a multiblock's controller, and the game draws it in 3D instead.
 - `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).

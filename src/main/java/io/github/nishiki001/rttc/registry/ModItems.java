@@ -301,8 +301,10 @@ public final class ModItems {
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
-    public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR), CULTIVATOR_BOOM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR_BOOM),
-            HYGROMETER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HYGROMETER), ACIDITY_SENSOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACIDITY_SENSOR), SECOND_MOTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SECOND_MOTOR);
+    public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR);
+    /** What its tower is made of. */
+    public static final List<DeferredItem<BlockItem>> CULTIVATOR_PARTS = Stream.of(ModBlocks.WAXED_ADOBE_BRICKS, ModBlocks.DIFFUSER, ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.HYGROMETER,
+            ModBlocks.ACIDITY_SENSOR, ModBlocks.CULTIVATOR_MOTOR).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
     public static final DeferredItem<ManualItem> MANUAL = ModRegistries.ITEMS.registerItem("manual", ManualItem::new);
     public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));

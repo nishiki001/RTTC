@@ -755,21 +755,28 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PSP").pattern("TTT").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('T', Tags.Items.STRINGS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WAXED_ADOBE_BRICKS, 8)
+                .pattern("AAA").pattern("AWA").pattern("AAA").define('A', ModItems.ADOBE_BRICKS).define('W', ModItems.BEESWAX)
+                .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DIFFUSER, 4)
+                .pattern("WIW").pattern("I I").pattern("WIW").define('W', ModBlocks.WAXED_ADOBE_BRICKS).define('I', Items.IRON_BARS)
+                .unlockedBy("has_bricks", has(ModBlocks.WAXED_ADOBE_BRICKS)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.ENERGY_HATCH).requires(ModItems.MACHINE_CASING).requires(ModBlocks.COPPER_CABLE)
+                .unlockedBy("has_casing", has(ModItems.MACHINE_CASING)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.ITEM_HATCH).requires(ModItems.BRONZE_CASING).requires(Items.HOPPER)
+                .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CULTIVATOR)
-                .pattern("SCS").pattern("HMH").pattern("SCS")
-                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('H', Items.IRON_HOE).define('M', ModItems.MACHINE_CASING)
+                .pattern("SCS").pattern("HWH").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('H', Items.IRON_HOE).define('W', ModBlocks.WAXED_ADOBE_BRICKS)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CULTIVATOR_BOOM)
-                .pattern("BBB").pattern(" S ").pattern(" S ").define('B', Items.IRON_BARS).define('S', ModTags.STEEL_PLATES)
-                .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYGROMETER)
-                .pattern(" G ").pattern("PCP").pattern(" P ").define('G', Items.GLASS).define('P', ModTags.COPPER_PLATES).define('C', ModItems.CIRCUIT)
+                .pattern("PGP").pattern("CWC").pattern("PPP").define('G', Items.GLASS).define('P', ModTags.COPPER_PLATES).define('W', ModBlocks.WAXED_ADOBE_BRICKS).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACIDITY_SENSOR)
-                .pattern(" L ").pattern("PCP").pattern(" P ").define('L', ModItems.LEMON).define('P', ModTags.COPPER_PLATES).define('C', ModItems.CIRCUIT)
+                .pattern("PLP").pattern("CWC").pattern("PPP").define('L', ModItems.LEMON).define('P', ModTags.COPPER_PLATES).define('W', ModBlocks.WAXED_ADOBE_BRICKS).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SECOND_MOTOR)
-                .pattern(" C ").pattern("SMS").define('S', ModTags.STEEL_PLATES).define('M', ModBlocks.MOTOR).define('C', ModItems.CIRCUIT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CULTIVATOR_MOTOR)
+                .pattern("SMS").pattern("CWC").pattern("SSS").define('M', ModBlocks.MOTOR).define('S', ModTags.STEEL_PLATES).define('W', ModBlocks.WAXED_ADOBE_BRICKS).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BACKPACK)
                 .pattern("LTL").pattern("LCL").pattern("LLL")

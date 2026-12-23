@@ -57,7 +57,7 @@ public interface Described {
         BlockEntity entity = level.getBlockEntity(pos);
         if (state.getBlock() instanceof MultiblockController controller) {
             Direction facing = state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
-            if (controller.multiblock().status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
+            if (controller.status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
                 return null; // what it would say is only true for a whole one
             }
         }

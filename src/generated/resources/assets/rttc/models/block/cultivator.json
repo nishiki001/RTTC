@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "rttc:block/cultivator_front",
-    "side": "minecraft:block/bricks",
-    "top": "minecraft:block/bricks"
+    "side": "rttc:block/waxed_adobe_bricks",
+    "top": "rttc:block/waxed_adobe_bricks"
   }
 }

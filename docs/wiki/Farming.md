@@ -143,12 +143,24 @@ The sheep need grass to grow their wool again.
 
 ![The Cultivator with two quarters of crops, an orchard and a forest](images/cultivator.png)
 
-**The big farm.** A tower in the middle of a square field of **15×15**. It tills, plants, waters, harvests and plants again, fells trees and picks fruit.
+**The big farm.** A hollow tower in the middle of a square field. It tills, plants, waters, harvests and plants again, fells trees and picks fruit. The larger the tower, the larger the field:
 
-![The tower](images/structures/cultivator.png)
+| Tower | Field | Waxed Adobe Bricks and hatches | Diffusers | Motors it can use |
+|---|---|---|---|---|
+| 3×3 | **15×15** | 33 | 8 | 1 |
+| 5×5 | **21×21** | 81 | 16 | 2 |
+| 7×7 | **27×27** | 145 | 24 | 3 |
 
-1. Build the tower out of Bricks, Glass, two Machine Casings and a Fluid Hatch. The [Cultivator](Recipes.md#electricity) stands in front of it, **on the ground of the field**.
-2. Lead **100 V** to the block in front, and water into the hatch at the back.
+![The three sizes](images/cultivator_sizes.png)
+
+![The smallest tower](images/structures/cultivator.png)
+
+1. Build the tower out of [Waxed Adobe Bricks](Recipes.md#electricity). It is always **5 blocks tall**:
+   - The **bottom layer is in the ground**, level with the dirt of the field, and full.
+   - The **second layer** is a ring, with the [Cultivator](Recipes.md#electricity) in the middle of one side. The third is a ring, too.
+   - The **fourth layer** is a ring of **Diffusers** and nothing else.
+   - The top is full.
+2. Put hatches in place of any bricks, in every layer but the fourth. An **Energy Hatch** takes **100 V**, a **Fluid Hatch** takes water, and an **Item Hatch** is for pipes and hoppers.
 3. Right-click it. You see the field from above, with yourself at the bottom. Put something into each of the four **quarters**:
 
 | What you put there | becomes |
@@ -162,28 +174,26 @@ The sheep need grass to grow their wool again.
 
 ![A forest, an orchard, wheat and carrots](images/cultivator_screen.png)
 
-- What lies there is also its store of seeds. It fills it up from the harvest, and **pipes and hoppers can bring more** of the same. When it is empty, the machine waits for more. Take it out yourself to end the plan.
+- What lies there is also its store of seeds. It fills it up from the harvest, and **pipes and hoppers can bring more** of the same through an Item Hatch. When it is empty, the machine waits for more. Take it out yourself to end the plan.
 - Nether Wart needs Soul Sand, and Rice needs water one block deep: you have to make that yourself. All the rest it does alone.
 - It only touches plants and free ground. Flowers, paths and your house are safe. The ground may be one block higher or lower than at the tower.
-- The harvest goes into the 9 slots, at most 3 for one kind of thing. A [pipe](Pipes.md) or a hopper at the **front block** takes it out. If there is no room for one quarter, the others go on.
-- A redstone signal stops it.
+- The harvest goes into the 9 slots, at most 3 for one kind of thing. An [extractor pipe](Pipes.md) or a hopper at an **Item Hatch** takes it out. If there is no room for one quarter, the others go on.
+- A redstone signal at its front block stops it.
 
 ### Make it grow faster
 
 - **Water:** without it, plants only grow as fast as usual.
-- **[Fertilizer](#fertilizer):** three times the help of water alone. One is enough for 100 plants.
+- **[Fertilizer](#fertilizer):** twice the help of water alone. One is enough for 100 plants.
 - **[Bees](Bees.md):** a busy hive that stands in a quarter with a plan helps the whole field.
-- **The roof of the tower** has room for 9 things:
+- **Modules** go into the tower in place of bricks, like hatches:
 
-| On the roof | |
+| Module | |
 |---|---|
-| Boom | the field is 3 blocks wider on every side. Two of them make it 27×27 |
-| [Sprinkler](#sprinkler) | twice the help of water alone. It needs no pipe there |
 | Hygrometer | half the water |
 | Acidity Sensor | every fertilizer lasts twice as long |
-| Second Motor | works twice as fast, with twice the power |
+| Cultivator Motor | the first makes it twice as fast, the second three times, the third four times. Each takes as much more power |
 
-A larger field takes longer: the machine looks at 5 places a second. **Hold a Wrench or a Boom** to see where the quarters are. It takes about 500 W while things grow, and up to 3 kW while it harvests and plants a lot.
+A larger field takes longer: without motors, the machine looks at 5 places a second. **Hold a Wrench** to see where the quarters are. Without motors it takes about 500 W while things grow, and up to 3 kW while it harvests and plants a lot.
 
 ## Cheese and Pizza
 

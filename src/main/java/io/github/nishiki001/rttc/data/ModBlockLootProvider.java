@@ -208,10 +208,13 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BLOCK_PLACER.get());
         dropSelf(ModBlocks.WINCH.get());
         dropSelf(ModBlocks.CULTIVATOR.get());
-        dropSelf(ModBlocks.CULTIVATOR_BOOM.get());
+        dropSelf(ModBlocks.WAXED_ADOBE_BRICKS.get());
+        dropSelf(ModBlocks.DIFFUSER.get());
+        dropSelf(ModBlocks.ENERGY_HATCH.get());
+        dropSelf(ModBlocks.ITEM_HATCH.get());
         dropSelf(ModBlocks.HYGROMETER.get());
         dropSelf(ModBlocks.ACIDITY_SENSOR.get());
-        dropSelf(ModBlocks.SECOND_MOTOR.get());
+        dropSelf(ModBlocks.CULTIVATOR_MOTOR.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
         dropSelf(ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));

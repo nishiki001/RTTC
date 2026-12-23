@@ -10,14 +10,18 @@
     },
     "S": {
       "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:waxed_adobe_bricks"
     }
   },
   "pattern": [
-    " C ",
-    "SMS"
+    "SMS",
+    "CWC",
+    "SSS"
   ],
   "result": {
     "count": 1,
-    "id": "rttc:second_motor"
+    "id": "rttc:cultivator_motor"
   }
 }

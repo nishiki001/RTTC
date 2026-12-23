@@ -90,10 +90,12 @@ public final class MultiblockTests {
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block instanceof MultiblockController controller) {
                 found++;
-                var materials = Sets.union(controller.multiblock().materials().keySet(), controller.multiblock().alternatives());
-                h.assertTrue(materials.size() <= MultiblockController.MAX_MATERIALS, block + " takes too many kinds of block: " + materials);
+                for (MultiblockPattern size : controller.sizes()) {
+                    var materials = Sets.union(Sets.union(size.materials().keySet(), size.alternatives()), size.options());
+                    h.assertTrue(materials.size() <= MultiblockController.MAX_MATERIALS, block + " takes too many kinds of block: " + materials);
+                    materials.forEach(m -> h.assertTrue(m.asItem() != Items.AIR, block + " takes " + m + ", which has no item"));
+                }
                 h.assertTrue(block.asItem() != Items.AIR, block + " has no item");
-                materials.forEach(m -> h.assertTrue(m.asItem() != Items.AIR, block + " takes " + m + ", which has no item"));
             }
         }
         h.assertTrue(found > 0, "the bloomery should be found");

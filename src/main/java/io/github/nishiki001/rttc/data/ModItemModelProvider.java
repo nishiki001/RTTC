@@ -97,9 +97,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());
         basicItem(ModItems.MANUAL.get());
         ModItems.DYNAMITES.forEach(item -> basicItem(item.get()));
-        for (var block : List.of(ModBlocks.CULTIVATOR, ModBlocks.CULTIVATOR_BOOM, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR, ModBlocks.SECOND_MOTOR)) {
-            simpleBlockItem(block.get());
-        }
+        simpleBlockItem(ModBlocks.CULTIVATOR.get());
+        ModItems.CULTIVATOR_PARTS.forEach(item -> simpleBlockItem(item.get().getBlock()));
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("gauge", modLoc("block/gauge_5"));
         simpleBlockItem(ModBlocks.RADIO.get());

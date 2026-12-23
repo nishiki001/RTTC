@@ -105,8 +105,10 @@ import io.github.nishiki001.rttc.content.teleport.TeleporterBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.content.zipline.ZipPostBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
+import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -250,6 +252,12 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidHatchBlockEntity>> FLUID_HATCH =
             ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_hatch",
                     () -> BlockEntityType.Builder.of(FluidHatchBlockEntity::new, ModBlocks.FLUID_HATCH.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemHatchBlockEntity>> ITEM_HATCH = ModRegistries.BLOCK_ENTITY_TYPES.register("item_hatch",
+            () -> BlockEntityType.Builder.of(ItemHatchBlockEntity::new, ModBlocks.ITEM_HATCH.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH = ModRegistries.BLOCK_ENTITY_TYPES.register("energy_hatch",
+            () -> BlockEntityType.Builder.of(EnergyHatchBlockEntity::new, ModBlocks.ENERGY_HATCH.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
             ModRegistries.BLOCK_ENTITY_TYPES.register("pump",
@@ -414,8 +422,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORLD_ANCHOR.get(), (anchor, side) -> anchor.pearls);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORKBENCH.get(), (workbench, side) -> workbench.grid);
         event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, CULTIVATOR.get(), (cultivator, side) -> cultivator.port);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CULTIVATOR.get(), (cultivator, side) -> cultivator.outside);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ENERGY_HATCH.get(), (hatch, side) -> hatch.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_HATCH.get(), (hatch, side) -> hatch.items);
         event.registerBlockEntity(ElectricPort.CAPABILITY, REFINERY.get(), (refinery, side) -> refinery.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);

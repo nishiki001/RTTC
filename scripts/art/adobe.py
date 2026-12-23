@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from adobe_colours import FIRE_BRICK, FIRED, KILN_BRICK
+from adobe_colours import FIRE_BRICK, FIRED, KILN_BRICK, WAXED
 
 ROOT = Path(__file__).resolve().parents[2]
 TEXTURES = ROOT / "src/main/resources/assets/rttc/textures"
@@ -68,6 +68,33 @@ def hatch(block):
     return im
 
 
+def waxed():
+    """Bricks that shine: light falls on each from the top left."""
+    im = recolour("adobe_bricks", WAXED, None, 35, 230)
+    for left, right, top in ((0, 14, 0), (0, 6, 8), (8, 14, 8)):
+        for x in range(left, right + 1):
+            im.putpixel((x, top + 6), (*shade(WAXED, 0.42), 255))
+            im.putpixel((x, top), (*shade(WAXED, 0.8), 255))
+    for i in range(3):  # a streak across the large one, and a glint on one of the others
+        for x in (5 - i, 6 - i):
+            im.putpixel((x, 2 + i), (*shade(WAXED, 0.97), 255))
+    for x, y in ((11, 10), (10, 11)):
+        im.putpixel((x, y), (*shade(WAXED, 0.92), 255))
+    return im
+
+
+def grate(block):
+    """What water comes out of: an iron grate over a dark hole."""
+    im = block.copy()
+    for y in range(3, 13):
+        for x in range(2, 14):
+            edge = x in (2, 13) or y in (3, 12)
+            slat = (y - 4) % 3
+            colour = ((206, 206, 206) if x == 2 or y == 3 else (112, 112, 112)) if edge else (176, 176, 176) if slat == 0 else (124, 124, 124) if slat == 1 else SOOT[0]
+            im.putpixel((x, y), (*colour, 255))
+    return im
+
+
 bricks = recolour("adobe_bricks", FIRED, None, 35, 230)
 kiln_bricks = recolour("adobe_bricks", KILN_BRICK, None, 35, 230)
 fire_bricks = recolour("adobe_bricks", FIRE_BRICK, None, 35, 230)
@@ -80,6 +107,8 @@ for name, im in {
     "block/crucible_front_on": front(bricks, True, 2, 10),
     "block/kiln_bricks": kiln_bricks,
     "block/fire_bricks": fire_bricks,
+    "block/waxed_adobe_bricks": waxed(),
+    "block/diffuser": grate(waxed()),
     "block/coke_oven_front": front(kiln_bricks, False, 5, 8),
     "block/coke_oven_front_on": front(kiln_bricks, True, 5, 8),
     "block/blast_furnace_front": front(fire_bricks, False, 3, 8),

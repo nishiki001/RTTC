@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cultivator": {
+    "has_casing": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:cultivator"
+            "items": "rttc:machine_casing"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:cultivator_boom"
+        "recipe": "rttc:energy_hatch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cultivator"
+      "has_casing"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:cultivator_boom"
+      "rttc:energy_hatch"
     ]
   }
 }

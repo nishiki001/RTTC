@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -22,16 +23,16 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** A tower in the middle of a square field, which it looks after. Water in at the back; a redstone signal stops it. */
+/**
+ * A hollow tower in the middle of a square field, which it looks after. Its bottom layer is in the ground, and the controller is flush in the wall above.
+ * Hatches and modules go anywhere into the walls, only not into the layer of diffusers. A redstone signal at the controller stops it.
+ */
 public class CultivatorBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    static final int HEIGHT = 3;
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("BHB", "BMB", "BBB", " C ")
-            .layer("BGB", "GMG", "BGB", "   ")
-            .layer("BBB", "BBB", "BBB", "   ")
-            .controller('C').block('B', () -> Blocks.BRICKS).block('G', () -> Blocks.GLASS, ModBlocks.HARDENED_GLASS).block('M', ModBlocks.MACHINE_CASING).block('H', ModBlocks.FLUID_HATCH)
-            .build();
+    /** 3, 5 and 7 blocks wide. */
+    static final List<MultiblockPattern> SIZES = List.of(tower(1), tower(2), tower(3));
+    /** Above the controller. */
+    static final int DIFFUSERS = 2;
 
     public CultivatorBlock(Properties properties) {
         super(properties);
@@ -49,13 +50,44 @@ public class CultivatorBlock extends FacingElectricBlock implements MultiblockCo
         builder.add(LIT);
     }
 
-    @Override
-    public MultiblockPattern multiblock() {
-        return PATTERN;
+    private static MultiblockPattern tower(int size) {
+        int width = 2 * size + 1;
+        String[] full = new String[width], walls = new String[width], diffusers = new String[width];
+        Arrays.fill(full, "W".repeat(width));
+        Arrays.fill(walls, "W" + ".".repeat(width - 2) + "W");
+        Arrays.fill(diffusers, "D" + ".".repeat(width - 2) + "D");
+        walls[0] = walls[width - 1] = full[0];
+        diffusers[0] = diffusers[width - 1] = "D".repeat(width);
+        String[] front = walls.clone();
+        front[width - 1] = "W".repeat(size) + "C" + "W".repeat(size);
+        return MultiblockPattern.builder().layer(full).layer(front).layer(walls).layer(diffusers).layer(full)
+                .controller('C').block('D', ModBlocks.DIFFUSER).clear('.')
+                .wall('W', ModBlocks.WAXED_ADOBE_BRICKS, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR,
+                        ModBlocks.CULTIVATOR_MOTOR))
+                .build();
     }
 
-    static BlockPos waterHatch(BlockPos pos, Direction facing) {
-        return pos.relative(facing.getOpposite(), 3);
+    @Override
+    public MultiblockPattern multiblock() {
+        return SIZES.getFirst();
+    }
+
+    @Override
+    public List<MultiblockPattern> sizes() {
+        return SIZES;
+    }
+
+    /** From 1 to 3, or 0 while none is complete. Looks for {@code likely} first. Also on the client, where the field is drawn. */
+    public static int sizeAt(Level level, BlockPos controller, Direction facing, int likely) {
+        if (likely > 0 && SIZES.get(likely - 1).status(level, controller, facing) == MultiblockPattern.Status.FORMED) {
+            return likely;
+        }
+        for (int size = 1; size <= SIZES.size(); size++) {
+            if (size != likely && SIZES.get(size - 1).status(level, controller, facing) == MultiblockPattern.Status.FORMED) {
+                return size;
+            }
+        }
+        return 0;
     }
 
     @Override

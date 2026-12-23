@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rttc:block/waxed_adobe_bricks",
+    "side": "rttc:block/cultivator_motor"
+  }
+}

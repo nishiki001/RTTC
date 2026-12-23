@@ -2,20 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
+    "I": {
       "item": "minecraft:iron_bars"
     },
-    "S": {
-      "tag": "c:plates/steel"
+    "W": {
+      "item": "rttc:waxed_adobe_bricks"
     }
   },
   "pattern": [
-    "BBB",
-    " S ",
-    " S "
+    "WIW",
+    "I I",
+    "WIW"
   ],
   "result": {
-    "count": 1,
-    "id": "rttc:cultivator_boom"
+    "count": 4,
+    "id": "rttc:diffuser"
   }
 }

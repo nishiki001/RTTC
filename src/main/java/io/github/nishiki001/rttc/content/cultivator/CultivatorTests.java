@@ -7,6 +7,9 @@ import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.HashSet;
@@ -28,12 +31,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /** The field is larger than the place for a test, so most of these send the machine to one place of it. */
 @GameTestHolder(RTTC.MODID)
@@ -51,7 +57,7 @@ public final class CultivatorTests {
         ElectricTests.build(h, AT, ModBlocks.CULTIVATOR.get());
         CultivatorBlockEntity machine = h.getBlockEntity(AT);
         machine.energy.set(machine.energy.capacity);
-        machine.tankBehind(h.absolutePos(CultivatorBlock.waterHatch(AT, Direction.NORTH))).fill(new FluidStack(Fluids.WATER, CultivatorBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
+        machine.water.fill(new FluidStack(Fluids.WATER, CultivatorBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
         machine.look(h.getLevel());
         for (int out = 1; out <= 3; out++) {
             h.setBlock(plant(out).below(), Blocks.DIRT);
@@ -61,11 +67,11 @@ public final class CultivatorTests {
 
     /** Where a plant stands in the test, so many places out from the tower. */
     private static BlockPos plant(int out) {
-        return new BlockPos(AT.getX() - out, 2, 3 + ALONG);
+        return new BlockPos(AT.getX() - out, 2, 2 + ALONG);
     }
 
     private static int place(int out) {
-        return ALONG * Roof.RADIUS + out - 1;
+        return ALONG * Field.radius(1) + out - 1;
     }
 
     private static void plan(CultivatorBlockEntity machine, ItemLike item, int count) {
@@ -73,7 +79,7 @@ public final class CultivatorTests {
     }
 
     private static void visit(GameTestHelper h, CultivatorBlockEntity machine, int out) {
-        Field field = Field.of(machine.getBlockPos(), Direction.NORTH, Roof.RADIUS);
+        Field field = Field.of(machine.getBlockPos(), Direction.NORTH, 1);
         h.assertTrue(field.place(QUARTER, place(out)).equals(h.absolutePos(plant(out))), "the test should look at the right place");
         machine.visit(h.getLevel(), field, QUARTER, place(out));
     }
@@ -90,13 +96,16 @@ public final class CultivatorTests {
     @GameTest(template = EMPTY)
     public static void quartersFillTheField(GameTestHelper h) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
-            for (int radius = Roof.RADIUS; radius <= Roof.WIDEST; radius += Roof.BOOM) {
-                Field field = Field.of(BlockPos.ZERO, facing, radius);
+            for (int size = 1; size <= 3; size++) {
+                Field field = Field.of(BlockPos.ZERO, facing, size);
+                int radius = field.radius();
                 Set<BlockPos> places = new HashSet<>();
                 for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
                     for (int i = 0; i < field.places(); i++) {
                         BlockPos pos = field.place(quarter, i);
-                        h.assertTrue(places.add(pos) && Math.max(Math.abs(pos.getX() - field.middle().getX()), Math.abs(pos.getZ() - field.middle().getZ())) <= radius, "every place once, not outside");
+                        int away = Math.max(Math.abs(pos.getX() - field.middle().getX()), Math.abs(pos.getZ() - field.middle().getZ()));
+                        h.assertTrue(field.isInTower(i) == away <= size && !(field.isForTree(i) && away <= size + 1), "no work in the tower, no tree at its wall");
+                        h.assertTrue(places.add(pos) && away <= radius, "every place once, not outside");
                     }
                 }
                 h.assertTrue(places.size() == (2 * radius + 1) * (2 * radius + 1) - 1, "all but the middle");
@@ -154,9 +163,9 @@ public final class CultivatorTests {
         visit(h, machine, 1);
         h.assertBlockProperty(plant(1).below(), FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE);
         h.assertTrue(before - machine.water.getFluidAmount() == CultivatorBlockEntity.WATER, "it should use water");
-        h.assertTrue(machine.feed() == 1, "only water");
+        h.assertTrue(machine.feed() == CultivatorBlockEntity.WATERED, "only water");
         machine.items.setStackInSlot(CultivatorInventory.FERTILIZER, ModItems.FERTILIZER.toStack(2));
-        h.assertTrue(machine.feed() == 3 && machine.items.getStackInSlot(CultivatorInventory.FERTILIZER).getCount() == 1, "with fertilizer");
+        h.assertTrue(machine.feed() == CultivatorBlockEntity.WATERED + 2 && machine.items.getStackInSlot(CultivatorInventory.FERTILIZER).getCount() == 1, "with fertilizer");
         for (int i = 1; i < CultivatorBlockEntity.FED; i++) {
             machine.feed();
         }
@@ -168,26 +177,96 @@ public final class CultivatorTests {
         h.succeed();
     }
 
+    /** Anywhere but between the diffusers. */
     @GameTest(template = EMPTY)
-    public static void roofHelps(GameTestHelper h) {
+    public static void modulesHelp(GameTestHelper h) {
         CultivatorBlockEntity machine = machine(h);
-        BlockPos roof = new BlockPos(4, 5, 3);
-        List<Block> parts = List.of(ModBlocks.CULTIVATOR_BOOM.get(), ModBlocks.CULTIVATOR_BOOM.get(), ModBlocks.CULTIVATOR_BOOM.get(), ModBlocks.SPRINKLER.get(), ModBlocks.HYGROMETER.get(), ModBlocks.ACIDITY_SENSOR.get(), ModBlocks.SECOND_MOTOR.get());
-        for (int i = 0; i < parts.size(); i++) {
-            h.setBlock(roof.offset(i % 3 - 1, 0, i / 3 - 1), parts.get(i));
-        }
-        Roof read = Roof.read(h.getLevel(), h.absolutePos(AT), Direction.NORTH);
-        h.assertTrue(read.radius() == Roof.WIDEST && read.hygrometer() && read.aciditySensor() && read.secondMotor() && read.sprinkler() != null, "all of it, and two booms");
+        h.setBlock(AT.above(), ModBlocks.HYGROMETER.get());
+        h.setBlock(AT.south().above(3), ModBlocks.ACIDITY_SENSOR.get());
+        h.setBlock(AT.below(), ModBlocks.CULTIVATOR_MOTOR.get());
+        h.setBlock(AT.south().below(), ModBlocks.CULTIVATOR_MOTOR.get());
+        Tower tower = Tower.read(h.getLevel(), h.absolutePos(AT), Direction.NORTH, 1);
+        h.assertTrue(tower.hygrometer() && tower.aciditySensor() && tower.motors() == 1 && tower.hatches().isEmpty(), "all of it, but a small one uses one motor: " + tower);
         machine.look(h.getLevel());
         int before = machine.water.getFluidAmount();
-        h.assertTrue(machine.feed() == 2, "the sprinkler helps");
+        machine.feed();
         h.assertTrue(before - machine.water.getFluidAmount() == CultivatorBlockEntity.WATER / 2, "half the water");
         machine.items.setStackInSlot(CultivatorInventory.FERTILIZER, ModItems.FERTILIZER.toStack(2));
         for (int i = 0; i < 2 * CultivatorBlockEntity.FED; i++) {
             machine.feed();
         }
         h.assertTrue(machine.items.getStackInSlot(CultivatorInventory.FERTILIZER).getCount() == 1, "twice as long");
+        h.setBlock(AT.above(2), ModBlocks.HYGROMETER.get());
+        h.assertTrue(CultivatorBlock.sizeAt(h.getLevel(), h.absolutePos(AT), Direction.NORTH, 1) == 0, "only diffusers there");
         h.succeed();
+    }
+
+    /** Every one is recognised by itself, and somebody who builds a larger one is told what that needs. */
+    @GameTest(template = EMPTY)
+    public static void towerHasThreeSizes(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 0), world = h.absolutePos(at);
+        CultivatorBlock block = ModBlocks.CULTIVATOR.get();
+        for (int size = 1; size <= 3; size++) {
+            MultiblockPattern pattern = CultivatorBlock.SIZES.get(size - 1);
+            h.assertTrue(pattern.height() == 5, "always as tall");
+            pattern.forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+            h.setBlock(at, block);
+            h.assertTrue(CultivatorBlock.sizeAt(h.getLevel(), world, Direction.NORTH, 1) == size && block.status(h.getLevel(), world, Direction.NORTH) == MultiblockPattern.Status.FORMED, "size " + size);
+            CultivatorBlockEntity machine = h.getBlockEntity(at);
+            machine.look(h.getLevel());
+            var player = h.makeMockPlayer(GameType.SURVIVAL);
+            h.assertTrue(((CultivatorMenu) machine.createMenu(1, player.getInventory(), player)).width() == 9 + 6 * size, "a larger field");
+            pattern.forEach(at, Direction.NORTH, (pos, part) -> {
+                if (pos.getY() == at.getY() + 3) {
+                    h.setBlock(pos, Blocks.AIR);
+                }
+            });
+            h.assertTrue(block.closest(h.getLevel(), world, Direction.NORTH) == pattern, "without its top it is still the same tower");
+            pattern.forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, Blocks.AIR));
+        }
+        h.succeed();
+    }
+
+    /** All that the tower needs comes in through its walls. A hatch belongs to it only while the tower is whole. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void hatchesFeedTheTower(GameTestHelper h) {
+        CultivatorBlockEntity machine = machine(h);
+        plan(machine, Items.WHEAT_SEEDS, 1);
+        machine.items.extractItem(QUARTER, 1, false); // so it has nothing to plant
+        machine.energy.set(0);
+        machine.water.setFluid(FluidStack.EMPTY);
+        BlockPos energy = AT.offset(1, 0, 1), water = AT.offset(-1, 3, 2), items = AT.offset(0, -1, 2), cable = energy.east();
+        h.setBlock(cable, ModBlocks.COPPER_CABLE.get());
+        h.setBlock(energy, ModBlocks.ENERGY_HATCH.get());
+        h.setBlock(water, ModBlocks.FLUID_HATCH.get());
+        h.setBlock(items, ModBlocks.ITEM_HATCH.get());
+        h.assertBlockProperty(cable, PipeBlock.WEST, true);
+        h.setBlock(cable.east(), ModBlocks.ACCUMULATOR.get());
+        h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(cable.east()), Direction.WEST).give(50_000, 0);
+        h.setBlock(cable, Block.updateFromNeighbourShapes(h.getBlockState(cable), h.getLevel(), h.absolutePos(cable)));
+        IFluidHandler tank = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(water), Direction.UP);
+        IItemHandler slots = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(items), Direction.DOWN);
+        FluidStack bucket = new FluidStack(Fluids.WATER, 1000);
+        h.assertTrue(slots.getSlots() == 0 && slots.insertItem(0, new ItemStack(Items.WHEAT_SEEDS), false).getCount() == 1, "it isn't its hatch yet");
+        machine.look(h.getLevel());
+        h.assertTrue(tank.fill(bucket, IFluidHandler.FluidAction.EXECUTE) == 1000 && machine.water.getFluidAmount() == 1000, "water goes in");
+        h.assertTrue(slots.insertItem(CultivatorInventory.FERTILIZER, ModItems.FERTILIZER.toStack(), false).isEmpty(), "fertilizer, too");
+        machine.store(QUARTER, List.of(new ItemStack(Items.WHEAT, 5)));
+        h.assertTrue(slots.extractItem(CultivatorInventory.OUTPUT, 64, false).getCount() == 5, "and the harvest comes out");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(machine.energy.energy() > 9000, "power comes through the hatch, has " + machine.energy.energy()))
+                .thenExecute(() -> {
+                    h.setBlock(AT.above(3), Blocks.AIR);
+                    machine.look(h.getLevel());
+                    h.assertTrue(tank.fill(bucket, IFluidHandler.FluidAction.EXECUTE) == 0 && slots.getSlots() == 0, "not through a broken tower");
+                    h.setBlock(AT.above(3), ModBlocks.WAXED_ADOBE_BRICKS.get());
+                    machine.look(h.getLevel());
+                    h.assertTrue(tank.fill(bucket, IFluidHandler.FluidAction.EXECUTE) == 1000, "whole again");
+                    ItemHatchBlockEntity hatch = h.getBlockEntity(items), loaded = new ItemHatchBlockEntity(hatch.getBlockPos(), hatch.getBlockState());
+                    loaded.loadWithComponents(hatch.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+                    loaded.setLevel(h.getLevel());
+                    h.assertTrue(loaded.items.getSlots() == CultivatorInventory.SLOTS, "it remembers its tower");
+                    machine.items.forget(QUARTER);
+                }).thenSucceed();
     }
 
     @GameTest(template = EMPTY)
@@ -283,14 +362,14 @@ public final class CultivatorTests {
         machine.items.setStackInSlot(0, new ItemStack(Items.OAK_SAPLING));
         machine.items.extractItem(QUARTER, 1, false); // so they plant nothing
         machine.items.extractItem(0, 1, false);
-        BlockPos other = new BlockPos(6, 2, 6);
+        BlockPos other = new BlockPos(6, 2, 5);
         for (int y = 0; y < 3; y++) {
             h.setBlock(plant(3).above(y), Blocks.OAK_LOG);
             h.setBlock(other.above(y), Blocks.OAK_LOG);
         }
         for (int x = plant(3).getX(); x <= other.getX(); x++) {
-            h.setBlock(new BlockPos(x, 4, 5), Blocks.OAK_LOG);
-            h.setBlock(new BlockPos(x, 5, 5), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
+            h.setBlock(new BlockPos(x, 4, 4), Blocks.OAK_LOG);
+            h.setBlock(new BlockPos(x, 5, 4), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
         }
         for (int i = CultivatorInventory.OUTPUT; i < CultivatorInventory.SLOTS; i++) {
             machine.items.setStackInSlot(i, new ItemStack(Items.STONE, 64));
@@ -349,7 +428,7 @@ public final class CultivatorTests {
         h.assertBlockProperty(leaf, FruitLeavesBlock.STAGE, 0);
         h.assertBlockPresent(Blocks.BIRCH_LOG, plant(3));
         h.assertTrue(harvested(machine, ModItems.LEMON) > 0, "lemons");
-        h.assertTrue(machine.feed() == 1, "only water");
+        h.assertTrue(machine.feed() == CultivatorBlockEntity.WATERED, "only water");
         BlockPos decoration = plant(3).offset(-1, 1, 0);
         for (BlockPos pos : List.of(leaf, decoration)) {
             h.setBlock(pos, ModBlocks.FRUIT_LEAVES.get(Fruit.LEMON).get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
@@ -359,7 +438,7 @@ public final class CultivatorTests {
         h.assertTrue(machine.water.getFluidAmount() == water, "no water where nothing can grow");
         h.setBlock(plant(1), ModBlocks.BEEHOUSE.get().defaultBlockState().setValue(HiveBlock.BUSY, true));
         visit(h, machine, 1);
-        h.assertTrue(machine.feed() == 2, "bees help");
+        h.assertTrue(machine.feed() == CultivatorBlockEntity.WATERED + 1, "bees help");
         machine.items.forget(QUARTER);
         h.succeed();
     }
@@ -409,7 +488,7 @@ public final class CultivatorTests {
         machine.items.extractItem(QUARTER, 1, false); // so it has nothing to plant
         machine.energy.set(0);
         h.startSequence().thenWaitUntil(() -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.NO_POWER, "no power"))
-                .thenExecute(() -> h.setBlock(AT.above(), Blocks.REDSTONE_BLOCK))
+                .thenExecute(() -> h.setBlock(AT.north(), Blocks.REDSTONE_BLOCK))
                 .thenWaitUntil(() -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.OFF, "off"))
                 .thenExecute(() -> h.setBlock(new BlockPos(4, 3, 3), Blocks.AIR))
                 .thenWaitUntil(() -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.INCOMPLETE, "a hole in it"))

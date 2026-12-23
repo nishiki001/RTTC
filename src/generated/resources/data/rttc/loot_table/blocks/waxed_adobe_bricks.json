@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:second_motor"
+          "name": "rttc:waxed_adobe_bricks"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/second_motor"
+  "random_sequence": "rttc:blocks/waxed_adobe_bricks"
 }

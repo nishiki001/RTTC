@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.Field;
-import io.github.nishiki001.rttc.content.cultivator.Roof;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -15,22 +14,22 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
-/** Shows the four quarters of the field while one holds a wrench or a boom in one's hand. */
+/** Shows the four quarters of the field while one holds a wrench. */
 final class CultivatorRenderer implements BlockEntityRenderer<CultivatorBlockEntity> {
+    private static final int WIDEST = Field.radius(3) + 4; // from the controller
+
     CultivatorRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
     public void render(CultivatorBlockEntity machine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        ItemStack held = Minecraft.getInstance().player.getMainHandItem();
-        if (!held.is(ModItems.WRENCH) && !held.is(ModItems.CULTIVATOR_BOOM)) {
+        if (!Minecraft.getInstance().player.getMainHandItem().is(ModItems.WRENCH)) {
             return;
         }
         BlockPos at = machine.getBlockPos();
         Direction facing = machine.getBlockState().getValue(CultivatorBlock.FACING);
-        Field field = Field.of(at, facing, Roof.read(machine.getLevel(), at, facing).radius());
+        Field field = Field.of(at, facing, Math.max(1, CultivatorBlock.sizeAt(machine.getLevel(), at, facing, 0)));
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         for (int i = 0; i < Field.QUARTERS; i++) {
             AABB quarter = AABB.encapsulatingFullBlocks(field.place(i, 0), field.place(i, field.places() - 1)).move(-at.getX(), -at.getY(), -at.getZ()).setMaxY(0.5).deflate(0.05);
@@ -45,6 +44,6 @@ final class CultivatorRenderer implements BlockEntityRenderer<CultivatorBlockEnt
 
     @Override
     public AABB getRenderBoundingBox(CultivatorBlockEntity machine) {
-        return new AABB(machine.getBlockPos()).inflate(Roof.WIDEST + 2, 1, Roof.WIDEST + 2);
+        return new AABB(machine.getBlockPos()).inflate(WIDEST, 1, WIDEST);
     }
 }

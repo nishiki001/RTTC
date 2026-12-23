@@ -21,8 +21,8 @@ public final class MultiblockFeedback {
 
     /** For a controller that was clicked: whether it is complete. If not, shows what is missing; if it is, that counts for the advancement. */
     public static <B extends Block & MultiblockController> boolean check(ServerLevel level, Player player, B controller, BlockPos pos, Direction facing) {
-        if (controller.multiblock().status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
-            show(level, player, controller.multiblock(), pos, facing);
+        if (controller.status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
+            show(level, player, controller.closest(level, pos, facing), pos, facing);
             return false;
         }
         if (player instanceof ServerPlayer builder) {

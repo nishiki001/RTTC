@@ -8,16 +8,16 @@
     "H": {
       "item": "minecraft:iron_hoe"
     },
-    "M": {
-      "item": "rttc:machine_casing"
-    },
     "S": {
       "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:waxed_adobe_bricks"
     }
   },
   "pattern": [
     "SCS",
-    "HMH",
+    "HWH",
     "SCS"
   ],
   "result": {

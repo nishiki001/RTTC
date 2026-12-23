@@ -3,8 +3,10 @@ package io.github.nishiki001.rttc.compat.jei;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.multiblock.StructureView;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
+import java.util.stream.IntStream;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.inputs.IJeiGuiEventListener;
@@ -32,7 +34,8 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
     private static final int SLOTS_X = 126, SLOTS_Y = 5, SLOTS_PER_COLUMN = 5; // two columns, see MAX_MATERIALS
     private static final int BUTTON_X = 120, BUTTON_Y = 106, BUTTON_W = 42, BUTTON_H = 16;
 
-    record Page(Block controller, MultiblockController multiblock) {}
+    /** One for every size. */
+    record Page(Block controller, MultiblockPattern pattern, int size) {}
 
     MultiblockCategory(IGuiHelper gui) {
         super(TYPE, Component.translatable("jei.rttc.multiblock"), gui.createDrawableItemLike(ModBlocks.ADOBE_BRICKS.get()), WIDTH, HEIGHT);
@@ -41,22 +44,27 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
     static List<Page> pages() {
         return BuiltInRegistries.BLOCK.stream()
                 .filter(MultiblockController.class::isInstance)
-                .map(block -> new Page(block, (MultiblockController) block))
+                .flatMap(block -> {
+                    List<MultiblockPattern> sizes = ((MultiblockController) block).sizes();
+                    return IntStream.range(0, sizes.size()).mapToObj(i -> new Page(block, sizes.get(i), i));
+                })
                 .toList();
     }
 
     @Override
     public ResourceLocation getRegistryName(Page page) {
-        return BuiltInRegistries.BLOCK.getKey(page.controller).withPrefix("multiblock/");
+        return BuiltInRegistries.BLOCK.getKey(page.controller).withPrefix("multiblock/").withSuffix(page.size == 0 ? "" : "_" + page.size);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Page page, IFocusGroup focuses) {
         addBlock(builder, 0, new ItemStack(page.controller));
         int[] index = {1};
-        page.multiblock.multiblock().materials().forEach((block, count) -> addBlock(builder, index[0]++, new ItemStack(block, count)));
-        page.multiblock.multiblock().alternatives().forEach(block -> addBlock(builder, index[0]++, new ItemStack(block))
+        page.pattern.materials().forEach((block, count) -> addBlock(builder, index[0]++, new ItemStack(block, count)));
+        page.pattern.alternatives().forEach(block -> addBlock(builder, index[0]++, new ItemStack(block))
                 .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable(block == ModBlocks.AIR_HATCH.get() ? "jei.rttc.multiblock.instead" : "jei.rttc.multiblock.as_good"))));
+        page.pattern.options().forEach(block -> addBlock(builder, index[0]++, new ItemStack(block))
+                .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable("jei.rttc.multiblock.optional"))));
     }
 
     private static IRecipeSlotBuilder addBlock(IRecipeLayoutBuilder builder, int index, ItemStack stack) {
@@ -66,7 +74,7 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, Page page, IFocusGroup focuses) {
-        StructureView view = new StructureView(page.controller, page.multiblock.multiblock());
+        StructureView view = new StructureView(page.controller, page.pattern);
         ViewWidget widget = new ViewWidget(view);
         builder.addWidget(widget);
         builder.addGuiEventListener(widget);

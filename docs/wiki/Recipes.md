@@ -700,39 +700,52 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | | |
 |---|---|---|
 | Steel Plate | Circuit | Steel Plate |
-| Iron Hoe | Machine Casing | Iron Hoe |
+| Iron Hoe | Waxed Adobe Bricks | Iron Hoe |
 | Steel Plate | Circuit | Steel Plate |
 
-**Boom**
+**Waxed Adobe Bricks** (8)
 
 | | | |
 |---|---|---|
-| Iron Bars | Iron Bars | Iron Bars |
-| | Steel Plate | |
-| | Steel Plate | |
+| Adobe Bricks | Adobe Bricks | Adobe Bricks |
+| Adobe Bricks | Beeswax | Adobe Bricks |
+| Adobe Bricks | Adobe Bricks | Adobe Bricks |
+
+**Diffuser** (4)
+
+| | | |
+|---|---|---|
+| Waxed Adobe Bricks | Iron Bars | Waxed Adobe Bricks |
+| Iron Bars | | Iron Bars |
+| Waxed Adobe Bricks | Iron Bars | Waxed Adobe Bricks |
+
+**Energy Hatch:** Machine Casing and Copper Cable, anywhere in the grid.
+
+**Item Hatch:** Bronze Casing and Hopper, anywhere in the grid.
 
 **Hygrometer**
 
 | | | |
 |---|---|---|
-| | Glass | |
-| Copper Plate | Circuit | Copper Plate |
-| | Copper Plate | |
+| Copper Plate | Glass | Copper Plate |
+| Circuit | Waxed Adobe Bricks | Circuit |
+| Copper Plate | Copper Plate | Copper Plate |
 
 **Acidity Sensor**
 
 | | | |
 |---|---|---|
-| | Lemon | |
-| Copper Plate | Circuit | Copper Plate |
-| | Copper Plate | |
+| Copper Plate | Lemon | Copper Plate |
+| Circuit | Waxed Adobe Bricks | Circuit |
+| Copper Plate | Copper Plate | Copper Plate |
 
-**Second Motor**
+**Cultivator Motor**
 
 | | | |
 |---|---|---|
-| | Circuit | |
 | Steel Plate | Electric Motor | Steel Plate |
+| Circuit | Waxed Adobe Bricks | Circuit |
+| Steel Plate | Steel Plate | Steel Plate |
 
 ## Nuclear power
 

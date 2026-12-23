@@ -77,6 +77,8 @@
     "rttc:fan",
     "rttc:winch",
     "rttc:cultivator",
+    "rttc:energy_hatch",
+    "rttc:item_hatch",
     "rttc:conveyor_belt",
     "rttc:stone_pipe",
     "rttc:item_pipe",

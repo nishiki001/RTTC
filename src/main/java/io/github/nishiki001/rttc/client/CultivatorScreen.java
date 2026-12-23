@@ -66,9 +66,9 @@ public class CultivatorScreen extends MachineScreen<CultivatorMenu> {
         for (int i = 0; i < Field.QUARTERS; i++) {
             Plan plan = Plan.of(this.menu.plan(i));
             boolean grass = plan != Plan.CROPS && plan != Plan.STEMS && plan != null;
-            tiles(g, x + i % 2 * QUARTER, y + i / 2 * QUARTER, TILES, plan == null ? "dirt" : grass ? "grass_block_top" : "farmland_moist", grass);
+            tiles(g, x + i % 2 * QUARTER, y + i / 2 * QUARTER, TILES, ResourceLocation.withDefaultNamespace(plan == null ? "block/dirt" : grass ? "block/grass_block_top" : "block/farmland_moist"), grass);
         }
-        tiles(g, x + TOWER, y + TOWER, 2, "bricks", false);
+        tiles(g, x + TOWER, y + TOWER, 2, RTTC.id("block/waxed_adobe_bricks"), false);
         for (int i = 0; i < Field.QUARTERS; i++) {
             int left = this.leftPos + this.menu.slots.get(i).x, top = this.topPos + this.menu.slots.get(i).y;
             g.blit(TEXTURE, left - 1, top - 1, 176, 0, 18, 18);
@@ -84,8 +84,8 @@ public class CultivatorScreen extends MachineScreen<CultivatorMenu> {
         g.fill(this.leftPos + FED_X, this.topPos + FED_Y, this.leftPos + FED_X + Math.round(FED_W * this.menu.fertilizer()), this.topPos + FED_Y + 3, 0xFF5CA83C);
     }
 
-    private void tiles(GuiGraphics g, int x, int y, int count, String block, boolean grass) {
-        TextureAtlasSprite sprite = this.minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.withDefaultNamespace("block/" + block));
+    private void tiles(GuiGraphics g, int x, int y, int count, ResourceLocation texture, boolean grass) {
+        TextureAtlasSprite sprite = this.minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
         for (int i = 0; i < count * count; i++) {
             g.blit(x + i % count * TILE, y + i / count * TILE, 0, TILE, TILE, sprite, grass ? 0.45F : 0.9F, grass ? 0.72F : 0.9F, grass ? 0.3F : 0.9F, 1);
         }

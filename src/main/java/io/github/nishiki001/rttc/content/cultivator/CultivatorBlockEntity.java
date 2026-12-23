@@ -1,18 +1,15 @@
 package io.github.nishiki001.rttc.content.cultivator;
 
-import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.Trees;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyStore;
-import io.github.nishiki001.rttc.electric.StorePort;
-import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -23,6 +20,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -59,11 +57,14 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     private static final int LOG = 500, LEAF = 50;
     /** As much as one visit can take. */
     private static final int NEEDED = 10 * ACTION;
-    /** Ticks between two visits. */
+    /** Ticks between two visits. Every motor adds as many visits again. */
     private static final int INTERVAL = 4;
     private static final int SECOND = 20;
+    private static final int DROPS = 5; // out of each diffuser, every second
     /** In mB, for helping a place to grow. */
     static final int WATER = 6;
+    /** In random ticks. */
+    static final int WATERED = 2;
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
     /** So many places grow better with one fertilizer. */
     static final int FED = 100;
@@ -72,7 +73,6 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_RADIUS = 4, DATA_PROBLEMS = 5, DATA_PLANS = 6, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
     static final int PERCENT = 100;
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     public final CultivatorInventory items = new CultivatorInventory(this::setChanged);
     public final IItemHandler outside = new CultivatorInventory.Outside(this.items);
     public final SavedTank water = new SavedTank(this, CAPACITY, f -> f.is(FluidTags.WATER));
@@ -85,12 +85,13 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     /** By quarter: what is left of the tree it fells there, from the trunk up, then the leaves. Taken from the end. */
     private final List<LongArrayList> trees = List.of(new LongArrayList(), new LongArrayList(), new LongArrayList(), new LongArrayList());
     private int fed;
-    private boolean dry;
+    private boolean dry, sprayed;
     private long beesSeen = Long.MIN_VALUE / 2;
     private State state = State.NO_PLAN;
     @Nullable
-    private Roof roof; // null until the first look
-    private boolean formed, off;
+    private Tower tower; // null while it isn't complete
+    private int size; // of the last complete one
+    private boolean looked, off;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -100,7 +101,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
                 case DATA_WATER -> PERCENT * water.getFluidAmount() / CAPACITY;
                 case DATA_STATE -> state.ordinal();
                 case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
-                case DATA_RADIUS -> roof == null ? Roof.RADIUS : roof.radius();
+                case DATA_RADIUS -> Field.radius(Math.max(1, size));
                 case DATA_PROBLEMS -> problems();
                 default -> BuiltInRegistries.ITEM.getId(items.plan(index - DATA_PLANS));
             };
@@ -116,7 +117,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     };
 
     public CultivatorBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.CULTIVATOR.get(), pos, state, new EnergyStore(20_000, 300));
+        super(ModBlockEntities.CULTIVATOR.get(), pos, state, new EnergyStore(20_000, 20_000));
     }
 
     /** Two bits for every quarter: no seeds, no room. */
@@ -131,8 +132,8 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     @Override
     public void serverTick() {
         long time = this.level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
-        int interval = this.roof != null && this.roof.secondMotor() ? INTERVAL / 2 : INTERVAL;
-        if (time % interval != 0) {
+        int speed = this.tower == null ? 1 : 1 + this.tower.motors();
+        if (time * speed % INTERVAL >= speed) {
             return;
         }
         this.state = step((ServerLevel) this.level, time % SECOND == 0);
@@ -154,15 +155,16 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         for (int i = 0; look && i < Field.QUARTERS; i++) {
             hasRoom(i); // or tries again
         }
+        if (look || !this.looked) { // at once after loading
+            look(level);
+        }
         if (!hasPlan()) {
             return State.NO_PLAN;
         }
-        if (look || this.roof == null) {
-            look(level);
-        }
-        if (!this.formed) {
+        if (this.tower == null) {
             return State.INCOMPLETE;
         }
+        takePower(level);
         if (this.off) {
             return State.OFF;
         }
@@ -183,21 +185,55 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     /** Once a second. */
     void look(ServerLevel level) {
         Direction facing = getBlockState().getValue(CultivatorBlock.FACING);
-        this.formed = CultivatorBlock.PATTERN.status(level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED;
-        this.roof = Roof.read(level, this.worldPosition, facing);
+        this.looked = true;
+        int size = CultivatorBlock.sizeAt(level, this.worldPosition, facing, this.size);
+        this.tower = size == 0 ? null : Tower.read(level, this.worldPosition, facing, size);
         this.off = level.hasNeighborSignal(this.worldPosition);
-        SprinklerBlockEntity sprinkler = Roof.sprinklerAt(level, this.roof.sprinkler());
-        if (sprinkler != null && this.formed && !this.off) {
-            this.water.drain(sprinkler.inlet.fill(this.water.drain(SprinklerBlockEntity.WATER, IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+        if (this.tower == null) {
+            return;
+        }
+        this.size = size;
+        for (BlockPos pos : this.tower.hatches()) {
+            if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
+                hatch.claim(level, this.worldPosition);
+            }
+        }
+        takePower(level);
+        if (this.sprayed) {
+            this.sprayed = false;
+            spray(level, this.worldPosition.relative(facing.getOpposite(), size).above(CultivatorBlock.DIFFUSERS));
+        }
+    }
+
+    private void takePower(ServerLevel level) {
+        if (this.energy.energy() > this.energy.capacity / 2) {
+            return;
+        }
+        for (BlockPos pos : this.tower.hatches()) {
+            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity hatch) {
+                hatch.empty(this.energy);
+            }
+        }
+        level.blockEntityChanged(this.worldPosition); // saved together with the hatches
+    }
+
+    /** Drops out of the grates all around. */
+    private void spray(ServerLevel level, BlockPos middle) {
+        double wall = this.size + 0.6, along = this.size * 0.5;
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            level.sendParticles(ParticleTypes.FALLING_WATER, middle.getX() + 0.5 + side.getStepX() * wall, middle.getY() + 0.5, middle.getZ() + 0.5 + side.getStepZ() * wall, DROPS * (2 * this.size + 1),
+                    side.getStepX() == 0 ? along : 0, 0.15, side.getStepZ() == 0 ? along : 0, 0);
         }
     }
 
     private void visitNext(ServerLevel level) {
-        Field field = Field.of(this.worldPosition, getBlockState().getValue(CultivatorBlock.FACING), this.roof.radius());
+        Field field = Field.of(this.worldPosition, getBlockState().getValue(CultivatorBlock.FACING), this.size);
         for (int i = 0; i < Field.QUARTERS; i++) {
             this.turn = (this.turn + 1) % Field.QUARTERS;
             if (this.items.plan(this.turn) != Items.AIR) {
-                this.next[this.turn] = (this.next[this.turn] + 1) % field.places();
+                do {
+                    this.next[this.turn] = (this.next[this.turn] + 1) % field.places();
+                } while (field.isInTower(this.next[this.turn]));
                 visit(level, field, this.turn, this.next[this.turn]);
                 return;
             }
@@ -258,22 +294,20 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     }
 
     private int fertilizerLasts() {
-        return this.roof != null && this.roof.aciditySensor() ? 2 * FED : FED;
+        return this.tower != null && this.tower.aciditySensor() ? 2 * FED : FED;
     }
 
     /** Gives a place water and fertilizer. Returns how many random ticks that is worth. */
     int feed() {
-        int amount = this.roof.hygrometer() ? WATER / 2 : WATER;
+        int amount = this.tower.hygrometer() ? WATER / 2 : WATER;
         this.dry = this.water.getFluidAmount() < amount;
         if (this.dry) {
             return 0;
         }
         this.water.drain(amount, IFluidHandler.FluidAction.EXECUTE);
         this.energy.use(GROW);
-        int growth = 1;
-        if (Roof.sprinklerAt(this.level, this.roof.sprinkler()) != null) {
-            growth++;
-        }
+        this.sprayed = true;
+        int growth = WATERED;
         if (this.level.getGameTime() - this.beesSeen < BEES) {
             growth++;
         }
@@ -338,7 +372,13 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
-        return hatch.equals(CultivatorBlock.waterHatch(this.worldPosition, getBlockState().getValue(CultivatorBlock.FACING))) ? this.inlet : null;
+        return this.tower != null && this.tower.hatches().contains(hatch) ? this.inlet : null;
+    }
+
+    @Nullable
+    @Override
+    public IItemHandler itemsBehind(BlockPos hatch) {
+        return this.tower != null && this.tower.hatches().contains(hatch) ? this.outside : null;
     }
 
     @Override

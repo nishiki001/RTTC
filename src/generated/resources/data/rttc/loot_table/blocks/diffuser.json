@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:cultivator_boom"
+          "name": "rttc:diffuser"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/cultivator_boom"
+  "random_sequence": "rttc:blocks/diffuser"
 }

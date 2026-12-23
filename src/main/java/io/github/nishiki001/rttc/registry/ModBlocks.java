@@ -6,7 +6,6 @@ import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
-import io.github.nishiki001.rttc.content.cultivator.RoofBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -144,6 +143,7 @@ import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlock;
 import io.github.nishiki001.rttc.content.zipline.ZipPostBlock;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlock;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
@@ -152,6 +152,7 @@ import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
+import io.github.nishiki001.rttc.multiblock.ItemHatchBlock;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -345,10 +346,14 @@ public final class ModBlocks {
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
-    public static final DeferredBlock<RoofBlock> CULTIVATOR_BOOM = roof("cultivator_boom"), HYGROMETER = roof("hygrometer"), ACIDITY_SENSOR = roof("acidity_sensor"), SECOND_MOTOR = roof("second_motor");
+    public static final DeferredBlock<Block> WAXED_ADOBE_BRICKS = waxed("waxed_adobe_bricks"), DIFFUSER = waxed("diffuser"),
+            HYGROMETER = waxed("hygrometer"), ACIDITY_SENSOR = waxed("acidity_sensor"), CULTIVATOR_MOTOR = waxed("cultivator_motor");
+    public static final DeferredBlock<EnergyHatchBlock> ENERGY_HATCH = ModRegistries.BLOCKS.register("energy_hatch", () -> new EnergyHatchBlock(electricMachine()));
+    public static final DeferredBlock<ItemHatchBlock> ITEM_HATCH = ModRegistries.BLOCKS.register("item_hatch", () -> new ItemHatchBlock(steamMachine()));
 
-    private static DeferredBlock<RoofBlock> roof(String name) {
-        return ModRegistries.BLOCKS.register(name, () -> new RoofBlock(electricMachine().noOcclusion()));
+    /** The walls of a Cultivator, with or without something in them. */
+    private static DeferredBlock<Block> waxed(String name) {
+        return ModRegistries.BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.ofFullCopy(ADOBE_BRICKS.get())));
     }
 
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",

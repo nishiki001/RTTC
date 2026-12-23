@@ -993,7 +993,7 @@ front("fuel_pump_front", pump(True))
 front("fuel_pump_side", pump(False))
 
 
-# the cultivator: a sheaf on a steel sign in the brick wall
+# the cultivator: a sheaf on a steel sign in the wall of waxed bricks (adobe.py makes those)
 SHEAF = """
 ....lg....
 .lg.gg.lg.
@@ -1008,14 +1008,16 @@ SHEAF = """
 """
 
 
+WAXED = Image.open(OUT / "block/waxed_adobe_bricks.png").convert("RGBA")
+
+
 def sign(on):
-    bricks = vanilla("bricks").convert("RGBA")
     grain, light, stalk = ((226, 184, 60), (252, 228, 120), (110, 160, 52)) if on else ((136, 116, 62), (166, 146, 86), (70, 84, 50))
     ear = SHEAF.split()
 
     def pixel(x, y):
         if not (2 <= x <= 13 and 2 <= y <= 13):
-            return bricks.getpixel((x, y))[:3]
+            return WAXED.getpixel((x, y))[:3]
         if x in (2, 13) or y in (2, 13):
             return tuple(darker[:3])
         return {".": (38, 44, 52), "g": grain, "l": light, "s": stalk}[ear[y - 3][x - 3]]
@@ -1026,16 +1028,69 @@ front("cultivator_front", sign(False))
 front("cultivator_front_on", sign(True))
 
 
-def dial(colours):
+def in_wall(colours):
+    """A steel frame around something."""
     def pixel(x, y):
-        if not (4 <= x <= 11 and 9 <= y <= 14):
-            return None
-        return (24, 26, 30) if x in (4, 11) or y in (9, 14) else colours(x, y)
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return WAXED.getpixel((x, y))[:3]
+        if x in (2, 13) or y in (2, 13):
+            return tuple((light if x == 2 or y == 2 else darker)[:3])
+        return (24, 26, 30) if x in (3, 12) or y in (3, 12) else colours(x, y)
     return pixel
 
 
-front("hygrometer", dial(lambda x, y: (60, 120, 232) if y >= 12 or y == 11 and x in (6, 7, 9) else (214, 226, 236)))
-front("acidity_sensor", dial(lambda x, y: ((206, 40, 36), (236, 140, 40), (240, 220, 60), (110, 186, 66), (52, 140, 148), (90, 60, 160))[x - 5] if y < 12 else (230, 232, 226)))
+def water_gauge(x, y):
+    mark = x > 8 and y in (5, 7, 9)
+    return (24, 26, 30) if mark else (60, 120, 232) if y > 8 or y == 8 and x in (4, 5, 8) else (214, 226, 236)
+
+
+def acid_gauge(x, y):
+    scale = ((206, 40, 36), (236, 140, 40), (240, 220, 60), (170, 206, 60), (110, 186, 66), (52, 140, 148), (60, 96, 176), (90, 60, 160))[x - 4]
+    needle = (x, y) in ((8, 11), (8, 10), (9, 9), (9, 8), (10, 7))
+    return (24, 26, 30) if needle else scale if y < 7 else (230, 232, 226)
+
+
+def motor_vent(x, y):
+    return ((232, 148, 104), (196, 104, 68), (128, 58, 38))[(y - 4) % 3] if 4 < x < 11 else (76, 80, 88)
+
+
+front("hygrometer", in_wall(water_gauge))
+front("acidity_sensor", in_wall(acid_gauge))
+front("cultivator_motor", in_wall(motor_vent))
+BOLT = """
+....yy
+...yy.
+..yy..
+.yyyy.
+...yy.
+..yy..
+.yy...
+.y....
+"""
+
+
+def plug(x, y):
+    if not (3 <= x <= 12 and 3 <= y <= 12):
+        return None
+    if x in (3, 12) or y in (3, 12):
+        return (232, 148, 104) if x == 3 or y == 3 else (128, 58, 38)
+    bolt = BOLT.split()
+    return (252, 220, 60) if 5 <= x <= 10 and bolt[y - 4][x - 5] == "y" else (24, 26, 30)
+
+
+front("energy_hatch", plug)
+bronze = Image.open(OUT / "block/bronze_casing.png").convert("RGB")
+
+
+def funnel(x, y):
+    if not (3 <= x <= 12 and 3 <= y <= 12):
+        return bronze.getpixel((x, y))
+    ring = min(x - 3, 12 - x, y - 3, 12 - y)
+    lit = x - 3 == ring or y - 3 == ring
+    return ((206, 206, 206) if lit else (96, 96, 96), (84, 84, 84) if lit else (150, 150, 150), (60, 60, 62), (20, 20, 22), (20, 20, 22))[ring]
+
+
+front("item_hatch", funnel)
 
 gui = screen(226)
 for x in (11, 28):

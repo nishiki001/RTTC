@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "rttc:block/waxed_adobe_bricks"
+  }
+}

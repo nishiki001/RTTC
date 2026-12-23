@@ -36,10 +36,24 @@ public final class MultiblockPattern {
     /** UNLOADED: some of it is in a chunk that isn't loaded, so nobody knows. Machines wait, they don't break. */
     public enum Status { FORMED, INCOMPLETE, UNLOADED }
 
-    /** One place in the shape. {@code block} is null where the place must be clear (air, snow or plants); {@code instead} is as good, or null. */
-    public record Part(@Nullable Supplier<? extends Block> block, @Nullable Supplier<? extends Block> instead) {
+    /**
+     * One place in the shape. {@code block} is null where the place must be clear (air, snow or plants). Each of {@code instead} may stand there
+     * as well: as good as the block, or if {@code optional}, something that adds to the machine, like a hatch.
+     */
+    public record Part(@Nullable Supplier<? extends Block> block, List<Supplier<? extends Block>> instead, boolean optional) {
         boolean matches(BlockState state) {
-            return this.block != null ? state.is(this.block.get()) || this.instead != null && state.is(this.instead.get()) : state.canBeReplaced() && state.getFluidState().isEmpty();
+            if (this.block == null) {
+                return state.canBeReplaced() && state.getFluidState().isEmpty();
+            }
+            if (state.is(this.block.get())) {
+                return true;
+            }
+            for (Supplier<? extends Block> other : this.instead) {
+                if (state.is(other.get())) {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 
@@ -72,6 +86,18 @@ public final class MultiblockPattern {
         return problems;
     }
 
+    /** From 0 to 1: how much of what it takes is in its place. */
+    public double progress(Level level, BlockPos controller, Direction facing) {
+        double solid = 0, missing = 0;
+        for (Cell cell : this.cells[0]) {
+            solid += cell.part.block != null ? 1 : 0;
+        }
+        for (Problem problem : problems(level, controller, facing)) {
+            missing += problem.part.block != null ? 1 : 0;
+        }
+        return 1 - missing / solid;
+    }
+
     public void forEach(BlockPos controller, Direction facing, BiConsumer<BlockPos, Part> action) {
         for (Cell cell : this.cells[facing.get2DDataValue()]) {
             action.accept(controller.offset(cell.x, cell.y, cell.z), cell.part);
@@ -102,13 +128,22 @@ public final class MultiblockPattern {
 
     /** Blocks that may take the place of some of the {@link #materials}. */
     public Set<Block> alternatives() {
-        Set<Block> alternatives = new LinkedHashSet<>();
+        return instead(false);
+    }
+
+    /** Blocks that may take the place of some of the {@link #materials} and add something to the machine. */
+    public Set<Block> options() {
+        return instead(true);
+    }
+
+    private Set<Block> instead(boolean optional) {
+        Set<Block> blocks = new LinkedHashSet<>();
         for (Cell cell : this.cells[0]) {
-            if (cell.part.instead != null) {
-                alternatives.add(cell.part.instead.get());
+            if (cell.part.optional == optional) {
+                cell.part.instead.forEach(block -> blocks.add(block.get()));
             }
         }
-        return alternatives;
+        return blocks;
     }
 
     private Status scan(Level level, BlockPos controller, Direction facing, @Nullable List<Problem> problems) {
@@ -167,18 +202,24 @@ public final class MultiblockPattern {
         }
 
         public Builder block(char symbol, Supplier<? extends Block> block) {
-            this.parts.put(symbol, new Part(block, null));
+            this.parts.put(symbol, new Part(block, List.of(), false));
             return this;
         }
 
         /** A place for one block, where another one is just as good. */
         public Builder block(char symbol, Supplier<? extends Block> block, Supplier<? extends Block> instead) {
-            this.parts.put(symbol, new Part(block, instead));
+            this.parts.put(symbol, new Part(block, List.of(instead), false));
+            return this;
+        }
+
+        /** A place for one block, or for one of these that add something. */
+        public Builder wall(char symbol, Supplier<? extends Block> block, List<Supplier<? extends Block>> options) {
+            this.parts.put(symbol, new Part(block, List.copyOf(options), true));
             return this;
         }
 
         public Builder clear(char symbol) {
-            this.parts.put(symbol, new Part(null, null));
+            this.parts.put(symbol, new Part(null, List.of(), false));
             return this;
         }
 
