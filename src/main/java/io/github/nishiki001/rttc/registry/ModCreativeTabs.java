@@ -105,6 +105,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ZIP_POST.get());
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());
+                        out.accept(ModItems.STEAMBOAT.get());
                         out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.DISPLAY_BOARD.get());
                         out.accept(ModItems.ALARM.get());

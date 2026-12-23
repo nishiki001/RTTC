@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "tag": "minecraft:chest_boats"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "S": {
+      "item": "rttc:boiler"
+    },
+    "W": {
+      "item": "rttc:water_wheel"
+    }
+  },
+  "pattern": [
+    " S ",
+    "WBW",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steamboat"
+  }
+}

@@ -15,6 +15,7 @@
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)
 - [Hot Air Balloon](Balloon.md)
+- [Steamboat](Steamboat.md)
 - [Storage Crates](Crates.md)
 - [Logic and Cables](Logic.md)
 - [Weather Rockets](Weather-Rockets.md)

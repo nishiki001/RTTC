@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
+import io.github.nishiki001.rttc.content.boat.SteamboatItem;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
 import io.github.nishiki001.rttc.content.factory.CatwalkItem;
@@ -154,7 +155,7 @@ public final class ModItems {
     /** The electric blocks without anything special about their items. */
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
-                    ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
+                    ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
@@ -179,6 +180,7 @@ public final class ModItems {
     public static final DeferredItem<WeatherRocketItem> STORM_ROCKET = ModRegistries.ITEMS.registerItem("storm_rocket", p -> new WeatherRocketItem(p, true));
     public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
     public static final DeferredItem<ZipRopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", ZipRopeItem::new);
+    public static final DeferredItem<SteamboatItem> STEAMBOAT = ModRegistries.ITEMS.registerItem("steamboat", SteamboatItem::new);
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> NEON_TUBES = ModBlocks.NEON_TUBES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();

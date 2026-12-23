@@ -52,6 +52,7 @@
     "rttc:alternator",
     "rttc:transformer",
     "rttc:tesla_coil",
+    "rttc:sentry_gun",
     "rttc:electric_motor",
     "rttc:quarry",
     "rttc:teleporter",

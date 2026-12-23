@@ -430,6 +430,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.SWITCH).requires(Items.LEVER).requires(ModItems.INSULATED_COPPER_CABLE).requires(ModTags.IRON_PLATES)
                 .unlockedBy("has_cable", has(ModItems.INSULATED_COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SENTRY_GUN)
+                .pattern(" D ").pattern("CMC").pattern("SSS")
+                .define('D', Items.DISPENSER).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TESLA_COIL)
                 .pattern(" K ").pattern("CMC").pattern("KRK")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
@@ -499,6 +503,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)
                 .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEAMBOAT)
+                .pattern(" S ").pattern("WBW").pattern("PCP").define('S', ModBlocks.BOILER).define('W', ModBlocks.WATER_WHEEL).define('B', ModTags.COPPER_PLATES).define('P', ModItems.TREATED_PLANKS).define('C', ItemTags.CHEST_BOATS)
+                .unlockedBy("has_boiler", has(ModBlocks.BOILER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOT_AIR_BALLOON)
                 .pattern("WWW").pattern("SFS").pattern("TPT").define('W', ItemTags.WOOL).define('S', Tags.Items.STRINGS).define('F', Items.FURNACE).define('T', ItemTags.PLANKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);

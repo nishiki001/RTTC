@@ -192,12 +192,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         alarm();
         radio();
         hotAirBalloon();
+        steamboat();
         logicPlate();
         zipPost();
         redstoneCables();
         neonTubes();
         simpleBlock(ModBlocks.BARBED_WIRE.get(), models().cross("barbed_wire", modLoc("block/barbed_wire")).renderType("cutout"));
         landMine();
+        sentryGun();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -1141,6 +1143,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return model;
     }
 
+    /** The renderer draws the gun, with its middle on the foot. The item shows both. */
+    private void sentryGun() {
+        BlockModelBuilder foot = part("sentry_gun", "machine_casing"), gun = part("sentry_gun_top", "machine_casing"), item = part("sentry_gun_item", "machine_casing");
+        for (BlockModelBuilder model : List.of(foot, item)) {
+            box(model, "#metal", 2, 0, 2, 14, 3, 14);
+            box(model, "#metal", 6, 3, 6, 10, 9, 10);
+        }
+        simpleBlock(ModBlocks.SENTRY_GUN.get(), foot);
+        for (BlockModelBuilder model : List.of(gun, item)) {
+            int up = model == gun ? 0 : 3;
+            model.texture("dark", mcLoc("block/coal_block")).texture("light", mcLoc("block/redstone_block"));
+            box(model, "#metal", 5, 5 + up, 4, 11, 11 + up, 12);
+            largeBox(model, "#dark", 7, 7 + up, -4, 9, 9 + up, 4);
+            largeBox(model, "#dark", 6.5F, 6.5F + up, -5, 9.5F, 9.5F + up, -3);
+            box(model, "#dark", 11, 5 + up, 6, 13, 10 + up, 11);
+            box(model, "#light", 7, 11 + up, 5, 9, 12 + up, 7);
+        }
+    }
+
     private void landMine() {
         BlockModelBuilder model = part("land_mine", "land_mine");
         box(model, "#metal", 3, 0, 3, 13, 1, 13);
@@ -1161,6 +1182,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** The renderer draws both. The cloth is wider than a block; its middle is at 8. */
+    private void steamboat() {
+        BlockModelBuilder hull = part("steamboat_hull", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("copper", mcLoc("block/copper_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("chest", mcLoc("block/oak_planks")).texture("red", mcLoc("block/red_wool"));
+        largeBox(hull, "#red", -4, 0, -12, 20, 4, 28);
+        largeBox(hull, "#red", 1, 0, -16, 15, 4, -12);
+        largeBox(hull, "#metal", -5, 4, -12, 21, 8, 29);
+        largeBox(hull, "#metal", 0, 4, -16, 16, 8, -12);
+        for (int x : new int[] {-5, 20}) { // the railing
+            largeBox(hull, "#metal", x, 11, -12, x + 1, 12, 29);
+            for (int z : new int[] {-12, 0, 15, 28}) {
+                box(hull, "#metal", x, 8, z, x + 1, 11, z + 1);
+            }
+        }
+        largeBox(hull, "#metal", -4, 11, 28, 20, 12, 29);
+        box(hull, "#copper", 3, 9, -8, 13, 18, 6); // the boiler, lying
+        for (int z : new int[] {-6, 3}) {
+            largeBox(hull, "#iron", 2.5F, 8, z, 13.5F, 18.5F, z + 1);
+        }
+        box(hull, "#dark", 5, 9, 5.9F, 11, 13, 6.1F); // its door
+        largeBox(hull, "#dark", 6, 18, -4, 10, 31, 0);
+        largeBox(hull, "#iron", 5, 29, -5, 11, 31, 1);
+        largeBox(hull, "#chest", 2, 8, 19, 14, 17, 27);
+        box(hull, "#iron", 7, 12, 18.5F, 9, 15, 19);
+        BlockModelBuilder wheel = part("steamboat_wheel", "treated_planks").texture("iron", mcLoc("block/iron_block"));
+        box(wheel, "#iron", 5, 7, 7, 11, 9, 9);
+        for (int angle : new int[] {0, 45}) {
+            box(wheel, angle, "#metal", 6, 0, 7.5F, 10, 16, 8.5F);
+            box(wheel, angle, "#metal", 6, 7.5F, 0, 10, 8.5F, 16);
+        }
+    }
+
     private void hotAirBalloon() {
         BlockModelBuilder basket = part("hot_air_balloon_basket", "wicker").texture("iron", mcLoc("block/iron_block")).texture("pole", modLoc("block/treated_planks"));
         largeBox(basket, "#metal", -4, 0, -4, 20, 1, 20);

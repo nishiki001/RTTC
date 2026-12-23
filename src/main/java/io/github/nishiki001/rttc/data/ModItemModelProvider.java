@@ -93,6 +93,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.REDSTONE_CABLES.forEach(cable -> withExistingParent(cable.getId().getPath(), modLoc("block/redstone_cable_item")));
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
+        basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ZIP_ROPE.get());
         basicItem(ModItems.SCRAP.get());
         basicItem(ModItems.SCRAP_BOX.get());
@@ -100,6 +101,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STORM_ROCKET.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
+        withExistingParent("sentry_gun", modLoc("block/sentry_gun_item"));
         simpleBlockItem(ModBlocks.CATWALK.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();

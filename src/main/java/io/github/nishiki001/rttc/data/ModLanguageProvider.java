@@ -152,6 +152,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.alternator", "Alternator");
         add("block.rttc.transformer", "Transformer");
         add("block.rttc.power_switch", "Power Switch");
+        add("block.rttc.sentry_gun", "Sentry Gun");
+        add("message.rttc.sentry_gun.no_arrows", "It needs Arrows");
+        add("message.rttc.sentry_gun.empty", "Not charged. It needs 100 V");
+        add("message.rttc.sentry_gun.ready", "Ready, with %s Arrows");
+        add("jei.rttc.sentry_gun", "Shoots Arrows at monsters within 16 blocks, but not if somebody else is in the way. Right-click it with Arrows of any kind, or let a hopper or pipe bring them. Every shot takes 0.5 kJ. 100 V. A redstone signal turns it off.");
         add("block.rttc.tesla_coil", "Tesla Coil");
         add("message.rttc.transformer.down", "Makes 100 V from the 1000 V at its front: %s W");
         add("message.rttc.transformer.up", "Makes 1000 V at its front from 100 V: %s W");
@@ -427,6 +432,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.gauge", "Gauge");
         add("item.rttc.hot_air_balloon", "Hot Air Balloon");
         add("entity.rttc.hot_air_balloon", "Hot Air Balloon");
+        add("entity.rttc.steamboat", "Steamboat");
+        add("item.rttc.steamboat", "Steamboat");
+        add("jei.rttc.steamboat", "A boat with a chest. While there is coal in the chest it goes twice as fast as other boats, and one piece lasts for 80 seconds. Sneak and right-click, or open your inventory on board, for the chest.");
         add("message.rttc.balloon.fuel", "Hold jump to rise. Coal for %s:%s min");
         add("message.rttc.balloon.no_coal", "Out of coal");
         add("message.rttc.balloon.no_room", "It needs a place 3 blocks wide and 6 high");

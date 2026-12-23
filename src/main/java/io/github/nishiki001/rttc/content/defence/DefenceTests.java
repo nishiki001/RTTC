@@ -3,6 +3,9 @@ package io.github.nishiki001.rttc.content.defence;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -60,5 +63,36 @@ public final class DefenceTests {
         h.assertBlockPresent(Blocks.AIR, PLACE);
         h.assertTrue(cow.getHealth() == cow.getMaxHealth(), "should not have gone off");
         h.succeed();
+    }
+
+    /** Not without arrows, not past a pig, not with redstone, and not at the pig. */
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void sentryGunShootsMonsters(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos at = new BlockPos(1, 2, 3);
+        h.setBlock(at, ModBlocks.SENTRY_GUN.get());
+        SentryGunBlockEntity gun = h.getBlockEntity(at);
+        h.onEachTick(() -> gun.energy.set(gun.energy.capacity));
+        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 3));
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(4, 2, 3));
+        h.assertTrue(gun.arrows.insertItem(0, new ItemStack(Items.STICK), false).getCount() == 1, "only arrows");
+        h.runAfterDelay(30, () -> gun.arrows.insertItem(0, new ItemStack(Items.ARROW, 10), false));
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(gun.arrows.getStackInSlot(0).getCount() == 10, "the pig is in the way");
+            h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+            pig.moveTo(h.absoluteVec(new Vec3(4.5, 2, 6.5)));
+        });
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(gun.arrows.getStackInSlot(0).getCount() == 10, "it is turned off");
+            h.setBlock(at.west(), Blocks.AIR);
+        });
+        h.runAfterDelay(91, () -> h.succeedWhen(() -> {
+            h.assertTrue(!husk.isAlive(), "should kill it");
+            h.assertTrue(pig.getHealth() == pig.getMaxHealth(), "not the pig");
+            int left = gun.arrows.getStackInSlot(0).getCount();
+            h.assertTrue(left >= 4 && left <= 7, "should hit almost every time, has " + left);
+            h.setBlock(at, Blocks.AIR);
+            h.assertItemEntityPresent(Items.ARROW, at, 1);
+        }));
     }
 }

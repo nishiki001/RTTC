@@ -78,6 +78,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new ZipPostRenderer());
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
+            e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
             e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.DIESEL));
@@ -90,6 +91,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DRILL.get(), DrillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PUMP.get(), PumpRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FILLER.get(), AreaMachineRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SENTRY_GUN.get(), SentryGunRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BUILDER.get(), AreaMachineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
@@ -135,11 +137,14 @@ public final class RTTCClient {
             e.register(SteamRenderers.HAMMER_HEAD);
             e.register(SteamRenderers.COLLAR);
             e.register(FanRenderer.BLADES);
+            e.register(SentryGunRenderer.GUN);
             e.register(HarvesterRenderer.ARMS);
             e.register(TunnelBoreRenderer.HEAD);
             LocomotiveRenderer.STEAM.register(e);
             LocomotiveRenderer.DIESEL.register(e);
             e.register(HotAirBalloonRenderer.BASKET);
+            e.register(SteamboatRenderer.HULL);
+            e.register(SteamboatRenderer.WHEEL);
             e.register(HotAirBalloonRenderer.CLOTH);
             e.register(HotAirBalloonRenderer.FLAME);
             e.register(LiftCageRenderer.CAGE);
