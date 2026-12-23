@@ -90,9 +90,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.COPPER_PLATES).add(ModItems.COPPER_PLATE.get());
         tag(ModTags.BRONZE_PLATES).add(ModItems.BRONZE_PLATE.get());
         ModItems.RECORDS.forEach(record -> tag(Tags.Items.MUSIC_DISCS).add(record.get()));
-        tag(Tags.Items.SEEDS).add(ModItems.COFFEE_BEANS.get(), ModItems.FLAX_SEEDS.get(), ModItems.RICE.get());
-        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(ModItems.COFFEE_BEANS.get(), ModItems.FLAX_SEEDS.get());
-        tag(ItemTags.CHICKEN_FOOD).add(ModItems.FLAX_SEEDS.get(), ModItems.RICE.get());
+        tag(Tags.Items.SEEDS).add(ModItems.COFFEE_BEANS.get(), ModItems.FLAX_SEEDS.get(), ModItems.RAPESEED.get(), ModItems.RICE.get());
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(ModItems.COFFEE_BEANS.get(), ModItems.FLAX_SEEDS.get(), ModItems.RAPESEED.get());
+        tag(ItemTags.CHICKEN_FOOD).add(ModItems.FLAX_SEEDS.get(), ModItems.RAPESEED.get(), ModItems.RICE.get());
         tag(Tags.Items.CROPS).add(ModItems.RICE.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.RICE_BREAD.get());
         tag(ModTags.TANNING_AGENTS).add(ModItems.TANNING_AGENT.get());

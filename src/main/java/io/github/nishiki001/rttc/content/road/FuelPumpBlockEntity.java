@@ -1,13 +1,12 @@
 package io.github.nishiki001.rttc.content.road;
 
-import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.gauge.Reading;
+import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -32,7 +31,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
     public static final int RANGE = 3;
     private static final int INTERVAL = 20;
 
-    public final FluidTank tank = new SavedTank(this, BUCKETS * FluidType.BUCKET_VOLUME, fluid -> fluid.is(ModFluids.DIESEL.source));
+    public final FluidTank tank = DieselTank.of(this, BUCKETS * FluidType.BUCKET_VOLUME);
 
     public FuelPumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FUEL_PUMP.get(), pos, state);

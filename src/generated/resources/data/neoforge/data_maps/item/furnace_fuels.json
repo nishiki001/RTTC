@@ -1,5 +1,8 @@
 {
   "values": {
+    "rttc:biodiesel_bucket": {
+      "burn_time": 12800
+    },
     "rttc:coke": {
       "burn_time": 3200
     },
@@ -9,8 +12,14 @@
     "rttc:diesel_bucket": {
       "burn_time": 12800
     },
+    "rttc:ethanol_bucket": {
+      "burn_time": 6400
+    },
     "rttc:kerosene_bucket": {
       "burn_time": 12800
+    },
+    "rttc:plant_oil_bucket": {
+      "burn_time": 6400
     },
     "rttc:tar_bucket": {
       "burn_time": 4800

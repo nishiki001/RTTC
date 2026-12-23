@@ -1374,3 +1374,80 @@ for i in range(16):
 for x, y in ((3, 5), (4, 4), (5, 3), (10, 12), (11, 11), (12, 10), (4, 5), (5, 4)):
     im.putpixel((x, y), (226, 244, 238, 90))
 save(im, "greenhouse_glass")
+
+
+def window(x1, y1, x2, y2, inside):
+    """A framed hole in the casing."""
+    def pixel(x, y):
+        if not (x1 <= x <= x2 and y1 <= y <= y2):
+            return None
+        if x in (x1, x2) or y in (y1, y2):
+            return (28, 28, 30) if x == x1 or y == y1 else (120, 120, 126)
+        return inside(x, y)
+    return pixel
+
+
+def seed_press(lit):
+    """A plate comes down on seeds, and oil drips out of the tray."""
+    low = 7 if lit else 5
+    def inside(x, y):
+        if y < low:
+            return shade(STEEL, 0.75 if x % 3 else 0.5) if 6 <= x <= 9 else (30, 30, 34)
+        if y == low:
+            return shade(STEEL, 0.95)
+        if y >= 11:
+            return ((252, 236, 110) if (x + y) % 4 == 0 else (232, 200, 28)) if lit else (84, 66, 12)
+        return ((20, 16, 18), (76, 62, 58), (44, 36, 38))[(x * 5 + y * 3) % 3] if y >= 8 else (30, 30, 34)
+    return window(2, 2, 13, 13, inside)
+
+
+def fermenter(lit):
+    """A round glass with bubbles."""
+    bubbles = {(5, 5), (9, 4), (7, 7), (10, 8), (4, 9), (8, 10)} if lit else {(6, 10), (9, 10)}
+    def pixel(x, y):
+        far = math.hypot(x - 7.5, y - 7.5)
+        if far >= 6.4:
+            return None
+        if far >= 5.2:
+            return (28, 28, 30) if x + y < 15 else (120, 120, 126)
+        if (x, y) in bubbles:
+            return (250, 252, 240)
+        if y < (4 if lit else 8):
+            return (34, 36, 34)
+        return ((214, 204, 132) if (x + y) % 3 else (188, 174, 100)) if lit else (110, 102, 62)
+    return pixel
+
+
+def bio_refinery(lit):
+    """Yellow and clear run together into green."""
+    def inside(x, y):
+        if y >= 9:
+            return ((206, 236, 112) if (x * 3 + y) % 5 == 0 else (156, 200, 44)) if lit else (50, 66, 18)
+        if x in (4, 5):
+            return (232, 200, 28) if lit else (84, 66, 12)
+        if x in (10, 11):
+            return (222, 228, 208) if lit else (80, 84, 76)
+        return (30, 30, 34)
+    return window(2, 2, 13, 13, inside)
+
+
+def combustion_generator(lit):
+    """Two pistons over a fire box."""
+    def inside(x, y):
+        left = x < 8
+        top = (4 if left else 6) if lit else 5
+        if x in (7, 8):
+            return shade(STEEL, 0.4)
+        if y < top:
+            return shade(STEEL, 0.55) if x in (4, 5, 10, 11) else (30, 30, 34)
+        if y < top + 2:
+            return shade(STEEL, 0.95)
+        if y >= 10 and lit:
+            return ((255, 236, 120), (250, 168, 40), (220, 90, 20))[(x * 2 + y) % 3]
+        return (40, 34, 32) if y >= 10 else (22, 22, 26)
+    return window(2, 2, 13, 13, inside)
+
+
+for name, picture in (("seed_press", seed_press), ("fermenter", fermenter), ("bio_refinery", bio_refinery), ("combustion_generator", combustion_generator)):
+    front(f"{name}_front", picture(False))
+    front(f"{name}_front_on", picture(True))

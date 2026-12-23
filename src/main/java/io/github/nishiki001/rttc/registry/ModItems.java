@@ -439,6 +439,10 @@ public final class ModItems {
 
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
+    /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
+    public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)
+            .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<ItemNameBlockItem> RAPESEED = ModRegistries.ITEMS.register("rapeseed", () -> new ItemNameBlockItem(ModBlocks.RAPESEED.get(), new Item.Properties()));
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",
             () -> new ItemNameBlockItem(ModBlocks.FLAX.get(), new Item.Properties()));
     /** Its own seed. */

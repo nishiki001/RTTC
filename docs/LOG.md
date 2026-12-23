@@ -10,3 +10,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **How to get it:** Greenhouse Glass, Fertilizer, Machine Casing, Circuit.
 - **Not tried by hand:** a very large dome; living in one on Mars.
 
+### Biofuel
+- **What:** renewable diesel. Seeds go through a Seed Press into plant oil, any crops and water through a Fermenter (a wooden vat, multiblock) into ethanol, and a Bio Refinery (multiblock) makes biodiesel out of both. Biodiesel works wherever diesel does: engines, cars, fuel pumps, locomotives.
+- **Also:** rapeseed, a yellow crop from tall grass with the most oil a seed has; the Fermenter leaves fertilizer for the fields; a one-block Combustion Generator (2 kW) burns every fuel there is.
+- **How to get it:** needs steel plates, circuits and treated planks; no oil well needed.
+- **Not tried by hand:** a whole chain from the Cultivator to an engine running for hours.
+

@@ -303,17 +303,17 @@ public final class OilTests {
     public static void lavaGeneratorBurnsLava(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 2, 3);
         h.setBlock(at, ModBlocks.LAVA_GENERATOR.get());
-        LavaGeneratorBlockEntity generator = h.getBlockEntity(at);
+        FluidGeneratorBlockEntity generator = h.getBlockEntity(at);
         IFluidHandler tank = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.UP);
         h.assertTrue(tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "not water");
         h.assertTrue(tank.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "but lava");
         h.assertTrue(tank.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "only the generator takes it out");
         h.runAfterDelay(60, () -> {
-            h.assertTrue(generator.energy.energy() == generator.energy.capacity() && !h.getBlockState(at).getValue(LavaGeneratorBlock.LIT), "should be full and rest");
-            h.assertTrue(generator.lava.getFluidAmount() == 1000 - (int) (generator.energy.capacity() / 100), "should have used 1 mB for 100 J, has " + generator.lava.getFluidAmount());
+            h.assertTrue(generator.energy.energy() == generator.energy.capacity() && !h.getBlockState(at).getValue(FluidGeneratorBlock.LIT), "should be full and rest");
+            h.assertTrue(generator.fuel.getFluidAmount() == 1000 - (int) (generator.energy.capacity() / 100), "should have used 1 mB for 100 J, has " + generator.fuel.getFluidAmount());
             generator.energy.set(0);
             h.runAfterDelay(5, () -> {
-                h.assertTrue(h.getBlockState(at).getValue(LavaGeneratorBlock.LIT) && generator.energy.energy() > 0, "should run again");
+                h.assertTrue(h.getBlockState(at).getValue(FluidGeneratorBlock.LIT) && generator.energy.energy() > 0, "should run again");
                 h.succeed();
             });
         });

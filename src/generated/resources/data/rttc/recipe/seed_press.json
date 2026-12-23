@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "T": {
+      "item": "rttc:glass_tank"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "CMC",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:seed_press"
+  }
+}

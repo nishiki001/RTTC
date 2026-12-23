@@ -22,6 +22,8 @@ CHERRY = [(140, 20, 18), (200, 36, 30), (240, 96, 80)]
 BLUE = [(48, 70, 168), (92, 122, 222), (150, 178, 250)]
 GOLD = [(132, 92, 20), (186, 142, 40), (222, 184, 78), (246, 222, 138)]
 RICE = [(120, 108, 84), (188, 176, 146), (232, 224, 204), (255, 252, 242)]
+RAPE = [(176, 132, 8), (232, 196, 24), (252, 232, 72)]
+RAPE_SEED = [(20, 16, 18), (44, 36, 38), (76, 62, 58), (120, 100, 84)]
 FLAX_SEED = [(44, 26, 10), (88, 56, 24), (134, 90, 44), (176, 128, 74)]
 CRUST = [(110, 82, 44), (176, 146, 96), (222, 200, 154), (248, 236, 206)]
 art, game = (zipfile.ZipFile(p) for p in sys.argv[1:3])
@@ -51,6 +53,22 @@ def flax(stage):
         if stage == 3:
             for dx, dy, c in ((0, -1, 1), (-1, 0, 1), (1, 0, 0), (0, 0, 2), (0, 1, 0)):
                 put(im, tx + dx, max(0, ty + dy), BLUE[c])
+    return im
+
+
+def rapeseed(stage):
+    """Like flax, but with broad leaves and at last a crown of yellow flowers that hides the stems."""
+    im, noise = Image.new("RGBA", (16, 16)), random.Random(5)
+    for i, x in enumerate((1, 4, 7, 10, 13)):
+        height = (3, 6, 11, 13)[stage] + (0, 1, -1, 1, 0)[i]
+        tx, ty = stem(im, noise, x, height, GREEN)
+        for y in range(ty + 3 + i % 2, 15, 3):
+            side = 1 if (y // 3 + i) % 2 else -1
+            put(im, x + side, y, noise.choice(GREEN[1:]))
+            put(im, x + 2 * side, y - 1, noise.choice(GREEN[2:]))
+        if stage == 3:
+            for dx, dy, c in ((0, -1, 2), (-1, 0, 1), (1, 0, 2), (0, 0, 2), (0, 1, 1), (-1, 2, 1), (1, 2, 0), (0, 3, 0)):
+                put(im, tx + dx, max(0, ty + dy), RAPE[c])
     return im
 
 
@@ -182,10 +200,12 @@ def ball():
 
 for i in range(4):
     coffee(i).save(OUT / f"block/coffee_plant_stage{i}.png", optimize=True)
+    rapeseed(i).save(OUT / f"block/rapeseed_stage{i}.png", optimize=True)
     flax(i).save(OUT / f"block/flax_stage{i}.png", optimize=True)
     rice(i).save(OUT / f"block/rice_stage{i}.png", optimize=True)
     ears(i).save(OUT / f"block/rice_ears_stage{i}.png", optimize=True)
 recoloured("wheat_seeds", FLAX_SEED).save(OUT / "item/flax_seeds.png", optimize=True)
+recoloured("wheat_seeds", RAPE_SEED).save(OUT / "item/rapeseed.png", optimize=True)
 recoloured("wheat_seeds", RICE).save(OUT / "item/rice.png", optimize=True)
 recoloured("bread", CRUST).save(OUT / "item/rice_bread.png", optimize=True)
 ball().save(OUT / "item/rice_ball.png", optimize=True)

@@ -1,0 +1,14 @@
+{
+  "values": {
+    "minecraft:beetroot_seeds": 20,
+    "minecraft:cocoa_beans": 40,
+    "minecraft:melon_seeds": 20,
+    "minecraft:pumpkin_seeds": 40,
+    "minecraft:sunflower": 100,
+    "minecraft:torchflower_seeds": 40,
+    "minecraft:wheat_seeds": 20,
+    "rttc:flax_seeds": 30,
+    "rttc:rapeseed": 50,
+    "rttc:walnut": 80
+  }
+}

@@ -18,6 +18,9 @@
     "rttc:maple_sapling": {
       "chance": 0.3
     },
+    "rttc:rapeseed": {
+      "chance": 0.3
+    },
     "rttc:rice": {
       "chance": 0.3
     },

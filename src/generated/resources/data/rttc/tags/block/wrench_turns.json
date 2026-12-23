@@ -57,6 +57,8 @@
     "rttc:transformer",
     "rttc:electric_motor",
     "rttc:quarry",
+    "rttc:seed_press",
+    "rttc:combustion_generator",
     "rttc:automatic_workbench",
     "rttc:builder",
     "rttc:filler",

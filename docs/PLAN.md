@@ -319,7 +319,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R12, the long list** (Anton, 2026-12-25: free hand, keep going, keep a log in `docs/LOG.md` to review afterwards)
 - [x] A. **Greenhouse**: a multiblock of its own, glass around a field. Faster growth on Earth; on the Moon and Mars normal growth, and only with oxygen. Pipes and cables go in through its walls (sprinklers inside).
 - [ ] B. **Fusion reactor** (R9c), with deuterium out of water from the electrolyzer.
-- [ ] A2. **Biofuel** (Anton, 2026-12-25): crops into ethanol, seeds into plant oil, both into biodiesel, which runs engines and cars. Renewable power together with the Cultivator, sprinklers and the greenhouse.
+- [x] A2. **Biofuel** (Anton, 2026-12-25): crops into ethanol, seeds into plant oil, both into biodiesel, which runs engines and cars. Renewable power together with the Cultivator, sprinklers and the greenhouse.
 - [ ] C. **Loading station** for trains, and a guide how to ship oil home over a long way.
 - [ ] D. **Woodworking bench**: patterns to choose from that mix two kinds of planks.
 - [ ] E. More **furniture**.

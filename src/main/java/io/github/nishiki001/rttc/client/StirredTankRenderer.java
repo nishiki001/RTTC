@@ -2,24 +2,28 @@ package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.nishiki001.rttc.content.moon.MixingTankBlockEntity;
+import io.github.nishiki001.rttc.content.oil.StirredTankBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefiningBlockEntity;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** What one sees through the glass of a mixing tank: the spinning stirrer and the liquid around it. */
-final class MixingTankRenderer extends MovingPartRenderer<MixingTankBlockEntity> {
+/** What one sees through the glass of a mixing tank or fermenter: the spinning stirrer and the liquid around it. */
+final class StirredTankRenderer<T extends StirredTankBlockEntity> extends MovingPartRenderer<T> {
+    private final float width;
+
     private static final float EDGE = 0.02F;
 
-    MixingTankRenderer(BlockEntityRendererProvider.Context context) {}
+    /** width is the stirrer's, in blocks. */
+    StirredTankRenderer(float width) {
+        this.width = width;
+    }
 
     @Override
-    public void render(MixingTankBlockEntity tank, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    public void render(T tank, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Direction back = facing(tank.getBlockState()).getOpposite();
         BlockPos middle = tank.getBlockPos().relative(back);
         int inside = LevelRenderer.getLightColor(tank.getLevel(), middle.above());
@@ -28,17 +32,17 @@ final class MixingTankRenderer extends MovingPartRenderer<MixingTankBlockEntity>
             pose.pushPose();
             pose.translate(back.getStepX() + 0.5, 1.0 + y, back.getStepZ() + 0.5);
             pose.mulPose(Axis.YP.rotationDegrees(angle + y * 45));
-            pose.scale(2.2F, 3.2F, 2.2F);
+            pose.scale(this.width, 3.2F, this.width);
             pose.translate(0, 0.5 - 2 / 16F, 0);
             draw(AgitatedVatRenderer.PROPELLER, pose, buffers, inside, overlay);
             pose.popPose();
         }
 
-        FluidStack fluid = !tank.solution.isEmpty() ? tank.solution.getFluid() : tank.water.getFluid();
+        FluidStack fluid = !tank.product.isEmpty() ? tank.product.getFluid() : tank.water.getFluid();
         if (fluid.isEmpty()) {
             return;
         }
-        float level = Math.min(1F, (tank.water.getFluidAmount() + tank.solution.getFluidAmount()) / (float) RefiningBlockEntity.CAPACITY);
+        float level = Math.min(1F, (tank.water.getFluidAmount() + tank.product.getFluidAmount()) / (float) RefiningBlockEntity.CAPACITY);
         double totalTop = EDGE + (2 - 2 * EDGE) * level;
         for (int y = 0; y < 2; y++) {
             double top = Math.min(1, totalTop - y), bottom = y == 0 ? EDGE : 0;
@@ -68,7 +72,7 @@ final class MixingTankRenderer extends MovingPartRenderer<MixingTankBlockEntity>
     }
 
     @Override
-    public AABB getRenderBoundingBox(MixingTankBlockEntity tank) {
+    public AABB getRenderBoundingBox(T tank) {
         return new AABB(tank.getBlockPos()).inflate(2, 0, 2).expandTowards(0, 3, 0);
     }
 }

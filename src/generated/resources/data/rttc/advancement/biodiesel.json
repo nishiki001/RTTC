@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:seed_press",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:bio_refinery"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.biodiesel.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:biodiesel_bucket"
+    },
+    "title": {
+      "translate": "advancements.rttc.biodiesel.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

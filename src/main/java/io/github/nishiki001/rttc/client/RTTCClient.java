@@ -121,9 +121,11 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), OilRenderers.Refinery::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.kerosene, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.BIO_REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.oil, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.FERMENTER.get(), context -> new StirredTankRenderer<>(1.4F));
             e.registerBlockEntityRenderer(ModBlockEntities.DISTILLATION_TOWER.get(), OilRenderers.Tower::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.MIXING_TANK.get(), MixingTankRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.MIXING_TANK.get(), context -> new StirredTankRenderer<>(2.2F));
             e.registerBlockEntityRenderer(ModBlockEntities.DIESEL_ENGINE.get(), OilRenderers.Engine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
@@ -146,6 +148,9 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.tinted(0xFF7FE02A), ModFluids.EXPERIENCE.type);
             e.registerFluidType(LiquidLook.tinted(0xFFD09A30), ModFluids.DIESEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFFF4E6A0), ModFluids.KEROSENE.type);
+            e.registerFluidType(LiquidLook.tinted(0xFFE8ECD8), ModFluids.ETHANOL.type);
+            e.registerFluidType(LiquidLook.tinted(0xFFE8C81C), ModFluids.PLANT_OIL.type);
+            e.registerFluidType(LiquidLook.tinted(0xFF9CC82C), ModFluids.BIODIESEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFFE0402C), ModFluids.ROCKET_FUEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFF9AA0A8), ModFluids.LUNAR_SOLUTION.type);
             e.registerFluidType(LiquidLook.gas(0xFFE8A050), ModFluids.PETROLEUM_GAS.get().getFluidType());

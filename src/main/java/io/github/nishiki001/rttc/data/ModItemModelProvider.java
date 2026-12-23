@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.registry.Liquid;
 import java.util.stream.Stream;
 import net.minecraft.world.item.BlockItem;
 import io.github.nishiki001.rttc.RTTC;
@@ -43,6 +44,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FIRE_CLAY.get());
         basicItem(ModItems.TANNING_AGENT.get());
         basicItem(ModItems.FLAX_SEEDS.get());
+        basicItem(ModItems.RAPESEED.get());
+        for (Liquid liquid : List.of(ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL)) {
+            basicItem(liquid.bucket.get());
+        }
+        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
+            simpleBlockItem(machine.get());
+        }
         basicItem(ModItems.RICE.get());
         basicItem(ModItems.RICE_BREAD.get());
         basicItem(ModItems.RICE_BALL.get());

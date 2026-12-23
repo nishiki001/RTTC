@@ -1065,6 +1065,14 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SEED_PRESS).pattern("IPI").pattern("CMC").pattern("ITI").define('I', ModTags.IRON_PLATES).define('P', Items.PISTON).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FERMENTER).pattern("PCP").pattern("BMB").pattern("PCP").define('P', ModItems.TREATED_PLANKS).define('C', ModItems.CIRCUIT)
+                .define('B', Items.BARREL).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BIO_REFINERY).pattern("SCS").pattern("OME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('O', ModFluids.PLANT_OIL.bucket).define('E', ModFluids.ETHANOL.bucket).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_plant_oil", has(ModFluids.PLANT_OIL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COMBUSTION_GENERATOR).pattern("SPS").pattern("OMO").pattern("STS").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('O', ModItems.COPPER_COIL)
+                .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GREENHOUSE).pattern("GGG").pattern("FMF").pattern("GCG").define('G', ModBlocks.GREENHOUSE_GLASS).define('F', ModItems.FERTILIZER)
                 .define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREENHOUSE_GLASS, 8).pattern("GGG").pattern("GIG").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)

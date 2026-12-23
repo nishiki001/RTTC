@@ -10,11 +10,11 @@ import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
-import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -67,8 +67,13 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
         var fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         var ripeFlax = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLAX.get())
-                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FlaxBlock.AGE, FlaxBlock.MAX_AGE));
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
         add(ModBlocks.FLAX.get(), block -> createCropDrops(block, Items.STRING, ModItems.FLAX_SEEDS.get(), ripeFlax));
+        add(ModBlocks.RAPESEED.get(), block -> createCropDrops(block, ModItems.RAPESEED.get(), ModItems.RAPESEED.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE))));
+        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
+            dropSelf(machine.get());
+        }
         add(ModBlocks.COFFEE_PLANT.get(), block -> createCropDrops(block, ModItems.COFFEE_BEANS.get(), ModItems.COFFEE_BEANS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CoffeeBlock.AGE, CoffeeBlock.MAX_AGE))));
         dropOther(ModBlocks.RICE.get(), ModItems.RICE.get());

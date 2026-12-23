@@ -1,15 +1,18 @@
 package io.github.nishiki001.rttc.content.oil;
 
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** What a vehicle with a diesel engine drives on. */
+/** What a vehicle with a diesel engine drives on: diesel or biodiesel, and whatever goes in becomes what is in there already. */
 public final class DieselTank extends FluidTank {
     private static final String KEY = "diesel";
     /** Ticks of driving for 1 mB: a bucket for 200 seconds. */
@@ -20,7 +23,31 @@ public final class DieselTank extends FluidTank {
     private int driven;
 
     public DieselTank(int buckets) {
-        super(buckets * FluidType.BUCKET_VOLUME, fluid -> fluid.is(ModFluids.DIESEL.source));
+        super(buckets * FluidType.BUCKET_VOLUME, DieselTank::isDiesel);
+    }
+
+    public static boolean isDiesel(FluidStack fluid) {
+        return fluid.is(ModFluids.DIESEL.source) || fluid.is(ModFluids.BIODIESEL.source);
+    }
+
+    /** The other kind as well, so that nobody has to empty a tank first. */
+    private static FluidStack mixed(FluidTank tank, FluidStack more) {
+        return tank.isEmpty() || !isDiesel(more) ? more : tank.getFluid().copyWithAmount(more.getAmount());
+    }
+
+    /** The same for a machine. */
+    public static SavedTank of(BlockEntity owner, int capacity) {
+        return new SavedTank(owner, capacity, DieselTank::isDiesel) {
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                return super.fill(mixed(this, resource), action);
+            }
+        };
+    }
+
+    @Override
+    public int fill(FluidStack resource, FluidAction action) {
+        return super.fill(mixed(this, resource), action);
     }
 
     /** Every tick while it drives. */

@@ -50,7 +50,7 @@ final class ModGrassLoot {
     record Table(HolderLookup.Provider registries) implements LootTableSubProvider {
         @Override
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)));
+            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)).withPool(seed(ModItems.RAPESEED, CHANCE)));
             output.accept(MANGO, LootTable.lootTable().withPool(seed(ModItems.MANGO, FRUIT_CHANCE)));
             output.accept(LEMON, LootTable.lootTable().withPool(seed(ModItems.LEMON, FRUIT_CHANCE)));
             output.accept(TEA, LootTable.lootTable().withPool(seed(ModItems.TEA_LEAVES, TEA_CHANCE)));

@@ -92,12 +92,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.NIOBIUM_BLOCKS).add(ModBlocks.NIOBIUM_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.SHOWCASE.get(), ModBlocks.DRAFTING_TABLE.get(), ModBlocks.PARCEL_OFFICE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.WILD_NEST.get(), ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.CENTRIFUGE.get());
-        tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.COFFEE_PLANT.get());
+        tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
-        tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
+        tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.RICE_EARS.get());
         ModBlocks.TIMBER.forEach((timber, parts) -> {
             tag(timber.logs).add(parts.log().get(), parts.wood().get(), parts.strippedLog().get(), parts.strippedWood().get());
             tag(BlockTags.LOGS_THAT_BURN).addTag(timber.logs);
@@ -159,7 +159,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.GREENHOUSE_GLASS).addTag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.HARDENED_GLASS.get(), ModBlocks.FACTORY_WINDOW.get(), ModBlocks.REINFORCED_GLASS.get(), ModBlocks.GREENHOUSE_GLASS.get(),
                 ModBlocks.GLASS_FLUID_PIPE.get(), ModBlocks.GLASS_ITEM_PIPE.get(), ModBlocks.GLASS_CABLE.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.GREENHOUSE_GLASS.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GREENHOUSE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GREENHOUSE.get(), ModBlocks.SEED_PRESS.get(), ModBlocks.FERMENTER.get(), ModBlocks.BIO_REFINERY.get(), ModBlocks.COMBUSTION_GENERATOR.get());
         tag(ModTags.GREENHOUSE_PLANTS).addTag(BlockTags.CROPS).addTag(BlockTags.SAPLINGS).add(Blocks.SUGAR_CANE, Blocks.CACTUS, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING, Blocks.NETHER_WART, Blocks.COCOA,
                 Blocks.SWEET_BERRY_BUSH, Blocks.CAVE_VINES, Blocks.KELP, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM, ModBlocks.TEA_BUSH.get(), ModBlocks.RICE.get());
         ModBlocks.FRUIT_LEAVES.values().forEach(leaves -> tag(ModTags.GREENHOUSE_PLANTS).add(leaves.get()));

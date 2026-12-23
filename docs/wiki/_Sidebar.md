@@ -26,6 +26,7 @@
 - [Steam](Steam.md)
 - [Electricity](Electricity.md)
 - [Oil](Oil.md)
+- [Biofuel](Biofuel.md)
 - [Nuclear Power](Nuclear.md)
 
 ## Moving things

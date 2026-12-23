@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.oil;
 
-import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
@@ -13,7 +12,6 @@ import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -35,7 +33,7 @@ public class DieselEngineBlockEntity extends BlockEntity implements Panelled, Ki
     /** It starts with so much, so that a trickle doesn't make it start and stop all the time. */
     static final int START = 100;
 
-    public final FluidTank diesel = new SavedTank(this, 8 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.DIESEL.source));
+    public final FluidTank diesel = DieselTank.of(this, 8 * FluidType.BUCKET_VOLUME);
     private final IFluidHandler inlet = TankAccess.fillOnly(this.diesel);
     private final MultiblockWatch watch = new MultiblockWatch(DieselEngineBlock.PATTERN);
     /** On the client. */

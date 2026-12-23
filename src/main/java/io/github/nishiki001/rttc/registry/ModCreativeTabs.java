@@ -40,6 +40,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FLUID_EXTRACTOR_PIPE.get());
                         out.accept(ModItems.TANNING_AGENT.get());
                         out.accept(ModItems.FLAX_SEEDS.get());
+                        out.accept(ModItems.RAPESEED.get());
                         out.accept(ModItems.RICE.get());
                         out.accept(ModItems.RICE_BREAD.get());
                         out.accept(ModItems.RICE_BALL.get());
@@ -66,6 +67,9 @@ public final class ModCreativeTabs {
                         out.accept(ModFluids.CREOSOTE.bucket.get());
                         out.accept(ModFluids.OIL.bucket.get());
                         out.accept(ModFluids.DIESEL.bucket.get());
+                        out.accept(ModFluids.PLANT_OIL.bucket.get());
+                        out.accept(ModFluids.ETHANOL.bucket.get());
+                        out.accept(ModFluids.BIODIESEL.bucket.get());
                         out.accept(ModFluids.TAR.bucket.get());
                         out.accept(ModFluids.KEROSENE.bucket.get());
                         out.accept(ModFluids.ROCKET_FUEL.bucket.get());
@@ -110,6 +114,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CHEESE.get());
                         out.accept(ModItems.PIZZA.get());
                         out.accept(ModItems.LAVA_GENERATOR.get());
+                        ModItems.BIOFUEL.forEach(out::accept);
                         out.accept(ModItems.LIGHTNING_TOWER.get());
                         out.accept(ModItems.GRAPPLING_HOOK.get());
                         out.accept(ModItems.DISCO_FLOOR.get());

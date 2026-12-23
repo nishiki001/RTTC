@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "O": {
+      "item": "rttc:copper_coil"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:copper_tank"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "OMO",
+    "STS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:combustion_generator"
+  }
+}

@@ -210,6 +210,10 @@
     "rttc:niobium_block",
     "rttc:mars_stone",
     "rttc:mars_bricks",
-    "rttc:greenhouse_control"
+    "rttc:greenhouse_control",
+    "rttc:seed_press",
+    "rttc:fermenter",
+    "rttc:bio_refinery",
+    "rttc:combustion_generator"
   ]
 }

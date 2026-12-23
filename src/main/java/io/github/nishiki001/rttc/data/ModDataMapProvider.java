@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.biofuel.PlantOil;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -34,6 +35,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.WALNUT_COOKIE, new Compostable(0.85F), false)
                 .add(ModItems.COFFEE_BEANS, new Compostable(0.3F), false)
                 .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
+                .add(ModItems.RAPESEED, new Compostable(0.3F), false)
                 .add(ModItems.TEA_LEAVES, new Compostable(0.3F), false)
                 .add(ModItems.LEMON, new Compostable(0.65F), false)
                 .add(ModItems.MANGO, new Compostable(0.65F), false)
@@ -66,6 +68,17 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.PAPER.builtInRegistryHolder(), new ParcelOrder(64, 4), false)
                 .add(Items.LEATHER.builtInRegistryHolder(), new ParcelOrder(16, 4), false)
                 .add(Items.REDSTONE_LAMP.builtInRegistryHolder(), new ParcelOrder(8, 5), false);
+        builder(PlantOil.MAP)
+                .add(ModItems.RAPESEED, 50, false)
+                .add(ModItems.FLAX_SEEDS, 30, false)
+                .add(ModItems.WALNUT, 80, false)
+                .add(Items.SUNFLOWER.builtInRegistryHolder(), 100, false)
+                .add(Items.PUMPKIN_SEEDS.builtInRegistryHolder(), 40, false)
+                .add(Items.COCOA_BEANS.builtInRegistryHolder(), 40, false)
+                .add(Items.TORCHFLOWER_SEEDS.builtInRegistryHolder(), 40, false)
+                .add(Items.WHEAT_SEEDS.builtInRegistryHolder(), 20, false)
+                .add(Items.BEETROOT_SEEDS.builtInRegistryHolder(), 20, false)
+                .add(Items.MELON_SEEDS.builtInRegistryHolder(), 20, false);
         builder(MonsterBait.MAP)
                 .add(Items.ROTTEN_FLESH.builtInRegistryHolder(), EntityType.ZOMBIE, false)
                 .add(Items.BONE.builtInRegistryHolder(), EntityType.SKELETON, false)
@@ -82,6 +95,9 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModFluids.CREOSOTE.bucket, new FurnaceFuel(4800), false)
                 .add(ModFluids.TAR.bucket, new FurnaceFuel(4800), false)
                 .add(ModFluids.DIESEL.bucket, new FurnaceFuel(12800), false)
+                .add(ModFluids.BIODIESEL.bucket, new FurnaceFuel(12800), false)
+                .add(ModFluids.ETHANOL.bucket, new FurnaceFuel(6400), false)
+                .add(ModFluids.PLANT_OIL.bucket, new FurnaceFuel(6400), false)
                 .add(ModFluids.KEROSENE.bucket, new FurnaceFuel(12800), false);
     }
 }

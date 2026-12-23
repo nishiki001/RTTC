@@ -11,6 +11,9 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlock;
+import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
+import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
@@ -45,7 +48,7 @@ import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
 import io.github.nishiki001.rttc.content.factory.SmokeMachineBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
-import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlock;
+import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.ender.EnderCrateBlock;
 import io.github.nishiki001.rttc.content.ender.EnderTankBlock;
@@ -110,7 +113,7 @@ import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.factory.SteelBeamBlock;
 import io.github.nishiki001.rttc.content.electric.WindingBlock;
-import io.github.nishiki001.rttc.content.farming.FlaxBlock;
+import io.github.nishiki001.rttc.content.farming.SeedCropBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlock;
@@ -343,7 +346,7 @@ public final class ModBlocks {
     public static final DeferredBlock<EnderCrateBlock> ENDER_CRATE = ModRegistries.BLOCKS.register("ender_crate", () -> new EnderCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3, 1200).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(state -> 7)));
     public static final DeferredBlock<DiscoFloorBlock> DISCO_FLOOR = ModRegistries.BLOCKS.register("disco_floor", () -> new DiscoFloorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(DiscoFloorBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<LightningTowerBlock> LIGHTNING_TOWER = ModRegistries.BLOCKS.register("lightning_tower", () -> new LightningTowerBlock(electricMachine()));
-    public static final DeferredBlock<LavaGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new LavaGeneratorBlock(electricMachine().lightLevel(state -> state.getValue(LavaGeneratorBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<FluidGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.LAVA, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<TrampolineBlock> TRAMPOLINE = ModRegistries.BLOCKS.register("trampoline", () -> new TrampolineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
     public static final DeferredBlock<SleepingBagBlock> SLEEPING_BAG = ModRegistries.BLOCKS.register("sleeping_bag", () -> new SleepingBagBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
@@ -440,6 +443,12 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
     public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
     public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
+    public static final DeferredBlock<ElectricMachineBlock> SEED_PRESS = ModRegistries.BLOCKS.register("seed_press",
+            () -> new ElectricMachineBlock(SeedPressBlockEntity::new, () -> SoundEvents.HONEY_BLOCK_SLIDE, electricMachine()));
+    public static final DeferredBlock<FermenterBlock> FERMENTER = ModRegistries.BLOCKS.register("fermenter", () -> new FermenterBlock(electricMachine()));
+    public static final DeferredBlock<BioRefineryBlock> BIO_REFINERY = ModRegistries.BLOCKS.register("bio_refinery", () -> new BioRefineryBlock(electricMachine()));
+    public static final DeferredBlock<FluidGeneratorBlock> COMBUSTION_GENERATOR = ModRegistries.BLOCKS.register("combustion_generator",
+            () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.COMBUSTION, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 7 : 0)));
     public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));
     public static final DeferredBlock<DieselEngineBlock> DIESEL_ENGINE = ModRegistries.BLOCKS.register("diesel_engine", () -> new DieselEngineBlock(electricMachine()));
     /** One walks about 40 % faster on it. */
@@ -604,8 +613,11 @@ public final class ModBlocks {
         return blocks;
     }
 
-    public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
-            () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    public static final DeferredBlock<SeedCropBlock> FLAX = ModRegistries.BLOCKS.register("flax",
+            () -> new SeedCropBlock(() -> ModItems.FLAX_SEEDS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    /** The seeds are the harvest: full of oil. */
+    public static final DeferredBlock<SeedCropBlock> RAPESEED = ModRegistries.BLOCKS.register("rapeseed",
+            () -> new SeedCropBlock(() -> ModItems.RAPESEED.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** Two halves: under water, and above it what you harvest. */
     public static final DeferredBlock<RiceBlock> RICE = ModRegistries.BLOCKS.register("rice",
             () -> new RiceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.WET_GRASS)));

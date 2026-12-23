@@ -56,15 +56,15 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
         return PATTERN;
     }
 
-    static BlockPos backHatch(BlockPos pos, Direction facing) {
+    public static BlockPos backHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite(), 2);
     }
 
-    static BlockPos leftHatch(BlockPos pos, Direction facing) {
+    public static BlockPos leftHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite()).relative(facing.getClockWise());
     }
 
-    static BlockPos rightHatch(BlockPos pos, Direction facing) {
+    public static BlockPos rightHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite()).relative(facing.getCounterClockWise());
     }
 

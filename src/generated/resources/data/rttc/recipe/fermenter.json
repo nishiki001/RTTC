@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "BMB",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:fermenter"
+  }
+}

@@ -34,7 +34,6 @@ import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
-import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
@@ -79,6 +78,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -130,7 +130,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }, FruitLeavesBlock.DISTANCE, FruitLeavesBlock.PERSISTENT, FruitLeavesBlock.WATERLOGGED);
             simpleBlock(ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), models().cross(sapling, modLoc("block/" + sapling)).renderType("cutout"));
         }
-        crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
+        crop(ModBlocks.FLAX.get(), "flax", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
+        crop(ModBlocks.RAPESEED.get(), "rapeseed", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
         ModBlocks.TANKS.values().forEach(tank -> simpleBlock(tank.get(),
@@ -222,12 +223,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
         simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
-        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL, ModFluids.LUNAR_SOLUTION)) {
+        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL, ModFluids.LUNAR_SOLUTION)) {
             simpleBlock(liquid.block.get(), models().getBuilder(liquid.block.getId().getPath()).texture("particle", mcLoc("block/water_still")));
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);

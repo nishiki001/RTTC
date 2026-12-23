@@ -135,7 +135,8 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
         return this.progress / this.work;
     }
 
-    protected final boolean hasRoom() {
+    /** For what the recipe gives. */
+    protected boolean hasRoom() {
         if (!fits(OUTPUT, made().result)) {
             return false;
         }

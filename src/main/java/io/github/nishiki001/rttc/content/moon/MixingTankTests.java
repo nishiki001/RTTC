@@ -68,14 +68,14 @@ public final class MixingTankTests {
         h.runAfterDelay(65, () -> {
             FluidStack made = h.<TankBlockEntity>getBlockEntity(out).tank.getFluid();
             h.assertTrue(tank.energy.energy() == 0 && tank.water.getFluidAmount() == 300, "2 seconds of work, water left " + tank.water.getFluidAmount());
-            h.assertTrue(tank.dust.stack().getCount() == 1, "one Moon Dust used so far, left " + tank.dust.stack().getCount());
-            h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 200 && tank.solution.isEmpty(), "200 mB pushed out, got " + made);
+            h.assertTrue(tank.input.stack().getCount() == 1, "one Moon Dust used so far, left " + tank.input.stack().getCount());
+            h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 200 && tank.product.isEmpty(), "200 mB pushed out, got " + made);
             h.assertFalse(h.getBlockState(AT).getValue(MixingTankBlock.LIT), "stops without power");
             powered[0] = true;
         });
         h.runAfterDelay(150, () -> {
             FluidStack made = h.<TankBlockEntity>getBlockEntity(out).tank.getFluid();
-            h.assertTrue(tank.water.isEmpty() && tank.dust.stack().isEmpty() && tank.solution.isEmpty(), "2 Moon Dust and 500 mB water all used");
+            h.assertTrue(tank.water.isEmpty() && tank.input.stack().isEmpty() && tank.product.isEmpty(), "2 Moon Dust and 500 mB water all used");
             h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 500, "500 mB total, got " + made);
             h.assertFalse(h.getBlockState(AT).getValue(MixingTankBlock.LIT), "stops when empty");
             h.succeed();
@@ -86,39 +86,39 @@ public final class MixingTankTests {
     @GameTest(template = EMPTY, timeoutTicks = 320)
     public static void standsStillWhenSomethingIsMissing(GameTestHelper h) {
         MixingTankBlockEntity tank = build(h);
-        tank.dust.insertItem(0, new ItemStack(ModItems.MOON_DUST.get()), false);
+        tank.input.insertItem(0, new ItemStack(ModItems.MOON_DUST.get()), false);
         tank.energy.set(tank.energy.capacity());
         h.assertTrue(tank.problem() != null, "needs water");
         h.runAfterDelay(45, () -> {
-            h.assertTrue(tank.dust.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.solution.isEmpty() && !h.getBlockState(AT).getValue(MixingTankBlock.LIT), "no water");
-            tank.dust.takeAll();
+            h.assertTrue(tank.input.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.product.isEmpty() && !h.getBlockState(AT).getValue(MixingTankBlock.LIT), "no water");
+            tank.input.takeAll();
             tank.water.setFluid(new FluidStack(Fluids.WATER, 1000));
             h.assertTrue(tank.problem() != null, "needs dust");
         });
         h.runAfterDelay(90, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.energy.energy() == tank.energy.capacity() && tank.solution.isEmpty(), "no dust");
-            tank.dust.insertItem(0, new ItemStack(ModItems.MOON_DUST.get()), false);
+            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.energy.energy() == tank.energy.capacity() && tank.product.isEmpty(), "no dust");
+            tank.input.insertItem(0, new ItemStack(ModItems.MOON_DUST.get()), false);
             tank.energy.set(MixingTankBlockEntity.WATTS - 1);
             h.assertTrue(tank.problem() != null, "needs power");
         });
         h.runAfterDelay(135, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.dust.stack().getCount() == 1 && tank.energy.energy() == MixingTankBlockEntity.WATTS - 1 && tank.solution.isEmpty(), "no power");
+            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.input.stack().getCount() == 1 && tank.energy.energy() == MixingTankBlockEntity.WATTS - 1 && tank.product.isEmpty(), "no power");
             tank.energy.set(tank.energy.capacity());
-            tank.solution.setFluid(new FluidStack(ModFluids.LUNAR_SOLUTION.source, RefiningBlockEntity.CAPACITY));
+            tank.product.setFluid(new FluidStack(ModFluids.LUNAR_SOLUTION.source, RefiningBlockEntity.CAPACITY));
             h.assertTrue(tank.problem() != null, "full");
         });
         h.runAfterDelay(180, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.dust.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.solution.getFluidAmount() == RefiningBlockEntity.CAPACITY, "when full");
-            tank.solution.setFluid(FluidStack.EMPTY);
+            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.input.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.product.getFluidAmount() == RefiningBlockEntity.CAPACITY, "when full");
+            tank.product.setFluid(FluidStack.EMPTY);
             h.setBlock(AT.above(), Blocks.AIR);
         });
         h.runAfterDelay(225, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.dust.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.solution.isEmpty(), "with a wall missing");
+            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.input.stack().getCount() == 1 && tank.energy.energy() == tank.energy.capacity() && tank.product.isEmpty(), "with a wall missing");
             h.setBlock(AT.above(), ModBlocks.HARDENED_GLASS.get());
             h.setBlock(AT.south(), ModBlocks.FLUID_HATCH.get()); // middle of the bottom must stay a casing
         });
         h.runAfterDelay(270, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.dust.stack().getCount() == 1 && tank.solution.isEmpty(), "middle of bottom cannot be a hatch");
+            h.assertTrue(tank.water.getFluidAmount() == 1000 && tank.input.stack().getCount() == 1 && tank.product.isEmpty(), "middle of bottom cannot be a hatch");
             h.succeed();
         });
     }
@@ -139,7 +139,7 @@ public final class MixingTankTests {
             h.assertTrue(handler.fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE) == 500, "takes water");
             h.assertTrue(handler.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "does not drain water");
         }
-        tank.solution.setFluid(new FluidStack(ModFluids.LUNAR_SOLUTION.source, 600));
+        tank.product.setFluid(new FluidStack(ModFluids.LUNAR_SOLUTION.source, 600));
         FluidStack drained = fluids(h, topFluid).drain(1000, IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(drained.is(ModFluids.LUNAR_SOLUTION.source) && drained.getAmount() == 600 && tank.water.getFluidAmount() == 1000, "drains only solution");
 
@@ -152,7 +152,7 @@ public final class MixingTankTests {
         h.setBlock(hopper, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
         h.<HopperBlockEntity>getBlockEntity(hopper).setItem(0, new ItemStack(ModItems.MOON_DUST.get(), 3));
         h.runAfterDelay(30, () -> {
-            h.assertTrue(tank.dust.stack().getCount() > 2, "hopper feeds Moon Dust through item hatch, count " + tank.dust.stack().getCount());
+            h.assertTrue(tank.input.stack().getCount() > 2, "hopper feeds Moon Dust through item hatch, count " + tank.input.stack().getCount());
             h.succeed();
         });
     }
@@ -166,25 +166,25 @@ public final class MixingTankTests {
         tank.water.fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(chunk.isUnsaved(), "water marks chunk unsaved");
         chunk.setUnsaved(false);
-        tank.dust.insertItem(0, new ItemStack(ModItems.MOON_DUST.get(), 2), false);
+        tank.input.insertItem(0, new ItemStack(ModItems.MOON_DUST.get(), 2), false);
         h.assertTrue(chunk.isUnsaved(), "dust marks chunk unsaved");
         tank.energy.set(MixingTankBlockEntity.WATTS + 500); // one second of work -> 150 mB dust and 500 J left
 
         h.runAfterDelay(30, () -> {
-            h.assertTrue(tank.water.getFluidAmount() == 400 && tank.solution.getFluidAmount() == 100 && tank.dust.stack().getCount() == 1 && tank.energy.energy() == 500, "ran once");
+            h.assertTrue(tank.water.getFluidAmount() == 400 && tank.product.getFluidAmount() == 100 && tank.input.stack().getCount() == 1 && tank.energy.energy() == 500, "ran once");
             CompoundTag tag = tank.saveWithoutMetadata(h.getLevel().registryAccess());
             h.setBlock(AT, Blocks.AIR);
             h.assertItemEntityCountIs(ModItems.MOON_DUST.get(), AT, 2, 1);
             h.setBlock(AT, ModBlocks.MIXING_TANK.get());
             MixingTankBlockEntity loaded = h.getBlockEntity(AT);
             loaded.loadWithComponents(tag, h.getLevel().registryAccess());
-            h.assertTrue(loaded.water.getFluidAmount() == 400 && loaded.solution.getFluidAmount() == 100 && loaded.dust.stack().getCount() == 1 && loaded.energy.energy() == 500, "restored tanks, slot and energy");
-            loaded.dust.takeAll(); // only the saved 150 mB remainder is left
+            h.assertTrue(loaded.water.getFluidAmount() == 400 && loaded.product.getFluidAmount() == 100 && loaded.input.stack().getCount() == 1 && loaded.energy.energy() == 500, "restored tanks, slot and energy");
+            loaded.input.takeAll(); // only the saved 150 mB remainder is left
             loaded.energy.set(2 * MixingTankBlockEntity.WATTS);
         });
         h.runAfterDelay(90, () -> {
             MixingTankBlockEntity loaded = h.getBlockEntity(AT);
-            h.assertTrue(loaded.water.getFluidAmount() == 300 && loaded.solution.getFluidAmount() == 200, "ran once more from the saved remainder, water " + loaded.water.getFluidAmount());
+            h.assertTrue(loaded.water.getFluidAmount() == 300 && loaded.product.getFluidAmount() == 200, "ran once more from the saved remainder, water " + loaded.water.getFluidAmount());
             h.assertTrue(loaded.energy.energy() == MixingTankBlockEntity.WATTS && loaded.problem() != null, "stops with 50 mB left");
             h.succeed();
         });

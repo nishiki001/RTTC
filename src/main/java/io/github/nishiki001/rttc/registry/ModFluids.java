@@ -29,6 +29,10 @@ public final class ModFluids {
     public static final Liquid DIESEL = new Liquid("diesel", 850, 1200, 5, 1, MapColor.COLOR_ORANGE);
     public static final Liquid TAR = new Liquid("tar", 1200, 8000, 30, 3, MapColor.COLOR_BLACK);
     public static final Liquid KEROSENE = new Liquid("kerosene", 810, 1100, 5, 1, MapColor.SAND);
+    /** Out of the fermenter, the seed press and the bio refinery. */
+    public static final Liquid ETHANOL = new Liquid("ethanol", 790, 1000, 5, 1, MapColor.QUARTZ);
+    public static final Liquid PLANT_OIL = new Liquid("plant_oil", 920, 2500, 10, 1, MapColor.COLOR_YELLOW);
+    public static final Liquid BIODIESEL = new Liquid("biodiesel", 880, 1200, 5, 1, MapColor.COLOR_LIGHT_GREEN);
     /** Out of the refinery. */
     public static final Liquid ROCKET_FUEL = new Liquid("rocket_fuel", 820, 1000, 5, 1, MapColor.COLOR_RED);
     /** Out of the mixing tank: moon dust dissolved in water. */
