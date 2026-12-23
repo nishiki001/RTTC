@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.experience;
 
+import io.github.nishiki001.rttc.registry.ModFluids;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.item.ItemEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -66,5 +71,22 @@ public final class ExperienceTests {
             h.useBlock(PLACE, player);
             h.assertTrue(player.getInventory().countItem(Items.EXPERIENCE_BOTTLE) == 1 && player.getInventory().countItem(Items.GLASS_BOTTLE) == 1 && drain.tank.getFluidAmount() == 2 * Experience.POINT, "one bottle");
         });
+    }
+
+    /** Somebody moves house with 40 levels in it. */
+    @GameTest(template = "empty")
+    public static void drainKeepsItsContents(GameTestHelper h) {
+        h.setBlock(PLACE, ModBlocks.EXPERIENCE_DRAIN.get());
+        ExperienceDrainBlockEntity drain = h.getBlockEntity(PLACE);
+        drain.tank.fill(new FluidStack(ModFluids.EXPERIENCE.source, 5000), IFluidHandler.FluidAction.EXECUTE);
+        h.getLevel().destroyBlock(h.absolutePos(PLACE), true);
+        var item = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(PLACE)).inflate(2)).getFirst();
+        ItemStack stack = item.getItem().copy();
+        item.discard();
+        h.setBlock(PLACE, ModBlocks.EXPERIENCE_DRAIN.get());
+        ExperienceDrainBlockEntity again = h.getBlockEntity(PLACE);
+        again.applyComponentsFromItemStack(stack);
+        h.assertTrue(again.tank.getFluidAmount() == 5000, "should keep it, has " + again.tank.getFluidAmount());
+        h.succeed();
     }
 }

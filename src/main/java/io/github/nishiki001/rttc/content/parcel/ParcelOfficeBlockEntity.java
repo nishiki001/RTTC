@@ -36,7 +36,7 @@ public class ParcelOfficeBlockEntity extends BlockEntity implements Described, R
     private Item last;
     private int count, emeralds, delivered, parcels, pay;
 
-    /** Only what is wanted goes in, and no more of it; only emeralds come out. */
+    /** Only what is wanted goes in, as new, and no more of it; only emeralds come out. */
     public final IItemHandler items = new IItemHandler() {
         @Override
         public int getSlots() {
@@ -69,7 +69,7 @@ public class ParcelOfficeBlockEntity extends BlockEntity implements Described, R
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == 0 && wanted != null && stack.is(wanted) && !stack.isDamaged();
+            return slot == 0 && wanted != null && ItemStack.isSameItemSameComponents(stack, wanted.getDefaultInstance());
         }
     };
 

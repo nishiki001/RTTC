@@ -12,8 +12,15 @@ import net.minecraft.server.level.ServerLevel;
 public final class Timetable {
     private static final int SECOND = 20, STEP = 5, GIVE_UP = 4;
 
-    /** every is 0 until a second train has come. */
-    private record Visit(long arrived, long every, boolean here) {}
+    /** Ticks after which a train that hasn't said that it still waits is gone: broken, or taken away. */
+    private static final int GONE = 40;
+
+    /** every is 0 until a second train has come. seen: when one last stood there. */
+    private record Visit(long arrived, long every, long seen, boolean left) {
+        boolean isHere(long now) {
+            return !this.left && now - this.seen <= GONE;
+        }
+    }
 
     private final Map<BlockPos, Visit> visits = new HashMap<>();
 
@@ -21,19 +28,21 @@ public final class Timetable {
         return level.getData(ModAttachments.TIMETABLE);
     }
 
-    void arrive(BlockPos station, long time) {
+    /** Often, while a train waits. The same train stays the same visit, also when a cart is hung on. */
+    void waits(BlockPos station, long time) {
         Visit last = this.visits.get(station);
-        this.visits.put(station.immutable(), new Visit(time, last == null ? 0 : time - last.arrived, true));
+        boolean same = last != null && last.isHere(time);
+        this.visits.put(station.immutable(), new Visit(same ? last.arrived : time, same ? last.every : last == null ? 0 : time - last.arrived, time, false));
     }
 
-    void leave(BlockPos station) {
-        this.visits.computeIfPresent(station, (pos, visit) -> new Visit(visit.arrived, visit.every, false));
+    void leaves(BlockPos station) {
+        this.visits.computeIfPresent(station, (pos, visit) -> new Visit(visit.arrived, visit.every, visit.seen, true));
     }
 
     /** For gauges and display boards. In steps of 5 seconds, or a board would have to tell all players about it every second. */
     public static Reading read(ServerLevel level, BlockPos station) {
         Visit visit = of(level).visits.get(station);
-        if (visit != null && visit.here) {
+        if (visit != null && visit.isHere(level.getGameTime())) {
             return new Reading(1, "HERE", Component.translatable("message.rttc.station.here"));
         }
         long since = visit == null ? 0 : level.getGameTime() - visit.arrived;

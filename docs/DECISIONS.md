@@ -478,3 +478,4 @@
 - 2026-12-23: The Moon rocket isn't made of blocks and has no entity: Mission Control keeps a phase and the time it began, and its renderer draws the rocket from that. So a flight goes on in unloaded chunks and over a restart, and nothing can get lost. The rocket is built once and only the supplies are used up, or nobody would fly twice.
 - 2026-12-23: Road car: the driver's own game moves it, as with vanilla's boats, but it always goes where it points (no drift) and climbs a block like a horse; boat physics would hang on every slab. What makes a road fast is the speed factor of the block, so it needs no list. It pushes, it doesn't hurt: running over people would only be a weapon.
 - 2026-12-23: Items that put down a vehicle are `machine/VehicleItem`. What the vehicle keeps is in vanilla's `ENTITY_DATA` component.
+- 2026-12-23: Parcel orders of things that villagers sell pay less than those cost, or one could trade in a circle.

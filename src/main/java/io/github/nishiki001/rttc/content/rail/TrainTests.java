@@ -650,13 +650,16 @@ public final class TrainTests {
         h.setBlock(new BlockPos(3, 2, 3), ModBlocks.STATION_RAIL.get());
         long now = h.getLevel().getGameTime();
         Timetable times = Timetable.of(h.getLevel());
-        times.arrive(station, now - 1300);
-        times.leave(station);
+        times.waits(station, now - 1300);
+        times.leaves(station);
         h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("--"), "one isn't enough");
-        times.arrive(station, now - 100);
+        times.waits(station, now - 100);
+        h.assertTrue(!Timetable.read(h.getLevel(), station).big().equals("HERE"), "somebody broke it while it waited");
+        times.waits(station, now - 20);
+        times.waits(station, now);
         h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("HERE"), "waits");
-        times.leave(station);
-        h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("0:55"), "every minute, 5 seconds ago, not " + Timetable.read(h.getLevel(), station).big());
+        times.leaves(station);
+        h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("0:05"), "every 4 seconds, one just now, not " + Timetable.read(h.getLevel(), station).big());
         h.succeed();
     }
 }

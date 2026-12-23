@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.storage;
 
+import net.minecraft.world.item.ItemStackLinkedSet;
+import java.util.Set;
 import io.github.nishiki001.rttc.content.gear.MagnetItem;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -48,12 +50,23 @@ public class CollectorBlockEntity extends ElectricBlockEntity implements Describ
     }
 
     void collect(ServerLevel level) {
+        if (!hasInventory(level)) {
+            return;
+        }
         int moved = 0;
+        Set<ItemStack> noRoom = ItemStackLinkedSet.createTypeAndComponentsSet();
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(this.worldPosition).inflate(RANGE, HEIGHT, RANGE), item -> !item.hasPickUpDelay() && MagnetItem.mayMove(item))) {
             if (this.energy.energy() < JOULES || moved >= MOST) {
                 return;
             }
-            ItemStack stack = item.getItem(), left = put(level, stack);
+            ItemStack stack = item.getItem();
+            if (noRoom.contains(stack)) {
+                continue;
+            }
+            ItemStack left = put(level, stack);
+            if (!left.isEmpty()) {
+                noRoom.add(left);
+            }
             if (left.getCount() < stack.getCount()) {
                 this.energy.use(JOULES);
                 moved++;
@@ -65,6 +78,15 @@ public class CollectorBlockEntity extends ElectricBlockEntity implements Describ
                 }
             }
         }
+    }
+
+    private boolean hasInventory(ServerLevel level) {
+        for (Direction side : Direction.values()) {
+            if (this.inventories.at(level, side) != null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Returns what is left; the stack stays as it is. */

@@ -213,16 +213,15 @@ public class RoadCar extends VehicleEntity {
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (player.isSecondaryUseActive()) {
-            return InteractionResult.PASS;
+            if (!level().isClientSide && hand == InteractionHand.MAIN_HAND) {
+                player.displayClientMessage(status(), true);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (level().isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (!player.startRiding(this)) {
-            return InteractionResult.PASS;
-        }
-        player.displayClientMessage(status(), true);
-        return InteractionResult.CONSUME;
+        return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
     Component status() {

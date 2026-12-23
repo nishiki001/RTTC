@@ -24,7 +24,10 @@ public record ParcelOrder(int count, int emeralds) {
     @Nullable
     static Item pick(RandomSource random, @Nullable Item last) {
         List<Item> items = BuiltInRegistries.ITEM.getDataMap(MAP).keySet().stream().sorted(Comparator.comparing(ResourceKey::location)).map(BuiltInRegistries.ITEM::get).filter(item -> item != last).toList();
-        return items.isEmpty() ? last : items.get(random.nextInt(items.size()));
+        if (items.isEmpty()) {
+            return last != null && of(last) != null ? last : null;
+        }
+        return items.get(random.nextInt(items.size()));
     }
 
     @Nullable

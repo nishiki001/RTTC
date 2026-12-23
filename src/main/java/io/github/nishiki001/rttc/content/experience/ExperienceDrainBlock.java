@@ -1,5 +1,12 @@
 package io.github.nishiki001.rttc.content.experience;
 
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import java.util.List;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
@@ -39,6 +46,14 @@ public class ExperienceDrainBlock extends Block implements EntityBlock {
             level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.2F, 0.6F + level.random.nextFloat() * 0.3F);
         }
         super.stepOn(level, pos, state, entity);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        int points = stack.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY).getAmount() / Experience.POINT;
+        if (points > 0) {
+            lines.add(ExperienceDrainBlockEntity.describe(points).copy().withStyle(ChatFormatting.GRAY));
+        }
     }
 
     /** Buckets, tanks and glass bottles. */

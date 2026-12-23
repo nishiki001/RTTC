@@ -118,4 +118,20 @@ public final class MoonTests {
             h.succeed();
         });
     }
+
+    /** Somebody launches, goes away and comes back an hour later: it has long landed. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void rocketCatchesUp(GameTestHelper h) {
+        MissionControlBlockEntity control = pad(h);
+        parts(h, control);
+        supplies(h, control);
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            control.skip(72_000);
+            h.runAfterDelay(6, () -> {
+                h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && !control.items.getStackInSlot(6).isEmpty(), "should be home, but " + control.describe().getString());
+                h.succeed();
+            });
+        });
+    }
 }

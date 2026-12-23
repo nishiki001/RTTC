@@ -109,7 +109,7 @@ Shows the time of day on a wall, and glows a little. **Nine of them in a square*
 
 **A jukebox that begins again** when the record is over. Right-click with a music disc to put it on, with an empty hand to take it off. It is quiet as long as it gets a redstone signal, and hoppers and pipes can change the record.
 
-The game's own discs fit, and there are three of **our own records**, which also fit in a jukebox. Press them out of [tar](Oil.md) in a crafting grid. You get the bucket back:
+The game's own discs fit, and there are four of **our own records**, which also fit in a jukebox. One comes [from the moon](Moon.md). Press the others out of [tar](Oil.md) in a crafting grid. You get the bucket back:
 
 | Record | From |
 |---|---|

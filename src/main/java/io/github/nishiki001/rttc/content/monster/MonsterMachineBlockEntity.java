@@ -25,7 +25,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** Works once a second. Unlike a spawner it doesn't need a player or the dark, only much power. */
+/** Works once a second. Unlike a spawner it doesn't need the dark or somebody right beside it, only much power. */
 public class MonsterMachineBlockEntity extends ElectricBlockEntity implements Described {
     public static final int WATTS = 4000;
     /** For one monster. */
@@ -34,6 +34,8 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
     public static final int MONSTERS = 4;
     /** No more of a kind so close. */
     public static final int MOST = 8, AROUND = 8;
+    /** Vanilla takes monsters away at once when everybody is further off than this. */
+    private static final int PLAYER = 120;
     private static final int INTERVAL = 20, REACH = 3, TRIES = 12;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
@@ -51,9 +53,13 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
     @Override
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
-        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
+        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0 && isSomebodyNear()) {
             second(level);
         }
+    }
+
+    private boolean isSomebodyNear() {
+        return this.level.hasNearbyAlivePlayer(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5, PLAYER);
     }
 
     void second(ServerLevel level) {
@@ -109,7 +115,7 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
 
     @Override
     public Component describe() {
-        String problem = problem();
+        String problem = problem() == null && !isSomebodyNear() ? "alone" : problem();
         EntityType<?> next = this.left > 0 ? this.monster : MonsterBait.of(this.bait.stack());
         return problem == null && next != null ? Component.translatable("message.rttc.monster_machine." + (this.done < SECONDS ? "running" : "crowded"), next.getDescription())
                 : Component.translatable("message.rttc.monster_machine." + (problem == null ? "no_bait" : problem));

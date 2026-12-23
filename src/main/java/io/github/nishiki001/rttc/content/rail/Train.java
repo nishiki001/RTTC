@@ -230,10 +230,12 @@ final class Train {
             this.mayLeave = false;
             this.quiet = 0;
             this.cargo = cargo();
-            Timetable.of((ServerLevel) first.level()).arrive(pos, first.level().getGameTime());
         }
         if (this.mayLeave) {
             return false;
+        }
+        if (this.quiet % LOOK_INTERVAL == 0) {
+            Timetable.of((ServerLevel) first.level()).waits(pos, first.level().getGameTime());
         }
         boolean signal = first.level().hasNeighborSignal(pos);
         if (!signal && ++this.quiet % LOOK_INTERVAL == 0) {
@@ -245,7 +247,7 @@ final class Train {
         }
         this.mayLeave = signal || this.quiet >= QUIET;
         if (this.mayLeave) {
-            Timetable.of((ServerLevel) first.level()).leave(pos);
+            Timetable.of((ServerLevel) first.level()).leaves(pos);
             leave(first, pos, pulled);
         }
         return !this.mayLeave;

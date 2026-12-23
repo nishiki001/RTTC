@@ -366,6 +366,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("message.rttc.monster_machine.alone", "Waits until somebody is within 120 blocks");
         add("block.rttc.moon_panel", "Moon Panel");
         add("jei.rttc.moon_panel", "Makes up to 400 W out of moonlight. Best under a full moon, still 160 W at new moon, and nothing by day.");
         add("block.rttc.weather_station", "Weather Station");

@@ -920,6 +920,7 @@
   "message.rttc.logic_plate.pulse": "Pulse: a signal from behind switches it on for %s s",
   "message.rttc.logic_plate.toggle": "Toggle: every signal from behind switches it over",
   "message.rttc.logic_plate.xor": "XOR: on with a signal from left or right, but not both",
+  "message.rttc.monster_machine.alone": "Waits until somebody is within 120 blocks",
   "message.rttc.monster_machine.crowded": "%s: enough of them here, or no room",
   "message.rttc.monster_machine.no_bait": "Needs something that monsters drop",
   "message.rttc.monster_machine.no_power": "Needs 4 kW with 100 V",

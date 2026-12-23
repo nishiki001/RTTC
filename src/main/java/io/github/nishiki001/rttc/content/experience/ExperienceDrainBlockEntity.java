@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.experience;
 
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.minecraft.core.component.DataComponentMap;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -84,7 +87,32 @@ public class ExperienceDrainBlockEntity extends BlockEntity implements Described
 
     @Override
     public Component describe() {
-        return Component.translatable("message.rttc.experience_drain", points(), CAPACITY / Experience.POINT);
+        return describe(points());
+    }
+
+    static Component describe(int points) {
+        return Component.translatable("message.rttc.experience_drain", points, CAPACITY / Experience.POINT);
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (!this.tank.isEmpty()) { // or an emptied one wouldn't stack with a new one
+            components.set(ModDataComponents.FLUID.get(), SimpleFluidContent.copyOf(this.tank.getFluid()));
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput components) {
+        super.applyImplicitComponents(components);
+        this.tank.setFluid(components.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY).copy());
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("Fluid");
     }
 
     @Override

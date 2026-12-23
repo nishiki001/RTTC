@@ -206,7 +206,11 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private void next(ServerLevel level) {
         switch (this.phase) {
             case COUNTDOWN -> {
-                if (problem() != null || !isWhole(level)) {
+                MultiblockPattern.Status pad = MissionControlBlock.PATTERN.status(level, this.worldPosition, facing());
+                if (pad == MultiblockPattern.Status.UNLOADED) {
+                    return; // nobody knows
+                }
+                if (problem() != null || pad != MultiblockPattern.Status.FORMED) {
                     enter(Phase.ON_THE_PAD);
                     tell(level, Component.translatable("message.rttc.moon.aborted"));
                     return;
@@ -217,11 +221,11 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
                 this.tank.drain(FUEL, IFluidHandler.FluidAction.EXECUTE);
                 this.energy.set(0);
                 sound(level, 0, SoundEvents.GENERIC_EXPLODE.value(), LOUD, 0.5F);
-                enter(Phase.RISING);
+                follow(Phase.RISING);
             }
-            case RISING -> enter(Phase.AWAY);
+            case RISING -> follow(Phase.AWAY);
             case AWAY -> {
-                enter(Phase.LANDING);
+                follow(Phase.LANDING);
                 tell(level, Component.translatable("message.rttc.moon.back"));
             }
             default -> {
@@ -238,6 +242,14 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private void enter(Phase next) {
         this.phase = next;
         this.since = this.level.getGameTime();
+        changed();
+    }
+
+    /** It began when the last one was over, even if nobody was near then. So it catches up. */
+    private void follow(Phase next) {
+        long over = this.since + this.phase.ticks;
+        this.phase = next;
+        this.since = over;
         changed();
     }
 

@@ -12,7 +12,7 @@ What to do with all those plates? Sell them.
 
 **Somebody far away wants something, and pays in emeralds.** The front shows what it is and how many are still missing.
 
-1. **Right-click** with the goods, or bring them with a hopper or an [item pipe](Pipes.md). It takes only what is wanted, and no more.
+1. **Right-click** with the goods, or bring them with a hopper or an [item pipe](Pipes.md). It takes only what is wanted, as new, and no more.
 2. When the parcel is full, **right-click with an empty hand** to take the emeralds. Hoppers and [actuators](Pipes.md#mechanical-actuator) can take them, too.
 3. The next order comes **a minute later**.
 
@@ -31,7 +31,7 @@ What they may order, and what they pay a new office:
 | Coke | 48 | 5 |
 | Treated Planks | 64 | 6 |
 | Circuit | 8 | 10 |
-| Copper Cable | 32 | 5 |
+| Copper Cable | 32 | 2 |
 | Canned Food | 24 | 7 |
 | Coffee | 8 | 6 |
 | Asphalt | 64 | 7 |
@@ -42,7 +42,7 @@ What they may order, and what they pay a new office:
 | Glass | 64 | 5 |
 | Bricks | 32 | 5 |
 | Ice | 32 | 5 |
-| Bread | 32 | 5 |
+| Bread | 32 | 2 |
 | White Wool | 32 | 5 |
 | Rail | 64 | 6 |
 | Paper | 64 | 4 |
