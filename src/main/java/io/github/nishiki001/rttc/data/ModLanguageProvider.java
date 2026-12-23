@@ -341,6 +341,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
         add("config.jade.plugin_rttc.status", "Status of machines");
+        ModBlocks.NEON_TUBES.forEach((color, tube) -> addBlock(tube, colorName(color) + " Neon Tube"));
+        add("jei.rttc.neon_tube", "Shines without electricity. Right-click with an empty hand to turn it. A redstone signal puts it out.");
+        add("block.rttc.barbed_wire", "Barbed Wire");
+        add("jei.rttc.barbed_wire", "Holds on to everybody who walks into it, and hurts.");
+        add("block.rttc.land_mine", "Land Mine");
+        add("jei.rttc.land_mine", "Goes off under everybody who doesn't sneak, you too! A redstone signal sets it off as well. It breaks no blocks.");
+        for (String[] painting : new String[][] {{"sunset", "End of the Shift"}, {"gears", "Three Friends"}, {"blueprint", "Boiler, Side View"}, {"locomotive", "The 6:15"}, {"danger", "Do Not Touch"}, {"atom", "Our Friend the Atom"}}) {
+            add("painting.rttc." + painting[0] + ".title", painting[1]);
+            add("painting.rttc." + painting[0] + ".author", "RTTC");
+        }
         ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> addBlock(cable, colorName(color) + " Redstone Cable"));
         add("message.rttc.redstone_cable.signal", "Redstone signal: %s");
         add("message.rttc.redstone_cable.too_long", "Too long: only %s cables can be connected");

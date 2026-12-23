@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -100,6 +101,24 @@ public final class FactoryTests {
         h.assertTrue(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "opens again");
         h.setBlock(far, Blocks.AIR);
         h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "closes when the one with the signal is gone");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void neonTubeGoesOutAndTurns(GameTestHelper h) {
+        BlockPos wall = new BlockPos(3, 2, 3), tube = wall.north();
+        h.setBlock(wall, Blocks.STONE);
+        h.setBlock(tube, ModBlocks.NEON_TUBES.get(DyeColor.PINK).get());
+        h.setBlock(tube.above(), Blocks.REDSTONE_BLOCK);
+        h.assertBlockProperty(tube, NeonTubeBlock.LIT, false);
+        h.setBlock(tube.above(), Blocks.AIR);
+        h.assertBlockProperty(tube, NeonTubeBlock.LIT, true);
+        BlockState state = h.getBlockState(tube);
+        var flat = state.getShape(h.getLevel(), h.absolutePos(tube)).bounds();
+        var upright = state.cycle(NeonTubeBlock.TURNED).getShape(h.getLevel(), h.absolutePos(tube)).bounds();
+        h.assertTrue(flat.getXsize() == 1 && upright.getYsize() == 1 && flat.maxZ == 1 && upright.maxZ == 1, "should lie against the wall both ways");
+        h.setBlock(wall, Blocks.AIR);
+        h.assertBlockPresent(Blocks.AIR, tube);
         h.succeed();
     }
 }

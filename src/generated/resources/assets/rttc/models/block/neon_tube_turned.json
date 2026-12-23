@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "east": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "north": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "south": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "west": {
+          "rotation": 90,
+          "texture": "#metal",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        0,
+        13
+      ],
+      "to": [
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#core"
+        }
+      },
+      "from": [
+        7.5,
+        0,
+        12.9
+      ],
+      "to": [
+        8.5,
+        16,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "core": "minecraft:block/white_concrete",
+    "metal": "rttc:block/neon_tube",
+    "particle": "#metal"
+  }
+}

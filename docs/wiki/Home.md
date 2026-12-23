@@ -26,6 +26,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Control Room](Control-Room.md)**: big display boards for your machines, and an alarm
 - **[Radio](Radio.md)**: redstone through the air
 - **[Weather Rockets](Weather-Rockets.md)**: end a storm, or begin one
+- **[Defence](Defence.md)**: barbed wire and land mines
 - **[Zip Line](Zip-Line.md)**: slide down a rope between two posts
 - **[Ruins and the bunker](Ruins.md)**: old sheds, a derailed train and a brickworks to find
 - **[Logic Plate and Redstone Cable](Logic.md)**: all redstone gates in one block, and cables that climb walls

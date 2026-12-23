@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "neon_tube",
+  "key": {
+    "D": {
+      "tag": "c:dyes/magenta"
+    },
+    "T": {
+      "tag": "rttc:neon_tubes"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TDT",
+    "TTT"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:magenta_neon_tube"
+  }
+}

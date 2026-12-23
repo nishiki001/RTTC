@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
@@ -175,8 +176,8 @@ public final class RTTCClient {
         }, ModBlocks.ROUTING_RAIL.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof RadioBlockEntity radio ? radio.colour(knob).getTextureDiffuseColor() : -1, ModBlocks.RADIO.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get())));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable)));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
         modBus.addListener(ClassicTextures::onAddPackFinders);

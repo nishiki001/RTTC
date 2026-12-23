@@ -110,6 +110,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ALARM.get());
                         out.accept(ModItems.LOGIC_PLATE.get());
                         ModItems.REDSTONE_CABLES.forEach(out::accept);
+                        ModItems.NEON_TUBES.forEach(out::accept);
+                        out.accept(ModItems.BARBED_WIRE.get());
+                        out.accept(ModItems.LAND_MINE.get());
                         out.accept(ModItems.RADIO.get());
                         out.accept(ModItems.CATWALK.get());
                         ModItems.FACTORY.forEach(out::accept);

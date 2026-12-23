@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.defence.LandMineBlock;
+import io.github.nishiki001.rttc.content.defence.BarbedWireBlock;
+import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
@@ -305,7 +308,15 @@ public final class ModBlocks {
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
-    public static final Map<DyeColor, DeferredBlock<RedstoneCableBlock>> REDSTONE_CABLES = redstoneCables();
+    public static final Map<DyeColor, DeferredBlock<RedstoneCableBlock>> REDSTONE_CABLES = inAllColours("redstone_cable",
+            color -> new RedstoneCableBlock(color, cable().mapColor(color).sound(SoundType.WOOL)));
+    public static final Map<DyeColor, DeferredBlock<NeonTubeBlock>> NEON_TUBES = inAllColours("neon_tube",
+            color -> new NeonTubeBlock(BlockBehaviour.Properties.of().mapColor(color).strength(0.3F).sound(SoundType.GLASS).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(NeonTubeBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<BarbedWireBlock> BARBED_WIRE = ModRegistries.BLOCKS.register("barbed_wire",
+            () -> new BarbedWireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2, 6).sound(SoundType.CHAIN).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
+            () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
@@ -368,12 +379,13 @@ public final class ModBlocks {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
     }
 
-    private static Map<DyeColor, DeferredBlock<RedstoneCableBlock>> redstoneCables() {
-        Map<DyeColor, DeferredBlock<RedstoneCableBlock>> cables = new EnumMap<>(DyeColor.class);
+    /** One block for each colour, such as red_ and the name. */
+    private static <B extends Block> Map<DyeColor, DeferredBlock<B>> inAllColours(String name, Function<DyeColor, B> block) {
+        Map<DyeColor, DeferredBlock<B>> blocks = new EnumMap<>(DyeColor.class);
         for (DyeColor color : DyeColor.values()) {
-            cables.put(color, ModRegistries.BLOCKS.register(color.getName() + "_redstone_cable", () -> new RedstoneCableBlock(color, cable().mapColor(color).sound(SoundType.WOOL))));
+            blocks.put(color, ModRegistries.BLOCKS.register(color.getName() + "_" + name, () -> block.apply(color)));
         }
-        return cables;
+        return blocks;
     }
 
     private static BlockBehaviour.Properties cable() {

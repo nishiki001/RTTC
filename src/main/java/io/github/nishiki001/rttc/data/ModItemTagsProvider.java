@@ -60,6 +60,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_BREAD).add(ModItems.RICE_BREAD.get());
         tag(ModTags.TANNING_AGENTS).add(ModItems.TANNING_AGENT.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
+        ModItems.NEON_TUBES.forEach(tube -> tag(ModTags.NEON_TUBES).add(tube.get()));
         ModItems.REDSTONE_CABLES.forEach(cable -> tag(ModTags.REDSTONE_CABLES).add(cable.get()));
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(ModTags.URANIUM_ORES, ModTags.URANIUM_ORE_ITEMS);

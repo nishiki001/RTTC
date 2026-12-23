@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#metal",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#metal",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        6,
+        13
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#core"
+        }
+      },
+      "from": [
+        0,
+        7.5,
+        12.9
+      ],
+      "to": [
+        16,
+        8.5,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "core": "minecraft:block/white_concrete",
+    "metal": "rttc:block/neon_tube",
+    "particle": "#metal"
+  }
+}

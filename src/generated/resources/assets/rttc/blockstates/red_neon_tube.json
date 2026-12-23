@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=down,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off",
+      "x": 90
+    },
+    "facing=down,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off",
+      "x": 90
+    },
+    "facing=down,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube",
+      "x": 90
+    },
+    "facing=down,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned",
+      "x": 90
+    },
+    "facing=east,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off",
+      "y": 90
+    },
+    "facing=east,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off",
+      "y": 90
+    },
+    "facing=east,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube",
+      "y": 90
+    },
+    "facing=east,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned",
+      "y": 90
+    },
+    "facing=north,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off"
+    },
+    "facing=north,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off"
+    },
+    "facing=north,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube"
+    },
+    "facing=north,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned"
+    },
+    "facing=south,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off",
+      "y": 180
+    },
+    "facing=south,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off",
+      "y": 180
+    },
+    "facing=south,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube",
+      "y": 180
+    },
+    "facing=south,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned",
+      "y": 180
+    },
+    "facing=up,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off",
+      "x": 270
+    },
+    "facing=up,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off",
+      "x": 270
+    },
+    "facing=up,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube",
+      "x": 270
+    },
+    "facing=up,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned",
+      "x": 270
+    },
+    "facing=west,lit=false,turned=false": {
+      "model": "rttc:block/neon_tube_off",
+      "y": 270
+    },
+    "facing=west,lit=false,turned=true": {
+      "model": "rttc:block/neon_tube_turned_off",
+      "y": 270
+    },
+    "facing=west,lit=true,turned=false": {
+      "model": "rttc:block/neon_tube",
+      "y": 270
+    },
+    "facing=west,lit=true,turned=true": {
+      "model": "rttc:block/neon_tube_turned",
+      "y": 270
+    }
+  }
+}

@@ -86,6 +86,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.RADIO.get());
         simpleBlockItem(ModBlocks.DISPLAY_BOARD.get());
         simpleBlockItem(ModBlocks.ALARM.get());
+        ModItems.NEON_TUBES.forEach(tube -> withExistingParent(tube.getId().getPath(), modLoc("block/neon_tube")));
+        withExistingParent("barbed_wire", mcLoc("item/generated")).texture("layer0", modLoc("block/barbed_wire"));
+        simpleBlockItem(ModBlocks.LAND_MINE.get());
         ModItems.REDSTONE_CABLES.forEach(cable -> withExistingParent(cable.getId().getPath(), modLoc("block/redstone_cable_item")));
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());

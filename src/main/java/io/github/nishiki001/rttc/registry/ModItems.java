@@ -179,6 +179,9 @@ public final class ModItems {
     public static final DeferredItem<ZipRopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", ZipRopeItem::new);
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
+    public static final List<DeferredItem<BlockItem>> NEON_TUBES = ModBlocks.NEON_TUBES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<BlockItem> BARBED_WIRE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BARBED_WIRE);
+    public static final DeferredItem<BlockItem> LAND_MINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAND_MINE);
     public static final List<DeferredItem<BlockItem>> REDSTONE_CABLES = ModBlocks.REDSTONE_CABLES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> LOGIC_PLATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOGIC_PLATE);
     public static final DeferredItem<DisplayBoardItem> DISPLAY_BOARD = ModRegistries.ITEMS.registerItem("display_board", DisplayBoardItem::new);

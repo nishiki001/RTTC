@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "neon_tube",
+  "key": {
+    "D": {
+      "tag": "c:dyes/yellow"
+    },
+    "T": {
+      "tag": "rttc:neon_tubes"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TDT",
+    "TTT"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:yellow_neon_tube"
+  }
+}

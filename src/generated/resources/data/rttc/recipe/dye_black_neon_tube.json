@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "neon_tube",
+  "key": {
+    "D": {
+      "tag": "c:dyes/black"
+    },
+    "T": {
+      "tag": "rttc:neon_tubes"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TDT",
+    "TTT"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:black_neon_tube"
+  }
+}

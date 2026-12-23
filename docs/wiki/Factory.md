@@ -37,6 +37,22 @@ A grate to walk on, high above your machines. **It gets railings by itself** whe
 
 A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. When it is open, only the roll at its top is left.
 
+## Neon Tubes
+
+**8 Neon Tubes** in any of the 16 colours
+
+| | | |
+|---|---|---|
+| Glass Pane | Glass Pane | Glass Pane |
+| Glowstone Dust | Red Dye | Glowstone Dust |
+| Glass Pane | Glass Pane | Glass Pane |
+
+Light in a colour, for signs and ceilings. They need no electricity. **Right-click** one with an empty hand to turn it. A redstone signal puts it out, so a [logic plate](Logic.md) with a clock makes it blink. Eight tubes around another dye change their colour.
+
+## Paintings
+
+Hang up a few vanilla Paintings, and you find six of ours among them: a factory in the evening, gears, a blueprint, a train, a warning sign and an atom.
+
 ## Walls and floors
 
 **8 Corrugated Iron**

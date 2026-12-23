@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import java.util.Map;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
@@ -8,6 +9,7 @@ import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
+import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -191,6 +193,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         logicPlate();
         zipPost();
         redstoneCables();
+        neonTubes();
+        simpleBlock(ModBlocks.BARBED_WIRE.get(), models().cross("barbed_wire", modLoc("block/barbed_wire")).renderType("cutout"));
+        landMine();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -1110,6 +1115,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
         item.texture("core", mcLoc("block/redstone_block"));
         box(item, "#core", 7, 7, 0, 9, 9, 16);
         ModBlocks.REDSTONE_CABLES.values().forEach(cable -> arms(getMultipartBuilder(cable.get()).part().modelFile(middle).addModel().end(), arm));
+    }
+
+    private void neonTubes() {
+        Map<Boolean, ModelFile> lit = Map.of(false, neonTube("neon_tube", false, true), true, neonTube("neon_tube_turned", true, true)),
+                dark = Map.of(false, neonTube("neon_tube_off", false, false), true, neonTube("neon_tube_turned_off", true, false));
+        ModBlocks.NEON_TUBES.values().forEach(tube -> directional(tube.get(), state -> (state.getValue(NeonTubeBlock.LIT) ? lit : dark).get(state.getValue(NeonTubeBlock.TURNED))));
+    }
+
+    /** White, the game colours it; only the line in the middle stays white. */
+    private ModelFile neonTube(String name, boolean upright, boolean lit) {
+        BlockModelBuilder model = part(name, lit ? "neon_tube" : "neon_tube_off");
+        if (upright) {
+            model.element().from(6, 0, 13).to(10, 16, 16).allFaces((face, builder) -> builder.uvs(0, 6, 16, 10).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).texture("#metal")).end();
+        } else {
+            box(model, "#metal", 0, 6, 13, 16, 10, 16);
+        }
+        tint(model);
+        if (lit) {
+            model.texture("core", mcLoc("block/white_concrete"));
+            model.element().from(upright ? 7.5F : 0, upright ? 0 : 7.5F, 12.9F).to(upright ? 8.5F : 16, upright ? 16 : 8.5F, 13).face(Direction.NORTH).texture("#core").end().end();
+        }
+        return model;
+    }
+
+    private void landMine() {
+        BlockModelBuilder model = part("land_mine", "land_mine");
+        box(model, "#metal", 3, 0, 3, 13, 1, 13);
+        box(model, "#metal", 6, 1, 6, 10, 2, 10);
+        simpleBlock(ModBlocks.LAND_MINE.get(), model);
     }
 
     /** Its front, where the signal comes out, is north. */

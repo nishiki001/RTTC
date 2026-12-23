@@ -502,6 +502,16 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOT_AIR_BALLOON)
                 .pattern("WWW").pattern("SFS").pattern("TPT").define('W', ItemTags.WOOL).define('S', Tags.Items.STRINGS).define('F', Items.FURNACE).define('T', ItemTags.PLANKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ModBlocks.NEON_TUBES.forEach((color, tube) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, tube, 8).pattern("PPP").pattern("GDG").pattern("PPP").define('P', Tags.Items.GLASS_PANES).define('G', Tags.Items.DUSTS_GLOWSTONE).define('D', color.getTag())
+                    .group("neon_tube").unlockedBy("has_glowstone", has(Tags.Items.DUSTS_GLOWSTONE)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, tube, 8).pattern("TTT").pattern("TDT").pattern("TTT").define('T', ModTags.NEON_TUBES).define('D', color.getTag())
+                    .group("neon_tube").unlockedBy("has_tube", has(ModTags.NEON_TUBES)).save(output, RTTC.id("dye_" + getItemName(tube)));
+        });
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BARBED_WIRE, 8).pattern("I I").pattern(" I ").pattern("I I").define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.LAND_MINE, 2).pattern(" S ").pattern("PDP").define('S', Items.STONE_PRESSURE_PLATE).define('P', ModTags.IRON_PLATES).define('D', ModItems.DYNAMITE)
+                .unlockedBy("has_dynamite", has(ModItems.DYNAMITE)).save(output);
         ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> {
             Item wool = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_wool"));
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, cable, 12).pattern(" W ").pattern("RRR").pattern(" W ").define('W', wool).define('R', Tags.Items.DUSTS_REDSTONE)

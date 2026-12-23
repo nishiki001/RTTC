@@ -123,9 +123,9 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 62. Solar panel: we had one already.
 63. [x] **Charging pad**: step on it, and everything with a battery fills up.
 64. [x] **Recycler and scrap boxes**: junk goes in, a surprise comes out.
-65. [ ] **Paintings**: posters for a factory wall.
-66. [ ] **Barbed wire and land mine**.
-67. [ ] **Neon tubes** in 16 colours.
+65. [x] **Paintings**: posters for a factory wall.
+66. [x] **Barbed wire and land mine**.
+67. [x] **Neon tubes** in 16 colours.
 68. [ ] **Blueprint and Builder**: copies a building. Block states only, never what is inside; costs what it costs.
 69. [ ] **Sentry gun**: shoots arrows at monsters.
 70. [ ] **Steamboat**, if there is time.

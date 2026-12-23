@@ -13,6 +13,7 @@ public final class ModTags {
     public static final TagKey<Block> CHARCOAL_PIT_COVER = TagKey.create(Registries.BLOCK, RTTC.id("charcoal_pit_cover"));
     /** What redstone cables are drawn to, besides everything that dust connects to. */
     public static final TagKey<Block> REDSTONE_CABLES_REACH = TagKey.create(Registries.BLOCK, RTTC.id("redstone_cables_reach"));
+    public static final TagKey<Item> NEON_TUBES = TagKey.create(Registries.ITEM, RTTC.id("neon_tubes"));
     public static final TagKey<Item> REDSTONE_CABLES = TagKey.create(Registries.ITEM, RTTC.id("redstone_cables"));
     /** What the bloomery smelts into iron ingots (raw iron, iron ores). */
     public static final TagKey<Item> BLOOMERY_ORES = TagKey.create(Registries.ITEM, RTTC.id("bloomery_ores"));
