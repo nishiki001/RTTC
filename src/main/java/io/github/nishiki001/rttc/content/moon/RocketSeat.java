@@ -29,7 +29,7 @@ public class RocketSeat extends Carrier {
 
     @Override
     protected void carry(ServerLevel level, LivingEntity rider) {
-        if (level.getBlockEntity(this.control) instanceof MissionControlBlockEntity mission) {
+        if (rider.isAlive() && level.getBlockEntity(this.control) instanceof MissionControlBlockEntity mission) {
             switch (mission.phase()) {
                 case COUNTDOWN -> {
                     return;

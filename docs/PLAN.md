@@ -216,6 +216,11 @@ M21, the Moon itself (talked over with Gemini, which said yes to the smallest wh
 - [x] M9 (32-35 above) Oil
 - [x] M10 (36-39 above) Mischief and comfort
 - [x] M11 (40-46 above) Factories
-- [ ] M12 (47-53 above) More to play with
+- [x] M12 (47-53 above) More to play with
+- [x] M13-M17 (54-86 above) More of everything: see the list
+- [x] M18 (87-91 above) More to do with power
+- [x] M19 (92-96 above) A reason to build it all: the rocket
+- [x] M20 (97-101 above) Something for the road
+- [x] M21 (102-107 above) The Moon itself
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

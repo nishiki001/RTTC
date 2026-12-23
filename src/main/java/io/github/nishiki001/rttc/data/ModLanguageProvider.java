@@ -366,6 +366,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("jei.rttc.life_support", "Air for 8 blocks around it, on the Moon and under water. 300 W at 100 V, only while somebody is near.");
+        add("jei.rttc.moon_field", "Everything alive within 8 blocks is as light as on the Moon. 500 W at 100 V, only while somebody is near. A redstone signal switches it off.");
+        add("message.rttc.moon.here", "This is the moon already");
+        add("message.rttc.moon.roof", "Launch aborted: something is above the pad");
         add("block.rttc.moon_field", "Moon Field");
         add("block.rttc.moon_lamp", "Moon Lamp");
         add("item.rttc.wrench", "Wrench");

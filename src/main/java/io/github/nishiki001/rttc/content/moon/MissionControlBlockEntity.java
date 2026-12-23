@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.world.level.Level;
 import net.minecraft.nbt.NbtUtils;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
@@ -202,7 +203,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
 
     /** The button. Does nothing if something is missing; {@link #describe} says what. */
     void launch(ServerLevel level) {
-        if (problem() == null && isWhole(level) && level.canSeeSky(pad().above(MissionControlBlock.HEIGHT))) {
+        if (problem() == null && isWhole(level) && seesSky(level)) {
             enter(Phase.COUNTDOWN);
         }
     }
@@ -235,9 +236,10 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
                 if (pad == MultiblockPattern.Status.UNLOADED) {
                     return; // nobody knows
                 }
-                if (problem() != null || pad != MultiblockPattern.Status.FORMED) {
+                boolean damaged = problem() != null || pad != MultiblockPattern.Status.FORMED;
+                if (damaged || !seesSky(level)) {
                     enter(Phase.ON_THE_PAD);
-                    tell(level, Component.translatable("message.rttc.moon.aborted"));
+                    tell(level, Component.translatable(damaged ? "message.rttc.moon.aborted" : "message.rttc.moon.roof"));
                     return;
                 }
                 for (int i = PARTS; i < NEEDS.size(); i++) {
@@ -285,6 +287,10 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
 
     private boolean isWhole(ServerLevel level) {
         return MissionControlBlock.PATTERN.status(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
+    }
+
+    private boolean seesSky(Level level) {
+        return level.canSeeSky(pad().above(MissionControlBlock.HEIGHT));
     }
 
     private Direction facing() {
@@ -367,6 +373,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     /** What the rocket still lacks, or null. */
     @Nullable
     private Component problem() {
+        if (Moon.isMoon(this.level)) {
+            return Component.translatable("message.rttc.moon.here");
+        }
         if (hasCargo()) {
             return Component.translatable("message.rttc.moon.cargo");
         }
@@ -392,7 +401,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         return switch (this.phase) {
             case ON_THE_PAD -> {
                 Component problem = problem();
-                yield problem != null ? problem : Component.translatable(this.level.canSeeSky(pad().above(MissionControlBlock.HEIGHT)) ? "message.rttc.moon.ready" : "message.rttc.moon.no_sky");
+                yield problem != null ? problem : Component.translatable(seesSky(this.level) ? "message.rttc.moon.ready" : "message.rttc.moon.no_sky");
             }
             case COUNTDOWN -> Component.translatable("message.rttc.moon.countdown", seconds);
             case RISING -> Component.translatable("message.rttc.moon.rising");

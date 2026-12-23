@@ -144,4 +144,33 @@ public final class RoadTests {
         h.assertBlockPresent(Blocks.AIR, at);
         h.succeed();
     }
+
+    /** Each on their own side, whichever way the car stands; on the other one if there is a wall. */
+    @GameTest(template = "empty")
+    public static void peopleGetOutBesideTheCar(GameTestHelper h) {
+        floor(h, ModBlocks.ASPHALT.get());
+        for (int turn = 0; turn < 4; turn++) {
+            RoadCar car = h.spawn(ModEntities.ROAD_CAR.get(), new BlockPos(3, 2, 3));
+            car.setYRot(90 * turn);
+            Player driver = h.makeMockPlayer(GameType.SURVIVAL), other = h.makeMockPlayer(GameType.SURVIVAL);
+            h.assertTrue(driver.startRiding(car) && other.startRiding(car), "two seats");
+            car.positionRider(driver);
+            car.positionRider(other);
+            Vec3 left = car.getDismountLocationForPassenger(driver).subtract(car.position()), right = car.getDismountLocationForPassenger(other).subtract(car.position());
+            Vec3 seat = driver.position().subtract(car.position()).multiply(1, 0, 1);
+            h.assertTrue(left.dot(seat) > 0 && right.dot(seat) < 0, "on the wrong side at " + 90 * turn + ": " + left + " and " + right);
+            BlockPos wall = BlockPos.containing(car.position().add(left));
+            h.getLevel().setBlockAndUpdate(wall, Blocks.STONE.defaultBlockState());
+            h.getLevel().setBlockAndUpdate(wall.above(), Blocks.STONE.defaultBlockState());
+            h.getLevel().setBlockAndUpdate(wall.above(2), Blocks.STONE.defaultBlockState());
+            h.assertTrue(car.getDismountLocationForPassenger(driver).subtract(car.position()).dot(seat) < 0, "on the other side of a wall");
+            for (int up = 0; up < 3; up++) {
+                h.getLevel().removeBlock(wall.above(up), false);
+            }
+            driver.stopRiding();
+            other.stopRiding();
+            car.discard();
+        }
+        h.succeed();
+    }
 }

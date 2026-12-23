@@ -36,6 +36,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         wrench();
+        tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
+        tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),

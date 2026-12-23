@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -34,6 +33,8 @@ public final class Moon {
     private static final ResourceLocation LIGHT = RTTC.id("moon_gravity");
     /** Off the weight, and blocks one may fall further. */
     public static final double LESS = -0.6, FALL = 8;
+    /** With one less somebody drowns, and their own game shows the bubbles. */
+    private static final int LAST_BREATH = -19;
     /** How far from the capsule or Mission Control somebody may get out. */
     private static final int NEAR = 3;
 
@@ -52,18 +53,21 @@ public final class Moon {
         if (!moon && event.canBreathe()) {
             return; // almost always
         }
-        if (player.level() instanceof ServerLevel level) {
-            breathe(event, player, moon, AirSupplies.of(level).reach(player.getEyePosition(), level.getGameTime()));
-        } else { // only the server knows where there is air
-            event.setCanBreathe(true);
-            event.setRefillAirAmount(0);
+        if (player.level().isClientSide) {
+            if (moon || player.getAirSupply() > LAST_BREATH) { // only the server knows where there is air, and tells how much is left
+                event.setCanBreathe(true);
+                event.setRefillAirAmount(0);
+            }
+            return;
         }
+        ServerLevel level = (ServerLevel) player.level();
+        breathe(event, player, moon, AirSupplies.of(level).reach(player.getEyePosition(), level.getGameTime()));
     }
 
     static void breathe(LivingBreatheEvent event, Player player, boolean moon, boolean supplied) {
         if (supplied) {
             event.setCanBreathe(true);
-        } else if (moon && !player.getAbilities().invulnerable && !MobEffectUtil.hasWaterBreathing(player)) {
+        } else if (moon && !player.getAbilities().invulnerable) { // water breathing doesn't help where there is no water
             event.setCanBreathe(false);
         }
     }
@@ -112,9 +116,11 @@ public final class Moon {
         }
         moon.getChunk(home.pos());
         BlockPos pos = moon.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, home.pos());
-        if (moon.getBlockEntity(pos.below()) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) { // of the Mission Control before
-            control.setCapsule(pos.below());
-            return pos.below();
+        for (BlockPos below = pos.below(); below.getY() >= moon.getMinBuildHeight(); below = below.below()) {
+            if (moon.getBlockState(below).is(ModBlocks.RETURN_CAPSULE) && moon.getBlockEntity(below) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) {
+                control.setCapsule(below); // of the Mission Control before, perhaps under a roof by now
+                return below;
+            }
         }
         moon.setBlockAndUpdate(pos, ModBlocks.RETURN_CAPSULE.get().defaultBlockState());
         if (moon.getBlockEntity(pos) instanceof ReturnCapsuleBlockEntity capsule) {
@@ -130,6 +136,7 @@ public final class Moon {
         if (level != null && level.getBlockState(home.pos()).is(ModBlocks.MISSION_CONTROL)) {
             go(player, level, spot(level, home.pos()));
         } else {
+            player.stopRiding();
             player.changeDimension(player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING));
         }
     }

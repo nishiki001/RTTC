@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.GameType;
@@ -201,6 +203,10 @@ public final class MoonTests {
         h.setBlock(AT, Blocks.AIR);
         h.setBlock(AT, ModBlocks.MISSION_CONTROL.get());
         h.assertTrue(Moon.capsule(h.getLevel(), h.getBlockEntity(AT)).equals(capsule), "and for the next Mission Control at this place");
+        h.getLevel().setBlockAndUpdate(capsule.above(3), Blocks.STONE.defaultBlockState());
+        h.<MissionControlBlockEntity>getBlockEntity(AT).setCapsule(BlockPos.ZERO);
+        h.assertTrue(Moon.capsule(h.getLevel(), h.getBlockEntity(AT)).equals(capsule), "also under a roof");
+        h.getLevel().removeBlock(capsule.above(3), false);
         h.assertTrue(AirSupplies.of(h.getLevel()).reach(Vec3.atCenterOf(capsule), h.getLevel().getGameTime()), "with air around it");
         h.getLevel().removeBlock(capsule, false);
         h.succeed();
@@ -214,6 +220,10 @@ public final class MoonTests {
         Moon.breathe(near, player, true, true);
         Moon.breathe(below, player, false, true);
         h.assertTrue(!bare.canBreathe() && near.canBreathe() && below.canBreathe(), "only near a life support, and that helps under water, too");
+        player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 200));
+        LivingBreatheEvent potion = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(potion, player, true, false);
+        h.assertFalse(potion.canBreathe(), "water breathing, which a turtle helmet gives, is for water");
         ItemStack helmet = ModItems.DIVING_HELMET.toStack();
         helmet.set(ModDataComponents.AIR.get(), 10);
         player.setItemSlot(EquipmentSlot.HEAD, helmet);

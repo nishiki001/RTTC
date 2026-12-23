@@ -1,0 +1,46 @@
+package io.github.nishiki001.rttc.content.oil;
+
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import java.util.Locale;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+
+/** What a vehicle with a diesel engine drives on. */
+public final class DieselTank extends FluidTank {
+    private static final String KEY = "diesel";
+    /** Ticks of driving for 1 mB: a bucket for 200 seconds. */
+    private static final int TICKS = 4;
+
+    /** For pumps, pipes and players. */
+    public final IFluidHandler inlet = TankAccess.fillOnly(this);
+    private int driven;
+
+    public DieselTank(int buckets) {
+        super(buckets * FluidType.BUCKET_VOLUME, fluid -> fluid.is(ModFluids.DIESEL.source));
+    }
+
+    /** Every tick while it drives. */
+    public void burn() {
+        if (++this.driven >= TICKS) {
+            this.driven = 0;
+            drain(1, IFluidHandler.FluidAction.EXECUTE);
+        }
+    }
+
+    /** For the player. */
+    public String buckets() {
+        return String.format(Locale.ROOT, "%.1f", getFluidAmount() / (float) FluidType.BUCKET_VOLUME);
+    }
+
+    public void save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.put(KEY, writeToNBT(registries, new CompoundTag()));
+    }
+
+    public void load(CompoundTag tag, HolderLookup.Provider registries) {
+        readFromNBT(registries, tag.getCompound(KEY));
+    }
+}

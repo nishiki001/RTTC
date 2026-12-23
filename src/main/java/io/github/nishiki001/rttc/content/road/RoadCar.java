@@ -1,13 +1,11 @@
 package io.github.nishiki001.rttc.content.road;
 
+import io.github.nishiki001.rttc.content.oil.DieselTank;
 import net.minecraft.world.level.block.state.BlockState;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.registry.ModEntities;
-import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
-import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -40,9 +38,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 /** Two seats and a diesel engine. As with vanilla's boats the driver's own game moves it. It goes where it points, up single blocks, and is only fast on asphalt. */
@@ -57,14 +53,11 @@ public class RoadCar extends VehicleEntity {
     /** Degrees a tick, from this speed on. */
     private static final float TURN = 3.5F;
     private static final double TURN_SPEED = 0.2;
-    /** Ticks for 1 mB, as in the locomotive. */
-    private static final int DIESEL_TICKS = 4;
     private static final int KNOCK_INTERVAL = 4, REST_INTERVAL = 8;
-    private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3;
+    private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3, BESIDE = 1.3;
 
-    private final FluidTank tank = new FluidTank(BUCKETS * FluidType.BUCKET_VOLUME, fluid -> fluid.is(ModFluids.DIESEL.source));
-    public final IFluidHandler diesel = TankAccess.fillOnly(this.tank);
-    private int driven;
+    private final DieselTank tank = new DieselTank(BUCKETS);
+    public final IFluidHandler diesel = this.tank.inlet;
     private float turned;
     /** On the client: radians, and degrees to the left. */
     private float wheels, oldWheels, steer, oldSteer;
@@ -153,9 +146,8 @@ public class RoadCar extends VehicleEntity {
     /** The server sees which keys the driver holds. */
     private void burn() {
         LivingEntity driver = getControllingPassenger();
-        if (driver != null && Math.abs(driver.zza) > 0.01F && !this.tank.isEmpty() && ++this.driven >= DIESEL_TICKS) {
-            this.driven = 0;
-            this.tank.drain(1, IFluidHandler.FluidAction.EXECUTE);
+        if (driver != null && Math.abs(driver.zza) > 0.01F) {
+            this.tank.burn();
         }
         this.entityData.set(FUELLED, !this.tank.isEmpty());
     }
@@ -228,7 +220,7 @@ public class RoadCar extends VehicleEntity {
     }
 
     Component status() {
-        return Component.translatable("message.rttc.road_car." + (this.tank.isEmpty() ? "empty" : "fuel"), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
+        return Component.translatable("message.rttc.road_car." + (this.tank.isEmpty() ? "empty" : "fuel"), this.tank.buckets(), BUCKETS);
     }
 
     @Nullable
@@ -256,16 +248,19 @@ public class RoadCar extends VehicleEntity {
         passenger.setYHeadRot(passenger.getYHeadRot() + this.turned);
     }
 
-    /** Beside it if there is room, else on top. */
+    /** On their own side if there is room, else on the other, else on top. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        Vec3 beside = position().add(new Vec3(getPassengers().indexOf(passenger) == 1 || passenger.getVehicle() != this && passenger.getX() < getX() ? -1.3 : 1.3, 0, 0).yRot(-getYRot() * Mth.DEG_TO_RAD));
-        for (int up = 1; up >= -1; up--) {
-            BlockPos pos = BlockPos.containing(beside.x, getY() + up, beside.z);
-            double floor = level().getBlockFloorHeight(pos);
-            Vec3 place = new Vec3(beside.x, pos.getY() + floor, beside.z);
-            if (DismountHelper.isBlockFloorValid(floor) && DismountHelper.canDismountTo(level(), place, passenger, Pose.STANDING)) {
-                return place;
+        double left = passenger.position().subtract(position()).yRot(getYRot() * Mth.DEG_TO_RAD).x < 0 ? -BESIDE : BESIDE;
+        for (int side = 1; side >= -1; side -= 2) {
+            Vec3 beside = position().add(new Vec3(side * left, 0, 0).yRot(-getYRot() * Mth.DEG_TO_RAD));
+            for (int up = 1; up >= -1; up--) {
+                BlockPos pos = BlockPos.containing(beside.x, getY() + up, beside.z);
+                double floor = level().getBlockFloorHeight(pos);
+                Vec3 place = new Vec3(beside.x, pos.getY() + floor, beside.z);
+                if (DismountHelper.isBlockFloorValid(floor) && DismountHelper.canDismountTo(level(), place, passenger, Pose.STANDING)) {
+                    return place;
+                }
             }
         }
         return super.getDismountLocationForPassenger(passenger);
@@ -354,7 +349,7 @@ public class RoadCar extends VehicleEntity {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("colour", this.entityData.get(COLOUR));
-        tag.put("diesel", this.tank.writeToNBT(registryAccess(), new CompoundTag()));
+        this.tank.save(tag, registryAccess());
     }
 
     @Override
@@ -362,6 +357,6 @@ public class RoadCar extends VehicleEntity {
         if (tag.contains("colour")) {
             this.entityData.set(COLOUR, DyeColor.byId(tag.getInt("colour")).getId());
         }
-        this.tank.readFromNBT(registryAccess(), tag.getCompound("diesel"));
+        this.tank.load(tag, registryAccess());
     }
 }

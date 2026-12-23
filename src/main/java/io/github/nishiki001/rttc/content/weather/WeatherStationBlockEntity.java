@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.weather;
 
+import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -43,8 +44,13 @@ public class WeatherStationBlockEntity extends BlockEntity implements Described,
         }
     }
 
+    /** The levels of a world share one weather, but it only comes down in some. */
+    private boolean hasWeather() {
+        return this.level.dimensionType().hasSkyLight() && !this.level.dimensionType().hasCeiling() && !Moon.isMoon(this.level);
+    }
+
     private Weather weather() {
-        if (!this.level.dimensionType().hasSkyLight() || this.level.dimensionType().hasCeiling() || !this.level.getLevelData().isRaining()) {
+        if (!hasWeather() || !this.level.getLevelData().isRaining()) {
             return Weather.CLEAR;
         }
         return this.level.getLevelData().isThundering() ? Weather.THUNDER : Weather.RAIN;
@@ -52,10 +58,10 @@ public class WeatherStationBlockEntity extends BlockEntity implements Described,
 
     /** Minutes until it changes, or -1 if it never does. For clear weather it may take longer. */
     private int minutes(Weather weather) {
-        if (!(this.level.getLevelData() instanceof ServerLevelData data) || !this.level.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE)) {
+        if (!hasWeather() || !(this.level.getLevelData() instanceof ServerLevelData data) || !this.level.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE)) {
             return -1;
         }
-        int ticks = weather == Weather.THUNDER ? Math.min(data.getRainTime(), data.getThunderTime()) : weather == Weather.CLEAR && data.getClearWeatherTime() > 0 ? data.getClearWeatherTime() : data.getRainTime();
+        int ticks = weather != Weather.CLEAR ? Math.min(data.getRainTime(), data.getThunderTime()) : data.getClearWeatherTime() > 0 ? data.getClearWeatherTime() : data.getRainTime();
         return Mth.positiveCeilDiv(ticks, MINUTE);
     }
 

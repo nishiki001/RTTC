@@ -62,6 +62,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 ## On the Moon
 
 - **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule and around a running life support, and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
 - No monsters.

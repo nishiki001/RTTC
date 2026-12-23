@@ -1,10 +1,8 @@
 package io.github.nishiki001.rttc.content.rail;
 
-import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
-import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
-import java.util.Locale;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -17,25 +15,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 /** Needs only diesel, and is faster. */
 public class DieselLocomotive extends Locomotive {
     public static final int BUCKETS = 16;
-    /** Ticks of driving for 1 mB: a bucket for 200 seconds, which is 2400 blocks. */
-    private static final int DIESEL_TICKS = 4;
     private static final double FASTER = 1.5;
     /** Less than a block in a tick, or it would jump over stations and signals. */
     private static final double MOST = 0.95;
     private static final int KNOCK_INTERVAL = 4;
 
-    private final FluidTank tank = new FluidTank(BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.DIESEL.source));
-    /** For pumps and pipes. */
-    public final IFluidHandler diesel = TankAccess.fillOnly(this.tank);
-    private int driven;
+    private final DieselTank tank = new DieselTank(BUCKETS);
+    public final IFluidHandler diesel = this.tank.inlet;
 
     public DieselLocomotive(EntityType<?> type, Level level) {
         super(type, level);
@@ -53,10 +45,7 @@ public class DieselLocomotive extends Locomotive {
 
     @Override
     protected void useFuel() {
-        if (++this.driven >= DIESEL_TICKS) {
-            this.driven = 0;
-            this.tank.drain(1, IFluidHandler.FluidAction.EXECUTE);
-        }
+        this.tank.burn();
     }
 
     @Override
@@ -83,7 +72,7 @@ public class DieselLocomotive extends Locomotive {
     @Override
     Component status() {
         return Component.translatable("message.rttc.diesel_locomotive." + (this.tank.isEmpty() ? "no_fuel" : isRunning() ? "on" : "off"),
-                String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
+                this.tank.buckets(), BUCKETS);
     }
 
     @Override
@@ -94,12 +83,12 @@ public class DieselLocomotive extends Locomotive {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.put("diesel", this.tank.writeToNBT(registryAccess(), new CompoundTag()));
+        this.tank.save(tag, registryAccess());
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.tank.readFromNBT(registryAccess(), tag.getCompound("diesel"));
+        this.tank.load(tag, registryAccess());
     }
 }
