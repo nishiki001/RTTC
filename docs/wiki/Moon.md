@@ -71,7 +71,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
-- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so put a life support or an oxygen vent into your greenhouse. A life support only runs while somebody is within 12 blocks, and so do your crops.
+- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so build a [greenhouse](Farming.md#greenhouse), or put a life support or an oxygen vent next to them. A life support only runs while somebody is within 12 blocks, and so do your crops.
 - No monsters.
 
 | Block | Where | Gives |

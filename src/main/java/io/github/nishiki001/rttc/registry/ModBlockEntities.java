@@ -13,12 +13,15 @@ import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
+import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 import net.minecraft.server.level.ServerLevel;
 import io.github.nishiki001.rttc.content.ender.EnderChannels;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
@@ -252,6 +255,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
             () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GreenhouseBlockEntity>> GREENHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("greenhouse_control",
+            () -> BlockEntityType.Builder.of(GreenhouseBlockEntity::new, ModBlocks.GREENHOUSE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenVentBlockEntity>> OXYGEN_VENT = ModRegistries.BLOCK_ENTITY_TYPES.register("oxygen_vent",
             () -> BlockEntityType.Builder.of(OxygenVentBlockEntity::new, ModBlocks.OXYGEN_VENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GraveBlockEntity>> GRAVE = ModRegistries.BLOCK_ENTITY_TYPES.register("grave",
@@ -299,7 +305,7 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemPipeBlockEntity>> ITEM_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("item_pipe",
                     () -> BlockEntityType.Builder.of(ItemPipeBlockEntity::new,
-                            ModBlocks.ITEM_PIPES.values().stream().map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock || p instanceof ExtractorPipeBlock)).toArray(Block[]::new)).build(null));
+                            Stream.concat(ModBlocks.ITEM_PIPES.values().stream(), Stream.of(ModBlocks.GLASS_ITEM_PIPE)).map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock || p instanceof ExtractorPipeBlock)).toArray(Block[]::new)).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingPipeBlockEntity>> SORTING_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("sorting_pipe",
@@ -310,7 +316,7 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(ExtractorPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get()).build(null));
+            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorPipeBlockEntity>> FLUID_EXTRACTOR_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_fluid_pipe",
@@ -496,9 +502,10 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, OXYGEN_VENT.get(), (vent, side) -> vent.port);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, OXYGEN_VENT.get(),
-                (vent, side) -> side == vent.getBlockState().getValue(OxygenVentBlock.FACING) ? null : vent.inlet);
+        for (Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>> type : List.<Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>>>of(OXYGEN_VENT, GREENHOUSE)) {
+            event.registerBlockEntity(ElectricPort.CAPABILITY, type.get(), (vent, side) -> vent.port);
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (vent, side) -> side == vent.getBlockState().getValue(OxygenVentBlock.FACING) ? null : vent.inlet);
+        }
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOON_FIELD.get(), (field, side) -> field.port);
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? new InvWrapper(EnderChannels.of(server).items(state.getValue(EnderBlock.COLOUR))) : null, ModBlocks.ENDER_CRATE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
@@ -546,7 +553,7 @@ public final class ModBlockEntities {
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
-                ModBlocks.FLUID_PIPE.get());
+                ModBlocks.FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
         for (var gatherer : List.of(DRILL, SHEARER)) { // they hold nothing for others, but pipes connect to their opening

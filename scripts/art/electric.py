@@ -1345,3 +1345,32 @@ save(alloy, "superconducting_cable")
 save(glass, "superconducting_cable_glass")
 COLOURS |= {"x": (52, 70, 84), "o": (196, 226, 236), "C": (150, 196, 214), "c": SUPERCONDUCTOR[3]}
 save(draw(ROLL), "superconducting_cable", "item")
+
+
+def greenhouse(lit):
+    """A leaf behind glass in a light frame; the glass is bright while it looks after a greenhouse."""
+    leaf = ["..........", "......ggg.", "....ggGGg.", "...gGGgGg.", "..gGGgGGg.", "..gGgGGg..", "..ggGGg...", "..kggg....", ".k........", ".........."]
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if x in (2, 13) or y in (2, 13):
+            return shade(STEEL, 0.95 if x + y < 15 else 0.65)
+        c = leaf[y - 3][x - 3]
+        if c == ".":
+            return ((150, 206, 150) if (x + y) % 5 == 0 else (112, 176, 116)) if lit else (24, 34, 26)
+        return {"g": (40, 110, 26), "G": (92, 168, 48), "k": (84, 62, 34)}[c] if lit else {"g": (30, 62, 24), "G": (52, 88, 36), "k": (50, 40, 26)}[c]
+    return pixel
+
+
+front("greenhouse_control_front", greenhouse(False))
+front("greenhouse_control_front_on", greenhouse(True))
+
+# greenhouse glass: a white frame with a thin bar across, and hardly any glint
+im = Image.new("RGBA", (16, 16))
+for i in range(16):
+    for at, level in ((0, 1.0), (15, 0.72)):
+        im.putpixel((i, at), (*[int(v * level) for v in (236, 238, 232)], 255))
+        im.putpixel((at, i), (*[int(v * level) for v in (236, 238, 232)], 255))
+for x, y in ((3, 5), (4, 4), (5, 3), (10, 12), (11, 11), (12, 10), (4, 5), (5, 4)):
+    im.putpixel((x, y), (226, 244, 238, 90))
+save(im, "greenhouse_glass")

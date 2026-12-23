@@ -243,6 +243,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ACIDITY_SENSOR.get());
         dropSelf(ModBlocks.CULTIVATOR_MOTOR.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
+        dropSelf(ModBlocks.GREENHOUSE.get());
+        dropWhenSilkTouch(ModBlocks.GREENHOUSE_GLASS.get());
+        dropSelf(ModBlocks.GLASS_FLUID_PIPE.get());
+        dropSelf(ModBlocks.GLASS_ITEM_PIPE.get());
+        dropSelf(ModBlocks.GLASS_CABLE.get());
         dropSelf(ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));

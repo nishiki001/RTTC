@@ -1,0 +1,23 @@
+{
+  "values": [
+    "#minecraft:crops",
+    "#minecraft:saplings",
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:bamboo",
+    "minecraft:bamboo_sapling",
+    "minecraft:nether_wart",
+    "minecraft:cocoa",
+    "minecraft:sweet_berry_bush",
+    "minecraft:cave_vines",
+    "minecraft:kelp",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "rttc:tea_bush",
+    "rttc:rice",
+    "rttc:apple_leaves",
+    "rttc:lemon_leaves",
+    "rttc:mango_leaves",
+    "rttc:walnut_leaves"
+  ]
+}

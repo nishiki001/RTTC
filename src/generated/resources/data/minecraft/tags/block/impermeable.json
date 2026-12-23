@@ -1,6 +1,7 @@
 {
   "values": [
     "rttc:reinforced_glass",
-    "rttc:hardened_glass"
+    "rttc:hardened_glass",
+    "rttc:greenhouse_glass"
   ]
 }

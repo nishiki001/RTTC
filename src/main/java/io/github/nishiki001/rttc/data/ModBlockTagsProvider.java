@@ -156,6 +156,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);
+        tag(ModTags.GREENHOUSE_GLASS).addTag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.HARDENED_GLASS.get(), ModBlocks.FACTORY_WINDOW.get(), ModBlocks.REINFORCED_GLASS.get(), ModBlocks.GREENHOUSE_GLASS.get(),
+                ModBlocks.GLASS_FLUID_PIPE.get(), ModBlocks.GLASS_ITEM_PIPE.get(), ModBlocks.GLASS_CABLE.get());
+        tag(BlockTags.IMPERMEABLE).add(ModBlocks.GREENHOUSE_GLASS.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GREENHOUSE.get());
+        tag(ModTags.GREENHOUSE_PLANTS).addTag(BlockTags.CROPS).addTag(BlockTags.SAPLINGS).add(Blocks.SUGAR_CANE, Blocks.CACTUS, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING, Blocks.NETHER_WART, Blocks.COCOA,
+                Blocks.SWEET_BERRY_BUSH, Blocks.CAVE_VINES, Blocks.KELP, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM, ModBlocks.TEA_BUSH.get(), ModBlocks.RICE.get());
+        ModBlocks.FRUIT_LEAVES.values().forEach(leaves -> tag(ModTags.GREENHOUSE_PLANTS).add(leaves.get()));
         tag(ModTags.AIRTIGHT).add(ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get(),
                 ModBlocks.COPPER_CABLE.get(), ModBlocks.INSULATED_COPPER_CABLE.get(), ModBlocks.SUPERCONDUCTING_CABLE.get(), ModBlocks.SWITCH.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(ModTags.AIRTIGHT).add(pipe.get()));

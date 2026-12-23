@@ -22,6 +22,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
+import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -30,6 +31,7 @@ import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
@@ -332,6 +334,7 @@ public final class ModBlocks {
     public static final DeferredBlock<FinishLineBlock> FINISH_LINE = ModRegistries.BLOCKS.register("finish_line", () -> new FinishLineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AuraBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AuraBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
+    public static final DeferredBlock<GreenhouseBlock> GREENHOUSE = ModRegistries.BLOCKS.register("greenhouse_control", () -> new GreenhouseBlock(electricMachine()));
     public static final DeferredBlock<OxygenVentBlock> OXYGEN_VENT = ModRegistries.BLOCKS.register("oxygen_vent", () -> new OxygenVentBlock(electricMachine()));
     public static final DeferredBlock<AuraBlock> MOON_FIELD = ModRegistries.BLOCKS.register("moon_field", () -> new AuraBlock(MoonFieldBlockEntity::new, () -> ParticleTypes.END_ROD, electricMachine()));
     public static final DeferredBlock<Block> MOON_LAMP = ModRegistries.BLOCKS.registerSimpleBlock("moon_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> 15));
@@ -544,6 +547,12 @@ public final class ModBlocks {
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 3)));
     public static final DeferredBlock<HardenedGlassBlock> HARDENED_GLASS = ModRegistries.BLOCKS.register("hardened_glass",
             () -> new HardenedGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 6)));
+    public static final DeferredBlock<TransparentBlock> GREENHOUSE_GLASS = ModRegistries.BLOCKS.register("greenhouse_glass",
+            () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 3)));
+    /** To go through a wall of glass. */
+    public static final DeferredBlock<FluidPipeBlock> GLASS_FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe_in_glass", () -> PipeShapeBlock.inGlass(new FluidPipeBlock(pipe())));
+    public static final DeferredBlock<ItemPipeBlock> GLASS_ITEM_PIPE = ModRegistries.BLOCKS.register("item_pipe_in_glass", () -> PipeShapeBlock.inGlass(new ItemPipeBlock(PipeMaterial.BRONZE, pipe())));
+    public static final DeferredBlock<CableBlock> GLASS_CABLE = ModRegistries.BLOCKS.register("cable_in_glass", () -> PipeShapeBlock.inGlass(new CableBlock(true, cable().strength(0.5F).sound(SoundType.GLASS))));
     public static final DeferredBlock<Block> HAZARD_BLOCK = ModRegistries.BLOCKS.register("hazard_block", () -> new Block(sheetMetal().mapColor(MapColor.COLOR_YELLOW)));
     /** A block, its stairs and its slab. */
     public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();

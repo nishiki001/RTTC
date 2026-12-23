@@ -316,6 +316,17 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A chime and the name of the station for everybody on board.
 - [x] Decided: running locomotives keep their chunks loaded and really drive, and signal rails keep trains apart. Was: what a train does in unloaded chunks (keep them loaded, or move it on paper like the Moon rocket), and how two trains on one track don't crash.
 
+**R12, the long list** (Anton, 2026-12-25: free hand, keep going, keep a log in `docs/LOG.md` to review afterwards)
+- [x] A. **Greenhouse**: a multiblock of its own, glass around a field. Faster growth on Earth; on the Moon and Mars normal growth, and only with oxygen. Pipes and cables go in through its walls (sprinklers inside).
+- [ ] B. **Fusion reactor** (R9c), with deuterium out of water from the electrolyzer.
+- [ ] A2. **Biofuel** (Anton, 2026-12-25): crops into ethanol, seeds into plant oil, both into biodiesel, which runs engines and cars. Renewable power together with the Cultivator, sprinklers and the greenhouse.
+- [ ] C. **Loading station** for trains, and a guide how to ship oil home over a long way.
+- [ ] D. **Woodworking bench**: patterns to choose from that mix two kinds of planks.
+- [ ] E. More **furniture**.
+- [ ] F. Maybe: a **storage terminal** that shows and crafts from the chests and crates it is connected to. Not a copy of AE2 or Refined Storage, which people play along with this.
+- [ ] F2. **Multiblock apiary** (Anton): climate control, many frames, and new breeds that give resources.
+- [ ] G. More for the bees, late automatic mining, and whatever gaps the progression has.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

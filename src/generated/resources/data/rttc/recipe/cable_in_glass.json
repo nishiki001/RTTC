@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:greenhouse_glass"
+    },
+    {
+      "item": "rttc:insulated_copper_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:cable_in_glass"
+  }
+}

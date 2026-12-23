@@ -209,6 +209,7 @@
     "rttc:banded_mars_stone",
     "rttc:niobium_block",
     "rttc:mars_stone",
-    "rttc:mars_bricks"
+    "rttc:mars_bricks",
+    "rttc:greenhouse_control"
   ]
 }

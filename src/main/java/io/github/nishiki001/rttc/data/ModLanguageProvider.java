@@ -596,6 +596,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon_field.running", "Light as on the moon for %s blocks around while somebody is near. Power for %s seconds");
         add("block.rttc.life_support", "Life Support");
         add("block.rttc.oxygen_vent", "Oxygen Vent");
+        add("block.rttc.greenhouse_control", "Greenhouse Control");
+        add("block.rttc.greenhouse_glass", "Greenhouse Glass");
+        add("block.rttc.fluid_pipe_in_glass", "Fluid Pipe in Glass");
+        add("block.rttc.item_pipe_in_glass", "Bronze Pipe in Glass");
+        add("block.rttc.cable_in_glass", "Cable in Glass");
+        add("jei.rttc.greenhouse_control", "Put it into the wall of a closed room with a roof of glass, its leaf inside. With 500 W at 100 V everything in there grows three times as fast. On the Moon and on Mars it needs oxygen instead, fills the room with air, and plants grow as at home.");
+        add("message.rttc.greenhouse.roof", "Only %s%% of the roof is glass, it needs %s%%");
+        add("message.rttc.greenhouse.faster", "%s plants, growing %s times as fast");
+        add("message.rttc.greenhouse.air", "%s plants, with air to breathe");
         add("message.rttc.oxygen_vent.stopped", "Stopped by redstone");
         add("message.rttc.oxygen_vent.no_power", "Needs %s W with 100 V");
         add("message.rttc.oxygen_vent.no_oxygen", "Needs oxygen");

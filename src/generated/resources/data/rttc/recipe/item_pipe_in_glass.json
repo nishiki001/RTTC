@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:greenhouse_glass"
+    },
+    {
+      "item": "rttc:item_pipe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:item_pipe_in_glass"
+  }
+}

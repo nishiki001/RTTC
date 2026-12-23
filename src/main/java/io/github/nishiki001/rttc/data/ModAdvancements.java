@@ -186,6 +186,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("parcel_office", "bronze", ModItems.PARCEL_OFFICE, placed(ModBlocks.PARCEL_OFFICE.get()), "Signed, Sealed, Delivered", "Open a parcel office"),
                 task("mission_control", "radar", ModItems.MISSION_CONTROL, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get()), "We Have a Problem", "Build a whole launch pad"),
                 task("life_support", "mission_control", ModItems.LIFE_SUPPORT, has(ModItems.LIFE_SUPPORT), "Houseplants", "Build a life support, for where there is no air"),
+                task("greenhouse", "cultivator", ModBlocks.GREENHOUSE, placed(ModBlocks.GREENHOUSE.get()), "People in Glass Houses", "Put a greenhouse control into a wall of glass"),
                 task("oxygen_vent", "life_support", ModItems.OXYGEN_VENT, placed(ModBlocks.OXYGEN_VENT.get()), "Room to Breathe", "Put up an oxygen vent"),
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MOON.level)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),

@@ -77,5 +77,10 @@ public final class ModTags {
     public static final TagKey<Item> CHEESE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"));
     public static final TagKey<Item> COKE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "coal_coke"));
 
+    /** Enough of it in the roof makes a room a greenhouse. */
+    public static final TagKey<Block> GREENHOUSE_GLASS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_glass"));
+    /** What a greenhouse makes grow faster, as far as it grows by random ticks. */
+    public static final TagKey<Block> GREENHOUSE_PLANTS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_plants"));
+
     private ModTags() {}
 }

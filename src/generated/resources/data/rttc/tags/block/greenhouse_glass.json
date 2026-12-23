@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:glass_blocks",
+    "rttc:hardened_glass",
+    "rttc:factory_window",
+    "rttc:reinforced_glass",
+    "rttc:greenhouse_glass",
+    "rttc:fluid_pipe_in_glass",
+    "rttc:item_pipe_in_glass",
+    "rttc:cable_in_glass"
+  ]
+}

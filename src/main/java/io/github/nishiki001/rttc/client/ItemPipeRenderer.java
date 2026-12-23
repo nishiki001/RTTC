@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeItem;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.stream.Stream;
@@ -30,7 +31,7 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
     /** In the look of the arm at that side: some pipes have different ones. */
     private static ModelResourceLocation sleeve(BlockState pipe, Direction side) {
         Block block = pipe.getBlock();
-        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        String name = BuiltInRegistries.BLOCK.getKey(block == ModBlocks.GLASS_ITEM_PIPE.get() ? ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get() : block).getPath();
         String arm = block instanceof SortingPipeBlock ? "_" + side.getSerializedName() : block instanceof OneWayPipeBlock && pipe.getValue(OneWayPipeBlock.OUT) == side ? "_out" : "";
         return ModelResourceLocation.standalone(RTTC.id("block/" + name + arm + "_sleeve"));
     }

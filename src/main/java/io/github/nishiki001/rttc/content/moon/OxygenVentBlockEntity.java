@@ -20,6 +20,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -35,7 +36,7 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
     public static final int GRACE = 10;
     /** Blocks per mB of oxygen a second, rounded up. */
     public static final int BLOCKS_PER_MB = 100;
-    private static final int INTERVAL = 20, STORE = 60;
+    private static final int INTERVAL = 20, STORE = 60, SCAN = 2;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     final SavedTank tank = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.OXYGEN));
@@ -45,12 +46,45 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
     private LongSet room;
     @Nullable
     private BlockPos leak;
+    /** With a room that is closed. */
+    @Nullable
+    private Component problem;
     private boolean leaking, blocked;
     private int grace, seconds;
 
+    private final int watts;
+
     public OxygenVentBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.OXYGEN_VENT.get(), pos, state, new EnergyStore(WATTS * STORE, WATTS / 10.0));
+        this(ModBlockEntities.OXYGEN_VENT.get(), WATTS, pos, state);
     }
+
+    protected OxygenVentBlockEntity(BlockEntityType<?> type, int watts, BlockPos pos, BlockState state) {
+        super(type, pos, state, new EnergyStore(watts * STORE, watts / 10.0));
+        this.watts = watts;
+    }
+
+    /** Of the largest room, in blocks. */
+    protected int most() {
+        return MAX_BLOCKS;
+    }
+
+    /** How often it looks at the room, in seconds. */
+    protected int scanEvery() {
+        return SCAN;
+    }
+
+    protected boolean needsOxygen() {
+        return true;
+    }
+
+    /** What is wrong with a closed room, or null. */
+    @Nullable
+    protected Component inspect(ServerLevel level, LongSet room) {
+        return null;
+    }
+
+    /** Once a second while it runs. */
+    protected void work(ServerLevel level, LongSet room) {}
 
     @Override
     public void setRemoved() {
@@ -70,13 +104,13 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
     }
 
     void second(ServerLevel level, boolean needed) {
-        if (!needed || level.hasNeighborSignal(this.worldPosition) || this.energy.energy() < WATTS || this.tank.isEmpty()) {
+        if (!needed || level.hasNeighborSignal(this.worldPosition) || this.energy.energy() < this.watts || needsOxygen() && this.tank.isEmpty()) {
             this.seconds = 0;
             AirSupplies.of(level).remove(this.worldPosition);
             setLit(level, false);
             return;
         }
-        if (this.seconds++ % 2 == 0) {
+        if (this.seconds++ % scanEvery() == 0) {
             scan(level);
         }
         if (this.leaking) {
@@ -87,12 +121,13 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
                 this.leaking = false;
             }
         }
-        int cost = this.room == null ? 0 : oxygenCost(this.room.size());
-        boolean works = this.room != null && this.energy.energy() >= WATTS && this.tank.getFluidAmount() >= cost;
+        int cost = this.room == null || !needsOxygen() ? 0 : oxygenCost(this.room.size());
+        boolean works = this.room != null && this.energy.energy() >= this.watts && this.tank.getFluidAmount() >= cost;
         if (works) {
-            this.energy.use(WATTS);
+            this.energy.use(this.watts);
             this.tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
             AirSupplies.of(level).supply(this.worldPosition, this.room, level.getGameTime());
+            work(level, this.room);
         } else {
             AirSupplies.of(level).remove(this.worldPosition);
         }
@@ -114,12 +149,13 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
             return;
         }
         this.blocked = false;
-        AirRoom.Result result = AirRoom.find(level, front, MAX_BLOCKS);
+        AirRoom.Result result = AirRoom.find(level, front, most());
         if (result.unknown()) {
             return;
         }
+        this.problem = result.closed() ? inspect(level, result.blocks()) : null;
         if (result.closed()) {
-            this.room = result.blocks();
+            this.room = this.problem == null ? result.blocks() : null;
             this.leaking = false;
             this.leak = null;
             this.grace = 0;
@@ -149,7 +185,11 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
     private Component leakText() {
         return this.leak != null
                 ? Component.translatable("message.rttc.oxygen_vent.sky", this.leak.getX(), this.leak.getY(), this.leak.getZ())
-                : Component.translatable("message.rttc.oxygen_vent.open", MAX_BLOCKS);
+                : Component.translatable("message.rttc.oxygen_vent.open", most());
+    }
+
+    protected Component running(int blocks) {
+        return Component.translatable("message.rttc.oxygen_vent.running", blocks);
     }
 
     @Override
@@ -157,11 +197,11 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
         if (this.level.hasNeighborSignal(this.worldPosition)) {
             return Component.translatable("message.rttc.oxygen_vent.stopped");
         }
-        if (this.energy.energy() < WATTS) {
-            return Component.translatable("message.rttc.oxygen_vent.no_power", WATTS);
+        if (this.energy.energy() < this.watts) {
+            return Component.translatable("message.rttc.oxygen_vent.no_power", this.watts);
         }
         int cost = this.room == null ? 1 : oxygenCost(this.room.size());
-        if (this.tank.getFluidAmount() < cost) {
+        if (needsOxygen() && this.tank.getFluidAmount() < cost) {
             return Component.translatable("message.rttc.oxygen_vent.no_oxygen");
         }
         if (this.blocked) {
@@ -169,9 +209,9 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
         }
         if (this.room != null) {
             return this.leaking ? Component.translatable("message.rttc.oxygen_vent.losing", leakText())
-                    : Component.translatable("message.rttc.oxygen_vent.running", this.room.size());
+                    : running(this.room.size());
         }
-        return leakText();
+        return this.problem != null ? this.problem : leakText();
     }
 
     @Override

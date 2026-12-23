@@ -262,6 +262,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FINISH_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FINISH_LINE);
     public static final DeferredItem<BlockItem> ROAD_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_LINE);
     public static final DeferredItem<BlockItem> LIFE_SUPPORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIFE_SUPPORT);
+    /** The control first, then the glass and what goes through it. */
+    public static final List<DeferredItem<BlockItem>> GREENHOUSE = Stream.of(ModBlocks.GREENHOUSE, ModBlocks.GREENHOUSE_GLASS, ModBlocks.GLASS_FLUID_PIPE, ModBlocks.GLASS_ITEM_PIPE, ModBlocks.GLASS_CABLE)
+            .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> OXYGEN_VENT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.OXYGEN_VENT);
     public static final DeferredItem<BlockItem> MOON_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE);
     public static final DeferredItem<BlockItem> MOON_CHEESE_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CHEESE_ORE);

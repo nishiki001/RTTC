@@ -1065,6 +1065,14 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GREENHOUSE).pattern("GGG").pattern("FMF").pattern("GCG").define('G', ModBlocks.GREENHOUSE_GLASS).define('F', ModItems.FERTILIZER)
+                .define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREENHOUSE_GLASS, 8).pattern("GGG").pattern("GIG").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('I', ModTags.IRON_PLATES).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
+        for (Map.Entry<ItemLike, ItemLike> pipe : Map.<ItemLike, ItemLike>of(ModBlocks.GLASS_FLUID_PIPE, ModItems.FLUID_PIPE, ModBlocks.GLASS_ITEM_PIPE, ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE), ModBlocks.GLASS_CABLE, ModItems.INSULATED_COPPER_CABLE).entrySet()) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, pipe.getKey()).requires(ModBlocks.GREENHOUSE_GLASS).requires(pipe.getValue())
+                    .unlockedBy("has_glass", has(ModBlocks.GREENHOUSE_GLASS)).save(output);
+        }
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.OXYGEN_VENT).pattern("SBS").pattern("TMT").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('B', Items.IRON_BARS)
                 .define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.RECALL_DEVICE).pattern("XEX").pattern("CLC").pattern("SBS").define('X', ModItems.MOON_CRYSTAL).define('E', Items.ENDER_EYE).define('C', ModItems.CIRCUIT)

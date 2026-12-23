@@ -51,6 +51,7 @@ import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
+import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
@@ -72,6 +73,7 @@ import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -225,7 +227,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -356,6 +358,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
         hardenedGlass();
+        greenhouse();
         ModelFile anchor = models().cubeAll("world_anchor", modLoc("block/world_anchor")), holding = models().cubeAll("world_anchor_on", modLoc("block/world_anchor_on"));
         getVariantBuilder(ModBlocks.WORLD_ANCHOR.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? holding : anchor).build());
         ResourceLocation wall = modLoc("block/reactor_casing");
@@ -804,6 +807,41 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 pipe.part().modelFile(block instanceof ItemPipeBlock ? itemPipeArm(arm) : pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
             }
         }
+    }
+
+    /** A pipe or cable of ours in a block of greenhouse glass. */
+    private void inGlass(Block block, ModelFile glass, String pipe, BlockModelBuilder item) {
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        boolean cable = block instanceof CableBlock;
+        MultiPartBlockStateBuilder parts = getMultipartBuilder(block).part().modelFile(glass).addModel().end();
+        ModelFile arm = new ModelFile.UncheckedModelFile(modLoc("block/" + pipe + "_arm"));
+        if (cable) {
+            arms(parts.part().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/" + pipe))).addModel().end(), arm);
+        } else {
+            for (Direction side : Direction.values()) {
+                int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+                BooleanProperty connected = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
+                parts.part().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/" + pipe + "_end"))).rotationX(x).rotationY(y).addModel().condition(connected, false).end()
+                        .part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
+            }
+        }
+        item.texture("glass", modLoc("block/greenhouse_glass"));
+        box(item, "#glass", 0, 0, 0, 16, 16, 16);
+        itemModels().withExistingParent(name, item.getLocation());
+    }
+
+    private void greenhouse() {
+        ModelFile glass = models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("cutout");
+        simpleBlock(ModBlocks.GREENHOUSE_GLASS.get(), glass);
+        for (var pipe : List.of(ModBlocks.GLASS_FLUID_PIPE, ModBlocks.GLASS_ITEM_PIPE)) {
+            String name = pipe == ModBlocks.GLASS_FLUID_PIPE ? "fluid_pipe" : "item_pipe";
+            BlockModelBuilder item = pipeModel(name + "_in_glass_item", modLoc("block/" + name));
+            pipeSides(item, 0, 16);
+            inGlass(pipe.get(), glass, name, item);
+        }
+        BlockModelBuilder cable = part("cable_in_glass_item", "insulated_copper_cable").renderType("cutout");
+        box(cable, "#metal", 5, 5, 0, 11, 11, 16);
+        inGlass(ModBlocks.GLASS_CABLE.get(), glass, "insulated_copper_cable", cable);
     }
 
     /** With other sides and another top while it is lit. */

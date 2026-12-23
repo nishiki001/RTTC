@@ -163,6 +163,32 @@ The sheep need grass to grow their wool again.
 - It puts out fires there, too.
 - It uses 10 mB of water a second, so a [pump](Steam.md) can feed many of them. A redstone signal turns it off.
 
+## Greenhouse
+
+![Greenhouse](images/greenhouse.png)
+
+A closed house of glass in which **everything grows three times as fast**. Build it in **any shape and size** you like, up to 8192 blocks of space inside, and put one **Greenhouse Control** into a wall, its leaf facing inside.
+
+| | | |
+|---|---|---|
+| Greenhouse Glass | Greenhouse Glass | Greenhouse Glass |
+| Fertilizer | Machine Casing | Fertilizer |
+| Greenhouse Glass | Circuit | Greenhouse Glass |
+
+| | | |
+|---|---|---|
+| Glass | Glass | Glass |
+| Glass | Iron Plate | Glass |
+| Glass | Glass | Glass |
+
+That makes 8 **Greenhouse Glass**. Any other glass block does as well.
+
+- **Three quarters of the roof** have to be glass. Walls and floor can be anything solid, and doors have to be shut. Glass panes, fences and slabs in a wall let the air out.
+- The control needs **500 W at 100 V**. Right-click it to see how many plants it looks after, or what is wrong: it tells you where the house is open.
+- Crops, saplings, fruit leaves, tea, berries, sugar cane, cactus, bamboo, nether wart, cocoa, kelp and mushrooms all grow faster. A [sprinkler](#sprinkler) and [bees](Bees.md) help on top of that.
+- **Pipes and cables through the glass:** craft a Fluid Pipe, a Bronze Pipe or an Insulated Copper Cable together with one Greenhouse Glass. The **Fluid Pipe in Glass**, **Bronze Pipe in Glass** and **Cable in Glass** connect on all sides and keep the house closed, so a sprinkler inside gets its water from outside.
+- **[On the Moon](Moon.md#on-the-moon) and on Mars** nothing grows without air. There the control also takes **oxygen**, from any side but its front, and fills the house with air like an [oxygen vent](Moon.md#oxygen-vent). You can breathe in it, and plants grow as fast as at home, but not faster.
+
 ## Cultivator
 
 ![The Cultivator with two quarters of crops, an orchard and a forest](images/cultivator.png)

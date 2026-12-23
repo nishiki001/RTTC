@@ -4,6 +4,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -11,6 +12,9 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
 /** A pipe's arms: to other pipes of its kind, and to everything that has the capability it carries things to. */
@@ -20,6 +24,19 @@ public abstract class PipeShapeBlock extends PipeBlock {
 
     @Nullable
     private final BlockCapability<?, Direction> capability;
+
+    /** Whether it lies in a block of glass, to go through a wall. */
+    private boolean inGlass;
+
+    public static <B extends PipeShapeBlock> B inGlass(B pipe) {
+        ((PipeShapeBlock) pipe).inGlass = true;
+        return pipe;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return this.inGlass ? Shapes.block() : super.getShape(state, level, pos, context);
+    }
 
     /** For those that carry something else, and say with {@link #reaches} what they connect to. */
     protected PipeShapeBlock(int radius, Properties properties) {
