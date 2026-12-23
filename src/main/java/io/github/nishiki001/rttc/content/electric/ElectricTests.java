@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.registry.ModRecipes;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.registry.ModAttachments;
@@ -83,7 +85,11 @@ public final class ElectricTests {
 
     /** With its shaft at the south, and a steam engine there that has steam. */
     private static DynamoBlockEntity dynamo(GameTestHelper h, BlockPos pos) {
-        h.setBlock(pos, ModBlocks.DYNAMO.get());
+        return dynamo(h, pos, ModBlocks.DYNAMO.get());
+    }
+
+    private static DynamoBlockEntity dynamo(GameTestHelper h, BlockPos pos, Block dynamo) {
+        h.setBlock(pos, dynamo);
         BlockPos engine = pos.south(), boiler = engine.south();
         h.setBlock(boiler, ModBlocks.BOILER.get());
         BlockEntity full = h.getBlockEntity(boiler);
@@ -122,6 +128,69 @@ public final class ElectricTests {
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void maceratorDoublesOre(GameTestHelper h) {
         makes(h, ModBlocks.MACERATOR.get(), Items.RAW_IRON, ModItems.CRUSHED_IRON.get(), 2);
+    }
+
+    /** Some ores have a little of a rarer metal in them, which gets a slot of its own; if that is taken, the machine waits. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void maceratorFindsRareMetals(GameTestHelper h) {
+        var recipes = h.getLevel().getRecipeManager();
+        for (Item raw : List.of(Items.RAW_IRON, Items.RAW_COPPER, ModItems.RAW_URANIUM.get(), Items.RAW_GOLD, ModItems.RAW_TIN.get())) {
+            var extras = recipes.getRecipeFor(ModRecipes.MACERATING.get(), new SingleRecipeInput(new ItemStack(raw)), h.getLevel()).orElseThrow().value().extras();
+            Item rare = raw == ModItems.RAW_URANIUM.get() ? ModItems.NEODYMIUM_DUST.get() : raw == Items.RAW_IRON || raw == Items.RAW_COPPER ? ModItems.COBALT_DUST.get() : null;
+            h.assertTrue(rare == null ? extras.isEmpty() : extras.size() == 1 && extras.getFirst().stack().is(rare) && extras.getFirst().chance() < 0.5F, "what is in " + raw);
+        }
+        BlockPos at = new BlockPos(3, 2, 3);
+        cables(h, ModBlocks.COPPER_CABLE.get(), new BlockPos(2, 2, 3), 1);
+        accumulator(h, new BlockPos(1, 2, 3), 100_000);
+        place(h, at, ModBlocks.MACERATOR.get());
+        MaceratorBlockEntity macerator = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ElectricMenu menu = (ElectricMenu) macerator.createMenu(1, player.getInventory(), player);
+        h.assertTrue(menu.hasExtra() && menu.slots.size() == 3 + 36 && !menu.getSlot(2).mayPlace(new ItemStack(ModItems.COBALT_DUST.get())), "should have a slot for it");
+        macerator.setItem(OUTPUT + 1, new ItemStack(ModItems.NEODYMIUM_DUST.get()));
+        macerator.setItem(INPUT, new ItemStack(Items.RAW_IRON));
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(macerator.port.received() == 0, "the slot is taken by something else");
+            menu.quickMoveStack(player, 2);
+            h.assertTrue(macerator.getItem(OUTPUT + 1).isEmpty() && player.getInventory().contains(new ItemStack(ModItems.NEODYMIUM_DUST.get())), "should be taken out");
+            h.succeedWhen(() -> h.assertTrue(macerator.getItem(OUTPUT).is(ModItems.CRUSHED_IRON.get()), "should go on"));
+        });
+    }
+
+    /** On one steam engine with 2000 Nm. */
+    private static void dynamoMakes(GameTestHelper h, Block block, DynamoMagnet magnet) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        DynamoBlockEntity dynamo = dynamo(h, at, block);
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(dynamo.demand() == magnet.power, "should want " + magnet.power + " Nm, wants " + dynamo.demand());
+            dynamo.store().set(0);
+            h.runAfterDelay(20, () -> {
+                near(h, dynamo.store().energy(), magnet.watts * 4, "the energy of a second");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void cobaltDynamoMakesMore(GameTestHelper h) {
+        dynamoMakes(h, ModBlocks.COBALT_DYNAMO.get(), DynamoMagnet.COBALT);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void neodymiumDynamoTakesAWholeEngine(GameTestHelper h) {
+        dynamoMakes(h, ModBlocks.NEODYMIUM_DYNAMO.get(), DynamoMagnet.NEODYMIUM);
+    }
+
+    /** Two of the best want more than one engine has. */
+    @GameTest(template = EMPTY)
+    public static void tooManyDynamosStall(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        DynamoBlockEntity dynamo = dynamo(h, at, ModBlocks.NEODYMIUM_DYNAMO.get());
+        h.setBlock(at.north(), ModBlocks.NEODYMIUM_DYNAMO.get());
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(KineticNetworks.at(h.getLevel(), h.absolutePos(at)).isStalled() && dynamo.store().energy() == 0, "should stall and make nothing");
+            h.succeed();
+        });
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 260)

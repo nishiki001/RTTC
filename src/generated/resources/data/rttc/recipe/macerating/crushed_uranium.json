@@ -1,5 +1,14 @@
 {
   "type": "rttc:macerating",
+  "extras": [
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "rttc:neodymium_dust"
+      }
+    }
+  ],
   "ingredient": {
     "tag": "c:raw_materials/uranium"
   },

@@ -126,6 +126,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.insulated_copper_cable", "Insulated Copper Cable");
         add("block.rttc.accumulator", "Accumulator");
         add("block.rttc.dynamo", "Dynamo");
+        add("block.rttc.cobalt_dynamo", "Cobalt Dynamo");
+        add("block.rttc.neodymium_dynamo", "Neodymium Dynamo");
+        add("item.rttc.cobalt_dust", "Cobalt Dust");
+        add("item.rttc.neodymium_dust", "Neodymium Dust");
+        add("item.rttc.cobalt_magnet", "Cobalt Magnet");
+        add("item.rttc.neodymium_magnet", "Neodymium Magnet");
+        add("jei.rttc.cobalt_dynamo", "A dynamo with stronger magnets. It needs 1000 Nm and makes 800 W for each rad/s: 3200 W on a steam engine, which can turn two of them. 100 V.");
+        add("jei.rttc.neodymium_dynamo", "The best dynamo. It needs 2000 Nm, a whole steam engine, and makes 1700 W for each rad/s: 6800 W. 100 V.");
+        add("jei.rttc.cobalt_dust", "A macerator finds it in 15 of 100 raw iron or copper ores.");
+        add("jei.rttc.neodymium_dust", "A macerator finds it in 25 of 100 raw uranium ores.");
         add("block.rttc.electric_lamp", "Electric Lamp");
         add("block.rttc.macerator", "Macerator");
         add("block.rttc.electric_furnace", "Electric Furnace");

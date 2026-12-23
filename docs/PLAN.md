@@ -264,7 +264,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R6, power** (talked over with Gemini on 2026-12-23), one commit for each step, with tests:
 - [x] A. **Diesel Engine** instead of the diesel generator: 16000 Nm at 4 rad/s, as strong as a beam engine, so it turns one alternator. 48 mB of diesel a second at full load, less with less to do. Built ones become engines (registry alias).
-- [ ] B. **Dynamos in three tiers by their magnets**: iron as now, cobalt, neodymium. Better ones get more out of the same shaft and take more torque. No new ore in the Overworld that explored worlds would lack: the metals come out of what we have.
+- [x] B. **Dynamos in three tiers by their magnets**: iron as now, cobalt, neodymium. Better ones get more out of the same shaft and take more torque. No new ore in the Overworld that explored worlds would lack: the metals come out of the macerator (cobalt from iron and copper ore, neodymium from uranium ore). Maybe later an electrolyzer as a second way to neodymium.
 - [ ] C. **Alternator coils** to choose: copper, gold, Moon crystal. Mixed ones count one by one, so they can be replaced one at a time.
 - [ ] D. **Turbine blades** to choose: more power from the same steam, but never more than beam engines could make of it. Turbines that stand keep what they make now.
 - [ ] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.

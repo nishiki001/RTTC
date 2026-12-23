@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:neodymium_dust"
+    },
+    {
+      "item": "rttc:neodymium_dust"
+    },
+    {
+      "item": "rttc:neodymium_dust"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:neodymium_magnet"
+  }
+}

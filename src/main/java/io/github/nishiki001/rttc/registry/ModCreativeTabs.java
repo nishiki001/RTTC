@@ -182,6 +182,7 @@ public final class ModCreativeTabs {
                         ModItems.DYNAMITES.forEach(out::accept);
                         ModItems.CHARGES.forEach(out::accept);
                         ModItems.ELECTRIC.forEach(out::accept);
+                        ModItems.MAGNETS.forEach(out::accept);
                         out.accept(ModItems.SCRAP.get());
                         out.accept(ModItems.SCRAP_BOX.get());
                         out.accept(ModItems.WRENCH.get());

@@ -602,6 +602,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" K ").pattern("SMS").pattern(" K ")
                 .define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        magnet(output, ModItems.COBALT_DUST, ModItems.COBALT_MAGNET);
+        magnet(output, ModItems.NEODYMIUM_DUST, ModItems.NEODYMIUM_MAGNET);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COBALT_DYNAMO)
+                .pattern(" M ").pattern("PDP").pattern(" M ").define('M', ModItems.COBALT_MAGNET).define('P', ModTags.STEEL_PLATES).define('D', ModBlocks.DYNAMO)
+                .unlockedBy("has_magnet", has(ModItems.COBALT_MAGNET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.NEODYMIUM_DYNAMO)
+                .pattern(" M ").pattern("PDP").pattern(" M ").define('M', ModItems.NEODYMIUM_MAGNET).define('P', ModItems.CIRCUIT).define('D', ModBlocks.COBALT_DYNAMO)
+                .unlockedBy("has_magnet", has(ModItems.NEODYMIUM_MAGNET)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ACCUMULATOR)
                 .pattern("CTC").pattern("RMR").pattern("CTC")
                 .define('C', Tags.Items.INGOTS_COPPER).define('T', ModTags.TIN_INGOTS).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('M', ModItems.MACHINE_CASING)
@@ -677,11 +685,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SCS").pattern("BSB").pattern("F F")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY).define('F', ModBlocks.FAN)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
-        macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
+        macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
+        macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         macerating(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
-        macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM);
+        macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM, new ProcessingRecipe.Extra(ModItems.NEODYMIUM_DUST.toStack(), NEODYMIUM_CHANCE));
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -690,9 +698,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ore", has(ModTags.BLOOMERY_ORES)).save(output, RTTC.id("electric_smelting/iron_ingot"));
     }
 
-    private static void macerating(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
-        new SingleItemRecipeBuilder(RecipeCategory.MISC, MaceratingRecipe::new, Ingredient.of(raw), crushed, 2)
-                .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("macerating/" + getItemName(crushed)));
+    private static final float COBALT_CHANCE = 0.15F, NEODYMIUM_CHANCE = 0.25F;
+
+    private static void macerating(RecipeOutput output, TagKey<Item> raw, ItemLike crushed, ProcessingRecipe.Extra... extras) {
+        output.accept(RTTC.id("macerating/" + getItemName(crushed)), new MaceratingRecipe(Ingredient.of(raw), new ItemStack(crushed, 2), List.of(extras)), null);
+    }
+
+    private static void magnet(RecipeOutput output, ItemLike dust, ItemLike magnet) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, magnet).requires(dust, 3).requires(Tags.Items.INGOTS_IRON).unlockedBy("has_dust", has(dust)).save(output);
     }
 
     private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {

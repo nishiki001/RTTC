@@ -462,6 +462,24 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Iron Shaft | Machine Casing | Iron Shaft |
 | | Copper Coil | |
 
+**Cobalt Magnet**: 3 Cobalt Dust and 1 Iron Ingot, in any order. **Neodymium Magnet**: 3 Neodymium Dust and 1 Iron Ingot. A [macerator](Electricity.md#better-dynamos) finds the dust in other ores.
+
+**Cobalt Dynamo**
+
+| | | |
+|---|---|---|
+| | Cobalt Magnet | |
+| Steel Plate | Dynamo | Steel Plate |
+| | Cobalt Magnet | |
+
+**Neodymium Dynamo**
+
+| | | |
+|---|---|---|
+| | Neodymium Magnet | |
+| Circuit | Cobalt Dynamo | Circuit |
+| | Neodymium Magnet | |
+
 **Accumulator**
 
 | | | |

@@ -15,15 +15,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class DynamoBlockEntity extends GeneratorBlockEntity {
-    /** In Nm, and what that makes in W for each rad/s: three quarters of what goes in. */
-    public static final int POWER = 400, WATTS = 300;
-
-    private final EnergyStore energy = store(WATTS);
-    private final StorePort port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.LOW, this.energy, true);
+    private final EnergyStore energy;
+    private final StorePort port;
     private final Outlets outlets = new Outlets(this);
 
     public DynamoBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.DYNAMO.get(), pos, state, POWER, WATTS);
+        super(ModBlockEntities.DYNAMO.get(), pos, state, magnet(state).power, magnet(state).watts);
+        this.energy = store(magnet(state).watts);
+        this.port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.LOW, this.energy, true);
+    }
+
+    private static DynamoMagnet magnet(BlockState state) {
+        return ((DynamoBlock) state.getBlock()).magnet;
     }
 
     @Nullable

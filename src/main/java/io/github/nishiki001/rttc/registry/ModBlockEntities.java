@@ -326,7 +326,7 @@ public final class ModBlockEntities {
     /** Lets pipes and other mods' machines reach our inventories, the way NeoForge does it for vanilla's. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DynamoBlockEntity>> DYNAMO = ModRegistries.BLOCK_ENTITY_TYPES.register("dynamo",
-            () -> BlockEntityType.Builder.of(DynamoBlockEntity::new, ModBlocks.DYNAMO.get()).build(null));
+            () -> BlockEntityType.Builder.of(DynamoBlockEntity::new, ModBlocks.DYNAMO.get(), ModBlocks.COBALT_DYNAMO.get(), ModBlocks.NEODYMIUM_DYNAMO.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AccumulatorBlockEntity>> ACCUMULATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("accumulator",
             () -> BlockEntityType.Builder.of(AccumulatorBlockEntity::new, ModBlocks.ACCUMULATOR.get()).build(null));

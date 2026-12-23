@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_ore": {
+    "has_dust": {
       "conditions": {
         "items": [
           {
-            "items": "#c:raw_materials/tin"
+            "items": "rttc:neodymium_dust"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:macerating/crushed_tin"
+        "recipe": "rttc:neodymium_magnet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_ore"
+      "has_dust"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:macerating/crushed_tin"
+      "rttc:neodymium_magnet"
     ]
   }
 }

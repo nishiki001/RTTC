@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
+import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -413,7 +414,9 @@ public final class ModBlocks {
     /** Three of them mark what a quarry digs, or where a filler works. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));
-    public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(electricMachine()));
+    public static final DeferredBlock<DynamoBlock> DYNAMO = ModRegistries.BLOCKS.register("dynamo", () -> new DynamoBlock(DynamoMagnet.IRON, electricMachine()));
+    public static final DeferredBlock<DynamoBlock> COBALT_DYNAMO = ModRegistries.BLOCKS.register("cobalt_dynamo", () -> new DynamoBlock(DynamoMagnet.COBALT, electricMachine()));
+    public static final DeferredBlock<DynamoBlock> NEODYMIUM_DYNAMO = ModRegistries.BLOCKS.register("neodymium_dynamo", () -> new DynamoBlock(DynamoMagnet.NEODYMIUM, electricMachine()));
     public static final DeferredBlock<AccumulatorBlock> ACCUMULATOR = ModRegistries.BLOCKS.register("accumulator", () -> new AccumulatorBlock(electricMachine()));
     public static final DeferredBlock<LampBlock> LAMP = ModRegistries.BLOCKS.register("electric_lamp",
             () -> new LampBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));

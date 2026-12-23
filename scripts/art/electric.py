@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import COPPER, GOLD, IRON, STEEL, TIN, URANIUM, shade, tinted
+from ramps import COBALT, COPPER, GOLD, IRON, NEODYMIUM, STEEL, TIN, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -160,6 +160,35 @@ save(draw("""
 ................""".replace("....kdk", "ddddkdk").replace("....ksk", "ddddksk"), CASING), "dynamo_front")
 coil = draw("\n".join(["................"] * 3 + ["." + "cCoCc"[i % 5] * 14 + "." for i in range(10)] + ["................"] * 3), CASING)
 save(coil, "dynamo_side")
+# better dynamos have a ring and two bands in the colour of their magnets
+MAGNET = """
+................
+.kkkk......kkkk.
+kwwIk......kIwwk
+kwIik......kiIwk
+kkkkk......kkkkk
+kMMmk......kmMMk
+kMMmk......kmMMk
+kMMmk......kmMMk
+kMMmmk....kmmMMk
+kLMMmmkkkkmmMMLk
+.kLMMmmmmmmMMLk.
+.kLLMMMMMMMMLLk.
+..kkLLMMMMLLkk..
+....kkLLLLkk....
+......kkkk......
+................"""
+for metal, ramp in (("cobalt", COBALT), ("neodymium", NEODYMIUM)):
+    COLOURS |= {"m": shade(ramp, 0.4), "M": shade(ramp, 0.65), "L": shade(ramp, 0.85)}
+    save(draw(MAGNET), f"{metal}_magnet", "item")
+    for part, rows in (("front", range(16)), ("side", (4, 5, 10, 11))):
+        im = Image.open(OUT / f"block/dynamo_{part}.png").convert("RGBA")
+        for y in rows:
+            for x in range(16):
+                r, g, b, _ = im.getpixel((x, y))
+                if r > b + 30:
+                    im.putpixel((x, y), (*shade(ramp, (r + g + b) / 600), 255))
+        save(im, f"{metal}_dynamo_{part}")
 
 winding = Image.new("RGBA", (16, 16))
 for y in range(16):
@@ -712,6 +741,7 @@ slot(111, 30, 26)
 d.rectangle((24, 19, 37, 68), fill=darker)  # the gauge
 d.rectangle((23, 18, 38, 69), outline=dark)
 gui.save(OUT / "gui/electric_machine.png", optimize=True)
+gui.crop((55, 34, 73, 52)).save(OUT / "gui/sprites/electric/slot.png", optimize=True)  # for what only some machines have
 
 d = ImageDraw.Draw(plain)
 slot(25, 34)

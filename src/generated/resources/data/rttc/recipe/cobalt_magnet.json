@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:cobalt_dust"
+    },
+    {
+      "item": "rttc:cobalt_dust"
+    },
+    {
+      "item": "rttc:cobalt_dust"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:cobalt_magnet"
+  }
+}

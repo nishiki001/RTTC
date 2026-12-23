@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "rttc:dynamo"
+    },
+    "M": {
+      "item": "rttc:cobalt_magnet"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " M ",
+    "PDP",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:cobalt_dynamo"
+  }
+}

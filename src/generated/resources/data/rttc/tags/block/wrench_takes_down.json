@@ -110,6 +110,8 @@
     "rttc:filler",
     "rttc:solar_panel",
     "rttc:dynamo",
+    "rttc:cobalt_dynamo",
+    "rttc:neodymium_dynamo",
     "rttc:accumulator",
     "rttc:electric_lamp",
     "rttc:macerator",

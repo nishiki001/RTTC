@@ -39,7 +39,7 @@ Some sources need no shaft at all: [solar panels](Electricity.md#solar-panel), t
 2. **Copper Cable**, from copper plates: 3 from each. Coils are made of cable and iron, circuits of cable, tin, redstone and a Treated Plank.
 3. A **dynamo**, in line with a shaft of your steam engine.
 4. An **Electric Furnace**. It smelts everything without fuel, also **iron ore**, so your bloomery can retire.
-5. A **Macerator**: 2 crushed ores from every raw ore.
+5. A **Macerator**: 2 crushed ores from every raw ore, and sometimes cobalt for [better dynamos](Electricity.md#better-dynamos).
 6. A **Plate Press**: 1 plate from 1 ingot. Never lose metal again.
 
 Those three together want 2.4 kW: two dynamos. Put the machines next to each other and one cable on top of them. **Each block of cable costs 1%**, so don't go far with 100 V.

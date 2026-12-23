@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/cobalt_dynamo_side",
+    "east": "rttc:block/cobalt_dynamo_side",
+    "north": "rttc:block/cobalt_dynamo_front",
+    "particle": "rttc:block/machine_casing",
+    "south": "rttc:block/cobalt_dynamo_front",
+    "up": "rttc:block/cobalt_dynamo_side",
+    "west": "rttc:block/cobalt_dynamo_side"
+  }
+}

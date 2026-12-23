@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class ElectricScreen extends MachineScreen<ElectricMenu> {
     private static final ResourceLocation TEXTURE = RTTC.id("textures/gui/electric_machine.png");
     private static final ResourceLocation GAUGE = RTTC.id("electric/gauge"), ARROW = RTTC.id("electric/arrow"), ARROW_FULL = RTTC.id("electric/arrow_full");
+    private static final ResourceLocation SLOT = RTTC.id("electric/slot");
     private static final int GAUGE_X = 25, GAUGE_Y = 20, GAUGE_W = 12, GAUGE_H = 48;
     private static final int ARROW_X = 80, ARROW_Y = 35, ARROW_W = 24, ARROW_H = 17;
 
@@ -33,6 +34,9 @@ public class ElectricScreen extends MachineScreen<ElectricMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         super.renderBg(g, partialTick, mouseX, mouseY);
         int x = this.leftPos, y = this.topPos;
+        if (this.menu.hasExtra()) {
+            g.blitSprite(SLOT, x + ElectricMenu.EXTRA_X - 1, y + ElectricMenu.EXTRA_Y - 1, 18, 18);
+        }
         gauge(g, GAUGE, GAUGE_X, GAUGE_Y, GAUGE_W, GAUGE_H, (float) this.menu.received() / Math.max(1, this.menu.power()));
         g.blitSprite(ARROW, x + ARROW_X, y + ARROW_Y, ARROW_W, ARROW_H);
         g.blitSprite(ARROW_FULL, ARROW_W, ARROW_H, 0, 0, x + ARROW_X, y + ARROW_Y, Mth.ceil(this.menu.progress() * ARROW_W), ARROW_H);

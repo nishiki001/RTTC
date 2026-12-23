@@ -54,7 +54,12 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
 
     /** ticks is how long one result takes with full power. */
     protected ElectricProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Voltage voltage, int watts, int ticks, SoundEvent sound) {
-        super(type, pos, state, watts / 20.0 * ticks, sound);
+        this(type, pos, state, voltage, watts, ticks, 1, sound);
+    }
+
+    /** outputs is how many different things a recipe can give: 1 or 2. */
+    protected ElectricProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Voltage voltage, int watts, int ticks, int outputs, SoundEvent sound) {
+        super(type, pos, state, watts / 20.0 * ticks, outputs, sound);
         this.watts = watts;
         this.energy = new EnergyStore(watts / 20.0 * 2, watts / 20.0);
         this.energy.setOpen(false);

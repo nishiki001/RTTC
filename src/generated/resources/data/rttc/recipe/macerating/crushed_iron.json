@@ -1,5 +1,14 @@
 {
   "type": "rttc:macerating",
+  "extras": [
+    {
+      "chance": 0.15,
+      "item": {
+        "count": 1,
+        "id": "rttc:cobalt_dust"
+      }
+    }
+  ],
   "ingredient": {
     "tag": "c:raw_materials/iron"
   },

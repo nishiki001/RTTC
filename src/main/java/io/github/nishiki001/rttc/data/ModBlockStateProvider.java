@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.door.KeypadBlock;
+import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
@@ -335,8 +336,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile[] charges = IntStream.rangeClosed(0, AccumulatorBlock.FULL).mapToObj(i -> electricMachine(i == 0 ? "accumulator" : "accumulator_" + i, "accumulator_front_" + i))
                 .toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.ACCUMULATOR.get(), state -> charges[state.getValue(AccumulatorBlock.CHARGE)]);
-        horizontalBlock(ModBlocks.DYNAMO.get(), models().cube("dynamo", modLoc("block/dynamo_side"), modLoc("block/dynamo_side"), modLoc("block/dynamo_front"), modLoc("block/dynamo_front"),
-                modLoc("block/dynamo_side"), modLoc("block/dynamo_side")).texture("particle", modLoc("block/machine_casing")));
+        for (DeferredBlock<DynamoBlock> dynamo : List.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO)) {
+            String name = dynamo.getId().getPath();
+            ResourceLocation side = modLoc("block/" + name + "_side"), front = modLoc("block/" + name + "_front");
+            horizontalBlock(dynamo.get(), models().cube(name, side, side, front, front, side, side).texture("particle", modLoc("block/machine_casing")));
+        }
         ModelFile dark = models().cubeAll("electric_lamp", modLoc("block/electric_lamp")), light = models().cubeAll("electric_lamp_on", modLoc("block/electric_lamp_on"));
         getVariantBuilder(ModBlocks.LAMP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LampBlock.LIT) ? light : dark).build());
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");

@@ -106,6 +106,8 @@
     "rttc:asphalt_slab",
     "rttc:accumulator",
     "rttc:dynamo",
+    "rttc:cobalt_dynamo",
+    "rttc:neodymium_dynamo",
     "rttc:electric_lamp",
     "rttc:filler",
     "rttc:builder",

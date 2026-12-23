@@ -1,11 +1,13 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
+import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
@@ -15,6 +17,7 @@ import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
 import io.github.nishiki001.rttc.content.storage.UpgradeRecipe;
+import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -66,7 +69,7 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<MaceratingRecipe>> MACERATING =
             ModRegistries.RECIPE_TYPES.register("macerating", () -> RecipeType.simple(RTTC.id("macerating")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MaceratingRecipe>> MACERATING_SERIALIZER =
-            ModRegistries.RECIPE_SERIALIZERS.register("macerating", () -> new Serializer<>(MaceratingRecipe::new));
+            ModRegistries.RECIPE_SERIALIZERS.register("macerating", () -> new ProcessingRecipe.ExtrasSerializer<>(MaceratingRecipe::new, MaceratorBlockEntity.OUTPUTS));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<PressingRecipe>> PRESSING =
             ModRegistries.RECIPE_TYPES.register("pressing", () -> RecipeType.simple(RTTC.id("pressing")));
@@ -86,7 +89,7 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<CentrifugingRecipe>> CENTRIFUGING =
             ModRegistries.RECIPE_TYPES.register("centrifuging", () -> RecipeType.simple(RTTC.id("centrifuging")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CentrifugingRecipe>> CENTRIFUGING_SERIALIZER =
-            ModRegistries.RECIPE_SERIALIZERS.register("centrifuging", CentrifugingRecipe.Serializer::new);
+            ModRegistries.RECIPE_SERIALIZERS.register("centrifuging", () -> new ProcessingRecipe.ExtrasSerializer<>(CentrifugingRecipe::new, CentrifugeBlockEntity.OUTPUTS));
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

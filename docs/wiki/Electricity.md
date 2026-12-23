@@ -16,6 +16,21 @@ Put it in line with a shaft: the shaft goes in at its front or back and out at t
 
 It needs **400 Nm** and makes 300 W for each rad/s. A steam engine has 2000 Nm, enough for **5 dynamos**. When nothing uses its electricity it turns freely, so the engine burns nothing for it.
 
+### Better dynamos
+
+![Dynamo, Cobalt Dynamo and Neodymium Dynamo](images/dynamos.png)
+
+Stronger magnets take more power from the shaft and waste less of it. All of them make 100 V, and you build each from the one before ([recipes](Recipes.md#electricity)).
+
+| | Needs | Makes for each rad/s | On a steam engine | Of the power it keeps |
+|---|---|---|---|---|
+| **Dynamo** | 400 Nm | 300 W | 5 of them: 6 kW | 75% |
+| **Cobalt Dynamo** | 1000 Nm | 800 W | 2 of them: 6.4 kW | 80% |
+| **Neodymium Dynamo** | 2000 Nm | 1700 W | 1 of them: 6.8 kW | 85% |
+
+- **If the shaft has less than a dynamo needs, everything on it stands still**, so check what your water wheels or windmill give before you put a better one there.
+- **Cobalt Dust** is in 15 of 100 raw iron or copper ores, **Neodymium Dust** in 25 of 100 raw [uranium](Nuclear.md) ores. Only a [Macerator](#machines) finds it, not a stamp mill. 3 dust and an Iron Ingot make a magnet, and a dynamo takes two.
+
 ## Cables
 
 One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to every electric block next to them.
@@ -88,7 +103,7 @@ them from every side.
 
 | Machine | Power | Time | What it does |
 |---|---|---|---|
-| **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**. Also does everything a [millstone](Water-Power.md) does |
+| **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**, and now and then some [cobalt or neodymium](#better-dynamos) in the slot at the right: empty that too, or it stops when something else belongs there. Also does everything a [millstone](Water-Power.md) does |
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
 | **Recycler** | 200 W | 3 s | **8 of anything → 1 scrap**, see [below](#recycler-and-scrap-boxes) |

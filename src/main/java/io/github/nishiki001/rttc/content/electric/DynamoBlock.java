@@ -12,8 +12,11 @@ import org.jetbrains.annotations.Nullable;
 
 /** Makes electricity from a shaft, which goes through it from front to back. Cables connect to the other sides. */
 public class DynamoBlock extends FacingMachineBlock {
-    public DynamoBlock(Properties properties) {
+    public final DynamoMagnet magnet;
+
+    public DynamoBlock(DynamoMagnet magnet, Properties properties) {
         super(properties);
+        this.magnet = magnet;
     }
 
     @Override
