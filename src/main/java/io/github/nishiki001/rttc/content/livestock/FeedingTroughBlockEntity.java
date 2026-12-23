@@ -1,9 +1,11 @@
 package io.github.nishiki001.rttc.content.livestock;
 
+import net.minecraft.world.entity.animal.horse.Mule;
+import java.util.Collections;
+import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,27 +28,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Every two seconds it calls two animals that would like to breed. When both are here, they eat. The rest is up to them, as if a player had fed them. */
 public class FeedingTroughBlockEntity extends BlockEntity implements Described {
     /** How far animals come from, and how many of a kind may be there before it stops. */
     public static final int RANGE = 8, MOST = 16;
-    private static final int INTERVAL = 40, PAIR = 2;
+    private static final int INTERVAL = 40, PAIR = 2, CALLED = 3;
     private static final double NEAR = 2.5, WALK = 1.1;
 
     /** Feed only goes in, except for whoever breaks it. */
-    public final ItemStackHandler feed = new ItemStackHandler(1) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(Tags.Items.ANIMAL_FOODS);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
+    public final InputSlot feed = new InputSlot(this, stack -> stack.is(Tags.Items.ANIMAL_FOODS)) {
         @Override
         protected void onContentsChanged(int slot) {
             changed();
@@ -71,44 +62,48 @@ public class FeedingTroughBlockEntity extends BlockEntity implements Described {
             return;
         }
         for (List<Animal> herd : herds(level, stack)) {
-            List<Animal> pair = herd.size() < MOST ? pair(herd) : List.of();
-            if (pair.isEmpty()) {
+            List<Animal> ready = herd.size() < MOST ? herd.stream().filter(animal -> animal.getAge() == 0 && animal.canFallInLove()).toList() : List.of();
+            if (ready.size() < PAIR) {
                 continue;
             }
-            if (pair.stream().allMatch(this::isHere)) {
+            List<Animal> pair = ready.stream().filter(this::isHere).limit(PAIR).toList();
+            if (pair.size() == PAIR) {
                 pair.forEach(animal -> animal.setInLove(null));
-                this.feed.setStackInSlot(0, stack.copyWithCount(stack.getCount() - PAIR));
+                this.feed.use(PAIR);
                 level.playSound(null, this.worldPosition, SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 0.6F, 0.8F);
                 return;
             }
             Vec3 here = Vec3.atBottomCenterOf(this.worldPosition);
-            pair.stream().filter(animal -> !isHere(animal)).forEach(animal -> animal.getNavigation().moveTo(here.x, here.y, here.z, WALK));
+            List<Animal> far = new ArrayList<>(ready);
+            far.removeIf(this::isHere);
+            Collections.shuffle(far); // others each time, because some may stand behind a fence
+            far.stream().limit(CALLED).forEach(animal -> animal.getNavigation().moveTo(here.x, here.y, here.z, WALK));
         }
     }
 
-    /** All animals around that eat this, by kind. Wild cats, wolves and horses don't breed. */
+    /** All animals around that eat this, by kind. */
     private List<List<Animal>> herds(ServerLevel level, ItemStack stack) {
         Map<EntityType<?>, List<Animal>> herds = new HashMap<>();
         for (Animal animal : level.getEntitiesOfClass(Animal.class, new AABB(this.worldPosition).inflate(RANGE, 2, RANGE), a -> a.isAlive() && a.isFood(stack))) {
-            if (!(animal instanceof TamableAnimal pet && !pet.isTame()) && !(animal instanceof AbstractHorse horse && !horse.isTamed())) {
+            if (canBreed(animal)) {
                 herds.computeIfAbsent(animal.getType(), type -> new ArrayList<>()).add(animal);
             }
         }
         return List.copyOf(herds.values());
     }
 
-    /** The two closest ones that are ready, or none. */
-    private List<Animal> pair(List<Animal> herd) {
-        List<Animal> pair = herd.stream().filter(animal -> animal.getAge() == 0 && animal.canFallInLove()).sorted(Comparator.comparingDouble(this::far)).limit(PAIR).toList();
-        return pair.size() < PAIR ? List.of() : pair;
-    }
-
-    private double far(Animal animal) {
-        return animal.distanceToSqr(Vec3.atBottomCenterOf(this.worldPosition));
+    /** Wild cats, wolves and horses don't, nor hurt horses and mules, and pets that sit should stay where they are. */
+    private static boolean canBreed(Animal animal) {
+        return switch (animal) {
+            case TamableAnimal pet -> pet.isTame() && !pet.isOrderedToSit();
+            case Mule mule -> false;
+            case AbstractHorse horse -> horse.isTamed() && horse.getHealth() >= horse.getMaxHealth() && !horse.isVehicle() && !horse.isPassenger();
+            default -> true;
+        };
     }
 
     private boolean isHere(Animal animal) {
-        return far(animal) <= NEAR * NEAR;
+        return animal.distanceToSqr(Vec3.atBottomCenterOf(this.worldPosition)) <= NEAR * NEAR;
     }
 
     @Override

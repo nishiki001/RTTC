@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.defence;
 
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.Direction;
 import java.util.stream.IntStream;
 import net.minecraft.nbt.CompoundTag;
@@ -148,5 +149,24 @@ public final class DefenceTests {
     private static boolean has(RadarBlockEntity radar, int x, int z, int kind) {
         byte[] dots = radar.dots();
         return IntStream.range(0, dots.length / RadarBlockEntity.NUMBERS).map(i -> i * RadarBlockEntity.NUMBERS).anyMatch(i -> dots[i] == x && dots[i + 1] == z && dots[i + 2] == kind);
+    }
+
+    /** The monster is gone while the radar wasn't loaded. */
+    @GameTest(template = EMPTY)
+    public static void radarSignalEndsAfterReload(GameTestHelper h) {
+        h.setBlock(PLACE, ModBlocks.RADAR.get());
+        RadarBlockEntity radar = h.getBlockEntity(PLACE);
+        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, PLACE.offset(1, 0, 1));
+        husk.setNoGravity(true);
+        radar.energy.set(RadarBlockEntity.WATTS);
+        h.setBlock(PLACE.west(), Blocks.REDSTONE_LAMP);
+        radar.look(h.getLevel());
+        h.assertBlockProperty(PLACE.west(), BlockStateProperties.LIT, true);
+        var saved = radar.saveWithoutMetadata(h.getLevel().registryAccess());
+        husk.discard();
+        radar.loadWithComponents(saved, h.getLevel().registryAccess());
+        radar.energy.set(0);
+        radar.look(h.getLevel());
+        h.succeedWhen(() -> h.assertBlockProperty(PLACE.west(), BlockStateProperties.LIT, false));
     }
 }

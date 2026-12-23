@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.monster;
 
+import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -21,10 +22,8 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Works once a second. Unlike a spawner it doesn't need a player or the dark, only much power. */
 public class MonsterMachineBlockEntity extends ElectricBlockEntity implements Described {
@@ -39,22 +38,7 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     /** Pipes and hoppers only put something in. */
-    public final ItemStackHandler bait = new ItemStackHandler(1) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return MonsterBait.of(stack) != null;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    public final InputSlot bait = new InputSlot(this, stack -> MonsterBait.of(stack) != null);
     /** What it is making, how many of them are left from that item, and the seconds spent on the next one. */
     @Nullable
     private EntityType<?> monster;
@@ -85,13 +69,12 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
             return;
         }
         if (this.left == 0) {
-            ItemStack stack = this.bait.getStackInSlot(0);
-            this.monster = MonsterBait.of(stack);
+            this.monster = MonsterBait.of(this.bait.stack());
             if (this.monster == null) {
                 return; // a data pack has changed its mind
             }
             this.left = MONSTERS;
-            this.bait.setStackInSlot(0, stack.copyWithCount(stack.getCount() - 1));
+            this.bait.use(1);
         }
         if (this.monster != null && spawn(level, this.monster)) {
             this.done = 0;
@@ -118,22 +101,16 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
         return false;
     }
 
-    ItemStack takeBait() {
-        ItemStack stack = this.bait.getStackInSlot(0);
-        this.bait.setStackInSlot(0, ItemStack.EMPTY);
-        return stack;
-    }
-
     @Nullable
     private String problem() {
-        return this.level.getDifficulty() == Difficulty.PEACEFUL ? "peaceful" : this.left == 0 && this.bait.getStackInSlot(0).isEmpty() ? "no_bait"
+        return this.level.getDifficulty() == Difficulty.PEACEFUL ? "peaceful" : this.left == 0 && this.bait.stack().isEmpty() ? "no_bait"
                 : this.level.hasNeighborSignal(this.worldPosition) ? "stopped" : this.done < SECONDS && this.energy.energy() < WATTS ? "no_power" : null;
     }
 
     @Override
     public Component describe() {
         String problem = problem();
-        EntityType<?> next = this.left > 0 ? this.monster : MonsterBait.of(this.bait.getStackInSlot(0));
+        EntityType<?> next = this.left > 0 ? this.monster : MonsterBait.of(this.bait.stack());
         return problem == null && next != null ? Component.translatable("message.rttc.monster_machine." + (this.done < SECONDS ? "running" : "crowded"), next.getDescription())
                 : Component.translatable("message.rttc.monster_machine." + (problem == null ? "no_bait" : problem));
     }

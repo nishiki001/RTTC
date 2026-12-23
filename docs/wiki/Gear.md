@@ -81,7 +81,7 @@ It stops at chests, machines and everything else that has something inside. It a
 | Iron Plate | Glass Bottle | Iron Plate |
 | | Iron Plate | |
 
-**Gives blocks another colour** where they stand. Hold a **dye in your other hand** and right-click. One dye is enough for **32 blocks**, and what is left stays in the sprayer.
+**Gives blocks another colour** where they stand. Hold a **dye in your other hand** and right-click. One dye is enough for **32 blocks**, and what is left stays in the sprayer until you hold another colour: then it is poured away.
 
 - **Sneak** to paint everything of the same kind that touches, up to 64 blocks at once.
 - It works on whatever comes in all 16 colours: wool, carpets, concrete, terracotta, glass, candles, [neon tubes](Factory.md#neon-tubes), [redstone cables](Logic.md#redstone-cable), and blocks of other mods. Plain glass and terracotta take a colour too.

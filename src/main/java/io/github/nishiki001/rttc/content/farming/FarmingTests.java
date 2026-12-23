@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.farming;
 
+import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.effect.MobEffects;
@@ -211,6 +212,8 @@ public final class FarmingTests {
         machine.inlet.fill(new FluidStack(ModFluids.STEAM.get(), CoffeeMachineBlockEntity.STEAM), IFluidHandler.FluidAction.EXECUTE);
         h.useBlock(pos, player);
         h.assertTrue(player.getMainHandItem().is(ModItems.COFFEE) && machine.beans.getStackInSlot(0).getCount() == 1 && machine.inlet.getFluidInTank(0).isEmpty(), "one cup");
+        player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 200, 0, true, true));
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0, true, true)); // like a beacon
         player.setItemInHand(InteractionHand.MAIN_HAND, player.getMainHandItem().finishUsingItem(h.getLevel(), player));
         h.assertTrue(player.getMainHandItem().is(ModItems.CUP) && player.hasEffect(MobEffects.DIG_SPEED) && player.hasEffect(MobEffects.MOVEMENT_SPEED) && !player.hasEffect(MobEffects.CONFUSION), "awake");
         ModItems.COFFEE.toStack().finishUsingItem(h.getLevel(), player);

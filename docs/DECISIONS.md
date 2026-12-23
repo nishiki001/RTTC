@@ -472,3 +472,4 @@
 - 2026-12-23: Every item pipe can say how much goes through it, but it only starts to count when a gauge or a board asks, so that the others pay nothing.
 - 2026-12-23: Experience: 20 mB a point, as in most mods. Points are counted from the level and its bar, not from vanilla's total, which also keeps what was spent. The drain takes orbs with `stepOn`, so it never ticks.
 - 2026-12-23: A neon sign gets its text from a name tag instead of a screen of its own: no packet, and vanilla's anvil already limits the length.
+- 2026-12-23: A carrier (tube, zip line) tells the player's own game itself where they got off: vanilla only does it when the vehicle is still there a tick later.

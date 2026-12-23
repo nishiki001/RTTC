@@ -107,7 +107,7 @@ Four long scythes on a hub. It cuts everything ripe in a field of **9 x 9**, pla
 3. Lead a shaft with **500 Nm** to it from above or from a side, but not the front.
 4. Put a chest, a [pipe](Pipes.md) or a [belt](Conveyor-Belts.md) at its front, or it throws everything on the ground.
 
-It looks after wheat, carrots, potatoes, beetroots, flax, rice, nether wart, melons, pumpkins, and sugar cane from its second block up. One round takes 16 seconds with a water
+It looks after wheat, carrots, potatoes, beetroots, flax, rice, coffee, nether wart, melons, pumpkins, and sugar cane from its second block up. One round takes 16 seconds with a water
 wheel, 8 with a windmill and 4 with a steam engine.
 
 ## Tree Saw

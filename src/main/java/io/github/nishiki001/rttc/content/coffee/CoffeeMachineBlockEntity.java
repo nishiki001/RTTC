@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.coffee;
 
+import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
@@ -11,11 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Does nothing until somebody brings a cup. */
 public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
@@ -27,22 +26,7 @@ public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
     /** For boilers and pipes. */
     public final IFluidHandler inlet = TankAccess.fillOnly(this.tank);
     /** Roasted ones; they only go in. */
-    public final ItemStackHandler beans = new ItemStackHandler(1) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(ModItems.ROASTED_COFFEE_BEANS);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    public final InputSlot beans = new InputSlot(this, stack -> stack.is(ModItems.ROASTED_COFFEE_BEANS));
 
     public CoffeeMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.COFFEE_MACHINE.get(), pos, state);
@@ -50,18 +34,17 @@ public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
 
     /** One cup, if there is enough of both. */
     boolean brew() {
-        ItemStack left = this.beans.getStackInSlot(0);
-        if (left.isEmpty() || this.tank.getFluidAmount() < STEAM) {
+        if (this.beans.stack().isEmpty() || this.tank.getFluidAmount() < STEAM) {
             return false;
         }
         this.tank.drain(STEAM, IFluidHandler.FluidAction.EXECUTE);
-        this.beans.setStackInSlot(0, left.copyWithCount(left.getCount() - 1));
+        this.beans.use(1);
         return true;
     }
 
     @Override
     public Component describe() {
-        int beans = this.beans.getStackInSlot(0).getCount();
+        int beans = this.beans.stack().getCount();
         return Component.translatable(beans == 0 ? "message.rttc.coffee_machine.no_beans" : this.tank.getFluidAmount() < STEAM ? "message.rttc.coffee_machine.no_steam" : "message.rttc.coffee_machine.ready", beans);
     }
 

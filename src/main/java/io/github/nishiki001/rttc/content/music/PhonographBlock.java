@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.music;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.machine.TurnableBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -12,7 +13,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -49,9 +49,13 @@ public class PhonographBlock extends TurnableBlock implements EntityBlock {
         builder.add(FACING, HAS_RECORD);
     }
 
+    /** An item may bring its record along, from a creative player's middle mouse button with Ctrl. */
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.getBlockEntity(pos) instanceof PhonographBlockEntity phonograph && !phonograph.getTheItem().isEmpty()) {
+            level.setBlock(pos, state.setValue(HAS_RECORD, true), Block.UPDATE_CLIENTS);
+        }
     }
 
     @Override

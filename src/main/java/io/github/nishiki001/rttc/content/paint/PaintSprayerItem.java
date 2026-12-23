@@ -88,6 +88,10 @@ public class PaintSprayerItem extends Item {
         if (player == null || context.getHand() != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
         }
+        Block block = level.getBlockState(pos).getBlock();
+        if (ColouredBlocks.in(block, DyeColor.WHITE) == null && ColouredBlocks.in(block, DyeColor.BLACK) == null) { // a chest should open, paint or not
+            return InteractionResult.PASS;
+        }
         DyeColor color = color(player, stack);
         if (color == null) {
             if (!level.isClientSide) {
@@ -95,7 +99,6 @@ public class PaintSprayerItem extends Item {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        Block block = level.getBlockState(pos).getBlock();
         if (ColouredBlocks.in(block, color) == null) {
             return InteractionResult.PASS;
         }
@@ -146,7 +149,7 @@ public class PaintSprayerItem extends Item {
     /** Returns false if the paint has run out, or somebody doesn't want it. */
     private static boolean place(ServerLevel level, Player player, ItemStack sprayer, BlockPos pos, Direction face, BlockState state, DyeColor color) {
         BlockSnapshot before = BlockSnapshot.create(level.dimension(), level, pos);
-        level.setBlock(pos, state, Block.UPDATE_ALL);
+        level.setBlock(pos, Block.updateFromNeighbourShapes(state, level, pos), Block.UPDATE_ALL); // cables have other neighbours now
         if (EventHooks.onBlockPlace(player, before, face) || !use(player, sprayer, color)) {
             before.restore(Block.UPDATE_ALL);
             return false;

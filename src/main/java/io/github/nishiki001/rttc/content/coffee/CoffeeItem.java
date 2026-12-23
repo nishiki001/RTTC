@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.coffee;
 
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,12 +34,18 @@ public class CoffeeItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity drinker) {
         if (!level.isClientSide) {
-            if (drinker.hasEffect(MobEffects.DIG_SPEED) && drinker.hasEffect(MobEffects.MOVEMENT_SPEED)) {
+            if (isAwake(drinker, MobEffects.DIG_SPEED) && isAwake(drinker, MobEffects.MOVEMENT_SPEED)) {
                 drinker.addEffect(new MobEffectInstance(MobEffects.CONFUSION, JITTERS));
             }
             drinker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, AWAKE));
             drinker.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, AWAKE));
         }
         return super.finishUsingItem(stack, level, drinker);
+    }
+
+    /** A beacon doesn't count. */
+    private static boolean isAwake(LivingEntity drinker, Holder<MobEffect> effect) {
+        MobEffectInstance active = drinker.getEffect(effect);
+        return active != null && !active.isAmbient();
     }
 }

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.tube;
 
+import javax.annotation.Nullable;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -114,8 +115,19 @@ public class TubeRide extends Carrier {
         level.playSound(null, this.last, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.BLOCKS, 0.6F, 1.3F);
     }
 
-    /** Free room for somebody who stands: in front of this tube, which ends that way, or beside it, or on top of it. */
+    /** Out of a tube that ends that way, or back at the entrance if it is walled in, or at worst inside the glass, where nobody suffocates. */
     private Vec3 outside(LivingEntity rider, BlockPos tube, Direction way) {
+        Vec3 place = free(rider, tube, way);
+        place = place != null ? place : free(rider, this.start, this.startWay.getOpposite());
+        return place != null ? place : Vec3.atBottomCenterOf(tube);
+    }
+
+    /** Room for somebody who stands: in front of it, or beside it, or on top of it. */
+    @Nullable
+    private Vec3 free(LivingEntity rider, BlockPos tube, Direction way) {
+        if (!level().isLoaded(tube)) {
+            return null;
+        }
         BlockPos front = tube.relative(way);
         for (BlockPos pos : List.of(front, front.below(), front.relative(way), tube.north(), tube.east(), tube.south(), tube.west(), tube.above(), tube.below(2))) {
             Vec3 place = Vec3.atBottomCenterOf(pos);
@@ -123,7 +135,7 @@ public class TubeRide extends Carrier {
                 return place;
             }
         }
-        return Vec3.atBottomCenterOf(tube.above());
+        return null;
     }
 
     private boolean isFree(LivingEntity rider, Vec3 place) {

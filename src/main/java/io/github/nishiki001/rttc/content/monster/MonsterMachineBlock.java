@@ -45,7 +45,7 @@ public class MonsterMachineBlock extends FacingElectricBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof MonsterMachineBlockEntity machine) {
             if (!level.isClientSide) {
-                player.getInventory().placeItemBackInInventory(machine.takeBait());
+                player.getInventory().placeItemBackInInventory(machine.bait.takeAll());
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -55,7 +55,7 @@ public class MonsterMachineBlock extends FacingElectricBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MonsterMachineBlockEntity machine) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), machine.takeBait());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), machine.bait.takeAll());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

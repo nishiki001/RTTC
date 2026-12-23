@@ -103,4 +103,18 @@ public final class TubeTests {
             h.succeed();
         });
     }
+
+    /** Halfway through solid stone they are back at the entrance, not in the wall. */
+    @GameTest(template = EMPTY)
+    public static void tubeInARockLetsNobodySuffocate(GameTestHelper h) {
+        BlockPos.betweenClosed(2, 1, 0, 7, 6, 4).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        tubes(h);
+        LivingEntity rider = ride(h, 0, 0);
+        h.runAfterDelay(4, () -> {
+            h.assertTrue(rider.isPassenger() && rider.getX() > h.absolutePos(START).getX() + 1.5, "should be inside the rock");
+            rider.stopRiding();
+            h.assertTrue(rider.blockPosition().equals(h.absolutePos(START.west())), "should be at the entrance");
+            h.succeed();
+        });
+    }
 }

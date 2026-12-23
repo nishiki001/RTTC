@@ -87,4 +87,24 @@ public final class LivestockTests {
             h.succeed();
         });
     }
+
+    /** Mules never have foals, and a dog that sits should stay there. */
+    @GameTest(template = EMPTY, timeoutTicks = 150)
+    public static void troughOnlyFeedsWhoCanBreed(GameTestHelper h) {
+        FeedingTroughBlockEntity carrots = pen(h, new BlockPos(3, 2, 3));
+        carrots.feed.insertItem(0, new ItemStack(Items.GOLDEN_CARROT, 8), false);
+        h.setBlock(new BlockPos(5, 2, 3), ModBlocks.FEEDING_TROUGH.get());
+        FeedingTroughBlockEntity meat = h.getBlockEntity(new BlockPos(5, 2, 3));
+        meat.feed.insertItem(0, new ItemStack(Items.BEEF, 8), false);
+        for (int i = 0; i < 2; i++) {
+            h.spawnWithNoFreeWill(EntityType.MULE, new BlockPos(3, 2, 4)).setTamed(true);
+            var dog = h.spawnWithNoFreeWill(EntityType.WOLF, new BlockPos(5, 2, 4));
+            dog.setTame(true, false);
+            dog.setOrderedToSit(true);
+        }
+        h.runAfterDelay(100, () -> {
+            h.assertTrue(carrots.feed.stack().getCount() == 8 && meat.feed.stack().getCount() == 8, "nobody should eat");
+            h.succeed();
+        });
+    }
 }

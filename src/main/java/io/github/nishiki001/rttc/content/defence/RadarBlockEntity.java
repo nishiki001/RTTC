@@ -68,6 +68,7 @@ public class RadarBlockEntity extends ElectricBlockEntity implements Described {
         int signal = this.monsters == 0 ? 0 : Mth.clamp(STRONGEST - STRONGEST * this.nearest / RANGE, 1, STRONGEST);
         if (signal != this.signal) {
             this.signal = signal;
+            setChanged();
             level.updateNeighborsAt(this.worldPosition, getBlockState().getBlock());
         }
     }
@@ -126,12 +127,19 @@ public class RadarBlockEntity extends ElectricBlockEntity implements Described {
         return tag;
     }
 
-    /** What it saw isn't saved: it looks again within a second. */
+    /** What it saw isn't saved, it looks again within a second. But the signal is, or the redstone beside it would never hear that it is over. */
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putInt("signal", this.signal);
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.running = tag.getBoolean("running");
         this.dots = tag.getByteArray("dots");
+        this.signal = tag.getInt("signal");
     }
 
     @Override

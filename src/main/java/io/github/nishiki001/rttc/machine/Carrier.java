@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.machine;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -44,12 +45,20 @@ public abstract class Carrier extends Entity {
     /** Before the player is saved. */
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity().getVehicle() instanceof Carrier carrier) {
-            carrier.letGo(event.getEntity());
+            carrier.release(event.getEntity());
             carrier.bringToSafety(event.getEntity());
         }
     }
 
+    /** The carrier is gone before it could tell the rider's own game where they got off, so that happens here. */
     protected final void letGo(LivingEntity rider) {
+        release(rider);
+        if (rider instanceof ServerPlayer player) {
+            player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+        }
+    }
+
+    private void release(LivingEntity rider) {
         rider.stopRiding();
         rider.resetFallDistance();
         discard();
