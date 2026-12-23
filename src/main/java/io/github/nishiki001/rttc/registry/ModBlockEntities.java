@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.music.PhonographBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
@@ -175,6 +176,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ShearerBlockEntity::new, ModBlocks.SHEARER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhonographBlockEntity>> PHONOGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("phonograph",
             () -> BlockEntityType.Builder.of(PhonographBlockEntity::new, ModBlocks.PHONOGRAPH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",
+            () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -355,6 +358,7 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.STEAMBOAT.get(), (boat, context) -> new InvWrapper(boat)); // as for vanilla's boat with a chest
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.STEAMBOAT.get(), (boat, side) -> new InvWrapper(boat));
         event.registerBlockEntity(ElectricPort.CAPABILITY, TESLA_COIL.get(), (coil, side) -> coil.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, RADAR.get(), (radar, side) -> radar.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

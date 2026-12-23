@@ -79,6 +79,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.RADAR.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
                         ModItems.RECORDS.forEach(out::accept);

@@ -466,3 +466,4 @@
 - 2026-12-23: The feeding trough uses no AI of its own: it sends two animals to itself and lets vanilla do the rest once both are there. It feeds them only together, so one alone behind a fence doesn't eat everything up.
 - 2026-12-23: The paint sprayer finds the colours of a block by name and only takes blocks of which there are all 16, so red sandstone stays red. Blocks with a block entity are left out.
 - 2026-12-23: Records are vanilla jukebox songs (hand-written JSON next to the paintings), so they work in every jukebox. The tunes are our own, notes in `scripts/sound/records.py`. The phonograph uses vanilla's `JukeboxSongPlayer` and only ticks with a record in it.
+- 2026-12-23: The radar looks once a second and sends its dots with the block entity's own update, only when they have changed. 8 blocks up and down, or every cave would set off the alarm.

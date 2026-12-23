@@ -874,3 +874,14 @@ for suffix, edge, bolt in (("", "p", "s"), ("_on", "G", "Y")):
 .keeeeeeeeeeeek.
 .kkkkkkkkkkkkkk.
 ................""".replace("e", edge).replace("b", bolt), CASING), f"charging_pad{suffix}")
+# the radar: a round dark green screen with rings and a cross
+im = CASING.copy()
+for y in range(16):
+    for x in range(16):
+        far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        if far < 6:
+            ring = 2.6 < far < 3.4 or far > 5.2
+            im.putpixel((x, y), (30, 74, 28, 255) if ring else (20, 52, 20, 255) if x in (7, 8) or y in (7, 8) else (10, 30, 12, 255))
+        elif far < 7:
+            im.putpixel((x, y), (28, 28, 30, 255) if x + y < 15 else (120, 120, 126, 255))
+save(im, "radar_front")

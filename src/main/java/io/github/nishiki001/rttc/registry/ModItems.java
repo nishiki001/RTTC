@@ -147,6 +147,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
     public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
+    public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

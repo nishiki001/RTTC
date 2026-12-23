@@ -366,6 +366,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.radar", "Radar");
+        add("message.rttc.radar.no_power", "No power");
+        add("message.rttc.radar.nothing", "No monsters");
+        add("message.rttc.radar.monsters", "Monsters: %s, the closest is %s blocks away");
+        add("jei.rttc.radar", "Shows monsters in red and players in white, 32 blocks around and 8 blocks up and down. Its redstone signal is stronger the closer the next monster is. Needs 100 V and 200 W.");
         add("block.rttc.phonograph", "Phonograph");
         add("item.rttc.record_waltz", "Record of the Steam Waltz");
         add("item.rttc.record_night_shift", "Record of the Night Shift");

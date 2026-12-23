@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.defence;
 
+import net.minecraft.core.Direction;
+import java.util.stream.IntStream;
 import net.minecraft.nbt.CompoundTag;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -120,5 +122,31 @@ public final class DefenceTests {
                 h.assertTrue(gun.arrows.getStackInSlot(0).getCount() >= 4, "every arrow should hit");
             });
         });
+    }
+
+    /** Not without power, not for a cow, and nobody who sneaks. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void radarSeesMonsters(GameTestHelper h) {
+        h.setBlock(PLACE, ModBlocks.RADAR.get());
+        RadarBlockEntity radar = h.getBlockEntity(PLACE);
+        var zombie = h.spawnWithNoFreeWill(EntityType.HUSK, PLACE.offset(2, 0, 2));
+        zombie.setNoGravity(true);
+        h.spawnWithNoFreeWill(EntityType.COW, PLACE.offset(-2, 0, 2)).setNoGravity(true);
+        radar.look(h.getLevel());
+        h.assertTrue(!radar.isRunning() && radar.signal() == 0, "no power");
+        radar.energy.set(2 * RadarBlockEntity.WATTS);
+        radar.look(h.getLevel());
+        h.assertTrue(radar.isRunning() && has(radar, 2, 2, 1) && !has(radar, -2, 2, 0) && radar.signal() >= 13, "one monster, signal " + radar.signal());
+        h.assertTrue(h.getLevel().getSignal(h.absolutePos(PLACE), Direction.UP) == radar.signal(), "should give the signal");
+        zombie.setShiftKeyDown(true);
+        radar.look(h.getLevel());
+        h.assertTrue(!has(radar, 2, 2, 1) && radar.energy.energy() == 0, "sneaks");
+        h.succeed();
+    }
+
+    /** Other tests may have monsters around, too. */
+    private static boolean has(RadarBlockEntity radar, int x, int z, int kind) {
+        byte[] dots = radar.dots();
+        return IntStream.range(0, dots.length / RadarBlockEntity.NUMBERS).map(i -> i * RadarBlockEntity.NUMBERS).anyMatch(i -> dots[i] == x && dots[i + 1] == z && dots[i + 2] == kind);
     }
 }

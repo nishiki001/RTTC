@@ -25,6 +25,20 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 **Goes off under whoever steps on it.** It hurts badly, but breaks no blocks. **Sneak**, and you can walk over it. A redstone signal sets it off, too, and breaking it is safe.
 
+## Radar
+
+| | | |
+|---|---|---|
+| | Compass | |
+| Circuit | Machine Casing | Circuit |
+| | Glass Pane | |
+
+**A screen that shows who is around**: monsters as red dots, players as white ones, **32 blocks** to each side and 8 up and down. Up on the screen is straight ahead of you when you look at it.
+
+- It gives a **redstone signal** when there are monsters, stronger the closer the next one is. Connect an [alarm](Control-Room.md) or a [roller shutter](Factory.md#roller-shutter).
+- **Whoever sneaks isn't seen**, and nobody who is invisible.
+- It needs 100 V and 200 W. See [Electricity](Electricity.md). Right-click it for the number of monsters.
+
 ## Sentry Gun
 
 | | | |

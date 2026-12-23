@@ -789,6 +789,8 @@ public class ModRecipeProvider extends RecipeProvider {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.RECORDS.get(i)).requires(ModFluids.TAR.bucket).requires(Items.PAPER).requires(labels.get(i))
                     .unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         }
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADAR).pattern(" K ").pattern("CMC").pattern(" G ").define('K', Items.COMPASS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('G', Tags.Items.GLASS_PANES)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)
