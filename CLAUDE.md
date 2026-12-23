@@ -44,8 +44,10 @@ The mod must be fast, free of bugs and uniform.
 - `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
   that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe.
-- `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`.
+- `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).
+  What a gauge measures is `content/gauge/Reading`; crafting that keeps what is inside is `content/storage/UpgradeRecipe`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
+- `content/worldgen/`: ruins. `data/RuinProvider` draws them as text.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.
 

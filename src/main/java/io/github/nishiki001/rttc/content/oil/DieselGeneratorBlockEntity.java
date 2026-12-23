@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -24,7 +25,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 /** Fills the store of its terminal, and rests while that is full or a redstone signal says so. */
-public class DieselGeneratorBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking {
+public class DieselGeneratorBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking, Described {
     public static final int WATTS = 24_000;
     /** It takes a sip of diesel for so many ticks: 24 mB a second. */
     private static final int SIP = 6, SIP_TICKS = 5;
@@ -74,7 +75,8 @@ public class DieselGeneratorBlockEntity extends BlockEntity implements HatchedMu
         return true;
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         String state = this.level.hasNeighborSignal(this.worldPosition) ? "stopped" : this.burning == 0 && this.diesel.getFluidAmount() < SIP ? "no_fuel" : this.charging ? "running" : "idle";
         return Component.translatable("message.rttc.diesel_generator." + state, WATTS, String.format(Locale.ROOT, "%.1f", this.diesel.getFluidAmount() / (float) FluidType.BUCKET_VOLUME));
     }

@@ -83,7 +83,7 @@ public class CokeOvenBlock extends FireboxBlock implements MultiblockController 
                 && level.getBlockEntity(pos) instanceof CokeOvenBlockEntity oven) {
             ItemStack made = oven.items.extractItem(CokeOvenBlockEntity.OUTPUT, Integer.MAX_VALUE, false);
             if (made.isEmpty()) {
-                player.displayClientMessage(oven.status(), true);
+                player.displayClientMessage(oven.describe(), true);
             } else {
                 ItemHandlerHelper.giveItemToPlayer(player, made);
             }

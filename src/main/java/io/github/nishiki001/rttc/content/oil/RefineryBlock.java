@@ -3,13 +3,12 @@ package io.github.nishiki001.rttc.content.oil;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -78,14 +77,7 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (level instanceof ServerLevel server && MultiblockFeedback.check(server, player, this, pos, state.getValue(FACING))
-                && level.getBlockEntity(pos) instanceof RefineryBlockEntity refinery) {
-            player.displayClientMessage(refinery.describe(), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player, this, state.getValue(FACING));
     }
 
     @Override

@@ -2,8 +2,8 @@ package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -58,13 +58,14 @@ public class FillerBlock extends FacingElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
+        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof FillerBlockEntity filler) {
+            if (player.isShiftKeyDown()) {
+                player.displayClientMessage(filler.nextMode(), true);
+                return InteractionResult.CONSUME;
+            }
+            filler.lookAgain(server);
         }
-        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof FillerBlockEntity filler) {
-            player.displayClientMessage(player.isShiftKeyDown() ? filler.nextMode() : filler.describe(server), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 
     @Override

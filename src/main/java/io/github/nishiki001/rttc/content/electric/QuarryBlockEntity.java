@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.kinetic.Output;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -30,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
  * Takes block after block, layer after layer. Every block costs the same energy, so more power means faster digging. Like the drill it leaves alone what can't be
  * broken, what has an inventory, and what a protection mod forbids. Fluids stay, too.
  */
-public class QuarryBlockEntity extends ElectricBlockEntity {
+public class QuarryBlockEntity extends ElectricBlockEntity implements Described {
     /** For 8 blocks in a second. */
     public static final int WATTS = 16_000;
     /** In J. */
@@ -142,10 +143,17 @@ public class QuarryBlockEntity extends ElectricBlockEntity {
         setChanged();
     }
 
-    /** Also looks for landmarks again, as long as it hasn't begun. */
-    Component describe(ServerLevel level) {
+    /** Looks for landmarks again, as long as it hasn't begun. */
+    void lookAgain(ServerLevel level) {
         if (this.dug == 0 && !this.done) {
             measure(level);
+        }
+    }
+
+    @Override
+    public Component describe() {
+        if (this.area == null) {
+            return getBlockState().getBlock().getName(); // it was put down only just now
         }
         if (this.done) {
             return Component.translatable("message.rttc.quarry.done", this.dug);

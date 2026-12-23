@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import java.util.Set;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
@@ -34,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * A player on it, or a redstone signal, starts the countdown; then everyone and everything on it goes at once, for one price. The other one needs no energy to receive.
  * After that both have to be empty for a moment, or people would go back and forth all the time.
  */
-public class TeleporterBlockEntity extends ElectricBlockEntity {
+public class TeleporterBlockEntity extends ElectricBlockEntity implements Described {
     /** In W: the longest way takes 10 s to charge. */
     public static final int WATTS = 50_000;
     /** In J: for every jump, and for each block of the way. To another dimension it is always the most. */
@@ -155,7 +156,8 @@ public class TeleporterBlockEntity extends ElectricBlockEntity {
         level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1, 0.8F);
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         if (this.target == null) {
             return Component.translatable("message.rttc.teleporter.not_linked");
         }

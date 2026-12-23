@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.anchor;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +19,7 @@ import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Holds a ticket for every chunk around it, which the level saves. It counts only the time in which it does. */
-public class WorldAnchorBlockEntity extends BlockEntity {
+public class WorldAnchorBlockEntity extends BlockEntity implements Described {
     public static final TicketController TICKETS = new TicketController(RTTC.id("world_anchor"));
     /** How many chunks it reaches in each direction. */
     public static final int REACH = 1;
@@ -64,7 +65,8 @@ public class WorldAnchorBlockEntity extends BlockEntity {
         ChunkPos.rangeClosed(new ChunkPos(pos), REACH).forEach(c -> TICKETS.forceChunk(level, pos, c.x, c.z, hold, true));
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         int minutes = this.left / MINUTE;
         return this.left == 0 ? Component.translatable("message.rttc.world_anchor.empty")
                 : Component.translatable("message.rttc.world_anchor." + (getBlockState().getValue(WorldAnchorBlock.LIT) ? "on" : "off"), minutes / 60, minutes % 60, this.pearls.getStackInSlot(0).getCount());

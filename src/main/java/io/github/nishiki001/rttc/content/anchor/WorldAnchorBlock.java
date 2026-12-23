@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.anchor;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -68,13 +69,7 @@ public class WorldAnchorBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof WorldAnchorBlockEntity anchor) {
-            player.displayClientMessage(anchor.describe(), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 
     @Override

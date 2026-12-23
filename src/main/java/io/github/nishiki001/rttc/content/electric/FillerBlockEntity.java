@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import java.util.Locale;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -35,7 +36,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Goes through the space between its landmarks once, place by place. Blocks come from the inventories around it, and what it digs goes out at its front. */
-public class FillerBlockEntity extends ElectricBlockEntity {
+public class FillerBlockEntity extends ElectricBlockEntity implements Described {
     /** height is what it does without a fourth landmark. */
     public enum Mode {
         FLATTEN(16), CLEAR(16), FILL(1), WALLS(4);
@@ -240,10 +241,14 @@ public class FillerBlockEntity extends ElectricBlockEntity {
     }
 
     /** Looks for new landmarks before it begins and after it has finished. */
-    Component describe(ServerLevel level) {
+    void lookAgain(ServerLevel level) {
         if (this.changed == 0 || this.done) {
             measure(level);
         }
+    }
+
+    @Override
+    public Component describe() {
         if (this.marked == null) {
             return Component.translatable("message.rttc.filler.no_landmarks", this.mode.title());
         }

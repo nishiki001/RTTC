@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -31,7 +32,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 /** Once a second it makes diesel and tar out of a little oil. Tar that has no room is burnt off, so it can never block the diesel. */
-public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedMultiblock {
+public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described {
     public static final int WATTS = 4000;
     private static final int INTERVAL = 20;
     /** How long it waits when there is nothing to do and nobody has taken what is in it. */
@@ -99,7 +100,8 @@ public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedM
         return this.oil.getFluidAmount() < OIL ? "no_oil" : this.diesel.getSpace() < DIESEL ? "full" : this.energy.energy() < WATTS ? "no_power" : null;
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         String problem = problem();
         return Component.translatable("message.rttc.refinery." + (problem != null ? problem : this.burningTar ? "burning" : "running"), buckets(this.oil), buckets(this.diesel), buckets(this.tar));
     }

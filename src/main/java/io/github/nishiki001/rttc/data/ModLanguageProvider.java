@@ -335,6 +335,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.industrial_tnt", "Industrial TNT");
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
+        add("config.jade.plugin_rttc.status", "Status of machines");
         add("block.rttc.logic_plate", "Logic Plate");
         add("message.rttc.logic_plate.and", "AND: on with signals from left and right");
         add("message.rttc.logic_plate.or", "OR: on with any signal");

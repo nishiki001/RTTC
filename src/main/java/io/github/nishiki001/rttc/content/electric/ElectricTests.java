@@ -523,12 +523,12 @@ public final class ElectricTests {
             for (BlockPos mark : marks) {
                 h.setBlock(mark, Blocks.AIR);
             }
-            quarry.describe(h.getLevel());
+            quarry.lookAgain(h.getLevel());
             h.assertTrue(quarry.area().getXSpan() == 3, "should keep its size, has " + quarry.area());
             h.setBlock(corner, ModBlocks.LANDMARK.get());
             h.setBlock(corner.east(3), ModBlocks.LANDMARK.get());
             h.setBlock(corner.south(4), ModBlocks.LANDMARK.get());
-            quarry.describe(h.getLevel());
+            quarry.lookAgain(h.getLevel());
             h.assertTrue(quarry.area().getXSpan() == 2 && quarry.area().getZSpan() == 3, "new landmarks should count, has " + quarry.area());
             h.succeed();
         });

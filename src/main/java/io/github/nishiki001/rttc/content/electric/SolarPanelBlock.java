@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -46,12 +47,6 @@ public class SolarPanelBlock extends ElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SolarPanelBlockEntity panel) {
-            player.displayClientMessage(panel.describe(), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 }

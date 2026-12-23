@@ -302,6 +302,7 @@
   "block.rttc.wooden_gearbox": "Wooden Gearbox",
   "block.rttc.wooden_shaft": "Wooden Shaft",
   "block.rttc.world_anchor": "World Anchor",
+  "config.jade.plugin_rttc.status": "Status of machines",
   "death.attack.rttc.shock": "%1$s touched a live wire",
   "death.attack.rttc.shock.player": "%1$s touched a live wire while fighting %2$s",
   "entity.rttc.diesel_locomotive": "Diesel Locomotive",

@@ -2,8 +2,8 @@ package io.github.nishiki001.rttc.content.teleport;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -42,12 +42,6 @@ public class TeleporterBlock extends ElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof TeleporterBlockEntity teleporter) {
-            player.displayClientMessage(teleporter.describe(), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 }

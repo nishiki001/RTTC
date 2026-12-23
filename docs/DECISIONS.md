@@ -438,3 +438,4 @@
   says how many copies that gives. Fuels, uranium and netherite are left out. Watts go to the screen in two halves, because menu data only has 16 bits.
 - 2026-12-23: Ruins are one vanilla jigsaw structure with a single piece from a pool. `RuinProvider` draws the structure files from text at datagen, a processor list ages them. `size` must be 1: with 0, vanilla places nothing at all, and `/locate`
   searches forever. The loot helps with the first machines, but no step of the progression can be skipped with it.
+- 2026-12-23: Machines without a screen implement `Described`: one line about how they are doing, for a right-click and for Jade alike. It replaced a dozen copies of the same `useWithoutItem`. Asking must not change anything, a test asks every block.

@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.Outlets;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** A small store that is a machine for one voltage and a source for the other. */
-public class TransformerBlockEntity extends ElectricBlockEntity {
+public class TransformerBlockEntity extends ElectricBlockEntity implements Described {
     public static final int WATTS = 10_000;
 
     private final StorePort highIn = port(ElectricPort.Role.MACHINE, Voltage.HIGH), lowOut = port(ElectricPort.Role.SOURCE, Voltage.LOW);
@@ -47,7 +48,8 @@ public class TransformerBlockEntity extends ElectricBlockEntity {
         this.outlets.run();
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         return Component.translatable(stepsUp() ? "message.rttc.transformer.up" : "message.rttc.transformer.down", (stepsUp() ? this.lowIn : this.highIn).received());
     }
 }

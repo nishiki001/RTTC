@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.Outlets;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SolarPanelBlockEntity extends ElectricBlockEntity {
+public class SolarPanelBlockEntity extends ElectricBlockEntity implements Described {
     /** At noon, without clouds. */
     public static final int WATTS = 200;
     private static final int INTERVAL = 40;
@@ -53,7 +54,8 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity {
         return sun * Mth.lerp(level.getRainLevel(1), 1, RAIN);
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         return Component.translatable(this.watts > 0 ? "message.rttc.solar_panel.running" : "message.rttc.solar_panel.dark", Math.round(this.watts));
     }
 }

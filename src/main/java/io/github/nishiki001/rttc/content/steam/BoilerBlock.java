@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -61,13 +62,7 @@ public class BoilerBlock extends FireboxBlock {
     /** Tells how it is doing. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BoilerBlockEntity boiler) {
-            player.displayClientMessage(boiler.status(), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 
     @Override

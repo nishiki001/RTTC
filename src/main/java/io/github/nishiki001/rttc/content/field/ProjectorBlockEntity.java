@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -23,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 /** Holds the field up as long as it has power, and throws out what doesn't belong there: monsters, and what they shoot. */
-public class ProjectorBlockEntity extends ElectricBlockEntity {
+public class ProjectorBlockEntity extends ElectricBlockEntity implements Described {
     /** All the time while it is on. */
     public static final int WATTS = 40_000;
     private static final double PER_TICK = WATTS / 20.0;
@@ -100,7 +101,8 @@ public class ProjectorBlockEntity extends ElectricBlockEntity {
         super.setRemoved();
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         return Component.translatable("message.rttc.projector." + (getBlockState().getValue(ProjectorBlock.LIT) ? "on" : getBlockState().getValue(ProjectorBlock.POWERED) ? "off" : "no_power"));
     }
 

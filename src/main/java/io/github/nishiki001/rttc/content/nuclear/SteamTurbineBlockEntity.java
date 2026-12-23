@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Fills the store of its terminal, and uses no steam while that is full. */
-public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking {
+public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking, Described {
     /** As much steam as this many steam engines: two large boilers full. */
     public static final int USERS = 16;
     public static final int WATTS = PowerTerminalBlockEntity.WATTS;
@@ -55,7 +56,8 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
         }
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         Component problem = this.steam.problem();
         return problem != null ? problem : this.charging ? Component.translatable("message.rttc.dynamo.running", WATTS) : Component.translatable("message.rttc.dynamo.idle");
     }

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -39,13 +40,10 @@ public class QuarryBlock extends FacingElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
+        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof QuarryBlockEntity quarry) {
+            quarry.lookAgain(server);
         }
-        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof QuarryBlockEntity quarry) {
-            player.displayClientMessage(quarry.describe(server), true);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 
     @Override

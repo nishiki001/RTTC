@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.Locale;
 import java.util.Optional;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -28,7 +29,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Bakes one item at a time, see {@link CokingRecipe}. It needs no fuel: the gas out of the coal burns. Creosote it has no room for burns too. */
-public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultiblock {
+public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultiblock, Described {
     public static final int INPUT = 0, OUTPUT = 1;
     public static final int TICKS = 600; // 30 s
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
@@ -103,7 +104,8 @@ public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultibloc
         return hatch.equals(CokeOvenBlock.hatch(getBlockState(), this.worldPosition)) ? this.outlet : null;
     }
 
-    Component status() {
+    @Override
+    public Component describe() {
         ItemStack input = this.items.getStackInSlot(INPUT);
         String buckets = String.format(Locale.ROOT, "%.2f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME);
         return input.isEmpty() ? Component.translatable("message.rttc.coke_oven.empty", buckets, CAPACITY / FluidType.BUCKET_VOLUME)

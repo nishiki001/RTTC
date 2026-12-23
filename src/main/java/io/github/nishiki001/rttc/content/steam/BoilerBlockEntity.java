@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Locale;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -33,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
  * It makes enough for two users at once; more of them drain it. A {@link LargeBoilerBlockEntity} is as much as several of them.
  */
-public class BoilerBlockEntity extends BlockEntity implements Reading.Source {
+public class BoilerBlockEntity extends BlockEntity implements Reading.Source, Described {
     /** For a boiler of size 1. Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
@@ -181,10 +182,11 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source {
     /** Its pressure. */
     @Override
     public Reading reading() {
-        return new Reading(this.steam / (double) (FULL * this.size), status());
+        return new Reading(this.steam / (double) (FULL * this.size), describe());
     }
 
-    Component status() {
+    @Override
+    public Component describe() {
         Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
                 this.fuel.count()};
         String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.count() == 0 ? "no_fuel" : "status";

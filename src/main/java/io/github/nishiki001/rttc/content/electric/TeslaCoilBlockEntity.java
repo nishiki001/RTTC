@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.Comparator;
 import java.util.List;
+import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /** Once a second it strikes the nearest monsters that it can see. It uses nothing while there are none. */
-public class TeslaCoilBlockEntity extends ElectricBlockEntity {
+public class TeslaCoilBlockEntity extends ElectricBlockEntity implements Described {
     /** In J for each strike. */
     public static final int STRIKE = 5000;
     public static final int RANGE = 10, TARGETS = 3;
@@ -78,7 +79,8 @@ public class TeslaCoilBlockEntity extends ElectricBlockEntity {
         return level.clip(new ClipContext(from, at, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }
 
-    Component describe() {
+    @Override
+    public Component describe() {
         return this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.tesla_coil.off")
                 : this.energy.energy() < STRIKE ? Component.translatable("message.rttc.tesla_coil.empty") : Component.translatable("message.rttc.tesla_coil.ready");
     }
