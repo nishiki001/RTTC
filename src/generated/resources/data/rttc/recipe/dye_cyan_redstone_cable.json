@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "redstone_cable",
+  "key": {
+    "C": {
+      "tag": "rttc:redstone_cables"
+    },
+    "D": {
+      "tag": "c:dyes/cyan"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:cyan_redstone_cable"
+  }
+}

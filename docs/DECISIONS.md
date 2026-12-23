@@ -439,3 +439,5 @@
 - 2026-12-23: Ruins are one vanilla jigsaw structure with a single piece from a pool. `RuinProvider` draws the structure files from text at datagen, a processor list ages them. `size` must be 1: with 0, vanilla places nothing at all, and `/locate`
   searches forever. The loot helps with the first machines, but no step of the progression can be skipped with it.
 - 2026-12-23: Machines without a screen implement `Described`: one line about how they are doing, for a right-click and for Jade alike. It replaced a dozen copies of the same `useWithoutItem`. Asking must not change anything, a test asks every block.
+- 2026-12-23: Redstone cables hold their signal in the network, not in their block states: a change doesn't touch the blocks. They settle once at the end of a tick (`SettlingNetworks`, which shafts use as well), so no loop can run away.
+  While they listen they are silent themselves, and what dust says counts one less, or the two would keep each other on for ever. They give no strong power, so nothing passes through blocks.

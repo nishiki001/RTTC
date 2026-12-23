@@ -62,7 +62,7 @@ final class RuinProvider implements DataProvider {
     /** Of a miller whose shaft still leads to the stone. */
     private static Drawing shed() {
         return new Drawing().with('_', Blocks.AIR).with('c', Blocks.COBBLESTONE).with('g', Blocks.GRAVEL).with('p', Blocks.OAK_PLANKS).with('l', Blocks.OAK_LOG).with('w', Blocks.COBWEB)
-                .with('r', ModBlocks.SHEETS.get(2).block().get()).with('m', ModBlocks.MILLSTONE.get()).with('f', Blocks.OAK_FENCE)
+                .with('r', ModBlocks.SHEETS.get(2).block().get()).with('m', ModBlocks.MILLSTONE.get())
                 .with('s', ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X))
                 .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot())
                 .layer(".........", ".ccccccc.", ".cppgppc.", ".cpppppc.", ".cgpppgc.", ".cpppppc.", ".cccpccc.", "....g....")

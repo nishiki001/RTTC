@@ -16,7 +16,7 @@
 - [Trains](Trains.md)
 - [Hot Air Balloon](Balloon.md)
 - [Storage Crates](Crates.md)
-- [Logic Plate](Logic.md)
+- [Logic and Cables](Logic.md)
 - [Ruins](Ruins.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)

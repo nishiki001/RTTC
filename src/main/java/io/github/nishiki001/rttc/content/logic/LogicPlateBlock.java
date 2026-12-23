@@ -22,7 +22,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.ticks.TickPriority;
 
 /**
  * All the redstone gates in one block, a {@link LogicMode} each. Like vanilla's repeater it always changes a little later, so that loops can't run
@@ -80,12 +82,32 @@ public class LogicPlateBlock extends DiodeBlock {
 
     @Override
     protected void checkTickOnNeighbor(Level level, BlockPos pos, BlockState state) {
-        if (state.getValue(MODE) == LogicMode.CLOCK && state.getValue(INPUT) == next(state, level, pos).getValue(INPUT)) {
-            return; // it goes on by itself
+        BlockState next = next(state, level, pos);
+        if (next == state) {
+            return;
         }
-        if (next(state, level, pos) != state && !level.getBlockTicks().hasScheduledTick(pos, this)) {
-            level.scheduleTick(pos, this, DELAY);
+        if (state.getValue(MODE) == LogicMode.CLOCK) { // its next tick may be far away, but it has to stop or start now
+            level.setBlock(pos, next, Block.UPDATE_CLIENTS);
+            schedule(level, pos, DELAY);
+        } else if (!level.getBlockTicks().hasScheduledTick(pos, this)) {
+            schedule(level, pos, DELAY);
         }
+    }
+
+    /** Instead of the tick that it waits for, if any. Before other blocks, or the pulse of an observer would be over when it looks. */
+    private void schedule(Level level, BlockPos pos, int delay) {
+        if (level instanceof ServerLevel server) {
+            server.getBlockTicks().clearArea(new BoundingBox(pos));
+            server.scheduleTick(pos, this, delay, TickPriority.EXTREMELY_HIGH);
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel server) {
+            server.getBlockTicks().clearArea(new BoundingBox(pos)); // a clock's could be left for the next plate here
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override
@@ -109,7 +131,7 @@ public class LogicPlateBlock extends DiodeBlock {
             level.setBlock(pos, next, Block.UPDATE_CLIENTS); // onPlace tells what is in front
         }
         if (again > 0) {
-            level.scheduleTick(pos, this, again);
+            schedule(level, pos, again);
         } else {
             checkTickOnNeighbor(level, pos, next); // something may have changed again meanwhile
         }
@@ -134,9 +156,7 @@ public class LogicPlateBlock extends DiodeBlock {
                 state = state.cycle(TIME);
             }
             level.setBlock(pos, state, Block.UPDATE_CLIENTS);
-            if (!level.getBlockTicks().hasScheduledTick(pos, this)) {
-                level.scheduleTick(pos, this, DELAY);
-            }
+            schedule(level, pos, DELAY);
             level.playSound(null, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.3F, 0.55F);
             player.displayClientMessage(describe(state), true);
         }

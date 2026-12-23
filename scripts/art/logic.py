@@ -45,3 +45,12 @@ for name, (inputs, sign) in SIGNS.items():
                 if c == "#":
                     im.putpixel((5 + x, 5 + y), (*(shade(GOLD, 0.95) if on else shade(GOLD, 0.45)), 255))
         im.save(OUT / f"logic_plate_{name}{'_on' if on else ''}.png", optimize=True)
+
+# the insulation of redstone cables, white because the game colours it: a coarse weave
+noise = random.Random("cable")
+im = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        grey = round((255 if (x // 2 + y // 2) % 2 else 222) - noise.uniform(0, 16))
+        im.putpixel((x, y), (grey, grey, grey, 255))
+im.save(OUT / "redstone_cable.png", optimize=True)

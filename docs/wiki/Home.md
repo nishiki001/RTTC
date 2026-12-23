@@ -25,7 +25,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Gauge](Gauge.md)**: shows how full or busy a machine is, also to redstone
 - **[Radio](Radio.md)**: redstone through the air
 - **[Ruins](Ruins.md)**: old sheds, a derailed train and a brickworks to find
-- **[Logic Plate](Logic.md)**: all redstone gates in one block
+- **[Logic Plate and Redstone Cable](Logic.md)**: all redstone gates in one block, and cables that climb walls
 - **[Storage Crates](Crates.md)**: thousands of one item in one block
 - **[Hot Air Balloon](Balloon.md)**: the slow way to travel
 - **[Factory Blocks](Factory.md)**: beams, catwalks, roller shutters and more, for the looks

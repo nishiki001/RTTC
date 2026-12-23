@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "redstone_cable",
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "item": "minecraft:light_gray_wool"
+    }
+  },
+  "pattern": [
+    " W ",
+    "RRR",
+    " W "
+  ],
+  "result": {
+    "count": 12,
+    "id": "rttc:light_gray_redstone_cable"
+  }
+}

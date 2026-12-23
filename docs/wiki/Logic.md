@@ -1,4 +1,24 @@
-# Logic Plate
+# Logic Plate and Redstone Cable
+
+## Redstone Cable
+
+| | | |
+|---|---|---|
+| | White Wool | |
+| Redstone Dust | Redstone Dust | Redstone Dust |
+| | White Wool | |
+
+Gives 12. Other wool gives other colours. 8 cables around a dye change their colour.
+
+It carries a redstone signal **up walls, over ceilings and around corners**, and the signal doesn't get weaker on the way. Up to 512 cables can be connected.
+
+- It only connects to its **own colour**, so different ones can lie side by side.
+- It takes the strongest signal of everything it touches, also through a block with a lever or button on it.
+- It gives that signal to **every block it touches**, but not through blocks. Lamps, doors and machines work without dust.
+- After dust it is one weaker, like the next piece of dust would be.
+- Right-click it to see how strong the signal is.
+
+## Logic Plate
 
 | | | |
 |---|---|---|
@@ -26,6 +46,6 @@ count. Its answer comes after a tenth of a second.
 
 ## Ideas
 
-- A clock before a [steam cannon](Steam.md#steam-cannon) fires it every 5 seconds.
+- A clock set to 5 seconds before a [steam cannon](Steam.md#steam-cannon) keeps it firing.
 - To fill a tank only when it is nearly empty: a [gauge](Gauge.md) with its mark at 25% goes through a NOR to the left of a latch, and one with its mark at 100% to the right. The latch is on from low to full.
-- With a [radio](Radio.md), gates can be anywhere.
+- With redstone cables, a gate reaches every floor. With a [radio](Radio.md), gates can be anywhere.

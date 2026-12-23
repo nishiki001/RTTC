@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -147,5 +148,27 @@ public final class LogicTests {
             h.assertTrue(changes[0] > 10 && changes[0] < 40, "changes: " + changes[0]);
             h.succeed();
         });
+    }
+
+    /** The next tick of a slow clock is far away. Neither a signal nor another mode may wait for it. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void logicSlowClockStops(GameTestHelper h) {
+        plate(h, LogicMode.CLOCK, 3);
+        h.startSequence().thenExecuteAfter(WAIT, () -> h.assertTrue(isOn(h), "should have begun")).thenExecute(() -> signal(h, BACK, true))
+                .thenExecuteAfter(WAIT, () -> h.assertFalse(isOn(h), "should stop at once")).thenExecute(() -> signal(h, BACK, false))
+                .thenExecuteAfter(WAIT, () -> h.assertTrue(isOn(h), "should begin again")).thenExecute(() -> {
+                    h.useBlock(POS); // AND
+                    signal(h, LEFT, true);
+                    signal(h, RIGHT, true);
+                }).thenExecuteAfter(WAIT, () -> h.assertTrue(isOn(h), "should be an AND now")).thenExecute(() -> signal(h, LEFT, false))
+                .thenExecuteAfter(WAIT, () -> h.assertFalse(isOn(h), "and look at its inputs")).thenSucceed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void logicSeesObserver(GameTestHelper h) {
+        plate(h, LogicMode.TOGGLE, 0);
+        h.setBlock(BACK, Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.SOUTH));
+        h.startSequence().thenExecuteAfter(10, () -> h.setBlock(POS, h.getBlockState(POS).setValue(LogicPlateBlock.POWERED, false).setValue(LogicPlateBlock.INPUT, false)))
+                .thenExecuteAfter(WAIT, () -> h.setBlock(BACK.south(), Blocks.STONE)).thenExecuteAfter(10, () -> h.assertTrue(isOn(h), "should have seen the pulse")).thenSucceed();
     }
 }

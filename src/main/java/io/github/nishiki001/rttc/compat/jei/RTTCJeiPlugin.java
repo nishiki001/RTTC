@@ -88,6 +88,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
                 ModItems.STATION_RAIL, ModItems.SIGNAL_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
             registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
         }
+        registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.redstone_cable"));
         registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.crate"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));

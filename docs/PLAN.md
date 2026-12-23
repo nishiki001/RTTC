@@ -106,6 +106,18 @@ M12, more to play with (talked over with Gemini, `consult-m12`):
 53. [x] **Jade**: what machines do, by looking at them.
     Not: a car (much work, and jetpack, trains and balloon do the same).
 
+M13 (talked over with Gemini, topic `m13`): things to connect, to travel with and to laugh about.
+
+54. [x] **Redstone cable**: insulated, in 16 colours, climbs walls.
+55. [ ] **Zip line**: slide down a rope between two posts.
+56. [ ] **Ender pouch**: your own ender chest in your pocket. No linked chests: trains must stay worth it.
+57. [ ] **Display board**: shows what a gauge measures, big enough to read from afar.
+58. [ ] **Alarm**: a howler for reactors, with a choice of sounds.
+59. [ ] **Weather rocket**: ends a thunderstorm, or begins one.
+60. [ ] **Magnet**: pulls in what lies around.
+61. [ ] **Bunker**: a rare big ruin underground.
+    Not: pipe gates (sorting pipes and gauges do it), cooking (a grind), meteorites, mob grinders (the Tesla coil is one).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

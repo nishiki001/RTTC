@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
 import io.github.nishiki001.rttc.content.rail.Trains;
+import io.github.nishiki001.rttc.content.redstone.SignalNetworks;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.HashSet;
@@ -28,6 +29,11 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<ElectricNetworks>> ELECTRIC_NETWORKS =
             ModRegistries.ATTACHMENT_TYPES.register("electric_networks",
                     () -> AttachmentType.builder(level -> new ElectricNetworks((ServerLevel) level)).build());
+
+    /** Server levels only, like the ones above. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SignalNetworks>> SIGNAL_NETWORKS =
+            ModRegistries.ATTACHMENT_TYPES.register("signal_networks",
+                    () -> AttachmentType.builder(level -> new SignalNetworks((ServerLevel) level)).build());
 
     /** Server levels only: every loaded windmill, because they take each other's wind. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> WINDMILLS =

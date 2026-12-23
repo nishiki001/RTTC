@@ -238,6 +238,7 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatterFabricatorBlockEntity>> MATTER_FABRICATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("matter_fabricator",
             () -> BlockEntityType.Builder.of(MatterFabricatorBlockEntity::new, ModBlocks.MATTER_FABRICATOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlatePressBlockEntity>> PLATE_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("plate_press",
             () -> BlockEntityType.Builder.of(PlatePressBlockEntity::new, ModBlocks.PLATE_PRESS.get()).build(null));
 

@@ -1,26 +1,21 @@
 package io.github.nishiki001.rttc.kinetic;
 
-import io.github.nishiki001.rttc.network.BlockNetwork;
-import io.github.nishiki001.rttc.network.BlockNetworks;
+import io.github.nishiki001.rttc.network.SettlingNetworks;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.longs.LongSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * All networks of one level, kept with the level but not saved: the blocks are the truth. A network is found when somebody asks for
- * it, and dropped when a part next to it changes or one of its chunks comes or goes. Whatever belonged to a dropped network is
- * looked at once more at the end of the tick, so that cut-off shafts stop turning. If nothing changes, nothing runs.
+ * it, and dropped when a part next to it changes or one of its chunks comes or goes. Cut-off shafts stop turning when the tick ends.
  */
-public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
+public final class KineticNetworks extends SettlingNetworks<KineticNetwork> {
     /** Ticks of too much power until a part breaks. */
     public static final int BREAKS_AFTER = 100;
     private static final int CREAK_INTERVAL = 20;
@@ -38,7 +33,6 @@ public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
 
     /** Kept here and not in the network, or a flickering clutch nearby would save the shaft by renewing its network. */
     private final Long2ObjectMap<Strained> strained = new Long2ObjectOpenHashMap<>();
-    private LongSet changed = new LongOpenHashSet();
 
     /** Only through the attachment. */
     public KineticNetworks(ServerLevel level) {
@@ -62,8 +56,8 @@ public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
     }
 
     @Override
-    protected void dropped(BlockNetwork network) {
-        this.changed.addAll(((KineticNetwork) network).parts());
+    protected void settle(KineticNetwork network) {
+        network.update();
     }
 
     /** A part that gets too much power right now. It recovers as fast as it wears. */
@@ -87,12 +81,6 @@ public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
         }
         part.lastCreak = now;
         return Strain.CREAKS;
-    }
-
-    @Override
-    public void changed(BlockPos pos) {
-        this.changed.add(pos.asLong());
-        super.changed(pos);
     }
 
     /** For {@link KineticPart} blocks. */
@@ -119,25 +107,5 @@ public final class KineticNetworks extends BlockNetworks<KineticNetwork> {
             }
         }
         return true;
-    }
-
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level) {
-            level.getExistingData(ModAttachments.KINETIC_NETWORKS).ifPresent(KineticNetworks::settle);
-        }
-    }
-
-    private void settle() {
-        if (this.changed.isEmpty()) {
-            return;
-        }
-        LongSet places = this.changed;
-        this.changed = new LongOpenHashSet();
-        places.forEach(p -> {
-            KineticNetwork network = find(BlockPos.of(p));
-            if (network != null) {
-                network.update();
-            }
-        });
     }
 }

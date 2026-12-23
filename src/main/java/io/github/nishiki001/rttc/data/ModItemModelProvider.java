@@ -82,6 +82,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("gauge", modLoc("block/gauge_5"));
         simpleBlockItem(ModBlocks.RADIO.get());
+        ModItems.REDSTONE_CABLES.forEach(cable -> withExistingParent(cable.getId().getPath(), modLoc("block/redstone_cable_item")));
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));

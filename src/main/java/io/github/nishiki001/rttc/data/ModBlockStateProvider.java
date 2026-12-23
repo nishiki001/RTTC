@@ -185,6 +185,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         radio();
         hotAirBalloon();
         logicPlate();
+        redstoneCables();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -1053,6 +1054,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
                 .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
+    }
+
+    /** White, the game colours them. The item is a piece that goes on at both ends, with the red inside showing. */
+    private void redstoneCables() {
+        BlockModelBuilder middle = part("redstone_cable", "redstone_cable"), arm = part("redstone_cable_arm", "redstone_cable"), item = part("redstone_cable_item", "redstone_cable");
+        box(middle, "#metal", 6, 6, 6, 10, 10, 10);
+        box(arm, "#metal", 6, 6, 0, 10, 10, 6);
+        box(item, "#metal", 6, 6, 1, 10, 10, 15);
+        Stream.of(middle, arm, item).forEach(ModBlockStateProvider::tint);
+        item.texture("core", mcLoc("block/redstone_block"));
+        box(item, "#core", 7, 7, 0, 9, 9, 16);
+        ModBlocks.REDSTONE_CABLES.values().forEach(cable -> arms(getMultipartBuilder(cable.get()).part().modelFile(middle).addModel().end(), arm));
     }
 
     /** Its front, where the signal comes out, is north. */

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,10 +18,16 @@ public abstract class PipeShapeBlock extends PipeBlock {
     /** Of pipes. */
     protected static final int RADIUS = 4;
 
+    @Nullable
     private final BlockCapability<?, Direction> capability;
 
+    /** For those that carry something else, and say with {@link #reaches} what they connect to. */
+    protected PipeShapeBlock(int radius, Properties properties) {
+        this(radius, null, properties);
+    }
+
     /** radius is half of how thick it is, in pixels. */
-    protected PipeShapeBlock(int radius, BlockCapability<?, Direction> capability, Properties properties) {
+    protected PipeShapeBlock(int radius, @Nullable BlockCapability<?, Direction> capability, Properties properties) {
         super(radius / 16F, properties);
         this.capability = capability;
         BlockState state = this.stateDefinition.any();
@@ -59,7 +66,12 @@ public abstract class PipeShapeBlock extends PipeBlock {
     }
 
     private boolean connects(Level level, BlockState nextState, BlockPos next, Direction side) {
-        return isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) : level.getCapability(this.capability, next, side.getOpposite()) != null;
+        return isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) : reaches(level, nextState, next, side);
+    }
+
+    /** Whether it connects to a block that isn't a pipe. */
+    protected boolean reaches(Level level, BlockState nextState, BlockPos next, Direction side) {
+        return this.capability != null && level.getCapability(this.capability, next, side.getOpposite()) != null;
     }
 
     public static boolean isConnected(BlockState state, Direction side) {

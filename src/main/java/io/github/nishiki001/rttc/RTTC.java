@@ -15,8 +15,8 @@ import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
-import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.network.BlockNetworks;
+import io.github.nishiki001.rttc.network.SettlingNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
@@ -29,6 +29,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.slf4j.Logger;
 
 @Mod(RTTC.MODID)
@@ -66,7 +67,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ForceFields::onSpawn);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
-        NeoForge.EVENT_BUS.addListener(KineticNetworks::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);
     }

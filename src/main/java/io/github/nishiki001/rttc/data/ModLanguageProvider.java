@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import org.apache.commons.lang3.StringUtils;
+import net.minecraft.world.item.DyeColor;
+import java.util.stream.Stream;
+import java.util.stream.Collectors;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
@@ -336,6 +341,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
         add("config.jade.plugin_rttc.status", "Status of machines");
+        ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> addBlock(cable, colorName(color) + " Redstone Cable"));
+        add("message.rttc.redstone_cable.signal", "Redstone signal: %s");
+        add("message.rttc.redstone_cable.too_long", "Too long: only %s cables can be connected");
+        add("jei.rttc.redstone_cable", "Carries a redstone signal up walls, over ceilings and around corners, without getting weaker. It gives the signal to every block it touches. Colours don't mix.");
         add("block.rttc.logic_plate", "Logic Plate");
         add("message.rttc.logic_plate.and", "AND: on with signals from left and right");
         add("message.rttc.logic_plate.or", "OR: on with any signal");
@@ -541,5 +550,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.crucible", "%s s at %s \u00b0C");
         add("jei.rttc.bloomery.time", "%s s");
         add("jei.rttc.bloomery.steam", "Steam: %s s, half the charcoal");
+    }
+
+    /** "Light Blue" */
+    private static String colorName(DyeColor color) {
+        return Stream.of(color.getName().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
     }
 }

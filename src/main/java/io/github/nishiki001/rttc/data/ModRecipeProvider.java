@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.Criterion;
@@ -487,6 +488,13 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOT_AIR_BALLOON)
                 .pattern("WWW").pattern("SFS").pattern("TPT").define('W', ItemTags.WOOL).define('S', Tags.Items.STRINGS).define('F', Items.FURNACE).define('T', ItemTags.PLANKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ModBlocks.REDSTONE_CABLES.forEach((color, cable) -> {
+            Item wool = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_wool"));
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, cable, 12).pattern(" W ").pattern("RRR").pattern(" W ").define('W', wool).define('R', Tags.Items.DUSTS_REDSTONE)
+                    .group("redstone_cable").unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, cable, 8).pattern("CCC").pattern("CDC").pattern("CCC").define('C', ModTags.REDSTONE_CABLES).define('D', color.getTag())
+                    .group("redstone_cable").unlockedBy("has_cable", has(ModTags.REDSTONE_CABLES)).save(output, RTTC.id("dye_" + getItemName(cable)));
+        });
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.LOGIC_PLATE, 2)
                 .pattern("TRT").pattern("RPR").pattern("SSS").define('T', Items.REDSTONE_TORCH).define('R', Tags.Items.DUSTS_REDSTONE).define('P', ModTags.IRON_PLATES).define('S', Items.STONE)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);

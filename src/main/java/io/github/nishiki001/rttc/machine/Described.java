@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** A block entity without a screen that tells in one line how it is doing. */
 public interface Described {
@@ -47,6 +50,13 @@ public interface Described {
     @Nullable
     static Component of(ServerLevel level, BlockPos pos) {
         BlockEntity entity = level.getBlockEntity(pos);
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof MultiblockController controller) {
+            Direction facing = state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
+            if (controller.multiblock().status(level, pos, facing) != MultiblockPattern.Status.FORMED) {
+                return null; // what it would say is only true for a whole one
+            }
+        }
         if (entity instanceof Described machine) {
             return machine.describe();
         }

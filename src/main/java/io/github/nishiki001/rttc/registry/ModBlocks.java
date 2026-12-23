@@ -59,6 +59,7 @@ import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
+import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
@@ -96,6 +97,7 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
@@ -293,6 +295,7 @@ public final class ModBlocks {
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final Map<DyeColor, DeferredBlock<RedstoneCableBlock>> REDSTONE_CABLES = redstoneCables();
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
     public static final DeferredBlock<RadioBlock> RADIO = ModRegistries.BLOCKS.register("radio",
@@ -347,6 +350,14 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties pipe() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
+
+    private static Map<DyeColor, DeferredBlock<RedstoneCableBlock>> redstoneCables() {
+        Map<DyeColor, DeferredBlock<RedstoneCableBlock>> cables = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            cables.put(color, ModRegistries.BLOCKS.register(color.getName() + "_redstone_cable", () -> new RedstoneCableBlock(color, cable().mapColor(color).sound(SoundType.WOOL))));
+        }
+        return cables;
     }
 
     private static BlockBehaviour.Properties cable() {

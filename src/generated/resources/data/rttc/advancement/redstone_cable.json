@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#rttc:redstone_cables"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.redstone_cable.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:red_redstone_cable"
+    },
+    "title": {
+      "translate": "advancements.rttc.redstone_cable.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
