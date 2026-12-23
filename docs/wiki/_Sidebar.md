@@ -1,39 +1,72 @@
 - [Home](Home.md)
 - [Progression](Progression.md)
 - [Recipes](Recipes.md)
+
+## Chapters
+
+- [1. Stone Age](Chapter-1-Stone-Age.md)
+- [2. Water and Wind](Chapter-2-Water-and-Wind.md)
+- [3. Steam](Chapter-3-Steam.md)
+- [4. Steel and Rails](Chapter-4-Steel-and-Rails.md)
+- [5. Electricity](Chapter-5-Electricity.md)
+- [6. Atom and Moon](Chapter-6-Atom-and-Moon.md)
+
+## Metal
+
 - [Charcoal Pit](Charcoal-Pit.md)
 - [Bloomery](Bloomery.md)
-- [Farming](Farming.md)
-- [Water Power](Water-Power.md)
-- [Leather](Leather.md)
 - [Crucible](Crucible.md)
+- [Coke and Steel](Coke-and-Steel.md)
+
+## Power
+
+- [Water Power](Water-Power.md)
 - [Wind Power](Wind-Power.md)
 - [Steam](Steam.md)
-- [Pipes](Pipes.md)
-- [Tanks](Tanks.md)
-- [Coke and Steel](Coke-and-Steel.md)
-- [Belts, Fans and Lifts](Conveyor-Belts.md)
-- [Trains](Trains.md)
-- [Hot Air Balloon](Balloon.md)
-- [Steamboat](Steamboat.md)
-- [Storage Crates](Crates.md)
-- [Logic and Cables](Logic.md)
-- [Weather Rockets](Weather-Rockets.md)
-- [Zip Line](Zip-Line.md)
-- [Passenger Tube](Passenger-Tube.md)
-- [Liquid Experience](Experience.md)
-- [Trade](Trade.md)
-- [Roads](Roads.md)
-- [To the Moon](Moon.md)
-- [Ruins](Ruins.md)
-- [Gear](Gear.md)
 - [Electricity](Electricity.md)
 - [Oil](Oil.md)
-- [Defence](Defence.md)
-- [Explosives](Explosives.md)
 - [Nuclear Power](Nuclear.md)
+
+## Moving things
+
+- [Pipes](Pipes.md)
+- [Belts, Fans and Lifts](Conveyor-Belts.md)
+- [Trains](Trains.md)
+- [Storage Crates](Crates.md)
+- [Tanks](Tanks.md)
+
+## Control
+
 - [Gauge](Gauge.md)
 - [Control Room](Control-Room.md)
+- [Logic and Cables](Logic.md)
 - [Radio](Radio.md)
+
+## Farm and trade
+
+- [Farming](Farming.md)
+- [Leather](Leather.md)
+- [Trade](Trade.md)
+- [Liquid Experience](Experience.md)
+
+## Getting around
+
+- [Zip Line](Zip-Line.md)
+- [Hot Air Balloon](Balloon.md)
+- [Steamboat](Steamboat.md)
+- [Roads](Roads.md)
+- [Passenger Tube](Passenger-Tube.md)
+- [To the Moon](Moon.md)
+
+## You and your base
+
+- [Gear](Gear.md)
+- [Defence](Defence.md)
+- [Explosives](Explosives.md)
 - [Factory Blocks](Factory.md)
+- [Weather Rockets](Weather-Rockets.md)
+
+## The world
+
 - [Classic World](Classic-World.md)
+- [Ruins](Ruins.md)

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.manual;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -44,6 +45,7 @@ public final class ManualTests {
                 case Manual.Heading heading -> List.of(heading.text());
                 case Manual.Paragraph paragraph -> List.of(paragraph.text());
                 case Manual.Table table -> table.rows().stream().flatMap(List::stream).toList();
+                case Manual.Picture picture -> List.of(picture.caption());
             };
             texts.forEach(text -> Manual.inline(text, s -> s).visit((style, part) -> {
                 if (style.getClickEvent() != null && style.getClickEvent().getAction() == ClickEvent.Action.CHANGE_PAGE) {
@@ -81,6 +83,28 @@ public final class ManualTests {
         h.succeed();
     }
 
+    /** Also every multiblock is shown somewhere. */
+    @GameTest(template = EMPTY)
+    public static void picturesExist(GameTestHelper h) {
+        Set<String> structures = new TreeSet<>();
+        for (Manual.Page page : pages(h).values()) {
+            for (Manual.Block block : page.blocks()) {
+                if (block instanceof Manual.Picture picture) {
+                    if (picture.structure() == null) {
+                        h.assertTrue(RTTC.class.getResource("/assets/rttc/" + Manual.FOLDER + picture.file()) != null, page.file() + " shows " + picture.file());
+                    } else {
+                        structures.add(picture.structure());
+                        h.assertTrue(BuiltInRegistries.BLOCK.get(RTTC.id(picture.structure())) instanceof MultiblockController, page.file() + " shows " + picture.structure());
+                    }
+                }
+            }
+        }
+        Set<String> all = BuiltInRegistries.BLOCK.stream().filter(block -> block instanceof MultiblockController).map(block -> BuiltInRegistries.BLOCK.getKey(block).getPath()).collect(Collectors.toCollection(TreeSet::new));
+        all.removeAll(structures);
+        h.assertTrue(all.isEmpty(), "never shown: " + all);
+        h.succeed();
+    }
+
     /** Tables without a header are recipes, which are shown with items. */
     @GameTest(template = EMPTY)
     public static void recipesNameRealItems(GameTestHelper h) {
@@ -94,8 +118,9 @@ public final class ManualTests {
 
     @GameTest(template = EMPTY)
     public static void readsMarkdown(GameTestHelper h) {
-        Manual.Page page = Manual.parse("a.md", List.of("# One *", "", "Some **bold", "text** and [a link](B-C.md#two-three).", "- first", "  goes on", "- second", "", "| | |", "|---|---|", "| x | |", "## Two, three", "end"));
-        h.assertTrue(page.blocks().size() == 7 && page.title().equals("One *"), "should have 7 parts, has " + page.blocks());
+        Manual.Page page = Manual.parse("a.md", List.of("# One *", "", "Some **bold", "text** and [a link](B-C.md#two-three).", "- first", "  goes on", "- second", "", "| | |", "|---|---|", "| x | |", "## Two, three", "end", "![A mill](images/structures/stamp_mill.png)"));
+        h.assertTrue(page.blocks().size() == 8 && page.title().equals("One *"), "should have 8 parts, has " + page.blocks());
+        h.assertTrue(page.blocks().getLast() instanceof Manual.Picture picture && "stamp_mill".equals(picture.structure()) && new Manual.Picture("", "images/a.png").structure() == null, "should be a structure");
         h.assertTrue(Manual.plain(page.blocks().get(1)).equals("Some bold text and a link."), "should join lines");
         h.assertTrue(page.blocks().get(2).equals(new Manual.Paragraph("•", 1, "first goes on")), "should be a list");
         h.assertTrue(page.blocks().get(4).equals(new Manual.Table(List.of(List.of("", ""), List.of("x", "")))), "should be a table");

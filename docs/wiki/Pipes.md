@@ -18,6 +18,8 @@ Hoppers can push into pipes too. Machines that throw their output out of the fro
 
 ## Taking things out
 
+![The actuator drives the Extractor Pipe on the chest](images/item_pipes.png)
+
 Other pipes don't pull anything out of a chest. For that you need two things:
 
 1. An **Extractor Pipe** that touches the chest. It takes from everything it touches, and hands it to the pipes next to it, never to another chest.
@@ -77,7 +79,9 @@ there; you keep the item. Click with an empty hand to clear it.
 
 ## Fluid pipes
 
-Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. You can **see what flows** through the holes in
+![Water flows from one tank to the other](images/fluid_pipes.png)
+
+Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. They have a thin **pale yellow line** along their edges; pipes for items have none. You can **see what flows** through the holes in
 their walls; some seconds after the last of it they look empty again.
 
 [Pumps](Steam.md#pump) push into them, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything the pipes touch, in

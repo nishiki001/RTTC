@@ -1,5 +1,7 @@
 # Leather
 
+![A water wheel turns the vat](images/vat.png)
+
 Cows are still the quick way. Without them, an **Agitated Vat** turns rotten flesh into leather, slowly.
 
 ## What you need

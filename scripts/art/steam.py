@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE_BLOCK, COPPER, IRON, shade, tinted
+from ramps import BRONZE_BLOCK, COPPER, IRON, STEEL, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 art = zipfile.ZipFile(sys.argv[1])
@@ -72,8 +72,12 @@ def with_opening(colour, x0, y0, x1, y1):
 
 with_opening(lambda x, y: shade(IRON, 0), 3, 5, 12, 11).save(OUT / "drill_front.png", optimize=True)
 with_opening(lambda x, y: (44, 84, 200) if y > 6 and (x + y) % 5 else (96, 140, 236) if y > 5 else (30, 34, 48), 5, 3, 10, 12).save(OUT / "pump_side.png", optimize=True)
-def pipe(metal, sleeve=None):
-    """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in metal frames around glass. A sleeve fills the arms."""
+WAX = (250, 236, 168), (230, 208, 128)
+
+
+def pipe(metal, sleeve=None, fluid=False):
+    """A cross: the middle 8 pixels are the pipe's core, and the arms reach to the edges, in metal frames around glass.
+    A sleeve fills the arms. Those for fluids have a line of wax along the inside of the frame."""
     im = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
@@ -86,6 +90,8 @@ def pipe(metal, sleeve=None):
             if edge or rim:
                 level = 0.85 if x == 4 or y == 4 else 0.5 if core else 0.65
                 im.putpixel((x, y), (*shade(metal, level), 255))
+            elif fluid and (x in (5, 10) and across or y in (5, 10) and along):
+                im.putpixel((x, y), (*WAX[0 if 5 in (x, y) else 1], 255))
             elif sleeve and not core:
                 im.putpixel((x, y), (*sleeve, 255))
             elif core and (x, y) in ((6, 8), (7, 7), (8, 6)):
@@ -98,8 +104,8 @@ GOLD = [(100, 56, 8), (176, 116, 20), (220, 168, 36), (246, 212, 60), (255, 240,
 WOOD = [(58, 44, 22), (96, 76, 42), (128, 102, 60), (156, 127, 78), (184, 152, 98), (200, 170, 116)]  # as oak planks
 DIAMOND = [(12, 76, 74), (28, 128, 124), (52, 184, 176), (110, 226, 216), (190, 250, 244), (230, 255, 252)]
 for name, metal in (("stone", STONE), ("item", BRONZE_BLOCK), ("iron", IRON), ("golden", GOLD), ("diamond", DIAMOND), ("fluid", COPPER), ("wooden", WOOD)):
-    pipe(metal).save(OUT / f"{name}_pipe.png", optimize=True)
-pipe(WOOD, (62, 104, 190)).save(OUT / "wooden_fluid_pipe.png", optimize=True)
+    pipe(metal, fluid=name == "fluid").save(OUT / f"{name}_pipe.png", optimize=True)
+pipe(WOOD, fluid=True).save(OUT / "wooden_fluid_pipe.png", optimize=True)
 pipe(IRON, shade(IRON, 0.45)).save(OUT / "iron_pipe_out.png", optimize=True)  # the way out
 for side, colour in (("down", 0x3C3C40), ("up", 0xE8E8E8), ("north", 0x3C64D2), ("south", 0xC83232), ("west", 0x3CA03C), ("east", 0xE6C832)):  # as in SortingPipeScreen
     pipe(DIAMOND, (colour >> 16, colour >> 8 & 255, colour & 255)).save(OUT / f"diamond_pipe_{side}.png", optimize=True)
@@ -149,9 +155,9 @@ top().save(OUT / "boiler_top.png", optimize=True)
 flywheel().save(OUT / "flywheel.png", optimize=True)
 
 
-def encased(name):
-    """An adobe block in a frame of bronze with a rivet in each corner. Its mouth, if it has one, stays free."""
-    im, bricks = (Image.open(OUT / f"{n}.png").convert("RGBA") for n in (name, "adobe_bricks"))
+def encased(name, plain="adobe_bricks", metal=BRONZE_BLOCK):
+    """A block of bricks in a frame of metal with a rivet in each corner. Its mouth, if it has one, stays free."""
+    im, bricks = (Image.open(OUT / f"{n}.png").convert("RGBA") for n in (name, plain))
     for y in range(16):
         for x in range(16):
             edge = min(x, y, 15 - x, 15 - y)
@@ -159,10 +165,11 @@ def encased(name):
             if (edge < 2 or corner) and im.getpixel((x, y)) == bricks.getpixel((x, y)):
                 rivet = min(x, 15 - x) == 1 and min(y, 15 - y) == 1
                 level = 0.95 if rivet else 0.75 if x == 0 or y == 0 else 0.25 if x == 15 or y == 15 else 0.55
-                im.putpixel((x, y), (*shade(BRONZE_BLOCK, level), 255))
+                im.putpixel((x, y), (*shade(metal, level), 255))
     return im
 
 
+encased("fire_bricks", "fire_bricks", STEEL).save(OUT / "encased_fire_bricks.png", optimize=True)
 encased("adobe_bricks").save(OUT / "encased_adobe_bricks.png", optimize=True)
 for hearth in ("bloomery_front", "bloomery_front_on", "crucible_front", "crucible_front_on"):
     encased(hearth).save(OUT / f"steam_{hearth}.png", optimize=True)
@@ -178,7 +185,7 @@ for name, fire in (("large_boiler_front", "furnace_front"), ("large_boiler_front
     im.paste(mouth, (1, 8))
     im.paste(mouth, (7, 8))
     im.save(OUT / f"{name}.png", optimize=True)
-    steel = Image.open(OUT / "machine_casing.png").convert("RGBA")
+    steel = Image.open(OUT / "encased_fire_bricks.png").convert("RGBA")
     steel.paste(im.crop((0, 0, 16, 16)).crop((1, 8, 15, 14)), (1, 8))
     steel.paste(im.crop((6, 1, 11, 6)), (6, 1))
     steel.save(OUT / f"{name.replace('large', 'steel')}.png", optimize=True)

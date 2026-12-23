@@ -21,6 +21,8 @@ The bigger one keeps what was in the smaller one, so you can upgrade a full crat
 
 ## On the front
 
+![Crates show what is in them](images/crates.png)
+
 - **Right-click** puts in what you hold. With an **empty hand** it puts in everything of that kind that you carry.
 - **Left-click** takes out a stack, **sneak and left-click** a single item.
 - **Sneak and right-click with an empty hand** locks the crate: it stays with its kind also when it is empty, and the number turns golden. Good for sorting. The same again unlocks it.

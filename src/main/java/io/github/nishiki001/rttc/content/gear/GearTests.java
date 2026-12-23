@@ -1,26 +1,9 @@
 package io.github.nishiki001.rttc.content.gear;
 
-import org.jetbrains.annotations.Nullable;
-import net.minecraft.world.inventory.CraftingMenu;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.MenuProvider;
-import java.util.OptionalInt;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.core.registries.BuiltInRegistries;
-import io.github.nishiki001.rttc.registry.ModTags;
-import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyItem;
@@ -29,35 +12,54 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.core.SectionPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RepeaterBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 /** Backpack, diving helmet, rock drill and steam whistle. */
 @GameTestHolder(RTTC.MODID)
@@ -463,6 +465,25 @@ public final class GearTests {
         h.useBlock(pipe, player);
         h.assertBlockProperty(pipe, CalliopeBlock.NOTE, 1);
         h.succeed();
+    }
+
+    /** A melody as the manual builds it: redstone cable at each pipe, and a repeater between one and the next. */
+    @GameTest(template = EMPTY)
+    public static void calliopePlaysMelody(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 2, 1);
+        for (int i = 0; i < 2; i++) {
+            BlockPos cable = start.east(2 * i);
+            h.setBlock(cable.below(), Blocks.STONE);
+            h.setBlock(cable.south(), ModBlocks.CALLIOPE.get());
+            h.<WhistleBlockEntity>getBlockEntity(cable.south()).inlet.fill(new FluidStack(ModFluids.STEAM.get(), 100), IFluidHandler.FluidAction.EXECUTE);
+            h.setBlock(cable, ModBlocks.REDSTONE_CABLES.get(DyeColor.RED).get());
+        }
+        h.setBlock(start.east().below(), Blocks.STONE);
+        h.setBlock(start.east(), Blocks.REPEATER.defaultBlockState().setValue(RepeaterBlock.FACING, Direction.WEST).setValue(RepeaterBlock.DELAY, 4));
+        WhistleBlockEntity first = h.getBlockEntity(start.south()), second = h.getBlockEntity(start.east(2).south());
+        h.setBlock(start.west(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(4, () -> h.assertTrue(first.inlet.getFluidInTank(0).getAmount() < 100 && second.inlet.getFluidInTank(0).getAmount() == 100, "only the first note so far"));
+        h.succeedWhen(() -> h.assertTrue(second.inlet.getFluidInTank(0).getAmount() < 100, "the second note should follow"));
     }
 
     /** Every block a wrench turns stays what it is, keeps its block entity and comes round again. */

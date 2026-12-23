@@ -60,6 +60,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BRICK_DUST.get());
                         out.accept(ModItems.FIRE_CLAY.get());
                         out.accept(ModItems.FIRE_BRICKS.get());
+                        out.accept(ModItems.ENCASED_FIRE_BRICKS.get());
                         out.accept(ModItems.COKE_OVEN.get());
                         out.accept(ModItems.COKE.get());
                         out.accept(ModFluids.CREOSOTE.bucket.get());

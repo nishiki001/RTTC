@@ -66,6 +66,8 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 ## Sentry Gun
 
+![Wire, mines and a sentry gun](images/defence.png)
+
 | | | |
 |---|---|---|
 | | Dispenser | |

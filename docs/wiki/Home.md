@@ -4,55 +4,25 @@ RTTC is a casual tech mod for Minecraft 1.21.1 (NeoForge) with the feel of old M
 
 You can read these pages in the game: you get a **manual** with your first log (or make one of Flint and 2 Leaves). Without it, press **H**. Over an item in your inventory, H looks that item up.
 
-- **[Progression](Progression.md)**: what to do, step by step. **Start here.**
-- **[Recipes](Recipes.md)**: every RTTC recipe, and which vanilla recipes changed
-- **[Charcoal Pit](Charcoal-Pit.md)**: lots of charcoal without a furnace
-- **[Bloomery](Bloomery.md)**: how to make iron
-- **[Water Power](Water-Power.md)**: shafts, the water wheel, saw, bellows and millstone
-- **[Wind Power](Wind-Power.md)**: the windmill and its formula
-- **[Steam](Steam.md)**: boilers, engine, steam bloomery, steam crucible, trip hammer, pump, drill and steam cannon
-- **[Pipes](Pipes.md)**: move items, water and steam
-- **[Trains](Trains.md)**: the steam locomotive and coupled carts
-- **[Tanks](Tanks.md)**: store water, lava and more
-- **[Farming](Farming.md)**: flax for string, rice, the harvester and the tree saw
-- **[Leather](Leather.md)**: from rotten flesh, in the agitated vat
-- **[Gear](Gear.md)**: backpack, diving helmet, drills, chainsaw, magnet, ender pouch, ore scanner, mining laser, jetpack, electric clothes, steam whistle and world anchor
-- **[Coke and Steel](Coke-and-Steel.md)**: coke oven, creosote and blast furnace
-- **[Belts, Fans and Lifts](Conveyor-Belts.md)**: move things and yourself
-- **[Electricity](Electricity.md)**: dynamo, cables, accumulator, macerator, quarry and more
-- **[Nuclear Power](Nuclear.md)**: a reactor you lay out yourself, and the steam turbine
-- **[Oil](Oil.md)**: black fountains, how to pump them dry, and what to do with diesel and tar
-- **[Gauge](Gauge.md)**: shows how full or busy a machine is, also to redstone
-- **[Control Room](Control-Room.md)**: big display boards for your machines, and an alarm
-- **[Radio](Radio.md)**: redstone through the air
-- **[Weather Rockets](Weather-Rockets.md)**: end a storm, or begin one
-- **[Defence](Defence.md)**: barbed wire, land mines and sentry guns
-- **[Steamboat](Steamboat.md)**: twice as fast on water, with a chest
-- **[Zip Line](Zip-Line.md)**: slide down a rope between two posts
-- **[Passenger Tube](Passenger-Tube.md)**: fly through your base in a glass tube
-- **[Liquid Experience](Experience.md)**: keep your levels in a tank
-- **[Trade](Trade.md)**: a parcel office that pays in emeralds, and a villager who is an engineer
-- **[Roads](Roads.md)**: a car, a fuel pump and road markings
-- **[To the Moon](Moon.md)**: the biggest thing to build. It needs something from everywhere
-- **[Ruins and the bunker](Ruins.md)**: old sheds, a derailed train and a brickworks to find
-- **[Logic Plate and Redstone Cable](Logic.md)**: all redstone gates in one block, and cables that climb walls
-- **[Storage Crates](Crates.md)**: thousands of one item in one block
-- **[Hot Air Balloon](Balloon.md)**: the slow way to travel
-- **[Factory Blocks](Factory.md)**: beams, catwalks, roller shutters and more, for the looks
-- **[Explosives](Explosives.md)**: dynamite, industrial TNT and the nuke
-- **[Crucible](Crucible.md)**: bronze from copper and tin
-- **[Classic World](Classic-World.md)**: the old-style world type
+![A steam engine, a dynamo and the first electric machines](images/electric.png)
 
-## What's in the mod right now
+## Where to begin
 
-| Stage | Status |
-|---|---|
-| Stone age: flint tools, fire starter, charcoal pit, bloomery | Playable |
-| Water and wind: shafts, water wheel, windmill, saw, bellows, millstone, crucible, bronze | Playable |
-| Steam: boilers, engines, item pipes | Playable |
-| Steel: coke oven, blast furnace, beam engine, belts, lift, stamp mill | Playable |
-| Rails: steam locomotive, stations, tunnel bore | Playable |
-| Electricity and nuclear power | Playable |
+- **New here?** Read [1. Stone Age](Chapter-1-Stone-Age.md). Each chapter ends where the next one begins.
+- **Know your way?** [Progression](Progression.md) is the whole mod on one page.
+- **Looking for something?** Use the search at the top, or point at an item and press **H**. [Recipes](Recipes.md) has all recipes, also the vanilla ones that changed.
+- **Something stands still?** Right-click it with an **empty hand**. Nearly everything in this mod tells you what it is missing.
+
+## The six chapters
+
+1. **[Stone Age](Chapter-1-Stone-Age.md)**: a tower of clay bricks, and the first iron
+2. **[Water and Wind](Chapter-2-Water-and-Wind.md)**: shafts that turn, a saw, a windmill, bronze
+3. **[Steam](Chapter-3-Steam.md)**: boilers, engines, the trip hammer and pipes
+4. **[Steel and Rails](Chapter-4-Steel-and-Rails.md)**: coke, the blast furnace, the beam engine and trains
+5. **[Electricity](Chapter-5-Electricity.md)**: what volts and watts are, a workshop, a quarry
+6. **[The Atom and the Moon](Chapter-6-Atom-and-Moon.md)**: a reactor you lay out yourself, and a rocket
+
+All other pages look at one thing each, with every number. The list at the side sorts them by topic.
 
 ## What's different from normal Minecraft
 

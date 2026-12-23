@@ -4,6 +4,8 @@ Three crops besides Minecraft's own: flax, rice and [coffee](#coffee). **Flax Se
 
 ## Flax
 
+![Flax, coffee and rice](images/crops.png)
+
 Gives string without spiders. Hoe the ground near water and plant the seeds, like wheat. It is ripe when it has blue flowers: then you get
 1 string and 1 to 4 seeds.
 
@@ -82,6 +84,8 @@ Any planks will do:
 
 ## Shearer
 
+![A trough, a shearer, and a field with a sprinkler](images/livestock.png)
+
 | | | |
 |---|---|---|
 | Treated Planks | Iron Shaft | Treated Planks |
@@ -100,6 +104,8 @@ The sheep need grass to grow their wool again.
 
 ## Harvester
 
+![It cuts and plants a field of 9 x 9](images/harvester.png)
+
 Four long scythes on a hub. It cuts everything ripe in a field of **9 x 9**, plants it again, and puts the rest out at its front.
 
 1. Make a field of 9 x 9 with water in the middle.
@@ -111,6 +117,8 @@ It looks after wheat, carrots, potatoes, beetroots, flax, rice, coffee, nether w
 wheel, 8 with a windmill and 4 with a steam engine.
 
 ## Tree Saw
+
+![The whole tree at once](images/tree_saw.png)
 
 Place it with the blade against a trunk or a sapling. It fells the **whole tree**, leaves and all, and plants a sapling if one fell. Wood, apples and more saplings come out at the
 **back**.

@@ -4,6 +4,8 @@ The biggest thing there is to build. It needs [steel](Coke-and-Steel.md), [diese
 
 ## Launch Pad
 
+![Mission Control and its pad](images/structures/mission_control.png)
+
 | | | |
 |---|---|---|
 | Glass Pane | Radar | Glass Pane |
@@ -20,6 +22,8 @@ This is **Mission Control**, the front of the pad. The pad takes, too:
 JEI shows it in 3D, and a right-click tells what is missing. **Above the pad there must be nothing but sky.**
 
 ## Rocket
+
+![The rocket on its pad](images/rocket.png)
 
 The rocket isn't made of blocks. **Bring the parts to Mission Control**, by hand or with [pipes](Pipes.md), and it grows on the pad:
 
@@ -60,6 +64,8 @@ After the climb you stand on the Moon, next to your **Return Capsule**. It stays
 If Mission Control is gone, the capsule brings you to your bed.
 
 ## On the Moon
+
+![Life support, solar panels, a lander and an outpost](images/moon.png)
 
 - **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule and around a running life support, and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.

@@ -214,11 +214,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
                 .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ENCASED_ADOBE_BRICKS, 2)
-                .pattern("PA").pattern("AP")
-                .define('P', ModTags.BRONZE_PLATES).define('A', ModItems.ADOBE_BRICKS)
-                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES))
-                .save(output);
+        encased(output, ModItems.ADOBE_BRICKS, ModTags.BRONZE_PLATES, ModItems.ENCASED_ADOBE_BRICKS);
+        encased(output, ModItems.FIRE_BRICKS, ModTags.STEEL_PLATES, ModItems.ENCASED_FIRE_BRICKS);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_HATCH)
                 .requires(ModItems.BRONZE_CASING).requires(ModItems.FLUID_PIPE)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING))
@@ -702,6 +699,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 Map.entry(Items.AMETHYST_SHARD, 8), Map.entry(Items.PRISMARINE_CRYSTALS, 8), Map.entry(Items.OBSIDIAN, 8), Map.entry(Items.CLAY_BALL, 32), Map.entry(Items.SLIME_BALL, 8), Map.entry(Items.ENDER_PEARL, 2))
                 .forEach((item, count) -> new SingleItemRecipeBuilder(RecipeCategory.MISC, CopyingRecipe::new, Ingredient.of(item), item, count)
                         .unlockedBy("has_item", has(item)).save(output, RTTC.id("copying/" + getItemName(item))));
+    }
+
+    private static void encased(RecipeOutput output, ItemLike bricks, TagKey<Item> plates, ItemLike to) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, to, 2).pattern("PA").pattern("AP").define('P', plates).define('A', bricks)
+                .unlockedBy("has_plate", has(plates)).save(output);
     }
 
     /** Bricks out of a furnace, or twice as fast out of vanilla's blast furnace. */

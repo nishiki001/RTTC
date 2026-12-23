@@ -2,6 +2,8 @@
 
 ## Finding it
 
+![A fountain in the desert](images/oil.png)
+
 Look for a **black fountain** that stands in a pool. Most are in **deserts**; elsewhere on land they are rare. Under the fountain, a narrow shaft leads down to a big ball of oil, 20 to 35 blocks deep.
 
 A well holds between **300 and 1000 buckets**, and then it is empty. There is always another desert.
@@ -17,6 +19,8 @@ The pump lowers its hose while the oil sinks, and takes everything down to the l
 Oil is thick and flows slowly. Don't fall in: you see nothing.
 
 ## Refinery
+
+![Refinery](images/structures/refinery.png)
 
 Turns oil into **diesel** and **tar**. You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` [Hardened Glass](Factory.md#hardened-glass), `H` a Fluid Hatch, `R` the
 Refinery block, which stands in front. From above:
@@ -34,6 +38,8 @@ Refinery block, which stands in front. From above:
 - Tar that has no room is **burnt off** at the top, so you can ignore it. When there is no room for diesel, the refinery stops.
 
 ## Diesel Generator
+
+![Diesel Generator](images/structures/diesel_generator.png)
 
 **24 kW with 1000 V**, out of 24 mB of diesel a second. One refinery is enough for almost three of them. You need **15 Machine Casings, 4 Hardened Glass, 1 Power Terminal, 1 Fluid Hatch and 1 Diesel Generator block**. `M` is
 Machine Casing, `G` Hardened Glass, `T` the Power Terminal, `H` the Fluid Hatch, `D` the Diesel Generator block. `.` stays empty: the pistons move there. From above:

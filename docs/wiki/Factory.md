@@ -4,6 +4,8 @@ What a factory looks like. Nothing here does any work, so they are cheap: you ne
 
 ## Steel Beam
 
+![Beams, a catwalk, a roller shutter and walls of iron](images/factory.png)
+
 **16 Steel Beams**
 
 | | | |
@@ -150,6 +152,8 @@ Shows one thing under glass, slowly turning. Right-click with it to put it in, a
 
 ## Paintings
 
+![Our six paintings](images/paintings.png)
+
 Hang up a few vanilla Paintings, and you find six of ours among them: a factory in the evening, gears, a blueprint, a train, a warning sign and an atom.
 
 ## Hardened Glass
@@ -195,6 +199,8 @@ Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has
 - Adobe Bricks, Kiln Bricks, Fire Bricks, Moon Stone, Moon Bricks, Reinforced Stone and Bronze Casings come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
 
 ## Disco Floor
+
+![A disco floor, smoke, neon and a phonograph](images/party.png)
 
 | | | |
 |---|---|---|

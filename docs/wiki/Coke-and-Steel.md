@@ -6,7 +6,9 @@ Adobe Bricks **fired a second time**: put the blocks into a furnace, one gives o
 
 ## Coke Oven
 
-Bakes coal into **coke**, which burns twice as long as coal. It needs no fuel and no power, only a [Fluid Hatch](Steam.md#large-boiler), so you need bronze first.
+![Coke Oven](images/structures/coke_oven.png)
+
+Bakes coal into **coke**, which burns twice as long as coal. It needs no fuel and no power, only a [Fluid Hatch](Steam.md#large-boilers), so you need bronze first.
 
 You need **24 Kiln Bricks blocks, 1 Fluid Hatch and 1 Coke Oven block** ([recipes](Recipes.md#coke-and-steel)). `F` is Kiln Bricks, `H` the Fluid Hatch, `O` the Coke
 Oven block, `.` stays empty. An old oven of Fire Bricks still works.
@@ -43,6 +45,8 @@ They stand the heat that makes steel, and for that they need something **from th
 The blast furnace takes 39 of them: 80 clay balls (half of them for the bricks) and 10 blaze powder, which is 3 blaze rods in a millstone.
 
 ## Blast Furnace
+
+![Blast Furnace](images/structures/blast_furnace.png)
 
 Turns **iron ingots and coke into steel**, 1 steel from 1 iron and 1 coke.
 

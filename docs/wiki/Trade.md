@@ -4,6 +4,8 @@ What to do with all those plates? Sell them.
 
 ## Parcel Office
 
+![A parcel office, a drafting table and an engineer](images/trade.png)
+
 | | | |
 |---|---|---|
 | String | Paper | String |
@@ -11,6 +13,8 @@ What to do with all those plates? Sell them.
 | Treated Planks | Treated Planks | Treated Planks |
 
 **Somebody far away wants something, and pays in emeralds.** The front shows what it is and how many are still missing.
+
+You don't have to send anything: the parcel goes off by itself when it is full, and the pay is in the box at once.
 
 1. **Right-click** with the goods, or bring them with a hopper or an [item pipe](Pipes.md). It takes only what is wanted, as new, and no more.
 2. When the parcel is full, **right-click with an empty hand** to take the emeralds. Hoppers and [actuators](Pipes.md#mechanical-actuator) can take them, too.

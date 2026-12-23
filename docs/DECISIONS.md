@@ -512,3 +512,8 @@
   be 156 smelts. Coke ovens of fire bricks stay valid.
 - 2026-12-23: Large boilers are a `BoilerTier` (bronze, steel, room for more) with one shape of 3x3x4, and heat up. A full one stays hot, or with little to do it would burn its coal cold. A 3x3x3 boiler from before misses its new parts and says which. The steel one feeds two beam engines or a steam turbine.
 - 2026-12-23: The shearer is a box with a spinning roller of blades (Anton: the shears were overcomplicated).
+- 2026-12-23: The steel boiler's firebox is of Steel-Encased Fire Bricks, like the bronze one's of bronze-encased adobe (Anton). The first large boiler is called Large Bronze Boiler; its id stays `large_boiler`.
+- 2026-12-23: Every pipe for fluids has a pale yellow line, one pixel wide, along its edges, pipes for items have none. Copper and bronze look nearly the same, so the metal alone didn't tell them apart. Blue collars looked wrong (Anton); yellow is the wax that is going to seal them once there are bees.
+- 2026-12-23: The manual shows pictures (`![caption](images/x.png)` on a line of its own). One in `images/structures/` is named after a controller: the web shows the file, the game leaves it out of the jar and draws the live
+  `StructureView` that JEI uses, to turn and to take apart by layers, with what it needs beside it. A test wants every multiblock on some page. Pictures are PNG with few colours, 560 pixels wide.
+- 2026-12-23: The wiki has a chapter for each age (idea, first steps, how it fits together, usual mistakes, when to go on), and the other pages stay the reference with all numbers. `_Sidebar.md` groups them under headings.

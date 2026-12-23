@@ -1,5 +1,7 @@
 # Hot Air Balloon
 
+![A balloon over a road, and a steamboat](images/travel.png)
+
 | | | |
 |---|---|---|
 | White Wool | White Wool | White Wool |

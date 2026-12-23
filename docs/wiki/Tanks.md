@@ -1,5 +1,7 @@
 # Tanks
 
+![Metal chests, and tanks of all five kinds](images/tanks.png)
+
 A tank is a clear block that holds one fluid, and you can see how full it is.
 
 | Tank | Holds | Made from |

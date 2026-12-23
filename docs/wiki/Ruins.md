@@ -1,5 +1,7 @@
 # Ruins
 
+![A shed, a derailed train and a brickworks](images/ruins.png)
+
 Others have been here before you. In plains, forests and taigas, about one every 400 blocks, stands what they left:
 
 - **A miller's shed** with a rusty roof. Its millstone and the wooden shafts are still good.

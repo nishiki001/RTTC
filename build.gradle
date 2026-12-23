@@ -29,7 +29,7 @@ sourceSets.main.resources {
 // The wiki is also the manual in the game. Names of assets are in lower case.
 processResources {
     from('docs/wiki') {
-        include '*.md'
+        include '*.md', 'images/*.png' // those of multiblocks are for the web, the manual draws them itself
         into 'assets/rttc/manual'
         rename { it.toLowerCase(Locale.ROOT) }
     }

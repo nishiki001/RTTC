@@ -69,11 +69,21 @@ Put it on top of a boiler or a fluid pipe with steam. Right-click it or give it 
 
 ## Calliope Pipe
 
+![Seven pipes, each on its own note](images/steam_toys.png)
+
 **A steam organ.** Every pipe plays one of the **25 notes of a Note Block**, and you hear it 64 blocks away. Put a row of them on fluid pipes with steam.
 
 - Right-click it or give it a redstone signal to play it. A [radio](Radio.md) or a [redstone cable](Logic.md) for each note makes an organ that you can play from far away.
-- **Sneak and right-click** to tune it. The higher the note, the shorter the pipe.
+- **Sneak and right-click** to tune it. Each time it goes up by one half tone and tells you the note; after the 25th it begins again. The higher the note, the shorter the pipe.
 - A note takes 25 mB of steam.
+
+**How to play a melody.** One pipe has one note, so a melody is a row of pipes that sound one after the other:
+
+1. Put one pipe for each note of the melody on a line of fluid pipes with steam, and tune them.
+2. Put a piece of [redstone cable](Logic.md#redstone-cable) beside each pipe, and a **repeater** between each piece and the next. A repeater set to its longest waits for 0.4 seconds.
+3. A button at the beginning plays it once. A [logic plate](Logic.md#logic-plate) set to Clock plays it again and again.
+
+Or play by hand: right-click the pipes.
 
 ## Battery
 

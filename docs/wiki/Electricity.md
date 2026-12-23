@@ -1,8 +1,10 @@
 # Electricity
 
-A **[Dynamo](#dynamo)** makes it from a turning shaft, **[cables](#cables)** carry it, and machines use it. Power is in watts (W), stored energy in joules (J): 1 W for 1 second is 1 J.
+A **[Dynamo](#dynamo)** makes it from a turning shaft, **[cables](#cables)** carry it, and machines use it. Power is in watts (W), stored energy in joules (J): 1 W for 1 second is 1 J. If these words are new to you, [chapter 5](Chapter-5-Electricity.md) begins at the beginning.
 
 ## Dynamo
+
+![A steam engine with a dynamo, and a small workshop](images/electric.png)
 
 Put it in line with a shaft: the shaft goes in at its front or back and out at the other end, so you can put several behind each other. Cables connect to the other four sides.
 
@@ -24,6 +26,8 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 - Right-click a cable with an empty hand to see how much is made, used and lost.
 
 ## Power lines
+
+![A power line, and below it a zip line](images/power_line.png)
 
 **4 Power Line Insulators**
 
@@ -95,6 +99,8 @@ them from every side.
 
 ### Filler
 
+![A filler fills up a hole](images/filler.png)
+
 **Changes a whole piece of land**, block by block. Put **three Landmarks in an L** on the ground, up to 34 blocks apart, and the Filler right beside the middle one. A yellow box shows where it is going to work. **Sneak and right-click** it to choose:
 
 | Mode | What it does | How high without a fourth landmark |
@@ -138,6 +144,8 @@ ten times as fast. 100 V. Put it in front of your door.
 
 ### Solar Panel
 
+![Solar panels, moon panels, a lightning collector and a weather station](images/sky.png)
+
 Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
 to it from below and from the sides.
 
@@ -166,10 +174,14 @@ Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava,
 
 ## 1000 volts
 
+![Large boiler, beam engine, alternator, transformer, and machines for 100 V behind it](images/chain.png)
+
 Everything so far runs on 100 V. With 1000 V, cables lose **only 0.1%** for each block instead of 1%, so power can come from far away. But **machines for 100 V blow up** when they are on the same cable: only the
 casing is left. A bare cable with 1000 V hurts six times as much, too.
 
 ### Alternator
+
+![Alternator](images/structures/alternator.png)
 
 Turns the 16000 Nm of a whole [beam engine](Steam.md#beam-engine) into **48 kW** with 1000 V, as much as 40 dynamos. The steel shaft goes in at the front of the controller, and the cable connects to the Power Terminal at
 the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1 Power Terminal:
@@ -186,10 +198,14 @@ power of some dynamos a long way without an alternator.
 
 ### Tesla Coil
 
+![Tesla Coil](images/structures/tesla_coil.png)
+
 **Strikes monsters with lightning**: up to 3 of them every second, within 10 blocks, if it can see them. Each strike does 5 hearts of damage and takes 5 kJ. It needs 1000 V, and nothing while there are no monsters. A
 redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and a Block of Copper.
 
 ### Quarry
+
+![A quarry at work](images/quarry.png)
 
 **Digs everything away, down to bedrock**, and puts it out at its front: into a chest, a pipe or a conveyor belt. Yellow and black beams show what it will dig, and the space between them is cleared as well.
 

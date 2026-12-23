@@ -1,5 +1,7 @@
 # Roads
 
+![A road with a car and a fuel pump, a steamboat and a hot air balloon](images/travel.png)
+
 What [asphalt](Oil.md#what-else) is really for.
 
 ## Road Car

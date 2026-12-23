@@ -22,6 +22,8 @@ Belts are for looks and for big streams: items lie in the open, where anybody ca
 
 ## Fan
 
+![A belt around a corner into a chest, and a pig over a fan](images/belts.png)
+
 Blows away items, animals, monsters and you. It is made of 4 Treated Planks, 4 Iron Plates and a Wooden Shaft ([recipe](Recipes.md#shafts-and-machines)).
 
 - **300 Nm** on a shaft at any side but the front.
@@ -30,6 +32,8 @@ Blows away items, animals, monsters and you. It is made of 4 Treated Planks, 4 I
 - Sneak to resist.
 
 ## Lift
+
+![The cage hangs on its winch](images/lift.png)
 
 A cage on a rope that takes you down into your mine and up again. All it needs is a **Winch**: 4 Treated Planks, 3 String, an Iron Plate and an Iron Shaft
 ([recipe](Recipes.md#shafts-and-machines)).

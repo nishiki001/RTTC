@@ -10,14 +10,16 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import org.jetbrains.annotations.Nullable;
 
-/** Reads the part of Markdown that the wiki uses: headings, paragraphs, lists, tables, bold, code and links between pages. */
+/** Reads the part of Markdown that the wiki uses: headings, paragraphs, lists, tables, pictures, bold, code and links between pages. */
 public final class Manual {
     /** Where the build puts docs/wiki, with names in lower case. */
     public static final String FOLDER = "manual/";
     public static final String HOME = "home.md", CONTENTS = "_sidebar.md", RECIPES = "recipes.md";
+    private static final String STRUCTURES = "images/structures/";
 
-    public sealed interface Block permits Heading, Paragraph, Table {}
+    public sealed interface Block permits Heading, Paragraph, Table, Picture {}
 
     /** level is 1 for the title of the page. */
     public record Heading(int level, String text) implements Block {}
@@ -32,6 +34,15 @@ public final class Manual {
         }
     }
 
+    /** On a line of its own. file is as the link says it. */
+    public record Picture(String caption, String file) implements Block {
+        /** The multiblock it shows, by the name of its controller, or null for an ordinary picture. The manual draws those itself. */
+        @Nullable
+        public String structure() {
+            return this.file.startsWith(STRUCTURES) ? this.file.substring(STRUCTURES.length(), this.file.lastIndexOf('.')) : null;
+        }
+    }
+
     public record Page(String file, List<Block> blocks) {
         public String title() {
             return this.blocks.stream().filter(b -> b instanceof Heading).map(b -> plain(((Heading) b).text)).findFirst().orElse(this.file);
@@ -41,6 +52,7 @@ public final class Manual {
     private static final Pattern LIST = Pattern.compile("( *)([-*]|\\d+\\.) +(.*)");
     private static final Pattern QUOTE = Pattern.compile("^> ?");
     private static final Pattern HEADING = Pattern.compile("(#+) +(.*)");
+    private static final Pattern PICTURE = Pattern.compile("!\\[([^]]*)]\\(([^)]+)\\)");
     private static final Pattern RULE = Pattern.compile("[|\\-: ]+");
     /** Bold, code, a link, or italic. */
     private static final Pattern INLINE = Pattern.compile("\\*\\*(.+?)\\*\\*|`([^`]+)`|\\[([^]]+)]\\(([^)]+)\\)|\\*([^*]+)\\*");
@@ -60,8 +72,8 @@ public final class Manual {
                 blocks.add(new Table(List.copyOf(rows)));
                 rows.clear();
             }
-            Matcher heading = HEADING.matcher(line), list = LIST.matcher(line);
-            if (line.isBlank() || table || heading.matches() || list.matches()) {
+            Matcher heading = HEADING.matcher(line), list = LIST.matcher(line), picture = PICTURE.matcher(line.strip());
+            if (line.isBlank() || table || heading.matches() || picture.matches() || list.matches()) {
                 if (!text.isEmpty()) {
                     blocks.add(new Paragraph(mark, indent, text.toString()));
                     text.setLength(0);
@@ -75,6 +87,8 @@ public final class Manual {
                 }
             } else if (heading.matches()) {
                 blocks.add(new Heading(heading.group(1).length(), heading.group(2)));
+            } else if (picture.matches()) {
+                blocks.add(new Picture(picture.group(1), picture.group(2)));
             } else if (list.matches()) {
                 indent = list.group(1).length() / 2 + 1;
                 mark = Character.isDigit(list.group(2).charAt(0)) ? list.group(2) : "•";
@@ -132,6 +146,7 @@ public final class Manual {
         return switch (block) {
             case Heading heading -> plain(heading.text);
             case Paragraph paragraph -> plain(paragraph.text);
+            case Picture picture -> plain(picture.caption);
             case Table table -> plain(String.join(" ", table.rows.stream().map(row -> String.join(" ", row)).toList()));
         };
     }

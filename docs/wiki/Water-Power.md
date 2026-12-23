@@ -5,6 +5,8 @@ turns in **rad/s**. Neither has much to do with real physics.
 
 ## Your first saw
 
+![Water runs under the wheel, the wheel turns the saw](images/first_saw.png)
+
 1. Craft a water wheel, a saw, a few wooden shafts and a bucket ([recipes](Recipes.md#shafts-and-machines)). Together that is 7 iron.
 2. Place the water wheel. It is one block, but the wheel is 3 blocks high and 3 wide, so **leave the 8 blocks around it free**.
 3. Let **flowing** water run along the paddles: a stream under it, or a waterfall down one side.
@@ -59,6 +61,8 @@ Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit t
   open clutch.
 
 ## Bellows
+
+![Bellows against the Air Hatch of a bloomery](images/bellows.png)
 
 They blow through an **Air Hatch** ([recipe](Recipes.md#shafts-and-machines)):
 

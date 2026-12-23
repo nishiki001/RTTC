@@ -8,6 +8,8 @@ The strongest source of electricity, and the only one that can take your base al
 
 ## The reactor
 
+![Nuclear Reactor](images/structures/nuclear_reactor.png)
+
 A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): walls of **Reactor Casing**, windows of [Hardened Glass](Factory.md#hardened-glass), and two **Fluid Hatches**.
 
 - **Water** goes in at the hatch at the back, **steam** comes out of the hatch at the top, into pipes.
@@ -26,6 +28,8 @@ a good start: 48 heat, nearly enough for a turbine. The best cores drive more th
 
 ### Heat
 
+![Red rods are too hot, green ones are cooled](images/core.png)
+
 Heat that no channel takes away stays in the reactor. **At 100 % it melts down**: a big explosion, and lava where it stood.
 
 - From 70 % it sounds an **alarm**.
@@ -41,5 +45,7 @@ uranium again.
 
 ## Steam turbine
 
+![Steam Turbine](images/structures/steam_turbine.png)
+
 A multiblock 3 wide, 3 high and 4 deep. Steam goes in at the top, and a cable at the **Power Terminal** at the back gets **96 kW with 1000 V**: twice as much as an alternator, and no shaft in between. It uses 1600 mB of steam a
-second, as much as two large boilers or one of steel make, so it works without a reactor too. While nobody needs power it uses no steam.
+second, as much as two large bronze boilers or one of steel make, so it works without a reactor too. While nobody needs power it uses no steam.

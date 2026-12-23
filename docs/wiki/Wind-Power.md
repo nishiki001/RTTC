@@ -6,6 +6,8 @@ In clear weather a windmill makes up to **600 Nm**, three times a water wheel, b
 
 ## Building one
 
+![A windmill, its power brought down by a gearbox and a column of shafts](images/windmill.png)
+
 1. Craft a windmill from 4 wool, 4 wooden siding (a [saw](Water-Power.md) cuts 2 from a wooden slab) and a wooden shaft ([recipe](Recipes.md#shafts-and-machines)).
 2. Place it against the end of a shaft that lies flat. It is one block, but the sails are **9 blocks across**, so the axle must be at
    least 5 blocks above the ground, with nothing in the way all around.

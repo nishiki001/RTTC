@@ -5,6 +5,8 @@ hollow above it and open at the top.
 
 ## Build it
 
+![Bloomery](images/structures/bloomery.png)
+
 You need **28 Adobe Bricks blocks and 1 Bloomery block** ([recipes](Recipes.md#bloomery)). `A` is Adobe Bricks, `B` is the Bloomery
 block, `.` stays empty.
 

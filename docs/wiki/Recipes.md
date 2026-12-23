@@ -244,7 +244,7 @@ Mechanical Actuator:
 
 **Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
 
-**Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
+**Large Bronze Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
 
 **Large Steel Boiler:** the same with 4 [Machine Casings](Electricity.md).
 
@@ -314,6 +314,8 @@ Everything else is normal Minecraft, including log → charcoal in a furnace.
 **Fire Clay** (4): 4 Clay Balls, 4 Brick Dust and 1 Blaze Powder or Magma Cream, in any order. Brick Dust is a Brick ground in a millstone or macerator.
 
 **Fire Bricks:** smelt Fire Clay.
+
+**Steel-Encased Fire Bricks** (2): 2 Steel Plates and 2 Fire Bricks, crosswise.
 
 **Coke Oven**
 

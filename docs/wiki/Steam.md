@@ -16,17 +16,21 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
 - Right-click with an empty hand to see how it is doing. It can't explode.
 
-## Large Boiler
+## Large Boilers
+
+![Large Bronze Boiler](images/structures/large_boiler.png)
+
+![Large Steel Boiler](images/structures/steel_boiler.png)
 
 A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and 4 high**.
 
-| | Large Boiler | Large Steel Boiler |
+| | Large Bronze Boiler | Large Steel Boiler |
 |---|---|---|
 | Steam for | **8** users, like 4 small boilers | **16** users, like 8 small boilers |
 | Burns the coal of | 3 small boilers | 5 small boilers |
 | Holds | 16 buckets of water | 32 buckets of water |
 | Hot after | 1 minute of fire | 1.5 minutes of fire |
-| `F`, the firebox | 7 Bronze-Encased Adobe Bricks | 7 [Fire Bricks](Coke-and-Steel.md#fire-bricks) |
+| `F`, the firebox | 7 Bronze-Encased Adobe Bricks | 7 Steel-Encased Fire Bricks |
 | `C`, the walls | 24 Bronze Casings | 24 Machine Casings |
 | `H` | 2 Fluid Hatches | 2 Fluid Hatches |
 
@@ -46,6 +50,8 @@ A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and
 
 ## Steam Engine
 
+![Boiler, engine, shafts and a saw](images/steam.png)
+
 Its back touches a boiler or the end of a steam pipe, and the shaft goes in at the front. It uses steam only while a machine needs its power.
 Saws, millstones and trip hammers always turn, even when empty; a [clutch](Water-Power.md#parts) lets go of them.
 
@@ -55,7 +61,9 @@ Don't connect an engine to water wheels or windmills: they turn at different spe
 
 ## Beam Engine
 
-A steam engine as big as a house: **16000 Nm at 4 rad/s**, as much as eight steam engines. At full work it needs all the steam of a large boiler, with less to do it needs less.
+![Beam Engine](images/structures/beam_engine.png)
+
+A steam engine as big as a house: **16000 Nm at 4 rad/s**, as much as eight steam engines. At full work it needs all the steam of a large bronze boiler, with less to do it needs less.
 
 You need [steel](Coke-and-Steel.md#steel): **9 Bronze Casings, 2 Blocks of Steel, 1 Fluid Hatch and 1 Beam Engine block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze
 Casing, `H` the Fluid Hatch, `S` a Block of Steel, `E` the Beam Engine block. `.` stays empty for the beam and the flywheel; a blank doesn't matter.
@@ -71,6 +79,8 @@ Casing, `H` the Fluid Hatch, `S` a Block of Steel, `E` the Beam Engine block. `.
 - Right-click the Beam Engine block with an empty hand to see what is missing.
 
 ## Trip Hammer
+
+![Trip Hammer](images/structures/trip_hammer.png)
 
 Makes **2 plates from 3 ingots**, for iron, copper and bronze. By hand it takes 4 ingots. It needs 800 Nm and the speed of a steam engine, and takes
 2 seconds.
@@ -90,6 +100,8 @@ Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for th
 
 ## Stamp Mill
 
+![Stamp Mill](images/structures/stamp_mill.png)
+
 Three iron stamps in a wooden frame. It crushes **2 raw ores into 3 crushed ores**, so there is half as much metal again in everything you dig.
 
 You need **11 [Treated Planks](Coke-and-Steel.md), 2 Blocks of Iron and 1 Stamp Mill block** ([recipes](Recipes.md#shafts-and-machines)). `P` is Treated Planks, `I` a Block of Iron, `S` the
@@ -105,6 +117,8 @@ Stamp Mill block; `.` stays empty for the stamps.
 - Crushed iron goes into a [bloomery](Bloomery.md); crushed copper, gold and tin into a furnace.
 
 ## Steam Bloomery
+
+![Steam Bloomery](images/structures/steam_bloomery.png)
 
 A [bloomery](Bloomery.md) on a base of bronze. Steam blows into the charcoal, which then burns much hotter.
 
@@ -129,6 +143,8 @@ Without steam it still works, but only as well as a plain bloomery. It has no pl
 
 ## Steam Crucible
 
+![Steam Crucible](images/structures/steam_crucible.png)
+
 A [crucible](Crucible.md) on a base of bronze ([recipes](Recipes.md#shafts-and-machines)). The steam makes it hot and keeps the metal under pressure, so that nothing is lost: **3 copper + 1 tin = 3 bronze**, every 25
 seconds instead of 2 bronze every 40. A charcoal still burns for a minute, so each bronze takes less of it. It needs no bellows.
 
@@ -144,6 +160,8 @@ lining stays empty.
 Steam comes in at the back here too. Without it, the metal doesn't melt. Both use as much steam as one engine, and only while they burn.
 
 ## Pump
+
+![A water wheel turns the pump. Behind the tank, a flood gate fills a pool](images/pump.png)
 
 Stands **right over a source block** of water and fills what is next to it or above it: boilers, [vats](Leather.md), [tanks](Tanks.md) and [fluid pipes](Pipes.md#fluid-pipes). The water
 isn't used up. It needs 200 Nm while it works, so a water wheel will do.
@@ -168,6 +186,8 @@ blocks to each side: a bucket a second at 1 rad/s.
 
 ## Steam Drill
 
+![Steam Drill](images/structures/drill.png)
+
 Finds ores for you. It drills a hole down to bedrock and takes out **every ore up to 7 blocks to each side** of it, so a square of 15 x 15 blocks. The
 ground around the ores stays as it is. When it is done, take it down and build it somewhere else.
 
@@ -190,6 +210,8 @@ It digs like an iron pickaxe, so it leaves obsidian alone, and also everything w
 
 ## Steam Cannon
 
+![A cannon on its boiler, and next to it an organ of Calliope Pipes](images/steam_toys.png)
+
 | | | |
 |---|---|---|
 | Bronze Plate | | Bronze Plate |
@@ -197,6 +219,12 @@ It digs like an iron pickaxe, so it leaves obsidian alone, and also everything w
 | Bronze Casing | Bronze Casing | Bronze Casing |
 
 Put it on top of a boiler, or lead a [fluid pipe](Pipes.md#fluid-pipes) with steam to it. A shot takes 1000 mB, and it holds enough for two. Fire it with a **redstone signal** or an **empty hand**.
+
+**What for?** Over a river or a wall it is the quickest way for you, and it brings the output of a mine to a field next to your base without rails or pipes. In short:
+
+1. Boiler below, water and coal in it. Wait until it has pressure.
+2. Place the cannon so that it looks where you want to go. Aim with sneak and right-click.
+3. Stand on top and press a button next to it, or load it with a stack and right-click it with an empty hand.
 
 - **Stand on it** and it shoots you. The landing doesn't hurt, unless you come down lower than the cannon. Animals and monsters fly just as well.
 - Right-click with a stack to **load** it, or use a hopper or pipe. It shoots the whole stack in one go.

@@ -2,10 +2,13 @@ package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.manual.Manual;
+import io.github.nishiki001.rttc.client.multiblock.StructureView;
 import io.github.nishiki001.rttc.content.manual.Manual.Target;
+import io.github.nishiki001.rttc.content.manual.Manual;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -28,9 +31,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
+import net.minecraft.util.PngInfo;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.jetbrains.annotations.Nullable;
@@ -43,9 +48,33 @@ final class ManualScreen extends Screen {
     private static final int MARGIN = 10, SIDEBAR = 104, HEADER = 22, LINE = 10, PAD = 6, SLOT = 18, BAR = 6, MAX_WIDTH = 520;
     private static final int TEXT = 0x3A3024, TITLE = 0x20180C, LINK = 0x2347A8, GREY = 0xFFC6C6C6, PAPER = 0xFFEBE1C8, SHADE = 0xFFDACDAC, FRAME = 0xFFB8A67E, DARK = 0xFF373737, SLOT_GREY = 0xFF8B8B8B;
     private static final int STEP = 30;
+    private static final int STRUCTURE = 130, BUTTON = 14;
 
     /** One line of text or a row of slots, at its place on the whole page. */
     private record Piece(int x, int y, int scale, @Nullable FormattedCharSequence text, List<ItemStack> slots) {}
+
+    /** At its place on the page. file is a texture. */
+    private record Image(int x, int y, int width, int height, ResourceLocation file) {}
+
+    /** A multiblock that can be turned with the mouse. A click on its buttons takes layers off or puts them back. */
+    private static final class Structure {
+        private final StructureView view;
+        private final int y, width, height;
+        private int shown;
+
+        private Structure(StructureView view, int y, int width, int height) {
+            this.view = view;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+            this.shown = view.layers();
+        }
+
+        private void show(int layers) {
+            this.shown = Mth.clamp(layers, 1, this.view.layers());
+            this.view.showLayers(this.shown);
+        }
+    }
 
     /** A filled rectangle under the text. */
     private record Box(int x, int y, int width, int height, int colour) {}
@@ -63,7 +92,12 @@ final class ManualScreen extends Screen {
     private final Map<String, Item> items = new HashMap<>();
     private final List<Piece> pieces = new ArrayList<>(), contents = new ArrayList<>();
     private final List<Box> boxes = new ArrayList<>();
+    private final List<Image> images = new ArrayList<>();
+    private final List<Structure> structures = new ArrayList<>();
+    @Nullable
+    private Structure turning;
     private final Map<String, Integer> anchors = new HashMap<>();
+    private int contentsHeight;
     private int left, right, top, bottom, textLeft, textRight, height2;
     private double contentsScroll;
     private boolean dragging;
@@ -144,7 +178,7 @@ final class ManualScreen extends Screen {
     private List<Target> listed() {
         List<Target> targets = new ArrayList<>();
         for (Manual.Block block : this.pages.getOrDefault(Manual.CONTENTS, new Manual.Page("", List.of())).blocks()) {
-            Manual.inline(((Manual.Paragraph) block).text(), s -> s).visit((style, text) -> {
+            Manual.inline(block instanceof Manual.Paragraph line ? line.text() : "", s -> s).visit((style, text) -> {
                 if (style.getClickEvent() != null) {
                     targets.add(Target.of(style.getClickEvent().getValue(), Manual.CONTENTS));
                 }
@@ -174,16 +208,27 @@ final class ManualScreen extends Screen {
         addRenderableWidget(this.search);
         this.contents.clear();
         int y = 0;
-        for (Target target : listed()) {
-            Manual.Page page = this.pages.get(target.file());
-            if (page != null) {
-                for (FormattedCharSequence line : this.font.split(link(page.title(), target.file(), target.file().equals(place.file())), SIDEBAR - 4)) {
-                    this.contents.add(new Piece(0, y, 1, line, List.of()));
-                    y += LINE + 1;
-                }
+        for (Manual.Block block : this.pages.getOrDefault(Manual.CONTENTS, new Manual.Page("", List.of())).blocks()) {
+            if (block instanceof Manual.Heading heading) { // of a group of pages
+                y = contents(Component.literal(Manual.plain(heading.text())).withStyle(s -> s.withBold(true).withColor(TITLE)), 0, y == 0 ? 0 : y + 5);
+            } else if (block instanceof Manual.Paragraph line) {
+                Component text = Manual.inline(line.text(), style -> {
+                    boolean open = Target.of(style.getClickEvent().getValue(), Manual.CONTENTS).file().equals(place.file());
+                    return style.withColor(open ? TITLE : LINK).withBold(open);
+                });
+                y = contents(text, 4, y);
             }
         }
+        this.contentsHeight = y;
         layOut();
+    }
+
+    private int contents(Component text, int x, int y) {
+        for (FormattedCharSequence line : this.font.split(text, SIDEBAR - 6 - x)) {
+            this.contents.add(new Piece(x, y, 1, line, List.of()));
+            y += LINE + 1;
+        }
+        return y;
     }
 
     private static Component link(String text, String target, boolean open) {
@@ -198,6 +243,9 @@ final class ManualScreen extends Screen {
     private void layOut() {
         this.pieces.clear();
         this.boxes.clear();
+        releaseImages();
+        this.structures.clear();
+        this.turning = null;
         this.anchors.clear();
         int y = 0;
         if (!this.query.isBlank()) {
@@ -218,6 +266,7 @@ final class ManualScreen extends Screen {
                         yield text(inline(paragraph.text()), indent, y, 1) + (paragraph.mark().isEmpty() ? 5 : 2);
                     }
                     case Manual.Table table -> isRecipe(table) ? recipe(table, y) : table(table, y);
+                    case Manual.Picture picture -> picture.structure() == null ? image(picture, y) : structure(picture, y);
                 };
             }
         }
@@ -244,6 +293,46 @@ final class ManualScreen extends Screen {
             y += LINE * scale;
         }
         return y;
+    }
+
+    private int image(Manual.Picture picture, int y) {
+        ResourceLocation file = RTTC.id(Manual.FOLDER + picture.file());
+        Optional<Resource> resource = this.minecraft.getResourceManager().getResource(file);
+        if (resource.isPresent()) {
+            try (InputStream stream = resource.get().open()) {
+                PngInfo size = PngInfo.fromStream(stream);
+                int width = Math.min(this.textRight - this.textLeft - 4, size.width()), height = width * size.height() / size.width();
+                this.boxes.add(new Box(0, y, width + 4, height + 4, FRAME));
+                this.images.add(new Image(2, y + 2, width, height, file));
+                this.minecraft.getTextureManager().getTexture(file).setFilter(true, false); // it is shrunk, never drawn pixel by pixel
+                y += height + 6;
+            } catch (IOException e) {
+                RTTC.LOGGER.error("Can't read {}", file, e);
+            }
+        }
+        return caption(picture, y);
+    }
+
+    private int caption(Manual.Picture picture, int y) {
+        return text(inline(picture.caption()).copy().withStyle(s -> s.withItalic(true)), 2, y, 1) + 6;
+    }
+
+    /** With what it takes at its right. */
+    private int structure(Manual.Picture picture, int y) {
+        Block block = BuiltInRegistries.BLOCK.get(RTTC.id(picture.structure()));
+        if (!(block instanceof MultiblockController controller)) {
+            return caption(picture, y);
+        }
+        int full = this.textRight - this.textLeft, width = full - SLOT - 4;
+        List<ItemStack> needed = new ArrayList<>(List.of(new ItemStack(block)));
+        controller.multiblock().materials().forEach((part, count) -> needed.add(new ItemStack(part, count)));
+        int height = Math.max(needed.size() * SLOT + 4, Math.min(STRUCTURE, viewHeight() - 2 * PAD)); // small windows see all of it, too
+        this.boxes.add(new Box(0, y, full, height, SHADE));
+        this.structures.add(new Structure(new StructureView(block, controller.multiblock()), y, width, height));
+        for (int i = 0; i < needed.size(); i++) {
+            this.pieces.add(new Piece(width + 2, y + 2 + i * SLOT, 1, null, List.of(needed.get(i))));
+        }
+        return caption(picture, y + height + 2);
     }
 
     /** Up to 3 by 3, without a header, and nothing in it but items. */
@@ -320,7 +409,7 @@ final class ManualScreen extends Screen {
     }
 
     private int maxContentsScroll() {
-        return Math.max(0, this.contents.size() * (LINE + 1) - viewHeight());
+        return Math.max(0, this.contentsHeight - viewHeight());
     }
 
     @Override
@@ -355,6 +444,24 @@ final class ManualScreen extends Screen {
         for (Box box : this.boxes) {
             graphics.fill(this.textLeft + box.x, from + box.y, this.textLeft + box.x + box.width, from + box.y + box.height, box.colour);
         }
+        for (Image image : this.images) {
+            if (from + image.y < this.bottom && from + image.y + image.height > viewTop()) {
+                graphics.blit(image.file, this.textLeft + image.x, from + image.y, 0, 0, image.width, image.height, image.width, image.height);
+            }
+        }
+        for (Structure structure : this.structures) {
+            int y = from + structure.y;
+            if (y < this.bottom && y + structure.height > viewTop()) {
+                structure.view.render(graphics, this.textLeft, y, structure.width, structure.height);
+                graphics.pose().pushPose();
+                graphics.pose().translate(0, 0, 200); // in front of the blocks
+                Component layers = Component.translatable("gui.rttc.manual.layers", structure.shown, structure.view.layers());
+                graphics.drawString(this.font, "-", this.textLeft + 5, y + 4, structure.shown > 1 ? LINK : FRAME & 0xFFFFFF, false);
+                graphics.drawString(this.font, "+", this.textLeft + BUTTON + 5, y + 4, structure.shown < structure.view.layers() ? LINK : FRAME & 0xFFFFFF, false);
+                graphics.drawString(this.font, layers, this.textLeft + 2 * BUTTON + 4, y + 4, TEXT, false);
+                graphics.pose().popPose();
+            }
+        }
         for (Piece piece : this.pieces) {
             int y = from + piece.y;
             if (y < viewTop() - 2 * SLOT || y > this.bottom) {
@@ -368,11 +475,12 @@ final class ManualScreen extends Screen {
                 graphics.pose().popPose();
             }
             for (int i = 0; i < piece.slots.size(); i++) {
-                int x = this.textLeft + i * SLOT;
+                int x = this.textLeft + piece.x + i * SLOT;
                 graphics.fill(x, y, x + SLOT, y + SLOT, DARK);
                 graphics.fill(x + 1, y + 1, x + SLOT, y + SLOT, 0xFFFFFFFF);
                 graphics.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, SLOT_GREY);
                 graphics.renderItem(piece.slots.get(i), x + 1, y + 1);
+                graphics.renderItemDecorations(this.font, piece.slots.get(i), x + 1, y + 1);
             }
         }
         graphics.disableScissor();
@@ -405,13 +513,19 @@ final class ManualScreen extends Screen {
 
     private ItemStack itemAt(double x, double y) {
         double pageY = y - viewTop() - PAD + (int) scroll;
-        int column = Mth.floor((x - this.textLeft) / SLOT);
         for (Piece piece : this.pieces) {
+            int column = Mth.floor((x - this.textLeft - piece.x) / SLOT);
             if (isInView(y) && column >= 0 && column < piece.slots.size() && pageY >= piece.y && pageY < piece.y + SLOT) {
                 return piece.slots.get(column);
             }
         }
         return ItemStack.EMPTY;
+    }
+
+    @Nullable
+    private Structure structureAt(double x, double y) {
+        double pageY = y - viewTop() - PAD + (int) scroll;
+        return this.structures.stream().filter(s -> isInView(y) && x >= this.textLeft && x < this.textLeft + s.width && pageY >= s.y && pageY < s.y + s.height).findFirst().orElse(null);
     }
 
     @Nullable
@@ -460,6 +574,16 @@ final class ManualScreen extends Screen {
             this.dragging = true;
             return mouseDragged(x, y, button, 0, 0);
         }
+        Structure structure = structureAt(x, y);
+        if (structure != null) {
+            int which = (int) (x - this.textLeft) / BUTTON;
+            if (y - viewTop() - PAD + (int) scroll - structure.y < BUTTON && which < 2) {
+                structure.show(structure.shown + (which == 0 ? -1 : 1));
+            } else {
+                this.turning = structure;
+            }
+            return true;
+        }
         Style style = styleAt(x, y);
         if (style != null && style.getClickEvent() != null) {
             if (style.getClickEvent().getAction() == ClickEvent.Action.OPEN_URL) {
@@ -488,11 +612,16 @@ final class ManualScreen extends Screen {
     @Override
     public boolean mouseReleased(double x, double y, int button) {
         this.dragging = false;
+        this.turning = null;
         return super.mouseReleased(x, y, button);
     }
 
     @Override
     public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        if (this.turning != null) {
+            this.turning.view.drag(dx, dy);
+            return true;
+        }
         if (!this.dragging) {
             return super.mouseDragged(x, y, button, dx, dy);
         }
@@ -532,6 +661,17 @@ final class ManualScreen extends Screen {
             }
         }
         return true;
+    }
+
+    /** The pictures are only kept while their page is open. */
+    private void releaseImages() {
+        this.images.forEach(image -> this.minecraft.getTextureManager().release(image.file));
+        this.images.clear();
+    }
+
+    @Override
+    public void removed() {
+        releaseImages();
     }
 
     /** Back to the inventory it was opened from. */

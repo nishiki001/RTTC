@@ -5,6 +5,8 @@ gets hot enough only with **two bellows on a [windmill](Wind-Power.md)**. Later 
 
 ## Build it
 
+![Crucible](images/structures/crucible.png)
+
 You need **16 Adobe Bricks blocks, 1 Crucible Lining and 1 Crucible block** ([recipes](Recipes.md#crucible)). `A` is Adobe Bricks, `L` is
 the lining, `C` is the Crucible block. The space above the lining stays empty.
 
@@ -17,6 +19,8 @@ the lining, `C` is the Crucible block. The space above the lining stays empty.
 The mouth of the Crucible block must face outwards. Right-click it to see what is missing, just like the [bloomery](Bloomery.md#build-it).
 
 ## Make it hot
+
+![Two bellows on one windmill](images/windmill.png)
 
 1. Swap **two bricks** in the **bottom layer** for [Air Hatches](Water-Power.md#bellows), at the sides or the back, with the grates outwards. Put
    **bellows** against each grate.

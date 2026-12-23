@@ -80,17 +80,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
-        add("block.rttc.large_boiler", "Large Boiler");
+        add("block.rttc.large_boiler", "Large Bronze Boiler");
         add("block.rttc.steel_boiler", "Large Steel Boiler");
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.beam_engine", "Beam Engine");
         add("message.rttc.steam.no_pipe", "Not enough steam. Lead a fluid pipe from a large boiler to the hatch at its back");
-        add("jei.rttc.beam_engine", "16000 Nm, as much as eight steam engines. Needs all the steam of a large boiler at full work, less with less to do. Bronze shafts break: use steel ones.");
+        add("jei.rttc.beam_engine", "16000 Nm, as much as eight steam engines. Needs all the steam of a large bronze boiler at full work, less with less to do. Bronze shafts break: use steel ones.");
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.stamp_mill", "Stamp Mill");
         add("jei.rttc.stamp_mill", "Crushes 2 raw ores into 3 crushed ores, which smelt like raw ones. Ore goes into the middle, crushed ore comes out at its front. Needs a shaft with 1600 Nm at its back that turns at 2 rad/s or more.");
         add("block.rttc.bronze_casing", "Bronze Casing");
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
+        add("block.rttc.encased_fire_bricks", "Steel-Encased Fire Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
         add("block.rttc.steam_bloomery", "Steam Bloomery");
         add("block.rttc.kiln_bricks", "Kiln Bricks");
@@ -209,7 +210,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.reactor.stopped", "Stopped by redstone");
         add("gui.rttc.reactor.incomplete", "Something is missing");
         add("jei.rttc.nuclear_reactor", "Boils water into steam for up to two Steam Turbines or more. Water goes in at the back, steam comes out of the top. Every Fuel Rod makes 4 heat, and 4 more for each rod or reflector beside it. A Coolant Channel takes 6 heat from each rod beside it, and that becomes steam. Rods on red get too hot.\n\nAt 100% heat it melts down! It sounds an alarm from 70%. Redstone stops it, and a comparator reads the heat.");
-        add("jei.rttc.steam_turbine", "Makes 96 kW with 1000 V out of the steam of two large boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
+        add("jei.rttc.steam_turbine", "Makes 96 kW with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");
@@ -589,6 +590,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("key.categories.rttc", "RTTC");
         add("key.rttc.manual", "Open the manual, or look up an item");
         add("gui.rttc.manual.search", "Search...");
+        add("gui.rttc.manual.layers", "%s of %s layers");
         add("gui.rttc.manual.back", "< Back");
         add("gui.rttc.manual.found", "Everything about \"%s\"");
         add("jei.rttc.manual", "Everything about RTTC. You get one with your first log. Without it, press H; over an item in your inventory that looks it up.");

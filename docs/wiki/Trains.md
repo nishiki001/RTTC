@@ -12,6 +12,8 @@ Right-click a minecart with a **Chain** to couple it to the closest cart (at mos
 
 ## Steam Locomotive
 
+![A train with a tank cart, chests and a seat](images/train.png)
+
 Made of a Boiler, a Steam Engine, a Bronze Plate and a Minecart ([recipe](Recipes.md#gear)). Place it on a rail.
 
 1. Right-click it with **coal** (charcoal and coke work too) and **water buckets**. It holds a stack of coal and 8 buckets.
@@ -36,10 +38,14 @@ and a Minecart ([recipe](Recipes.md#oil)). Put it in front: when a normal cart i
 
 ## Stations
 
+![A station with a display board and a big clock](images/station.png)
+
 A **Station Rail** makes a train wait when its first cart drives onto it. It leaves
 
 - when **nothing has been loaded or unloaded for 5 seconds**, or
 - at once when the rail gets a **redstone signal**.
+
+So a train has no timetable: it goes on when it is done. If it should wait longer, keep something loading, slowly. If it should go now, give the rail a signal.
 
 **When does the next train come?** Link a [display board](Control-Room.md#display-board) to the station rail. After two trains it knows how often they come, and counts down to the next one. It says HERE while one waits.
 
@@ -99,6 +105,8 @@ Sends trains different ways. Right-click a locomotive with a **dye** to paint it
 It is made of a Detector Rail and a Bronze Plate.
 
 ## Tunnel Bore
+
+![It digs, and lays its own rails](images/bore.png)
 
 A locomotive with a big wheel of teeth. It drives on rails like any other, but **where the rails end it goes on by itself**: it digs a tunnel 3 wide and 3 high and lays rails in it.
 

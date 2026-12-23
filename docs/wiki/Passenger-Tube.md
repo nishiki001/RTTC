@@ -1,5 +1,7 @@
 # Passenger Tube
 
+![In at one end, out at the other](images/tube.png)
+
 **Fly through your base in a glass tube**, 12 blocks a second, up, down and around corners.
 
 **8 Passenger Tubes** (any clear glass will do)

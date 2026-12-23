@@ -296,6 +296,7 @@ public final class ModBlocks {
     /** The walls of a large boiler. */
     public static final DeferredBlock<Block> BRONZE_CASING = ModRegistries.BLOCKS.register("bronze_casing", () -> new Block(steamMachine()));
     /** The base of a steam bloomery or steam crucible. */
+    public static final DeferredBlock<Block> ENCASED_FIRE_BRICKS = ModRegistries.BLOCKS.register("encased_fire_bricks", () -> new Block(electricMachine()));
     public static final DeferredBlock<Block> ENCASED_ADOBE_BRICKS = ModRegistries.BLOCKS.register("encased_adobe_bricks", () -> new Block(steamMachine()));
     public static final DeferredBlock<FluidHatchBlock> FLUID_HATCH = ModRegistries.BLOCKS.register("fluid_hatch", () -> new FluidHatchBlock(steamMachine()));
     public static final DeferredBlock<SteamBloomeryBlock> STEAM_BLOOMERY = ModRegistries.BLOCKS.register("steam_bloomery",

@@ -4,6 +4,8 @@ See from one place how your machines are doing, and hear it when they aren't doi
 
 ## Display Board
 
+![Clock, display board, alarm, keypad, radar and radio](images/control.png)
+
 **2 Display Boards**
 
 | | | |

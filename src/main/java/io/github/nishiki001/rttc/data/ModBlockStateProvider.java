@@ -130,6 +130,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         conveyorBelt();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
+        simpleBlock(ModBlocks.ENCASED_FIRE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
         simpleBlock(ModBlocks.KILN_BRICKS.get());
         simpleBlock(ModBlocks.FIRE_BRICKS.get());
