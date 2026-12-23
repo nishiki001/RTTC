@@ -1,6 +1,6 @@
 # Titanium
 
-A light metal from the Moon. You get it from **Moon Dust**, which is brought home by whoever [flies along to the Moon](Moon.md#fly-along).
+A light metal from the Moon. You get it from **Moon Dust**, which is brought home by whoever [flies along to the Moon](Moon.md#fly-along). Later the [Large Rocket](Moon.md#the-large-rocket) brings some by itself.
 
 ## Mixing Tank
 
@@ -43,4 +43,4 @@ In all, **8 Moon Dust** (and 2 buckets of water) make **1 Titanium Ingot**.
 - **[Titanium Turbine Rotor](Recipes.md#nuclear-power)**: 8 Titanium Plates around a Steel Shaft. In a [Steam Turbine](Nuclear.md#steam-turbine) it makes **122 kW** from the same steam as bronze (96 kW) or steel (110 kW).
 - **[Cryostat](Lightning.md#superconducting-cable)**: 4 Titanium Plates. It keeps a superconducting cable cold.
 - **[Eclipse Suit](Gear.md#eclipse-suit)**: upgraded from a Volt Suit with Titanium Plates and Moon Crystals ([recipes](Recipes.md#electricity)). Protects like netherite with 40% off hits, and carries 2000 mB of oxygen for the Moon and under water.
-- **[The Large Rocket](Moon.md#the-large-rocket)**: 32 Titanium Plates. Seats two and brings back twice as much cargo, plus Moon Crystals.
+- **[The Large Rocket](Moon.md#the-large-rocket)**: 32 Titanium Plates. Seats four and brings back twice as much cargo, plus Moon Crystals and enough Moon Dust for 6 to 8 Titanium Ingots.

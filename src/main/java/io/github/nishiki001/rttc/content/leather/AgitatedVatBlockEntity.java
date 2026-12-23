@@ -37,19 +37,16 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Water, tanning agent, hides and leather. Sealed, it needs power and works for {@link #TICKS}; when the shafts stop for longer than a moment,
- * it starts over, but nothing in it is lost. Only the sealed vat ticks.
+ * Water, tanning agent, hides and leather. Sealed, it needs power and works for {@link #TICKS}; without power it waits. Only the sealed vat ticks.
  */
 public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 200;
-    public static final int TICKS = 12000; // 10 min at 1 rad/s
+    public static final int TICKS = 6000; // 5 min at 1 rad/s
     public static final int BUCKETS = 4;
     public static final int AGENT = 0, HIDES = 1, RESULT = 2, SLOTS = 3;
-    /** Ticks without power that are forgiven, for example when a shaft is changed or the world has just loaded. */
-    static final int GRACE = 60;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, TanningRecipe> recipes = RecipeManager.createCheck(ModRecipes.TANNING.get());
-    private int progress, stopped;
+    private int progress;
     private long lastTick;
     private final Spin propeller = new Spin(14);
 
@@ -134,7 +131,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
 
     void setSealed(boolean sealed) {
         this.progress = 0;
-        this.stopped = 0;
         this.lastTick = 0;
         this.level.setBlock(this.worldPosition, getBlockState().setValue(AgitatedVatBlock.SEALED, sealed), Block.UPDATE_ALL);
         this.level.playSound(null, this.worldPosition, sealed ? SoundEvents.BARREL_CLOSE : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.7F, 0.8F);
@@ -185,12 +181,8 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
         int speed = network == null ? 0 : network.speed();
         if (speed == 0) {
-            if (this.progress > 0 && (network == null || network.isComplete()) && ++this.stopped > GRACE) {
-                setSealed(false); // the batch is over, but everything stays in it
-            }
             return;
         }
-        this.stopped = 0;
         this.progress += speed;
         level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
         if (this.progress >= TICKS) {

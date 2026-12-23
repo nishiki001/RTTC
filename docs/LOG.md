@@ -56,3 +56,6 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** monsters hit by a sentry gun are now thrown away from it instead of anywhere.
 - **How to get it:** a parcel office, steel plates and circuits, then planks, steel beams and corrugated iron.
 - **Not tried by hand:** a whole order by train, and all the way to the last trophy.
+
+### Fewer Chores
+- **What:** the Agitated Vat makes leather in 5 minutes instead of 10, and waits when the power stops instead of starting over. The Large Rocket has four seats instead of two, and brings Moon Dust home by itself: 6 to 8 titanium a flight.

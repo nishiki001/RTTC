@@ -98,27 +98,25 @@ public final class LeatherTests {
         });
     }
 
-    /** A moment without power is forgiven. After a longer one the lid comes off, and it is as if it had never been put on. */
+    /** Without power it only waits, however long that takes. */
     @GameTest(template = EMPTY, timeoutTicks = 500)
-    public static void vatStartsOverWithoutPower(GameTestHelper h) {
+    public static void vatWaitsForPower(GameTestHelper h) {
         AgitatedVatBlockEntity vat = poweredVat(h);
         fill(vat, 1, 1, 1);
         vat.setSealed(true);
         BlockState shaft = h.getBlockState(SHAFT);
+        int[] before = {0};
         h.runAfterDelay(100, () -> {
-            setProgress(h, vat, 5000);
+            setProgress(h, vat, 3000);
             h.setBlock(SHAFT, Blocks.AIR);
         });
-        h.runAfterDelay(120, () -> h.setBlock(SHAFT, shaft));
-        h.runAfterDelay(160, () -> {
-            h.assertTrue(progress(h, vat) > 5000, "should go on after a moment");
-            h.setBlock(SHAFT, Blocks.AIR);
+        h.runAfterDelay(110, () -> before[0] = progress(h, vat));
+        h.runAfterDelay(250, () -> {
+            h.assertTrue(progress(h, vat) == before[0] && before[0] >= 3000 && vat.isSealed(), "should wait with the lid on, at " + progress(h, vat));
+            h.setBlock(SHAFT, shaft);
         });
-        h.runAfterDelay(170 + AgitatedVatBlockEntity.GRACE, () -> {
-            h.assertTrue(progress(h, vat) == 0, "should be back at the start");
-            h.assertTrue(count(vat, AgitatedVatBlockEntity.HIDES) == 1 && vat.tank.getFluidAmount() == 1000, "nothing should be lost");
-            h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false);
-            h.assertTrue(vat.canSeal(), "should be ready for another try");
+        h.runAfterDelay(300, () -> {
+            h.assertTrue(progress(h, vat) > before[0], "should go on");
             h.succeed();
         });
     }

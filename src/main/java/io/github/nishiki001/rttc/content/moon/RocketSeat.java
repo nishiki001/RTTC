@@ -33,8 +33,8 @@ public class RocketSeat extends Carrier {
         this.entityData.set(CONTROL, control);
         this.seat = seat;
         Direction side = facing.getClockWise();
-        double offset = rocket.seatOffset(seat);
-        setPos(Vec3.atBottomCenterOf(pad.above()).add(side.getStepX() * offset, rocket.cabin(), side.getStepZ() * offset));
+        double offset = rocket.seatOffset(seat), back = rocket.seatBack(seat);
+        setPos(Vec3.atBottomCenterOf(pad.above()).add(side.getStepX() * offset - facing.getStepX() * back, rocket.cabin(), side.getStepZ() * offset - facing.getStepZ() * back));
     }
 
     @Override

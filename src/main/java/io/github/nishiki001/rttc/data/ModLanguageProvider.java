@@ -78,7 +78,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.tanning_agent", "Tanning Agent");
         add("message.rttc.agitated_vat.open", "%s / %s buckets of water, %s tanning agent, %s rotten flesh");
         add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Ready to be sealed");
-        add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
+        add("message.rttc.agitated_vat.working", "%s%% done, about %s min left");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
         add("block.rttc.large_boiler", "Large Bronze Boiler");

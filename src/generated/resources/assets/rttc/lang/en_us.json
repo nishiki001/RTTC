@@ -1439,7 +1439,7 @@
   "message.rttc.actuator.no_source": "Its mouth must touch an inventory or a tank",
   "message.rttc.agitated_vat.open": "%s / %s buckets of water, %s tanning agent, %s rotten flesh",
   "message.rttc.agitated_vat.ready": "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Ready to be sealed",
-  "message.rttc.agitated_vat.working": "%s%% done, about %s min left. It must keep turning",
+  "message.rttc.agitated_vat.working": "%s%% done, about %s min left",
   "message.rttc.air_compressor.full": "Nobody takes the air",
   "message.rttc.air_compressor.no_power": "Needs %2$s W with 100 V",
   "message.rttc.air_compressor.running": "Running: %s mB of air a second",

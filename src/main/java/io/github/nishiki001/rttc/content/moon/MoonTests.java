@@ -569,7 +569,7 @@ public final class MoonTests {
         h.runAfterDelay(20, () -> {
             control.launch(h.getLevel());
             h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.COUNTDOWN, "should count, but " + control.describe().getString());
-            h.assertTrue(control.describe().getString().contains("2"), "countdown should mention 2 seats: " + control.describe().getString());
+            h.assertTrue(control.describe().getString().contains("4"), "countdown should mention 4 seats: " + control.describe().getString());
             control.skip(200);
         });
         h.runAfterDelay(22, () -> {
@@ -665,18 +665,21 @@ public final class MoonTests {
         h.succeed();
     }
 
-    /** Two players fly together, a third is refused, and one leaving on the way doesn't throw the other out. */
+    /** Four players fly together, a fifth is refused, and one leaving on the way doesn't throw the other out. */
     @GameTest(template = "empty", timeoutTicks = 120)
-    public static void twoPlayersFlyAndOneLeaves(GameTestHelper h) {
+    public static void friendsFlyAndOneLeaves(GameTestHelper h) {
         MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
         fillRocket(h, control, Rocket.LARGE);
-        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL);
+        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL), fourth = h.makeMockPlayer(GameType.SURVIVAL),
+                fifth = h.makeMockPlayer(GameType.SURVIVAL);
 
         h.runAfterDelay(20, () -> {
             control.launch(h.getLevel());
             h.assertTrue(control.board(h.getLevel(), first), "first boards");
             h.assertTrue(control.board(h.getLevel(), second), "second boards");
-            h.assertFalse(control.board(h.getLevel(), third), "third refused");
+            h.assertTrue(control.board(h.getLevel(), third) && control.board(h.getLevel(), fourth), "two more behind them");
+            h.assertFalse(control.board(h.getLevel(), fifth), "fifth refused");
+            h.assertTrue(first.getVehicle().distanceTo(fourth.getVehicle()) > 1 && third.getVehicle().distanceTo(fourth.getVehicle()) > 0.7, "nobody sits on a lap");
             h.assertTrue(first.getVehicle() instanceof RocketSeat && second.getVehicle() instanceof RocketSeat && first.getVehicle() != second.getVehicle(), "two separate seats");
             control.skip(200);
         });
@@ -689,6 +692,8 @@ public final class MoonTests {
             h.assertTrue(first.getVehicle() != null && first.getVehicle().getY() > padY + 20 && !first.isOnFire(), "first rising safely");
             h.assertTrue(second.getVehicle() != null && second.getVehicle().getY() > padY + 20 && !second.isOnFire(), "second rising safely");
             first.stopRiding();
+            third.stopRiding();
+            fourth.stopRiding();
         });
         h.runAfterDelay(28, () -> {
             int padY = h.absolutePos(LARGE_AT).getY();

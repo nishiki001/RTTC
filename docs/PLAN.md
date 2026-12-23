@@ -329,7 +329,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R13, goals and toys** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
 - [x] A. **Export depot**: large orders for a whole factory, delivered by train or pipe, with a reputation that grows and rewards that one can't make. The goal after the fusion reactor.
-- [ ] B. **Chores**: check and soften what drags with several players: the leather vat that starts over without power, moon dust by the shovel, seats in rockets.
+- [x] B. **Chores**: the leather vat takes 5 minutes and waits without power, the large rocket has four seats and brings moon dust.
 - [ ] C. **Cable car**: a cabin for four on a rope between two stations, uphill, too.
 - [ ] D. **Dart board and bowling lane**.
 - [ ] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
