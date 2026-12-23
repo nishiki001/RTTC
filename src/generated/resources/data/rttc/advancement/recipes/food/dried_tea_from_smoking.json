@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:dried_tea_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tea"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:dried_tea_from_smoking"
+    ]
+  }
+}

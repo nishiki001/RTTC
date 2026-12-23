@@ -2,6 +2,9 @@
   "values": [
     "#minecraft:flowers",
     "rttc:flax",
-    "rttc:coffee_plant"
+    "rttc:coffee_plant",
+    "rttc:apple_leaves",
+    "rttc:lemon_leaves",
+    "rttc:mango_leaves"
   ]
 }

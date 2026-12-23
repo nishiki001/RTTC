@@ -38,6 +38,8 @@ What they may order, and what they pay a new office:
 | Copper Cable | 32 | 2 |
 | Canned Food | 24 | 7 |
 | Coffee | 8 | 6 |
+| Tea | 8 | 6 |
+| Mango | 32 | 6 |
 | Asphalt | 64 | 7 |
 | Flour | 32 | 3 |
 | Kiln Bricks | 16 | 6 |

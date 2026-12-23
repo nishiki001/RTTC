@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 
-/** Fills cups, out of roasted beans and steam. */
+/** Fills cups, out of roasted beans or dried tea and steam. */
 public class CoffeeMachineBlock extends TurnableBlock implements EntityBlock {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 16, 15);
 
@@ -69,8 +69,9 @@ public class CoffeeMachineBlock extends TurnableBlock implements EntityBlock {
             return MachineFilling.use(stack, level, player, hand, EmptyFluidHandler.INSTANCE, machine.beans);
         }
         if (level instanceof ServerLevel server) {
-            if (machine.brew()) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, ModItems.COFFEE.toStack()));
+            ItemStack drink = machine.brew();
+            if (!drink.isEmpty()) {
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, drink));
                 level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 1, 1.2F);
                 server.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 6, 0.1, 0, 0.1, 0.02);
             } else {

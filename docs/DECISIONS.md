@@ -527,3 +527,5 @@
 - 2026-12-23: Climate is cold, mild or hot by the biome's base temperature, without humidity. One step off means half speed, not a stop, so that all wild bees can be bred at one place.
 - 2026-12-23: A Bee Tower keeps at most one young swarm of a kind among its combs, so that it never clogs, and needs no switch for breeding.
 - 2026-12-23: Hives are of wood, also the expensive one (Anton: metal belongs in its recipe, not in its looks). The slots for combs form a comb themselves: 3, 5 and 7. The centrifuge is a wooden box with glass, and a renderer turns six frames in it with the picture of whatever comb is inside.
+- 2026-12-23: Fruit trees (apple, lemon, mango) are small, use vanilla's logs and aren't generated in the world: the first fruit falls out of leaves, and with an oak sapling it is a sapling. Every third leaf by its place bears fruit, so nothing has to be stored or searched.
+- 2026-12-23: Tea comes from ferns, is picked like sweet berries and is brewed in the coffee machine, so there is no second machine for drinks. It is the opposite of coffee: it takes bad effects away.

@@ -6,7 +6,9 @@ import io.github.nishiki001.rttc.content.bees.FrameItem;
 import io.github.nishiki001.rttc.content.bees.PollenItem;
 import io.github.nishiki001.rttc.content.bees.SwarmItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
+import io.github.nishiki001.rttc.content.coffee.TeaItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
@@ -14,6 +16,7 @@ import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -81,6 +84,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /** Items. Attribute values mirror vanilla's wooden tools; the tier makes the difference. */
@@ -199,6 +204,18 @@ public final class ModItems {
     public static final DeferredItem<Item> ROASTED_COFFEE_BEANS = ModRegistries.ITEMS.registerSimpleItem("roasted_coffee_beans");
     public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");
     public static final DeferredItem<CoffeeItem> COFFEE = ModRegistries.ITEMS.registerItem("coffee", p -> new CoffeeItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build())));
+    /** They are what the bush is planted from, too. */
+    public static final DeferredItem<ItemNameBlockItem> TEA_LEAVES = ModRegistries.ITEMS.register("tea_leaves", () -> new ItemNameBlockItem(ModBlocks.TEA_BUSH.get(), new Item.Properties()));
+    public static final DeferredItem<Item> DRIED_TEA = ModRegistries.ITEMS.registerSimpleItem("dried_tea");
+    public static final DeferredItem<TeaItem> TEA = tea("tea");
+    public static final DeferredItem<TeaItem> LEMON_TEA = tea("lemon_tea", new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 3600));
+    public static final DeferredItem<TeaItem> HONEY_TEA = tea("honey_tea", new MobEffectInstance(MobEffects.REGENERATION, 300), new MobEffectInstance(MobEffects.ABSORPTION, 3600));
+    public static final DeferredItem<Item> LEMON = ModRegistries.ITEMS.registerSimpleItem("lemon", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+    public static final DeferredItem<Item> MANGO = ModRegistries.ITEMS.registerSimpleItem("mango", new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).build()));
+    public static final DeferredItem<Item> FRUIT_SALAD = ModRegistries.ITEMS.registerSimpleItem("fruit_salad", new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build()));
+    public static final Map<Fruit, DeferredItem<BlockItem>> FRUIT_LEAVES = perFruit(ModBlocks.FRUIT_LEAVES), FRUIT_SAPLINGS = perFruit(ModBlocks.FRUIT_SAPLINGS);
+    /** Also works by hand, as bone meal. */
+    public static final DeferredItem<BoneMealItem> FERTILIZER = ModRegistries.ITEMS.registerItem("fertilizer", BoneMealItem::new);
     public static final DeferredItem<BlockItem> PASSENGER_TUBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PASSENGER_TUBE);
     public static final DeferredItem<BlockItem> FREEZER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FREEZER);
     public static final DeferredItem<BlockItem> MONSTER_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MONSTER_MACHINE);
@@ -397,6 +414,16 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));
         return List.copyOf(items);
+    }
+
+    private static DeferredItem<TeaItem> tea(String name, MobEffectInstance... effects) {
+        return ModRegistries.ITEMS.registerItem(name, p -> new TeaItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build()), effects));
+    }
+
+    private static <B extends Block> Map<Fruit, DeferredItem<BlockItem>> perFruit(Map<Fruit, DeferredBlock<B>> blocks) {
+        Map<Fruit, DeferredItem<BlockItem>> items = new EnumMap<>(Fruit.class);
+        blocks.forEach((fruit, block) -> items.put(fruit, ModRegistries.ITEMS.registerSimpleBlockItem(block)));
+        return items;
     }
 
     private static DeferredItem<FrameItem> frame(String name, int bonus, boolean insulates, int combs) {

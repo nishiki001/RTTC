@@ -4,6 +4,7 @@ import com.google.common.collect.Iterables;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -125,6 +126,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FREEZER.get());
         dropSelf(ModBlocks.PASSENGER_TUBE.get());
         dropSelf(ModBlocks.COFFEE_MACHINE.get());
+        ModBlocks.FRUIT_SAPLINGS.values().forEach(sapling -> dropSelf(sapling.get()));
+        ModBlocks.FRUIT_LEAVES.forEach((fruit, leaves) -> add(leaves.get(), block -> createLeavesDrops(block, ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), 0.05F)
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(fruit.item())).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FruitLeavesBlock.STAGE, FruitLeavesBlock.RIPE))))));
+        add(ModBlocks.TEA_BUSH.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.TEA_LEAVES))));
         dropSelf(ModBlocks.RADAR.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SHEARER.get());

@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.rail.TankCart;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
@@ -825,6 +826,16 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CUP, 4).pattern("B B").pattern("BBB").define('B', Items.BRICK).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.COFFEE_BEANS), RecipeCategory.FOOD, ModItems.ROASTED_COFFEE_BEANS, 0.1F, 200).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.COFFEE_BEANS), RecipeCategory.FOOD, ModItems.ROASTED_COFFEE_BEANS, 0.1F, 100).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output, RTTC.id("roasted_coffee_beans_from_smoking"));
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.TEA_LEAVES), RecipeCategory.FOOD, ModItems.DRIED_TEA, 0.1F, 200).unlockedBy("has_tea", has(ModItems.TEA_LEAVES)).save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.TEA_LEAVES), RecipeCategory.FOOD, ModItems.DRIED_TEA, 0.1F, 100).unlockedBy("has_tea", has(ModItems.TEA_LEAVES)).save(output, RTTC.id("dried_tea_from_smoking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.LEMON_TEA).requires(ModItems.TEA).requires(ModItems.LEMON).unlockedBy("has_tea", has(ModItems.TEA)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_TEA).requires(ModItems.TEA).requires(ModItems.HONEY).unlockedBy("has_tea", has(ModItems.TEA)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FRUIT_SALAD).requires(Items.APPLE).requires(ModItems.LEMON).requires(ModItems.MANGO).requires(Items.BOWL).unlockedBy("has_mango", has(ModItems.MANGO)).save(output);
+        for (Fruit fruit : Fruit.values()) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FRUIT_SAPLINGS.get(fruit)).requires(Items.OAK_SAPLING).requires(fruit.item()).unlockedBy("has_fruit", has(fruit.item())).save(output);
+        }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER, 4).requires(Items.BONE_MEAL, 2).requires(ItemTags.COALS).requires(ItemTags.DIRT).unlockedBy("has_bone_meal", has(Items.BONE_MEAL)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER, 8).requires(Items.BONE_MEAL, 2).requires(ModItems.SALTPETRE).requires(ItemTags.DIRT).unlockedBy("has_saltpetre", has(ModItems.SALTPETRE)).save(output, RTTC.id("fertilizer_from_saltpetre"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_TUBE, 8).pattern("GGG").pattern("P P").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FREEZER).pattern("WCW").pattern("PMP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)

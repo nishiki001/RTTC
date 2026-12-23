@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fruit=0": {
+      "model": "rttc:block/mango_leaves"
+    },
+    "fruit=1": {
+      "model": "rttc:block/mango_leaves_1"
+    },
+    "fruit=2": {
+      "model": "rttc:block/mango_leaves_2"
+    },
+    "fruit=3": {
+      "model": "rttc:block/mango_leaves_3"
+    }
+  }
+}

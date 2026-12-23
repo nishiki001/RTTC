@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -53,6 +54,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.COMBS).add(Items.HONEYCOMB);
         ModItems.COMBS.values().forEach(comb -> tag(ModTags.COMBS).add(comb.get()));
         tag(Tags.Items.SLIMEBALLS).add(ModItems.BEE_GLUE.get());
+        for (Fruit fruit : Fruit.values()) {
+            tag(ItemTags.LEAVES).add(ModItems.FRUIT_LEAVES.get(fruit).get());
+            tag(ItemTags.SAPLINGS).add(ModItems.FRUIT_SAPLINGS.get(fruit).get());
+        }
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.LEMON.get(), ModItems.MANGO.get());
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
         copy(Tags.Blocks.CHESTS, Tags.Items.CHESTS);

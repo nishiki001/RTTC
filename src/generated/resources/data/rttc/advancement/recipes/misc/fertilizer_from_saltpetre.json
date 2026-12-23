@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_saltpetre": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:saltpetre"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:fertilizer_from_saltpetre"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_saltpetre"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:fertilizer_from_saltpetre"
+    ]
+  }
+}

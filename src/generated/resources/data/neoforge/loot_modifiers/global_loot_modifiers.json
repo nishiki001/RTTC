@@ -1,6 +1,9 @@
 {
   "entries": [
     "rttc:coffee_from_jungle_leaves",
+    "rttc:mango_from_jungle_leaves",
+    "rttc:lemon_from_birch_leaves",
+    "rttc:tea_from_ferns",
     "rttc:seeds_from_short_grass",
     "rttc:seeds_from_tall_grass"
   ],

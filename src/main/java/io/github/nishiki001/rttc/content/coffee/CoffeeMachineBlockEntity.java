@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -25,21 +26,22 @@ public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
     private final SavedTank tank = new SavedTank(this, CUPS * STEAM, f -> f.is(ModFluids.STEAM));
     /** For boilers and pipes. */
     public final IFluidHandler inlet = TankAccess.fillOnly(this.tank);
-    /** Roasted ones; they only go in. */
-    public final InputSlot beans = new InputSlot(this, stack -> stack.is(ModItems.ROASTED_COFFEE_BEANS));
+    /** Roasted ones, or dried tea; they only go in. */
+    public final InputSlot beans = new InputSlot(this, stack -> stack.is(ModItems.ROASTED_COFFEE_BEANS) || stack.is(ModItems.DRIED_TEA));
 
     public CoffeeMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.COFFEE_MACHINE.get(), pos, state);
     }
 
-    /** One cup, if there is enough of both. */
-    boolean brew() {
+    /** One cup of whatever is in it, if there is enough of both; or else nothing. */
+    ItemStack brew() {
         if (this.beans.stack().isEmpty() || this.tank.getFluidAmount() < STEAM) {
-            return false;
+            return ItemStack.EMPTY;
         }
+        ItemStack drink = this.beans.stack().is(ModItems.DRIED_TEA) ? ModItems.TEA.toStack() : ModItems.COFFEE.toStack();
         this.tank.drain(STEAM, IFluidHandler.FluidAction.EXECUTE);
         this.beans.use(1);
-        return true;
+        return drink;
     }
 
     @Override

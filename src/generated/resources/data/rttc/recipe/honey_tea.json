@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:tea"
+    },
+    {
+      "item": "rttc:honey"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:honey_tea"
+  }
+}

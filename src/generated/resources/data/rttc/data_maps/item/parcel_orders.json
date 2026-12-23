@@ -84,8 +84,16 @@
       "count": 16,
       "emeralds": 6
     },
+    "rttc:mango": {
+      "count": 32,
+      "emeralds": 6
+    },
     "rttc:steel_ingot": {
       "count": 16,
+      "emeralds": 6
+    },
+    "rttc:tea": {
+      "count": 8,
       "emeralds": 6
     },
     "rttc:tin_ingot": {

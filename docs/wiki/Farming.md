@@ -1,6 +1,6 @@
 # Farming
 
-Three crops besides Minecraft's own: flax, rice and [coffee](#coffee). **Flax Seeds** and **Rice** both drop from grass now and then, about half as often as wheat seeds.
+Crops besides Minecraft's own: flax, rice, [coffee](#coffee) and [tea](#tea). And [fruit trees](#fruit-trees). **Flax Seeds** and **Rice** both drop from grass now and then, about half as often as wheat seeds.
 
 ## Flax
 
@@ -64,6 +64,43 @@ Put **any food** into a crafting grid together with Tin Cans: **one can for ever
 | Bronze Plate | Bronze Casing | Bronze Plate |
 
 You keep the cup. **Another coffee before the first one is over** makes it last longer, but you get dizzy. Hoppers and item pipes can bring the beans.
+
+## Tea
+
+**The calm one.** It cures dizziness (from too much coffee), slowness, weakness and tired arms, and **phantoms leave you alone** as if you had slept.
+
+1. Break **ferns**, which grow in the taiga: about every 8th drops Tea Leaves. Plant them on dirt or grass; they need light, but no water.
+2. When the bush has light tips, **right-click it** for 2 or 3 leaves. It stays and grows new ones.
+3. Dry the leaves in a furnace or a smoker.
+4. Put the Dried Tea into a [Coffee Machine](#coffee) instead of beans, and right-click that with a Cup.
+
+| Makes | From | Does also |
+|---|---|---|
+| Lemon Tea | Tea and a Lemon | Resistance for 3 minutes |
+| Honey Tea | Tea and [Honey](Bees.md) | heals you for 15 seconds, and a few extra hearts for 3 minutes |
+
+## Fruit Trees
+
+![Apple, lemon and mango trees, and a tea bush](images/orchard.png)
+
+**Small trees that you pick again and again.** Apples, lemons and mangoes.
+
+1. Get the first fruit: **lemons** fall out of birch leaves and **mangoes** out of jungle leaves, about one in 50. Apples you know.
+2. Put it together with an **Oak Sapling**: that makes a sapling of that fruit.
+3. Plant it, and give it bone meal or time. The tree is 3 logs high.
+4. About a third of the leaves bear fruit: first a blossom, then a small green one, then a ripe one. **Right-click a ripe one** for 1 or 2.
+
+The leaves drop new saplings, like others. Leaves that you put down yourself never bear fruit. The blossoms count as [flowers for bees](Bees.md).
+A Mango fills 2.5 of the food symbols, a Lemon 1. An Apple, a Lemon, a Mango and a Bowl make a **Fruit Salad**, which fills 5.
+
+## Fertilizer
+
+Works by hand like bone meal, but there is more of it:
+
+| Makes | From |
+|---|---|
+| 4 Fertilizer | 2 Bone Meal, a Coal or Charcoal, a Dirt |
+| 8 Fertilizer | 2 Bone Meal, a [Saltpetre](Bees.md), a Dirt |
 
 ## Feeding Trough
 

@@ -5,6 +5,10 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
+import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
 import io.github.nishiki001.rttc.content.factory.SmokeMachineBlock;
@@ -490,6 +494,18 @@ public final class ModBlocks {
     }
 
     public static final DeferredBlock<CoffeeBlock> COFFEE_PLANT = ModRegistries.BLOCKS.register("coffee_plant", () -> new CoffeeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    public static final DeferredBlock<TeaBushBlock> TEA_BUSH = ModRegistries.BLOCKS.register("tea_bush", () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+    public static final Map<Fruit, DeferredBlock<FruitLeavesBlock>> FRUIT_LEAVES = perFruit("leaves", fruit -> new FruitLeavesBlock(fruit, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    public static final Map<Fruit, DeferredBlock<SaplingBlock>> FRUIT_SAPLINGS = perFruit("sapling", fruit -> new SaplingBlock(fruit.grower, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+
+    private static <B extends Block> Map<Fruit, DeferredBlock<B>> perFruit(String name, Function<Fruit, B> block) {
+        Map<Fruit, DeferredBlock<B>> blocks = new EnumMap<>(Fruit.class);
+        for (Fruit fruit : Fruit.values()) {
+            blocks.put(fruit, ModRegistries.BLOCKS.register(fruit.id + "_" + name, () -> block.apply(fruit)));
+        }
+        return blocks;
+    }
+
     public static final DeferredBlock<FlaxBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new FlaxBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** Two halves: under water, and above it what you harvest. */

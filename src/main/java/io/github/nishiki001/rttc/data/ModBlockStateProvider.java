@@ -6,6 +6,9 @@ import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
+import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -98,6 +101,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "encased_adobe_bricks");
         crucibleLining();
         crop(ModBlocks.COFFEE_PLANT.get(), "coffee_plant", CoffeeBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
+        getVariantBuilder(ModBlocks.TEA_BUSH.get()).forAllStates(state -> {
+            String stage = "tea_bush_stage" + state.getValue(TeaBushBlock.AGE);
+            return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
+        });
+        for (Fruit fruit : Fruit.values()) {
+            String leaves = fruit.id + "_leaves", sapling = fruit.id + "_sapling";
+            getVariantBuilder(ModBlocks.FRUIT_LEAVES.get(fruit).get()).forAllStatesExcept(state -> {
+                int stage = state.getValue(FruitLeavesBlock.STAGE);
+                String name = stage == 0 ? leaves : leaves + "_" + stage;
+                return ConfiguredModel.builder().modelFile(models().cubeAll(name, modLoc("block/" + name)).renderType("cutout_mipped")).build();
+            }, FruitLeavesBlock.DISTANCE, FruitLeavesBlock.PERSISTENT, FruitLeavesBlock.WATERLOGGED);
+            simpleBlock(ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), models().cross(sapling, modLoc("block/" + sapling)).renderType("cutout"));
+        }
         crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);

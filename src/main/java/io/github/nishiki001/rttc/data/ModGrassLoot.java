@@ -36,11 +36,14 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 
-/** Our seeds in grass, next to vanilla's wheat seeds, and coffee in jungle leaves: a table of our own, and the loot modifiers that add it. */
+/** Our seeds in grass, next to vanilla's wheat seeds, and coffee, tea and fruit in leaves and ferns: a table of our own, and the loot modifiers that add it. */
 final class ModGrassLoot {
     private static final ResourceKey<LootTable> SEEDS = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("seeds_from_grass"));
     private static final ResourceKey<LootTable> COFFEE = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("coffee_from_leaves"));
-    private static final float CHANCE = 0.06F, COFFEE_CHANCE = 0.04F; // wheat seeds: 0.125
+    private static final ResourceKey<LootTable> MANGO = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("mango_from_leaves"));
+    private static final ResourceKey<LootTable> LEMON = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("lemon_from_leaves"));
+    private static final ResourceKey<LootTable> TEA = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("tea_from_ferns"));
+    private static final float CHANCE = 0.06F, COFFEE_CHANCE = 0.04F, FRUIT_CHANCE = 0.02F, TEA_CHANCE = 0.12F; // wheat seeds: 0.125
 
     private ModGrassLoot() {}
 
@@ -48,6 +51,9 @@ final class ModGrassLoot {
         @Override
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
             output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)));
+            output.accept(MANGO, LootTable.lootTable().withPool(seed(ModItems.MANGO, FRUIT_CHANCE)));
+            output.accept(LEMON, LootTable.lootTable().withPool(seed(ModItems.LEMON, FRUIT_CHANCE)));
+            output.accept(TEA, LootTable.lootTable().withPool(seed(ModItems.TEA_LEAVES, TEA_CHANCE)));
             output.accept(COFFEE, LootTable.lootTable().withPool(seed(ModItems.COFFEE_BEANS, COFFEE_CHANCE)));
         }
 
@@ -64,6 +70,9 @@ final class ModGrassLoot {
         @Override
         protected void start() {
             seeds("coffee_from_jungle_leaves", COFFEE, Blocks.JUNGLE_LEAVES);
+            seeds("mango_from_jungle_leaves", MANGO, Blocks.JUNGLE_LEAVES);
+            seeds("lemon_from_birch_leaves", LEMON, Blocks.BIRCH_LEAVES);
+            seeds("tea_from_ferns", TEA, Blocks.FERN);
             seeds("seeds_from_short_grass", SEEDS, Blocks.SHORT_GRASS);
             seeds("seeds_from_tall_grass", SEEDS, Blocks.TALL_GRASS, AnyOfCondition.anyOf(whole(DoubleBlockHalf.LOWER, 1), whole(DoubleBlockHalf.UPPER, -1)).build());
         }

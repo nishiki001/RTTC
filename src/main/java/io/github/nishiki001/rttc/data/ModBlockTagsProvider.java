@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.EntityBlock;
@@ -94,6 +95,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
+        for (Fruit fruit : Fruit.values()) {
+            tag(BlockTags.LEAVES).add(ModBlocks.FRUIT_LEAVES.get(fruit).get());
+            tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FRUIT_LEAVES.get(fruit).get());
+            tag(BlockTags.SAPLINGS).add(ModBlocks.FRUIT_SAPLINGS.get(fruit).get());
+            tag(ModTags.BEE_FLOWERS).add(ModBlocks.FRUIT_LEAVES.get(fruit).get());
+        }
         tag(ModTags.REDSTONE_CABLES_REACH).addTags(BlockTags.DOORS, BlockTags.TRAPDOORS, BlockTags.FENCE_GATES).add(Blocks.REDSTONE_LAMP, Blocks.PISTON, Blocks.STICKY_PISTON, Blocks.DISPENSER, Blocks.DROPPER,
                 Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.DISCO_FLOOR.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.NEON_SIGN.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.ALARM.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
                 ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.REACTOR.get());

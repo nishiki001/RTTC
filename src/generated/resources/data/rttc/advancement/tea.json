@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:coffee",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.tea.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:tea"
+    },
+    "title": {
+      "translate": "advancements.rttc.tea.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

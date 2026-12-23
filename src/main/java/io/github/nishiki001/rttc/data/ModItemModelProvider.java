@@ -1,9 +1,11 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -149,6 +151,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ROASTED_COFFEE_BEANS.get());
         basicItem(ModItems.CUP.get());
         basicItem(ModItems.COFFEE.get());
+        for (var item : List.of(ModItems.TEA_LEAVES, ModItems.DRIED_TEA, ModItems.TEA, ModItems.LEMON_TEA, ModItems.HONEY_TEA, ModItems.LEMON, ModItems.MANGO, ModItems.FRUIT_SALAD, ModItems.FERTILIZER)) {
+            basicItem(item.get());
+        }
+        for (Fruit fruit : Fruit.values()) {
+            simpleBlockItem(ModBlocks.FRUIT_LEAVES.get(fruit).get());
+            withExistingParent(fruit.id + "_sapling", mcLoc("item/generated")).texture("layer0", modLoc("block/" + fruit.id + "_sapling"));
+        }
         simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());

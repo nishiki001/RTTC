@@ -25,6 +25,9 @@ public class ModDataMapProvider extends DataMapProvider {
         builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(ModItems.COFFEE_BEANS, new Compostable(0.3F), false)
                 .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
+                .add(ModItems.TEA_LEAVES, new Compostable(0.3F), false)
+                .add(ModItems.LEMON, new Compostable(0.65F), false)
+                .add(ModItems.MANGO, new Compostable(0.65F), false)
                 .add(ModItems.RICE, new Compostable(0.3F), false)
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
         builder(ParcelOrder.MAP)
@@ -38,6 +41,8 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.COPPER_CABLE, new ParcelOrder(32, 2), false)
                 .add(ModItems.CANNED_FOOD, new ParcelOrder(24, 7), false)
                 .add(ModItems.COFFEE, new ParcelOrder(8, 6), false)
+                .add(ModItems.TEA, new ParcelOrder(8, 6), false)
+                .add(ModItems.MANGO, new ParcelOrder(32, 6), false)
                 .add(ModItems.ASPHALT, new ParcelOrder(64, 7), false)
                 .add(ModItems.FLOUR, new ParcelOrder(32, 3), false)
                 .add(ModItems.KILN_BRICKS, new ParcelOrder(16, 6), false)

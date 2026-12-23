@@ -133,6 +133,17 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROASTED_COFFEE_BEANS.get());
                         out.accept(ModItems.CUP.get());
                         out.accept(ModItems.COFFEE.get());
+                        out.accept(ModItems.TEA_LEAVES.get());
+                        out.accept(ModItems.DRIED_TEA.get());
+                        out.accept(ModItems.TEA.get());
+                        out.accept(ModItems.LEMON_TEA.get());
+                        out.accept(ModItems.HONEY_TEA.get());
+                        ModItems.FRUIT_SAPLINGS.values().forEach(sapling -> out.accept(sapling.get()));
+                        ModItems.FRUIT_LEAVES.values().forEach(leaves -> out.accept(leaves.get()));
+                        out.accept(ModItems.LEMON.get());
+                        out.accept(ModItems.MANGO.get());
+                        out.accept(ModItems.FRUIT_SALAD.get());
+                        out.accept(ModItems.FERTILIZER.get());
                         out.accept(ModItems.RADAR.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
