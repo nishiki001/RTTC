@@ -13,7 +13,9 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,6 +45,8 @@ public final class Trains {
     private static final int PATIENCE = 40;
     /** The same for a locomotive that kept chunks loaded, after the world has started. */
     private static final int CLAIM_PATIENCE = 1200;
+    /** Ticks until a train tries again to get through a portal. */
+    private static final int TRY_PORTAL = 60;
 
     private final ServerLevel level;
     private final Map<AbstractMinecart, Train> byCart = new IdentityHashMap<>();
@@ -50,6 +54,9 @@ public final class Trains {
     /** Chunks that were kept loaded when the world was saved, by the locomotive that must still be there. */
     private final Map<UUID, LongSet> claims = new HashMap<>();
     private int claimedFor;
+    /** With the first cart in a portal, in this tick. */
+    private final Set<Train> atPortals = new LinkedHashSet<>();
+    private boolean crossing;
     private final Set<AbstractMinecart> alone = new LinkedHashSet<>(); // to look at in this tick
 
     public Trains(ServerLevel level) {
@@ -83,17 +90,53 @@ public final class Trains {
             trains.alone.remove(cart);
             Entity.RemovalReason reason = cart.getRemovalReason();
             if (reason != null && reason != Entity.RemovalReason.UNLOADED_TO_CHUNK && reason != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
-                trains.uncouple(cart);
+                if (!trains.crossing) {
+                    trains.uncouple(cart);
+                }
                 Signals.of(level).remove(cart);
             }
         }
     }
 
-    /** Its train stays here, so it must not take the chain with it. */
+    /** Vanilla would take one cart, but trains go through a portal as a whole, when all carts have had their tick. */
     public static void onTravel(EntityTravelToDimensionEvent event) {
-        if (event.getEntity().level() instanceof ServerLevel level && event.getEntity() instanceof AbstractMinecart cart && !Couplings.of(cart).isEmpty()) {
-            of(level).uncouple(cart);
+        if (!(event.getEntity() instanceof AbstractMinecart cart) || !(cart.level() instanceof ServerLevel level) || !(cart instanceof Locomotive) && Couplings.of(cart).isEmpty()) {
+            return;
         }
+        Trains trains = of(level);
+        if (trains.crossing) {
+            return;
+        }
+        if (cart.portalProcess == null) { // a command or another mod takes just this one
+            trains.uncouple(cart);
+            return;
+        }
+        event.setCanceled(true);
+        Train train = trains.byCart.get(cart);
+        if (train == null || train.incomplete) {
+            cart.setPortalCooldown(0); // again when it is complete
+        } else if (train.carts.getFirst() == cart) {
+            trains.atPortals.add(train);
+        }
+    }
+
+    /** While that runs, carts leave with their couplings. */
+    void sendAway(Runnable all) {
+        this.crossing = true;
+        try {
+            all.run();
+        } finally {
+            this.crossing = false;
+        }
+    }
+
+    /** Found, or come through a portal. */
+    void arrive(Train train) {
+        this.trains.add(train);
+        train.carts.forEach(cart -> {
+            this.byCart.put(cart, train);
+            this.alone.remove(cart);
+        });
     }
 
     /** Vanilla takes a cart away with the player in it, which would tear the train. */
@@ -131,6 +174,16 @@ public final class Trains {
                 train.waited = 0;
                 if (train.isMissingForGood()) {
                     givenUp.add(train);
+                }
+            }
+        }
+        if (!this.atPortals.isEmpty()) {
+            List<Train> ready = List.copyOf(this.atPortals);
+            this.atPortals.clear();
+            for (Train train : ready) {
+                String problem = this.trains.contains(train) ? Crossing.cross(this, this.level, train) : null;
+                if (problem != null) {
+                    train.waitAtPortal(problem, TRY_PORTAL);
                 }
             }
         }
@@ -199,12 +252,7 @@ public final class Trains {
         for (AbstractMinecart cart : carts) {
             split(this.byCart.get(cart));
         }
-        Train train = new Train(carts, incomplete);
-        this.trains.add(train);
-        carts.forEach(c -> {
-            this.byCart.put(c, train);
-            this.alone.remove(c);
-        });
+        arrive(new Train(carts, incomplete));
     }
 
     /** Forgets a train; its carts are looked at again. */
@@ -302,14 +350,29 @@ public final class Trains {
     }
 
     /** Whether another train stands in that station or is on its way there. */
-    boolean isTaken(BlockPos station, Train but) {
-        return this.trains.stream().anyMatch(train -> train != but && train.takes(station));
+    static boolean isTaken(MinecraftServer server, GlobalPos station, Train but) {
+        for (ServerLevel level : server.getAllLevels()) { // one may be on its way from another dimension
+            if (of(level).trains.stream().anyMatch(train -> train != but && train.takes(station))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /** What the train of a locomotive with a schedule is up to. */
+    /** Why its train can't go through a portal, or null. */
+    @Nullable
+    static String problem(Locomotive engine) {
+        Train train = engine.level() instanceof ServerLevel level ? of(level).byCart.get(engine) : null;
+        return train == null ? null : train.problem();
+    }
+
+    /** What the train of a running locomotive is up to. */
     static Component describe(Locomotive engine) {
         Train train = engine.level() instanceof ServerLevel level ? of(level).byCart.get(engine) : null;
-        return train == null ? engine.status() : train.describe(engine.nextStop());
+        if (train != null && train.problem() != null) {
+            return Component.translatable("message.rttc.train.portal." + train.problem());
+        }
+        return train == null || engine.nextStop() == null ? engine.status() : train.describe(engine.nextStop());
     }
 
     /** Of all trains that are loaded. */

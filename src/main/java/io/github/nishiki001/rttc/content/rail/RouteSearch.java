@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.content.rail;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -13,6 +12,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
@@ -24,7 +24,11 @@ import net.minecraft.world.level.block.BaseRailBlock;
  */
 final class RouteSearch {
     /** On a rail, coming from that side. */
-    record Place(BlockPos rail, Direction from) {}
+    record Place(ServerLevel level, BlockPos rail, Direction from) {
+        private GlobalPos pos() {
+            return GlobalPos.of(this.level.dimension(), this.rail);
+        }
+    }
 
     /** turns: whether it got there from a junction. */
     private record Step(Place place, @Nullable Step before, int length, boolean back, boolean turns) {}
@@ -34,9 +38,8 @@ final class RouteSearch {
     /** Rather this many rails more than turning round, and than a platform where a train is. */
     private static final int TURNING = 40, WAITING = 200;
 
-    private final ServerLevel level;
-    private final Collection<BlockPos> goals;
-    private final Predicate<BlockPos> taken;
+    private final Set<GlobalPos> goals;
+    private final Predicate<GlobalPos> taken;
     private final PriorityQueue<Step> open = new PriorityQueue<>(Comparator.comparingInt(Step::length));
     private final Set<Place> seen = new HashSet<>();
     private boolean over;
@@ -47,8 +50,7 @@ final class RouteSearch {
     private Step second;
 
     /** front and back are the two ends of the train, each coming from its middle. */
-    RouteSearch(ServerLevel level, Place front, Place back, Collection<BlockPos> goals, Predicate<BlockPos> taken) {
-        this.level = level;
+    RouteSearch(Place front, Place back, Set<GlobalPos> goals, Predicate<GlobalPos> taken) {
         this.goals = goals;
         this.taken = taken;
         this.open.add(new Step(front, null, 0, false, false));
@@ -62,12 +64,12 @@ final class RouteSearch {
             Step step = this.open.peek();
             if (step == null || this.seen.size() > MOST || this.second != null && step.length > this.second.length + WAITING) {
                 finish(this.second);
-            } else if (!isLoaded(step.place.rail)) {
+            } else if (!isLoaded(step.place)) {
                 return false;
             } else {
                 this.open.remove();
-                if (step.before != null && this.goals.contains(step.place.rail) && this.level.getBlockState(step.place.rail).is(ModBlocks.STATION_RAIL)) {
-                    if (!this.taken.test(step.place.rail)) {
+                if (step.before != null && this.goals.contains(step.place.pos()) && step.place.level.getBlockState(step.place.rail).is(ModBlocks.STATION_RAIL)) {
+                    if (!this.taken.test(step.place.pos())) {
                         finish(step);
                         break;
                     }
@@ -87,13 +89,13 @@ final class RouteSearch {
     }
 
     /** With what is next to it, and next to that. */
-    private boolean isLoaded(BlockPos rail) {
+    private static boolean isLoaded(Place place) {
         boolean loaded = true;
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            BlockPos next = rail.relative(side, 2);
-            if (BlockNetworks.loadedChunk(this.level, next) == null) {
+            BlockPos next = place.rail.relative(side, 2);
+            if (BlockNetworks.loadedChunk(place.level, next) == null) {
                 ChunkPos chunk = new ChunkPos(next);
-                this.level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
+                place.level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
                 loaded = false;
             }
         }
@@ -102,14 +104,14 @@ final class RouteSearch {
 
     private void goOn(Step step) {
         Place place = step.place;
-        if (!BaseRailBlock.isRail(this.level, place.rail)) {
+        if (!BaseRailBlock.isRail(place.level, place.rail)) {
             return;
         }
-        Set<Direction> ways = step.before == null ? Set.of() : Rails.junction(this.level, place.rail); // who stands on one can't set it any more
+        Set<Direction> ways = step.before == null ? Set.of() : Rails.junction(place.level, place.rail); // who stands on one can't set it any more
         if (ways.contains(place.from)) {
             ways.stream().filter(way -> way != place.from).forEach(way -> add(step, way, true));
         } else {
-            Direction way = Rails.through(this.level, place.rail, place.from);
+            Direction way = Rails.through(place.level, place.rail, place.from);
             if (way != null) {
                 add(step, way, false);
             }
@@ -117,12 +119,16 @@ final class RouteSearch {
     }
 
     private void add(Step step, Direction way, boolean turns) {
-        BlockPos next = Rails.next(this.level, step.place.rail, way);
-        if (next != null) {
-            Place place = new Place(next, way.getOpposite());
-            if (!this.seen.contains(place)) {
-                this.open.add(new Step(place, step, step.length + 1, step.back, turns));
-            }
+        ServerLevel level = step.place.level;
+        BlockPos rail = Rails.next(level, step.place.rail, way);
+        Place next = rail == null ? null : new Place(level, rail, way.getOpposite());
+        if (next == null) { // the rails end here, perhaps at a portal
+            RailMap.Gate exit = RailMap.of(level.getServer()).behind(new RailMap.Gate(step.place.pos(), way));
+            ServerLevel there = exit == null ? null : level.getServer().getLevel(exit.rail().dimension());
+            next = there == null ? null : new Place(there, exit.rail().pos(), exit.way().getOpposite());
+        }
+        if (next != null && !this.seen.contains(next)) {
+            this.open.add(new Step(next, step, step.length + 1, step.back, turns));
         }
     }
 
@@ -136,9 +142,9 @@ final class RouteSearch {
         for (Step step = last; step.before != null; step = step.before) {
             Place at = step.before.place;
             if (step.turns) {
-                turns.add(new Route.Turn(at.rail, at.from, step.place.from.getOpposite()));
+                turns.add(new Route.Turn(at.pos(), at.from, step.place.from.getOpposite()));
             }
         }
-        this.found = new Route(List.copyOf(turns.reversed()), last.place.rail, last.length, last.back);
+        this.found = new Route(List.copyOf(turns.reversed()), last.place.pos(), last.length, last.back);
     }
 }

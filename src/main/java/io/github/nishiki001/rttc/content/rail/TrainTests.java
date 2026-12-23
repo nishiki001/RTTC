@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 import io.github.nishiki001.rttc.RTTC;
@@ -597,7 +598,7 @@ public final class TrainTests {
 
     private static boolean keepsLoaded(GameTestHelper h) {
         ForcedChunksSavedData data = h.getLevel().getDataStorage().get(ForcedChunksSavedData.factory(), "chunks");
-        return data != null && !data.getEntityForcedChunks().getTickingChunks().isEmpty();
+        return data != null && data.getEntityForcedChunks().getTickingChunks().values().stream().anyMatch(chunks -> chunks.contains(ChunkPos.asLong(h.absolutePos(BlockPos.ZERO))));
     }
 
     @GameTest(template = EMPTY, batch = "locomotive_chunks")

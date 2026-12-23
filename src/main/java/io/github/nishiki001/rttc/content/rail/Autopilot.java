@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
@@ -26,14 +27,14 @@ final class Autopilot {
     @Nullable
     private RouteSearch search;
     @Nullable
-    private Stations.Trip trip;
+    private RailMap.Trip trip;
     private String to = "";
     private int turn, wait, still;
     private boolean on, noWay;
     private double driven;
 
     /** Whether it knows where to go; if not, the train must stand still. Called every tick while an engine runs. */
-    boolean knowsWay(ServerLevel level, List<AbstractMinecart> carts, Vec3 ahead, String stop, Predicate<BlockPos> taken) {
+    boolean knowsWay(ServerLevel level, List<AbstractMinecart> carts, Vec3 ahead, String stop, Predicate<GlobalPos> taken) {
         if (!stop.equals(this.to)) {
             forget();
             this.to = stop;
@@ -45,7 +46,7 @@ final class Autopilot {
             this.wait--;
             return false;
         }
-        Stations stations = Stations.of(level);
+        RailMap map = RailMap.of(level.getServer());
         if (this.search == null) {
             RouteSearch.Place front = end(level, carts.getFirst(), ahead);
             Vec3 behind = carts.size() == 1 ? ahead.scale(-1) : carts.getLast().position().subtract(carts.get(carts.size() - 2).position());
@@ -54,13 +55,13 @@ final class Autopilot {
                 this.wait = TRY_AGAIN;
                 return false;
             }
-            this.trip = new Stations.Trip(front, back, stop);
-            Route known = stations.route(this.trip, level.getGameTime());
-            if (known != null && (!taken.test(known.goal()) || stations.platforms(stop).size() == 1)) {
+            this.trip = new RailMap.Trip(front, back, stop);
+            Route known = map.route(this.trip, level.getGameTime());
+            if (known != null && (!taken.test(known.goal()) || Stations.platforms(level.getServer(), stop).size() == 1)) {
                 begin(known, carts);
                 return true;
             }
-            this.search = new RouteSearch(level, front, back, stations.platforms(stop), taken);
+            this.search = new RouteSearch(front, back, Stations.platforms(level.getServer(), stop), taken);
         }
         if (this.search.tick()) {
             Route found = this.search.route();
@@ -69,7 +70,7 @@ final class Autopilot {
             if (found == null) {
                 this.wait = TRY_AGAIN;
             } else {
-                stations.remember(this.trip, found, level.getGameTime());
+                map.remember(this.trip, found, level.getGameTime());
                 begin(found, carts);
             }
         }
@@ -89,7 +90,7 @@ final class Autopilot {
                 behind = side;
             }
         }
-        return new RouteSearch.Place(rail, behind);
+        return new RouteSearch.Place(level, rail, behind);
     }
 
     private static double along(Vec3 way, Direction side) {
@@ -134,7 +135,11 @@ final class Autopilot {
             return;
         }
         Route.Turn next = this.route.turns().get(this.turn);
-        Vec3 away = first.position().subtract(Vec3.atBottomCenterOf(next.junction()));
+        if (!next.junction().dimension().equals(level.dimension())) {
+            return; // it comes behind a portal
+        }
+        BlockPos junction = next.junction().pos();
+        Vec3 away = first.position().subtract(Vec3.atBottomCenterOf(junction));
         double distance = away.horizontalDistance();
         if (Math.abs(away.y) > 1.5 || distance > SET) {
             if (this.on && distance > GONE) {
@@ -147,20 +152,20 @@ final class Autopilot {
             this.on = false;
             this.turn++;
             steer(level, first, 0); // the next one may be close
-        } else if (Rails.junction(level, next.junction()).containsAll(List.of(next.from(), next.to()))) {
-            Rails.set(level, next.junction(), next.from(), next.to());
+        } else if (Rails.junction(level, junction).containsAll(List.of(next.from(), next.to()))) {
+            Rails.set(level, junction, next.from(), next.to());
         } else {
             lost(level); // somebody has changed the rails
         }
     }
 
     private void lost(ServerLevel level) {
-        Stations.of(level).forget(this.route);
+        RailMap.of(level.getServer()).forget(this.route);
         forget();
     }
 
     @Nullable
-    BlockPos goal() {
+    GlobalPos goal() {
         return this.route == null ? null : this.route.goal();
     }
 

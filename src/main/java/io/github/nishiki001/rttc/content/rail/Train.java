@@ -10,6 +10,7 @@ import java.util.List;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -39,6 +40,10 @@ final class Train {
     /** In a station: how often it looks into the carts, how long nothing must happen there, and how hard it pushes a train off. */
     private static final int LOOK_INTERVAL = 20, QUIET = 100;
     private static final double PUSH = 0.3;
+    /** Ticks that a cart needs at most to notice a portal. */
+    private static final int NOTICE = 5;
+    /** From the middle of the last rail; from there it touches the portal. */
+    private static final double AT_PORTAL = 0.3;
 
     /** The first one is in front. */
     final List<AbstractMinecart> carts;
@@ -66,14 +71,31 @@ final class Train {
     private Signals.End signal;
     private int waitsFor;
 
-    private final Autopilot autopilot = new Autopilot();
+    final Autopilot autopilot;
+
+    /** If it couldn't go through a portal, why not, and for how long it waits. */
+    @Nullable
+    private String problem;
+    private int waitsAtPortal;
 
     Train(List<AbstractMinecart> carts, boolean incomplete) {
+        this(carts, incomplete, new Autopilot());
+        this.ahead = carts.size() > 1 ? horizontal(this.held[0].subtract(this.held[1])) : Vec3.ZERO;
+    }
+
+    /** The one that was before, on the other side of a portal. */
+    Train(List<AbstractMinecart> carts, boolean incomplete, Train before, Vec3 ahead) {
+        this(carts, incomplete, before.autopilot);
+        this.ahead = ahead;
+        this.speed = before.speed;
+    }
+
+    private Train(List<AbstractMinecart> carts, boolean incomplete, Autopilot autopilot) {
+        this.autopilot = autopilot;
         this.carts = carts;
         this.incomplete = incomplete;
         this.held = carts.stream().map(AbstractMinecart::position).toArray(Vec3[]::new);
         findWay();
-        this.ahead = carts.size() > 1 ? horizontal(this.held[0].subtract(this.held[1])) : Vec3.ZERO;
     }
 
     private void findWay() {
@@ -163,7 +185,7 @@ final class Train {
         double pushes = 0; // what slopes and players did to the others
         for (int i = 0; i < this.carts.size(); i++) {
             AbstractMinecart cart = this.carts.get(i);
-            Vec3 direction = i == 0 ? this.ahead : horizontal(this.carts.get(i - 1).position().subtract(cart.position()));
+            Vec3 direction = direction(i);
             if (i > 0) {
                 pushes += cart.getDeltaMovement().dot(direction);
                 cart.setDeltaMovement(Vec3.ZERO);
@@ -177,7 +199,8 @@ final class Train {
                 pull += !engine.isRunning() ? 0 : heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        this.stopped = pull >= 0 && ((pull > 0 || !engines) && (waitsInStation(first, engines, pilot) || waitsForWay(pilot) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
+        this.waitsAtPortal = pull < 0 ? 0 : this.waitsAtPortal;
+        this.stopped = pull >= 0 && (waitsAtPortal(first) || (pull > 0 || !engines) && (waitsInStation(first, engines, pilot) || waitsForWay(pilot) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
         if (this.stopped) {
             return 0;
         }
@@ -199,6 +222,57 @@ final class Train {
         return Math.abs(speed) < LITTLE ? 0 : speed;
     }
 
+    /** Which way a cart goes: to the one before, or like that one if both are in the same place. */
+    private Vec3 direction(int cart) {
+        Vec3 direction = cart == 0 ? this.ahead : horizontal(this.carts.get(cart - 1).position().subtract(this.carts.get(cart).position()));
+        return cart > 0 && direction.equals(Vec3.ZERO) ? direction(cart - 1) : direction;
+    }
+
+    Direction direction() {
+        return Direction.getNearest(this.ahead.x, 0, this.ahead.z);
+    }
+
+    double speed() {
+        return this.speed;
+    }
+
+    /** Before it comes out of a portal, where all of it goes that way. */
+    void turnEngines(Vec3 ahead) {
+        for (int i = 0; i < this.carts.size(); i++) {
+            if (this.carts.get(i) instanceof Locomotive engine) {
+                engine.turn(engine.heading().dot(direction(i)) < 0 ? ahead.scale(-1) : ahead);
+            }
+        }
+    }
+
+    /** It couldn't go through, and tries again after that many ticks. The first cart must not wait in the portal, where it has no rail. */
+    void waitAtPortal(String problem, int ticks) {
+        AbstractMinecart first = this.carts.getFirst();
+        BlockPos last = first.getCurrentRailPosition().relative(direction().getOpposite());
+        if (!BaseRailBlock.isRail(first.level(), first.getCurrentRailPosition()) && BaseRailBlock.isRail(first.level(), last)) {
+            first.setPos(Vec3.atBottomCenterOf(last).add(0, 0.0625, 0).add(this.ahead.scale(AT_PORTAL)));
+            findWay();
+        }
+        this.problem = problem;
+        this.waitsAtPortal = ticks;
+    }
+
+    private boolean waitsAtPortal(AbstractMinecart first) {
+        if (this.waitsAtPortal <= 0) {
+            this.problem = null;
+            return false;
+        }
+        if (--this.waitsAtPortal == NOTICE) {
+            first.setPortalCooldown(0); // then it soon touches the portal again, if that is still there
+        }
+        return true;
+    }
+
+    @Nullable
+    String problem() {
+        return this.problem;
+    }
+
     /** The locomotive with the schedule, if it runs. */
     @Nullable
     private Locomotive pilot() {
@@ -213,12 +287,12 @@ final class Train {
     /** Until the way to the next stop is known. */
     private boolean waitsForWay(@Nullable Locomotive pilot) {
         ServerLevel level = (ServerLevel) this.carts.getFirst().level();
-        return pilot != null && !this.autopilot.knowsWay(level, this.carts, this.ahead, pilot.nextStop().station(), pos -> Trains.in(level).isTaken(pos, this));
+        return pilot != null && !this.autopilot.knowsWay(level, this.carts, this.ahead, pilot.nextStop().station(), pos -> Trains.isTaken(level.getServer(), pos, this));
     }
 
     /** Whether one of its carts stands there, or it is on its way there. */
-    boolean takes(BlockPos station) {
-        return station.equals(this.autopilot.goal()) || this.carts.stream().anyMatch(c -> c.getCurrentRailPosition().equals(station));
+    boolean takes(GlobalPos station) {
+        return station.equals(this.autopilot.goal()) || this.carts.stream().anyMatch(c -> c.level().dimension().equals(station.dimension()) && c.getCurrentRailPosition().equals(station.pos()));
     }
 
     Component describe(Schedule.Stop stop) {
@@ -350,7 +424,7 @@ final class Train {
     /** 1 if its front points to the first cart, or -1. */
     private int way(Locomotive engine) {
         int i = this.carts.indexOf(engine);
-        return engine.heading().dot(i == 0 ? this.ahead : this.carts.get(i - 1).position().subtract(engine.position())) < 0 ? -1 : 1;
+        return engine.heading().dot(direction(i)) < 0 ? -1 : 1;
     }
 
     private boolean burn() {

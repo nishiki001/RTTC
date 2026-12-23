@@ -83,6 +83,18 @@ A redstone signal at the station rail always sends it on. All other stations it 
 - Several trains still need [Signal Rails](#signal-rail), also in front of junctions.
 - To take the schedule out, right-click the locomotive with a **Wrench**.
 
+## Through portals
+
+![A train on its way to the Nether](images/train_portal.png)
+
+**A train goes through a Nether portal as a whole**, with its chains, its cargo and everybody in it. A tunnel through the Nether is eight times shorter than the way above it.
+
+1. Lay the rails straight up to the portal, so that the last one touches it.
+2. Go through yourself and lay rails on the other side, also from right next to the portal. A train comes out on the side it was going to; if there are no rails, it takes those on the other one.
+3. Drive a train through **once**. From then on all trains know where the portal leads, and schedules can have stations in both dimensions.
+
+If there are no rails on the other side, or a cart stands on the first one, the train waits before the portal. Right-click the locomotive to see why. A single minecart without a chain goes through as in vanilla.
+
 ## Signal Rail
 
 For **more than one train on the same track**. A train stops on a Signal Rail as long as another train is on the rails ahead, up to the next Signal Rail or the end. Then it goes on by itself. While it waits, the

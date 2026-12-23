@@ -22,16 +22,26 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.MinecartChest;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
+import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -41,6 +51,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class ScheduleTests {
     private static final String EMPTY = "empty";
     private static final int Y = 2;
+    /** Rails behind the portal. */
+    private static final int WAY = 10;
     private static final float EAST = -90;
     private static final BlockPos END = new BlockPos(7, Y, 3), SIDE = new BlockPos(4, Y, 6);
 
@@ -57,7 +69,7 @@ public final class ScheduleTests {
 
     private static void station(GameTestHelper h, BlockPos pos, RailShape shape, String name) {
         special(h, ModBlocks.STATION_RAIL.get(), pos.getX(), pos.getZ(), shape);
-        Stations.of(h.getLevel()).name(h.absolutePos(pos), name);
+        Stations.name(h.getLevel(), h.absolutePos(pos), name);
     }
 
     private static ItemStack schedule(Schedule.Leave leave, String... stations) {
@@ -234,6 +246,127 @@ public final class ScheduleTests {
         h.setBlock(pos, Blocks.AIR);
         h.assertTrue(stations.name(h.absolutePos(pos)) == null, "should be gone with the rail");
         h.succeed();
+    }
+
+    /** Two high and two wide, in a frame, across a track to the east. */
+    private static void portal(ServerLevel level, BlockPos rail) {
+        for (BlockPos pos : BlockPos.betweenClosed(rail.offset(0, -1, -1), rail.offset(0, 3, 2))) {
+            level.setBlock(pos, Blocks.OBSIDIAN.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(rail, rail.offset(0, 2, 1))) {
+            level.setBlock(pos, Blocks.NETHER_PORTAL.defaultBlockState().setValue(NetherPortalBlock.AXIS, Direction.Axis.Z), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    private static void rails(ServerLevel level, BlockPos from, int length) {
+        for (int i = 0; i < length; i++) {
+            level.setBlock(from.offset(i, -1, 0), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            level.setBlock(from.offset(i, 0, 0), Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    private static List<AbstractMinecart> carts(ServerLevel level, BlockPos around) {
+        return level.getEntitiesOfClass(AbstractMinecart.class, new AABB(around).inflate(WAY + 2, 4, 4));
+    }
+
+    private static void keep(ServerLevel nether, BlockPos there, boolean loaded) {
+        ChunkPos.rangeClosed(new ChunkPos(there.offset(-2, 0, 0)), new ChunkPos(there.offset(WAY + 2, 0, 0))).forEach(c -> nether.setChunkForced(c.x, c.z, loaded));
+    }
+
+    /** The nether's side of a test, where vanilla looks for a portal. Air all around first. */
+    private static BlockPos nether(GameTestHelper h, ServerLevel nether) {
+        BlockPos here = h.absolutePos(new BlockPos(6, Y, 3)), there = new BlockPos(here.getX() / 8, 100, here.getZ() / 8);
+        for (BlockPos pos : BlockPos.betweenClosed(there.offset(-2, -1, -3), there.offset(WAY + 2, 4, 4))) {
+            nether.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        portal(nether, there);
+        keep(nether, there, true);
+        ChunkPos.rangeClosed(new ChunkPos(there.offset(-2, 0, 0)), new ChunkPos(there.offset(WAY + 2, 0, 0))).flatMap(c -> ChunkPos.rangeClosed(c, 2)).distinct()
+                .forEach(c -> nether.getChunk(c.x, c.z)); // tests run faster than chunks load
+        return there;
+    }
+
+    /** All of it with its cargo, chains and passenger. Then it knows the way, and drives back and forth by its schedule. */
+    @GameTest(template = EMPTY, timeoutTicks = 1200, batch = "portal_there_and_back")
+    public static void trainGoesThroughPortal(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos there = nether(h, nether), stop = there.offset(WAY - 2, 0, 0);
+        rails(nether, there.east(), WAY);
+        nether.setBlock(stop, ModBlocks.STATION_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        Stations.name(nether, stop, "portal there");
+        for (int x = 0; x < 6; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        station(h, new BlockPos(0, Y, 3), RailShape.EAST_WEST, "portal here");
+        portal(h.getLevel(), h.absolutePos(new BlockPos(6, Y, 3)));
+        SteamLocomotive locomotive = locomotive(h, 4.5, 3);
+        MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 2.9, 3);
+        chest.setItem(5, new ItemStack(Items.COBBLESTONE, 17));
+        couple(h, chest);
+        AbstractMinecart seat = cart(h, EntityType.MINECART, 1.3, 3);
+        couple(h, seat);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.startRiding(seat, true);
+        locomotive.start(EAST);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 3, "all three should come out, not " + carts(nether, there).size()))
+                .thenExecute(() -> {
+                    h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).isEmpty(), "nothing should stay here");
+                    h.assertItemEntityNotPresent(Items.CHAIN, new BlockPos(3, Y, 3), 8);
+                    h.assertTrue(player.level() == nether && player.getVehicle() instanceof AbstractMinecart, "the passenger should still sit in the train");
+                })
+                .thenWaitUntil(() -> {
+                    MinecartChest arrived = (MinecartChest) carts(nether, there).stream().filter(c -> c instanceof MinecartChest).findFirst().orElseThrow();
+                    h.assertTrue(arrived.getItem(5).getCount() == 17, "should keep its cargo");
+                    List<AbstractMinecart> train = Trains.trainOf(arrived);
+                    h.assertTrue(train.size() == 3 && train.getFirst() instanceof Locomotive, "should still be one train");
+                    h.assertTrue(Math.abs(train.get(0).distanceTo(train.get(2)) - 3.2) < 0.1, "should have spread out");
+                })
+                .thenExecute(() -> carts(nether, there).stream().filter(c -> c instanceof Locomotive).forEach(c -> ((Locomotive) c).exchange(schedule(Schedule.Leave.DONE, "portal there", "portal here"))))
+                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).size() == 3, "should come back"))
+                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).stream().anyMatch(c -> isAt(h, c, new BlockPos(0, Y, 3))), "should stop here"))
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 3, "should go there again"))
+                .thenExecute(() -> {
+                    h.getLevel().getServer().getPlayerList().remove(player);
+                    carts(nether, there).forEach(Entity::discard);
+                    keep(nether, there, false);
+                    Stations.name(nether, stop, "");
+                })
+                .thenSucceed();
+    }
+
+    /** It waits before the portal while there are no rails on the other side, or a cart is in the way. */
+    @GameTest(template = EMPTY, timeoutTicks = 900, batch = "portal_waits")
+    public static void trainWaitsAtPortal(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos there = nether(h, nether);
+        for (int x = 0; x < 6; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        portal(h.getLevel(), h.absolutePos(new BlockPos(6, Y, 3)));
+        SteamLocomotive locomotive = locomotive(h, 3.5, 3);
+        couple(h, cart(h, EntityType.CHEST_MINECART, 1.9, 3));
+        locomotive.start(EAST);
+        h.startSequence()
+                .thenExecuteAfter(200, () -> {
+                    h.assertFalse(locomotive.isRemoved(), "should wait here");
+                    h.assertTrue("no_rails".equals(Trains.problem(locomotive)), "should say why, not " + Trains.problem(locomotive));
+                    h.assertTrue(isAt(h, locomotive, new BlockPos(5, Y, 3)), "should stay on the rails, is at " + where(h, locomotive));
+                    rails(nether, there.east(), WAY);
+                    AbstractMinecart other = EntityType.MINECART.create(nether);
+                    other.setPos(Vec3.atBottomCenterOf(there.east()));
+                    nether.addFreshEntity(other);
+                })
+                .thenExecuteAfter(100, () -> {
+                    h.assertTrue("not_free".equals(Trains.problem(locomotive)), "should wait for the other cart, not " + Trains.problem(locomotive));
+                    carts(nether, there).forEach(Entity::discard);
+                })
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 2, "should go through now"))
+                .thenExecute(() -> {
+                    carts(nether, there).forEach(Entity::discard);
+                    keep(nether, there, false);
+                })
+                .thenSucceed();
     }
 
     /** Only what is in the hand is written, and only what makes sense. */

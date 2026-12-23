@@ -156,9 +156,13 @@ public abstract class Locomotive extends RailCart {
         }
         Vec3 turned = rails.dot(heading) < 0 ? rails.scale(-1) : rails;
         if (turned.dot(heading) < 0.999) {
-            this.entityData.set(HEADING, (float) Math.toDegrees(Mth.atan2(-turned.x, turned.z)));
+            turn(turned);
         }
         return turned;
+    }
+
+    void turn(Vec3 heading) {
+        this.entityData.set(HEADING, (float) Math.toDegrees(Mth.atan2(-heading.x, heading.z)));
     }
 
     /** One tick of driving; more than once in a tick costs nothing. */
@@ -269,7 +273,7 @@ public abstract class Locomotive extends RailCart {
             } else {
                 start(player.getYRot());
             }
-            player.displayClientMessage(isRunning() && hasFuel() && nextStop() != null ? Trains.describe(this) : status(), true);
+            player.displayClientMessage(isRunning() && hasFuel() ? Trains.describe(this) : status(), true);
         }
         return InteractionResult.sidedSuccess(client);
     }

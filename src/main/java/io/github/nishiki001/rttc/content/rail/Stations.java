@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -22,21 +23,12 @@ final class Stations extends SavedData {
     static final int LONGEST = 24;
     private static final String FILE = "rttc_stations";
     private static final Factory<Stations> FACTORY = new Factory<>(Stations::new, Stations::load);
-    /** Ticks after which a way is looked for again, because there may be a shorter one by now. */
-    private static final int REMEMBER = 24000;
 
     private record Entry(BlockPos pos, String name) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(BlockPos.CODEC.fieldOf("pos").forGetter(Entry::pos), Codec.STRING.fieldOf("name").forGetter(Entry::name)).apply(i, Entry::new));
     }
 
-    /** From where, with the front one way and the end the other, and to where. */
-    record Trip(RouteSearch.Place front, RouteSearch.Place back, String to) {}
-
-    private record Known(Route route, long since) {}
-
     private final Map<BlockPos, String> names = new HashMap<>();
-    /** Not saved. */
-    private final Map<Trip, Known> routes = new HashMap<>();
 
     static Stations of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
@@ -53,36 +45,23 @@ final class Stations extends SavedData {
     }
 
     /** With an empty name it has none any more. */
-    void name(BlockPos pos, String name) {
+    static void name(ServerLevel level, BlockPos pos, String name) {
+        Stations stations = of(level);
         String clean = name.strip();
         clean = clean.substring(0, Math.min(clean.length(), LONGEST)).strip();
         if (clean.isEmpty()) {
-            this.names.remove(pos);
+            stations.names.remove(pos);
         } else {
-            this.names.put(pos.immutable(), clean);
+            stations.names.put(pos.immutable(), clean);
         }
-        this.routes.clear();
-        setDirty();
+        RailMap.of(level.getServer()).forgetRoutes();
+        stations.setDirty();
     }
 
-    Set<BlockPos> platforms(String name) {
-        return this.names.entrySet().stream().filter(e -> e.getValue().equals(name)).map(Map.Entry::getKey).collect(Collectors.toSet());
-    }
-
-    @Nullable
-    Route route(Trip trip, long now) {
-        Known known = this.routes.get(trip);
-        return known == null || now - known.since > REMEMBER ? null : known.route;
-    }
-
-    void remember(Trip trip, Route route, long now) {
-        this.routes.values().removeIf(known -> now - known.since > REMEMBER);
-        this.routes.put(trip, new Known(route, now));
-    }
-
-    /** It led somewhere else. */
-    void forget(Route route) {
-        this.routes.values().removeIf(known -> known.route == route);
+    /** All with that name, in all dimensions. */
+    static Set<GlobalPos> platforms(MinecraftServer server, String name) {
+        return StreamSupport.stream(server.getAllLevels().spliterator(), false).flatMap(level -> of(level).names.entrySet().stream()
+                .filter(e -> e.getValue().equals(name)).map(e -> GlobalPos.of(level.dimension(), e.getKey()))).collect(Collectors.toSet());
     }
 
     static Stations load(CompoundTag tag, HolderLookup.Provider registries) {

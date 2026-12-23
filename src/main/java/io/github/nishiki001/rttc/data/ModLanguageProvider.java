@@ -131,8 +131,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.schedule.leave.half_a_minute", "30 seconds");
         add("gui.rttc.schedule.leave.one_minute", "1 minute");
         add("gui.rttc.schedule.leave.five_minutes", "5 minutes");
+        add("message.rttc.train.portal.no_rails", "No rails next to the portal on the other side");
+        add("message.rttc.train.portal.not_free", "The rails on the other side of the portal are not free");
         add("message.rttc.schedule.next", "Next stop: %s");
-        add("message.rttc.schedule.no_way", "No way leads to %s");
+        add("message.rttc.schedule.no_way", "No way leads to %s that a train knows of");
         add("message.rttc.schedule.empty", "The schedule is empty. Right-click with it to write it");
         add("message.rttc.schedule.taken", "Took out the schedule");
         add("block.rttc.steel_rail", "Steel Rail");

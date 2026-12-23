@@ -36,7 +36,7 @@ public class StationRailBlock extends StraightRailBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level instanceof ServerLevel server) {
-            Stations.of(server).name(pos, name.getString());
+            Stations.name(server, pos, name.getString());
             level.playSound(null, pos, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.BLOCKS, 1, 1);
             tell(server, pos, player);
         }
@@ -63,7 +63,7 @@ public class StationRailBlock extends StraightRailBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         super.onRemove(state, level, pos, next, moved);
         if (level instanceof ServerLevel server && !next.is(this) && Stations.of(server).name(pos) != null) {
-            Stations.of(server).name(pos, "");
+            Stations.name(server, pos, "");
         }
     }
 }
