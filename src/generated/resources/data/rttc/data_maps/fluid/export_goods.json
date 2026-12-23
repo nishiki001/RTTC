@@ -1,0 +1,44 @@
+{
+  "values": {
+    "rttc:biodiesel": {
+      "count": 256,
+      "emeralds": 190,
+      "rank": 4
+    },
+    "rttc:creosote": {
+      "count": 128,
+      "emeralds": 50,
+      "rank": 1
+    },
+    "rttc:diesel": {
+      "count": 256,
+      "emeralds": 140,
+      "rank": 3
+    },
+    "rttc:ethanol": {
+      "count": 256,
+      "emeralds": 130,
+      "rank": 3
+    },
+    "rttc:kerosene": {
+      "count": 256,
+      "emeralds": 190,
+      "rank": 4
+    },
+    "rttc:oil": {
+      "count": 256,
+      "emeralds": 80,
+      "rank": 2
+    },
+    "rttc:plant_oil": {
+      "count": 128,
+      "emeralds": 80,
+      "rank": 2
+    },
+    "rttc:rocket_fuel": {
+      "count": 256,
+      "emeralds": 240,
+      "rank": 5
+    }
+  }
+}

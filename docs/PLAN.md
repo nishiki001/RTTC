@@ -326,7 +326,15 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [ ] F. Maybe: a **storage terminal** that shows and crafts from the chests and crates it is connected to. Not a copy of AE2 or Refined Storage, which people play along with this.
 - [x] F2. **Multiblock apiary** (Anton): climate control, many frames, and new breeds that give resources.
 - [x] G. Late automatic mining that is worth 4 MW of fusion power: the **Core Laser**.
-- [ ] H. Whatever gaps the progression has, crops, more toys.
+
+**R13, goals and toys** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
+- [x] A. **Export depot**: large orders for a whole factory, delivered by train or pipe, with a reputation that grows and rewards that one can't make. The goal after the fusion reactor.
+- [ ] B. **Chores**: check and soften what drags with several players: the leather vat that starts over without power, moon dust by the shovel, seats in rockets.
+- [ ] C. **Cable car**: a cabin for four on a rope between two stations, uphill, too.
+- [ ] D. **Dart board and bowling lane**.
+- [ ] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
+- [ ] F. **Balloons on a string** with helium: for lamps, crates and cows.
+- Not: automatic crafting (the workbench does it), submarine, billiards, a camera (server storage), a storage terminal for now.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

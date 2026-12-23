@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -78,7 +79,7 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
     /** It hits at once, as the lightning of a Tesla coil does. */
     private void shoot(ServerLevel level, Vec3 muzzle, Vec3 at, Vec3 way, LivingEntity monster) {
         this.bullets.use(1);
-        monster.hurt(level.damageSources().source(BULLET), DAMAGE);
+        monster.hurt(new DamageSource(level.damageSources().source(BULLET).typeHolder(), muzzle), DAMAGE); // with the place, or it is thrown anywhere
         FlashPayload.send(level, muzzle, at, FlashPayload.Look.BULLET);
         this.energy.use(SHOT);
         setChanged();

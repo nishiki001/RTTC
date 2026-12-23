@@ -1,0 +1,139 @@
+{
+  "values": {
+    "minecraft:bricks": {
+      "count": 512,
+      "emeralds": 52,
+      "rank": 1
+    },
+    "minecraft:glass": {
+      "count": 512,
+      "emeralds": 40,
+      "rank": 1
+    },
+    "minecraft:paper": {
+      "count": 512,
+      "emeralds": 32,
+      "rank": 1
+    },
+    "minecraft:rail": {
+      "count": 512,
+      "emeralds": 56,
+      "rank": 2
+    },
+    "minecraft:white_wool": {
+      "count": 256,
+      "emeralds": 40,
+      "rank": 1
+    },
+    "rttc:asphalt": {
+      "count": 1024,
+      "emeralds": 100,
+      "rank": 2
+    },
+    "rttc:beeswax": {
+      "count": 256,
+      "emeralds": 64,
+      "rank": 2
+    },
+    "rttc:bronze_ingot": {
+      "count": 256,
+      "emeralds": 44,
+      "rank": 1
+    },
+    "rttc:canned_food": {
+      "count": 128,
+      "emeralds": 36,
+      "rank": 1
+    },
+    "rttc:circuit": {
+      "count": 128,
+      "emeralds": 150,
+      "rank": 3
+    },
+    "rttc:coke": {
+      "count": 512,
+      "emeralds": 48,
+      "rank": 1
+    },
+    "rttc:copper_cable": {
+      "count": 512,
+      "emeralds": 48,
+      "rank": 2
+    },
+    "rttc:dynamite": {
+      "count": 256,
+      "emeralds": 110,
+      "rank": 3
+    },
+    "rttc:hardened_glass": {
+      "count": 256,
+      "emeralds": 100,
+      "rank": 3
+    },
+    "rttc:iron_plate": {
+      "count": 256,
+      "emeralds": 48,
+      "rank": 1
+    },
+    "rttc:kiln_bricks": {
+      "count": 256,
+      "emeralds": 80,
+      "rank": 2
+    },
+    "rttc:lithium": {
+      "count": 128,
+      "emeralds": 220,
+      "rank": 5
+    },
+    "rttc:machine_casing": {
+      "count": 64,
+      "emeralds": 110,
+      "rank": 3
+    },
+    "rttc:moon_cheese": {
+      "count": 128,
+      "emeralds": 160,
+      "rank": 4
+    },
+    "rttc:moon_crystal": {
+      "count": 16,
+      "emeralds": 260,
+      "rank": 5
+    },
+    "rttc:niobium_plate": {
+      "count": 64,
+      "emeralds": 260,
+      "rank": 5
+    },
+    "rttc:royal_jelly": {
+      "count": 64,
+      "emeralds": 140,
+      "rank": 4
+    },
+    "rttc:steel_ingot": {
+      "count": 256,
+      "emeralds": 96,
+      "rank": 2
+    },
+    "rttc:steel_plate": {
+      "count": 192,
+      "emeralds": 90,
+      "rank": 2
+    },
+    "rttc:titanium_ingot": {
+      "count": 128,
+      "emeralds": 240,
+      "rank": 4
+    },
+    "rttc:treated_planks": {
+      "count": 512,
+      "emeralds": 44,
+      "rank": 1
+    },
+    "rttc:uranium_ingot": {
+      "count": 64,
+      "emeralds": 180,
+      "rank": 4
+    }
+  }
+}

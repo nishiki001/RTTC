@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:loading_station",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:export_depot"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.export_depot.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:export_depot"
+    },
+    "title": {
+      "translate": "advancements.rttc.export_depot.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

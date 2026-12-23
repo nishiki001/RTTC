@@ -1514,6 +1514,22 @@ for y in range(16):
         glass.putpixel((x, y), (*((255, 200, 180) if (x + y) % 9 == 0 else (214, 46, 34) if (x + y) % 9 < 5 else (168, 26, 24)), 255))
 save(glass, "laser_lens")
 
+# the counter of the export depot: a list with ticks and a stamp, on boards
+depot = Image.open(OUT / "block" / "treated_planks.png").convert("RGBA")
+for y in range(2, 14):
+    for x in range(3, 13):
+        paper = shade([(190, 176, 140), (222, 210, 178), (240, 232, 206)], 0.9 - 0.25 * ((x * 3 + y * 5) % 4 == 0))
+        if x in (3, 12) or y in (2, 13):
+            paper = (150, 134, 100)
+        elif y in (4, 6, 8) and x >= 6:
+            paper = (84, 76, 62)
+        elif y in (4, 6) and x == 4:
+            paper = (48, 130, 44)
+        elif y in (10, 11) and 8 <= x <= 10:
+            paper = (186, 44, 36)
+        depot.putpixel((x, y), (*paper, 255))
+save(depot, "export_depot_front")
+
 
 def loading(x, y):
     """An arrow down into a cart, on bronze."""

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
+import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -41,6 +42,43 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.MANGO, new Compostable(0.65F), false)
                 .add(ModItems.RICE, new Compostable(0.3F), false)
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
+        var goods = builder(ExportGoods.ITEMS);
+        goods.add(ModItems.IRON_PLATE, new ExportGoods(256, 48, 1), false);
+        goods.add(ModItems.BRONZE_INGOT, new ExportGoods(256, 44, 1), false);
+        goods.add(ModItems.TREATED_PLANKS, new ExportGoods(512, 44, 1), false);
+        goods.add(ModItems.COKE, new ExportGoods(512, 48, 1), false);
+        goods.add(Items.BRICKS.builtInRegistryHolder(), new ExportGoods(512, 52, 1), false);
+        goods.add(Items.GLASS.builtInRegistryHolder(), new ExportGoods(512, 40, 1), false);
+        goods.add(Items.PAPER.builtInRegistryHolder(), new ExportGoods(512, 32, 1), false);
+        goods.add(Items.WHITE_WOOL.builtInRegistryHolder(), new ExportGoods(256, 40, 1), false);
+        goods.add(ModItems.CANNED_FOOD, new ExportGoods(128, 36, 1), false);
+        goods.add(ModItems.STEEL_INGOT, new ExportGoods(256, 96, 2), false);
+        goods.add(ModItems.STEEL_PLATE, new ExportGoods(192, 90, 2), false);
+        goods.add(Items.RAIL.builtInRegistryHolder(), new ExportGoods(512, 56, 2), false);
+        goods.add(ModItems.ASPHALT, new ExportGoods(1024, 100, 2), false);
+        goods.add(ModItems.COPPER_CABLE, new ExportGoods(512, 48, 2), false);
+        goods.add(ModItems.BEESWAX, new ExportGoods(256, 64, 2), false);
+        goods.add(ModItems.KILN_BRICKS, new ExportGoods(256, 80, 2), false);
+        goods.add(ModItems.CIRCUIT, new ExportGoods(128, 150, 3), false);
+        goods.add(ModItems.MACHINE_CASING, new ExportGoods(64, 110, 3), false);
+        goods.add(ModItems.DYNAMITE, new ExportGoods(256, 110, 3), false);
+        goods.add(ModBlocks.HARDENED_GLASS.asItem().builtInRegistryHolder(), new ExportGoods(256, 100, 3), false);
+        goods.add(ModItems.TITANIUM_INGOT, new ExportGoods(128, 240, 4), false);
+        goods.add(ModItems.URANIUM_INGOT, new ExportGoods(64, 180, 4), false);
+        goods.add(ModItems.MOON_CHEESE, new ExportGoods(128, 160, 4), false);
+        goods.add(ModItems.ROYAL_JELLY, new ExportGoods(64, 140, 4), false);
+        goods.add(ModItems.NIOBIUM_PLATE, new ExportGoods(64, 260, 5), false);
+        goods.add(ModItems.MOON_CRYSTAL, new ExportGoods(16, 260, 5), false);
+        goods.add(ModItems.LITHIUM, new ExportGoods(128, 220, 5), false);
+        var liquids = builder(ExportGoods.FLUIDS); // in buckets
+        liquids.add(ModFluids.CREOSOTE.source, new ExportGoods(128, 50, 1), false);
+        liquids.add(ModFluids.OIL.source, new ExportGoods(256, 80, 2), false);
+        liquids.add(ModFluids.PLANT_OIL.source, new ExportGoods(128, 80, 2), false);
+        liquids.add(ModFluids.DIESEL.source, new ExportGoods(256, 140, 3), false);
+        liquids.add(ModFluids.ETHANOL.source, new ExportGoods(256, 130, 3), false);
+        liquids.add(ModFluids.KEROSENE.source, new ExportGoods(256, 190, 4), false);
+        liquids.add(ModFluids.BIODIESEL.source, new ExportGoods(256, 190, 4), false);
+        liquids.add(ModFluids.ROCKET_FUEL.source, new ExportGoods(256, 240, 5), false);
         builder(ParcelOrder.MAP)
                 .add(ModItems.BRONZE_INGOT, new ParcelOrder(32, 6), false)
                 .add(ModItems.STEEL_INGOT, new ParcelOrder(16, 6), false)

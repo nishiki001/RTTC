@@ -1,5 +1,10 @@
 {
   "values": [
+    "rttc:bronze_trophy",
+    "rttc:gold_trophy",
+    "rttc:titanium_trophy",
+    "rttc:niobium_trophy",
+    "rttc:diamond_trophy",
     "rttc:grave",
     "rttc:adobe_bricks",
     "rttc:bloomery",

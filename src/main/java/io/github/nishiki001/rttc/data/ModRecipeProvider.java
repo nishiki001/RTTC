@@ -1077,6 +1077,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_COIL, 4).pattern(" N ").pattern("TWT").pattern(" N ").define('N', ModTags.NIOBIUM_PLATES).define('T', ModTags.TIN_INGOTS).define('W', ModBlocks.WINDING)
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.EXPORT_DEPOT).pattern("SCS").pattern("POP").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('P', ModItems.TREATED_PLANKS).define('O', ModItems.PARCEL_OFFICE).unlockedBy("has_office", has(ModItems.PARCEL_OFFICE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LASER_LENS).pattern("TTT").pattern("GXG").pattern(" G ").define('T', ModItems.TITANIUM_PLATE).define('G', ModBlocks.HARDENED_GLASS)
                 .define('X', ModItems.MOON_CRYSTAL).unlockedBy("has_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CORE_LASER).pattern("SCS").pattern("CLC").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)

@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
+import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
@@ -295,6 +296,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder nozzle = part("loading_station_nozzle", "steel_block");
         box(nozzle, "#metal", 4, 0, 4, 12, 3, 12);
         box(nozzle, "#metal", 5, 3, 5, 11, 5, 11);
+        ModelFile depot = models().orientable("export_depot", modLoc("block/treated_planks"), modLoc("block/export_depot_front"), modLoc("block/treated_planks"));
+        horizontalBlock(ModBlocks.EXPORT_DEPOT.get(), state -> depot);
+        List<ResourceLocation> metals = List.of(modLoc("block/bronze_casing"), mcLoc("block/gold_block"), modLoc("block/titanium_block"), modLoc("block/niobium_block"), mcLoc("block/diamond_block"));
+        for (int i = 0; i < metals.size(); i++) {
+            TrophyBlock trophy = ModBlocks.TROPHIES.get(i).get();
+            simpleBlock(trophy, trophy(ModBlocks.TROPHIES.get(i).getId().getPath(), metals.get(i)));
+        }
         BlockModelBuilder lens = part("laser_lens", "titanium_shell").texture("lens", modLoc("block/laser_lens"));
         box(lens, "#metal", 1, 10, 1, 15, 16, 15);
         box(lens, "#metal", 4, 6, 4, 12, 10, 12);
@@ -1004,6 +1012,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
             curtain.part().modelFile(right).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.OPEN, true).condition(CurtainBlock.RIGHT, true).end();
             curtain.part().modelFile(rod).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.TOP, true).end();
         }
+    }
+
+    /** A cup with two handles on a foot of dark wood. */
+    private ModelFile trophy(String name, ResourceLocation metal) {
+        BlockModelBuilder cup = models().withExistingParent(name, mcLoc("block/block")).texture("metal", metal).texture("particle", metal).texture("wood", mcLoc("block/dark_oak_planks"));
+        box(cup, "#wood", 4, 0, 4, 12, 3, 12);
+        box(cup, "#metal", 6, 3, 6, 10, 4, 10);
+        box(cup, "#metal", 7, 4, 7, 9, 7, 9);
+        box(cup, "#metal", 5, 7, 5, 11, 9, 11);
+        box(cup, "#metal", 4, 9, 4, 12, 14, 5);
+        box(cup, "#metal", 4, 9, 11, 12, 14, 12);
+        box(cup, "#metal", 4, 9, 5, 5, 14, 11);
+        box(cup, "#metal", 11, 9, 5, 12, 14, 11);
+        for (int x : new int[] {2, 12}) {
+            box(cup, "#metal", x, 12, 7.5F, x + 2, 13, 8.5F);
+            box(cup, "#metal", x, 9, 7.5F, x + 2, 10, 8.5F);
+            box(cup, "#metal", x == 2 ? 2 : 13, 10, 7.5F, x == 2 ? 3 : 14, 12, 8.5F);
+        }
+        return cup;
     }
 
     /** Flat, on one side of the block. */

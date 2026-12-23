@@ -235,6 +235,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STATION_RAIL.get());
                         out.accept(ModItems.TRAIN_SCHEDULE.get());
                         out.accept(ModItems.LOADING_STATION.get());
+                        out.accept(ModItems.EXPORT_DEPOT.get());
+                        ModItems.TROPHIES.forEach(out::accept);
                         out.accept(ModItems.SIGNAL_RAIL.get());
                         out.accept(ModItems.LEVEL_CROSSING.get());
                         out.accept(ModItems.LAUNCH_PAD.get());

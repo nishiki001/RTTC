@@ -155,6 +155,7 @@
     "rttc:electrolyzer",
     "rttc:battery_bank",
     "rttc:core_laser",
+    "rttc:export_depot",
     "rttc:fusion_reactor",
     "rttc:bank_terminal",
     "rttc:power_pole",

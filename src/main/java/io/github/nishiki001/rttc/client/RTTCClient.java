@@ -126,6 +126,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CORE_LASER.get(), CoreLaserRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.EXPORT_DEPOT.get(), ExportDepotRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BIO_REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.oil, refinery -> refinery.fuel));
             e.registerBlockEntityRenderer(ModBlockEntities.FERMENTER.get(), context -> new StirredTankRenderer<>(1.4F));
             e.registerBlockEntityRenderer(ModBlockEntities.DISTILLATION_TOWER.get(), OilRenderers.Tower::new);

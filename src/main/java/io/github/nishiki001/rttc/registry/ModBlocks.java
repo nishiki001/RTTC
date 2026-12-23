@@ -26,6 +26,8 @@ import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
+import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
+import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
@@ -542,6 +544,10 @@ public final class ModBlocks {
     public static final DeferredBlock<LaserLensBlock> LASER_LENS = ModRegistries.BLOCKS.register("laser_lens", () -> new LaserLensBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<CoreLaserBlock> CORE_LASER = ModRegistries.BLOCKS.register("core_laser",
             () -> new CoreLaserBlock(electricMachine().lightLevel(state -> state.getValue(CoreLaserBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<ExportDepotBlock> EXPORT_DEPOT = ModRegistries.BLOCKS.register("export_depot", () -> new ExportDepotBlock(treatedWood()));
+    /** From the first to the last. */
+    public static final List<DeferredBlock<TrophyBlock>> TROPHIES = Stream.of("bronze", "gold", "titanium", "niobium", "diamond")
+            .map(metal -> ModRegistries.BLOCKS.register(metal + "_trophy", () -> new TrophyBlock(BlockBehaviour.Properties.of().strength(1).sound(SoundType.METAL).noOcclusion()))).toList();
     public static final DeferredBlock<FusionReactorBlock> FUSION_REACTOR = ModRegistries.BLOCKS.register("fusion_reactor",
             () -> new FusionReactorBlock(electricMachine().lightLevel(state -> state.getValue(FusionReactorBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));

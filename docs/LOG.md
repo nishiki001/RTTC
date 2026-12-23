@@ -49,3 +49,10 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Why:** something to do with 4 MW of fusion power, and automatic mining after the quarry.
 - **How to get it:** a Mining Laser, titanium, niobium-tin coils and a Moon Crystal.
 - **Not tried by hand:** running it from a real fusion reactor, and in the Nether, the End, on the Moon and on Mars.
+
+### Export Depot
+- **What:** an open shed with large orders on its wall: hundreds of plates, or 256 buckets of oil. It pays in emerald blocks and presents that one can't make (music discs, totems, elytra, nether stars). Five ranks, each with better orders and a trophy to put on a shelf.
+- **Why:** something to do for the trains and the factory once everything is built.
+- **Also:** monsters hit by a sentry gun are now thrown away from it instead of anywhere.
+- **How to get it:** a parcel office, steel plates and circuits, then planks, steel beams and corrugated iron.
+- **Not tried by hand:** a whole order by train, and all the way to the last trophy.

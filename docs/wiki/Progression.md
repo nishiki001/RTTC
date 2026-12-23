@@ -32,12 +32,12 @@ Every step can be reached from the one before it.
 12. **Uranium** and the [reactor](Nuclear.md) with its steam turbines.
 13. [To the Moon](Moon.md), for [titanium](Titanium.md).
 14. [Mars](Mars.md), for niobium.
-15. The [fusion reactor](Fusion.md), the last thing to build.
+15. The [fusion reactor](Fusion.md), and a [Core Laser](Core-Laser.md) to use it.
 
 ## Whenever you like
 
 - **From the start:** [flax, rice](Farming.md), [bees](Bees.md), [crates](Crates.md), [ruins](Ruins.md) and a [charcoal pit](Charcoal-Pit.md).
 - **With gunpowder:** [dynamite](Explosives.md).
 - **With steam:** [trains](Trains.md), and a pump for [oil](Oil.md) when you find some. With electricity, oil becomes diesel and asphalt.
-- **With circuits:** [display boards](Control-Room.md), a [radar](Defence.md#radar) and [battery tools](Gear.md#battery).
-- **Always:** somebody who pays for what you make, at the [parcel office](Trade.md).
+- **With circuits:** a [Grand Apiary](Bees.md#grand-apiary), [display boards](Control-Room.md), a [radar](Defence.md#radar) and [battery tools](Gear.md#battery).
+- **Always:** somebody who pays for what you make, at the [parcel office](Trade.md). With steel and circuits, an [export depot](Trade.md#export-depot) for the large orders: something to do for the trains and the whole factory, also after the fusion reactor.

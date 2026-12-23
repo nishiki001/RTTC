@@ -446,6 +446,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());
     public static final List<DeferredItem<TwoWoodsItem>> WOODWORK = ModBlocks.WOODWORK.stream()
             .map(block -> ModRegistries.ITEMS.register(block.getId().getPath(), () -> new TwoWoodsItem(block.get(), new Item.Properties()))).toList();
+    public static final DeferredItem<BlockItem> EXPORT_DEPOT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPORT_DEPOT);
+    public static final List<DeferredItem<BlockItem>> TROPHIES = ModBlocks.TROPHIES.stream().map(trophy -> ModRegistries.ITEMS.registerSimpleBlockItem(trophy, new Item.Properties().rarity(Rarity.RARE))).toList();
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     /** The controller first. */
     public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
