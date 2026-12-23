@@ -58,9 +58,12 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.Nullable;
 
 /** RTTC recipes. Disabled vanilla recipes are hand-written neoforge:false overrides in src/main/resources. */
@@ -274,6 +277,8 @@ public class ModRecipeProvider extends RecipeProvider {
         plate(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
         hammering(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
         plate(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
+        hammering(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
+        plate(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRATES.get(CrateMaterial.WOOD))
                 .pattern("PPP").pattern("PCP").pattern("PPP").define('P', ItemTags.PLANKS).define('C', Tags.Items.CHESTS_WOODEN)
                 .unlockedBy("has_chest", has(Tags.Items.CHESTS_WOODEN)).save(output);
@@ -582,6 +587,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         rotor(output, ModTags.BRONZE_PLATES, ModItems.BRONZE_ROTOR);
         rotor(output, ModTags.STEEL_PLATES, ModItems.STEEL_ROTOR);
+        rotor(output, ModTags.TITANIUM_PLATES, ModItems.TITANIUM_ROTOR);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TELEPORTER)
                 .pattern("CEC").pattern("SMS").pattern("SWS").define('C', ModItems.CIRCUIT).define('E', Items.ENDER_EYE).define('S', ModTags.STEEL_PLATES)
                 .define('M', ModItems.MACHINE_CASING).define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
@@ -731,7 +737,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("XTX").pattern("SGS").define('X', ModItems.SUPERCONDUCTING_CABLE).define('S', ModTags.STEEL_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("XTX").pattern("SGS").define('X', ModItems.SUPERCONDUCTING_CABLE).define('S', ModTags.TITANIUM_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)
                 .unlockedBy("has_glass", has(ModBlocks.HARDENED_GLASS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SUPERCONDUCTING_CABLE, 16).pattern("GGG").pattern("NXN").pattern("GGG").define('G', ModBlocks.HARDENED_GLASS).define('N', ModItems.NEODYMIUM_DUST).define('X', ModItems.MOON_CRYSTAL)
                 .unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
@@ -745,12 +751,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK, 0);
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
-        electrolyzing(output, Items.BUCKET, 1, Items.WATER_BUCKET, 1000);
         electrolyzing(output, ModItems.MOON_ROCK, 1, ModBlocks.MOON_DUST, 250);
+        output.accept(RTTC.id("electrolyzing/oxygen"), new ElectrolyzingRecipe(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), ItemStack.EMPTY, List.of(), FluidType.BUCKET_VOLUME), null);
+        output.accept(RTTC.id("electrolyzing/titanium_pile"), new ElectrolyzingRecipe(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME),
+                ModItems.TITANIUM_PILE.toStack(2), List.of(new ProcessingRecipe.Extra(ModItems.NEODYMIUM_PILE.toStack(), 0.25F)), 0), null);
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
         pressing(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
+        pressing(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
         new SingleItemRecipeBuilder(RecipeCategory.MISC, ElectricSmeltingRecipe::new, Ingredient.of(ModTags.BLOOMERY_ORES), Items.IRON_INGOT, 1)
                 .unlockedBy("has_ore", has(ModTags.BLOOMERY_ORES)).save(output, RTTC.id("electric_smelting/iron_ingot"));
     }
@@ -949,6 +958,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MISSION_CONTROL).pattern("GRG").pattern("CMC").pattern("SAS").define('G', Tags.Items.GLASS_PANES).define('R', ModItems.RADAR).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('A', ModBlocks.ACCUMULATOR).unlockedBy("has_radar", has(ModItems.RADAR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MIXING_TANK).pattern("GPG").pattern("CMC").pattern("SBS").define('G', ModBlocks.HARDENED_GLASS).define('P', ModBlocks.AGITATED_VAT)
+                .define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', Items.BUCKET).unlockedBy("has_moon_dust", has(ModItems.MOON_DUST)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TITANIUM_DUST).pattern("PP").pattern("PP").define('P', ModItems.TITANIUM_PILE).unlockedBy("has_titanium_pile", has(ModItems.TITANIUM_PILE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEODYMIUM_DUST).pattern("PP").pattern("PP").define('P', ModItems.NEODYMIUM_PILE).unlockedBy("has_neodymium_pile", has(ModItems.NEODYMIUM_PILE)).save(output);
+        smelting(output, ModItems.TITANIUM_DUST, ModItems.TITANIUM_INGOT, 1);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.TITANIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.TITANIUM_BLOCK);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_STONE, 4).pattern("RR").pattern("RR").define('R', ModItems.MOON_ROCK).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_BRICKS, 4).pattern("SS").pattern("SS").define('S', ModItems.MOON_STONE).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOON_BOOTS).pattern("RBR").pattern("R R").define('R', ModItems.MOON_ROCK).define('B', Items.LEATHER_BOOTS).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);

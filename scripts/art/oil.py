@@ -14,6 +14,7 @@ TAR = [(12, 8, 6), (24, 17, 12), (38, 28, 20), (62, 48, 34)]
 DIESEL = [(110, 70, 12), (164, 112, 24), (212, 158, 48), (240, 200, 96)]
 KEROSENE = [(150, 134, 70), (198, 182, 110), (236, 224, 156), (252, 246, 204)]
 ROCKET_FUEL = [(104, 16, 12), (160, 30, 22), (214, 62, 44), (246, 128, 96)]
+LUNAR_SOLUTION = [(88, 92, 98), (126, 131, 138), (154, 160, 168), (186, 192, 200)]
 EXPERIENCE = [(44, 104, 8), (88, 164, 20), (132, 220, 44), (206, 255, 120)]
 ASPHALT = [(22, 22, 25), (38, 38, 42), (54, 54, 59), (74, 74, 80)]
 YELLOW = [(120, 78, 12), (176, 122, 20), (222, 164, 32), (248, 200, 64)]
@@ -52,6 +53,7 @@ for name, colours in (("oil", OIL), ("tar", TAR)):
 bucket("diesel", DIESEL)
 bucket("kerosene", KEROSENE)
 bucket("rocket_fuel", ROCKET_FUEL)
+bucket("lunar_solution", LUNAR_SOLUTION)
 bucket("liquid_experience", EXPERIENCE)
 
 gravel = vanilla("block/gravel")

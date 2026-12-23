@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, TITANIUM, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -161,7 +161,7 @@ save(draw("""
 coil = draw("\n".join(["................"] * 3 + ["." + "cCoCc"[i % 5] * 14 + "." for i in range(10)] + ["................"] * 3), CASING)
 save(coil, "dynamo_side")
 # turbine rotors: eight bent blades around a hub
-for metal, ramp in (("bronze", BRONZE), ("steel", STEEL)):
+for metal, ramp in (("bronze", BRONZE), ("steel", STEEL), ("titanium", TITANIUM)):
     im = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
@@ -1305,6 +1305,30 @@ def oxygen_vent(lit):
 
 front("oxygen_vent_front", oxygen_vent(False))
 front("oxygen_vent_front_on", oxygen_vent(True))
+
+
+def mixing_tank(lit):
+    """A round window with a grey swirl, and a status bar below it."""
+    def pixel(x, y):
+        if y == 14 and 5 <= x <= 10:
+            return COLOURS["G"] if lit else COLOURS["d"]
+        dx, dy = x - 7.5, y - 6.5
+        far = math.hypot(dx, dy)
+        if far >= 6.1:
+            return None
+        if far >= 5.0:
+            return (28, 28, 30) if dx + dy < 0 else (120, 120, 126)
+        if far < 1.1:
+            return (70, 74, 82) if lit else (54, 58, 64)
+        swirl = math.sin(2 * math.atan2(dy, dx) + far * 1.1 + (0.8 if lit else 0))
+        if lit:
+            return (196, 202, 210) if swirl > 0.25 else (154, 160, 168) if swirl > -0.35 else (110, 116, 124)
+        return (142, 148, 156) if swirl > 0.25 else (108, 114, 122) if swirl > -0.35 else (74, 79, 86)
+    return pixel
+
+
+front("mixing_tank_front", mixing_tank(False))
+front("mixing_tank_front_on", mixing_tank(True))
 for name, ramp in (("sodium", SODIUM), ("lithium", LITHIUM)):
     front(f"{name}_cell", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y in (1, 14)
           else shade(ramp, 0.85 - 0.18 * (x % 5)) if y > 3 else (150, 154, 162))

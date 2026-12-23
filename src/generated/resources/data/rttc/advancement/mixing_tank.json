@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:moon_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:mixing_tank"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.mixing_tank.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:mixing_tank"
+    },
+    "title": {
+      "translate": "advancements.rttc.mixing_tank.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

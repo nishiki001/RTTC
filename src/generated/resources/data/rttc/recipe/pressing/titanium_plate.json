@@ -1,0 +1,10 @@
+{
+  "type": "rttc:pressing",
+  "ingredient": {
+    "tag": "c:ingots/titanium"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:titanium_plate"
+  }
+}

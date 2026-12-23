@@ -1,0 +1,20 @@
+{
+  "type": "rttc:electrolyzing",
+  "extras": [
+    {
+      "chance": 0.25,
+      "item": {
+        "count": 1,
+        "id": "rttc:neodymium_pile"
+      }
+    }
+  ],
+  "fluid": {
+    "amount": 1000,
+    "id": "rttc:lunar_solution"
+  },
+  "result": {
+    "count": 2,
+    "id": "rttc:titanium_pile"
+  }
+}

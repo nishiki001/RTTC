@@ -38,10 +38,10 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
 
     /** Something that comes out besides the result, with a chance from 0 to 1. Each has a slot of its own. */
     public record Extra(ItemStack stack, float chance) {
-        private static final Codec<Extra> CODEC = RecordCodecBuilder.create(i -> i.group(
+        public static final Codec<Extra> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ItemStack.STRICT_CODEC.fieldOf("item").forGetter(Extra::stack),
                 Codec.floatRange(0, 1).optionalFieldOf("chance", 1F).forGetter(Extra::chance)).apply(i, Extra::new));
-        private static final StreamCodec<RegistryFriendlyByteBuf, Extra> STREAM_CODEC = StreamCodec.composite(ItemStack.STREAM_CODEC, Extra::stack, ByteBufCodecs.FLOAT, Extra::chance, Extra::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Extra> STREAM_CODEC = StreamCodec.composite(ItemStack.STREAM_CODEC, Extra::stack, ByteBufCodecs.FLOAT, Extra::chance, Extra::new);
     }
 
     public final List<Extra> extras() {
@@ -51,6 +51,11 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
     /** How many of the item it takes. */
     public int inputCount() {
         return 1;
+    }
+
+    /** A fluid that goes in instead of an item, if any. */
+    public FluidStack fluidInput() {
+        return FluidStack.EMPTY;
     }
 
     /** A fluid that comes out besides the item, if any. */

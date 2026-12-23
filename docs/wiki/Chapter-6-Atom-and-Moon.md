@@ -32,7 +32,7 @@ Start with four rods in a square and channels all around: that is 48 heat, nearl
 
 ![Steam Turbine](images/structures/steam_turbine.png)
 
-Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1000 V**, twice an alternator with copper coils, and one of steel 110 kW. It takes any steam: two large boilers of bronze or one of steel drive it, too, if you don't trust the atom.
+Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1000 V**, twice an alternator with copper coils, one of steel 110 kW, and one of [titanium](Titanium.md) 122 kW. It takes any steam: two large boilers of bronze or one of steel drive it, too, if you don't trust the atom.
 
 ## 4. What to do with it
 

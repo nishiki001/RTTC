@@ -26,6 +26,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         }
         basicItem(ModItems.STEEL_INGOT.get());
         basicItem(ModItems.STEEL_PLATE.get());
+        basicItem(ModItems.TITANIUM_PILE.get());
+        basicItem(ModItems.NEODYMIUM_PILE.get());
+        basicItem(ModItems.TITANIUM_DUST.get());
+        basicItem(ModItems.TITANIUM_INGOT.get());
+        basicItem(ModItems.TITANIUM_PLATE.get());
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
@@ -68,6 +73,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModFluids.TAR.bucket.get());
         basicItem(ModFluids.KEROSENE.bucket.get());
         basicItem(ModFluids.ROCKET_FUEL.bucket.get());
+        basicItem(ModFluids.LUNAR_SOLUTION.bucket.get());
         withExistingParent("paint_sprayer", mcLoc("item/generated")).texture("layer0", modLoc("item/paint_sprayer")).texture("layer1", modLoc("item/paint_sprayer_paint"));
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
         basicItem(ModItems.DIVING_HELMET.get());
@@ -238,7 +244,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "encased_fire_bricks", "fluid_hatch",
-                "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "kiln_bricks", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "treated_planks",
+                "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "kiln_bricks", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "titanium_block", "treated_planks",
                 "treated_stairs", "treated_slab", "asphalt", "asphalt_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));
         }

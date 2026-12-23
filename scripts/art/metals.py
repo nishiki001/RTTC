@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COBALT, COPPER, GOLD, IRON_ORE, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON_ORE, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, TITANIUM, URANIUM, shade, tinted
 
 RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
 OUT = RESOURCES / "assets/rttc/textures"
@@ -44,6 +44,7 @@ for name, base, ramp in (("tin_ore", iron, TIN), ("deepslate_tin_ore", image(gam
 for name, ramp, base in (("tin_ingot", TIN, image(art, "item/iron_ingot")), ("raw_tin", TIN, Image.open(RAW_IRON).convert("RGBA")),
                          ("uranium_ingot", URANIUM, image(art, "item/iron_ingot")), ("raw_uranium", URANIUM, Image.open(RAW_IRON).convert("RGBA")),
                          ("bronze_ingot", BRONZE, image(art, "item/iron_ingot")), ("steel_ingot", STEEL, image(art, "item/iron_ingot")),
+                         ("titanium_ingot", TITANIUM, image(art, "item/iron_ingot")), ("titanium_dust", TITANIUM, image(art, "item/gunpowder")),
                          ("cobalt_dust", COBALT, image(art, "item/gunpowder")), ("neodymium_dust", NEODYMIUM, image(art, "item/gunpowder")),
                          ("sodium", SODIUM, image(art, "item/iron_ingot")), ("lithium", LITHIUM, image(art, "item/iron_ingot")),
                          *((f"crushed_{metal}", ramp, image(art, "item/gunpowder")) for metal, ramp in
@@ -54,3 +55,13 @@ for name, ramp, base in (("tin_ingot", TIN, image(art, "item/iron_ingot")), ("ra
         base.putpixel(at, (*shade(ramp, (brightness(p) - dark) / (light - dark)), p[3]))
     base.save(OUT / f"item/{name}.png", optimize=True)
 tinted(image(art, "block/iron_block"), STEEL, 0.35, 0.75).save(OUT / "block/steel_block.png", optimize=True)
+tinted(image(art, "block/iron_block"), TITANIUM, 0.35, 0.85).save(OUT / "block/titanium_block.png", optimize=True)
+for metal in ("titanium", "neodymium"):
+    dust = Image.open(OUT / f"item/{metal}_dust.png").convert("RGBA")
+    pile = Image.new("RGBA", (16, 16))
+    for y in range(8, 16):
+        for x in range(16):
+            p = dust.getpixel((x, y))
+            if p[3] and (y > 8 or dust.getpixel((max(0, x - 1), y))[3] and dust.getpixel((min(15, x + 1), y))[3]):
+                pile.putpixel((x, y), p)
+    pile.save(OUT / f"item/{metal}_pile.png", optimize=True)

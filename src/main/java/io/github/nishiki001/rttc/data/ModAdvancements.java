@@ -180,6 +180,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("oxygen_vent", "life_support", ModItems.OXYGEN_VENT, placed(ModBlocks.OXYGEN_VENT.get()), "Room to Breathe", "Put up an oxygen vent"),
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Moon.LEVEL)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
+                task("mixing_tank", "moon_landing", ModBlocks.MIXING_TANK, MultiblockTrigger.finished(ModBlocks.MIXING_TANK.get()), "Moon Soup", "Build a whole mixing tank"),
+                goal("titanium", "mixing_tank", ModItems.TITANIUM_INGOT, has(ModTags.TITANIUM_INGOTS), "Lighter than Steel", "Make a titanium ingot"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
                 task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),
                 task("moon_ruin", "moon_landing", ModBlocks.MOON_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MOON_LOOT), "Not the First", "Find out who was on the moon before you"),

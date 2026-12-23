@@ -49,9 +49,10 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
     private final SoundEvent sound;
     private final NonNullList<ItemStack> items;
     private double progress;
-    /** From the item being worked on; null if it must be looked up. */
+    /** From the input being worked on; null if it must be looked up. */
     @Nullable
     private Made made;
+    private boolean usingOther;
     @Nullable
     private RecipeManager foundIn;
 
@@ -78,17 +79,46 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
                         r.value() instanceof ProcessingRecipe p ? p.extras() : List.of()));
     }
 
+    /** Another input than the slot, used only when the slot has no recipe. */
+    protected Optional<Made> findOther() {
+        return Optional.empty();
+    }
+
+    /** Takes the other input when a recipe from {@link #findOther} finishes. */
+    protected void takeOther() {}
+
+    /** To be called when the other input has changed. If there is no longer enough of it, the work on it is lost. */
+    protected final void otherInputChanged() {
+        if ((this.usingOther || this.items.get(INPUT).isEmpty()) && findOther().isEmpty()) {
+            this.progress = 0;
+        }
+        this.made = null;
+    }
+
     private Made made() {
         if (this.made == null || this.foundIn != this.level.getRecipeManager()) { // a reload makes a new one
             this.foundIn = this.level.getRecipeManager();
-            this.made = find(this.items.get(INPUT)).orElse(Made.NOTHING);
+            Optional<Made> fromSlot = find(this.items.get(INPUT));
+            if (fromSlot.isPresent()) {
+                this.usingOther = false;
+                this.made = fromSlot.get();
+            } else {
+                Optional<Made> other = findOther();
+                this.usingOther = other.isPresent();
+                this.made = other.orElse(Made.NOTHING);
+            }
         }
         return this.made;
     }
 
     /** Whether there is something to do and room for what comes out. */
     protected final boolean canWork() {
-        return !this.items.get(INPUT).isEmpty() && !made().result.isEmpty() && this.items.get(INPUT).getCount() >= made().needed && hasRoom();
+        Made made = made();
+        if (made == Made.NOTHING) {
+            return false;
+        }
+        boolean hasInput = this.usingOther || !this.items.get(INPUT).isEmpty() && this.items.get(INPUT).getCount() >= made.needed;
+        return hasInput && hasRoom();
     }
 
     /** Only if {@link #canWork}. */
@@ -124,6 +154,9 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
     }
 
     private void put(int slot, ItemStack made) {
+        if (made.isEmpty()) {
+            return;
+        }
         ItemStack there = this.items.get(slot);
         if (there.isEmpty()) {
             this.items.set(slot, made.copy());
@@ -132,24 +165,34 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
         }
     }
 
-    /** Called when one item has been finished. */
+    /** Called when one item from the slot has been finished. */
     protected void finished(ServerLevel level, ItemStack input) {}
 
     private void finish(ServerLevel level) {
-        ItemStack input = this.items.get(INPUT), done = input.copyWithCount(1);
         Made made = made();
-        Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
-        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, done), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
+        boolean other = this.usingOther;
+        ItemStack input = this.items.get(INPUT), done = other ? ItemStack.EMPTY : input.copyWithCount(1);
+        if (!done.isEmpty()) {
+            Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, done), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
+        }
         level.playSound(null, this.worldPosition, this.sound, SoundSource.BLOCKS, 0.5F, 1.0F);
         this.progress = 0;
-        input.shrink(made.needed);
+        if (other) {
+            takeOther();
+        } else {
+            input.shrink(made.needed);
+            if (input.isEmpty()) {
+                this.made = null;
+            }
+            finished(level, done);
+        }
         put(OUTPUT, made.result);
         for (int i = 0; i < made.extras.size(); i++) {
             if (level.random.nextFloat() < made.extras.get(i).chance()) {
                 put(OUTPUT + 1 + i, made.extras.get(i).stack());
             }
         }
-        finished(level, done);
         setChanged();
     }
 
@@ -174,7 +217,7 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
 
     private void inputChanged() {
         this.made = null;
-        if (this.items.get(INPUT).isEmpty()) {
+        if (!this.usingOther && this.items.get(INPUT).isEmpty()) {
             this.progress = 0;
         }
     }
@@ -273,5 +316,6 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
         ContainerHelper.loadAllItems(tag, this.items, registries);
         this.progress = tag.getDouble("progress");
         this.made = null;
+        this.usingOther = false;
     }
 }

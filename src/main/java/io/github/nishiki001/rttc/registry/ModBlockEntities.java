@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
+import io.github.nishiki001.rttc.content.moon.MixingTankBlockEntity;
 import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlockEntity;
 import io.github.nishiki001.rttc.content.storage.CollectorBlockEntity;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
@@ -427,6 +428,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DistillationTowerBlockEntity>> DISTILLATION_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("distillation_tower",
             () -> BlockEntityType.Builder.of(DistillationTowerBlockEntity::new, ModBlocks.DISTILLATION_TOWER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MixingTankBlockEntity>> MIXING_TANK = ModRegistries.BLOCK_ENTITY_TYPES.register("mixing_tank",
+            () -> BlockEntityType.Builder.of(MixingTankBlockEntity::new, ModBlocks.MIXING_TANK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryBlockEntity>> REFINERY = ModRegistries.BLOCK_ENTITY_TYPES.register("refinery",
             () -> BlockEntityType.Builder.of(RefineryBlockEntity::new, ModBlocks.REFINERY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselEngineBlockEntity>> DIESEL_ENGINE = ModRegistries.BLOCK_ENTITY_TYPES.register("diesel_engine",
@@ -450,6 +454,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, ENERGY_HATCH.get(), (hatch, side) -> hatch.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_HATCH.get(), (hatch, side) -> hatch.items);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DISTILLATION_TOWER.get(), (tower, side) -> tower.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, MIXING_TANK.get(), (tank, side) -> tank.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, REFINERY.get(), (refinery, side) -> refinery.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
@@ -504,7 +509,7 @@ public final class ModBlockEntities {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ELECTROLYZER.get(), (electrolyzer, side) -> electrolyzer.outlet);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ELECTROLYZER.get(), (electrolyzer, side) -> electrolyzer.fluids);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOOMERY.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRUCIBLE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_BLOOMERY.get(), SidedInvWrapper::new);

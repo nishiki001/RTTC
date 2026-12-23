@@ -99,9 +99,9 @@ A new cable is as warm as the world around it. It takes about 15 seconds to cool
 
 | | | |
 |---|---|---|
-| Steel Plate | Hardened Glass | Steel Plate |
+| [Titanium Plate](Titanium.md) | Hardened Glass | [Titanium Plate](Titanium.md) |
 | Superconducting Cable | Fluid Hatch | Superconducting Cable |
-| Steel Plate | Hardened Glass | Steel Plate |
+| [Titanium Plate](Titanium.md) | Hardened Glass | [Titanium Plate](Titanium.md) |
 
 ## Battery Bank
 
@@ -156,7 +156,7 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | Lithium | Sodium Cell | Lithium |
 | | Lithium | |
 
-Both metals come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also makes **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent): a Water Bucket gives an empty Bucket and 1000 mB of oxygen, and a block of [Moon Dust](Moon.md#on-the-moon) gives 1 Moon Rock and 250 mB. Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full.
+Both metals come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full.
 
 **Electrolyzer**
 

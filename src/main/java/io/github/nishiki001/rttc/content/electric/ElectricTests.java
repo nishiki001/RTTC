@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -45,8 +47,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.Item;
@@ -58,8 +63,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -234,48 +243,61 @@ public final class ElectricTests {
     }
 
     private static void runElectrolyzer(ElectrolyzerBlockEntity electrolyzer) {
-        for (int i = 0; i < ElectrolyzerBlockEntity.TICKS; i++) {
+        runElectrolyzer(electrolyzer, ElectrolyzerBlockEntity.TICKS);
+    }
+
+    private static void runElectrolyzer(ElectrolyzerBlockEntity electrolyzer, int ticks) {
+        for (int i = 0; i < ticks; i++) {
             electrolyzer.port.give(ElectrolyzerBlockEntity.WATTS / 20.0, 0);
             electrolyzer.serverTick();
         }
     }
 
-    /** Water bucket gives a bucket and 1000 mB, moon dust gives moon rock and 250 mB; a full tank never stops it, nothing goes in, it pushes out and is saved. */
+    /** Water in the tank gives 1000 mB oxygen and no item, moon dust gives moon rock and 250 mB; lava and oxygen are refused, pipes can't drain input liquid, full oxygen never stops it, it pushes out and is saved. */
     @GameTest(template = EMPTY, timeoutTicks = 100)
     public static void electrolyzerMakesOxygen(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 2, 3);
         place(h, at, ModBlocks.ELECTROLYZER.get());
         ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        h.assertFalse(electrolyzer.accepts(new ItemStack(Items.WATER_BUCKET)), "water bucket is no longer an item recipe");
         for (Direction side : Direction.values()) {
-            IFluidHandler outlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), side);
-            h.assertTrue(outlet != null && outlet.fill(new FluidStack(ModFluids.OXYGEN, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "drain-only on " + side);
+            IFluidHandler handler = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), side);
+            h.assertTrue(handler != null && handler.fill(new FluidStack(ModFluids.OXYGEN, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "refuses oxygen on " + side);
+            h.assertTrue(handler.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "refuses lava on " + side);
         }
-        IFluidHandler outlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.UP);
-        electrolyzer.setItem(INPUT, new ItemStack(Items.WATER_BUCKET));
+        IFluidHandler handler = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.UP);
+        h.assertTrue(handler.fill(new FluidStack(Fluids.WATER, 999), IFluidHandler.FluidAction.EXECUTE) == 999, "accepts water");
+        for (Direction side : Direction.values()) {
+            IFluidHandler sideHandler = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), side);
+            h.assertTrue(sideHandler.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty()
+                    && sideHandler.drain(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE).isEmpty(), "pipes cannot draw liquid back out on " + side);
+        }
         runElectrolyzer(electrolyzer);
-        h.assertTrue(electrolyzer.getItem(OUTPUT).is(Items.BUCKET) && electrolyzer.getItem(INPUT).isEmpty(), "water bucket should leave a bucket");
-        h.assertTrue(outlet.getFluidInTank(0).is(ModFluids.OXYGEN) && outlet.getFluidInTank(0).getAmount() == 1000, "and 1000 mB of oxygen");
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == 999 && electrolyzer.tank.isEmpty() && electrolyzer.port.wanted() <= 0, "999 mB does nothing");
+
+        h.assertTrue(handler.fill(new FluidStack(Fluids.WATER, 1), IFluidHandler.FluidAction.EXECUTE) == 1, "tops up to 1000 mB");
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.getItem(OUTPUT + 1).isEmpty(), "water leaves no item");
+        h.assertTrue(handler.getFluidInTank(1).is(ModFluids.OXYGEN) && handler.getFluidInTank(1).getAmount() == 1000, "and makes 1000 mB oxygen");
 
         LevelChunk chunk = h.getLevel().getChunkAt(h.absolutePos(at));
         chunk.setUnsaved(false);
-        FluidStack drained = outlet.drain(250, IFluidHandler.FluidAction.EXECUTE);
+        FluidStack drained = handler.drain(250, IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(drained.is(ModFluids.OXYGEN) && drained.getAmount() == 250 && chunk.isUnsaved(), "draining should mark the chunk");
         CompoundTag saved = electrolyzer.saveWithoutMetadata(h.getLevel().registryAccess());
-        outlet.drain(750, IFluidHandler.FluidAction.EXECUTE);
-        h.assertTrue(outlet.getFluidInTank(0).isEmpty(), "emptied");
+        handler.drain(750, IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(handler.getFluidInTank(1).isEmpty(), "emptied");
         electrolyzer.loadWithComponents(saved, h.getLevel().registryAccess());
-        h.assertTrue(outlet.getFluidInTank(0).is(ModFluids.OXYGEN) && outlet.getFluidInTank(0).getAmount() == 750, "tank should be saved");
+        h.assertTrue(handler.getFluidInTank(1).is(ModFluids.OXYGEN) && handler.getFluidInTank(1).getAmount() == 750, "tank should be saved");
 
-        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
         electrolyzer.setItem(INPUT, new ItemStack(ModBlocks.MOON_DUST.get()));
         runElectrolyzer(electrolyzer);
-        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.MOON_ROCK) && outlet.getFluidInTank(0).getAmount() == 1000, "moon dust gives moon rock and 250 mB");
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.MOON_ROCK) && handler.getFluidInTank(1).getAmount() == 1000, "moon dust gives moon rock and 250 mB");
 
         electrolyzer.tank.setFluid(new FluidStack(ModFluids.OXYGEN, ElectrolyzerBlockEntity.CAPACITY));
-        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
-        electrolyzer.setItem(INPUT, new ItemStack(Items.WATER_BUCKET));
+        handler.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
         runElectrolyzer(electrolyzer);
-        h.assertTrue(electrolyzer.getItem(OUTPUT).is(Items.BUCKET) && electrolyzer.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY, "full tank must not stop it");
+        h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY, "full oxygen tank must not stop it");
 
         h.setBlock(at.east(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
         h.runAfterDelay(25, () -> {
@@ -284,6 +306,137 @@ public final class ElectricTests {
                     "should push oxygen into the tank next to it, got " + next.tank.getFluidAmount());
             h.succeed();
         });
+    }
+
+    /** Lunar Solution gives 2 titanium piles a bucket and extras only ever neodymium; full output stops it and loses nothing; codec refuses invalid recipes. */
+    @GameTest(template = EMPTY)
+    public static void electrolyzerSplitsLunarSolution(GameTestHelper h) {
+        var ops = RegistryOps.create(JsonOps.INSTANCE, h.getLevel().registryAccess());
+        var codec = ModRecipes.ELECTROLYZING_SERIALIZER.get().codec().codec();
+        h.assertTrue(codec.parse(ops, JsonParser.parseString("{\"fluid\":{\"id\":\"minecraft:water\",\"amount\":1000},\"oxygen\":1000}")).isSuccess(), "valid fluid recipe");
+        h.assertTrue(codec.parse(ops, JsonParser.parseString("{\"ingredient\":{\"item\":\"minecraft:clay\"},\"fluid\":{\"id\":\"minecraft:water\",\"amount\":1000},\"oxygen\":1000}")).isError(), "cannot have both inputs");
+        h.assertTrue(codec.parse(ops, JsonParser.parseString("{\"oxygen\":1000}")).isError(), "cannot have neither input");
+        h.assertTrue(codec.parse(ops, JsonParser.parseString("{\"fluid\":{\"id\":\"minecraft:water\",\"amount\":1000}}")).isError(), "needs at least one product");
+
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        IFluidHandler handler = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.NORTH);
+        for (int bucket = 1; bucket <= 20; bucket++) {
+            h.assertTrue(handler.fill(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE) == FluidType.BUCKET_VOLUME, "takes Lunar Solution");
+            runElectrolyzer(electrolyzer);
+            ItemStack main = electrolyzer.getItem(OUTPUT), extra = electrolyzer.getItem(OUTPUT + 1);
+            h.assertTrue(electrolyzer.liquid.isEmpty() && main.is(ModItems.TITANIUM_PILE) && main.getCount() == bucket * 2, "exactly 2 titanium piles a bucket, got " + main);
+            h.assertTrue(extra.isEmpty() || extra.is(ModItems.NEODYMIUM_PILE), "extras only ever neodymium, got " + extra);
+        }
+
+        electrolyzer.setItem(OUTPUT, new ItemStack(ModItems.TITANIUM_PILE.get(), 64));
+        electrolyzer.setItem(OUTPUT + 1, ItemStack.EMPTY);
+        handler.fill(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.port.wanted() <= 0, "full main output stops it and loses nothing");
+
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.setItem(OUTPUT + 1, new ItemStack(ModItems.NEODYMIUM_PILE.get(), 64));
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.port.wanted() <= 0, "full extra output stops it and loses nothing");
+        h.succeed();
+    }
+
+    /** Item goes before liquid without carrying progress; draining or swapping liquid resets progress; saving and loading halfway keeps it. */
+    @GameTest(template = EMPTY)
+    public static void electrolyzerPrefersItemsAndResetsLiquid(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        int half = ElectrolyzerBlockEntity.TICKS / 2;
+
+        electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        electrolyzer.setItem(INPUT, new ItemStack(Items.DRIED_KELP_BLOCK));
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.getItem(INPUT).isEmpty() && electrolyzer.getItem(OUTPUT).is(ModItems.SODIUM) && electrolyzer.getItem(OUTPUT).getCount() == 2, "item runs first");
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.tank.isEmpty(), "water waited");
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.tank.getFluidAmount() == FluidType.BUCKET_VOLUME, "then water runs");
+
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.tank.setFluid(FluidStack.EMPTY);
+        electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer, half);
+        electrolyzer.setItem(INPUT, new ItemStack(Items.DRIED_KELP_BLOCK));
+        runElectrolyzer(electrolyzer, half);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.getItem(INPUT).is(Items.DRIED_KELP_BLOCK), "liquid progress must not carry over to item");
+        runElectrolyzer(electrolyzer, ElectrolyzerBlockEntity.TICKS - half);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.SODIUM) && electrolyzer.getItem(INPUT).isEmpty(), "item finishes after a full cycle");
+
+        runElectrolyzer(electrolyzer, half);
+        electrolyzer.liquid.drain(500, IFluidHandler.FluidAction.EXECUTE);
+        electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer, ElectrolyzerBlockEntity.TICKS - 10);
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.tank.isEmpty(), "draining halfway must reset progress");
+        runElectrolyzer(electrolyzer, 10);
+        h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.tank.getFluidAmount() == FluidType.BUCKET_VOLUME, "finishes after full time");
+
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.setItem(OUTPUT + 1, ItemStack.EMPTY);
+        electrolyzer.tank.setFluid(FluidStack.EMPTY);
+        electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer, half);
+        electrolyzer.liquid.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE);
+        electrolyzer.fluids.fill(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer, ElectrolyzerBlockEntity.TICKS - 10);
+        h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.tank.isEmpty(), "swapping liquid halfway must reset progress");
+        runElectrolyzer(electrolyzer, 10);
+        h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.getItem(OUTPUT).is(ModItems.TITANIUM_PILE) && electrolyzer.tank.isEmpty(), "finishes swapped liquid");
+
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.setItem(OUTPUT + 1, ItemStack.EMPTY);
+        electrolyzer.tank.setFluid(FluidStack.EMPTY);
+        electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer, half);
+        CompoundTag saved = electrolyzer.saveWithoutMetadata(h.getLevel().registryAccess());
+        h.setBlock(at, Blocks.AIR);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity loaded = h.getBlockEntity(at);
+        loaded.loadWithComponents(saved, h.getLevel().registryAccess());
+        h.assertTrue(loaded.liquid.getFluid().is(Fluids.WATER) && loaded.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && loaded.tank.isEmpty(), "liquid restored");
+        runElectrolyzer(loaded, ElectrolyzerBlockEntity.TICKS - half);
+        h.assertTrue(loaded.liquid.isEmpty() && loaded.tank.getFluidAmount() == FluidType.BUCKET_VOLUME, "resumes from saved progress");
+        h.succeed();
+    }
+
+    /** Buckets fill and empty by hand without opening the screen; lava is refused and non-bucket items fall through to the screen. */
+    @GameTest(template = EMPTY)
+    public static void electrolyzerTakesBucketsByHand(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), abs = h.absolutePos(at);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        ItemInteractionResult water = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(water.consumesAction() && player.getMainHandItem().is(Items.BUCKET)
+                && electrolyzer.liquid.getFluid().is(Fluids.WATER) && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME, "water bucket fills and returns empty bucket");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
+        ItemInteractionResult lava = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(lava.consumesAction() && player.getMainHandItem().is(Items.LAVA_BUCKET)
+                && electrolyzer.liquid.getFluid().is(Fluids.WATER) && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME, "lava bucket is refused without opening screen");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        ItemInteractionResult empty = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(empty.consumesAction() && player.getMainHandItem().is(Items.WATER_BUCKET) && electrolyzer.liquid.isEmpty(), "empty bucket scoops liquid back out");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModFluids.LUNAR_SOLUTION.bucket.get()));
+        ItemInteractionResult solution = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(solution.consumesAction() && player.getMainHandItem().is(Items.BUCKET)
+                && electrolyzer.liquid.getFluid().is(ModFluids.LUNAR_SOLUTION.source) && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME, "lunar solution bucket fills");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DRIED_KELP_BLOCK));
+        ItemInteractionResult kelp = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(kelp == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION, "other items fall through to open the screen");
+        h.succeed();
     }
 
     /** What leaves the accumulator arrives, but for 1% for every block of cable; and nothing goes in or out while nothing works. */

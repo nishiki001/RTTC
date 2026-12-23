@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_neodymium_pile": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:neodymium_pile"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:neodymium_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_neodymium_pile"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:neodymium_dust"
+    ]
+  }
+}

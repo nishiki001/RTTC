@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.multiblock;
 
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -21,8 +20,8 @@ public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
         return machine.itemsBehind(this.worldPosition);
     }
 
-    private IItemHandler find() {
-        IItemHandler items = this.controller != null && this.level instanceof ServerLevel server ? at(server, this.controller) : null;
+    private IItemHandler findItems() {
+        IItemHandler items = find();
         return items == null ? EmptyItemHandler.INSTANCE : items;
     }
 
@@ -30,36 +29,36 @@ public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
     private final class Behind implements IItemHandler {
         @Override
         public int getSlots() {
-            return find().getSlots();
+            return findItems().getSlots();
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            IItemHandler items = find();
+            IItemHandler items = findItems();
             return slot < items.getSlots() ? items.getStackInSlot(slot) : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            IItemHandler items = find();
+            IItemHandler items = findItems();
             return slot < items.getSlots() ? items.insertItem(slot, stack, simulate) : stack;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            IItemHandler items = find();
+            IItemHandler items = findItems();
             return slot < items.getSlots() ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            IItemHandler items = find();
+            IItemHandler items = findItems();
             return slot < items.getSlots() ? items.getSlotLimit(slot) : 0;
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            IItemHandler items = find();
+            IItemHandler items = findItems();
             return slot < items.getSlots() && items.isItemValid(slot, stack);
         }
     }

@@ -165,6 +165,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cokeOven();
         bloomery(ModBlocks.BLAST_FURNACE.get(), "blast_furnace", "fire_bricks");
         simpleBlock(ModBlocks.STEEL_BLOCK.get());
+        simpleBlock(ModBlocks.TITANIUM_BLOCK.get());
         simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModFluids.EXPERIENCE.block.get(), models().getBuilder("liquid_experience").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.EXPERIENCE_DRAIN.get(), models().cubeBottomTop("experience_drain", modLoc("block/experience_drain_side"), modLoc("block/bronze_casing"), modLoc("block/experience_drain_top")));
@@ -199,12 +200,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
         simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
-        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL)) {
+        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL, ModFluids.LUNAR_SOLUTION)) {
             simpleBlock(liquid.block.get(), models().getBuilder(liquid.block.getId().getPath()).texture("particle", mcLoc("block/water_still")));
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -344,8 +345,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
             box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);
         }
-        for (String metal : new String[] {"bronze", "steel"}) {
-            BlockModelBuilder blades = part(metal + "_turbine_blades", metal.equals("bronze") ? "bronze_casing" : "steel_block").texture("hub", mcLoc("block/iron_block"));
+        for (String metal : new String[] {"bronze", "steel", "titanium"}) {
+            BlockModelBuilder blades = part(metal + "_turbine_blades", metal.equals("bronze") ? "bronze_casing" : metal + "_block").texture("hub", mcLoc("block/iron_block"));
             box(blades, "#hub", 6, 6, 4, 10, 10, 12);
             box(blades, "#metal", 0.5F, 6.5F, 7, 15.5F, 9.5F, 9);
             box(blades, "#metal", 6.5F, 0.5F, 7.1F, 9.5F, 15.5F, 8.9F);

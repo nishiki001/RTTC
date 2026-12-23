@@ -3,6 +3,7 @@
     "#c:ingots/tin",
     "#c:ingots/bronze",
     "#c:ingots/steel",
-    "#c:ingots/uranium"
+    "#c:ingots/uranium",
+    "#c:ingots/titanium"
   ]
 }

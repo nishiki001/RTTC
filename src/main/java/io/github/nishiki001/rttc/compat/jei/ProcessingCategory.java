@@ -14,6 +14,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -64,8 +65,9 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     /** Of the input, so that all of it is in the middle. */
     private int left(RecipeHolder<R> recipe) {
-        int extras = recipe.value().extras().size() + (recipe.value().fluid().isEmpty() ? 0 : 1);
-        return 23 - extras * EXTRA / 2;
+        ItemStack result = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
+        int outputs = (result.isEmpty() ? 0 : 1) + recipe.value().extras().size() + (recipe.value().fluid().isEmpty() ? 0 : 1);
+        return 23 - Math.max(0, outputs - 1) * EXTRA / 2;
     }
 
     @Override
@@ -76,21 +78,29 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
         int left = left(recipe);
-        builder.addInputSlot(left, 5).setStandardSlotBackground().addItemStacks(
-                Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(Math.max(1, recipe.value().inputCount()))).toList());
-        builder.addOutputSlot(left + OUTPUT, 5).setOutputSlotBackground()
-                .addItemStack(recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()));
-        for (int i = 0; i < recipe.value().extras().size(); i++) {
-            ProcessingRecipe.Extra extra = recipe.value().extras().get(i);
-            var slot = builder.addOutputSlot(left + OUTPUT + (i + 1) * EXTRA, 5).setStandardSlotBackground().addItemStack(extra.stack());
+        FluidStack in = recipe.value().fluidInput();
+        if (!in.isEmpty()) {
+            builder.addInputSlot(left, 5).setStandardSlotBackground()
+                    .setFluidRenderer(Math.max(FluidType.BUCKET_VOLUME, in.getAmount()), false, 16, 16).addFluidStack(in.getFluid(), in.getAmount());
+        } else {
+            builder.addInputSlot(left, 5).setStandardSlotBackground().addItemStacks(
+                    Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(Math.max(1, recipe.value().inputCount()))).toList());
+        }
+        int out = 0;
+        ItemStack result = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
+        if (!result.isEmpty()) {
+            builder.addOutputSlot(left + OUTPUT + out++ * EXTRA, 5).setOutputSlotBackground().addItemStack(result);
+        }
+        for (ProcessingRecipe.Extra extra : recipe.value().extras()) {
+            var slot = builder.addOutputSlot(left + OUTPUT + out++ * EXTRA, 5).setStandardSlotBackground().addItemStack(extra.stack());
             if (extra.chance() < 1) {
                 slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.rttc.chance", Math.round(extra.chance() * 100))));
             }
         }
         FluidStack fluid = recipe.value().fluid();
         if (!fluid.isEmpty()) {
-            builder.addOutputSlot(left + OUTPUT + (recipe.value().extras().size() + 1) * EXTRA, 5).setStandardSlotBackground()
-                    .setFluidRenderer(FluidType.BUCKET_VOLUME, false, 16, 16).addFluidStack(fluid.getFluid(), fluid.getAmount());
+            builder.addOutputSlot(left + OUTPUT + out * EXTRA, 5).setStandardSlotBackground()
+                    .setFluidRenderer(Math.max(FluidType.BUCKET_VOLUME, fluid.getAmount()), false, 16, 16).addFluidStack(fluid.getFluid(), fluid.getAmount());
         }
     }
 

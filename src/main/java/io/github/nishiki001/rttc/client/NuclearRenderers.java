@@ -21,7 +21,7 @@ import net.minecraft.world.phys.AABB;
 /** What one sees through the glass of a reactor and a steam turbine. */
 final class NuclearRenderers {
     static final ModelResourceLocation FUEL_ROD = model("reactor_fuel_rod"), CHANNEL = model("reactor_channel"), REFLECTOR = model("reactor_reflector"), BRONZE_BLADES = model("bronze_turbine_blades"),
-            STEEL_BLADES = model("steel_turbine_blades");
+            STEEL_BLADES = model("steel_turbine_blades"), TITANIUM_BLADES = model("titanium_turbine_blades");
 
     private NuclearRenderers() {}
 
@@ -77,7 +77,11 @@ final class NuclearRenderers {
             if (rotor == TurbineRotor.NONE) {
                 return;
             }
-            ModelResourceLocation blades = rotor == TurbineRotor.BRONZE ? BRONZE_BLADES : STEEL_BLADES;
+            ModelResourceLocation blades = switch (rotor) {
+                case BRONZE -> BRONZE_BLADES;
+                case STEEL -> STEEL_BLADES;
+                default -> TITANIUM_BLADES;
+            };
             Direction facing = facing(turbine.getBlockState());
             int inside = LevelRenderer.getLightColor(turbine.getLevel(), turbine.getBlockPos().relative(facing.getOpposite()));
             pose.pushPose();

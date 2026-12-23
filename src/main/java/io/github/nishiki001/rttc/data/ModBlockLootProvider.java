@@ -160,6 +160,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FIRE_BRICKS.get());
         dropSelf(ModBlocks.COKE_OVEN.get());
         dropSelf(ModBlocks.STEEL_BLOCK.get());
+        dropSelf(ModBlocks.TITANIUM_BLOCK.get());
         add(ModBlocks.BLAST_FURNACE.get(), this::createNameableBlockEntityTable);
         dropSelf(ModBlocks.TREATED_PLANKS.get());
         dropSelf(ModBlocks.TREATED_STAIRS.get());

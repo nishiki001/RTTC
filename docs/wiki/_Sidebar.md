@@ -17,6 +17,7 @@
 - [Bloomery](Bloomery.md)
 - [Crucible](Crucible.md)
 - [Coke and Steel](Coke-and-Steel.md)
+- [Titanium](Titanium.md)
 
 ## Power
 

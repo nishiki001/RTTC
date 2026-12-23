@@ -69,6 +69,7 @@ public final class ModCreativeTabs {
                         out.accept(ModFluids.TAR.bucket.get());
                         out.accept(ModFluids.KEROSENE.bucket.get());
                         out.accept(ModFluids.ROCKET_FUEL.bucket.get());
+                        out.accept(ModFluids.LUNAR_SOLUTION.bucket.get());
                         out.accept(ModFluids.EXPERIENCE.bucket.get());
                         out.accept(ModItems.ASPHALT.get());
                         out.accept(ModItems.ASPHALT_SLAB.get());
@@ -76,6 +77,12 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEEL_INGOT.get());
                         out.accept(ModItems.STEEL_PLATE.get());
                         out.accept(ModItems.STEEL_BLOCK.get());
+                        out.accept(ModItems.TITANIUM_PILE.get());
+                        out.accept(ModItems.NEODYMIUM_PILE.get());
+                        out.accept(ModItems.TITANIUM_DUST.get());
+                        out.accept(ModItems.TITANIUM_INGOT.get());
+                        out.accept(ModItems.TITANIUM_PLATE.get());
+                        out.accept(ModItems.TITANIUM_BLOCK.get());
                         out.accept(ModItems.STEEL_PICKAXE.get());
                         out.accept(ModItems.STEEL_AXE.get());
                         out.accept(ModItems.STEEL_SHOVEL.get());

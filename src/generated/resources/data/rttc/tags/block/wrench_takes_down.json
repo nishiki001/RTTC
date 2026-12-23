@@ -102,6 +102,7 @@
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
     "rttc:distillation_tower",
+    "rttc:mixing_tank",
     "rttc:refinery",
     "rttc:diesel_engine",
     "rttc:teleporter",

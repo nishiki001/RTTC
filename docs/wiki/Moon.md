@@ -76,7 +76,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 | Block | Where | Gives |
 |---|---|---|
-| Moon Dust | on top | Melts into Glass |
+| Moon Dust | on top | Melts into Glass, or makes [Titanium](Titanium.md) in a Mixing Tank |
 | Moon Stone | below | Moon Rock; with Silk Touch, itself |
 | Moon Cheese Ore | height 16 to 80, common | Moon Cheese |
 | Moon Crystal Ore | height 6 to 48, rare, needs an iron pickaxe | Moon Crystal |

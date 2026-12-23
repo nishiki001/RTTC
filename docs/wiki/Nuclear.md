@@ -66,5 +66,6 @@ It needs a **rotor**: right-click the front block with one. A better one makes m
 |---|---|
 | **Bronze Turbine Rotor** | 96 kW, twice as much as an alternator with copper coils |
 | **Steel Turbine Rotor** | 110 kW |
+| **Titanium Turbine Rotor** | 122 kW |
 
-A right-click with another rotor swaps them, and you get the old one back. Both are made of 8 plates around a steel shaft ([recipes](Recipes.md#nuclear-power)).
+A right-click with another rotor swaps them, and you get the old one back. All of them are made of 8 plates around a steel shaft ([recipes](Recipes.md#nuclear-power)).

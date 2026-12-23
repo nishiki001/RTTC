@@ -3,14 +3,18 @@ package io.github.nishiki001.rttc.electric;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.machine.Panelled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -20,6 +24,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 /** An {@link ElectricProcessorBlockEntity} with a front and a screen. Cables connect to every side. */
 public class ElectricMachineBlock extends FacingElectricBlock {
@@ -50,6 +56,13 @@ public class ElectricMachineBlock extends FacingElectricBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return this.blockEntity.apply(pos, state);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        IFluidHandler tank = level.getBlockEntity(pos) instanceof ElectricProcessorBlockEntity machine ? machine.bucketTank() : null;
+        return tank != null ? MachineFilling.use(stack, level, player, hand, tank, EmptyItemHandler.INSTANCE)
+                : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

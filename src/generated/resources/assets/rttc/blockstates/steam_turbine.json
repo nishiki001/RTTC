@@ -12,6 +12,10 @@
       "model": "rttc:block/steam_turbine",
       "y": 90
     },
+    "facing=east,lit=false,rotor=titanium": {
+      "model": "rttc:block/steam_turbine",
+      "y": 90
+    },
     "facing=east,lit=true,rotor=bronze": {
       "model": "rttc:block/steam_turbine",
       "y": 90
@@ -24,6 +28,10 @@
       "model": "rttc:block/steam_turbine",
       "y": 90
     },
+    "facing=east,lit=true,rotor=titanium": {
+      "model": "rttc:block/steam_turbine",
+      "y": 90
+    },
     "facing=north,lit=false,rotor=bronze": {
       "model": "rttc:block/steam_turbine"
     },
@@ -31,6 +39,9 @@
       "model": "rttc:block/steam_turbine"
     },
     "facing=north,lit=false,rotor=steel": {
+      "model": "rttc:block/steam_turbine"
+    },
+    "facing=north,lit=false,rotor=titanium": {
       "model": "rttc:block/steam_turbine"
     },
     "facing=north,lit=true,rotor=bronze": {
@@ -42,6 +53,9 @@
     "facing=north,lit=true,rotor=steel": {
       "model": "rttc:block/steam_turbine"
     },
+    "facing=north,lit=true,rotor=titanium": {
+      "model": "rttc:block/steam_turbine"
+    },
     "facing=south,lit=false,rotor=bronze": {
       "model": "rttc:block/steam_turbine",
       "y": 180
@@ -51,6 +65,10 @@
       "y": 180
     },
     "facing=south,lit=false,rotor=steel": {
+      "model": "rttc:block/steam_turbine",
+      "y": 180
+    },
+    "facing=south,lit=false,rotor=titanium": {
       "model": "rttc:block/steam_turbine",
       "y": 180
     },
@@ -66,6 +84,10 @@
       "model": "rttc:block/steam_turbine",
       "y": 180
     },
+    "facing=south,lit=true,rotor=titanium": {
+      "model": "rttc:block/steam_turbine",
+      "y": 180
+    },
     "facing=west,lit=false,rotor=bronze": {
       "model": "rttc:block/steam_turbine",
       "y": 270
@@ -78,6 +100,10 @@
       "model": "rttc:block/steam_turbine",
       "y": 270
     },
+    "facing=west,lit=false,rotor=titanium": {
+      "model": "rttc:block/steam_turbine",
+      "y": 270
+    },
     "facing=west,lit=true,rotor=bronze": {
       "model": "rttc:block/steam_turbine",
       "y": 270
@@ -87,6 +113,10 @@
       "y": 270
     },
     "facing=west,lit=true,rotor=steel": {
+      "model": "rttc:block/steam_turbine",
+      "y": 270
+    },
+    "facing=west,lit=true,rotor=titanium": {
       "model": "rttc:block/steam_turbine",
       "y": 270
     }

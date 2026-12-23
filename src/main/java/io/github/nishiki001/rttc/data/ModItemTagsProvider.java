@@ -42,6 +42,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.STEEL_INGOTS).add(ModItems.STEEL_INGOT.get());
         tag(ModTags.STEEL_PLATES).add(ModItems.STEEL_PLATE.get());
         copy(ModTags.STEEL_BLOCKS, ModTags.STEEL_BLOCK_ITEMS);
+        tag(ModTags.TITANIUM_DUSTS).add(ModItems.TITANIUM_DUST.get());
+        tag(Tags.Items.DUSTS).addTag(ModTags.TITANIUM_DUSTS);
+        tag(ModTags.TITANIUM_INGOTS).add(ModItems.TITANIUM_INGOT.get());
+        tag(ModTags.TITANIUM_PLATES).add(ModItems.TITANIUM_PLATE.get());
+        copy(ModTags.TITANIUM_BLOCKS, ModTags.TITANIUM_BLOCK_ITEMS);
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         tag(ModTags.COKE).add(ModItems.COKE.get());
         tag(ModTags.BOILER_FUEL).addTag(ModTags.COKE);
@@ -87,7 +92,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN).addTag(ModTags.RAW_URANIUM);
         tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
         tag(ModTags.BRONZE_INGOTS).add(ModItems.BRONZE_INGOT.get());
-        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS);
+        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS).addTag(ModTags.TITANIUM_INGOTS);
         tag(ModTags.BORE_FILLING).addTag(Tags.Items.COBBLESTONES).addTag(Tags.Items.STONES).addTag(ItemTags.DIRT);
         copy(BlockTags.RAILS, ItemTags.RAILS);
         tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());

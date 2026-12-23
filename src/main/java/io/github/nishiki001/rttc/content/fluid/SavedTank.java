@@ -10,7 +10,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /** The tank of a machine. Whoever fills or empties it, the machine's chunk is saved again. */
-public final class SavedTank extends FluidTank {
+public class SavedTank extends FluidTank {
     private final BlockEntity owner;
 
     public SavedTank(BlockEntity owner, int capacity, Predicate<FluidStack> fluid) {

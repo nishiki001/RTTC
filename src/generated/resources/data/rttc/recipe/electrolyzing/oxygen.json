@@ -1,0 +1,8 @@
+{
+  "type": "rttc:electrolyzing",
+  "fluid": {
+    "amount": 1000,
+    "id": "minecraft:water"
+  },
+  "oxygen": 1000
+}

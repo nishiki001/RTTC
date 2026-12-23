@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COPPER, STEEL, shade
+from ramps import BRONZE, COPPER, STEEL, TITANIUM, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/item"
 EDGE, WHITE, LIGHT, MIDDLE = (68, 68, 68), (255, 255, 255), (216, 216, 216), (193, 193, 193)  # the iron shovel's head
@@ -62,5 +62,5 @@ def plate(colours, size=12):
 
 
 hammer().save(OUT / "hammer.png")
-for name, colours in (("iron", IRON_PLATE), ("copper", metal(COPPER)), ("bronze", metal(BRONZE)), ("steel", metal(STEEL))):
+for name, colours in (("iron", IRON_PLATE), ("copper", metal(COPPER)), ("bronze", metal(BRONZE)), ("steel", metal(STEEL)), ("titanium", metal(TITANIUM))):
     plate(colours).save(OUT / f"{name}_plate.png")

@@ -150,6 +150,12 @@ public final class ModItems {
     public static final DeferredItem<Item> STEEL_INGOT = ModRegistries.ITEMS.registerSimpleItem("steel_ingot");
     public static final DeferredItem<Item> STEEL_PLATE = ModRegistries.ITEMS.registerSimpleItem("steel_plate");
     public static final DeferredItem<BlockItem> STEEL_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BLOCK);
+    public static final DeferredItem<Item> TITANIUM_PILE = ModRegistries.ITEMS.registerSimpleItem("titanium_pile");
+    public static final DeferredItem<Item> NEODYMIUM_PILE = ModRegistries.ITEMS.registerSimpleItem("neodymium_pile");
+    public static final DeferredItem<Item> TITANIUM_DUST = ModRegistries.ITEMS.registerSimpleItem("titanium_dust");
+    public static final DeferredItem<Item> TITANIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("titanium_ingot");
+    public static final DeferredItem<Item> TITANIUM_PLATE = ModRegistries.ITEMS.registerSimpleItem("titanium_plate");
+    public static final DeferredItem<BlockItem> TITANIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TITANIUM_BLOCK);
     public static final DeferredItem<PickaxeItem> STEEL_PICKAXE = ModRegistries.ITEMS.register("steel_pickaxe",
             () -> new PickaxeItem(SteelTier.STEEL, new Item.Properties().attributes(PickaxeItem.createAttributes(SteelTier.STEEL, 1.0F, -2.8F))));
     public static final DeferredItem<AxeItem> STEEL_AXE = ModRegistries.ITEMS.register("steel_axe",
@@ -307,7 +313,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR);
     /** What its tower is made of. */
@@ -372,7 +378,8 @@ public final class ModItems {
 
     public static final DeferredItem<Item> BRONZE_ROTOR = ModRegistries.ITEMS.registerSimpleItem("bronze_rotor", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> STEEL_ROTOR = ModRegistries.ITEMS.registerSimpleItem("steel_rotor", new Item.Properties().stacksTo(1));
-    public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR, BRONZE_ROTOR, STEEL_ROTOR);
+    public static final DeferredItem<Item> TITANIUM_ROTOR = ModRegistries.ITEMS.registerSimpleItem("titanium_rotor", new Item.Properties().stacksTo(1));
+    public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR, BRONZE_ROTOR, STEEL_ROTOR, TITANIUM_ROTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
     public static final DeferredItem<CartItem> DIESEL_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("diesel_locomotive", p -> new CartItem(ModEntities.DIESEL_LOCOMOTIVE, p));

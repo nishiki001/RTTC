@@ -272,7 +272,7 @@ public final class NuclearTests {
         });
     }
 
-    /** Without a rotor it takes no steam. A steel one makes more of the same steam, the old one comes back, and breaking the block drops the one inside. */
+    /** Without a rotor it takes no steam. Better ones make more of the same steam, the old one comes back, and breaking the block drops the one inside. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void turbineNeedsARotor(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 3, 1);
@@ -281,8 +281,8 @@ public final class NuclearTests {
         IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south().above()), Direction.UP);
         fill(hatch);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        double[] made = new double[2];
-        int[] steam = new int[2];
+        double[] made = new double[3];
+        int[] steam = new int[3];
         h.runAfterDelay(20, () -> {
             h.assertTrue(terminal.energy.energy() == 0 && !h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "nothing turns without a rotor");
             useRotor(h, at, player, new ItemStack(ModItems.BRONZE_ROTOR.get()));
@@ -296,11 +296,17 @@ public final class NuclearTests {
             h.assertTrue(player.getInventory().countItem(ModItems.STEEL_ROTOR.get()) == 1, "the same again is not used up");
         });
         measure(h, terminal, hatch, 60, made, steam, 1);
-        h.runAfterDelay(90, () -> {
-            h.assertTrue(Math.abs(made[0] - TurbineRotor.BRONZE.watts) < 1 && Math.abs(made[1] - TurbineRotor.STEEL.watts) < 1, "makes " + made[0] + " and " + made[1]);
-            h.assertTrue(steam[0] == 20 * SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB && steam[0] == steam[1], "should use the same steam, is " + steam[0] + " and " + steam[1]);
+        h.runAfterDelay(85, () -> {
+            useRotor(h, at, player, new ItemStack(ModItems.TITANIUM_ROTOR.get()));
+            h.assertTrue(player.getInventory().countItem(ModItems.STEEL_ROTOR.get()) == 1 && player.getInventory().countItem(ModItems.TITANIUM_ROTOR.get()) == 0, "titanium swaps in");
+        });
+        measure(h, terminal, hatch, 90, made, steam, 2);
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(Math.abs(made[0] - TurbineRotor.BRONZE.watts) < 1 && Math.abs(made[1] - TurbineRotor.STEEL.watts) < 1 && Math.abs(made[2] - TurbineRotor.TITANIUM.watts) < 1,
+                    "makes " + made[0] + ", " + made[1] + " and " + made[2]);
+            h.assertTrue(steam[0] == 20 * SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB && steam[0] == steam[1] && steam[1] == steam[2], "should use the same steam, is " + steam[0] + ", " + steam[1] + " and " + steam[2]);
             h.setBlock(at, Blocks.AIR);
-            h.assertItemEntityCountIs(ModItems.STEEL_ROTOR.get(), at, 2, 1);
+            h.assertItemEntityCountIs(ModItems.TITANIUM_ROTOR.get(), at, 2, 1);
             h.succeed();
         });
     }

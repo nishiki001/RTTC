@@ -1,6 +1,7 @@
 {
   "values": [
     "rttc:steel_block",
+    "rttc:titanium_block",
     "#c:ores/tin"
   ]
 }

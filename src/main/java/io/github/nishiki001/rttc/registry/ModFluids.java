@@ -31,6 +31,8 @@ public final class ModFluids {
     public static final Liquid KEROSENE = new Liquid("kerosene", 810, 1100, 5, 1, MapColor.SAND);
     /** Out of the refinery. */
     public static final Liquid ROCKET_FUEL = new Liquid("rocket_fuel", 820, 1000, 5, 1, MapColor.COLOR_RED);
+    /** Out of the mixing tank: moon dust dissolved in water. */
+    public static final Liquid LUNAR_SOLUTION = new Liquid("lunar_solution", 1050, 1200, 5, 1, MapColor.COLOR_LIGHT_GRAY);
     /** Out of the experience drain. */
     public static final Liquid EXPERIENCE = new Liquid("liquid_experience", 1000, 1000, 5, 1, MapColor.COLOR_LIGHT_GREEN);
 

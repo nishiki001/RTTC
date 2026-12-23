@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 
 /** What turns in a steam turbine. A better one makes more of the same steam. */
 public enum TurbineRotor implements StringRepresentable {
-    NONE(0), BRONZE(96_000), STEEL(110_000);
+    NONE(0), BRONZE(96_000), STEEL(110_000), TITANIUM(122_000);
 
     public final int watts;
 
@@ -22,6 +22,7 @@ public enum TurbineRotor implements StringRepresentable {
             case NONE -> Items.AIR;
             case BRONZE -> ModItems.BRONZE_ROTOR.get();
             case STEEL -> ModItems.STEEL_ROTOR.get();
+            case TITANIUM -> ModItems.TITANIUM_ROTOR.get();
         };
     }
 

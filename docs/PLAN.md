@@ -287,8 +287,8 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R9, space** (Gemini Neon writes the code, Claude designs and reviews):
 - [x] A. **Oxygen and sealed rooms**: the electrolyzer splits water or Moon Dust; an Oxygen Vent fills a closed room, and what water can't flow through holds air. An open door is fine for 10 seconds.
-- [ ] B. **Titanium** (Anton: Moon Dust in water, then split): a Mixing Tank makes Lunar Solution, the electrolyzer splits it into small piles of titanium and sometimes neodymium. For the best turbine rotor and the bigger rocket.
-  - [ ] B2. In the **Cryostat** instead of steel (its cable needs a Moon Crystal already, so nobody loses anything).
+- [x] B. **Titanium** (Anton: Moon Dust in water, then split): a Mixing Tank makes Lunar Solution, the electrolyzer splits it into small piles of titanium and sometimes neodymium. For the best turbine rotor and the bigger rocket.
+  - [x] B2. In the **Cryostat** instead of steel (its cable needs a Moon Crystal already, so nobody loses anything).
 - [ ] C. **Bigger launch pad** and a second rocket that burns rocket fuel with oxygen.
 - [ ] D. **Mars**, with **niobium** (real fusion magnets are niobium and tin). Plan the way home for two before the crew of two.
 

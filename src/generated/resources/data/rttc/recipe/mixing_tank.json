@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "item": "rttc:hardened_glass"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:agitated_vat"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "CMC",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mixing_tank"
+  }
+}

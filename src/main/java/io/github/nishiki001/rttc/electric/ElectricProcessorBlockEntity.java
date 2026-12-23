@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.electric;
 
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +15,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Turns one item into another with electricity. With less power than it wants it works slower. It only takes power while it works. */
 public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEntity implements MenuProvider, ElectricBlock.Ticking {
@@ -86,6 +88,12 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
 
     protected final boolean isWorking() {
         return this.working;
+    }
+
+    /** Tank that buckets fill or empty on right-click, if any. */
+    @Nullable
+    public IFluidHandler bucketTank() {
+        return null;
     }
 
     @Override

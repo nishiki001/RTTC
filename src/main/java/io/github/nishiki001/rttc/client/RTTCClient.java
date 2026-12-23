@@ -117,6 +117,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), OilRenderers.Refinery::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISTILLATION_TOWER.get(), OilRenderers.Tower::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.MIXING_TANK.get(), MixingTankRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DIESEL_ENGINE.get(), OilRenderers.Engine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
@@ -140,6 +141,7 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.tinted(0xFFD09A30), ModFluids.DIESEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFFF4E6A0), ModFluids.KEROSENE.type);
             e.registerFluidType(LiquidLook.tinted(0xFFE0402C), ModFluids.ROCKET_FUEL.type);
+            e.registerFluidType(LiquidLook.tinted(0xFF9AA0A8), ModFluids.LUNAR_SOLUTION.type);
             e.registerFluidType(LiquidLook.gas(0xFFE8A050), ModFluids.PETROLEUM_GAS.get().getFluidType());
             e.registerFluidType(LiquidLook.gas(0xFFB8DCF4), ModFluids.OXYGEN.get().getFluidType());
             e.registerFluidType(new LiquidLook(RTTC.id("block/tar_still"), RTTC.id("block/tar_flow"), 0xFFFFFFFF, 0xFF1A130C), ModFluids.TAR.type);
@@ -211,6 +213,7 @@ public final class RTTCClient {
             e.register(NuclearRenderers.REFLECTOR);
             e.register(NuclearRenderers.BRONZE_BLADES);
             e.register(NuclearRenderers.STEEL_BLADES);
+            e.register(NuclearRenderers.TITANIUM_BLADES);
             e.register(QuarryRenderer.HEAD);
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));

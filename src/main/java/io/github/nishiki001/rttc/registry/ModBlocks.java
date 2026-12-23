@@ -40,6 +40,7 @@ import io.github.nishiki001.rttc.content.road.FuelPumpBlock;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlock;
+import io.github.nishiki001.rttc.content.moon.MixingTankBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
 import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlock;
 import io.github.nishiki001.rttc.content.storage.CollectorBlock;
@@ -349,6 +350,8 @@ public final class ModBlocks {
             () -> new BlastFurnaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(BlastFurnaceBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<Block> STEEL_BLOCK = ModRegistries.BLOCKS.register("steel_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)));
+    public static final DeferredBlock<Block> TITANIUM_BLOCK = ModRegistries.BLOCKS.register("titanium_block",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY)));
     /** Wood soaked in creosote doesn't burn. */
     public static final DeferredBlock<Block> TREATED_PLANKS = ModRegistries.BLOCKS.register("treated_planks", () -> new Block(treatedWood()));
     public static final DeferredBlock<StairBlock> TREATED_STAIRS = ModRegistries.BLOCKS.register("treated_stairs",
@@ -402,6 +405,7 @@ public final class ModBlocks {
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
     public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
+    public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
     public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));
     public static final DeferredBlock<DieselEngineBlock> DIESEL_ENGINE = ModRegistries.BLOCKS.register("diesel_engine", () -> new DieselEngineBlock(electricMachine()));
     /** One walks about 40 % faster on it. */
