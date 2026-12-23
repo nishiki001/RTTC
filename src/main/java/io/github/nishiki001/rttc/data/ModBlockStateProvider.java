@@ -237,7 +237,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -295,6 +295,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder nozzle = part("loading_station_nozzle", "steel_block");
         box(nozzle, "#metal", 4, 0, 4, 12, 3, 12);
         box(nozzle, "#metal", 5, 3, 5, 11, 5, 11);
+        BlockModelBuilder lens = part("laser_lens", "titanium_shell").texture("lens", modLoc("block/laser_lens"));
+        box(lens, "#metal", 1, 10, 1, 15, 16, 15);
+        box(lens, "#metal", 4, 6, 4, 12, 10, 12);
+        box(lens, "#lens", 5, 3, 5, 11, 6, 11);
+        simpleBlock(ModBlocks.LASER_LENS.get(), lens);
         axisBlock(ModBlocks.FUSION_COIL.get(), modLoc("block/fusion_coil"), modLoc("block/fusion_coil_top"));
         ModelFile upright = models().cubeColumn("cryostat", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
         ModelFile lying = models().cubeColumnHorizontal("cryostat_horizontal", modLoc("block/cryostat"), modLoc("block/cryostat_end"));

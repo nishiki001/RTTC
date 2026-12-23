@@ -33,6 +33,7 @@ public final class RTTCDataGen {
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(ModGrassLoot.Table::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(ModChestLoot::new, LootContextParamSets.CHEST),
+                        new LootTableProvider.SubProviderEntry(ModLaserLoot::new, LootContextParamSets.EMPTY),
                         new LootTableProvider.SubProviderEntry(ModRewards::new, LootContextParamSets.ADVANCEMENT_REWARD)), lookup));
         gen.addProvider(event.includeServer(), new RuinProvider(out));
         gen.addProvider(event.includeServer(), new ModGrassLoot.Modifiers(out, lookup));

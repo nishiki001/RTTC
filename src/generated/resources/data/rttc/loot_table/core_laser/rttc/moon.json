@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:raw_iron",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "rttc:moon_cheese",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:titanium_dust",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:lithium",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:moon_crystal",
+          "weight": 10
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:core_laser/rttc/moon"
+}

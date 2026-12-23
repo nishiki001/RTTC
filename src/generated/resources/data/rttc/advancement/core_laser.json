@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:niobium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:core_laser"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.core_laser.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:core_laser"
+    },
+    "title": {
+      "translate": "advancements.rttc.core_laser.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

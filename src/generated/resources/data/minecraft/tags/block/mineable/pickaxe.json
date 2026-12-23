@@ -211,6 +211,8 @@
     "rttc:mars_stone",
     "rttc:mars_bricks",
     "rttc:greenhouse_control",
+    "rttc:core_laser",
+    "rttc:laser_lens",
     "rttc:fusion_reactor",
     "rttc:loading_station",
     "rttc:titanium_shell",

@@ -205,6 +205,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("niobium", "mars_landing", ModItems.NIOBIUM_INGOT, has(ModTags.NIOBIUM_INGOTS), "Element 41", "Make a niobium ingot"),
                 task("niobium_cell", "niobium", ModBlocks.NIOBIUM_CELL, has(ModBlocks.NIOBIUM_CELL), "Never Run Dry", "Make a niobium cell for a battery bank"),
                 goal("fusion_reactor", "niobium", ModBlocks.FUSION_REACTOR, MultiblockTrigger.finished(ModBlocks.FUSION_REACTOR.get()), "Ring of Power", "Build a whole fusion reactor"),
+                goal("core_laser", "niobium", ModBlocks.CORE_LASER, MultiblockTrigger.finished(ModBlocks.CORE_LASER.get()), "To the Core", "Build a core laser, and keep out of its light"),
                 goal("fusion", "fusion_reactor", ModBlocks.FUSION_COIL, ModTriggers.FUSION.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "A Star Is Born", "Be there when a fusion reactor ignites"),
                 goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 goal("zero_g", "nova_suit", ModItems.ZERO_G_CHESTPLATE, wearing(List.of(ModItems.NOVA_HELMET, ModItems.ZERO_G_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS)), "Gravity Is Optional", "Wear a Zero-G Chestplate with the rest of the Nova Suit"),

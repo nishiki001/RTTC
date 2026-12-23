@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
@@ -29,6 +30,23 @@ public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
             taken |= to != null && give.test(to);
         }
         return taken;
+    }
+
+    /** From one inventory to another. Returns how many stacks it moved, whole or not. */
+    public static int move(IItemHandler from, IItemHandler to, int most) {
+        int moved = 0;
+        for (int slot = 0; slot < from.getSlots() && moved < most; slot++) {
+            ItemStack there = from.extractItem(slot, Integer.MAX_VALUE, true);
+            if (there.isEmpty()) {
+                continue;
+            }
+            int fits = there.getCount() - ItemHandlerHelper.insertItemStacked(to, there, true).getCount();
+            if (fits > 0) {
+                ItemHandlerHelper.insertItemStacked(to, from.extractItem(slot, fits, false), false);
+                moved++;
+            }
+        }
+        return moved;
     }
 
     @Override

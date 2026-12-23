@@ -81,3 +81,7 @@ It just goes out, and its screen says why: no nitrogen, no deuterium, no lithium
 ## Helium
 
 What is left over: 2 mB a second. Pull it out of a fluid hatch with a pump if you want it. If the tank is full, the rest escapes.
+
+## What to Do with 4 MW
+
+A [Core Laser](Core-Laser.md) takes 2 MW and brings up ore forever. A [Matter Fabricator](Electricity.md#matter-fabricator) takes 80 kW, so there is enough for a whole row of them.

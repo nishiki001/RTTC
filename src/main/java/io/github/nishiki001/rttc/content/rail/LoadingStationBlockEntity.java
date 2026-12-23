@@ -36,7 +36,6 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Fills or empties every cart of a train as soon as one of them stands under it. It needs no power, like a hopper. */
@@ -133,7 +132,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {
-                stacks -= move(this.items, items, stacks);
+                stacks -= ItemHatchBlockEntity.move(this.items, items, stacks);
             }
         }
         return fluid < FLUID || stacks < STACKS;
@@ -152,27 +151,10 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {
-                stacks -= move(items, this.items, stacks);
+                stacks -= ItemHatchBlockEntity.move(items, this.items, stacks);
             }
         }
         return fluid < FLUID || stacks < STACKS;
-    }
-
-    /** Returns how many stacks it moved, whole or not. */
-    private static int move(IItemHandler from, IItemHandler to, int most) {
-        int moved = 0;
-        for (int slot = 0; slot < from.getSlots() && moved < most; slot++) {
-            ItemStack there = from.extractItem(slot, Integer.MAX_VALUE, true);
-            if (there.isEmpty()) {
-                continue;
-            }
-            int fits = there.getCount() - ItemHandlerHelper.insertItemStacked(to, there, true).getCount();
-            if (fits > 0) {
-                ItemHandlerHelper.insertItemStacked(to, from.extractItem(slot, fits, false), false);
-                moved++;
-            }
-        }
-        return moved;
     }
 
     /** Into the pipes, tanks and chests around its hatches. */
@@ -183,7 +165,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             if (hatch instanceof FluidHatchBlockEntity fluids && !this.tank.isEmpty()) {
                 taken[0] |= fluids.push(level, this.tank);
             } else if (hatch instanceof ItemHatchBlockEntity items) {
-                taken[0] |= items.push(level, inventory -> move(this.items, inventory, STACKS) > 0);
+                taken[0] |= items.push(level, inventory -> ItemHatchBlockEntity.move(this.items, inventory, STACKS) > 0);
             }
         });
         return taken[0];

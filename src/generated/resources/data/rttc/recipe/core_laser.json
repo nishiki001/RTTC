@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "L": {
+      "item": "rttc:mining_laser"
+    },
+    "S": {
+      "item": "rttc:titanium_shell"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "CLC",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:core_laser"
+  }
+}

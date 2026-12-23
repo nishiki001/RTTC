@@ -1491,6 +1491,30 @@ front("fusion_reactor_front", fusion(False))
 front("fusion_reactor_front_on", fusion(True))
 
 
+def core(lit):
+    """The lens at the top, the beam, and the ground that it goes into."""
+    def pixel(x, y):
+        if not (3 <= x <= 12 and 2 <= y <= 13):
+            return None
+        if y in (2, 3) and abs(x - 7.5) < 4 - (y - 2):
+            return shade(TITANIUM, 0.9 if y == 2 else 0.55)
+        if abs(x - 7.5) < 1 and y >= 4:
+            return ((255, 214, 190) if y % 4 else (255, 120, 90)) if lit else (70, 30, 28)
+        if y >= 8:
+            return ((210, 60, 40) if lit and abs(x - 7.5) < 2 else shade([(58, 44, 34), (96, 74, 54), (128, 102, 76)], ((x * 5 + y * 3) % 7) / 7))
+        return (22, 20, 28)
+    return pixel
+
+
+front("core_laser_front", core(False))
+front("core_laser_front_on", core(True))
+glass = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        glass.putpixel((x, y), (*((255, 200, 180) if (x + y) % 9 == 0 else (214, 46, 34) if (x + y) % 9 < 5 else (168, 26, 24)), 255))
+save(glass, "laser_lens")
+
+
 def loading(x, y):
     """An arrow down into a cart, on bronze."""
     if not (2 <= x <= 13 and 2 <= y <= 13):

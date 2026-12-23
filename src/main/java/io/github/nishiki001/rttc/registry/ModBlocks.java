@@ -29,6 +29,8 @@ import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
+import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
+import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -537,6 +539,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TITANIUM_SHELL = ModRegistries.BLOCKS.register("titanium_shell", () -> new Block(electricMachine()));
     /** Niobium and tin, as in real ones. */
     public static final DeferredBlock<RotatedPillarBlock> FUSION_COIL = ModRegistries.BLOCKS.register("fusion_coil", () -> new RotatedPillarBlock(electricMachine().sound(SoundType.COPPER)));
+    public static final DeferredBlock<LaserLensBlock> LASER_LENS = ModRegistries.BLOCKS.register("laser_lens", () -> new LaserLensBlock(electricMachine().noOcclusion()));
+    public static final DeferredBlock<CoreLaserBlock> CORE_LASER = ModRegistries.BLOCKS.register("core_laser",
+            () -> new CoreLaserBlock(electricMachine().lightLevel(state -> state.getValue(CoreLaserBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<FusionReactorBlock> FUSION_REACTOR = ModRegistries.BLOCKS.register("fusion_reactor",
             () -> new FusionReactorBlock(electricMachine().lightLevel(state -> state.getValue(FusionReactorBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));

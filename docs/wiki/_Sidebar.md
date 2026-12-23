@@ -29,6 +29,7 @@
 - [Biofuel](Biofuel.md)
 - [Nuclear Power](Nuclear.md)
 - [Fusion Reactor](Fusion.md)
+- [Core Laser](Core-Laser.md)
 
 ## Moving things
 

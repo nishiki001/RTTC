@@ -43,3 +43,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** nine new kinds of bees that live only there. Their combs have coal, raw iron, raw copper, quartz, redstone, raw gold, diamonds, raw uranium or ender pearls in them.
 - **How to get it:** two Bee Towers, steel and circuits; 58 Treated Planks, glass, honeycomb blocks and bronze casings for the building.
 - **Not tried by hand:** breeding the whole family tree from wild bees to Void Bees.
+
+### Core Laser
+- **What:** a tower that burns a narrow shaft to bedrock with a red beam and then brings up ore forever, up to 4 finds a second with 2 MW. Each dimension has other ores, the Moon and Mars too. An ore in its slot makes it find more of that.
+- **Why:** something to do with 4 MW of fusion power, and automatic mining after the quarry.
+- **How to get it:** a Mining Laser, titanium, niobium-tin coils and a Moon Crystal.
+- **Not tried by hand:** running it from a real fusion reactor, and in the Nether, the End, on the Moon and on Mars.

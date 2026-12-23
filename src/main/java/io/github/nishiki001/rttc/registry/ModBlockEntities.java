@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
+import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
@@ -246,6 +247,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> LOADING_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("loading_station",
             () -> BlockEntityType.Builder.of(LoadingStationBlockEntity::new, ModBlocks.LOADING_STATION.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",
+            () -> BlockEntityType.Builder.of(CoreLaserBlockEntity::new, ModBlocks.CORE_LASER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> FUSION_REACTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("fusion_reactor",
             () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, ModBlocks.FUSION_REACTOR.get()).build(null));

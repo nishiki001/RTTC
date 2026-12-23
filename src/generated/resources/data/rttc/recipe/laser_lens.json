@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "rttc:hardened_glass"
+    },
+    "T": {
+      "item": "rttc:titanium_plate"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "GXG",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:laser_lens"
+  }
+}

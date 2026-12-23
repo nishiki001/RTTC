@@ -260,6 +260,7 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 - Every block takes 2 kJ. With its full 16 kW it digs **8 blocks a second**, with less power it is slower. It needs 1000 V.
 - It leaves chests and other blocks with something inside alone, and water and lava stay. It gets what a diamond pickaxe gets.
 - It only digs while its chunks are loaded.
+- Much later a [Core Laser](Core-Laser.md) finds ore without a hole like this.
 
 ### Landmark
 

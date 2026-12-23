@@ -1186,6 +1186,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.loading_station.unloading.waiting", "Waiting for a train to unload");
         add("block.rttc.titanium_shell", "Titanium Shell");
         add("block.rttc.fusion_coil", "Niobium-Tin Coil");
+        add("block.rttc.core_laser", "Core Laser");
+        add("block.rttc.laser_lens", "Laser Lens");
+        add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Bank Terminals, ore comes out of Item Hatches.");
+        add("message.rttc.core_laser.obstacle", "%s in the way at height %s");
+        add("message.rttc.core_laser.nothing", "There is nothing below here");
+        add("message.rttc.core_laser.no_terminal", "Needs a Bank Terminal in its lowest layer");
+        add("message.rttc.core_laser.no_power", "Needs power");
+        add("message.rttc.core_laser.finding", "At work, %s finds so far");
+        add("message.rttc.core_laser.boring", "Burning its way down, at height %s");
         add("block.rttc.fusion_reactor", "Fusion Reactor");
         add("jei.rttc.fusion_reactor", "Makes 4 MW out of deuterium and lithium. To start it, press Ignite and send 8 MJ through its Bank Terminals before the plasma cools down again: from a battery bank or a large lightning tower, through superconducting cables. It needs liquid nitrogen all the time. It can't explode.");
         add("jei.rttc.titanium_shell", "The wall of a Fusion Reactor.");
