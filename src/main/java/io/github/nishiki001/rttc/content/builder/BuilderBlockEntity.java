@@ -129,7 +129,7 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
         BlockPos second = secondHalf(pos, block);
         if (second == null) {
             block = Block.updateFromNeighbourShapes(block, level, pos); // fences and stairs join
-        } else if (BlockNetworks.loadedChunk(level, second) == null || !level.getBlockState(second).canBeReplaced()) {
+        } else if (level.isOutsideBuildHeight(second) || BlockNetworks.loadedChunk(level, second) == null || !level.getBlockState(second).canBeReplaced()) {
             return Step.NEXT;
         }
         if (block.isAir() || !block.canSurvive(level, pos) || block.getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(pos.below()))) {
@@ -138,21 +138,24 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
         Item item = block.getBlock().asItem();
         int cost = Plan.cost(block);
         Lack lack = this.missing.get(item);
-        int had = lack == null ? take(level, item, cost, true) : lack.had;
-        if (lack != null || had < cost) {
+        int had = lack == null || lack.had >= cost ? take(level, item, cost, true) : lack.had; // often it is still missing
+        if (had < cost) {
             this.missing.put(item, new Lack((lack == null ? 0 : lack.needed) + (last ? cost : 0), had));
             return Step.NEXT;
         }
-        if (!isFree(level, pos, block)) {
+        if (!isFree(level, pos, block) || second != null && !isFree(level, second, block)) {
             return Step.WAIT;
         }
-        if (!Digging.place(level, pos, block)) {
+        if (second != null ? !Digging.placePair(level, pos, block, second) : !Digging.place(level, pos, block)) {
             return Step.NEXT; // not allowed here
         }
-        if (second != null) {
-            block.getBlock().setPlacedBy(level, pos, block, null, new ItemStack(item));
+        if (second == null) {
+            block.getBlock().setPlacedBy(level, pos, block, null, new ItemStack(item)); // repeaters look whether they get a signal
         }
         take(level, item, cost, false);
+        if (lack != null) {
+            this.missing.put(item, new Lack(lack.needed, lack.had - cost));
+        }
         return Step.ACTED;
     }
 

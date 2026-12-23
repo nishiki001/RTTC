@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.zipline;
 
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.minecraft.world.phys.Vec3;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -144,5 +146,25 @@ public final class ZipLineTests {
             h.assertTrue(seat.isRemoved(), "should have stopped");
             h.assertTrue(h.relativeVec(rider.position()).z < 4.5, "in front of the pane, is at " + h.relativeVec(rider.position()));
         });
+    }
+
+    /** Whoever leaves on the way arrives, but not through a wall that was built since. */
+    @GameTest(template = EMPTY)
+    public static void zipLineEndsWithLogout(GameTestHelper h) {
+        tied(h, h.spawnWithNoFreeWill(EntityType.COW, HIGH));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (boolean wall : new boolean[] {false, true}) {
+            if (wall) {
+                BlockPos.betweenClosed(0, 1, 4, 7, 6, 4).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+            }
+            player.moveTo(h.absoluteVec(Vec3.atBottomCenterOf(HIGH.above())));
+            ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(HIGH), h.absolutePos(LOW));
+            h.getLevel().addFreshEntity(seat);
+            player.startRiding(seat, true);
+            ZipSeat.onLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
+            h.assertTrue(seat.isRemoved() && !player.isPassenger(), "the ride is over");
+            h.assertTrue(player.blockPosition().equals(h.absolutePos(LOW.above())) != wall, "wall " + wall + ", is at " + h.relativePos(player.blockPosition()));
+        }
+        h.succeed();
     }
 }

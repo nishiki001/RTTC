@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.ticks.TickPriority;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * All the redstone gates in one block, a {@link LogicMode} each. Like vanilla's repeater it always changes a little later, so that loops can't run
@@ -137,9 +138,10 @@ public class LogicPlateBlock extends DiodeBlock {
         }
     }
 
+    /** Always, because the Builder puts down clocks, which have to start. */
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        checkTickOnNeighbor(level, pos, state);
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        schedule(level, pos, DELAY);
     }
 
     /** The next mode, or with sneaking the next time. */

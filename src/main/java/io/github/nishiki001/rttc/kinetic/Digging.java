@@ -76,6 +76,23 @@ public final class Digging {
         return true;
     }
 
+    /** The same for one whose other half comes with it, like a door's. Both places have to be allowed. */
+    public static boolean placePair(ServerLevel level, BlockPos pos, BlockState state, BlockPos second) {
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        BlockSnapshot before = BlockSnapshot.create(level.dimension(), level, pos), beforeSecond = BlockSnapshot.create(level.dimension(), level, second);
+        if (!level.mayInteract(player, second) || !place(level, pos, state)) {
+            return false;
+        }
+        state.getBlock().setPlacedBy(level, pos, state, null, new ItemStack(state.getBlock()));
+        if (EventHooks.onBlockPlace(player, beforeSecond, Direction.UP)) {
+            int quiet = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE; // or one half would drop when it misses the other
+            beforeSecond.restore(quiet);
+            before.restore(quiet);
+            return false;
+        }
+        return true;
+    }
+
     /** Puts the block of an item here, as a dispenser would from the opposite side. The stack stays as it is. Returns whether that worked and was allowed. */
     public static boolean place(ServerLevel level, BlockPos pos, Direction facing, ItemStack stack) {
         FakePlayer player = FakePlayerFactory.getMinecraft(level);

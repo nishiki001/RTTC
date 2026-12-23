@@ -1,5 +1,11 @@
 package io.github.nishiki001.rttc.content.builder;
 
+import io.github.nishiki001.rttc.content.radio.RadioBlock;
+import io.github.nishiki001.rttc.content.logic.LogicMode;
+import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.VineBlock;
+import net.minecraft.world.level.block.BedBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -173,5 +179,64 @@ public final class BuilderTests {
             h.assertFalse(builder.isDone(), "can't do anything");
             h.succeed();
         });
+    }
+
+    /** Settings are copied and clocks run. Vines aren't copied. One slab is no double one, but still a slab. A loaded builder begins again. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void builderKeepsSettings(GameTestHelper h) {
+        site(h);
+        h.setBlock(new BlockPos(1, 2, 1), ModBlocks.LOGIC_PLATE.get().defaultBlockState().setValue(LogicPlateBlock.MODE, LogicMode.CLOCK).setValue(LogicPlateBlock.TIME, 0));
+        h.setBlock(new BlockPos(2, 2, 1), ModBlocks.RADIO.get().defaultBlockState().setValue(RadioBlock.SENDS, false));
+        h.setBlock(new BlockPos(2, 2, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.VINE.defaultBlockState().setValue(VineBlock.SOUTH, true));
+        h.setBlock(new BlockPos(1, 2, 3), Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE));
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.STONE_SLAB);
+        ItemStack blueprint = copy(h);
+        Blueprint content = blueprint.get(ModDataComponents.BLUEPRINT);
+        h.assertTrue(content.needs().size() == 4, "no vines, is " + content.needs());
+        h.assertTrue(copy(h).get(ModDataComponents.BLUEPRINT).equals(content), "the same again");
+        BuilderBlockEntity builder = builder(h, blueprint);
+        int slot = 0;
+        for (Item item : List.of(ModItems.LOGIC_PLATE.get(), ModItems.RADIO.get(), Items.STONE, Items.STONE_SLAB)) {
+            chest(h).setItem(slot++, new ItemStack(item));
+        }
+        boolean[] ticked = new boolean[1];
+        h.onEachTick(() -> ticked[0] |= h.getBlockState(new BlockPos(6, 2, 4)).getOptionalValue(LogicPlateBlock.POWERED).orElse(false));
+        h.runAfterDelay(120, () -> {
+            h.assertBlockProperty(new BlockPos(6, 2, 5), RadioBlock.SENDS, false);
+            h.assertBlockProperty(new BlockPos(6, 2, 4), LogicPlateBlock.TIME, 0);
+            h.assertTrue(ticked[0], "the clock should run");
+            h.assertBlockProperty(new BlockPos(4, 2, 6), SlabBlock.TYPE, SlabType.BOTTOM);
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 2, 4));
+            h.assertFalse(builder.isDone(), "two slabs are missing");
+            builder.loadWithComponents(builder.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            chest(h).setItem(0, new ItemStack(Items.STONE_SLAB, 2));
+        });
+        h.runAfterDelay(121, () -> h.succeedWhen(() -> {
+            h.assertTrue(builder.isDone(), "should finish");
+            h.assertBlockProperty(new BlockPos(4, 2, 4), SlabBlock.TYPE, SlabType.DOUBLE);
+        }));
+    }
+
+    /** Somebody stands where the head of the bed goes. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void builderWaitsForRoom(GameTestHelper h) {
+        site(h);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.EAST));
+        ItemStack blueprint = copy(h);
+        BlockPos foot = new BlockPos(5, 2, 5), head = foot.south();
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, head);
+        BuilderBlockEntity builder = builder(h, blueprint);
+        chest(h).setItem(0, new ItemStack(Items.RED_BED));
+        h.runAfterDelay(60, () -> {
+            h.assertBlockPresent(Blocks.AIR, foot);
+            h.assertFalse(builder.isDone(), "should wait");
+            pig.discard();
+        });
+        h.runAfterDelay(61, () -> h.succeedWhen(() -> {
+            h.assertBlockProperty(foot, BedBlock.FACING, Direction.SOUTH);
+            h.assertBlockPresent(Blocks.RED_BED, head);
+            h.assertTrue(builder.isDone() && chest(h).isEmpty(), "should finish");
+        }));
     }
 }

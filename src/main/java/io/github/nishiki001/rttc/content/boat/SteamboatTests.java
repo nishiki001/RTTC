@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.boat;
 
+import net.minecraft.nbt.CompoundTag;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -56,6 +57,23 @@ public final class SteamboatTests {
             h.assertItemEntityPresent(ModItems.STEAMBOAT.get(), new BlockPos(4, 2, 4), 3);
             h.assertItemEntityPresent(Items.COAL, new BlockPos(4, 2, 4), 3);
             h.assertItemEntityPresent(Items.OAK_PLANKS, new BlockPos(4, 2, 4), 3);
+            h.succeed();
+        });
+    }
+
+    /** A wooden boat would break. The coal that burns is still burning after loading. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void steamboatSurvivesFall(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        Steamboat boat = Steamboat.at(h.getLevel(), h.absoluteVec(new Vec3(4, 6, 4)), 0);
+        h.getLevel().addFreshEntity(boat);
+        boat.fallDistance = 10;
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(boat.onGround() && boat.isAlive(), "should be on the ground");
+            CompoundTag tag = boat.saveWithoutId(new CompoundTag());
+            tag.putInt("burning", 77);
+            boat.load(tag);
+            h.assertTrue(boat.saveWithoutId(new CompoundTag()).getInt("burning") == 77, "should remember the fire");
             h.succeed();
         });
     }

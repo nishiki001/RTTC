@@ -59,7 +59,7 @@ public class BlueprintItem extends Item {
         Blueprint blueprint = plan.write(level.getServer());
         written.set(ModDataComponents.BLUEPRINT, blueprint);
         stack.shrink(1);
-        if (!player.getInventory().add(written)) {
+        if (player.getInventory().getFreeSlot() < 0 || !player.getInventory().add(written)) { // in creative mode, add() throws away what has no room
             player.drop(written, false);
         }
         level.playSound(null, corner, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.BLOCKS, 1, 1);

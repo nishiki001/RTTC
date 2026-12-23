@@ -75,7 +75,7 @@ them from every side.
 - Every block costs what it costs you, and 0.5 kJ. With its full 4 kW the Builder does **8 blocks a second**. 100 V.
 - If something is missing, it builds the rest first, and then waits. Right-click it to see what it needs.
 - What is already there **stays**. Clear the ground with a [Filler](#filler) first.
-- What is inside of chests and machines isn't copied. Neither are water, plants in pots and paintings. Crops begin as seeds.
+- What is inside of chests and machines isn't copied. Neither are water, vines, plants in pots and paintings. Crops begin as seeds.
 - A redstone signal stops it. **Sneak and right-click** it with an empty hand to take the Blueprint out.
 
 ### Recycler and Scrap Boxes

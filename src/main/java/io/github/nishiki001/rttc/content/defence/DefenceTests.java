@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.defence;
 
+import net.minecraft.nbt.CompoundTag;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -94,5 +95,30 @@ public final class DefenceTests {
             h.setBlock(at, Blocks.AIR);
             h.assertItemEntityPresent(Items.ARROW, at, 1);
         }));
+    }
+
+    /** Right in front of it an arrow would begin inside of the monster. Endermen aren't worth an arrow. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void sentryGunHitsNeighbour(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.SENTRY_GUN.get());
+        SentryGunBlockEntity gun = h.getBlockEntity(at);
+        h.onEachTick(() -> gun.energy.set(gun.energy.capacity));
+        gun.arrows.insertItem(0, new ItemStack(Items.ARROW, 10), false);
+        CompoundTag saved = gun.saveWithoutMetadata(h.getLevel().registryAccess());
+        gun.arrows.setStackInSlot(0, ItemStack.EMPTY);
+        gun.loadWithComponents(saved, h.getLevel().registryAccess());
+        h.assertTrue(gun.arrows.getStackInSlot(0).getCount() == 10, "should keep its arrows");
+        var enderman = h.spawnWithNoFreeWill(EntityType.ENDERMAN, new BlockPos(3, 2, 6));
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(gun.arrows.getStackInSlot(0).getCount() == 10, "not at endermen");
+            enderman.discard();
+            var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 2, 3));
+            h.succeedWhen(() -> {
+                h.assertTrue(!husk.isAlive(), "should kill it");
+                h.assertTrue(gun.arrows.getStackInSlot(0).getCount() >= 4, "every arrow should hit");
+            });
+        });
     }
 }

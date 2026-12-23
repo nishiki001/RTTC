@@ -15,9 +15,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +36,9 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
     private static final int LOOK = 20, RELOAD = 10, TURN = 4;
     /** Blocks an arrow flies in a tick, and how much faster it falls after each. */
     private static final float SPEED = 3, GRAVITY = 0.05F;
+    /** Around something, where arrows hit it already, and what an arrow this fast does. */
+    private static final double TOUCHING = 0.3;
+    private static final float DAMAGE = 6;
     /** From the middle of the block to the end of the barrel. */
     private static final double BARREL = 0.75;
     /** How high the gun is on its foot. */
@@ -74,9 +80,12 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
         }
         Vec3 middle = Vec3.atBottomCenterOf(this.worldPosition).add(0, HEIGHT, 0);
         for (LivingEntity monster : Targets.near(level, middle, RANGE)) {
+            if (monster instanceof EnderMan || monster.getType().is(EntityTypeTags.DEFLECTS_PROJECTILES)) {
+                continue; // arrows never hit them
+            }
             Vec3 way = ahead(monster, middle).subtract(middle), muzzle = middle.add(way.normalize().scale(BARREL)), at = monster.getBoundingBox().getCenter();
             if (Targets.sees(level, muzzle, at) && Targets.isSafe(level, muzzle, at)) {
-                shoot(level, muzzle, way);
+                shoot(level, muzzle, way, monster);
                 this.wait = RELOAD;
                 return;
             }
@@ -90,11 +99,15 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
         return at.add(moved.x * ticks, GRAVITY * ticks * ticks / 2, moved.z * ticks);
     }
 
-    private void shoot(ServerLevel level, Vec3 muzzle, Vec3 way) {
+    private void shoot(ServerLevel level, Vec3 muzzle, Vec3 way, LivingEntity monster) {
         ItemStack arrow = this.arrows.extractItem(0, 1, false);
         Projectile projectile = ((ArrowItem) arrow.getItem()).asProjectile(level, muzzle, arrow, Direction.UP); // as a dispenser does it
         projectile.shoot(way.x, way.y, way.z, SPEED, 0.5F);
-        level.addFreshEntity(projectile);
+        if (monster.getBoundingBox().inflate(TOUCHING).contains(muzzle)) { // an arrow doesn't hit what it is in already
+            monster.hurt(level.damageSources().source(DamageTypes.ARROW, projectile), DAMAGE);
+        } else {
+            level.addFreshEntity(projectile);
+        }
         this.energy.use(SHOT);
         setChanged();
         level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.CROSSBOW_SHOOT, SoundSource.BLOCKS, 0.8F, 1.2F + level.random.nextFloat() * 0.2F);

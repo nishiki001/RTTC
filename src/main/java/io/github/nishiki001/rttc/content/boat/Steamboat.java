@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.boat;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -115,6 +117,15 @@ public class Steamboat extends ChestBoat {
 
     public float wheels(float partialTick) {
         return Mth.lerp(partialTick, this.oldWheels, this.wheels);
+    }
+
+    /** Vanilla's boats break to planks when they fall. This one is made of iron. */
+    @Override
+    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+        if (onGround) {
+            resetFallDistance();
+        }
+        super.checkFallDamage(y, onGround, state, pos);
     }
 
     /** Nobody rows while the engine runs. */

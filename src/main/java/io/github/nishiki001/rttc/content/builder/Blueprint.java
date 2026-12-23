@@ -22,13 +22,17 @@ public record Blueprint(String id, int width, int height, int depth, List<Need> 
         static final StreamCodec<RegistryFriendlyByteBuf, Need> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.registry(Registries.ITEM), Need::item, ByteBufCodecs.VAR_INT, Need::count, Need::new);
     }
 
-    /** Only letters that are safe in the name of a file. */
     public static final Codec<Blueprint> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Codec.STRING.validate(id -> id.matches("[0-9a-f-]{1,40}") ? DataResult.success(id) : DataResult.error(() -> "Not a blueprint: " + id))
+            Codec.STRING.validate(id -> isId(id) ? DataResult.success(id) : DataResult.error(() -> "Not a blueprint: " + id))
                     .fieldOf("id").forGetter(Blueprint::id),
             Codec.INT.fieldOf("width").forGetter(Blueprint::width), Codec.INT.fieldOf("height").forGetter(Blueprint::height), Codec.INT.fieldOf("depth").forGetter(Blueprint::depth),
             Need.CODEC.listOf().fieldOf("needs").forGetter(Blueprint::needs), Codec.INT.fieldOf("more").forGetter(Blueprint::more)).apply(i, Blueprint::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, Blueprint> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Blueprint::id, ByteBufCodecs.VAR_INT, Blueprint::width,
             ByteBufCodecs.VAR_INT, Blueprint::height, ByteBufCodecs.VAR_INT, Blueprint::depth, Need.STREAM_CODEC.apply(ByteBufCodecs.list()), Blueprint::needs, ByteBufCodecs.VAR_INT, Blueprint::more,
             Blueprint::new);
+
+    /** Only letters that are safe in the name of a file. */
+    static boolean isId(String id) {
+        return id.matches("[0-9a-f-]{1,40}");
+    }
 }

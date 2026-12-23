@@ -12,6 +12,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -85,13 +87,15 @@ public class ZipSeat extends Entity {
         }
     }
 
-    /** Before the player is saved: when they come back there is no seat any more, so they arrive now. */
+    /** Before the player is saved: when they come back there is no seat any more, so they arrive now, unless something is in the way. */
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity().getVehicle() instanceof ZipSeat seat) {
-            event.getEntity().stopRiding();
-            event.getEntity().moveTo(Vec3.atBottomCenterOf(seat.to.above()));
-            event.getEntity().resetFallDistance();
-            seat.discard();
+            Player rider = event.getEntity();
+            seat.letGo(rider);
+            Vec3 end = Vec3.atBottomCenterOf(seat.to.above());
+            if (ZipLine.between(seat.from, seat.to).isFree(rider.level()) && rider.level().noCollision(rider, rider.getDimensions(Pose.STANDING).makeBoundingBox(end))) {
+                rider.moveTo(end);
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.builder;
 
 import io.github.nishiki001.rttc.network.BlockNetworks;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -24,7 +25,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
  */
 final class Plan extends SavedData {
     private static final Set<String> KEPT = Set.of("facing", "axis", "half", "type", "hinge", "open", "face", "shape", "rotation", "delay", "mode", "inverted", "hanging", "part", "attachment",
-            "orientation", "turned", "top");
+            "orientation", "turned", "top", "time", "color", "aim", "note", "sound", "sends");
     private static final BlockState NOTHING = Blocks.AIR.defaultBlockState();
 
     final int width, height, depth;
@@ -110,6 +113,9 @@ final class Plan extends SavedData {
                 || state.getOptionalValue(BlockStateProperties.BED_PART).orElse(null) == BedPart.HEAD) {
             return NOTHING;
         }
+        if (state.getBlock() instanceof MultifaceBlock || state.getBlock() instanceof VineBlock) {
+            return NOTHING; // one item for each side of it
+        }
         // the item of a full cauldron is an empty one
         BlockState plain = (item instanceof StandingAndWallBlockItem ? state.getBlock() : item.getBlock()).defaultBlockState();
         for (Property<?> property : state.getProperties()) {
@@ -138,7 +144,7 @@ final class Plan extends SavedData {
         return this.palette.get(this.blocks[number]);
     }
 
-    /** Saves it under a new id. */
+    /** Saves it. The same building always gets the same id, so copying it again takes no more room. */
     Blueprint write(MinecraftServer server) {
         Map<Item, Integer> needs = new HashMap<>();
         for (int block : this.blocks) {
@@ -149,7 +155,7 @@ final class Plan extends SavedData {
         }
         List<Blueprint.Need> list = needs.entrySet().stream().map(e -> new Blueprint.Need(e.getKey(), e.getValue()))
                 .sorted(Comparator.comparingInt(Blueprint.Need::count).reversed().thenComparing(need -> BuiltInRegistries.ITEM.getKey(need.item()))).toList();
-        String id = UUID.randomUUID().toString();
+        String id = UUID.nameUUIDFromBytes((this.width + " " + this.height + " " + this.depth + this.palette + Arrays.toString(this.blocks)).getBytes(StandardCharsets.UTF_8)).toString();
         setDirty();
         server.overworld().getDataStorage().set(file(id), this);
         return new Blueprint(id, this.width, this.height, this.depth, List.copyOf(list.subList(0, Math.min(Blueprint.LISTED, list.size()))), Math.max(0, list.size() - Blueprint.LISTED));
@@ -158,6 +164,9 @@ final class Plan extends SavedData {
     /** Null if this world doesn't have it. */
     @Nullable
     static Plan read(MinecraftServer server, Blueprint blueprint) {
+        if (!Blueprint.isId(blueprint.id())) {
+            return null; // from a client in creative mode
+        }
         Plan plan = server.overworld().getDataStorage().get(new Factory<>(() -> {
             throw new IllegalStateException("A plan is never made here");
         }, Plan::load), file(blueprint.id()));
