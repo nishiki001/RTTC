@@ -12,7 +12,7 @@ What [asphalt](Oil.md#what-else) is really for.
 
 - **Right-click the ground** with it, then right-click the car to get in. It seats **two**; the first one drives, with the usual keys. Sneak to get out.
 - It burns **diesel**: right-click it with a [Diesel Bucket](Oil.md), or use a fuel pump. 4 buckets fit in, and one lasts for more than 3 minutes of driving. **Sneak and right-click** to see how much is left.
-- **18 blocks a second on asphalt**, but only 7 anywhere else. So build a road.
+- **18 blocks a second on asphalt**, but only 7 anywhere else. So build a road. On [the Moon](Moon.md) the dust is as good as a road.
 - It climbs single blocks by itself. In water the engine stops.
 - **Right-click with any dye** to paint it.
 - Hit it a few times to pick it up. It keeps its colour and its diesel.

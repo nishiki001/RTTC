@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "CMC",
+    "SWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_field"
+  }
+}

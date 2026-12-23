@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.moon.AreaMachineBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -148,9 +149,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.MOON_DUST.get());
         simpleBlock(ModBlocks.MOON_CHEESE_ORE.get());
         simpleBlock(ModBlocks.MOON_CRYSTAL_ORE.get());
-        ModelFile support = models().cubeBottomTop("life_support", modLoc("block/life_support"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
-        ModelFile supporting = models().cubeBottomTop("life_support_on", modLoc("block/life_support_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
-        getVariantBuilder(ModBlocks.LIFE_SUPPORT.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? supporting : support).build());
+        simpleBlock(ModBlocks.MOON_LAMP.get());
+        areaMachine(ModBlocks.LIFE_SUPPORT);
+        areaMachine(ModBlocks.MOON_FIELD);
         simpleBlock(ModBlocks.MOON_BRICKS.get());
         simpleBlock(ModBlocks.COLLECTOR.get(), models().cubeBottomTop("collector", modLoc("block/collector_side"), modLoc("block/machine_casing"), modLoc("block/collector_top")));
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
@@ -945,6 +946,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
         }
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
+    }
+
+    private void areaMachine(DeferredBlock<AreaMachineBlock> machine) {
+        String name = machine.getId().getPath();
+        ModelFile off = models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
+        ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/" + name + "_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
+        getVariantBuilder(machine.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(AreaMachineBlock.LIT) ? on : off).build());
     }
 
     private void returnCapsule() {

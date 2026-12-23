@@ -83,6 +83,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.RECALL_DEVICE.get());
                         out.accept(ModItems.MOON_CRYSTAL.get());
                         out.accept(ModItems.LIFE_SUPPORT.get());
+                        out.accept(ModItems.MOON_FIELD.get());
+                        out.accept(ModItems.MOON_LAMP.get());
                         out.accept(ModItems.ROAD_LINE.get());
                         out.accept(ModItems.ROAD_ARROW.get());
                         out.accept(ModItems.ROAD_CROSSING.get());
@@ -137,6 +139,7 @@ public final class ModCreativeTabs {
                         ModItems.ELECTRIC.forEach(out::accept);
                         out.accept(ModItems.SCRAP.get());
                         out.accept(ModItems.SCRAP_BOX.get());
+                        out.accept(ModItems.WRENCH.get());
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);
                         List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS).forEach(i -> out.accept(EnergyItem.full(i.toStack())));

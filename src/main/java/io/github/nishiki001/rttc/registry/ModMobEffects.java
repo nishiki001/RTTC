@@ -1,0 +1,20 @@
+package io.github.nishiki001.rttc.registry;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.moon.Moon;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+public final class ModMobEffects {
+    public static final DeferredHolder<MobEffect, MobEffect> MOON_GRAVITY = ModRegistries.MOB_EFFECTS.register("moon_gravity", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xDEDACA) {}
+            .addAttributeModifier(Attributes.GRAVITY, RTTC.id("moon_field"), Moon.LESS, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, RTTC.id("moon_field"), Moon.FALL, AttributeModifier.Operation.ADD_VALUE));
+
+    private ModMobEffects() {}
+
+    /** Loads this class so its entries are added before the registers are attached to the bus. */
+    static void init() {}
+}

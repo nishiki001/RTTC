@@ -1,5 +1,13 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.core.registries.BuiltInRegistries;
+import io.github.nishiki001.rttc.registry.ModTags;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
@@ -449,6 +457,51 @@ public final class GearTests {
         player.setShiftKeyDown(true);
         h.useBlock(pipe, player);
         h.assertBlockProperty(pipe, CalliopeBlock.NOTE, 1);
+        h.succeed();
+    }
+
+    /** Every block a wrench turns stays what it is, keeps its block entity and comes round again. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void wrenchTurnsEverything(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), pos = h.absolutePos(at);
+        int blocks = 0;
+        for (var holder : BuiltInRegistries.BLOCK.getTagOrEmpty(ModTags.WRENCH_TURNS)) {
+            h.setBlock(at.below(), Blocks.STONE);
+            h.setBlock(at, holder.value());
+            BlockState first = h.getBlockState(at);
+            if (!first.is(holder.value())) {
+                continue; // it needs something next to it
+            }
+            BlockEntity before = h.getLevel().getBlockEntity(pos);
+            int turns = 0;
+            do {
+                BlockState state = h.getBlockState(at);
+                h.assertTrue(WrenchItem.turn(h.getLevel(), pos, state) && h.getBlockState(at) != state, state + " should turn");
+                h.assertTrue(h.getLevel().getBlockEntity(pos) == before, state + " should keep what is inside");
+            } while (++turns < 6 && h.getBlockState(at) != first);
+            h.assertTrue(h.getBlockState(at) == first, first + " should come round, is " + h.getBlockState(at));
+            h.setBlock(at, Blocks.AIR);
+            blocks++;
+        }
+        h.assertTrue(blocks > 40, "only " + blocks);
+        h.killAllEntities();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void wrenchKnowsItsBlocks(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack wrench = ModItems.WRENCH.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(h.absolutePos(at)), Direction.UP, h.absolutePos(at), false);
+        h.setBlock(at, Blocks.CHEST);
+        h.assertTrue(wrench.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, hit)) == InteractionResult.PASS, "leaves chests alone");
+        h.setBlock(at, Blocks.DISPENSER.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+        wrench.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        h.assertTrue(h.getBlockState(at).getValue(BlockStateProperties.FACING) != Direction.NORTH, "turns a dispenser");
+        h.assertTrue(wrench.isCorrectToolForDrops(ModBlocks.MISSION_CONTROL.get().defaultBlockState()) && !wrench.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState())
+                && !ModBlocks.RETURN_CAPSULE.get().defaultBlockState().is(ModTags.WRENCH_TAKES_DOWN), "takes machines down, no ore and no capsule");
         h.succeed();
     }
 }

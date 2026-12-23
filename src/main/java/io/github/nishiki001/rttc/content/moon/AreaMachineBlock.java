@@ -3,8 +3,10 @@ package io.github.nishiki001.rttc.content.moon;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,18 +20,22 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Air for everybody around it, on the moon and under water. */
-public class LifeSupportBlock extends ElectricBlock {
+/** Does something for everybody around it. */
+public class AreaMachineBlock extends ElectricBlock {
+    private final BiFunction<BlockPos, BlockState, ? extends AreaMachineBlockEntity> blockEntity;
+    private final Supplier<? extends ParticleOptions> particle;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public LifeSupportBlock(Properties properties) {
+    public AreaMachineBlock(BiFunction<BlockPos, BlockState, ? extends AreaMachineBlockEntity> blockEntity, Supplier<? extends ParticleOptions> particle, Properties properties) {
         super(properties);
+        this.blockEntity = blockEntity;
+        this.particle = particle;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(LifeSupportBlock::new);
+        return simpleCodec(p -> new AreaMachineBlock(this.blockEntity, this.particle, p));
     }
 
     @Override
@@ -39,7 +45,7 @@ public class LifeSupportBlock extends ElectricBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new LifeSupportBlockEntity(pos, state);
+        return this.blockEntity.apply(pos, state);
     }
 
     @Override
@@ -50,7 +56,7 @@ public class LifeSupportBlock extends ElectricBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(LIT)) {
-            level.addParticle(ParticleTypes.CLOUD, pos.getX() + random.nextDouble(), pos.getY() + 1.1, pos.getZ() + random.nextDouble(), 0, 0.03, 0);
+            level.addParticle(this.particle.get(), pos.getX() + random.nextDouble(), pos.getY() + 1.1, pos.getZ() + random.nextDouble(), 0, 0.03, 0);
         }
     }
 }

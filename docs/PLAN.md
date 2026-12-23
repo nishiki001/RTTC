@@ -187,6 +187,8 @@ M21, the Moon itself (talked over with Gemini, which said yes to the smallest wh
 102. [x] **The Moon**: a dimension of cratered dust with two ores; black sky, light bodies, nothing to breathe.
 103. [x] **Flying along**: one seat during the countdown, a return capsule up there.
 104. [x] **Life support and recall device**.
+105. [x] **Wrench**: turns machines, takes them down when sneaking.
+106. [x] **Moon field and moon lamp**: what else crystals are good for. The road car is fast on moon dust, too.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

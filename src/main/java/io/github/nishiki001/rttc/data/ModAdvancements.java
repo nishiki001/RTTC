@@ -162,6 +162,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Moon.LEVEL)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
+                task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),
                 task("moon_boots", "moon", ModItems.MOON_BOOTS, has(ModItems.MOON_BOOTS), "One Giant Leap", "Make moon boots, and jump"),
                 task("road_car", "asphalt", ModItems.ROAD_CAR, has(ModItems.ROAD_CAR), "Are We There Yet?", "Build a road car"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),

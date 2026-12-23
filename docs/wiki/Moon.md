@@ -83,6 +83,20 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels keep it going.
 
+### Moon Field
+
+| | | |
+|---|---|---|
+| Steel Plate | Moon Crystal | Steel Plate |
+| Circuit | Machine Casing | Circuit |
+| Steel Plate | Copper Winding | Steel Plate |
+
+Within 8 blocks of it, **everything alive is as light as on the Moon**, also your cows. 500 W at 100 V while somebody is near. A redstone signal switches it off. On the Moon it does nothing.
+
+### Moon Lamp
+
+A Moon Crystal with Glass on its four sides makes 4. As bright as glowstone, without any power.
+
 ### Recall Device
 
 | | | |

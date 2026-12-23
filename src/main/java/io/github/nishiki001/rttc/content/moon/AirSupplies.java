@@ -9,8 +9,6 @@ import net.minecraft.world.phys.Vec3;
 
 /** Where one can breathe in a level although there is no air. Whatever makes air says so once a second; what is silent is forgotten. */
 public final class AirSupplies {
-    /** In blocks. */
-    public static final int RADIUS = 8;
     private static final int LASTS = 50;
 
     /** Until when, in game time. */
@@ -27,7 +25,7 @@ public final class AirSupplies {
 
     boolean reach(Vec3 eyes, long now) {
         for (Map.Entry<BlockPos, Long> supply : this.supplies.entrySet()) {
-            if (supply.getValue() >= now && supply.getKey().distToCenterSqr(eyes) <= RADIUS * RADIUS) {
+            if (supply.getValue() >= now && supply.getKey().distToCenterSqr(eyes) <= AreaMachineBlockEntity.RADIUS * AreaMachineBlockEntity.RADIUS) {
                 return true;
             }
         }

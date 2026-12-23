@@ -217,3 +217,45 @@ for x in range(32):
             globe.putpixel((x, y), (*earth(x, y), 255))
 (OUT / "environment").mkdir(exist_ok=True)
 globe.save(OUT / "environment/earth.png", optimize=True)
+
+
+def field(on):
+    """A ball that floats above a plate."""
+    def pixel(x, y):
+        rim = min(x, y, 15 - x, 15 - y)
+        if rim < 3:
+            return shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 or rim == 2 else 0.5)
+        if (x - 7.5) ** 2 + (y - (6 if on else 9.5)) ** 2 < 7:
+            return shade(MOON, 0.9 if x + y < 13 else 0.5)
+        if y > 11:
+            return shade(CRYSTAL, 0.8 if on else 0.2)
+        return ((60, 150, 196) if y % 3 == 0 else (26, 84, 122)) if on else (28, 34, 44)
+    return pixel
+
+
+save("block/moon_field", field(False))
+save("block/moon_field_on", field(True))
+save("block/moon_lamp", lambda x, y: shade(CRYSTAL, 0.25 if min(x, y) == 0 or max(x, y) == 15 else 1 - 0.09 * max(abs(x - 7.5), abs(y - 7.5)) + noise.uniform(-0.06, 0.06)))
+rows("item/wrench", {c: shade(STEEL, v) for c, v in zip("dsw", (0, 0.5, 0.95))}, """
+..........dd....
+.........dwd....
+........dwsd..d.
+........dwsd.dwd
+........dwssdwsd
+........ddwwwssd
+.......dwsdsssd.
+......dwsddddd..
+.....dwsd.......
+....dwsd........
+...dwsd.........
+..dwsd..........
+.dwsd...........
+.dssd...........
+..dd............""")
+effect = Image.new("RGBA", (18, 18))
+for x in range(18):
+    for y in range(18):
+        if (x - 8.5) ** 2 + (y - 8.5) ** 2 < 56 and (x - 12) ** 2 + (y - 6.5) ** 2 > 38:
+            effect.putpixel((x, y), (*shade(MOON, 0.95 if x < 5 else 0.65), 255))
+(OUT / "mob_effect").mkdir(exist_ok=True)
+effect.save(OUT / "mob_effect/moon_gravity.png", optimize=True)

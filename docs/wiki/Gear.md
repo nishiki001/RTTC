@@ -6,6 +6,18 @@ Things to carry and wear. The [recipes](Recipes.md#gear) are easy; the Rock Dril
 
 Right-click it to open: room for **18 stacks**, which stay in it wherever it goes. It doesn't fit into another backpack or a shulker box. Craft it with dye to colour it.
 
+## Wrench
+
+| | | |
+|---|---|---|
+| Iron Plate | | Iron Plate |
+| | Iron Plate | |
+| | Iron Plate | |
+
+**Right-click a machine, shaft or conveyor belt to turn it**; what is inside stays inside. It turns furnaces, dispensers, droppers, observers, repeaters and comparators, too. **Sneak and right-click** to take a machine, pipe, cable or shaft down at once.
+
+It doesn't turn the fronts of big machines that are built out of blocks, doors, chests, or what hangs on a wall. Take them down and place them again.
+
 ## Diving Helmet
 
 Holds air for **5 minutes** under water. It fills up in 10 seconds once your head is above water. The bar on it shows how much is left. As armour it is as good as an iron helmet.

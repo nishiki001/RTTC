@@ -366,6 +366,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.moon_field", "Moon Field");
+        add("block.rttc.moon_lamp", "Moon Lamp");
+        add("item.rttc.wrench", "Wrench");
+        add("tooltip.rttc.wrench", "Turns machines. Sneak: takes them down");
+        add("effect.rttc.moon_gravity", "Moon Gravity");
+        add("message.rttc.moon_field.running", "Light as on the moon for %s blocks around while somebody is near. Power for %s seconds");
         add("block.rttc.life_support", "Life Support");
         add("block.rttc.return_capsule", "Return Capsule");
         add("block.rttc.moon_dust", "Moon Dust");
@@ -374,7 +380,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.moon_crystal", "Moon Crystal");
         add("item.rttc.recall_device", "Recall Device");
         add("entity.rttc.rocket_seat", "Rocket");
-        add("message.rttc.life_support.no_power", "No power");
+        add("message.rttc.area_machine.no_power", "No power");
         add("message.rttc.life_support.running", "Air for %s blocks around while somebody is near. Power for %s seconds");
         add("message.rttc.recall_device.linked", "It will bring you here");
         add("message.rttc.recall_device.not_linked", "Right-click a teleporter with it first");

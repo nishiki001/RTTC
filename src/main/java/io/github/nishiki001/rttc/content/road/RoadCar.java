@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.road;
 
+import net.minecraft.world.level.block.state.BlockState;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -140,7 +142,8 @@ public class RoadCar extends VehicleEntity {
     }
 
     private boolean isOnRoad() {
-        return level().getBlockState(getBlockPosBelowThatAffectsMyMovement()).getBlock().getSpeedFactor() > 1;
+        BlockState below = level().getBlockState(getBlockPosBelowThatAffectsMyMovement());
+        return below.getBlock().getSpeedFactor() > 1 || below.is(ModBlocks.MOON_DUST); // a moon buggy
     }
 
     private Vec3 heading() {

@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
+import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
+import io.github.nishiki001.rttc.content.moon.AreaMachineBlock;
 import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlock;
-import io.github.nishiki001.rttc.content.moon.LifeSupportBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.road.FuelPumpBlock;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlock;
@@ -259,7 +261,9 @@ public final class ModBlocks {
     public static final DeferredBlock<RoadMarkingBlock> ROAD_CROSSING = ModRegistries.BLOCKS.register("road_crossing", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_ARROW = ModRegistries.BLOCKS.register("road_arrow", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<LifeSupportBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new LifeSupportBlock(electricMachine()));
+    public static final DeferredBlock<AreaMachineBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AreaMachineBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
+    public static final DeferredBlock<AreaMachineBlock> MOON_FIELD = ModRegistries.BLOCKS.register("moon_field", () -> new AreaMachineBlock(MoonFieldBlockEntity::new, () -> ParticleTypes.END_ROD, electricMachine()));
+    public static final DeferredBlock<Block> MOON_LAMP = ModRegistries.BLOCKS.registerSimpleBlock("moon_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> 15));
     public static final DeferredBlock<ReturnCapsuleBlock> RETURN_CAPSULE = ModRegistries.BLOCKS.register("return_capsule", () -> new ReturnCapsuleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(-1, 3_600_000).noLootTable().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 10).sound(SoundType.METAL)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));

@@ -33,7 +33,7 @@ public final class Moon {
     public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, RTTC.id("moon"));
     private static final ResourceLocation LIGHT = RTTC.id("moon_gravity");
     /** Off the weight, and blocks one may fall further. */
-    private static final double LESS = -0.6, FALL = 8;
+    public static final double LESS = -0.6, FALL = 8;
     /** How far from the capsule or Mission Control somebody may get out. */
     private static final int NEAR = 3;
 

@@ -56,6 +56,8 @@ stage is water and wind.
 13. **[1000 volts](Electricity.md#1000-volts).** An alternator turns the beam engine into 48 kW, transformers bring that to every corner of the base, a Tesla Coil guards it, and a [Quarry](Electricity.md#quarry) digs for you.
 14. **[Nuclear power](Nuclear.md).** Uranium from deep down, a hall of Reactor Casing, and a core that you lay out yourself. A good one drives two Steam Turbines with 96 kW each. A bad one leaves a crater. With that much power, a [Matter Fabricator](Electricity.md#matter-fabricator) makes diamonds out of nothing.
 
+15. **[To the Moon](Moon.md).** The end of the road, and it needs something from everywhere: steel, circuits, uranium, diesel, 1000 volts, canned food and coffee. Send the rocket for moon rock, or climb in yourself. Moon crystals make a recall device, which brings you home from anywhere.
+
 **[Oil](Oil.md)** is for whenever you find it. A pump works from the steam age on. As soon as you have electricity, a refinery makes diesel of it, for a generator that starts at once, a faster locomotive and asphalt roads. [Dynamite](Explosives.md) opens hills from your first gunpowder on.
 
 [Water Power](Water-Power.md) and [Wind Power](Wind-Power.md) show how to build it all. [Steam](Steam.md) has the numbers for the last steps.

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -191,6 +192,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MOON_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_DUST);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> MOON_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_LAMP);
+    public static final DeferredItem<BlockItem> MOON_FIELD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_FIELD);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
@@ -240,6 +243,7 @@ public final class ModItems {
     public static final DeferredItem<DynamiteItem> STICKY_DYNAMITE = ModRegistries.ITEMS.registerItem("sticky_dynamite", p -> new DynamiteItem(p, true));
     public static final List<DeferredItem<DynamiteItem>> DYNAMITES = List.of(DYNAMITE, STICKY_DYNAMITE);
     public static final List<DeferredItem<BlockItem>> CHARGES = Stream.of(ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<WrenchItem> WRENCH = ModRegistries.ITEMS.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     public static final DeferredItem<Item> RAW_URANIUM = ModRegistries.ITEMS.registerSimpleItem("raw_uranium");
     public static final DeferredItem<Item> CRUSHED_URANIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_uranium");

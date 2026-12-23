@@ -1,5 +1,18 @@
 package io.github.nishiki001.rttc.data;
 
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Block;
+import io.github.nishiki001.rttc.registry.ModRegistries;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.FireboxBlock;
+import io.github.nishiki001.rttc.machine.HangingBlock;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
+import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
+import io.github.nishiki001.rttc.content.factory.ShutterBlock;
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -22,6 +35,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        wrench();
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
@@ -32,7 +46,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.WORKBENCH.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
-                ModBlocks.TRIP_HAMMER.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.LIFE_SUPPORT.get(), ModBlocks.FUEL_PUMP.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MOON_PANEL.get(), ModBlocks.MOON_BRICKS.get(), ModBlocks.MOON_STONE.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.EXPERIENCE_DRAIN.get(), ModBlocks.MONSTER_MACHINE.get(), ModBlocks.FREEZER.get(), ModBlocks.PASSENGER_TUBE.get(), ModBlocks.COFFEE_MACHINE.get(), ModBlocks.RADAR.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
+                ModBlocks.TRIP_HAMMER.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.LIFE_SUPPORT.get(), ModBlocks.FUEL_PUMP.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MOON_PANEL.get(), ModBlocks.MOON_BRICKS.get(), ModBlocks.MOON_STONE.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.EXPERIENCE_DRAIN.get(), ModBlocks.MONSTER_MACHINE.get(), ModBlocks.FREEZER.get(), ModBlocks.PASSENGER_TUBE.get(), ModBlocks.COFFEE_MACHINE.get(), ModBlocks.RADAR.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
@@ -67,7 +81,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         tag(ModTags.REDSTONE_CABLES_REACH).addTags(BlockTags.DOORS, BlockTags.TRAPDOORS, BlockTags.FENCE_GATES).add(Blocks.REDSTONE_LAMP, Blocks.PISTON, Blocks.STICKY_PISTON, Blocks.DISPENSER, Blocks.DROPPER,
-                Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.NEON_SIGN.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.ALARM.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
+                Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.NEON_SIGN.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.ALARM.get(), ModBlocks.SENTRY_GUN.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
                 ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.REACTOR.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> tag(ModTags.REDSTONE_CABLES_REACH).add(tube.get()));
         ModBlocks.CLUTCHES.values().forEach(clutch -> tag(ModTags.REDSTONE_CABLES_REACH).add(clutch.get()));
@@ -95,5 +109,21 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.STONE, Blocks.COBBLESTONE, Blocks.MOSSY_COBBLESTONE);
+    }
+
+    /** All our machines, pipes, cables and shafts. What hangs on something, is part of something bigger or watches one isn't turned. */
+    private void wrench() {
+        tag(ModTags.WRENCH_TURNS).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.REPEATER, Blocks.COMPARATOR);
+        tag(ModTags.WRENCH_TAKES_DOWN).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.HOPPER);
+        for (var entry : ModRegistries.BLOCKS.getEntries()) {
+            Block block = entry.get();
+            if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
+                    || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block instanceof DoorBlock)) {
+                tag(ModTags.WRENCH_TURNS).add(block);
+            }
+            if (block != ModBlocks.RETURN_CAPSULE.get() && (block instanceof EntityBlock || block instanceof KineticPart || block instanceof PipeBlock)) {
+                tag(ModTags.WRENCH_TAKES_DOWN).add(block);
+            }
+        }
     }
 }
