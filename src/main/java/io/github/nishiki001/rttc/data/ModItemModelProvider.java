@@ -106,6 +106,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        basicItem(ModItems.POWER_LINE.get());
+        simpleBlockItem(ModBlocks.POWER_POLE.get());
         basicItem(ModItems.SCRAP.get());
         basicItem(ModItems.SCRAP_BOX.get());
         basicItem(ModItems.SUNSHINE_ROCKET.get());

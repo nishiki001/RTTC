@@ -23,6 +23,32 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 - **A bare cable hurts** whoever touches it while power flows. **Insulated Copper Cable**, with wool and creosote, doesn't.
 - Right-click a cable with an empty hand to see how much is made, used and lost.
 
+## Power lines
+
+**4 Power Line Insulators**
+
+| | | |
+|---|---|---|
+| | Iron Plate | |
+| Brick | Brick | Brick |
+| Brick | Copper Cable | Brick |
+
+**2 Power Lines**
+
+| | | |
+|---|---|---|
+| Copper Cable | Copper Cable | Copper Cable |
+| Copper Cable | Steel Plate | Copper Cable |
+| Copper Cable | Copper Cable | Copper Cable |
+
+**Wires through the air**, for long ways. Put the insulators on fences, walls or [steel beams](Factory.md#steel-beam), click one with a Power Line, then another one up to **48 blocks** away. Cables and machines connect to an insulator
+like to a cable, and up to 6 wires fit on it.
+
+- A wire loses only **a quarter** of what a cable of the same length would: 48 blocks cost 12% with 100 V, and 1.2% with [1000 V](#1000-volts).
+- Nothing may be in the way of the wire. It is safe to touch, however much flows through it.
+- Break an insulator and its wires drop.
+- Power gets only through those that are loaded, like with everything here. For a line across the world you need a [World Anchor](Gear.md#world-anchor) now and then.
+
 ## Accumulator
 
 Keeps up to **500 kJ** of what the dynamos have left over, and gives up to 2000 W when they can't keep up. The front shows how full it is, a comparator reads it, and it stays charged when you break it.

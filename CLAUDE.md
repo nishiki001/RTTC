@@ -32,6 +32,7 @@ The mod must be fast, free of bugs and uniform.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
 - `content/<stage>/`: gameplay by stage or topic (`stoneage/`, `kinetic/`, `steam/`, `pipe/`, ...), with its GameTests next to it.
 - `machine/HangingBlock`: small things on a wall, floor or ceiling (gauge, display board, alarm, neon tube).
+- `rope/`: ropes and wires between two blocks: what they hang on extends `RopeEnd` (zip line post, power line insulator).
 - `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
   controller's block implements `MultiblockController`, which also gives it a 3D page in JEI. Pipes connect to a `FluidHatchBlock`.
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`

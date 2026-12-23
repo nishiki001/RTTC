@@ -8,13 +8,25 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import IRON, shade, tinted
+from ramps import COPPER, IRON, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 LEATHER = [(38, 24, 16), (66, 42, 28), (92, 60, 40), (112, 76, 52), (134, 94, 66)]
 art = zipfile.ZipFile(sys.argv[1])
 wood = Image.open(OUT / "treated_planks.png").convert("RGBA")
 hide = tinted(Image.open(art.open("assets/minecraft/textures/block/terracotta.png")), LEATHER, 0.35, 0.75)
+
+
+def tinted_coil(im):
+    """The same coil out of copper wire."""
+    im = im.copy()
+    levels = [sum(im.getpixel((x, y))[:3]) for x in range(im.width) for y in range(im.height) if im.getpixel((x, y))[3]]
+    for x in range(im.width):
+        for y in range(im.height):
+            *rgb, alpha = im.getpixel((x, y))
+            if alpha:
+                im.putpixel((x, y), (*shade(COPPER, 0.1 + 0.85 * (sum(rgb) - min(levels)) / max(1, max(levels) - min(levels))), 255))
+    return im
 
 
 def top(shift):
@@ -77,3 +89,4 @@ for y in range(16):
             edge = far > 5.4 or 2.6 < far < 3.2
             coil.putpixel((x, y), ((104, 76, 42) if edge or strand == 0 else (164, 126, 74) if strand == 1 else (190, 152, 96)) + (255,))
 coil.save(OUT.parent / "item" / "zip_rope.png", optimize=True)
+tinted_coil(coil).save(OUT.parent / "item" / "power_line.png", optimize=True)

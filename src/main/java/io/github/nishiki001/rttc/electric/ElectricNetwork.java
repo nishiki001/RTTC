@@ -1,7 +1,11 @@
 package io.github.nishiki001.rttc.electric;
 
+import io.github.nishiki001.rttc.content.electric.PowerPoleBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.network.BlockNetwork;
+import io.github.nishiki001.rttc.rope.RopeEnd;
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
+import it.unimi.dsi.fastutil.doubles.DoubleList;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
@@ -25,6 +29,9 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
  * depends on the voltage and on how far it is, by cable, from the sources that send it.
  */
 public final class ElectricNetwork extends BlockNetwork {
+    /** Of a wire in the air, compared with a cable of the same length. */
+    private static final double WIRE_LOSS = 0.25;
+
     private record End(int part, BlockCapabilityCache<ElectricPort, Direction> port) {}
 
     private final List<End> ends = new ArrayList<>();
@@ -73,6 +80,15 @@ public final class ElectricNetwork extends BlockNetwork {
         return PipeShapeBlock.isConnected(part, side) && ((CableBlock) part.getBlock()).carries(part);
     }
 
+    /** Along the wires in the air. A wire that only one of its ends knows is no wire any more. */
+    @Override
+    protected List<BlockPos> farParts(BlockPos pos, BlockState part) {
+        if (!(part.getBlock() instanceof PowerPoleBlock) || !(this.level.getBlockEntity(pos) instanceof RopeEnd pole)) {
+            return List.of();
+        }
+        return pole.others().stream().filter(other -> loadedState(other) == null || this.level.getBlockEntity(other) instanceof RopeEnd end && end.leadsTo(pos)).toList();
+    }
+
     @Override
     protected void found(BlockPos pos, BlockState part) {
         this.found++;
@@ -99,49 +115,69 @@ public final class ElectricNetwork extends BlockNetwork {
         ports.keySet().stream().filter(p -> p.role() != ElectricPort.Role.MACHINE && p.voltage().compareTo(this.voltage) > 0).forEach(p -> this.voltage = p.voltage());
         ports.keySet().removeIf(p -> p.voltage().compareTo(this.voltage) > 0); // machines for more volts do nothing
         this.machines = Group.of(ports, ElectricPort.Role.MACHINE);
-        int[][] next = nextParts();
+        Next[] next = nextParts();
         this.sourceToMachine = losses(next, this.sources, this.machines);
         this.storageToMachine = losses(next, this.storages, this.machines);
         this.sourceToStorage = losses(next, this.sources, this.storages);
     }
 
-    /** For every part, the parts it is connected with. */
-    private int[][] nextParts() {
+    /** For a part: the parts it is connected with, and how far they are, in blocks of cable. */
+    private record Next(int[] parts, double[] steps) {}
+
+    private Next[] nextParts() {
         Long2IntMap index = new Long2IntOpenHashMap(this.parts.size());
         index.defaultReturnValue(-1);
         for (int i = 0; i < this.parts.size(); i++) {
             index.put(this.parts.getLong(i), i);
         }
-        int[][] next = new int[this.parts.size()][];
+        Next[] next = new Next[this.parts.size()];
         for (int i = 0; i < next.length; i++) {
             BlockPos pos = BlockPos.of(this.parts.getLong(i));
             BlockState state = loadedState(pos);
-            next[i] = state == null ? new int[0] : Arrays.stream(Direction.values()).filter(side -> connects(state, side))
-                    .mapToInt(side -> index.get(pos.relative(side).asLong())).filter(n -> n >= 0).toArray();
+            IntList parts = new IntArrayList();
+            DoubleList steps = new DoubleArrayList();
+            for (Direction side : Direction.values()) {
+                int part = state != null && connects(state, side) ? index.get(pos.relative(side).asLong()) : -1;
+                if (part >= 0) {
+                    parts.add(part);
+                    steps.add(1);
+                }
+            }
+            for (BlockPos other : state == null ? List.<BlockPos>of() : farParts(pos, state)) {
+                int part = index.get(other.asLong());
+                if (part >= 0) {
+                    parts.add(part);
+                    steps.add(Math.max(1, Math.sqrt(other.distSqr(pos)) * WIRE_LOSS));
+                }
+            }
+            next[i] = new Next(parts.toIntArray(), steps.toDoubleArray());
         }
         return next;
     }
 
     /** The part that gets lost between each of these and each of those. */
-    private double[][] losses(int[][] next, Group from, Group to) {
+    private double[][] losses(Next[] next, Group from, Group to) {
         double[][] losses = new double[from.ports.size()][to.ports.size()];
         for (int f = 0; f < losses.length && losses[f].length > 0; f++) {
-            int[] steps = new int[next.length];
+            double[] steps = new double[next.length]; // from the nearest cable that this one touches
+            Arrays.fill(steps, Double.MAX_VALUE);
             IntList queue = new IntArrayList();
             for (int part : from.parts.get(f)) {
                 steps[part] = 1;
                 queue.add(part);
             }
             for (int i = 0; i < queue.size(); i++) {
-                for (int part : next[queue.getInt(i)]) {
-                    if (steps[part] == 0) {
-                        steps[part] = steps[queue.getInt(i)] + 1;
-                        queue.add(part);
+                Next there = next[queue.getInt(i)];
+                for (int n = 0; n < there.parts.length; n++) {
+                    double way = steps[queue.getInt(i)] + there.steps[n];
+                    if (way < steps[there.parts[n]]) { // a longer wire can still be the shorter way, then it is looked at again
+                        steps[there.parts[n]] = way;
+                        queue.add(there.parts[n]);
                     }
                 }
             }
             for (int t = 0; t < losses[f].length; t++) {
-                losses[f][t] = Math.min(1, to.parts.get(t).intStream().map(p -> steps[p]).min().orElse(0) * this.voltage.loss);
+                losses[f][t] = Math.min(1, to.parts.get(t).intStream().mapToDouble(p -> steps[p]).min().orElse(0) * this.voltage.loss);
             }
         }
         return losses;

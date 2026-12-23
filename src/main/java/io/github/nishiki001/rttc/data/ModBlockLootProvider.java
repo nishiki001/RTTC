@@ -97,6 +97,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.ZIP_POST.get());
+        dropSelf(ModBlocks.POWER_POLE.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> dropSelf(tube.get()));
         dropSelf(ModBlocks.BARBED_WIRE.get());
         dropSelf(ModBlocks.LAND_MINE.get());

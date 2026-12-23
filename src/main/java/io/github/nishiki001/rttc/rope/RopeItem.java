@@ -1,4 +1,4 @@
-package io.github.nishiki001.rttc.content.zipline;
+package io.github.nishiki001.rttc.rope;
 
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -14,22 +14,26 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 
-/** Click one post, then the other. */
-public class ZipRopeItem extends Item {
-    public ZipRopeItem(Properties properties) {
+/** Click one {@link RopeEnd}, then another one of the same kind. */
+public class RopeItem extends Item {
+    private final String messages;
+
+    /** messages is where the texts are that it tells the player. */
+    public RopeItem(String messages, Properties properties) {
         super(properties);
+        this.messages = messages;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof ZipPostBlockEntity post)) {
+        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof RopeEnd post) || post.rope() != this) {
             return InteractionResult.PASS;
         }
         if (context.getLevel() instanceof ServerLevel level) {
             Player player = context.getPlayer();
             String message = tie(level, context.getItemInHand(), post, player != null && player.hasInfiniteMaterials());
             if (player != null) {
-                player.displayClientMessage(Component.translatable("message.rttc.zip_line." + message, ZipLine.LONGEST), true);
+                player.displayClientMessage(Component.translatable("message.rttc." + this.messages + "." + message, post.longest()), true);
             }
             level.playSound(null, context.getClickedPos(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1, 1);
         }
@@ -37,11 +41,11 @@ public class ZipRopeItem extends Item {
     }
 
     /** Returns what to tell the player. */
-    static String tie(ServerLevel level, ItemStack rope, ZipPostBlockEntity post, boolean free) {
+    public static String tie(ServerLevel level, ItemStack rope, RopeEnd post, boolean free) {
         BlockPos here = post.getBlockPos();
         GlobalPos first = rope.remove(ModDataComponents.LINK);
-        ZipPostBlockEntity other = first != null && first.dimension() == level.dimension() && BlockNetworks.loadedChunk(level, first.pos()) != null
-                && level.getBlockEntity(first.pos()) instanceof ZipPostBlockEntity found && found != post ? found : null;
+        RopeEnd other = first != null && first.dimension() == level.dimension() && BlockNetworks.loadedChunk(level, first.pos()) != null
+                && level.getBlockEntity(first.pos()) instanceof RopeEnd found && found != post && found.getType() == post.getType() ? found : null;
         post.check(level);
         if (post.isFull()) {
             return "full";
@@ -53,8 +57,8 @@ public class ZipRopeItem extends Item {
         if (post.leadsTo(other.getBlockPos())) {
             return "tied_already";
         }
-        ZipLine line = ZipLine.between(other.getBlockPos(), here);
-        if (line.length() > ZipLine.LONGEST) {
+        RopeLine line = RopeLine.between(other.getBlockPos(), here);
+        if (line.length() > post.longest()) {
             return "too_long";
         }
         if (!line.isFree(level)) {

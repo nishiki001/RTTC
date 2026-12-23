@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlock;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PowerPoleBlock;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlock;
 import io.github.nishiki001.rttc.content.electric.QuarryBlock;
 import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
@@ -332,6 +333,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SentryGunBlock> SENTRY_GUN = ModRegistries.BLOCKS.register("sentry_gun", () -> new SentryGunBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
             () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<PowerPoleBlock> POWER_POLE = ModRegistries.BLOCKS.register("power_pole", () -> new PowerPoleBlock(cable().strength(1.5F).sound(SoundType.STONE)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));

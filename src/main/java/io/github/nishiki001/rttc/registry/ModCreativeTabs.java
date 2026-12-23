@@ -87,6 +87,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MACHINE_CASING.get());
                         out.accept(ModItems.COPPER_CABLE.get());
                         out.accept(ModItems.INSULATED_COPPER_CABLE.get());
+                        out.accept(ModItems.POWER_POLE.get());
+                        out.accept(ModItems.POWER_LINE.get());
                         out.accept(ModItems.ACCUMULATOR.get());
                         ModItems.REINFORCED.forEach(out::accept);
                         ModItems.DYNAMITES.forEach(out::accept);

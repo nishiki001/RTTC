@@ -436,6 +436,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.scrap_box", "Right-click to open it. Mostly junk, sometimes not! A dispenser can open it, too.");
         add("block.rttc.charging_pad", "Charging Pad");
         add("jei.rttc.charging_pad", "Stand on it, and it charges everything with a battery that you carry or wear.");
+        add("block.rttc.power_pole", "Power Line Insulator");
+        add("item.rttc.power_line", "Power Line");
+        add("message.rttc.power_line.first", "Now click the other insulator");
+        add("message.rttc.power_line.tied", "Connected");
+        add("message.rttc.power_line.tied_already", "These two are connected already");
+        add("message.rttc.power_line.too_long", "Too far: a power line is %s blocks long");
+        add("message.rttc.power_line.blocked", "Something is in the way of the power line");
+        add("message.rttc.power_line.full", "No more power lines fit on this insulator");
+        add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. It loses only a quarter of what a cable of the same length would.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

@@ -168,6 +168,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         winch();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
+        powerPole();
         powerSwitch();
         simpleBlock(ModBlocks.WINDING.get(), models().cubeColumn("copper_winding", modLoc("block/copper_winding"), modLoc("block/copper_winding_top")));
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
@@ -648,6 +649,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(middle, "#metal", from, from, from, to, to, to);
         box(arm, "#metal", from, from, 0, to, to, from);
         arms(getMultipartBuilder(block).part().modelFile(middle).addModel().end(), arm);
+    }
+
+    /** A bell of three ceramic rings around a piece of cable. */
+    private void powerPole() {
+        BlockModelBuilder model = part("power_pole", "machine_casing").texture("ceramic", mcLoc("block/brown_terracotta")).texture("iron", mcLoc("block/iron_block"));
+        box(model, "#metal", 5, 5, 5, 11, 9, 11);
+        for (int ring = 0; ring < 3; ring++) {
+            box(model, "#ceramic", 3 + ring, 9 + 2 * ring, 3 + ring, 13 - ring, 10 + 2 * ring, 13 - ring);
+        }
+        box(model, "#ceramic", 6, 9, 6, 10, 14, 10);
+        box(model, "#iron", 7, 14, 7, 9, 16, 9);
+        arms(getMultipartBuilder(ModBlocks.POWER_POLE.get()).part().modelFile(model).addModel().end(), models().getExistingFile(modLoc("block/insulated_copper_cable_arm")));
+        box(part("power_wire", "copper_cable"), "#metal", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
     }
 
     private static void arms(MultiPartBlockStateBuilder cable, ModelFile arm) {

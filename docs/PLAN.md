@@ -141,6 +141,15 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 76. [x] **Tin cans**: small bites that stack, packed by a machine.
     Not: parachute, loading crane, brewery, floodlight (invisible light blocks would be left behind in unloaded chunks).
 
+**M16**, talked over with Gemini (topic `m16`): far away and up in the air.
+
+77. [x] **Power lines** between insulators, up to 48 blocks each. Zip lines and they share `rope/`.
+78. [ ] **Flood gate**: the pump's opposite.
+79. [ ] **Level crossing**: a gate with a lamp and a bell, on redstone; a detector for trains if there is none yet.
+80. [ ] **Launch pad**: throws whoever steps on it.
+81. [ ] **Concrete** in the vat.
+    Not: submarine, fish trap.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

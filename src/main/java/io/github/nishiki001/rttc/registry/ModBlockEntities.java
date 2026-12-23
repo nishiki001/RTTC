@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
+import io.github.nishiki001.rttc.content.electric.PowerPoleBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.electric.QuarryBlockEntity;
 import io.github.nishiki001.rttc.content.electric.SolarPanelBlockEntity;
@@ -280,6 +281,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FillerBlockEntity>> FILLER = ModRegistries.BLOCK_ENTITY_TYPES.register("filler",
             () -> BlockEntityType.Builder.of(FillerBlockEntity::new, ModBlocks.FILLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerPoleBlockEntity>> POWER_POLE = ModRegistries.BLOCK_ENTITY_TYPES.register("power_pole",
+            () -> BlockEntityType.Builder.of(PowerPoleBlockEntity::new, ModBlocks.POWER_POLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationClockBlockEntity>> STATION_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("station_clock",

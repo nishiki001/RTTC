@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.zipline;
 
+import io.github.nishiki001.rttc.rope.RopeItem;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.world.phys.Vec3;
 import io.github.nishiki001.rttc.RTTC;
@@ -33,7 +34,7 @@ public final class ZipLineTests {
     }
 
     private static String tie(GameTestHelper h, ItemStack rope, BlockPos pos) {
-        return ZipRopeItem.tie(h.getLevel(), rope, h.getBlockEntity(pos), false);
+        return RopeItem.tie(h.getLevel(), rope, h.getBlockEntity(pos), false);
     }
 
     private static ZipSeat tied(GameTestHelper h, Cow rider) {
@@ -112,7 +113,7 @@ public final class ZipLineTests {
     @GameTest(template = EMPTY)
     public static void zipLineHasLimits(GameTestHelper h) {
         ZipPostBlockEntity low = post(h, LOW);
-        BlockPos far = LOW.above(ZipLine.LONGEST + 1);
+        BlockPos far = LOW.above(ZipPostBlockEntity.LONGEST + 1);
         post(h, far);
         ItemStack rope = new ItemStack(ModItems.ZIP_ROPE.get(), 9);
         tie(h, rope, LOW);

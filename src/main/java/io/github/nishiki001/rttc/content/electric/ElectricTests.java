@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.registry.ModAttachments;
+import io.github.nishiki001.rttc.rope.RopeItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
@@ -746,6 +748,52 @@ public final class ElectricTests {
         int battery = EnergyItem.energy(player.getInventory().getItem(20)), jetpack = EnergyItem.energy(player.getItemBySlot(EquipmentSlot.CHEST));
         h.assertTrue(battery == BatteryItem.CAPACITY && battery + jetpack == ChargingPadBlockEntity.CAPACITY, "should all have gone over, was " + battery + " and " + jetpack);
         h.assertFalse(pad.charge(List.of(player)), "empty again");
+        h.succeed();
+    }
+
+    /** 4 blocks of wire lose as much as 1 of cable. A shorter way is found even if it has more parts, and nothing goes through a wire that has gone. */
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void powerLineCarries(GameTestHelper h) {
+        BlockPos from = new BlockPos(1, 3, 3), to = new BlockPos(5, 3, 3), at = new BlockPos(6, 3, 3);
+        AccumulatorBlockEntity accumulator = accumulator(h, new BlockPos(0, 3, 3), 100_000);
+        place(h, from, ModBlocks.POWER_POLE.get());
+        place(h, to, ModBlocks.POWER_POLE.get());
+        place(h, at, ModBlocks.MACERATOR.get());
+        slots(h, at).setItem(INPUT, new ItemStack(Items.RAW_IRON, 64));
+        ItemStack wire = ModItems.POWER_LINE.toStack(2);
+        PowerPoleBlockEntity first = h.getBlockEntity(from), second = h.getBlockEntity(to);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(accumulator.energy.energy() == 100_000 && network(h, from).size() == 1, "not connected yet");
+            h.assertTrue(RopeItem.tie(h.getLevel(), wire, first, false).equals("first") && RopeItem.tie(h.getLevel(), wire, second, false).equals("tied") && wire.getCount() == 1, "should connect them");
+            h.assertTrue(network(h, from) == network(h, to) && network(h, from).size() == 2, "one network");
+            accumulator.energy.set(100_000);
+        });
+        h.runAfterDelay(120, () -> {
+            near(h, 100_000 - accumulator.energy.energy(), 100 * MaceratorBlockEntity.WATTS / 20.0 / 0.98, "energy used");
+            h.getLevel().removeBlockEntity(h.absolutePos(to)); // as if it had gone while the first wasn't loaded
+            h.getLevel().getData(ModAttachments.ELECTRIC_NETWORKS).changed(h.absolutePos(to));
+            h.assertTrue(network(h, from).size() == 1, "only one end knows the wire");
+            h.setBlock(from, Blocks.AIR);
+            h.assertItemEntityCountIs(ModItems.POWER_LINE.get(), from, 2, 1);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void powerLineEndsWithPole(GameTestHelper h) {
+        BlockPos from = new BlockPos(1, 3, 1), to = new BlockPos(6, 3, 6);
+        h.setBlock(from, ModBlocks.POWER_POLE.get());
+        h.setBlock(to, ModBlocks.POWER_POLE.get());
+        PowerPoleBlockEntity first = h.getBlockEntity(from), second = h.getBlockEntity(to);
+        first.tie(second);
+        h.assertTrue(network(h, to).size() == 2, "connected");
+        h.setBlock(from.east(), ModBlocks.ZIP_POST.get());
+        ItemStack wire = ModItems.POWER_LINE.toStack();
+        RopeItem.tie(h.getLevel(), wire, first, false);
+        h.assertTrue(RopeItem.tie(h.getLevel(), wire, h.getBlockEntity(from.east()), false).equals("first"), "not to another kind of post");
+        h.setBlock(from, Blocks.AIR);
+        h.assertTrue(second.others().isEmpty() && network(h, to).size() == 1, "should let go");
+        h.assertItemEntityCountIs(ModItems.POWER_LINE.get(), from, 2, 1);
         h.succeed();
     }
 }

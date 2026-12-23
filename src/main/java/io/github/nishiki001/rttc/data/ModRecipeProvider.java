@@ -501,6 +501,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.DUSTS_GLOWSTONE).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_rocket", has(Items.FIREWORK_ROCKET)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORM_ROCKET).pattern(" P ").pattern("GWG").pattern("GFG").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GUNPOWDERS)
                 .define('W', Items.WATER_BUCKET).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_rocket", has(Items.FIREWORK_ROCKET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.POWER_POLE, 4).pattern(" P ").pattern("BBB").pattern("BCB").define('P', ModTags.IRON_PLATES).define('B', Items.BRICK).define('C', ModItems.COPPER_CABLE)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.POWER_LINE, 2).pattern("CCC").pattern("CPC").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('C', ModItems.COPPER_CABLE)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_POST, 2).pattern("I").pattern("F").pattern("F").define('I', Tags.Items.INGOTS_IRON).define('F', ItemTags.WOODEN_FENCES)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)

@@ -1,8 +1,10 @@
 package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.nishiki001.rttc.content.zipline.ZipLine;
-import io.github.nishiki001.rttc.content.zipline.ZipPostBlockEntity;
+import io.github.nishiki001.rttc.rope.RopeLine;
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.rope.RopeEnd;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -14,18 +16,28 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 /** The ropes of a post. Each is drawn by only one of its two posts. */
-final class ZipPostRenderer implements BlockEntityRenderer<ZipPostBlockEntity> {
+final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     /** Of a piece of rope, in blocks. */
     private static final int PIECE = 2;
+    /** In blocks. */
+    private static final int DISTANCE = 128;
+    static final ModelResourceLocation WIRE = ModelResourceLocation.standalone(RTTC.id("block/power_wire"));
+
+    private final ModelResourceLocation model;
+
+    /** model is a piece of rope, one block long and upright. */
+    RopeRenderer(ModelResourceLocation model) {
+        this.model = model;
+    }
 
     @Override
-    public void render(ZipPostBlockEntity post, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    public void render(T post, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockPos here = post.getBlockPos();
         for (BlockPos other : post.others()) {
-            if (here.compareTo(other) > 0 && post.getLevel().getBlockEntity(other) instanceof ZipPostBlockEntity) {
+            if (here.compareTo(other) > 0 && post.getLevel().getBlockEntity(other) instanceof RopeEnd) {
                 continue;
             }
-            ZipLine line = ZipLine.between(here, other);
+            RopeLine line = RopeLine.between(here, other);
             int pieces = Mth.ceil(line.length() / PIECE);
             for (int i = 0; i < pieces; i++) {
                 Vec3 from = line.at((double) i / pieces), way = line.at((i + 1.0) / pieces).subtract(from), middle = from.add(way.scale(0.5));
@@ -33,7 +45,7 @@ final class ZipPostRenderer implements BlockEntityRenderer<ZipPostBlockEntity> {
                 pose.translate(middle.x - here.getX(), middle.y - here.getY(), middle.z - here.getZ());
                 pose.mulPose(new Quaternionf().rotationTo(0, 1, 0, (float) way.x, (float) way.y, (float) way.z));
                 pose.scale(1, (float) way.length(), 1);
-                MovingPartRenderer.draw(LiftCageRenderer.ROPE, pose, buffers, LevelRenderer.getLightColor(post.getLevel(), BlockPos.containing(middle)), OverlayTexture.NO_OVERLAY);
+                MovingPartRenderer.draw(this.model, pose, buffers, LevelRenderer.getLightColor(post.getLevel(), BlockPos.containing(middle)), OverlayTexture.NO_OVERLAY);
                 pose.popPose();
             }
         }
@@ -41,17 +53,17 @@ final class ZipPostRenderer implements BlockEntityRenderer<ZipPostBlockEntity> {
 
     /** The rope can be in view while the post isn't. */
     @Override
-    public boolean shouldRenderOffScreen(ZipPostBlockEntity post) {
+    public boolean shouldRenderOffScreen(T post) {
         return true;
     }
 
     @Override
     public int getViewDistance() {
-        return 2 * ZipLine.LONGEST;
+        return DISTANCE;
     }
 
     @Override
-    public AABB getRenderBoundingBox(ZipPostBlockEntity post) {
+    public AABB getRenderBoundingBox(T post) {
         AABB box = new AABB(post.getBlockPos());
         for (BlockPos other : post.others()) {
             box = box.minmax(new AABB(other)).expandTowards(0, -2, 0);

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.zipline;
 
+import io.github.nishiki001.rttc.rope.RopeLine;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -45,7 +46,7 @@ public class ZipSeat extends Entity {
     }
 
     private Vec3 place(double part) {
-        return ZipLine.between(this.from, this.to).at(part).subtract(0, BELOW, 0);
+        return RopeLine.between(this.from, this.to).at(part).subtract(0, BELOW, 0);
     }
 
     @Override
@@ -65,7 +66,7 @@ public class ZipSeat extends Entity {
             letGo(rider); // somebody has taken the rope away
             return;
         }
-        double length = ZipLine.between(this.from, this.to).length(), slope = (this.from.getY() - this.to.getY()) / length;
+        double length = RopeLine.between(this.from, this.to).length(), slope = (this.from.getY() - this.to.getY()) / length;
         this.speed = Mth.clamp(this.speed * DRAG + slope * PULL, SLOWEST, FASTEST);
         this.way += this.speed;
         if (this.way >= length - 1) { // the post is in the way
@@ -93,7 +94,7 @@ public class ZipSeat extends Entity {
             Player rider = event.getEntity();
             seat.letGo(rider);
             Vec3 end = Vec3.atBottomCenterOf(seat.to.above());
-            if (ZipLine.between(seat.from, seat.to).isFree(rider.level()) && rider.level().noCollision(rider, rider.getDimensions(Pose.STANDING).makeBoundingBox(end))) {
+            if (RopeLine.between(seat.from, seat.to).isFree(rider.level()) && rider.level().noCollision(rider, rider.getDimensions(Pose.STANDING).makeBoundingBox(end))) {
                 rider.moveTo(end);
             }
         }

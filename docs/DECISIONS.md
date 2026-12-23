@@ -458,3 +458,5 @@
   Paintings stay hand-written JSON, made by `scripts/art/paintings.py` together with their pictures.
 - 2026-12-23: The keypad's buttons go to the server as vanilla's menu buttons (as in the enchanting table), and the client only hears how many digits were typed. There is no owner: whoever breaks it can set a new code, like with everything here.
   Food is canned in a crafting grid, not in a machine, so the Automatic Workbench does it too. The nine clocks of a big one know their place from a block state; nothing ticks.
+- 2026-12-23: Power lines are part of the cable network: `BlockNetwork.farParts` gives parts that don't touch. A wire counts only if both ends know it, so one whose other end went while it wasn't loaded carries nothing.
+  Losses go by the shortest way with weights, no longer by the number of parts. Ropes and wires share `rope/` (`RopeEnd`, `RopeItem`, `RopeLine`, `client/RopeRenderer`).

@@ -1,4 +1,4 @@
-package io.github.nishiki001.rttc.content.zipline;
+package io.github.nishiki001.rttc.rope;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -8,17 +8,15 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
-/** The rope between two posts: the same curve for whoever draws it and whoever rides on it. */
-public record ZipLine(Vec3 from, Vec3 to) {
-    /** In blocks. */
-    public static final int LONGEST = 64;
+/** The rope between two posts: the same curve for whoever draws it and whoever slides down on it. */
+public record RopeLine(Vec3 from, Vec3 to) {
     /** Where the rope is tied, above the bottom of a post. */
     private static final double KNOT = 0.9;
     /** How far it hangs down in the middle, for each block of its length. */
     private static final double SAG = 0.03;
 
-    public static ZipLine between(BlockPos from, BlockPos to) {
-        return new ZipLine(Vec3.atBottomCenterOf(from).add(0, KNOT, 0), Vec3.atBottomCenterOf(to).add(0, KNOT, 0));
+    public static RopeLine between(BlockPos from, BlockPos to) {
+        return new RopeLine(Vec3.atBottomCenterOf(from).add(0, KNOT, 0), Vec3.atBottomCenterOf(to).add(0, KNOT, 0));
     }
 
     public double length() {
@@ -31,7 +29,7 @@ public record ZipLine(Vec3 from, Vec3 to) {
     }
 
     /** Whether no block is in the way of the rope. The posts themselves don't count. */
-    boolean isFree(Level level) {
+    public boolean isFree(Level level) {
         int steps = Mth.ceil(length());
         BlockPos first = BlockPos.containing(this.from), last = BlockPos.containing(this.to);
         for (int i = 0; i < steps; i++) {

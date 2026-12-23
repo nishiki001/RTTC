@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "C": {
+      "item": "rttc:copper_cable"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    " P ",
+    "BBB",
+    "BCB"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:power_pole"
+  }
+}

@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.network;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -33,6 +34,11 @@ public abstract class BlockNetwork {
 
     protected abstract boolean connects(BlockState part, Direction side);
 
+    /** Other parts that this one is connected with although they don't touch, such as at the other end of a wire. They may not be loaded. */
+    protected List<BlockPos> farParts(BlockPos pos, BlockState part) {
+        return List.of();
+    }
+
     /** Called for every part when the network is found. */
     protected void found(BlockPos pos, BlockState part) {}
 
@@ -62,16 +68,28 @@ public abstract class BlockNetwork {
                 } else if (!this.owner.isPart(nextState)) {
                     foundEnd(pos, state, side);
                 } else if (connects(nextState, side.getOpposite())) {
-                    if (this.parts.size() == MAX_PARTS) {
-                        this.tooLong = true;
-                        continue;
-                    }
-                    seen.add(next.asLong());
-                    this.parts.add(next.asLong());
+                    add(next, seen);
+                }
+            }
+            for (BlockPos next : farParts(pos, state)) {
+                BlockState nextState = loadedState(next);
+                if (nextState == null) {
+                    this.unloadedChunks.add(ChunkPos.asLong(next));
+                } else if (this.owner.isPart(nextState) && !seen.contains(next.asLong())) {
+                    add(next, seen);
                 }
             }
         }
         this.chunks.addAll(this.unloadedChunks);
+    }
+
+    private void add(BlockPos part, LongSet seen) {
+        if (this.parts.size() == MAX_PARTS) {
+            this.tooLong = true;
+        } else {
+            seen.add(part.asLong());
+            this.parts.add(part.asLong());
+        }
     }
 
     @Nullable
