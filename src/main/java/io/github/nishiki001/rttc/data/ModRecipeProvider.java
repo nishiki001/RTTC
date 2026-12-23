@@ -1089,6 +1089,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CURTAIN, 6).pattern("SSS").pattern("W W").pattern("W W").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORE_DESK).pattern("IBI").pattern("CWC").pattern("PPP").define('I', ModTags.IRON_PLATES).define('B', Items.BOOK).define('C', Tags.Items.CHESTS_WOODEN)
+                .define('W', Items.CRAFTING_TABLE).define('P', ItemTags.PLANKS).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.WOODWORKING_BENCH).pattern(" I ").pattern("PCP").pattern("PPP").define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('C', Items.CRAFTING_TABLE)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOADING_STATION).pattern("SHS").pattern("ACA").pattern("SHS").define('S', ModTags.STEEL_PLATES).define('H', Items.HOPPER).define('A', ModBlocks.ACTUATOR)

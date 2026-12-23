@@ -461,6 +461,7 @@ public final class ModItems {
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<BlockItem> WOODWORKING_BENCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WOODWORKING_BENCH);
+    public static final DeferredItem<BlockItem> STORE_DESK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORE_DESK);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());
     public static final List<DeferredItem<TwoWoodsItem>> WOODWORK = ModBlocks.WOODWORK.stream()

@@ -21,6 +21,8 @@ public final class ModTags {
     public static final TagKey<Block> AIRTIGHT = TagKey.create(Registries.BLOCK, RTTC.id("airtight"));
     /** What a wrench turns, and what it takes down when sneaking. */
     public static final TagKey<Block> WRENCH_TURNS = TagKey.create(Registries.BLOCK, RTTC.id("wrench_turns")), WRENCH_TAKES_DOWN = TagKey.create(Registries.BLOCK, RTTC.id("wrench_takes_down"));
+    /** Whose contents a store desk shows: chests, crates and the like, but not machines. */
+    public static final TagKey<Block> DESK_REACHES = TagKey.create(Registries.BLOCK, RTTC.id("desk_reaches"));
     public static final TagKey<Item> NEON_TUBES = TagKey.create(Registries.ITEM, RTTC.id("neon_tubes"));
     public static final TagKey<Item> REDSTONE_CABLES = TagKey.create(Registries.ITEM, RTTC.id("redstone_cables"));
     /** What the bloomery smelts into iron ingots (raw iron, iron ores). */

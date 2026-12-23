@@ -334,7 +334,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Dart board and bowling lane**.
 - [x] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
 - [x] F. **Balloons on a string** with helium or deuterium: on fences, animals and friends.
-- Not: automatic crafting (the workbench does it), submarine, billiards, a camera (server storage), a storage terminal for now.
+- Not: automatic crafting (the workbench does it), submarine, billiards, a camera (server storage), a storage terminal for now (came later as the Store Desk, R15).
 
 **R14, a road through all of it** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
 - [x] A. **Eight chapters** instead of six: fuel has one of its own, before the rocket needs it, and so have Mars and fusion. Rocket fuel also out of ethanol, so that nobody has to find oil.
@@ -345,7 +345,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R15, long evenings** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
 - [x] A. **Nothing stands still over night**: a crate can burn what is too much.
-- [ ] B. **Store Desk**: shows and hands out what is in all the chests and crates that touch, with a crafting grid that fills itself from them. Anton's own "maybe": no disks, no network, only the chests that are there.
+- [x] B. **Store Desk**: shows and hands out what is in all the chests and crates that touch, with a crafting grid that fills itself from them. Anton's own "maybe": no disks, no network, only the chests that are there.
 - [ ] C. **Raid siren**: calls monsters in waves, only when somebody asks for it, so that turrets, coils, wire and mines get something to do.
 - Not: submarine and deep sea (rejected twice), a project of the whole server in stages (that is the export depot), pipes that fetch things on request (slow, and nobody is keen on it).
 

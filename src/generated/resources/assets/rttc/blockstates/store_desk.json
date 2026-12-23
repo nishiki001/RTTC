@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/store_desk",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/store_desk"
+    },
+    "facing=south": {
+      "model": "rttc:block/store_desk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/store_desk",
+      "y": 270
+    }
+  }
+}

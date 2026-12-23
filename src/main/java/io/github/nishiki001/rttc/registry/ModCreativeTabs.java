@@ -291,6 +291,7 @@ public final class ModCreativeTabs {
                         ModItems.METAL_CHESTS.forEach(out::accept);
                         ModItems.TANKS.forEach(out::accept);
                         ModItems.CRATES.forEach(out::accept);
+                        out.accept(ModItems.STORE_DESK.get());
                     })
                     .build());
 

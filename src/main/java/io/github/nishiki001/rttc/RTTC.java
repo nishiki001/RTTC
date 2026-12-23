@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.biofuel.PlantOil;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.Graves;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
+import io.github.nishiki001.rttc.content.desk.DeskPayloads;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.orchard.Timber;
@@ -77,6 +78,7 @@ public final class RTTC {
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);
         modBus.addListener(ArcadePayloads::register);
+        modBus.addListener(DeskPayloads::register);
         modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);

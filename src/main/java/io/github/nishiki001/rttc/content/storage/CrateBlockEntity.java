@@ -78,7 +78,7 @@ public class CrateBlockEntity extends BlockEntity implements Reading.Source {
     }
 
     /** Returns how many went in. The stack stays as it is. */
-    int insert(ItemStack stack, boolean simulate) {
+    public int insert(ItemStack stack, boolean simulate) {
         int taken = this.content.takes(stack) ? Math.min(stack.getCount(), room(stack)) : 0;
         if (taken > 0 && !simulate) {
             set(this.content.with(stack, this.content.count() + taken));

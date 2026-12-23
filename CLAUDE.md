@@ -53,6 +53,7 @@ The mod must be fast, free of bugs and uniform.
 - `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).
   What a gauge measures is `content/gauge/Reading`; crafting that keeps what is inside is `content/storage/UpgradeRecipe`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
+- `content/desk/`: the store desk. `Stores` is one look at the chests that touch; only while the screen is open.
 - `content/worldgen/`: ruins. `data/RuinProvider` draws them as text.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.
 - `mixin/`: mixins, listed in `rttc.mixins.json`.

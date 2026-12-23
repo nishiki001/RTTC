@@ -81,6 +81,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("shutter", "iron", ModBlocks.SHUTTER, placed(ModBlocks.SHUTTER.get()), "Open for Business", "Give your factory a roller shutter"),
                 task("asphalt", "distillation_tower", ModItems.ASPHALT, placed(ModBlocks.ASPHALT.get()), "Life in the Fast Lane", "Pave a road"),
                 task("world_anchor", "iron", ModBlocks.WORLD_ANCHOR, placed(ModBlocks.WORLD_ANCHOR.get()), "Don't Go Away", "Keep a place loaded with a world anchor"),
+                task("store_desk", "crate", ModBlocks.STORE_DESK, placed(ModBlocks.STORE_DESK.get()), "It Must Be Here Somewhere", "Put a store desk next to your chests"),
                 task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),

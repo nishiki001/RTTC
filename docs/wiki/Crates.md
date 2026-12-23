@@ -34,6 +34,24 @@ To break a full crate, hit it from **another side**. It keeps everything inside,
 
 Hoppers, [pipes](Pipes.md) and machines put in and take out at every side. A comparator and a [gauge](Gauge.md) show how full it is. Crates don't fit into crates or shulker boxes.
 
+## Store Desk
+
+| | | |
+|---|---|---|
+| Iron Plate | Book | Iron Plate |
+| Chest | Crafting Table | Chest |
+| Oak Planks | Oak Planks | Oak Planks |
+
+![Everything in the store, and a recipe at the left](images/store_desk.png)
+
+Shows **everything in the chests and crates that touch it, or each other**, up to 128 blocks, and needs no power. So a wall of chests with a desk in it is one big store. It counts chests of all metals, barrels, crates and shulker boxes, but no machines and no Ender Crates.
+
+- **Click** takes a stack, **right-click** half of one, **shift-click** puts it straight into your inventory. With something in your hand, a click puts it in, and a right-click one of it.
+- **Shift-click** in your inventory puts things into the store: first to their own kind, then where there is room. An empty crate stays free until you fill it yourself.
+- Type a name into the **search** at the top.
+- **The crafting grid at the left fills itself again** out of the store. Shift-click the result for a stack of it. With JEI, the + button of a recipe lays it out.
+- When you close it, what is left in the grid goes back.
+
 ## Ender Crate
 
 | | | |

@@ -1224,6 +1224,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.curtain", "Hang it at a window, and more beside or under it. Right-click or a redstone signal draws all of them. Dye gives it another colour.");
         add("block.rttc.woodworking_bench", "Woodworking Bench");
         add("jei.rttc.woodworking_bench", "Put in two kinds of planks and choose what to make: parquet in twelve patterns, chairs, tables and cupboards. Twice the same kind works, too.");
+        add("block.rttc.store_desk", "Store Desk");
+        add("jei.rttc.store_desk", "Shows everything in the chests and crates that touch it or each other, up to 128 blocks. Click to take, or to put in what you hold; shift-click goes straight to your inventory. The crafting grid at its left fills itself again from them.");
+        add("gui.rttc.store_desk.clear", "Put everything back");
+        add("gui.rttc.store_desk.count", "%s in store");
+        add("gui.rttc.store_desk.empty", "Nothing here. Put chests or crates next to the desk, or next to each other.");
+        add("gui.rttc.store_desk.missing", "Not enough in the stores");
         add("block.rttc.checkered_parquet", "Checkered Parquet");
         add("block.rttc.tiled_parquet", "Tiled Parquet");
         add("block.rttc.striped_parquet", "Striped Parquet");

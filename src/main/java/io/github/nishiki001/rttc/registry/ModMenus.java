@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.bees.HiveMenu;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorMenu;
+import io.github.nishiki001.rttc.content.desk.DeskMenu;
 import io.github.nishiki001.rttc.content.door.KeypadMenu;
 import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
 import io.github.nishiki001.rttc.content.gear.BackpackMenu;
@@ -57,6 +58,7 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<WoodworkingMenu>> WOODWORKING_BENCH =
             ModRegistries.MENU_TYPES.register("woodworking_bench", () -> new MenuType<>(WoodworkingMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<DeskMenu>> STORE_DESK = ModRegistries.MENU_TYPES.register("store_desk", () -> new MenuType<>(DeskMenu::new, FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcadeMenu>> ARCADE =
             ModRegistries.MENU_TYPES.register("arcade_machine", () -> new MenuType<>(ArcadeMenu::new, FeatureFlags.VANILLA_SET));
 

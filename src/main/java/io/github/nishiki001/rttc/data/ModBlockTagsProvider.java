@@ -45,7 +45,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
         ModBlocks.TROPHIES.forEach(trophy -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(trophy.get()));
         ModBlocks.WOODWORK.forEach(work -> tag(BlockTags.MINEABLE_WITH_AXE).add(work.get()));
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.KEG.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.STORE_DESK.get(), ModBlocks.KEG.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GRAVE.get(), ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
         for (KineticMaterial material : KineticMaterial.values()) {
@@ -132,12 +132,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.DIESEL_ENGINE.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.CULTIVATOR.get(), ModBlocks.REACTOR.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> tag(ModTags.REDSTONE_CABLES_REACH).add(tube.get()));
         ModBlocks.CLUTCHES.values().forEach(clutch -> tag(ModTags.REDSTONE_CABLES_REACH).add(clutch.get()));
-        ModBlocks.CRATES.values().forEach(crate -> tag(BlockTags.MINEABLE_WITH_AXE).add(crate.get()));
+        ModBlocks.CRATES.values().forEach(crate -> {
+            tag(BlockTags.MINEABLE_WITH_AXE).add(crate.get());
+            tag(ModTags.DESK_REACHES).add(crate.get());
+        });
+        tag(ModTags.DESK_REACHES).addTag(Tags.Blocks.CHESTS_WOODEN).addTag(Tags.Blocks.CHESTS_TRAPPED).addTag(Tags.Blocks.BARRELS).addTag(BlockTags.SHULKER_BOXES);
         ModBlocks.TANKS.values().forEach(tank -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tank.get()));
         for (var chest : ModBlocks.METAL_CHESTS.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(chest.get());
             tag(BlockTags.GUARDED_BY_PIGLINS).add(chest.get());
             tag(Tags.Blocks.CHESTS).add(chest.get());
+            tag(ModTags.DESK_REACHES).add(chest.get());
         }
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.TIN_ORES);
         tag(BlockTags.NEEDS_STONE_TOOL).addTag(ModTags.TIN_ORES);

@@ -170,6 +170,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile workbenchModel = models().cube("automatic_workbench", mcLoc("block/oak_planks"), modLoc("block/automatic_workbench_top"), modLoc("block/automatic_workbench_front"), workbench, workbench, workbench)
                 .texture("particle", workbench);
         horizontalBlock(ModBlocks.WORKBENCH.get(), state -> workbenchModel);
+        ResourceLocation desk = modLoc("block/store_desk_side");
+        ModelFile deskModel = models().cube("store_desk", mcLoc("block/oak_planks"), modLoc("block/store_desk_top"), modLoc("block/store_desk_front"), desk, desk, desk).texture("particle", desk);
+        horizontalBlock(ModBlocks.STORE_DESK.get(), state -> deskModel);
         bellows();
         agitatedVat();
         boiler(ModBlocks.BOILER.get(), "boiler", "bronze_casing", "boiler_top");
