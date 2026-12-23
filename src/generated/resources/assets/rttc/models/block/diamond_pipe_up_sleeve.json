@@ -84,7 +84,7 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "rttc:block/diamond_pipe",
-    "pipe": "rttc:block/diamond_pipe"
+    "particle": "rttc:block/diamond_pipe_up",
+    "pipe": "rttc:block/diamond_pipe_up"
   }
 }

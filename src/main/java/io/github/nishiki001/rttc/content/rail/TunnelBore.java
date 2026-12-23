@@ -294,4 +294,10 @@ public class TunnelBore extends SteamLocomotive {
         this.held.clear();
         tag.getList("dug", Tag.TAG_COMPOUND).forEach(t -> ItemStack.parse(registryAccess(), t).ifPresent(this.held::add));
     }
+
+    /** So that the driver looks out of the hatch. */
+    @Override
+    protected double seatHeight() {
+        return 1.2;
+    }
 }

@@ -25,8 +25,20 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
         return super.canEnter(side) && pipe((ServerLevel) this.level, side) == null;
     }
 
+    private boolean leadsOn(ServerLevel level) {
+        for (Direction side : Direction.values()) {
+            if (ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean extract(ServerLevel level, int force, boolean simulate) {
+        if (!hasRoom() || !leadsOn(level)) {
+            return false;
+        }
         int left = ActuatorBlockEntity.ITEMS << force;
         for (Direction side : Direction.values()) {
             if (left > 0 && ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null) {
@@ -39,12 +51,10 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
     @Nullable
     @Override
     public Component problem(ServerLevel level) {
-        boolean source = false, goal = false;
+        boolean source = false;
         for (Direction side : Direction.values()) {
-            boolean pipe = pipe(level, side) != null && ItemPipeBlock.isConnected(getBlockState(), side);
-            goal |= pipe;
-            source |= !pipe && this.inventories.at(level, side) != null;
+            source |= pipe(level, side) == null && this.inventories.at(level, side) != null;
         }
-        return !source ? Extractor.noSource() : !goal ? Extractor.noGoal() : null;
+        return !source ? Extractor.noSource() : !leadsOn(level) ? Extractor.noGoal() : null;
     }
 }

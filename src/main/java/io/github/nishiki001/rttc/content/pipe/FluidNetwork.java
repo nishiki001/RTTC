@@ -58,8 +58,9 @@ final class FluidNetwork extends BlockNetwork {
             List<IFluidHandler> machines = new ArrayList<>(), tanks = new ArrayList<>();
             this.ends.forEach((pos, end) -> {
                 IFluidHandler tank = pos.equals(from) || loadedState(pos) == null ? null : end.getCapability();
-                if (tank != null) {
-                    (this.storage.contains(pos) ? tanks : machines).add(tank);
+                List<IFluidHandler> kind = this.storage.contains(pos) ? tanks : machines;
+                if (tank != null && !kind.contains(tank)) { // two ender tanks of a colour are the same one, and its room counts once
+                    kind.add(tank);
                 }
             });
             int taken = action.simulate() ? room(machines, fluid) : share(machines, fluid);

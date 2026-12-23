@@ -4,7 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeItem;
+import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.stream.Stream;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -14,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.AbstractChestBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -22,8 +27,17 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
     private static final float SCALE = 0.5F;
     private final ItemRenderer items;
 
-    static ModelResourceLocation sleeve(String pipe) {
-        return ModelResourceLocation.standalone(RTTC.id("block/" + pipe + "_sleeve"));
+    /** In the look of the arm at that side: some pipes have different ones. */
+    private static ModelResourceLocation sleeve(BlockState pipe, Direction side) {
+        Block block = pipe.getBlock();
+        String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        String arm = block instanceof SortingPipeBlock ? "_" + side.getSerializedName() : block instanceof OneWayPipeBlock && pipe.getValue(OneWayPipeBlock.OUT) == side ? "_out" : "";
+        return ModelResourceLocation.standalone(RTTC.id("block/" + name + arm + "_sleeve"));
+    }
+
+    static Stream<ModelResourceLocation> sleeves() {
+        return ModBlocks.ITEM_PIPES.values().stream().flatMap(pipe -> pipe.get().getStateDefinition().getPossibleStates().stream())
+                .flatMap(state -> Direction.stream().map(side -> sleeve(state, side))).distinct();
     }
 
     /** Two pixels, already inside of the block that the chest is in. */
@@ -32,7 +46,7 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
         pose.translate(0.5F + side.getStepX(), 0.5F + side.getStepY(), 0.5F + side.getStepZ());
         pose.mulPose(side.getRotation()); // up to where it goes
         pose.mulPose(Axis.XP.rotationDegrees(90)); // north to up
-        MovingPartRenderer.draw(sleeve(BuiltInRegistries.BLOCK.getKey(pipe.getBlock()).getPath()), pose, buffers, light, overlay);
+        MovingPartRenderer.draw(sleeve(pipe, side), pose, buffers, light, overlay);
         pose.popPose();
     }
 

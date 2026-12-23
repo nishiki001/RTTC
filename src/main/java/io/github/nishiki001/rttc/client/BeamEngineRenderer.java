@@ -77,6 +77,6 @@ final class BeamEngineRenderer extends MovingPartRenderer<BeamEngineBlockEntity>
 
     @Override
     public AABB getRenderBoundingBox(BeamEngineBlockEntity engine) {
-        return new AABB(engine.getBlockPos()).inflate(2.5, 0, 2.5).expandTowards(0, 3, 0);
+        return new AABB(engine.getBlockPos()).inflate(2.5, 0, 2.5).expandTowards(0, 3.5, 0);
     }
 }

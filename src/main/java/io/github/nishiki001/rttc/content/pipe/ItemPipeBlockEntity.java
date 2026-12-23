@@ -74,7 +74,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         return this.items;
     }
 
-    private boolean hasRoom() {
+    protected boolean hasRoom() {
         return this.items.size() < CAPACITY;
     }
 

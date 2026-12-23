@@ -19,8 +19,8 @@ public class HotAirBalloonRenderer extends EntityRenderer<HotAirBalloon> {
     static final ModelResourceLocation BASKET = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_basket"));
     static final ModelResourceLocation CLOTH = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_cloth"));
     static final ModelResourceLocation FLAME = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_flame"));
-    private static final double CLOTH_HEIGHT = 4.5; // of the middle of its block
-    private static final float CLOTH_SIZE = 1.6F;
+    private static final double CLOTH_HEIGHT = 3.85; // of the middle of its block
+    private static final float CLOTH_SIZE = 1.25F;
     private static final double FLAME_HEIGHT = 2;
     private static final int GLOW = 13;
 

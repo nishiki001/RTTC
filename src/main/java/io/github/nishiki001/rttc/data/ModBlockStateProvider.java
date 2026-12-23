@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
+import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
@@ -705,7 +706,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);
         pane(end, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
         pipeSides(item, 0, 16);
-        pipeSides(pipeModel(name + "_sleeve", texture), 14, 16); // the renderer puts it into the gap in front of a chest
         MultiPartBlockStateBuilder pipe = getMultipartBuilder(block);
         for (Direction side : Direction.values()) {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
@@ -713,11 +713,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
             pipe.part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false).end();
             if (block instanceof OneWayPipeBlock) {
                 Direction[] others = Arrays.stream(Direction.values()).filter(d -> d != side).toArray(Direction[]::new);
-                pipe.part().modelFile(pipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
-                        .part().modelFile(pipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
+                pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
+                        .part().modelFile(itemPipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
             } else {
                 String arm = block instanceof SortingPipeBlock ? name + "_" + side.getSerializedName() : name;
-                pipe.part().modelFile(pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
+                pipe.part().modelFile(block instanceof ItemPipeBlock ? itemPipeArm(arm) : pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
             }
         }
     }
@@ -1111,6 +1111,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
             cable.part().modelFile(arm).rotationX(x).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).end();
         }
+    }
+
+    /** With a sleeve, which the renderer puts into the gap in front of a chest. */
+    private BlockModelBuilder itemPipeArm(String texture) {
+        pipeSides(pipeModel(texture + "_sleeve", modLoc("block/" + texture)), 14, 16);
+        return pipeArm(texture);
     }
 
     private BlockModelBuilder pipeArm(String texture) {
@@ -1839,9 +1845,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 largeBox(basket, "#pole", x, 15, z, x + 1, 32, z + 1);
             }
         }
-        largeBox(basket, "#iron", -3, 30, 7, 19, 31, 9); // the burner hangs between the poles
-        largeBox(basket, "#iron", 7, 30, -3, 9, 31, 19);
-        largeBox(basket, "#iron", 5, 27, 5, 11, 32, 11);
+        largeBox(basket, "#iron", -3, 31, 7, 19, 32, 9); // the burner hangs between the poles
+        largeBox(basket, "#iron", 7, 31, -3, 9, 32, 19);
+        largeBox(basket, "#iron", 5, 30, 5, 11, 32, 11); // above the pilot's eyes
 
         BlockModelBuilder flame = models().withExistingParent("hot_air_balloon_flame", mcLoc("block/block")).texture("particle", mcLoc("block/fire_0")).texture("fire", mcLoc("block/fire_0"));
         flame.element().from(4, 8, 8).to(12, 18, 8).shade(false).face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#fire").end().face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#fire").end().end();

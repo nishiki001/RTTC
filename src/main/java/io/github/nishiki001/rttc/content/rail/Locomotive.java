@@ -235,7 +235,11 @@ public abstract class Locomotive extends RailCart {
     /** The driver stands behind the boiler. */
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
-        return heading().scale(-SEAT_BACK).add(0, SEAT_HEIGHT, 0);
+        return heading().scale(-SEAT_BACK).add(0, seatHeight(), 0);
+    }
+
+    protected double seatHeight() {
+        return SEAT_HEIGHT;
     }
 
     @Override

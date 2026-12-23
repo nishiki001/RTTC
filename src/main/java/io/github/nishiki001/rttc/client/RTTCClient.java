@@ -199,7 +199,7 @@ public final class RTTCClient {
             e.register(QuarryRenderer.BEAM_BEGIN);
             e.register(QuarryRenderer.BEAM_END);
             e.register(QuarryRenderer.POST_TOP);
-            ModBlocks.ITEM_PIPES.forEach((material, pipe) -> e.register(ItemPipeRenderer.sleeve(pipe.getId().getPath())));
+            ItemPipeRenderer.sleeves().forEach(e::register);
             e.register(NuclearRenderers.FUEL_ROD);
             e.register(NuclearRenderers.CHANNEL);
             e.register(NuclearRenderers.REFLECTOR);

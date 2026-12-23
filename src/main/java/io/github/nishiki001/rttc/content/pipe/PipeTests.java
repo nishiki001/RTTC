@@ -30,7 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -305,6 +307,46 @@ public final class PipeTests {
         from.tank.setFluid(new FluidStack(Fluids.WATER, 1700));
         h.onEachTick(() -> h.assertTrue(from.tank.getFluidAmount() + to.tank.getFluidAmount() == 1700 && beside.tank.isEmpty(), "nothing may be lost or go elsewhere"));
         h.succeedWhen(() -> h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything"));
+    }
+
+    /** Nothing disappears into it, and two actuators don't take anything twice. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void extractorPipesNeedAPipeToLeadOn(GameTestHelper h) {
+        extractor(h, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), Blocks.AIR, Blocks.BARREL);
+        container(h, FULL).setItem(0, new ItemStack(Items.COBBLESTONE, 40));
+        ActuatorBlockEntity actuator = h.getBlockEntity(ACTUATOR);
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(container(h, FULL).countItem(Items.COBBLESTONE) == 40 && actuator.demand() == 0, "should take nothing without a pipe to lead on");
+            h.assertTrue(actuator.problem() != null, "and say so");
+            h.setBlock(EXTRACTOR.south(), ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.NORTH));
+            h.setBlock(LINE, ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get());
+            join(h, LINE, EXTRACTOR);
+        });
+        h.runAfterDelay(390, () -> {
+            h.assertTrue(container(h, TOP).countItem(Items.COBBLESTONE) == 40, "exactly 40 should arrive");
+            h.succeed();
+        });
+    }
+
+    /** Two ender tanks of a colour are one: what doesn't fit has to stay where it is. */
+    @GameTest(template = EMPTY)
+    public static void theSameTankCountsOnce(GameTestHelper h) {
+        BlockPos pipe = new BlockPos(3, 2, 3);
+        h.setBlock(pipe.west(), ModBlocks.ENDER_TANK.get());
+        h.setBlock(pipe.east(), ModBlocks.ENDER_TANK.get());
+        h.setBlock(pipe, ModBlocks.FLUID_PIPE.get());
+        join(h, pipe);
+        ServerLevel level = h.getLevel();
+        IFluidHandler shared = level.getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(pipe.west()), Direction.EAST);
+        FluidStack before = shared.drain(Integer.MAX_VALUE, FluidAction.EXECUTE); // it belongs to the whole world
+        int size = shared.getTankCapacity(0);
+        shared.fill(new FluidStack(Fluids.WATER, size - 500), FluidAction.EXECUTE);
+        IFluidHandler entrance = new FluidPipeBlock.Entrance(level, h.absolutePos(pipe), Direction.UP);
+        int promised = entrance.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.SIMULATE), taken = entrance.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
+        shared.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
+        shared.fill(before, FluidAction.EXECUTE);
+        h.assertTrue(promised == 500 && taken == 500, "should promise what it takes: " + promised + ", " + taken);
+        h.succeed();
     }
 
     private static final BlockPos MIDDLE = new BlockPos(4, 2, 4);

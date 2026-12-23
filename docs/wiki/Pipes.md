@@ -23,6 +23,8 @@ Other pipes don't pull anything out of a chest. For that you need two things:
 1. An **Extractor Pipe** that touches the chest. It takes from everything it touches, and hands it to the pipes next to it, never to another chest.
 2. A **[Mechanical Actuator](#mechanical-actuator)** at a side of the Extractor Pipe. It is the engine: without it, the pipe takes nothing. Place it by clicking the pipe, and lead a shaft to it.
 
+Only actuators put something into an Extractor Pipe: for hoppers, pumps and machines that push things out, use another pipe. Without a pipe to lead on it takes nothing.
+
 Then go on with any other pipe; two Extractor Pipes don't connect to each other. For tanks there is the **Fluid Extractor Pipe**, which goes on into [fluid pipes](#fluid-pipes) and works the same way.
 
 ## Mechanical Actuator

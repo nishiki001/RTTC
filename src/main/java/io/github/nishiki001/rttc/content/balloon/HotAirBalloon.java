@@ -29,6 +29,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -309,5 +310,11 @@ public class HotAirBalloon extends VehicleEntity {
         balloon.setColour(stack.getOrDefault(DataComponents.BASE_COLOR, DyeColor.RED));
         balloon.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
         return balloon;
+    }
+
+    /** The cloth is a bit bigger than what bumps into things. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(0.8, 0.4, 0.8);
     }
 }

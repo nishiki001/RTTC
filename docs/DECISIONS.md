@@ -505,3 +505,4 @@
 - 2026-12-23: Crates for copper, bronze and diamond. Each is still made from the one before, so an iron crate now needs a copper one first.
 - 2026-12-23: Locomotives are closed carts as long as vanilla's (Anton: the old one looked like a toy), and share their tub, frame and wheels. The tunnel bore has its own body, nearly as big as its tunnel; only its looks changed.
 - 2026-12-23: In a block model, anything above 16 pixels needs `largeBox` or `turnedBox`: `box` takes its texture from the place in the block and gets something of another texture out there.
+- 2026-12-23: From the review of R2: an extractor pipe takes nothing without a pipe to lead on; a fluid network counts the same tank once, since two ender tanks of a colour share one and liquid was lost when its room counted twice.
