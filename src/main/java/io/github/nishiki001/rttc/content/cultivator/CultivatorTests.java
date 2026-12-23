@@ -428,6 +428,7 @@ public final class CultivatorTests {
     public static void orchardIsPickedAndBeesHelp(GameTestHelper h) {
         CultivatorBlockEntity machine = machine(h);
         plan(machine, ModItems.FRUIT_SAPLINGS.get(Fruit.LEMON), 1);
+        machine.items.switchPicked(QUARTER);
         visit(h, machine, 3);
         h.assertBlockPresent(ModBlocks.FRUIT_SAPLINGS.get(Fruit.LEMON).get(), plant(3));
         h.setBlock(plant(3), Blocks.BIRCH_LOG);
@@ -455,7 +456,7 @@ public final class CultivatorTests {
 
     /** The player decides, and may think again. The choice belongs to the plan and is saved with it. */
     @GameTest(template = EMPTY)
-    public static void fruitTreesCanBeCutForWood(GameTestHelper h) {
+    public static void fruitTreesArePickedOrCut(GameTestHelper h) {
         CultivatorBlockEntity machine = machine(h);
         var player = h.makeMockPlayer(GameType.SURVIVAL);
         CultivatorMenu menu = (CultivatorMenu) machine.createMenu(1, player.getInventory(), player);
@@ -465,22 +466,24 @@ public final class CultivatorTests {
         Item sapling = ModItems.FRUIT_SAPLINGS.get(Fruit.LEMON).get();
         plan(machine, sapling, 1);
         machine.items.extractItem(QUARTER, 1, false); // so it plants nothing
-        h.assertTrue(menu.kind(QUARTER) == Plan.ORCHARD, "picked at first");
+        h.assertTrue(menu.kind(QUARTER) == Plan.FOREST && menu.clickMenuButton(player, QUARTER) && menu.kind(QUARTER) == Plan.ORCHARD, "for wood at first, then picked");
+        CultivatorInventory loaded = new CultivatorInventory(() -> {});
+        loaded.deserializeNBT(h.getLevel().registryAccess(), machine.items.serializeNBT(h.getLevel().registryAccess()));
+        h.assertTrue(loaded.kind(QUARTER) == Plan.ORCHARD && loaded.plan(QUARTER) == sapling, "that is saved");
+        plan(machine, sapling, 2);
+        h.assertTrue(menu.kind(QUARTER) == Plan.ORCHARD, "more of the same changes nothing");
+        machine.items.extractItem(QUARTER, 2, false);
         h.setBlock(plant(3), Blocks.BIRCH_LOG);
         h.setBlock(plant(3).above(), Blocks.BIRCH_LOG);
         h.setBlock(plant(3).above(2), ModBlocks.FRUIT_LEAVES.get(Fruit.LEMON).get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
         visit(h, machine, 3);
         h.assertTrue(!machine.isFelling(QUARTER), "it stays");
-        h.assertTrue(menu.clickMenuButton(player, QUARTER) && menu.isForWood(QUARTER) && menu.kind(QUARTER) == Plan.FOREST, "now for wood");
+        h.assertTrue(menu.clickMenuButton(player, QUARTER) && menu.kind(QUARTER) == Plan.FOREST, "for wood again");
         visit(h, machine, 3);
         h.assertTrue(machine.isFelling(QUARTER), "it is cut");
-        CultivatorInventory loaded = new CultivatorInventory(() -> {});
-        loaded.deserializeNBT(h.getLevel().registryAccess(), machine.items.serializeNBT(h.getLevel().registryAccess()));
-        h.assertTrue(loaded.kind(QUARTER) == Plan.FOREST && loaded.plan(QUARTER) == sapling, "that is saved");
-        plan(machine, sapling, 2);
-        h.assertTrue(menu.isForWood(QUARTER), "more of the same changes nothing");
+        menu.clickMenuButton(player, QUARTER);
         plan(machine, ModItems.FRUIT_SAPLINGS.get(Fruit.MANGO), 1);
-        h.assertTrue(menu.kind(QUARTER) == Plan.ORCHARD, "another plan begins anew");
+        h.assertTrue(menu.kind(QUARTER) == Plan.FOREST, "another plan begins anew");
         machine.items.forget(QUARTER);
         h.succeed();
     }

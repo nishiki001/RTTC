@@ -19,7 +19,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 /** The four plans lie in their quarters of the field. */
 public class CultivatorMenu extends MachineMenu {
     public static final int HEIGHT = 226, FIELD_X = 46, FIELD_Y = 19, FIELD_SIZE = 88;
-    private static final int NEAR = 13, FAR = 59, FERTILIZER_X = 147, FERTILIZER_Y = 55, OUTPUT_Y = 112;
+    private static final int NEAR = 13, FAR = 59, FERTILIZER_X = 147, FERTILIZER_Y = 71, OUTPUT_Y = 112;
 
     private final CultivatorInventory items;
     private final ContainerData data;
@@ -120,17 +120,13 @@ public class CultivatorMenu extends MachineMenu {
     /** Null if there is no plan. */
     @Nullable
     public Plan kind(int quarter) {
-        return isForWood(quarter) ? Plan.FOREST : Plan.of(plan(quarter));
-    }
-
-    public boolean isForWood(int quarter) {
-        return (this.data.get(CultivatorBlockEntity.DATA_WOOD) >> quarter & 1) != 0;
+        return Plan.of(plan(quarter), (this.data.get(CultivatorBlockEntity.DATA_PICKED) >> quarter & 1) != 0);
     }
 
     /** The button is the number of the quarter: whether its fruit trees are picked or cut. */
     @Override
     public boolean clickMenuButton(Player player, int button) {
-        return button >= 0 && button < Field.QUARTERS && this.items.switchWood(button);
+        return button >= 0 && button < Field.QUARTERS && this.items.switchPicked(button);
     }
 
     public boolean lacksSeeds(int quarter) {

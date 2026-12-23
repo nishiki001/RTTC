@@ -69,7 +69,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     static final int FED = 100;
     private static final int LEAVES = 4; // at once
     private static final int BEES = 6000; // ticks for which they help after they were seen
-    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_WOOD = 6, DATA_PLANS = 7, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
+    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_PICKED = 6, DATA_PLANS = 7, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
     static final int PERCENT = 100;
 
     public final CultivatorInventory items = new CultivatorInventory(this::setChanged);
@@ -102,7 +102,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
                 case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
                 case DATA_WIDTH -> Field.width(Math.max(1, size));
                 case DATA_PROBLEMS -> problems();
-                case DATA_WOOD -> wood();
+                case DATA_PICKED -> picked();
                 default -> BuiltInRegistries.ITEM.getId(items.plan(index - DATA_PLANS));
             };
         }
@@ -129,13 +129,13 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         return problems;
     }
 
-    /** One bit for every quarter. */
-    private int wood() {
-        int wood = 0;
+    /** One bit for every quarter whose trees are picked. */
+    private int picked() {
+        int picked = 0;
         for (int i = 0; i < Field.QUARTERS; i++) {
-            wood |= this.items.isForWood(i) ? 1 << i : 0;
+            picked |= this.items.kind(i) == Plan.ORCHARD ? 1 << i : 0;
         }
-        return wood;
+        return picked;
     }
 
     @Override

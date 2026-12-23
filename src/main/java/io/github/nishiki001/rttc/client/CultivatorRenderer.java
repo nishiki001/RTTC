@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.phys.AABB;
 
 /** Shows the four quarters of the field while one holds a wrench. */
@@ -32,8 +33,9 @@ final class CultivatorRenderer implements BlockEntityRenderer<CultivatorBlockEnt
         Field field = Field.of(at, facing, Math.max(1, CultivatorBlock.sizeAt(machine.getLevel(), at, facing, 0)));
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         for (int i = 0; i < Field.QUARTERS; i++) {
-            AABB quarter = AABB.encapsulatingFullBlocks(field.place(i, 0), field.place(i, field.places() - 1)).move(-at.getX(), -at.getY(), -at.getZ()).setMaxY(0.5).deflate(0.05);
-            LevelRenderer.renderLineBox(pose, lines, quarter, 1, 0.8F, 0.1F, 1);
+            AABB quarter = AABB.encapsulatingFullBlocks(field.place(i, 0), field.place(i, field.places() - 1)).move(-at.getX(), -at.getY(), -at.getZ()).setMaxY(0.5).deflate(0.08);
+            int colour = CultivatorScreen.COLOURS[i];
+            LevelRenderer.renderLineBox(pose, lines, quarter, FastColor.ARGB32.red(colour) / 255F, FastColor.ARGB32.green(colour) / 255F, FastColor.ARGB32.blue(colour) / 255F, 1);
         }
     }
 

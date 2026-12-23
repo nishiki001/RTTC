@@ -32,19 +32,25 @@ public enum Plan {
         return this == FOREST || this == ORCHARD;
     }
 
-    /** Trees with something to pick can be cut for their wood as well; the player decides. */
-    public static boolean canChoose(Item item) {
-        return of(item) == ORCHARD;
+    /** Trees with something to pick. They are cut for their wood as long as the player doesn't say otherwise. */
+    public static boolean canPick(Item item) {
+        return item instanceof BlockItem blockItem && ModBlocks.FRUIT_SAPLINGS.values().stream().anyMatch(sapling -> sapling.get() == blockItem.getBlock());
     }
 
-    /** What it is at first. Null if it can't be planted by the machine. */
+    /** {@code picked} is what the player chose for trees with fruit. */
+    @Nullable
+    public static Plan of(Item item, boolean picked) {
+        return picked && canPick(item) ? ORCHARD : of(item);
+    }
+
+    /** Null if it can't be planted by the machine. */
     @Nullable
     public static Plan of(Item item) {
         return switch (item instanceof BlockItem blockItem ? blockItem.getBlock() : null) {
             case null -> null;
             case TorchflowerCropBlock torchflower -> null; // turns into a flower, which the machine leaves alone
             case MangrovePropaguleBlock mangrove -> null; // stands on roots
-            case SaplingBlock sapling -> ModBlocks.FRUIT_SAPLINGS.values().stream().anyMatch(s -> s.get() == sapling) ? ORCHARD : FOREST;
+            case SaplingBlock sapling -> FOREST;
             case StemBlock stem -> STEMS;
             case SugarCaneBlock cane -> CANE;
             case TeaBushBlock tea -> BUSHES;

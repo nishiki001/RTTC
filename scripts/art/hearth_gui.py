@@ -128,42 +128,16 @@ def cultivator():
         for y in range(19 + 11, 106, 11):  # marks, which the filled part has, too
             d.line((x + (6 if (y - 19) % 22 else 4), y, x + 11, y), fill=(92, 78, 56))
     d.rectangle((44, 17, 135, 108), fill=WAXED[1], outline=dark)
-    for x, y in [(147, 55), (176 + 1, 1)] + [(8 + i * 18, y) for y in (112, 144, 162, 180, 202) for i in range(9)]:
+    for x, y in [(147, 71), (176 + 1, 1)] + [(8 + i * 18, y) for y in (112, 144, 162, 180, 202) for i in range(9)]:
         box(d, x - 1, y - 1, 18, 18, slot, dark, light)
-    d.rectangle((146, 74, 163, 78), fill=(38, 32, 24), outline=dark)
+    d.rectangle((146, 90, 163, 94), fill=(38, 32, 24), outline=dark)
     return im
 
 
-BASKET = """
-.....g..
-....gg..
-..rrgr..
-.rwrrrr.
-.rrrrrr.
-.rrrrrd.
-.rrrrdd.
-..rrdd..
-"""
-AXE = """
-..iiw...
-.iiiib..
-.iidibi.
-.iidbii.
-....b...
-...b....
-..b.....
-.b......
-"""
-
-
-def button(picture):
-    im = Image.new("RGBA", (12, 12))
-    box(ImageDraw.Draw(im), 0, 0, 12, 12, WAXED[3], WAXED[5], WAXED[0])
-    colours = {"g": (74, 140, 48), "r": (212, 44, 36), "w": (250, 236, 226), "d": (148, 24, 24), "i": (206, 210, 214), "b": (112, 74, 34)}
-    for y, row in enumerate(picture.split()):
-        for x, c in enumerate(row):
-            if c != ".":
-                im.putpixel((x + 2, y + 2), (*colours[c], 255))
+def button(fill, light, dark):
+    """The screen draws a border in the colour of the quarter around it, and an item on it."""
+    im = Image.new("RGBA", (18, 18))
+    box(ImageDraw.Draw(im), 1, 1, 16, 16, fill, light, dark)
     return im
 
 
@@ -313,7 +287,7 @@ save("sprites/hearth/flame_cold", flame_button(((112, 112, 112), (128, 128, 128)
 save("sprites/hearth/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))
 save("sprites/hearth/flame_lit", flame_button(hot, (64, 36, 26), False, 2), 2, 6, FLAME[3])
 save("cultivator", cultivator())
-save("sprites/cultivator/pick", button(BASKET))
-save("sprites/cultivator/cut", button(AXE))
+save("sprites/cultivator/button", button(WAXED[4], (255, 246, 214), WAXED[1]))
+save("sprites/cultivator/button_off", button((150, 146, 138), (178, 174, 166), (112, 108, 100)))
 save("sprites/electric/water", cylinder(water))
 save("sprites/electric/tall_energy", cylinder(charge))
