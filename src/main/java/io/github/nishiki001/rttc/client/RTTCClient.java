@@ -84,6 +84,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
+            e.registerEntityRenderer(ModEntities.AIRSHIP.get(), AirshipRenderer::new);
             e.registerEntityRenderer(ModEntities.CABLE_CAR.get(), CableCarRenderer::new);
             e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
             e.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
@@ -216,6 +217,10 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(BowlingBallRenderer.BALL);
             e.register(BowlingPinsRenderer.PIN);
+            e.register(AirshipRenderer.GONDOLA);
+            e.register(AirshipRenderer.HULL);
+            e.register(AirshipRenderer.FINS);
+            e.register(AirshipRenderer.PROPELLER);
             e.register(CableCarRenderer.CABIN);
             e.register(CablePostRenderer.ROPE);
             e.register(CablePostRenderer.ARM);
@@ -294,6 +299,7 @@ public final class RTTCClient {
             e.register(NightVisionKey.KEY);
         });
         NeoForge.EVENT_BUS.addListener(HornKey::onTick);
+        NeoForge.EVENT_BUS.addListener(AirshipRenderer::onTick);
         NeoForge.EVENT_BUS.addListener(NightVisionKey::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);

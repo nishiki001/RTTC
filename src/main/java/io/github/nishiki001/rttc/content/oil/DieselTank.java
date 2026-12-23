@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
+import java.util.function.Predicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,12 +33,17 @@ public final class DieselTank extends FluidTank {
 
     /** The other kind as well, so that nobody has to empty a tank first. */
     private static FluidStack mixed(FluidTank tank, FluidStack more) {
-        return tank.isEmpty() || !isDiesel(more) ? more : tank.getFluid().copyWithAmount(more.getAmount());
+        return !isDiesel(tank.getFluid()) || !isDiesel(more) ? more : tank.getFluid().copyWithAmount(more.getAmount());
     }
 
     /** The same for a machine. */
     public static SavedTank of(BlockEntity owner, int capacity) {
-        return new SavedTank(owner, capacity, DieselTank::isDiesel) {
+        return of(owner, capacity, DieselTank::isDiesel);
+    }
+
+    /** For one that can hold something else instead. */
+    public static SavedTank of(BlockEntity owner, int capacity, Predicate<FluidStack> valid) {
+        return new SavedTank(owner, capacity, valid) {
             @Override
             public int fill(FluidStack resource, FluidAction action) {
                 return super.fill(mixed(this, resource), action);

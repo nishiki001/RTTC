@@ -378,6 +378,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         alarm();
         radio();
         hotAirBalloon();
+        airship();
         steamboat();
         stationClock();
         keypad();
@@ -2534,6 +2535,65 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (int angle : new int[] {0, 45}) {
             box(wheel, angle, "#metal", 6, 0, 7.5F, 10, 16, 8.5F);
             box(wheel, angle, "#metal", 6, 7.5F, 0, 10, 8.5F, 16);
+        }
+    }
+
+    /** Points north. The hull is one half, from the tip to the middle, which is at the end of the model. */
+    private void airship() {
+        BlockModelBuilder gondola = part("airship_gondola", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
+                .texture("crate", mcLoc("block/barrel_side"));
+        largeBox(gondola, "#metal", -4, 1, -12, 20, 3, 28);
+        largeBox(gondola, "#iron", 6, 0, -10, 10, 1, 26); // keel
+        for (int side : new int[] {-4, 18}) {
+            largeBox(gondola, "#metal", side, 3, -10, side + 2, 12, 26);
+            largeBox(gondola, "#iron", side - 0.5F, 12, -10.5F, side + 2.5F, 13, 26.5F);
+        }
+        largeBox(gondola, "#metal", -2, 3, -14, 18, 10, -10); // bow
+        largeBox(gondola, "#metal", 2, 4, -16, 14, 9, -14);
+        largeBox(gondola, "#iron", -4, 10, -14, 20, 11, -10);
+        largeBox(gondola, "#metal", -4, 3, 26, 20, 12, 28);
+        for (int row : new int[] {-3, 10}) { // seats
+            largeBox(gondola, "#seat", -1, 3, row, 7, 6, row + 7);
+            largeBox(gondola, "#seat", 9, 3, row, 17, 6, row + 7);
+            largeBox(gondola, "#seat", -1, 6, row + 6, 7, 13, row + 8);
+            largeBox(gondola, "#seat", 9, 6, row + 6, 17, 13, row + 8);
+        }
+        largeBox(gondola, "#crate", -1, 3, 19, 17, 12, 26);
+        for (int x : new int[] {-3, 18}) { // up to the hull
+            for (int z : new int[] {-9, 24}) {
+                largeBox(gondola, "#iron", x, 12, z, x + 1, 32, z + 1);
+            }
+        }
+        for (int side : new int[] {-16, 26}) { // the engines
+            largeBox(gondola, "#dark", side, 9, 20, side + 6, 15, 32);
+            largeBox(gondola, "#iron", side + 1, 10, 19, side + 5, 14, 20);
+        }
+        largeBox(gondola, "#iron", -10, 11, 24, -4, 13, 26);
+        largeBox(gondola, "#iron", 20, 11, 24, 26, 13, 26);
+        BlockModelBuilder propeller = models().withExistingParent("airship_propeller", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("wood", modLoc("block/treated_planks")).texture("particle", "#wood");
+        box(propeller, "#iron", 7, 7, 6, 9, 9, 10);
+        largeBox(propeller, "#wood", 7, -3, 7.5F, 9, 7, 8.5F);
+        largeBox(propeller, "#wood", 7, 9, 7.5F, 9, 19, 8.5F);
+
+        BlockModelBuilder hull = models().withExistingParent("airship_hull", mcLoc("block/block")).texture("particle", mcLoc("block/white_wool")).texture("cloth", mcLoc("block/white_wool"));
+        float[][] rings = {{5, -16, -14}, {9, -14, -10}, {13, -10, -4}, {17, -4, 5}, {20, 5, 16}, {22, 16, 32}}; // half as wide as, from and to
+        for (float[] ring : rings) { // eight sides, every other one in its colour
+            float far = ring[0], half = far * 0.414F;
+            for (int part = 0; part < 4; part++) {
+                float less = 0.02F * part, x = part % 2 == 0 ? far : half, y = part % 2 == 0 ? half : far, deep = Math.min(16, ring[2] - ring[1]);
+                boolean slanted = part >= 2;
+                var element = hull.element().from(8 - x, 8 - y, ring[1] + less).to(8 + x, 8 + y, ring[2] - (ring[2] == 32 ? 0 : less));
+                if (slanted) {
+                    element.rotation().origin(8, 8, 8).axis(Direction.Axis.Z).angle(45).end();
+                }
+                element.allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? deep : 16, face.getAxis() == Direction.Axis.Y ? deep : 16).texture("#cloth").tintindex(slanted ? -1 : 0)).end();
+            }
+        }
+        BlockModelBuilder fins = models().withExistingParent("airship_fins", mcLoc("block/block")).texture("particle", mcLoc("block/white_wool")).texture("cloth", mcLoc("block/white_wool"));
+        for (int step = 0; step < 2; step++) { // a cross at the end
+            float out = step == 0 ? 20 : 24, from = step == 0 ? -14 : -10, to = step == 0 ? -10 : 2;
+            fins.element().from(7, 8 - out, from).to(9, 8 + out, to).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture("#cloth").tintindex(0)).end();
+            fins.element().from(8 - out, 7, from).to(8 + out, 9, to).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture("#cloth").tintindex(0)).end();
         }
     }
 

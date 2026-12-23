@@ -552,6 +552,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.AIRSHIP.get(), (ship, side) -> ship.tanks);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.AIRSHIP.get(), (ship, context) -> new InvWrapper(ship.cargo));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.AIRSHIP.get(), (ship, side) -> new InvWrapper(ship.cargo));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
         for (Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>> type : List.<Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>>>of(OXYGEN_VENT, GREENHOUSE)) {

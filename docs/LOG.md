@@ -69,3 +69,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a dart board with rings and rounds of three darts, and a bowling lane: ten pins, a ball that rolls and comes back, strikes and spares as everywhere. Both keep a list of the best eight, and a display board can show it. Confetti for a new record.
 - **How to get it:** planks, dyes, string and coal; possible on the first day.
 - **Not tried by hand:** a whole game of ten frames, and two real players taking turns.
+
+### Airship
+- **What:** four seats and the hold of a large chest, on diesel. It stays at its height by itself, up with jump and down with the sprint key. Filled with helium from the fusion reactor it is nearly twice as fast and needs no diesel to stay up.
+- **Also:** fuel pumps take helium. Road car, balloon and airship now share their code.
+- **How to get it:** a hot air balloon, wool, steel plates, pistons and a chest.
+- **Not tried by hand:** four real players on board, and a very long flight over new land.

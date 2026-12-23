@@ -27,7 +27,7 @@ What [asphalt](Oil.md#what-else) is really for.
 | Fluid Pipe | Copper Tank | Fluid Pipe |
 | Steel Plate | Steel Plate | Steel Plate |
 
-Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
+Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, [airship](Balloon.md#airship) and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
 
 ## Race Track
 

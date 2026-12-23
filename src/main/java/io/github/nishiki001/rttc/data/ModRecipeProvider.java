@@ -1070,6 +1070,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FUEL_PUMP).pattern("SGS").pattern("PTP").pattern("SSS").define('S', ModTags.STEEL_PLATES).define('G', ModItems.GAUGE).define('P', ModBlocks.FLUID_PIPE).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.AIRSHIP).pattern("WWW").pattern("SBS").pattern("PCP").define('W', ItemTags.WOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.HOT_AIR_BALLOON)
+                .define('P', Items.PISTON).define('C', Tags.Items.CHESTS_WOODEN).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)
                 .define('E', Items.PISTON).define('C', Items.COAL_BLOCK).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.FINISH_LINE, 6).pattern("WBW").pattern("BWB").define('W', Tags.Items.DYES_WHITE).define('B', Tags.Items.DYES_BLACK).unlockedBy("has_dye", has(Tags.Items.DYES_BLACK)).save(output);

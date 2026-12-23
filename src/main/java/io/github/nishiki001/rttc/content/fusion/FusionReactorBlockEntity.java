@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.fusion;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.TerminalOwner;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -76,7 +78,7 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
     public final InputSlot lithium = new InputSlot(this, stack -> stack.is(ModItems.LITHIUM));
     /** With room to spare: a terminal without a cable keeps its part of the room free, and the rest must be enough. */
     final EnergyStore heat = new EnergyStore(1.1 * IGNITION, Double.MAX_VALUE);
-    private final IFluidHandler gases = new Gases();
+    private final IFluidHandler gases = SeveralTanks.of(TankAccess.fillOnly(this.deuterium), TankAccess.fillOnly(this.nitrogen), TankAccess.drainOnly(this.helium));
     private final MultiblockWatch watch = new MultiblockWatch(FusionReactorBlock.PATTERN, this::findHatches);
 
     private Phase phase = Phase.OFF;
@@ -388,43 +390,4 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    /** Fuel and cold go in through every fluid hatch, helium comes out when somebody pulls. It never pushes, or helium would get into the pipes for the fuel. */
-    private final class Gases implements IFluidHandler {
-        private final List<FluidTank> tanks = List.of(FusionReactorBlockEntity.this.deuterium, FusionReactorBlockEntity.this.nitrogen, FusionReactorBlockEntity.this.helium);
-
-        @Override
-        public int getTanks() {
-            return this.tanks.size();
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int slot) {
-            return this.tanks.get(slot).getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int slot) {
-            return this.tanks.get(slot).getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int slot, FluidStack stack) {
-            return slot < 2 && this.tanks.get(slot).isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return this.tanks.get(0).fill(resource, action) + this.tanks.get(1).fill(resource, action); // each takes only its own
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return this.tanks.get(2).drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return this.tanks.get(2).drain(maxDrain, action);
-        }
-    }
-}
+    /** Fuel and cold go in through every fluid hatch, helium comes out when somebody pulls. It never pushes, or helium would get into the pipes for the fuel. */}

@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:hot_air_balloon",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:airship"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.airship.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:airship"
+    },
+    "title": {
+      "translate": "advancements.rttc.airship.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

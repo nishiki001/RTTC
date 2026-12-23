@@ -1,13 +1,12 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.road.RoadCar;
+import io.github.nishiki001.rttc.machine.DrivenVehicle;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -41,8 +40,8 @@ public record Horn() implements CustomPacketPayload {
 
     @Nullable
     private static SoundEvent of(Entity vehicle) {
-        if (vehicle instanceof RoadCar) {
-            return SoundEvents.NOTE_BLOCK_BIT.value();
+        if (vehicle instanceof DrivenVehicle driven) {
+            return driven.horn();
         }
         if (vehicle instanceof Locomotive locomotive) {
             return locomotive.horn(); // also without a train

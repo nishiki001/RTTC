@@ -652,8 +652,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.weather_station.thunder.forever", "Thunderstorm, and it stays that way");
         add("block.rttc.showcase", "Showcase");
         add("block.rttc.fuel_pump", "Fuel Pump");
-        add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars and diesel locomotives that stop within 3 blocks.");
-        add("message.rttc.fuel_pump", "Diesel: %s of %s buckets");
+        add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars, airships and diesel locomotives that stop within 3 blocks. A pump with helium fills airships.");
+        add("message.rttc.fuel_pump", "%s: %s of %s buckets");
         add("block.rttc.finish_line", "Finish Line");
         add("message.rttc.finish_line.go", "The clock runs. Come back here after a lap");
         add("message.rttc.finish_line.lap", "Lap: %s  Best: %s");
@@ -1131,7 +1131,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.steamboat", "A boat with a chest. While there is coal in the chest it goes twice as fast as other boats, and one piece lasts for 80 seconds. Sneak and right-click, or open your inventory on board, for the chest.");
         add("message.rttc.balloon.fuel", "Hold jump to rise. Coal for %s:%s min");
         add("message.rttc.balloon.no_coal", "Out of coal");
-        add("message.rttc.balloon.no_room", "It needs a place 3 blocks wide and 6 high");
+        add("message.rttc.vehicle.no_room", "It needs a place %s blocks wide and %s high");
+        add("item.rttc.airship", "Airship");
+        add("entity.rttc.airship", "Airship");
+        add("message.rttc.airship.hot_air", "Diesel: %s of %s buckets. Helium: %s of %s. Jump rises, sprint sinks");
+        add("message.rttc.airship.light", "Diesel: %s of %s buckets. Full of helium. Jump rises, sprint sinks");
+        add("jei.rttc.airship", "Four seats and the hold of a large chest, on diesel. It stays at its height by itself; jump rises, the key for sprinting sinks. Sneak and right-click, or open your inventory on board, for the hold. 8 buckets of helium make it nearly twice as fast, and it needs no more diesel to stay up.");
         add("jei.rttc.hot_air_balloon", "Carries two. Hold jump to rise, let go to sink, and steer as you walk. It burns coal from the burner or from the pilot's pockets. A dye changes its colour.");
         add("block.rttc.steam_cannon", "Steam Cannon");
         add("message.rttc.steam_cannon.aim", "Aims %s° up");

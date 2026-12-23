@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
@@ -53,7 +55,7 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
             otherInputChanged();
         }
     };
-    public final IFluidHandler fluids = new Tanks();
+    public final IFluidHandler fluids = SeveralTanks.of(TankAccess.fillOnly(this.liquid), TankAccess.drainOnly(this.tank));
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     @Nullable
     private Map<Fluid, ElectrolyzingRecipe> fluidRecipes;
@@ -179,41 +181,4 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
         this.liquid.readFromNBT(registries, tag.getCompound("liquid"));
     }
 
-    /** Liquid goes in, gas comes out, on every side. */
-    private final class Tanks implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 2;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int slot) {
-            return slot == 0 ? ElectrolyzerBlockEntity.this.liquid.getFluid() : ElectrolyzerBlockEntity.this.tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int slot) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int slot, FluidStack stack) {
-            return slot == 0 && ElectrolyzerBlockEntity.this.liquid.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return ElectrolyzerBlockEntity.this.liquid.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return ElectrolyzerBlockEntity.this.tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return ElectrolyzerBlockEntity.this.tank.drain(maxDrain, action);
-        }
-    }
-}
+    /** Liquid goes in, gas comes out, on every side. */}

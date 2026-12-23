@@ -1,7 +1,11 @@
 package io.github.nishiki001.rttc.content.balloon;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
+import io.github.nishiki001.rttc.machine.VehicleItem;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +15,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -18,8 +23,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -134,6 +142,91 @@ public final class BalloonTests {
         var there = h.getLevel().getEntitiesOfClass(HotAirBalloon.class, h.getBounds());
         there.forEach(HotAirBalloon::discard);
         h.assertTrue(stack.isEmpty() && there.size() == 1, "should stand there");
+        h.succeed();
+    }
+
+    private static Airship airship(GameTestHelper h, double y) {
+        BlockPos.betweenClosed(0, 0, 0, 7, 0, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        Airship ship = VehicleItem.at(ModEntities.AIRSHIP.get(), h.getLevel(), h.absoluteVec(new Vec3(4, y, 4)), 0);
+        h.getLevel().addFreshEntity(ship);
+        return ship;
+    }
+
+    private static int fill(IFluidHandler tanks, Fluid fluid, int amount) {
+        return tanks.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void airshipFliesWhereItPoints(GameTestHelper h) {
+        Vec3 east = new Vec3(1, 0, 0), hot = Vec3.ZERO, light = Vec3.ZERO;
+        for (int i = 0; i < 200; i++) {
+            hot = Airship.fly(hot, east, 1, 0, Airship.HOT_AIR);
+            light = Airship.fly(light, east, 1, 0.3, Airship.LIGHT);
+        }
+        h.assertTrue(Math.abs(hot.x - Airship.HOT_AIR) < 0.001 && hot.y == 0 && hot.z == 0, "ahead at one height: " + hot);
+        h.assertTrue(Math.abs(light.x - Airship.LIGHT) < 0.001 && Math.abs(light.y - 0.3) < 0.001, "faster, and up: " + light);
+        for (int i = 0; i < 200; i++) {
+            light = Airship.fly(light, new Vec3(0, 0, 1), 0, 0, Airship.LIGHT);
+        }
+        h.assertTrue(light.length() < 0.001, "comes to a stop: " + light);
+        h.succeed();
+    }
+
+    /** With a pilot it stays where it is, but hot air needs diesel for that. */
+    @GameTest(template = EMPTY, timeoutTicks = 150)
+    public static void airshipStaysUp(GameTestHelper h) {
+        Airship ship = airship(h, 1.6);
+        Player pilot = h.makeMockPlayer(GameType.SURVIVAL);
+        fill(ship.tanks, ModFluids.DIESEL.source.get(), 10);
+        h.assertTrue(pilot.startRiding(ship), "gets in");
+        double floor = h.absolutePos(new BlockPos(4, 1, 4)).getY();
+        double[] high = {0};
+        h.runAfterDelay(20, () -> high[0] = ship.getY());
+        h.runAfterDelay(30, () -> h.assertTrue(ship.getY() == high[0] && high[0] > floor + 0.3, "stays: " + (ship.getY() - floor)));
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(ship.onGround() && ship.status().getString().contains("0.0"), "the diesel is used up, and it comes down");
+            h.assertTrue(fill(ship.tanks, ModFluids.HELIUM.get(), 9000) == Airship.HELIUM && ship.status().getString().contains("Full of helium"), "takes helium");
+            ship.setPos(ship.position().add(0, 0.5, 0));
+        });
+        h.runAfterDelay(110, () -> {
+            boolean up = ship.getY() > floor + 0.3;
+            pilot.stopRiding();
+            ship.discard();
+            h.assertTrue(up, "needs no diesel any more");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void airshipKeepsItsHelium(GameTestHelper h) {
+        Airship ship = airship(h, 1);
+        BlockPos at = new BlockPos(1, 1, 1);
+        h.setBlock(at, ModBlocks.FUEL_PUMP.get());
+        FuelPumpBlockEntity pump = h.getBlockEntity(at);
+        h.assertTrue(fill(pump.tank, ModFluids.HELIUM.get(), 16000) == 16000 && fill(pump.tank, ModFluids.DIESEL.source.get(), 1000) == 0, "a pump takes helium, but nothing on top of it");
+        for (int i = 0; i < 10; i++) {
+            pump.pump();
+        }
+        h.assertTrue(pump.tank.getFluidAmount() == 8000, "fills it: " + pump.tank.getFluidAmount());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.YELLOW_DYE));
+        ship.interact(player, InteractionHand.MAIN_HAND);
+        for (int i = 0; i < Airship.SEATS; i++) {
+            h.assertTrue(h.makeMockPlayer(GameType.SURVIVAL).startRiding(ship), "seat " + i);
+        }
+        h.assertFalse(player.startRiding(ship), "only four");
+        ship.ejectPassengers();
+        ship.cargo.setItem(53, new ItemStack(Items.DIAMOND, 5));
+        CompoundTag saved = ship.saveWithoutId(new CompoundTag());
+        ship.hurt(h.getLevel().damageSources().playerAttack(player), 100);
+        h.assertItemEntityCountIs(Items.DIAMOND, new BlockPos(4, 1, 4), 4, 5);
+        ItemStack item = h.getEntities(EntityType.ITEM).stream().map(ItemEntity::getItem).filter(stack -> stack.is(ModItems.AIRSHIP)).findFirst().orElseThrow();
+        Airship again = VehicleItem.at(ModEntities.AIRSHIP.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 1, 4)), 0), loaded = VehicleItem.at(ModEntities.AIRSHIP.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 1, 4)), 0);
+        EntityType.updateCustomEntityTag(h.getLevel(), null, again, item.get(DataComponents.ENTITY_DATA));
+        h.assertTrue(again.colour() == DyeColor.YELLOW && again.status().getString().contains("Full of helium") && again.cargo.isEmpty(), "keeps colour and helium, but the cargo fell out only once");
+        loaded.load(saved);
+        h.assertTrue(loaded.cargo.getItem(53).getCount() == 5, "the hold is saved");
+        h.killAllEntities();
         h.succeed();
     }
 }

@@ -25,3 +25,25 @@ for y, row in enumerate(ROWS, 2):
         if c != ".":
             im.putpixel((x, y), (*COLOURS[c], 255))
 im.save(OUT / "road_car.png", optimize=True)
+
+AIRSHIP = """
+.....RRRRRR.....
+...RRwwwwwwRR...
+dRRRrrrrrrrrRRR.
+ddRwwwwwwwwwwwRR
+dddrrrrrrrrrrrrr
+ddrwwwwwwwwwwwrr
+d.ddrrrrrrrrrd..
+....ddddddddd...
+....i.......i...
+....i.......i...
+...kssssssssss..
+.i.gsyssyssyss..
+.igksssssssss...
+.i..iiiiiiii....""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(AIRSHIP, 1):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*COLOURS[c], 255))
+im.save(OUT / "airship.png", optimize=True)

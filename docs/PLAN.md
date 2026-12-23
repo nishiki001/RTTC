@@ -332,7 +332,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Chores**: the leather vat takes 5 minutes and waits without power, the large rocket has four seats and brings moon dust.
 - [x] C. **Cable car**: a cabin for four on a rope between two stations, uphill, too.
 - [x] D. **Dart board and bowling lane**.
-- [ ] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
+- [x] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
 - [ ] F. **Balloons on a string** with helium: for lamps, crates and cows.
 - Not: automatic crafting (the workbench does it), submarine, billiards, a camera (server storage), a storage terminal for now.
 

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.SofaSeat;
 import io.github.nishiki001.rttc.content.games.BowlingBall;
@@ -41,6 +42,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<TunnelBore>> TUNNEL_BORE = ModRegistries.ENTITY_TYPES.register("tunnel_bore",
             () -> EntityType.Builder.<TunnelBore>of(TunnelBore::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("tunnel_bore"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Airship>> AIRSHIP = ModRegistries.ENTITY_TYPES.register("airship",
+            () -> EntityType.Builder.<Airship>of(Airship::new, MobCategory.MISC).sized(Airship.WIDTH, Airship.HEIGHT).clientTrackingRange(12).build("airship"));
     public static final DeferredHolder<EntityType<?>, EntityType<HotAirBalloon>> HOT_AIR_BALLOON = ModRegistries.ENTITY_TYPES.register("hot_air_balloon",
             () -> EntityType.Builder.<HotAirBalloon>of(HotAirBalloon::new, MobCategory.MISC).sized(HotAirBalloon.WIDTH, HotAirBalloon.HEIGHT).clientTrackingRange(10).build("hot_air_balloon"));
 

@@ -4,9 +4,11 @@ import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.DrivenVehicle;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -31,7 +33,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
     public static final int RANGE = 3;
     private static final int INTERVAL = 20;
 
-    public final FluidTank tank = DieselTank.of(this, BUCKETS * FluidType.BUCKET_VOLUME);
+    public final FluidTank tank = DieselTank.of(this, BUCKETS * FluidType.BUCKET_VOLUME, fluid -> DieselTank.isDiesel(fluid) || fluid.is(ModFluids.HELIUM));
 
     public FuelPumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FUEL_PUMP.get(), pos, state);
@@ -43,8 +45,8 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
         }
     }
 
-    void pump() {
-        for (Entity vehicle : this.level.getEntities((Entity) null, new AABB(this.worldPosition).inflate(RANGE, 1, RANGE), entity -> entity instanceof RoadCar || entity instanceof DieselLocomotive)) {
+    public void pump() {
+        for (Entity vehicle : this.level.getEntities((Entity) null, new AABB(this.worldPosition).inflate(RANGE, 1, RANGE), entity -> entity instanceof DrivenVehicle || entity instanceof DieselLocomotive)) {
             IFluidHandler to = vehicle.getCapability(Capabilities.FluidHandler.ENTITY, null);
             if (to != null && !FluidUtil.tryFluidTransfer(to, this.tank, FluidType.BUCKET_VOLUME, true).isEmpty()) {
                 this.level.playSound(null, this.worldPosition, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.5F, 0.8F);
@@ -54,7 +56,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
 
     @Override
     public Component describe() {
-        return Component.translatable("message.rttc.fuel_pump", String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
+        return Component.translatable("message.rttc.fuel_pump", this.tank.isEmpty() ? ModFluids.DIESEL.source.get().getFluidType().getDescription() : this.tank.getFluid().getHoverName(), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
     }
 
     @Override

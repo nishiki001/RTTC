@@ -23,7 +23,7 @@ public class BalloonItem extends Item {
         HotAirBalloon balloon = HotAirBalloon.place(level, context.getClickLocation(), context.getItemInHand());
         if (!level.noCollision(balloon, balloon.getBoundingBox())) {
             if (level.isClientSide && context.getPlayer() != null) {
-                context.getPlayer().displayClientMessage(Component.translatable("message.rttc.balloon.no_room"), true);
+                context.getPlayer().displayClientMessage(Component.translatable("message.rttc.vehicle.no_room", 3, 6), true);
             }
             return InteractionResult.FAIL;
         }

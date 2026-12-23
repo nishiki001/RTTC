@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.biofuel;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.oil.RefineryBlock;
 import io.github.nishiki001.rttc.content.oil.RefiningBlockEntity;
@@ -28,7 +29,7 @@ public class BioRefineryBlockEntity extends RefiningBlockEntity {
 
     public final FluidTank oil = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.PLANT_OIL.source)), ethanol = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.ETHANOL.source));
     public final FluidTank fuel = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.BIODIESEL.source));
-    private final IFluidHandler inlet = new Inlet(), outlet = TankAccess.drainOnly(this.fuel);
+    private final IFluidHandler inlet = SeveralTanks.of(TankAccess.fillOnly(this.oil), TankAccess.fillOnly(this.ethanol)), outlet = TankAccess.drainOnly(this.fuel);
 
     public BioRefineryBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BIO_REFINERY.get(), pos, state, WATTS);
@@ -110,46 +111,5 @@ public class BioRefineryBlockEntity extends RefiningBlockEntity {
     public void panel(Panel panel) {
         super.panel(panel);
         panel.tank(this.oil).tank(this.ethanol).tank(this.fuel);
-    }
-
-    private final class Inlet implements IFluidHandler {
-        private FluidTank tank(int slot) {
-            return slot == 0 ? BioRefineryBlockEntity.this.oil : BioRefineryBlockEntity.this.ethanol;
-        }
-
-        @Override
-        public int getTanks() {
-            return 2;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int slot) {
-            return tank(slot).getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int slot) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int slot, FluidStack stack) {
-            return tank(slot).isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank(0).fill(resource, action) + tank(1).fill(resource, action); // each takes only its own
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

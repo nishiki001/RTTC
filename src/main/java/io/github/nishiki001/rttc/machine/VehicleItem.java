@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.machine;
 
 import java.util.function.Supplier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -45,6 +46,9 @@ public class VehicleItem<T extends Entity> extends Item {
         }
         T vehicle = at(this.type.get(), level, hit.getLocation(), player.getYRot());
         if (!level.noCollision(vehicle, vehicle.getBoundingBox())) {
+            if (level.isClientSide) {
+                player.displayClientMessage(Component.translatable("message.rttc.vehicle.no_room", (int) Math.ceil(vehicle.getBbWidth()), (int) Math.ceil(vehicle.getBbHeight())), true);
+            }
             return InteractionResultHolder.fail(stack);
         }
         if (level instanceof ServerLevel server) {
