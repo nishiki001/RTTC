@@ -249,7 +249,10 @@ public class ModRecipeProvider extends RecipeProvider {
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.GOLD), Tags.Items.INGOTS_GOLD);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD), ItemTags.PLANKS);
-        pipes(output, ModItems.FLUID_PIPE, ModTags.COPPER_PLATES);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_PIPE, 8).pattern(" W ").pattern("PGP")
+                .define('W', ModItems.BEESWAX).define('P', ModTags.COPPER_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
+        bees(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_EXTRACTOR_PIPE).requires(ModItems.FLUID_PIPE).requires(ItemTags.PLANKS)
                 .unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACTUATOR)
@@ -905,6 +908,23 @@ public class ModRecipeProvider extends RecipeProvider {
         new SingleItemRecipeBuilder(RecipeCategory.BUILDING_BLOCKS, SawingRecipe::new, Ingredient.of(from), to, count)
                 .unlockedBy("has_wood", has(from))
                 .save(output, RTTC.id("sawing/" + getItemName(to)));
+    }
+
+    private static void bees(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BEE_SMOKER).pattern(" L").pattern("CK").pattern("CC")
+                .define('L', Tags.Items.LEATHERS).define('C', Tags.Items.INGOTS_COPPER).define('K', ItemTags.COALS)
+                .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SKEP).pattern(" W ").pattern("W W").pattern("WWW").define('W', Tags.Items.CROPS_WHEAT)
+                .unlockedBy("has_wheat", has(Tags.Items.CROPS_WHEAT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BEEHOUSE).pattern("PPP").pattern("CSC").pattern("PPP")
+                .define('P', ModItems.TREATED_PLANKS).define('C', Items.HONEYCOMB).define('S', ModItems.SKEP)
+                .unlockedBy("has_skep", has(ModItems.SKEP)).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.HONEYCOMB), RecipeCategory.MISC, ModItems.BEESWAX, 0.1F, 100)
+                .unlockedBy("has_comb", has(Items.HONEYCOMB)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.HONEY_BOTTLE).requires(Items.HONEYCOMB, 2).requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_comb", has(Items.HONEYCOMB)).save(output, RTTC.id("honey_bottle"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CANDLE, 2).pattern("S").pattern("W").define('S', Tags.Items.STRINGS).define('W', ModItems.BEESWAX)
+                .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output, RTTC.id("candle"));
     }
 
     /** Twice what crafting gives, for everything that crafting grinds. */

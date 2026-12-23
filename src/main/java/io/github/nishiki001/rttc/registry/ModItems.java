@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.bees.BeeSmokerItem;
+import io.github.nishiki001.rttc.content.bees.SwarmItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
@@ -7,6 +10,8 @@ import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -163,6 +168,13 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LEVEL_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LEVEL_CROSSING);
     public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
+    public static final DeferredItem<BlockItem> SKEP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SKEP);
+    public static final DeferredItem<BlockItem> BEEHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEEHOUSE);
+    public static final DeferredItem<BeeSmokerItem> BEE_SMOKER = ModRegistries.ITEMS.registerItem("bee_smoker", BeeSmokerItem::new, new Item.Properties().durability(64));
+    public static final DeferredItem<Item> BEESWAX = ModRegistries.ITEMS.registerSimpleItem("beeswax");
+    public static final DeferredItem<Item> ROYAL_JELLY = ModRegistries.ITEMS.registerSimpleItem("royal_jelly", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(1)
+            .alwaysEdible().effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1).effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200), 1).build()));
+    public static final Map<BeeBreed, DeferredItem<SwarmItem>> SWARMS = swarms();
     public static final DeferredItem<BlockItem> SHEARER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHEARER);
     public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
@@ -372,6 +384,14 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));
         return List.copyOf(items);
+    }
+
+    private static Map<BeeBreed, DeferredItem<SwarmItem>> swarms() {
+        Map<BeeBreed, DeferredItem<SwarmItem>> swarms = new EnumMap<>(BeeBreed.class);
+        for (BeeBreed breed : BeeBreed.values()) {
+            swarms.put(breed, ModRegistries.ITEMS.registerItem(breed.id + "_swarm", properties -> new SwarmItem(breed, properties)));
+        }
+        return swarms;
     }
 
     private ModItems() {}

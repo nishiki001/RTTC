@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:farming",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:skep",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.skep.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:skep"
+    },
+    "title": {
+      "translate": "advancements.rttc.skep.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -37,6 +37,8 @@
     "rttc:flood_gate",
     "rttc:level_crossing",
     "rttc:feeding_trough",
+    "rttc:skep",
+    "rttc:beehouse",
     "rttc:shearer",
     "rttc:phonograph",
     "rttc:radar",

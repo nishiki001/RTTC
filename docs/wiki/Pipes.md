@@ -81,7 +81,7 @@ there; you keep the item. Click with an empty hand to clear it.
 
 ![Water flows from one tank to the other](images/fluid_pipes.png)
 
-Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. They have a thin **pale yellow line** along their edges; pipes for items have none. You can **see what flows** through the holes in
+Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. They are sealed with [beeswax](Bees.md): that is the thin **pale yellow line** along their edges, which pipes for items don't have. You can **see what flows** through the holes in
 their walls; some seconds after the last of it they look empty again.
 
 [Pumps](Steam.md#pump) push into them, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything the pipes touch, in

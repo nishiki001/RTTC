@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
 import com.google.common.collect.Iterables;
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
@@ -38,6 +40,16 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 public class ModBlockLootProvider extends BlockLootSubProvider {
     public ModBlockLootProvider(HolderLookup.Provider registries) {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+    }
+
+    /** Combs for everybody, the bees only for whoever smoked them. */
+    private LootTable.Builder wildNest(Block nest) {
+        LootTable.Builder table = LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.HONEYCOMB).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3)))));
+        for (BeeBreed breed : BeeBreed.WILD) {
+            table.withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.SWARMS.get(breed))).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(nest)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(WildNestBlock.BREED, breed).hasProperty(WildNestBlock.CALM, true))));
+        }
+        return table;
     }
 
     @Override
@@ -112,6 +124,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
+        dropSelf(ModBlocks.SKEP.get());
+        dropSelf(ModBlocks.BEEHOUSE.get());
+        add(ModBlocks.WILD_NEST.get(), this::wildNest);
         dropSelf(ModBlocks.FLOOD_GATE.get());
         dropSelf(ModBlocks.LEVEL_CROSSING.get());
         dropSelf(ModBlocks.LAUNCH_PAD.get());

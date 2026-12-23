@@ -149,6 +149,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("logic_plate", "plate", ModItems.LOGIC_PLATE, placed(ModBlocks.LOGIC_PLATE.get()), "If This, Then That", "Place a logic plate"),
                 task("calliope", "steam_engine", ModItems.CALLIOPE, placed(ModBlocks.CALLIOPE.get()), "The Circus Is in Town", "Put down a calliope pipe"),
                 task("feeding_trough", "farming", ModItems.FEEDING_TROUGH, placed(ModBlocks.FEEDING_TROUGH.get()), "Dinner's Ready", "Put down a feeding trough for your animals"),
+                task("skep", "farming", ModItems.SKEP, placed(ModBlocks.SKEP.get()), "Straw Hat Society", "Weave a skep out of wheat for a swarm of bees"),
+                task("royal_jelly", "skep", ModItems.ROYAL_JELLY, has(ModItems.ROYAL_JELLY), "Your Majesty", "Breed Royal Bees and taste what they make"),
                 task("paint_sprayer", "iron", ModItems.PAINT_SPRAYER, has(ModItems.PAINT_SPRAYER), "Fresh Coat", "Make a paint sprayer"),
                 task("phonograph", "coke_oven", ModItems.PHONOGRAPH, placed(ModBlocks.PHONOGRAPH.get()), "Music While You Work", "Put up a phonograph"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),

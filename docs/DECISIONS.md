@@ -517,3 +517,8 @@
 - 2026-12-23: The manual shows pictures (`![caption](images/x.png)` on a line of its own). One in `images/structures/` is named after a controller: the web shows the file, the game leaves it out of the jar and draws the live
   `StructureView` that JEI uses, to turn and to take apart by layers, with what it needs beside it. A test wants every multiblock on some page. Pictures are PNG with few colours, 560 pixels wide.
 - 2026-12-23: The wiki has a chapter for each age (idea, first steps, how it fits together, usual mistakes, when to go on), and the other pages stay the reference with all numbers. `_Sidebar.md` groups them under headings.
+- 2026-12-23: Bees (Anton asked for them, "in a forestry way" but not copied): seven breeds with one clear strength each and nothing hidden, no queens, drones, genes or analyser. They breed in the world: two hives and an empty one close together.
+  Wild nests are our own block because Classic worlds have no vanilla ones. No breed makes metals or mob drops, so mining stays worth it. Combs are vanilla's Honeycomb.
+- 2026-12-23: Every Fluid Pipe needs beeswax: copper plates, glass and wax, 8 for one. Not bronze pipes and wax, because pipes for fluids stay copper. One nest gives enough for the first lines, so nobody waits for bees.
+- 2026-12-23: Hives have no block entity ticker. A scheduled tick every 10 seconds looks at 605 blocks around, and only when there are bees in it and they are awake; an empty hive does nothing.
+- 2026-12-23: World-gen of ours goes by `c:` biome tags: the Classic biomes are in those, but not in `minecraft:is_forest` and the like.

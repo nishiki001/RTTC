@@ -7,9 +7,13 @@
     },
     "P": {
       "tag": "c:plates/copper"
+    },
+    "W": {
+      "item": "rttc:beeswax"
     }
   },
   "pattern": [
+    " W ",
     "PGP"
   ],
   "result": {

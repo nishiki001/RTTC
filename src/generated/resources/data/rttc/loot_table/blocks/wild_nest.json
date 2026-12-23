@@ -1,0 +1,87 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 2.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:honeycomb"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "breed": "meadow",
+            "calm": "true"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rttc:meadow_swarm"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "breed": "forest",
+            "calm": "true"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rttc:forest_swarm"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "breed": "dune",
+            "calm": "true"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rttc:dune_swarm"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:blocks/wild_nest"
+}

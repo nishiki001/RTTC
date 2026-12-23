@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
@@ -49,6 +51,7 @@ import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -231,6 +234,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
         phonograph();
         livestock();
+        bees();
         simpleBlock(ModBlocks.FLOOD_GATE.get(), models().cubeBottomTop("flood_gate", modLoc("block/flood_gate_side"), modLoc("block/flood_gate_bottom"), modLoc("block/boiler_top")));
         levelCrossing();
         launchPad();
@@ -789,6 +793,46 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .element().from(0, 0, 0).to(16, 4, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#top" : "#side")).end();
         getVariantBuilder(ModBlocks.LAUNCH_PAD.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(pad)
                 .rotationY(((int) state.getValue(LaunchPadBlock.FACING).toYRot() + 180) % 360).build(), LaunchPadBlock.STRENGTH);
+    }
+
+    private void bees() {
+        Map<BeeBreed, ModelFile> nests = new EnumMap<>(BeeBreed.class);
+        for (BeeBreed breed : BeeBreed.WILD) {
+            BlockModelBuilder nest = part("wild_nest_" + breed.id, "wild_nest_" + breed.id).texture("hole", modLoc("block/hive_hole"));
+            if (breed == BeeBreed.DUNE) { // a mound
+                box(nest, "#metal", 2, 0, 2, 14, 5, 14);
+                box(nest, "#metal", 3, 5, 3, 13, 9, 13);
+                box(nest, "#metal", 5, 9, 5, 11, 12, 11);
+                box(nest, "#hole", 6, 2, 1.9F, 10, 5, 2);
+            } else {
+                box(nest, "#metal", 5, 14, 5, 11, 16, 11);
+                box(nest, "#metal", 3, 11, 3, 13, 14, 13);
+                box(nest, "#metal", 2, 5, 2, 14, 11, 14);
+                box(nest, "#metal", 4, 2, 4, 12, 5, 12);
+                box(nest, "#hole", 6, 6, 1.9F, 10, 9, 2);
+            }
+            nests.put(breed, nest);
+        }
+        getVariantBuilder(ModBlocks.WILD_NEST.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(nests.get(state.getValue(WildNestBlock.BREED))).build(), WildNestBlock.CALM);
+        BlockModelBuilder skep = part("skep", "skep").texture("hole", modLoc("block/hive_hole"));
+        box(skep, "#metal", 2, 0, 2, 14, 6, 14);
+        box(skep, "#metal", 3, 6, 3, 13, 9, 13);
+        box(skep, "#metal", 4, 9, 4, 12, 11, 12);
+        box(skep, "#metal", 6, 11, 6, 10, 13, 10);
+        box(skep, "#hole", 6, 0, 1.9F, 10, 3, 2);
+        BlockModelBuilder house = part("beehouse", "beehouse").texture("hole", modLoc("block/hive_hole")).texture("wood", modLoc("block/treated_planks"));
+        for (int x : new int[] {2, 12}) {
+            for (int z : new int[] {2, 12}) {
+                box(house, "#wood", x, 0, z, x + 2, 2, z + 2);
+            }
+        }
+        box(house, "#metal", 2, 2, 2, 14, 12, 14);
+        box(house, "#wood", 1, 12, 1, 15, 14, 15);
+        box(house, "#wood", 3, 14, 1, 13, 16, 15);
+        box(house, "#wood", 4, 3, 1, 12, 4, 2); // where they land
+        box(house, "#hole", 5, 4, 1.9F, 11, 6, 2);
+        horizontalBlock(ModBlocks.SKEP.get(), state -> skep);
+        horizontalBlock(ModBlocks.BEEHOUSE.get(), state -> house);
     }
 
     private void livestock() {

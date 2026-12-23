@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rttc:has_forest_bees",
+  "features": "rttc:wild_nest_forest",
+  "step": "vegetal_decoration"
+}

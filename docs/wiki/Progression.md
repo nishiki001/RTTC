@@ -23,7 +23,7 @@ Every step can be reached from the one before it.
 3. A [water wheel](Water-Power.md) with a saw, then **bellows** for the bloomery and a millstone.
 4. A [windmill](Wind-Power.md), high up. **Tin**, and the [crucible](Crucible.md): bronze.
 5. [Boiler and steam engine](Steam.md) on bronze shafts, a **trip hammer** for the plates, the Steam Crucible and the Steam Bloomery.
-6. [Pipes](Pipes.md), a pump, a **Large Bronze Boiler**, a steam drill.
+6. A wild nest of [bees](Bees.md) for wax. [Pipes](Pipes.md), a pump, a **Large Bronze Boiler**, a steam drill.
 7. A [coke oven](Coke-and-Steel.md): coke and Treated Planks, and a stamp mill for 3 ingots out of 2 ores.
 8. The Nether, for **fire bricks**. The [blast furnace](Coke-and-Steel.md#blast-furnace): steel.
 9. The [beam engine](Steam.md#beam-engine) on steel shafts.
@@ -34,7 +34,7 @@ Every step can be reached from the one before it.
 
 ## Whenever you like
 
-- **From the start:** [flax, rice](Farming.md), [crates](Crates.md), [ruins](Ruins.md) and a [charcoal pit](Charcoal-Pit.md).
+- **From the start:** [flax, rice](Farming.md), [bees](Bees.md), [crates](Crates.md), [ruins](Ruins.md) and a [charcoal pit](Charcoal-Pit.md).
 - **With gunpowder:** [dynamite](Explosives.md).
 - **With steam:** [trains](Trains.md), and a pump for [oil](Oil.md) when you find some. With electricity, oil becomes diesel and asphalt.
 - **With circuits:** [display boards](Control-Room.md), a [radar](Defence.md#radar) and [battery tools](Gear.md#battery).

@@ -246,10 +246,10 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 - [x] Steel-encased bricks for the steel boiler, Large Bronze Boiler, a pale yellow line on all fluid pipes.
 
 **R4b, bees** (asked for on 2026-12-23; a style of our own, not Forestry's; talked over with Gemini). Wax seals the pipes for fluids.
-- [ ] Wild nests in Classic worlds too, a smoker, swarms as items with a breed and nothing hidden.
-- [ ] Skep (straw, early) and Beehouse (treated planks, pipes). They want flowers nearby; the more kinds, the faster.
-- [ ] Breeding in the world: two different breeds close together, an empty skep or beehouse beside them, and progress that can be read.
-- [ ] Combs become wax and honey. Fluid pipes = item pipes + wax. No breeds that make metals or mob drops.
+- [x] Wild nests in Classic worlds too, a smoker, swarms as items with a breed and nothing hidden.
+- [x] Skep (straw, early) and Beehouse (treated planks, pipes). They want flowers nearby; the more kinds, the faster.
+- [x] Breeding in the world: two different breeds close together, an empty skep or beehouse beside them, and progress that can be read.
+- [x] Combs become wax and honey. Fluid pipes = copper plates + glass + wax. No breeds that make metals or mob drops.
 - Later: pollination with the farm (R5), more breeds, Nether, tea with honey.
 
 **R5, the big farm** (instead of harvester and tree saw; own name, not "multi-farm"): modular and square, needs electricity, water and fertilizer. Modes: crops, fruit trees, forest. Sprinklers on top. Upgrades from

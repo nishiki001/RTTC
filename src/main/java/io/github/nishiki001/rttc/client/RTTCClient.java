@@ -147,7 +147,10 @@ public final class RTTCClient {
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
-        modBus.addListener(RegisterParticleProvidersEvent.class, e -> e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new));
+        modBus.addListener(RegisterParticleProvidersEvent.class, e -> {
+            e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new);
+            e.registerSpriteSet(ModParticles.BEE.get(), BeeParticle.Provider::new);
+        });
         modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> e.register(RTTC.id("moon"), new MoonSky()));
         modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
             if (e.getSkin(skin) instanceof PlayerRenderer renderer) {

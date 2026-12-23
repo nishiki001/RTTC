@@ -92,6 +92,10 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModItems.NEON_TUBES.stream().map(t -> new ItemStack(t.get())).toList(), Component.translatable("jei.rttc.neon_tube"));
         registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.redstone_cable"));
         registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.crate"));
+        registration.addItemStackInfo(ModItems.SWARMS.values().stream().map(s -> new ItemStack(s.get())).toList(), Component.translatable("jei.rttc.swarm"));
+        registration.addItemStackInfo(List.of(ModItems.SKEP.toStack(), ModItems.BEEHOUSE.toStack()), Component.translatable("jei.rttc.hive"));
+        registration.addItemStackInfo(ModItems.BEE_SMOKER.toStack(), Component.translatable("jei.rttc.bee_smoker"));
+        registration.addItemStackInfo(ModItems.ROYAL_JELLY.toStack(), Component.translatable("jei.rttc.royal_jelly"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));

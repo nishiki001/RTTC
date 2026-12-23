@@ -9,6 +9,9 @@ public final class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLAST_SMOKE =
             ModRegistries.PARTICLE_TYPES.register("blast_smoke", () -> new SimpleParticleType(true));
 
+    /** Around hives and wild nests. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BEE = ModRegistries.PARTICLE_TYPES.register("bee", () -> new SimpleParticleType(false));
+
     private ModParticles() {}
 
     static void init() {}

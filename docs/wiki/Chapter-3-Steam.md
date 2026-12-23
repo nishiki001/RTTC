@@ -44,13 +44,15 @@ There are two families, and they don't connect to each other:
 ![Behind, pipes for items: stone, bronze, golden, iron, diamond and the wooden Extractor Pipe. In front, pipes for liquids and steam, with the yellow line](images/pipe_kinds.png)
 
 - **Pipes for items** carry them from chest to chest and into machines. You see the items go.
-- **Pipes for liquids and steam** have a thin **pale yellow line** along their edges. You see through the holes what flows.
+- **Pipes for liquids and steam** have a thin **pale yellow line** of [wax](Bees.md) along their edges. You see through the holes what flows.
 
 ![The actuator drives the Extractor Pipe on the chest. A Diamond Pipe sorts what comes](images/item_pipes.png)
 
 **Pipes push, they don't pull.** To take something out of a chest, put an **Extractor Pipe** on it, and a **Mechanical Actuator** at the side of that pipe, with a shaft. The actuator is the engine that pulls. Machines that throw out what they make, like the saw or the trip hammer, need none of that: just put a pipe at their front. All about it on the [Pipes](Pipes.md) page.
 
 ## 5. Never carry water again
+
+**Fluid pipes are sealed with wax**, so go and look for [bees](Bees.md) first. Wild Nests hang under the leaves of trees. Smoke one with a **Bee Smoker** (copper, coal and a piece of leather) and break it: its 2 or 3 combs are enough for 16 pipes, and the bees come along. At home they need a **Skep** out of 6 wheat and some flowers, and you never run out of wax.
 
 A [pump](Steam.md#pump) over a pond fills the boiler through a fluid pipe. It needs 200 Nm, so a water wheel in the same pond will do.
 

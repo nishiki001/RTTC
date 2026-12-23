@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:honeycomb"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "S": {
+      "item": "rttc:skep"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "CSC",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:beehouse"
+  }
+}

@@ -154,6 +154,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
+        simpleBlockItem(ModBlocks.SKEP.get());
+        simpleBlockItem(ModBlocks.BEEHOUSE.get());
+        basicItem(ModItems.BEE_SMOKER.get());
+        basicItem(ModItems.BEESWAX.get());
+        basicItem(ModItems.ROYAL_JELLY.get());
+        ModItems.SWARMS.values().forEach(swarm -> basicItem(swarm.get()));
         simpleBlockItem(ModBlocks.FLOOD_GATE.get());
         simpleBlockItem(ModBlocks.LAUNCH_PAD.get());
         basicItem(ModItems.LEVEL_CROSSING.get());

@@ -45,6 +45,7 @@
 ## Farm and trade
 
 - [Farming](Farming.md)
+- [Bees](Bees.md)
 - [Leather](Leather.md)
 - [Trade](Trade.md)
 - [Liquid Experience](Experience.md)

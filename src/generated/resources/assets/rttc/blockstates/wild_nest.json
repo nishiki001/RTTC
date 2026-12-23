@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "breed=dune": {
+      "model": "rttc:block/wild_nest_dune"
+    },
+    "breed=forest": {
+      "model": "rttc:block/wild_nest_forest"
+    },
+    "breed=meadow": {
+      "model": "rttc:block/wild_nest_meadow"
+    }
+  }
+}

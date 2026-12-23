@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:skep",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:royal_jelly"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.royal_jelly.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:royal_jelly"
+    },
+    "title": {
+      "translate": "advancements.rttc.royal_jelly.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

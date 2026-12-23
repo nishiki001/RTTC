@@ -139,6 +139,12 @@ public final class ModCreativeTabs {
                         ModItems.RECORDS.forEach(out::accept);
                         out.accept(ModItems.SHEARER.get());
                         out.accept(ModItems.FEEDING_TROUGH.get());
+                        out.accept(ModItems.BEE_SMOKER.get());
+                        out.accept(ModItems.SKEP.get());
+                        out.accept(ModItems.BEEHOUSE.get());
+                        ModItems.SWARMS.values().forEach(swarm -> out.accept(swarm.get()));
+                        out.accept(ModItems.BEESWAX.get());
+                        out.accept(ModItems.ROYAL_JELLY.get());
                         out.accept(ModItems.FLOOD_GATE.get());
                         out.accept(ModItems.STEAM_CANNON.get());
                         out.accept(ModItems.LOCOMOTIVE.get());

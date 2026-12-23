@@ -1,0 +1,9 @@
+{
+  "type": "rttc:wild_nest",
+  "config": {
+    "state": {
+      "Name": "rttc:wild_nest",
+      "Properties": { "breed": "meadow", "calm": "false" }
+    }
+  }
+}

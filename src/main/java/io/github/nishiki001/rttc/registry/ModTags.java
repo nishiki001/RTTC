@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 public final class ModTags {
     /** Blocks that may cover a charcoal pit (dirt-like, sand, gravel, clay, stone). */
     public static final TagKey<Block> CHARCOAL_PIT_COVER = TagKey.create(Registries.BLOCK, RTTC.id("charcoal_pit_cover"));
+    /** Where bees fly to. */
+    public static final TagKey<Block> BEE_FLOWERS = TagKey.create(Registries.BLOCK, RTTC.id("bee_flowers"));
     /** What redstone cables are drawn to, besides everything that dust connects to. */
     public static final TagKey<Block> REDSTONE_CABLES_REACH = TagKey.create(Registries.BLOCK, RTTC.id("redstone_cables_reach"));
     /** What a wrench turns, and what it takes down when sneaking. */
