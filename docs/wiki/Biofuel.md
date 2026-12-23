@@ -54,6 +54,7 @@ You need **22 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch an
 | `P F P` | `P G P` | `P P P` |
 
 - Water goes in and ethanol comes out through any Fluid Hatch, plants go in through the Item Hatch or its screen. The hatches can be in any place of the bottom and top layer except the middle of the bottom.
+- Ethanol also makes **rocket fuel**, in a [Refinery](Oil.md#refinery): two buckets for one.
 - Every 2 buckets of ethanol leave a **[Fertilizer](Farming.md#fertilizer)**. Pipes take it out of an Item Hatch, for example back to the Cultivator.
 
 ## Bio Refinery

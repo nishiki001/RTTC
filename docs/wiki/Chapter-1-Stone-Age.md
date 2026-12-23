@@ -2,6 +2,8 @@
 
 **The goal: your first iron ingot.** It should take less than an hour.
 
+<!-- goals: fire_starter adobe_brick charcoal bloomery iron -->
+
 In RTTC a furnace can't make iron. Iron comes out of a [bloomery](Bloomery.md), a small tower of baked clay that you build yourself. This whole chapter is about getting there.
 
 ![Bloomery](images/structures/bloomery.png)

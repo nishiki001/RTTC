@@ -189,19 +189,27 @@ public final class OilTests {
         h.assertTrue(fluids(h, back).fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no diesel");
         h.assertTrue(fluids(h, back).fill(new FluidStack(ModFluids.KEROSENE.source, 120), IFluidHandler.FluidAction.EXECUTE) == 120, "takes kerosene");
         h.runAfterDelay(45, () -> {
-            h.assertTrue(refinery.kerosene.getFluidAmount() == 120, "should need power");
+            h.assertTrue(refinery.raw.getFluidAmount() == 120, "should need power");
             refinery.energy.set(refinery.energy.capacity());
             h.setBlock(wall, Blocks.AIR);
         });
         h.runAfterDelay(90, () -> {
-            h.assertTrue(refinery.kerosene.getFluidAmount() == 120, "should need its walls");
+            h.assertTrue(refinery.raw.getFluidAmount() == 120, "should need its walls");
             h.setBlock(wall, ModBlocks.MACHINE_CASING.get());
         });
         h.runAfterDelay(160, () -> {
             FluidStack made = h.<TankBlockEntity>getBlockEntity(left.east()).tank.getFluid();
-            h.assertTrue(refinery.kerosene.getFluidAmount() == 20 && made.is(ModFluids.ROCKET_FUEL.source) && made.getAmount() == 100, "should have made 100 mB, but " + made);
+            h.assertTrue(refinery.raw.getFluidAmount() == 20 && made.is(ModFluids.ROCKET_FUEL.source) && made.getAmount() == 100, "should have made 100 mB, but " + made);
             refinery.fuel.setFluid(new FluidStack(ModFluids.ROCKET_FUEL.source, 50));
             h.assertTrue(fluids(h, right).drain(50, IFluidHandler.FluidAction.EXECUTE).is(ModFluids.ROCKET_FUEL.source), "also comes out on the other side");
+            refinery.fuel.setFluid(FluidStack.EMPTY);
+            refinery.energy.set(refinery.energy.capacity());
+            refinery.raw.setFluid(new FluidStack(ModFluids.ETHANOL.source, 199));
+            h.assertTrue(fluids(h, back).fill(new FluidStack(ModFluids.KEROSENE.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "never both");
+        });
+        h.runAfterDelay(220, () -> {
+            FluidStack made = h.<TankBlockEntity>getBlockEntity(left.east()).tank.getFluid();
+            h.assertTrue(refinery.raw.getFluidAmount() == 99 && made.getAmount() == 150, "half as much out of ethanol, but " + made);
             h.succeed();
         });
     }

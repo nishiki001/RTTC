@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:seed_press",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:fermenter"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fermenter.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:fermenter"
+    },
+    "title": {
+      "translate": "advancements.rttc.fermenter.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -323,7 +323,8 @@ public final class ScheduleTests {
                     h.assertTrue(Math.abs(train.get(0).distanceTo(train.get(2)) - 3.2) < 0.1, "should have spread out");
                 })
                 .thenExecute(() -> carts(nether, there).stream().filter(c -> c instanceof Locomotive).forEach(c -> ((Locomotive) c).exchange(schedule(Schedule.Leave.DONE, "portal there", "portal here"))))
-                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).size() == 3, "should come back"))
+                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).size() == 3, "should come back, but there are "
+                        + carts(nether, there).stream().map(c -> c.getType().toShortString() + " at " + c.position().subtract(Vec3.atLowerCornerOf(there)) + " " + (c instanceof Locomotive engine ? Trains.problem(engine) : "")).toList()))
                 .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).stream().anyMatch(c -> isAt(h, c, new BlockPos(0, Y, 3))), "should stop here"))
                 .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 3, "should go there again"))
                 .thenExecute(() -> {

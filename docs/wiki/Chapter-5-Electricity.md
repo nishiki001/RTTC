@@ -2,6 +2,8 @@
 
 **The goal: machines anywhere, without a shaft to each of them.** Two ingots out of every ore, tools with batteries, and a quarry.
 
+<!-- goals: dynamo macerator accumulator volt_suit alternator transformer quarry -->
+
 ## The idea: what are all these words?
 
 Think of water in a pipe.
@@ -93,10 +95,10 @@ The [Quarry](Electricity.md#quarry) digs down to bedrock and brings everything h
 
 ## You are ready for the next chapter when
 
-the alternator runs. For the reactor you need about 50 steel plates, for its turbine another 60, 2 diamonds and [uranium](Nuclear.md#uranium).
+the alternator runs. Making fuel takes 5 kW from a field, and 16 kW from a well.
 
 ## On the side
 
-A [Cultivator](Farming.md#cultivator), which does all of the farming. [Oil](Oil.md): a distillation tower, a generator that starts at once, roads and a car. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
+A [Cultivator](Farming.md#cultivator), which does all of the farming. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
 
-Next: **[6. The Atom and the Moon](Chapter-6-Atom-and-Moon.md)**
+Next: **[6. Oil, or a Field](Chapter-6-Fuel.md)**

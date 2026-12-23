@@ -80,3 +80,11 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** balloons on a string, for fences, animals and friends. Three lift a pig, three lift you, one makes a soft landing.
 - **How to get it:** slimeballs and string, filled with deuterium from an electrolyzer or helium from the fusion reactor.
 - **Not tried by hand:** two players tying balloons to each other.
+
+### Eight Chapters
+- **What:** the guide in the wiki and the manual now leads all the way to the fusion reactor. Fuel has a chapter of its own, and so do Mars and fusion. Before, the rocket suddenly wanted fuel that no step had mentioned.
+- **Also:** the Refinery makes rocket fuel out of ethanol, too. You can reach the Moon with a farm and without finding oil. Three new advancements: electrolyzer, fermenter, cryostat.
+
+### Checklists in the Manual
+- **What:** every chapter in the manual begins with a short list of what there is to do, and ticks off what you have done. Each player has their own.
+- **How to see it:** press H and open a chapter.

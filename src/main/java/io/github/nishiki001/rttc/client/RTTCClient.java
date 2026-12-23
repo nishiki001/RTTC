@@ -130,7 +130,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.kerosene, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.raw, refinery -> refinery.fuel));
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CORE_LASER.get(), CoreLaserRenderer::new);

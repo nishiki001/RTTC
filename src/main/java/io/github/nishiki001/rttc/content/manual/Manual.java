@@ -19,7 +19,7 @@ public final class Manual {
     public static final String HOME = "home.md", CONTENTS = "_sidebar.md", RECIPES = "recipes.md";
     private static final String STRUCTURES = "images/structures/";
 
-    public sealed interface Block permits Heading, Paragraph, Table, Picture {}
+    public sealed interface Block permits Heading, Paragraph, Table, Picture, Goals {}
 
     /** level is 1 for the title of the page. */
     public record Heading(int level, String text) implements Block {}
@@ -33,6 +33,9 @@ public final class Manual {
             return this.rows.getFirst().stream().anyMatch(cell -> !cell.isEmpty());
         }
     }
+
+    /** Advancements that belong to the page, which the manual ticks off. On the web it is a comment that nobody sees: {@code <!-- goals: iron plate -->}. */
+    public record Goals(List<String> advancements) implements Block {}
 
     /** On a line of its own. file is as the link says it. */
     public record Picture(String caption, String file) implements Block {
@@ -53,6 +56,7 @@ public final class Manual {
     private static final Pattern QUOTE = Pattern.compile("^> ?");
     private static final Pattern HEADING = Pattern.compile("(#+) +(.*)");
     private static final Pattern PICTURE = Pattern.compile("!\\[([^]]*)]\\(([^)]+)\\)");
+    private static final Pattern GOALS = Pattern.compile("<!-- goals: (.+) -->");
     private static final Pattern RULE = Pattern.compile("[|\\-: ]+");
     /** Bold, code, a link, or italic. */
     private static final Pattern INLINE = Pattern.compile("\\*\\*(.+?)\\*\\*|`([^`]+)`|\\[([^]]+)]\\(([^)]+)\\)|\\*([^*]+)\\*");
@@ -72,8 +76,8 @@ public final class Manual {
                 blocks.add(new Table(List.copyOf(rows)));
                 rows.clear();
             }
-            Matcher heading = HEADING.matcher(line), list = LIST.matcher(line), picture = PICTURE.matcher(line.strip());
-            if (line.isBlank() || table || heading.matches() || picture.matches() || list.matches()) {
+            Matcher heading = HEADING.matcher(line), list = LIST.matcher(line), picture = PICTURE.matcher(line.strip()), goals = GOALS.matcher(line);
+            if (line.isBlank() || table || heading.matches() || picture.matches() || goals.matches() || list.matches()) {
                 if (!text.isEmpty()) {
                     blocks.add(new Paragraph(mark, indent, text.toString()));
                     text.setLength(0);
@@ -89,6 +93,8 @@ public final class Manual {
                 blocks.add(new Heading(heading.group(1).length(), heading.group(2)));
             } else if (picture.matches()) {
                 blocks.add(new Picture(picture.group(1), picture.group(2)));
+            } else if (goals.matches()) {
+                blocks.add(new Goals(List.of(goals.group(1).split(" "))));
             } else if (list.matches()) {
                 indent = list.group(1).length() / 2 + 1;
                 mark = Character.isDigit(list.group(2).charAt(0)) ? list.group(2) : "•";
@@ -147,6 +153,7 @@ public final class Manual {
             case Heading heading -> plain(heading.text);
             case Paragraph paragraph -> plain(paragraph.text);
             case Picture picture -> plain(picture.caption);
+            case Goals goals -> "";
             case Table table -> plain(String.join(" ", table.rows.stream().map(row -> String.join(" ", row)).toList()));
         };
     }

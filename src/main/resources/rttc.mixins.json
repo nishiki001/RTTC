@@ -11,6 +11,7 @@
     "ServerGamePacketListenerAccessor"
   ],
   "client": [
+    "client.ClientAdvancementsAccessor",
     "client.PackRepositoryMixin",
     "client.ClientLevelTintMixin"
   ],

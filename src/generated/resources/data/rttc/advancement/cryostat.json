@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:titanium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:cryostat",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.cryostat.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:cryostat"
+    },
+    "title": {
+      "translate": "advancements.rttc.cryostat.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

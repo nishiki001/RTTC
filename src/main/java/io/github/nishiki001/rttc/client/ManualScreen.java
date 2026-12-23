@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.multiblock.StructureView;
 import io.github.nishiki001.rttc.content.manual.Manual.Target;
 import io.github.nishiki001.rttc.content.manual.Manual;
+import io.github.nishiki001.rttc.mixin.client.ClientAdvancementsAccessor;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -13,9 +14,11 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -47,6 +50,9 @@ final class ManualScreen extends Screen {
 
     private static final int MARGIN = 10, SIDEBAR = 104, HEADER = 22, LINE = 10, PAD = 6, SLOT = 18, BAR = 6, MAX_WIDTH = 520;
     private static final int TEXT = 0x3A3024, TITLE = 0x20180C, LINK = 0x2347A8, GREY = 0xFFC6C6C6, PAPER = 0xFFEBE1C8, SHADE = 0xFFDACDAC, FRAME = 0xFFB8A67E, DARK = 0xFF373737, SLOT_GREY = 0xFF8B8B8B;
+    private static final int DONE = 0xFF3F8F2F, FADED = 0x857A66, BOX = 9;
+    /** How far down each column of a tick begins, from left to right in its box. */
+    private static final int[] TICK = {3, 4, 5, 4, 3, 2, 1, 0, -1};
     private static final int STEP = 30;
     private static final int STRUCTURE = 130, BUTTON = 14;
 
@@ -267,6 +273,7 @@ final class ManualScreen extends Screen {
                     }
                     case Manual.Table table -> isRecipe(table) ? recipe(table, y) : table(table, y);
                     case Manual.Picture picture -> picture.structure() == null ? image(picture, y) : structure(picture, y);
+                    case Manual.Goals goals -> goals(goals, y);
                 };
             }
         }
@@ -293,6 +300,38 @@ final class ManualScreen extends Screen {
             y += LINE * scale;
         }
         return y;
+    }
+
+    /** A box for each, with a tick in it once this player has done it. */
+    private int goals(Manual.Goals goals, int y) {
+        Set<ResourceLocation> done = done();
+        int x = BOX + 8, top = y, count = (int) goals.advancements().stream().filter(name -> done.contains(RTTC.id(name))).count();
+        y = text(Component.translatable("gui.rttc.manual.goals", count, goals.advancements().size()).withStyle(s -> s.withBold(true).withColor(TITLE)), 4, y + 4, 1) + 3;
+        List<Box> ticks = new ArrayList<>();
+        for (String name : goals.advancements()) {
+            boolean ticked = done.contains(RTTC.id(name));
+            ticks.add(new Box(4, y - 1, BOX, BOX, FRAME));
+            ticks.add(new Box(5, y, BOX - 2, BOX - 2, PAPER));
+            for (int i = 0; i < TICK.length && ticked; i++) {
+                ticks.add(new Box(4 + i, y + TICK[i], 1, 3, DONE));
+            }
+            y = text(Component.translatable("advancements.rttc." + name + ".description").withStyle(s -> ticked ? s.withColor(FADED) : s), x, y, 1) + 2;
+        }
+        this.boxes.add(new Box(0, top, this.textRight - this.textLeft, y + 2 - top, SHADE));
+        this.boxes.addAll(ticks);
+        return y + 8;
+    }
+
+    private Set<ResourceLocation> done() {
+        Set<ResourceLocation> done = new HashSet<>();
+        if (this.minecraft.getConnection() != null) {
+            ((ClientAdvancementsAccessor) this.minecraft.getConnection().getAdvancements()).rttc$progress().forEach((advancement, progress) -> {
+                if (progress.isDone()) {
+                    done.add(advancement.id());
+                }
+            });
+        }
+        return done;
     }
 
     private int image(Manual.Picture picture, int y) {

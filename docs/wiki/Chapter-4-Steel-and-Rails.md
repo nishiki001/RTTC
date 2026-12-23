@@ -2,6 +2,8 @@
 
 **The goal: steel**, and one engine that drives a whole factory. This is also the time of the railway.
 
+<!-- goals: coke_oven fire_clay steel stamp_mill beam_engine locomotive loading_station -->
+
 ## The idea: a hotter fire
 
 Steel is iron, burnt together with **coke**. Coke is coal without what makes it smoke; you bake it in a coke oven. And the blast furnace gets so hot that its bricks need something **from the Nether**. So there are three new buildings, one after the other:

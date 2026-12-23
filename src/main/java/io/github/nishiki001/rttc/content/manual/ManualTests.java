@@ -8,12 +8,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -46,6 +48,7 @@ public final class ManualTests {
                 case Manual.Paragraph paragraph -> List.of(paragraph.text());
                 case Manual.Table table -> table.rows().stream().flatMap(List::stream).toList();
                 case Manual.Picture picture -> List.of(picture.caption());
+                case Manual.Goals goals -> List.of();
             };
             texts.forEach(text -> Manual.inline(text, s -> s).visit((style, part) -> {
                 if (style.getClickEvent() != null && style.getClickEvent().getAction() == ClickEvent.Action.CHANGE_PAGE) {
@@ -105,6 +108,21 @@ public final class ManualTests {
         h.succeed();
     }
 
+    /** Every chapter has a list to tick off, of advancements that exist, and none is in two of them. */
+    @GameTest(template = EMPTY)
+    public static void chaptersHaveGoals(GameTestHelper h) {
+        Set<String> seen = new HashSet<>();
+        for (Manual.Page page : pages(h).values()) {
+            List<String> goals = page.blocks().stream().flatMap(block -> block instanceof Manual.Goals list ? list.advancements().stream() : Stream.empty()).toList();
+            h.assertTrue(goals.isEmpty() != page.file().startsWith("chapter-"), page.file() + " has " + goals.size() + " goals");
+            for (String goal : goals) {
+                h.assertTrue(h.getLevel().getServer().getAdvancements().get(RTTC.id(goal)) != null, "no such advancement: " + goal);
+                h.assertTrue(seen.add(goal), "twice: " + goal);
+            }
+        }
+        h.succeed();
+    }
+
     /** Tables without a header are recipes, which are shown with items. */
     @GameTest(template = EMPTY)
     public static void recipesNameRealItems(GameTestHelper h) {
@@ -118,8 +136,9 @@ public final class ManualTests {
 
     @GameTest(template = EMPTY)
     public static void readsMarkdown(GameTestHelper h) {
-        Manual.Page page = Manual.parse("a.md", List.of("# One *", "", "Some **bold", "text** and [a link](B-C.md#two-three).", "- first", "  goes on", "- second", "", "| | |", "|---|---|", "| x | |", "## Two, three", "end", "![A mill](images/structures/stamp_mill.png)"));
-        h.assertTrue(page.blocks().size() == 8 && page.title().equals("One *"), "should have 8 parts, has " + page.blocks());
+        Manual.Page page = Manual.parse("a.md", List.of("# One *", "", "Some **bold", "text** and [a link](B-C.md#two-three).", "- first", "  goes on", "- second", "", "| | |", "|---|---|", "| x | |", "## Two, three", "end", "<!-- goals: iron plate -->", "![A mill](images/structures/stamp_mill.png)"));
+        h.assertTrue(page.blocks().size() == 9 && page.title().equals("One *"), "should have 9 parts, has " + page.blocks());
+        h.assertTrue(page.blocks().get(7).equals(new Manual.Goals(List.of("iron", "plate"))), "should be goals");
         h.assertTrue(page.blocks().getLast() instanceof Manual.Picture picture && "stamp_mill".equals(picture.structure()) && new Manual.Picture("", "images/a.png").structure() == null, "should be a structure");
         h.assertTrue(Manual.plain(page.blocks().get(1)).equals("Some bold text and a link."), "should join lines");
         h.assertTrue(page.blocks().get(2).equals(new Manual.Paragraph("•", 1, "first goes on")), "should be a list");

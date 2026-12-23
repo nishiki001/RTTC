@@ -63,7 +63,7 @@ To add a level later, take the beam off the top and go on building there.
 
 ![Refinery](images/structures/refinery.png)
 
-Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
+Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[Ethanol](Biofuel.md#fermenter)** does as well, two buckets for one, so that a field can bring you to the Moon. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
 `M` is Machine Casing, `G` Hardened Glass, `H` a Fluid Hatch, `R` the Refinery block, which stands in front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
@@ -72,7 +72,7 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. A [
 | `H M H` | `G M G` | `M M M` |
 | `  R  ` | | |
 
-- **Kerosene** goes in at the back, and **rocket fuel** comes out on both sides.
+- **Kerosene or ethanol** goes in at the back, and **rocket fuel** comes out on both sides.
 - It needs **4 kW with 100 V**. The cable goes to the Refinery block.
 
 ## Diesel Engine

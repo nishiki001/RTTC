@@ -961,6 +961,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("key.rttc.manual", "Open the manual, or look up an item");
         add("gui.rttc.manual.search", "Search...");
         add("gui.rttc.manual.layers", "%s of %s layers");
+        add("gui.rttc.manual.goals", "Done: %s of %s");
         add("gui.rttc.manual.back", "< Back");
         add("gui.rttc.manual.found", "Everything about \"%s\"");
         add("jei.rttc.manual", "Everything about RTTC. You get one with your first log. Without it, press H; over an item in your inventory that looks it up.");
@@ -1338,9 +1339,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.plant_oil_bucket", "Pressed out of seeds by a seed press. Burns in a combustion generator and in furnaces, or becomes biodiesel in a bio refinery.");
         add("jei.rttc.biodiesel_bucket", "Made in a bio refinery out of plant oil and ethanol. As good as diesel, for engines, cars and locomotives. The two can be mixed.");
         add("block.rttc.refinery", "Refinery");
-        add("jei.rttc.refinery", "Makes rocket fuel out of kerosene: 50 mB a second of one from as much of the other, with 4 kW at 100 V. Kerosene goes in at the back, and rocket fuel comes out on both sides.");
+        add("jei.rttc.refinery", "Makes rocket fuel: 50 mB a second out of as much kerosene, or out of twice as much ethanol, with 4 kW at 100 V. That goes in at the back, and rocket fuel comes out on both sides.");
         add("message.rttc.refinery.running", "Making rocket fuel");
-        add("message.rttc.refinery.no_kerosene", "Needs kerosene");
+        add("message.rttc.refinery.no_kerosene", "Needs kerosene or ethanol");
         add("message.rttc.refinery.full", "No room for more rocket fuel");
         add("message.rttc.refinery.no_power", "Needs 4 kW with 100 V");
         add("block.rttc.distillation_tower", "Distillation Tower");

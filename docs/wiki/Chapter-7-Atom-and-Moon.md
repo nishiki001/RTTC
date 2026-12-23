@@ -1,6 +1,8 @@
-# 6. The Atom and the Moon
+# 7. The Atom and the Moon
 
 **The goal: more power than you can use, and then a use for it.**
+
+<!-- goals: uranium reactor steam_turbine radar canned_food coffee mission_control moon moon_landing -->
 
 ## The idea: heat without fire
 
@@ -12,7 +14,7 @@ A reactor is a boiler without coal. **Fuel rods** make heat, **coolant channels*
 
 ![Nuclear Reactor](images/structures/nuclear_reactor.png)
 
-Find **uranium** first: small veins between the bottom of the world and height 16. Then walls of Reactor Casing, windows of Hardened Glass, water in at the back, steam out at the top. The [smallest](Nuclear.md#the-reactor) is only 3 blocks wide and good for a bit more than half a turbine; this page builds the one with 5.
+Find **uranium** first: small veins between the bottom of the world and height 16. You need about 50 steel plates and 2 diamonds for the reactor, and another 60 plates for its turbine. Then walls of Reactor Casing, windows of Hardened Glass, water in at the back, steam out at the top. The [smallest](Nuclear.md#the-reactor) is only 3 blocks wide and good for a bit more than half a turbine; this page builds the one with 5.
 
 ## 2. The core
 
@@ -48,16 +50,20 @@ It takes something from every chapter: steel, circuits, uranium, [rocket fuel](O
 
 ![A base on the Moon: life support, solar panels and the capsule that brings you home](images/moon.png)
 
-Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. You find cheese there, crystals that make a [device to come home from anywhere](Moon.md#recall-device), and what others have left behind. Everything about it is on [To the Moon](Moon.md).
+Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. **Dig up as much Moon Dust as you can carry**, a few stacks: it has titanium in it, and the next chapter begins with that. You find cheese there, crystals that make a [device to come home from anywhere](Moon.md#recall-device), and what others have left behind. Everything about it is on [To the Moon](Moon.md).
 
-## 6. Mars
+## Usual mistakes
 
-Moon Dust becomes [titanium](Titanium.md), and titanium becomes a [larger rocket](Moon.md#the-large-rocket) for two. That one also reaches **[Mars](Mars.md)**, where the niobium is.
+- **The reactor is at 80 % and rising**: more coolant channels next to the rods, or not enough water comes in. Turn it off with a redstone signal and look at the core again.
+- **The rocket doesn't start**: right-click Mission Control, it says what is missing. Often it is a leaf or a cable above the pad: there must be nothing but sky.
+- **I came home without dust.** The small rocket brings only rock and cheese by itself. Somebody has to fly along for the dust.
 
-![A canyon on Mars](images/mars.png)
+## You are ready for the next chapter when
 
-## 7. A star of your own
+you are back with **Moon Dust**, about 5 stacks for the large rocket, and a few Moon Crystals.
 
-Niobium makes the coils of the **[fusion reactor](Fusion.md)**, the last and largest power plant: 4 MW out of water and clay.
+## On the side
 
-![The plasma behind the windows](images/fusion.png)
+A [lightning tower](Lightning.md), which stores a thunderstorm, [monsters in a machine](Defence.md#monster-machine), and a base on the Moon with a [greenhouse](Farming.md#greenhouse).
+
+Next: **[8. Mars and a Star](Chapter-8-Mars-and-a-Star.md)**

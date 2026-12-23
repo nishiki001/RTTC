@@ -2,6 +2,8 @@
 
 **The goal: power wherever you want it**, in any weather, and pipes that do the carrying for you.
 
+<!-- goals: boiler steam_engine actuator pipes pump trip_hammer drill -->
+
 ## The idea: fire, water, steam
 
 A **boiler** burns coal and turns water into **steam**. Steam does two things: it turns a **steam engine**, which drives shafts like a windmill does, only more than three times as strong and twice as fast. And it heats: the steam bloomery and the steam crucible use it directly, without any shaft.

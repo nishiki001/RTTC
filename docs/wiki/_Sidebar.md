@@ -9,7 +9,9 @@
 - [3. Steam](Chapter-3-Steam.md)
 - [4. Steel and Rails](Chapter-4-Steel-and-Rails.md)
 - [5. Electricity](Chapter-5-Electricity.md)
-- [6. Atom and Moon](Chapter-6-Atom-and-Moon.md)
+- [6. Oil, or a Field](Chapter-6-Fuel.md)
+- [7. Atom and Moon](Chapter-7-Atom-and-Moon.md)
+- [8. Mars and a Star](Chapter-8-Mars-and-a-Star.md)
 
 ## Metal
 

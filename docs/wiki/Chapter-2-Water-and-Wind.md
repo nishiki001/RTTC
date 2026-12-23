@@ -2,6 +2,8 @@
 
 **The goal: bronze.** On the way you build your first machines, and learn how turning power works. Everything later stands on that.
 
+<!-- goals: plate water_wheel saw windmill tin crucible bronze -->
+
 ## The idea: turning power
 
 A **source** turns a **shaft**, and the shaft turns **machines**. Two numbers say how well:
