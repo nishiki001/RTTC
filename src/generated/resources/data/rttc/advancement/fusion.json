@@ -1,0 +1,27 @@
+{
+  "parent": "rttc:fusion_reactor",
+  "criteria": {
+    "done": {
+      "trigger": "rttc:fusion"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fusion.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:fusion_coil"
+    },
+    "title": {
+      "translate": "advancements.rttc.fusion.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

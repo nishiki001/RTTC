@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
+import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -43,6 +44,7 @@ import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
@@ -519,6 +521,11 @@ public final class ModBlocks {
     public static final DeferredBlock<ElectricMachineBlock> ELECTROLYZER = ModRegistries.BLOCKS.register("electrolyzer",
             () -> new ElectricMachineBlock(ElectrolyzerBlockEntity::new, () -> SoundEvents.BREWING_STAND_BREW, electricMachine()));
     public static final DeferredBlock<BatteryBankBlock> BATTERY_BANK = ModRegistries.BLOCKS.register("battery_bank", () -> new BatteryBankBlock(electricMachine()));
+    public static final DeferredBlock<Block> TITANIUM_SHELL = ModRegistries.BLOCKS.register("titanium_shell", () -> new Block(electricMachine()));
+    /** Niobium and tin, as in real ones. */
+    public static final DeferredBlock<RotatedPillarBlock> FUSION_COIL = ModRegistries.BLOCKS.register("fusion_coil", () -> new RotatedPillarBlock(electricMachine().sound(SoundType.COPPER)));
+    public static final DeferredBlock<FusionReactorBlock> FUSION_REACTOR = ModRegistries.BLOCKS.register("fusion_reactor",
+            () -> new FusionReactorBlock(electricMachine().lightLevel(state -> state.getValue(FusionReactorBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> SODIUM_CELL = ModRegistries.BLOCKS.register("sodium_cell", () -> new BatteryCellBlock(BatteryCellBlock.SODIUM, electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> LITHIUM_CELL = ModRegistries.BLOCKS.register("lithium_cell", () -> new BatteryCellBlock(BatteryCellBlock.LITHIUM, electricMachine()));

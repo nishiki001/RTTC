@@ -254,6 +254,22 @@ public final class ElectricTests {
         }
     }
 
+    /** After the button water gives a little deuterium and no oxygen. What was in the tank escapes, so the two never mix. */
+    @GameTest(template = EMPTY)
+    public static void electrolyzerKeepsDeuterium(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        electrolyzer.bucketTank().fill(new FluidStack(Fluids.WATER, 2000), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.tank.getFluid().is(ModFluids.OXYGEN), "oxygen at first");
+        electrolyzer.keepDeuterium(true);
+        h.assertTrue(electrolyzer.tank.isEmpty(), "the oxygen should escape");
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.tank.getFluid().is(ModFluids.DEUTERIUM) && electrolyzer.tank.getFluidAmount() == ElectrolyzerBlockEntity.DEUTERIUM, "should hold 20 mB of deuterium");
+        h.succeed();
+    }
+
     /** Water in the tank gives 1000 mB oxygen and no item, moon dust gives moon rock and 250 mB; lava and oxygen are refused, pipes can't drain input liquid, full oxygen never stops it, it pushes out and is saved. */
     @GameTest(template = EMPTY, timeoutTicks = 100)
     public static void electrolyzerMakesOxygen(GameTestHelper h) {

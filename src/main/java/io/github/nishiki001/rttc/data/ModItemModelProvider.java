@@ -48,6 +48,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (Liquid liquid : List.of(ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL)) {
             basicItem(liquid.bucket.get());
         }
+        for (var part : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
+            simpleBlockItem(part.get());
+        }
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
             simpleBlockItem(machine.get());
         }

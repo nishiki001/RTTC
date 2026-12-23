@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.bank;
 
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
@@ -9,6 +10,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockSizes;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Holds what all its cells can. Once a second it looks at its cells; the {@link BankTerminalBlockEntity terminals} do the rest. */
-public class BatteryBankBlockEntity extends ElectricBlockEntity implements Described, Reading.Source {
+public class BatteryBankBlockEntity extends ElectricBlockEntity implements TerminalOwner, Described, Reading.Source {
     private static final int INTERVAL = 20;
 
     private final MultiblockSizes sizes = new MultiblockSizes(BatteryBankBlock.SIZES);
@@ -78,9 +80,20 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Descr
         return this.whole && !isRemoved();
     }
 
-    /** Each of them offers only its part of what is in here, or two on the same cables would sell it twice. */
-    int terminals() {
-        return Math.max(1, this.terminals);
+    @Nullable
+    @Override
+    public EnergyStore terminalStore() {
+        return isWhole() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role terminalRole() {
+        return ElectricPort.Role.STORAGE;
+    }
+
+    @Override
+    public int terminals() {
+        return this.terminals;
     }
 
     @Override

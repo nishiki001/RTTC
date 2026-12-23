@@ -1065,6 +1065,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TITANIUM_SHELL, 4).pattern(" T ").pattern("TMT").pattern(" T ").define('T', ModTags.TITANIUM_PLATES).define('M', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_COIL, 4).pattern(" N ").pattern("TWT").pattern(" N ").define('N', ModTags.NIOBIUM_PLATES).define('T', ModTags.TIN_INGOTS).define('W', ModBlocks.WINDING)
+                .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_REACTOR).pattern("SCS").pattern("XKX").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)
+                .define('X', ModItems.MOON_CRYSTAL).define('K', ModBlocks.FUSION_COIL).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SEED_PRESS).pattern("IPI").pattern("CMC").pattern("ITI").define('I', ModTags.IRON_PLATES).define('P', Items.PISTON).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FERMENTER).pattern("PCP").pattern("BMB").pattern("PCP").define('P', ModItems.TREATED_PLANKS).define('C', ModItems.CIRCUIT)

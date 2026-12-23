@@ -44,7 +44,7 @@ Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1
 
 ![Mission Control](images/structures/mission_control.png)
 
-The last thing to build, and it takes something from every chapter: steel, circuits, uranium, [rocket fuel](Oil.md#refinery), 1000 V, [canned food](Farming.md#canned-food) and [coffee](Farming.md#coffee). Send the rocket for Moon Rock, or **climb in yourself**.
+It takes something from every chapter: steel, circuits, uranium, [rocket fuel](Oil.md#refinery), 1000 V, [canned food](Farming.md#canned-food) and [coffee](Farming.md#coffee). Send the rocket for Moon Rock, or **climb in yourself**.
 
 ![A base on the Moon: life support, solar panels and the capsule that brings you home](images/moon.png)
 
@@ -55,3 +55,9 @@ Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. You 
 Moon Dust becomes [titanium](Titanium.md), and titanium becomes a [larger rocket](Moon.md#the-large-rocket) for two. That one also reaches **[Mars](Mars.md)**, where the niobium is.
 
 ![A canyon on Mars](images/mars.png)
+
+## 7. A star of your own
+
+Niobium makes the coils of the **[fusion reactor](Fusion.md)**, the last and largest power plant: 4 MW out of water and clay.
+
+![The plasma behind the windows](images/fusion.png)

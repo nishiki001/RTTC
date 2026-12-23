@@ -99,7 +99,7 @@ them from every side.
 |---|---|---|---|
 | **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**, and now and then some [cobalt or neodymium](#better-dynamos) in the slot at the right: empty that too, or it stops when something else belongs there. Also does everything a [millstone](Water-Power.md) does |
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
-| **Electrolyzer** | 2 kW | 10 s | Gets [sodium and lithium](Lightning.md#battery-cells) out of kelp and clay, [titanium](Titanium.md) out of Lunar Solution, and makes oxygen from water (by bucket or pipe) or Moon Dust |
+| **Electrolyzer** | 2 kW | 10 s | Gets [sodium and lithium](Lightning.md#battery-cells) out of kelp and clay, [titanium](Titanium.md) out of Lunar Solution, and makes oxygen or [deuterium](Fusion.md#what-it-needs) from water (by bucket or pipe), or oxygen from Moon Dust |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
 | **Recycler** | 200 W | 3 s | **8 of anything → 1 scrap**, see [below](#recycler-and-scrap-boxes) |
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |

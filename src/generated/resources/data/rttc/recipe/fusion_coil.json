@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:plates/niobium"
+    },
+    "T": {
+      "tag": "c:ingots/tin"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    " N ",
+    "TWT",
+    " N "
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:fusion_coil"
+  }
+}

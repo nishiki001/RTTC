@@ -228,7 +228,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -274,6 +274,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
             horizontalBlock(machine.get(), electricMachine(machine.getId().getPath(), machine.getId().getPath() + "_front"));
         }
         simpleBlock(ModBlocks.BANK_TERMINAL.get());
+        simpleBlock(ModBlocks.TITANIUM_SHELL.get());
+        axisBlock(ModBlocks.FUSION_COIL.get(), modLoc("block/fusion_coil"), modLoc("block/fusion_coil_top"));
         ModelFile upright = models().cubeColumn("cryostat", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
         ModelFile lying = models().cubeColumnHorizontal("cryostat_horizontal", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
         getVariantBuilder(ModBlocks.CRYOSTAT.get()).forAllStatesExcept(state -> {

@@ -118,11 +118,11 @@ public final class BankTests {
         BlockPos cell = AT.above();
         h.setBlock(cell, Blocks.AIR);
         bank.look();
-        h.assertTrue(terminal.port().store() == null && terminal.superPort.available() == 0 && terminal.superPort.wanted() == 0, "out of order");
+        h.assertTrue(terminal.port().store() == null && terminal.superPort().available() == 0 && terminal.superPort().wanted() == 0, "out of order");
         h.assertTrue(bank.energy.energy() == 18 * MJ, "but it keeps it");
         h.setBlock(cell, ModBlocks.LITHIUM_CELL.get());
         bank.look();
-        h.assertTrue(bank.energy.capacity() == 21 * MJ && terminal.superPort.wanted() == 3 * MJ / 2.0, "lithium holds four times as much");
+        h.assertTrue(bank.energy.capacity() == 21 * MJ && terminal.superPort().wanted() == 3 * MJ / 2.0, "lithium holds four times as much");
         h.setBlock(cell, ModBlocks.NIOBIUM_CELL.get());
         bank.look();
         h.assertTrue(bank.energy.capacity() == 33 * MJ && bank.energy.energy() == 18 * MJ, "niobium four times as much again");
@@ -134,7 +134,7 @@ public final class BankTests {
         bank.loadWithComponents(tag, h.getLevel().registryAccess());
         h.assertTrue(bank.energy.energy() == 18 * MJ && bank.energy.capacity() == 21 * MJ, "is saved");
         h.setBlock(AT, Blocks.AIR);
-        h.assertTrue(terminal.superPort.available() == 0, "without its bank");
+        h.assertTrue(terminal.superPort().available() == 0, "without its bank");
         int before = 0;
         for (MultiblockPattern size : BatteryBankBlock.SIZES) {
             h.assertTrue(size.materials().get(ModBlocks.SODIUM_CELL.get()) == before + 18, "18 more each");

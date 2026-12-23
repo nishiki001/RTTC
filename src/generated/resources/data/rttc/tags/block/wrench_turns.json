@@ -75,6 +75,7 @@
     "rttc:air_compressor",
     "rttc:cryostat",
     "rttc:electrolyzer",
+    "rttc:fusion_coil",
     "rttc:logic_plate",
     "rttc:steel_trapdoor",
     "rttc:radio",

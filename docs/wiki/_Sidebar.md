@@ -28,6 +28,7 @@
 - [Oil](Oil.md)
 - [Biofuel](Biofuel.md)
 - [Nuclear Power](Nuclear.md)
+- [Fusion Reactor](Fusion.md)
 
 ## Moving things
 

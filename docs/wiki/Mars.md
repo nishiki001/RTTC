@@ -38,7 +38,7 @@ A hard, bluish metal. The ore only lies deep down. **Climb into a canyon and dig
 
 Smelt it, or crush it first in a [stamp mill or macerator](Recipes.md) for more, like any other ore. Ingots become plates and blocks as usual.
 
-It makes the [Nova Suit](Gear.md#nova-suit), the best armour there is: 20 plates for all of it. It also makes the [Niobium Cell](Lightning.md#battery-cells), the largest one for a battery bank, and the [Zero-G Chestplate](Gear.md#zero-g-chestplate).
+It makes the [Nova Suit](Gear.md#nova-suit), the best armour there is: 20 plates for all of it. It also makes the [Niobium Cell](Lightning.md#battery-cells), the largest one for a battery bank, the [Zero-G Chestplate](Gear.md#zero-g-chestplate) and the coils of the [fusion reactor](Fusion.md): 36 plates for all of them.
 
 ## Ruins
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "pattern": [
+    " T ",
+    "TMT",
+    " T "
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:titanium_shell"
+  }
+}

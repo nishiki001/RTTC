@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.moon.Rocket;
+import io.github.nishiki001.rttc.registry.ModTriggers;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import io.github.nishiki001.rttc.RTTC;
@@ -198,6 +199,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("mars_landing", "big_rocket", ModItems.MARS_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MARS.level)), "Is There Life?", "Fly to Mars"),
                 goal("niobium", "mars_landing", ModItems.NIOBIUM_INGOT, has(ModTags.NIOBIUM_INGOTS), "Element 41", "Make a niobium ingot"),
                 task("niobium_cell", "niobium", ModBlocks.NIOBIUM_CELL, has(ModBlocks.NIOBIUM_CELL), "Never Run Dry", "Make a niobium cell for a battery bank"),
+                goal("fusion_reactor", "niobium", ModBlocks.FUSION_REACTOR, MultiblockTrigger.finished(ModBlocks.FUSION_REACTOR.get()), "Ring of Power", "Build a whole fusion reactor"),
+                goal("fusion", "fusion_reactor", ModBlocks.FUSION_COIL, ModTriggers.FUSION.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "A Star Is Born", "Be there when a fusion reactor ignites"),
                 goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 goal("zero_g", "nova_suit", ModItems.ZERO_G_CHESTPLATE, wearing(List.of(ModItems.NOVA_HELMET, ModItems.ZERO_G_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS)), "Gravity Is Optional", "Wear a Zero-G Chestplate with the rest of the Nova Suit"),
                 task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),

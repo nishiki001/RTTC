@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rttc:block/fusion_coil_top",
+    "side": "rttc:block/fusion_coil"
+  }
+}

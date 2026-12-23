@@ -1,0 +1,174 @@
+package io.github.nishiki001.rttc.content.fusion;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** High above the other tests, because it is larger than their rooms. */
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class FusionTests {
+    private static final IFluidHandler.FluidAction DO = IFluidHandler.FluidAction.EXECUTE;
+    private static final BlockPos AT = new BlockPos(3, 40, -2);
+    /** In the outer row, next to the coils in front. */
+    private static final BlockPos TERMINAL = AT.south().west(), HATCH = AT.south().east(), FAR = AT.south(11).east(), ITEMS = AT.south(5).east(5);
+
+    private FusionTests() {}
+
+    private static FusionReactorBlockEntity build(GameTestHelper h) {
+        ElectricTests.build(h, AT, ModBlocks.FUSION_REACTOR.get());
+        h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(HATCH, ModBlocks.FLUID_HATCH.get());
+        h.setBlock(FAR, ModBlocks.FLUID_HATCH.get());
+        h.setBlock(ITEMS, ModBlocks.ITEM_HATCH.get());
+        return h.getBlockEntity(AT);
+    }
+
+    private static FusionReactorBlockEntity ready(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = build(h);
+        reactor.deuterium.setFluid(new FluidStack(ModFluids.DEUTERIUM, 2000));
+        reactor.nitrogen.setFluid(new FluidStack(ModFluids.LIQUID_NITROGEN, 4000));
+        reactor.lithium.setStackInSlot(0, new ItemStack(ModItems.LITHIUM.get(), 2));
+        return reactor;
+    }
+
+    private static BankTerminalBlockEntity terminal(GameTestHelper h) {
+        return h.getBlockEntity(TERMINAL);
+    }
+
+    private static void remove(GameTestHelper h) {
+        BlockPos.betweenClosed(AT.offset(-5, 0, 0), AT.offset(5, 3, 11)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+    }
+
+    /** It takes the jolt through its terminal, burns, and gives power out through the same one. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void fusionIgnitesAndGivesPower(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        reactor.startOrStop();
+        h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.HEATING, "should start: " + reactor.describe().getString());
+        h.assertTrue(terminal(h).superPort().role() == ElectricPort.Role.MACHINE && terminal(h).superPort().wanted() == 600_000, "takes 12 MW, not " + terminal(h).superPort().wanted());
+        int[] ticks = {0};
+        h.onEachTick(() -> {
+            if (reactor.phase() == FusionReactorBlockEntity.Phase.HEATING && ticks[0]++ < 20) {
+                terminal(h).superPort().give(terminal(h).superPort().wanted(), 0);
+            }
+        });
+        h.runAfterDelay(100, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING && h.getBlockState(AT).getValue(FusionReactorBlock.LIT), "should burn: " + reactor.describe().getString());
+            double made = reactor.energy.energy();
+            h.assertTrue(made >= 70 * 200_000 && made <= FusionReactorBlockEntity.CAPACITY, "should make 200 kJ a tick, has " + made);
+            h.assertTrue(terminal(h).superPort().role() == ElectricPort.Role.SOURCE && terminal(h).superPort().available() == 300_000, "gives 6 MW at most, not " + terminal(h).superPort().available());
+            h.assertTrue(terminal(h).port().available() == BankTerminalBlockEntity.WATTS / 20.0 && terminal(h).port().wanted() == 0, "and 200 kW into ordinary cables");
+            h.assertTrue(reactor.deuterium.getFluidAmount() < 2000 && reactor.helium.getFluidAmount() > 0 && reactor.lithium.stack().getCount() == 1, "should use fuel and leave helium");
+            remove(h);
+            h.succeed();
+        });
+    }
+
+    /** 200 kW never get it hot, so after a minute it gives up. */
+    @GameTest(template = "empty", timeoutTicks = 1400)
+    public static void fusionNeedsAJolt(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        reactor.startOrStop();
+        h.onEachTick(() -> {
+            if (reactor.phase() == FusionReactorBlockEntity.Phase.HEATING) {
+                terminal(h).port().give(terminal(h).port().wanted(), 0);
+            }
+        });
+        h.runAfterDelay(600, () -> h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.HEATING && reactor.heat.energy() < FusionReactorBlockEntity.IGNITION / 2, "still trying"));
+        h.runAfterDelay(1300, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.OFF && reactor.heat.energy() == 0, "should have given up");
+            remove(h);
+            h.succeed();
+        });
+    }
+
+    /** Three of them do, although a fourth has no cable. */
+    @GameTest(template = "empty", timeoutTicks = 700)
+    public static void fusionIgnitesOnOrdinaryCables(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        BlockPos[] places = {TERMINAL, AT.south(11).west(), AT.south(5).west(5)};
+        for (BlockPos pos : places) {
+            h.setBlock(pos, ModBlocks.BANK_TERMINAL.get());
+        }
+        h.setBlock(AT.south(7).west(5), ModBlocks.BANK_TERMINAL.get());
+        reactor.startOrStop();
+        h.assertTrue(reactor.terminals() == 4, "should find all four, not " + reactor.terminals());
+        h.onEachTick(() -> {
+            if (reactor.phase() == FusionReactorBlockEntity.Phase.HEATING) {
+                for (BlockPos pos : places) {
+                    BankTerminalBlockEntity terminal = h.getBlockEntity(pos);
+                    terminal.port().give(terminal.port().wanted(), 0);
+                }
+            }
+        });
+        h.runAfterDelay(300, () -> h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.HEATING, "not that fast"));
+        h.runAfterDelay(600, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING, "should burn: " + reactor.describe().getString());
+            remove(h);
+            h.succeed();
+        });
+    }
+
+    /** Without cold, fuel or a wall it goes out, and nothing around it breaks. With nobody to take the power it needs only a tenth of the fuel. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void fusionGoesOutSafely(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        burn(reactor);
+        reactor.energy.set(FusionReactorBlockEntity.CAPACITY);
+        h.startSequence().thenExecuteAfter(100, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING && reactor.deuterium.getFluidAmount() >= 1990, "should idle, has " + reactor.deuterium.getFluidAmount());
+            reactor.nitrogen.setFluid(FluidStack.EMPTY);
+        }).thenExecuteAfter(25, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.OFF, "out without nitrogen");
+            h.assertTrue(terminal(h).superPort().available() > 0, "what it has made is still there");
+            reactor.nitrogen.setFluid(new FluidStack(ModFluids.LIQUID_NITROGEN, 4000));
+            burn(reactor);
+            h.setBlock(AT.south(6).above(3), Blocks.AIR); // the top of the column
+        }).thenExecuteAfter(25, () -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.OFF, "out with a broken wall");
+            h.assertTrue(terminal(h).superPort().available() == 0 && h.getBlockState(AT.south()).is(ModBlocks.FUSION_COIL), "and nothing exploded");
+            remove(h);
+        }).thenSucceed();
+    }
+
+    private static void burn(FusionReactorBlockEntity reactor) {
+        reactor.startOrStop();
+        reactor.heat.set(FusionReactorBlockEntity.IGNITION);
+    }
+
+    /** Also the hatch at the back, which is too far away to find its controller by itself. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void fusionHatchesWork(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = build(h);
+        h.runAfterDelay(110, () -> {
+            for (BlockPos hatch : new BlockPos[] {HATCH, FAR}) {
+                IFluidHandler tank = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(hatch), Direction.UP);
+                h.assertTrue(tank.fill(new FluidStack(ModFluids.DEUTERIUM, 100), DO) == 100 && tank.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 100), DO) == 100, "takes both");
+                h.assertTrue(tank.fill(new FluidStack(ModFluids.HELIUM, 100), DO) == 0 && tank.fill(new FluidStack(ModFluids.OXYGEN, 100), DO) == 0, "and nothing else");
+                h.assertTrue(tank.drain(100, DO).isEmpty(), "gives only helium");
+            }
+            var items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(ITEMS), Direction.UP);
+            h.assertTrue(items.insertItem(0, new ItemStack(ModItems.LITHIUM.get()), false).isEmpty() && reactor.lithium.stack().getCount() == 1, "lithium goes in");
+            reactor.startOrStop();
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.OFF, "200 mB are not enough to start");
+            remove(h);
+            h.succeed();
+        });
+    }
+}

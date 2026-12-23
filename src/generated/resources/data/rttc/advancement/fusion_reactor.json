@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:niobium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:fusion_reactor"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fusion_reactor.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:fusion_reactor"
+    },
+    "title": {
+      "translate": "advancements.rttc.fusion_reactor.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

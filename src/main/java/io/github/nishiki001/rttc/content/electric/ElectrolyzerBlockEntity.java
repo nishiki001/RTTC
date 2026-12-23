@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
@@ -26,19 +27,25 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Splits items or liquids into what they are made of: metals that no fire gets out of them, and oxygen. */
+/**
+ * Splits items or liquids into what they are made of: metals that no fire gets out of them, and oxygen. Out of water it can keep the deuterium instead. Never
+ * both, or two gases would get into the same pipe.
+ */
 public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implements Panelled, Described {
     public static final int WATTS = 2000, TICKS = 200, OUTPUTS = 2;
     public static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME;
     private static final int INTERVAL = 20;
+    /** In mB out of a bucket of water. That of Mars really is about five times as rich. */
+    public static final int DEUTERIUM = 20, DEUTERIUM_ON_MARS = 5 * DEUTERIUM;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, ElectrolyzingRecipe> recipes = RecipeManager.createCheck(ModRecipes.ELECTROLYZING.get());
-    final SavedTank tank = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.OXYGEN));
+    final SavedTank tank = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.OXYGEN) || f.is(ModFluids.DEUTERIUM));
     final SavedTank liquid = new SavedTank(this, CAPACITY, this::acceptsFluid) {
         @Override
         protected void onContentsChanged() {
@@ -52,6 +59,7 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     private Map<Fluid, ElectrolyzingRecipe> fluidRecipes;
     @Nullable
     private RecipeManager fluidRecipesIn;
+    private boolean keepsDeuterium;
 
     public ElectrolyzerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTROLYZER.get(), pos, state, Voltage.LOW, WATTS, TICKS, OUTPUTS, SoundEvents.BREWING_STAND_BREW);
@@ -85,6 +93,13 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
         return this.liquid.isEmpty() ? null : fluidRecipes().get(this.liquid.getFluid().getFluid());
     }
 
+    /** What it doesn't keep any more escapes. */
+    void keepDeuterium(boolean deuterium) {
+        this.keepsDeuterium = deuterium;
+        this.tank.setFluid(FluidStack.EMPTY);
+        setChanged();
+    }
+
     @Override
     public IFluidHandler bucketTank() {
         return this.fluids;
@@ -106,18 +121,20 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
         ElectrolyzingRecipe recipe = fluidRecipe();
         if (recipe != null) {
             this.liquid.drain(recipe.fluidInput().getAmount(), IFluidHandler.FluidAction.EXECUTE);
-            addOxygen(recipe);
+            addGas(recipe);
         }
     }
 
     @Override
     protected void finished(ServerLevel level, ItemStack input) {
-        this.recipes.getRecipeFor(new SingleRecipeInput(input), level).ifPresent(recipe -> addOxygen(recipe.value()));
+        this.recipes.getRecipeFor(new SingleRecipeInput(input), level).ifPresent(recipe -> addGas(recipe.value()));
     }
 
     /** What has no room escapes. */
-    private void addOxygen(ElectrolyzingRecipe recipe) {
-        if (recipe.oxygen() > 0) {
+    private void addGas(ElectrolyzingRecipe recipe) {
+        if (this.keepsDeuterium && recipe.fluidInput().is(Fluids.WATER)) {
+            this.tank.fill(new FluidStack(ModFluids.DEUTERIUM, Planet.of(this.level) == Planet.MARS ? DEUTERIUM_ON_MARS : DEUTERIUM), IFluidHandler.FluidAction.EXECUTE);
+        } else if (recipe.oxygen() > 0) {
             this.tank.fill(new FluidStack(ModFluids.OXYGEN, recipe.oxygen()), IFluidHandler.FluidAction.EXECUTE);
         }
     }
@@ -142,12 +159,14 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
         panel.gauge(Panel.Look.ENERGY, () -> (double) this.port.received() / WATTS, this::describe)
                 .tank(this.liquid)
                 .tank(this.tank)
-                .machine(this, this::progress);
+                .machine(this, this::progress)
+                .button(() -> Component.translatable("gui.rttc.electrolyzer." + (this.keepsDeuterium ? "deuterium" : "oxygen")), player -> keepDeuterium(!this.keepsDeuterium));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.putBoolean("deuterium", this.keepsDeuterium);
         tag.put("tank", this.tank.writeToNBT(registries, new CompoundTag()));
         tag.put("liquid", this.liquid.writeToNBT(registries, new CompoundTag()));
     }
@@ -155,11 +174,12 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.keepsDeuterium = tag.getBoolean("deuterium");
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
         this.liquid.readFromNBT(registries, tag.getCompound("liquid"));
     }
 
-    /** Liquid goes in, oxygen comes out, on every side. */
+    /** Liquid goes in, gas comes out, on every side. */
     private final class Tanks implements IFluidHandler {
         @Override
         public int getTanks() {

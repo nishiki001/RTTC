@@ -208,7 +208,7 @@ public final class ElectricNetwork extends BlockNetwork {
         this.spare = this.sources.ask(true);
         double given = this.spare;
         double wanted = this.machines.ask(false);
-        if (this.cooling != null && Math.min(given, wanted + this.storages.ask(false)) > this.cooling.limit(now)) {
+        if (this.cooling != null && Math.max(Math.min(given, wanted + this.storages.ask(false)), Math.min(wanted, given + this.storages.ask(true))) > this.cooling.limit(now)) {
             this.cooling.quench(now);
             this.used = this.spare = this.missing = this.flow = 0;
             return;

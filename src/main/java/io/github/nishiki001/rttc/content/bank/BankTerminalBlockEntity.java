@@ -24,9 +24,9 @@ public class BankTerminalBlockEntity extends BlockEntity implements Panelled, El
     public static final int WATTS = 200_000;
 
     @Nullable
-    private BatteryBankBlockEntity bank; // the bank looks for its terminals once a second, so this isn't saved
-    private StorePort port = new BankPort(Voltage.LOW, WATTS / 20.0);
-    public final StorePort superPort = new BankPort(Voltage.HIGH, Double.MAX_VALUE);
+    private TerminalOwner owner; // it looks for its terminals once a second, so this isn't saved
+    private StorePort port = new BankPort(ElectricPort.Role.STORAGE, Voltage.LOW, false);
+    private StorePort superPort = new BankPort(ElectricPort.Role.STORAGE, Voltage.HIGH, true);
     private final Outlets outlets = new Outlets(this);
 
     public BankTerminalBlockEntity(BlockPos pos, BlockState state) {
@@ -34,35 +34,55 @@ public class BankTerminalBlockEntity extends BlockEntity implements Panelled, El
     }
 
     private final class BankPort extends StorePort {
-        BankPort(Voltage voltage, double rate) {
-            super(BankTerminalBlockEntity.this, ElectricPort.Role.STORAGE, voltage, null, true, rate);
+        private final boolean cold;
+
+        BankPort(Role role, Voltage voltage, boolean cold) {
+            super(BankTerminalBlockEntity.this, role, voltage, null, true, WATTS / 20.0);
+            this.cold = cold;
         }
 
         @Nullable
         @Override
         public EnergyStore store() {
-            return bank != null && bank.isWhole() ? bank.energy : null;
+            return owner == null ? null : owner.terminalStore();
         }
 
         @Override
         protected int shares() {
-            return bank.terminals();
+            return Math.max(1, owner.terminals());
+        }
+
+        @Override
+        protected double rate() {
+            return this.cold ? owner.mostThroughTerminals() / shares() : super.rate();
         }
     }
 
-    void connect(BatteryBankBlockEntity bank) {
-        this.bank = bank;
+    public void connect(TerminalOwner owner) {
+        this.owner = owner;
+        if (this.port.role() != owner.terminalRole()) {
+            setPorts(owner.terminalRole(), this.port.voltage());
+        }
+    }
+
+    /** The cables ask for the new ones, because the old ones are no longer true. */
+    private void setPorts(ElectricPort.Role role, Voltage voltage) {
+        this.port = new BankPort(role, voltage, false);
+        this.superPort = new BankPort(role, Voltage.HIGH, true);
+        invalidateCapabilities();
+        setChanged();
+    }
+
+    public StorePort superPort() {
+        return this.superPort;
     }
 
     public StorePort port() {
         return this.port;
     }
 
-    /** The cables ask for the new port, because the old one is no longer true. */
     void setVoltage(Voltage voltage) {
-        this.port = new BankPort(voltage, WATTS / 20.0);
-        invalidateCapabilities();
-        setChanged();
+        setPorts(this.port.role(), voltage);
     }
 
     @Override
@@ -93,6 +113,6 @@ public class BankTerminalBlockEntity extends BlockEntity implements Panelled, El
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.port = new BankPort(tag.getBoolean("high") ? Voltage.HIGH : Voltage.LOW, WATTS / 20.0);
+        this.port = new BankPort(this.port.role(), tag.getBoolean("high") ? Voltage.HIGH : Voltage.LOW, false);
     }
 }

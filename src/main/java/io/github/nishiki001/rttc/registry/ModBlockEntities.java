@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
+import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
@@ -234,6 +235,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ElectrolyzerBlockEntity::new, ModBlocks.ELECTROLYZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BatteryBankBlockEntity>> BATTERY_BANK = ModRegistries.BLOCK_ENTITY_TYPES.register("battery_bank",
             () -> BlockEntityType.Builder.of(BatteryBankBlockEntity::new, ModBlocks.BATTERY_BANK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> FUSION_REACTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("fusion_reactor",
+            () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, ModBlocks.FUSION_REACTOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BankTerminalBlockEntity>> BANK_TERMINAL = ModRegistries.BLOCK_ENTITY_TYPES.register("bank_terminal",
             () -> BlockEntityType.Builder.of(BankTerminalBlockEntity::new, ModBlocks.BANK_TERMINAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreezerBlockEntity>> FREEZER = ModRegistries.BLOCK_ENTITY_TYPES.register("freezer",
@@ -527,7 +531,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (tower, side) -> tower.port);
         event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LIGHTNING_TOWER.get(), (tower, side) -> tower.superPort);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BANK_TERMINAL.get(), (terminal, side) -> terminal.port());
-        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, BANK_TERMINAL.get(), (terminal, side) -> terminal.superPort);
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, BANK_TERMINAL.get(), (terminal, side) -> terminal.superPort());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CRYOSTAT.get(), (cryostat, side) -> cryostat.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.outlet);

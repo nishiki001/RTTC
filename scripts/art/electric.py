@@ -1451,3 +1451,41 @@ def combustion_generator(lit):
 for name, picture in (("seed_press", seed_press), ("fermenter", fermenter), ("bio_refinery", bio_refinery), ("combustion_generator", combustion_generator)):
     front(f"{name}_front", picture(False))
     front(f"{name}_front_on", picture(True))
+
+
+# fusion: the casing in titanium, with a seam across; bands of niobium-tin wire between copper
+shell = tinted(CASING, TITANIUM, 0.2, 0.95)
+for i in range(2, 14):
+    shell.putpixel((i, 7), (*shade(TITANIUM, 0.25), 255))
+    shell.putpixel((i, 8), (*shade(TITANIUM, 0.95), 255))
+save(shell, "titanium_shell")
+coil = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        band = (0.2, 0.75, 1.0, 0.6)[y % 4]
+        coil.putpixel((x, y), (*shade(COPPER if y // 4 % 2 else NIOBIUM, max(0, band - (0.12 if (x + y // 4) % 5 == 0 else 0))), 255))
+save(coil, "fusion_coil")
+top = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        ring = max(abs(x - 7.5), abs(y - 7.5))
+        top.putpixel((x, y), (*(shade(TITANIUM, 0.8 if x + y < 15 else 0.4) if ring < 3 else shade(COPPER if int(ring) // 2 % 2 else NIOBIUM, 0.35 if int(ring) % 2 else 0.9)), 255))
+save(top, "fusion_coil_top")
+
+
+def fusion(lit):
+    """The ring from above."""
+    def pixel(x, y):
+        far = math.hypot(x - 7.5, y - 7.5)
+        if far >= 6.6:
+            return None
+        if far >= 5.6:
+            return (28, 28, 30) if x + y < 15 else (120, 120, 126)
+        if 2.9 <= far < 4.7:
+            return ((255, 236, 255) if 3.4 <= far < 4.2 else (240, 112, 216)) if lit else (70, 44, 84)
+        return shade(COPPER, 0.8) if far < 1.2 else (30, 26, 40)
+    return pixel
+
+
+front("fusion_reactor_front", fusion(False))
+front("fusion_reactor_front_on", fusion(True))

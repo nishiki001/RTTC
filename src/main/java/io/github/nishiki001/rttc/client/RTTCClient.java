@@ -122,6 +122,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.kerosene, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BIO_REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.oil, refinery -> refinery.fuel));
             e.registerBlockEntityRenderer(ModBlockEntities.FERMENTER.get(), context -> new StirredTankRenderer<>(1.4F));
             e.registerBlockEntityRenderer(ModBlockEntities.DISTILLATION_TOWER.get(), OilRenderers.Tower::new);
@@ -155,6 +156,8 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.tinted(0xFF9AA0A8), ModFluids.LUNAR_SOLUTION.type);
             e.registerFluidType(LiquidLook.gas(0xFFE8A050), ModFluids.PETROLEUM_GAS.get().getFluidType());
             e.registerFluidType(LiquidLook.gas(0xFFB8DCF4), ModFluids.OXYGEN.get().getFluidType());
+            e.registerFluidType(LiquidLook.gas(0xFFF08CC8), ModFluids.DEUTERIUM.get().getFluidType());
+            e.registerFluidType(LiquidLook.gas(0xFFF4E8A0), ModFluids.HELIUM.get().getFluidType());
             e.registerFluidType(new LiquidLook(RTTC.id("block/tar_still"), RTTC.id("block/tar_flow"), 0xFFFFFFFF, 0xFF1A130C), ModFluids.TAR.type);
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,

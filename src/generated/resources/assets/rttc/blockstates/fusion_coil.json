@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rttc:block/fusion_coil_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "rttc:block/fusion_coil"
+    },
+    "axis=z": {
+      "model": "rttc:block/fusion_coil_horizontal",
+      "x": 90
+    }
+  }
+}

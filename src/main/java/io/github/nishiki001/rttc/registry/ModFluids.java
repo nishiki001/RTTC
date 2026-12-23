@@ -22,6 +22,10 @@ public final class ModFluids {
     /** Out of the electrolyzer, for oxygen vents. */
     public static final DeferredHolder<Fluid, FlowingFluid> OXYGEN = piped("oxygen", -500, 200, 300);
 
+    /** Out of water in the electrolyzer, for the fusion reactor, and what it makes of it. */
+    public static final DeferredHolder<Fluid, FlowingFluid> DEUTERIUM = piped("deuterium", -800, 100, 300);
+    public static final DeferredHolder<Fluid, FlowingFluid> HELIUM = piped("helium", -800, 100, 300);
+
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);
     public static final Liquid OIL = new Liquid("oil", 900, 4000, 20, 2, MapColor.COLOR_BLACK);

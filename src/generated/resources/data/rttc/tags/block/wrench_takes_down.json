@@ -152,6 +152,7 @@
     "rttc:cryostat",
     "rttc:electrolyzer",
     "rttc:battery_bank",
+    "rttc:fusion_reactor",
     "rttc:bank_terminal",
     "rttc:power_pole",
     "rttc:garland_hook",

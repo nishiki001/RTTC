@@ -30,7 +30,9 @@ Every step can be reached from the one before it.
 10. A [dynamo](Electricity.md) and copper cables, an Electric Furnace, a Macerator, a Plate Press.
 11. The **alternator** and [1000 volts](Electricity.md#1000-volts): a quarry, a teleporter, a Tesla Coil.
 12. **Uranium** and the [reactor](Nuclear.md) with its steam turbines.
-13. [To the Moon](Moon.md).
+13. [To the Moon](Moon.md), for [titanium](Titanium.md).
+14. [Mars](Mars.md), for niobium.
+15. The [fusion reactor](Fusion.md), the last thing to build.
 
 ## Whenever you like
 
