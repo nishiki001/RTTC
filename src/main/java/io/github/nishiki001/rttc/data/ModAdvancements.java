@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.moon.Moon;
+import net.minecraft.advancements.critereon.LocationPredicate;
+import net.minecraft.advancements.critereon.PlayerTrigger;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
@@ -155,7 +158,10 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),
                 task("parcel_office", "bronze", ModItems.PARCEL_OFFICE, placed(ModBlocks.PARCEL_OFFICE.get()), "Signed, Sealed, Delivered", "Open a parcel office"),
                 task("mission_control", "radar", ModItems.MISSION_CONTROL, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get()), "We Have a Problem", "Build a whole launch pad"),
+                task("life_support", "mission_control", ModItems.LIFE_SUPPORT, has(ModItems.LIFE_SUPPORT), "Houseplants", "Build a life support, for where there is no air"),
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
+                goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Moon.LEVEL)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
+                task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
                 task("moon_boots", "moon", ModItems.MOON_BOOTS, has(ModItems.MOON_BOOTS), "One Giant Leap", "Make moon boots, and jump"),
                 task("road_car", "asphalt", ModItems.ROAD_CAR, has(ModItems.ROAD_CAR), "Are We There Yet?", "Build a road car"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),

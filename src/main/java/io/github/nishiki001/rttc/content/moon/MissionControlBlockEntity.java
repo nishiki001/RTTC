@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.nbt.NbtUtils;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
@@ -92,6 +93,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
     private int flights;
+    /** Where it brings travellers on the moon. */
+    @Nullable
+    private BlockPos capsule;
 
     /** A slot for each thing it needs, which only goes in, and then what the rocket brought, which only comes out. */
     public final IItemHandler items = new IItemHandler() {
@@ -203,6 +207,27 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         }
     }
 
+    /** During the countdown there is a seat for one. */
+    boolean board(ServerLevel level, Player player) {
+        BlockPos pad = pad();
+        if (this.phase != Phase.COUNTDOWN || player.isPassenger() || !level.getEntitiesOfClass(RocketSeat.class, new AABB(pad.above()).expandTowards(0, 3, 0)).isEmpty()) {
+            return false;
+        }
+        RocketSeat seat = new RocketSeat(level, this.worldPosition, pad);
+        level.addFreshEntity(seat);
+        return player.startRiding(seat, true);
+    }
+
+    @Nullable
+    BlockPos capsule() {
+        return this.capsule;
+    }
+
+    void setCapsule(BlockPos capsule) {
+        this.capsule = capsule;
+        setChanged();
+    }
+
     private void next(ServerLevel level) {
         switch (this.phase) {
             case COUNTDOWN -> {
@@ -285,7 +310,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             sound(level, height, SoundEvents.BLAZE_SHOOT, LOUD, 0.5F);
         }
         if (height < MissionControlBlock.HEIGHT && level.getGameTime() % 10 == 0) {
-            for (LivingEntity burnt : level.getEntitiesOfClass(LivingEntity.class, new AABB(pad().above()).inflate(1, 0, 1).expandTowards(0, 2, 0))) {
+            for (LivingEntity burnt : level.getEntitiesOfClass(LivingEntity.class, new AABB(pad().above()).inflate(1, 0, 1).expandTowards(0, 2, 0), near -> !(near.getVehicle() instanceof RocketSeat))) {
                 burnt.igniteForSeconds(4);
                 burnt.hurt(level.damageSources().inFire(), HOT);
             }
@@ -407,6 +432,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         tag.put("fuel", this.tank.writeToNBT(registries, new CompoundTag()));
         ContainerHelper.saveAllItems(tag, this.cargo, registries);
         tag.putInt("flights", this.flights);
+        if (this.capsule != null) {
+            tag.put("capsule", NbtUtils.writeBlockPos(this.capsule));
+        }
     }
 
     private void saveLook(CompoundTag tag) {
@@ -428,6 +456,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         this.cargo.clear();
         ContainerHelper.loadAllItems(tag, this.cargo, registries);
         this.flights = tag.getInt("flights");
+        this.capsule = NbtUtils.readBlockPos(tag, "capsule").orElse(null);
     }
 
     @Override

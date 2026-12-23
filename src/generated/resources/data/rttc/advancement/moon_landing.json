@@ -1,0 +1,40 @@
+{
+  "parent": "rttc:moon",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "rttc:moon"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.moon_landing.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:moon_dust"
+    },
+    "title": {
+      "translate": "advancements.rttc.moon_landing.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

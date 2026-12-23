@@ -104,6 +104,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));
         withExistingParent("road_line", "item/generated").texture("layer0", modLoc("block/road_line"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        basicItem(ModItems.RECALL_DEVICE.get());
+        basicItem(ModItems.MOON_CRYSTAL.get());
+        simpleBlockItem(ModBlocks.MOON_DUST.get());
+        simpleBlockItem(ModBlocks.MOON_CHEESE_ORE.get());
+        simpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE.get());
+        simpleBlockItem(ModBlocks.LIFE_SUPPORT.get());
         simpleBlockItem(ModBlocks.SHOWCASE.get());
         simpleBlockItem(ModBlocks.FUEL_PUMP.get());
         simpleBlockItem(ModBlocks.WEATHER_STATION.get());

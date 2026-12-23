@@ -67,6 +67,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         ModItems.REDSTONE_CABLES.forEach(cable -> tag(ModTags.REDSTONE_CABLES).add(cable.get()));
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(ModTags.URANIUM_ORES, ModTags.URANIUM_ORE_ITEMS);
+        tag(ItemTags.SMELTS_TO_GLASS).add(ModItems.MOON_DUST.get());
         copy(Tags.Blocks.ORES, Tags.Items.ORES);
         copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
         copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);

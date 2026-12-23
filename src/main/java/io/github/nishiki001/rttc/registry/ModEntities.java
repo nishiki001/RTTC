@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
 import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
@@ -50,6 +51,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<TubeRide>> TUBE_RIDE = ModRegistries.ENTITY_TYPES.register("tube_ride",
             () -> EntityType.Builder.<TubeRide>of(TubeRide::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("tube_ride"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<RocketSeat>> ROCKET_SEAT = ModRegistries.ENTITY_TYPES.register("rocket_seat",
+            () -> EntityType.Builder.<RocketSeat>of(RocketSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("rocket_seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<ZipSeat>> ZIP_SEAT = ModRegistries.ENTITY_TYPES.register("zip_seat",
             () -> EntityType.Builder.<ZipSeat>of(ZipSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("zip_seat"));
 

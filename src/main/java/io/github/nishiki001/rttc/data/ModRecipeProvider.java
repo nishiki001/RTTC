@@ -830,6 +830,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_ARROW, 16).pattern(" W ").pattern("W W").pattern(" W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_CROSSING, 16).pattern("W W").pattern("W W").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.RECALL_DEVICE).pattern("XEX").pattern("CLC").pattern("SBS").define('X', ModItems.MOON_CRYSTAL).define('E', Items.ENDER_EYE).define('C', ModItems.CIRCUIT)
+                .define('L', ModItems.LINKING_TOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

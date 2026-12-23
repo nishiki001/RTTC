@@ -70,11 +70,11 @@ public class MissionControlBlock extends FacingElectricBlock implements Multiblo
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    /** With an empty hand: what came back, or how it is doing. Sneaking: the button. */
+    /** With an empty hand: what came back, a seat in the rocket, or how it is doing. Sneaking: the button. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof MissionControlBlockEntity control) {
-            if (control.unload(player)) {
+            if (control.unload(player) || control.board(server, player)) {
                 return InteractionResult.CONSUME;
             }
             if (player.isSecondaryUseActive()) {

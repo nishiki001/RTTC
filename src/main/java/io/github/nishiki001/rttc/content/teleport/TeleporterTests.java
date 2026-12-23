@@ -1,5 +1,13 @@
 package io.github.nishiki001.rttc.content.teleport;
 
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.core.Direction;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -110,5 +118,32 @@ public final class TeleporterTests {
         a.loadWithComponents(tag, h.getLevel().registryAccess());
         h.assertTrue(a.target() != null && a.target().equals(GlobalPos.of(h.getLevel().dimension(), c.getBlockPos())), "should remember it");
         h.runAfterDelay(11, h::succeed);
+    }
+
+    @GameTest(template = EMPTY)
+    public static void recallDeviceBringsHome(GameTestHelper h) {
+        teleporter(h, A);
+        GlobalPos home = GlobalPos.of(h.getLevel().dimension(), h.absolutePos(A));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.moveTo(Vec3.atBottomCenterOf(h.absolutePos(B)));
+        ItemStack device = ModItems.RECALL_DEVICE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, device);
+        device.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertFalse(player.isUsingItem(), "not before it knows where to");
+        device.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(home.pos()), Direction.UP, home.pos(), false)));
+        h.assertTrue(home.equals(device.get(ModDataComponents.LINK)), "should be linked");
+        device.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertFalse(player.isUsingItem(), "not without power");
+        EnergyItem.full(device);
+        device.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.isUsingItem(), "should work now");
+        player.stopUsingItem();
+        h.setBlock(A.above(2), Blocks.STONE);
+        h.assertTrue("message.rttc.teleporter.blocked".equals(RecallDeviceItem.go(player, home)) && player.blockPosition().equals(h.absolutePos(B)), "a stone in the way");
+        h.setBlock(A.above(2), Blocks.AIR);
+        h.assertTrue(RecallDeviceItem.go(player, home) == null && player.blockPosition().equals(h.absolutePos(A.above())), "home, is at " + player.position());
+        h.setBlock(A, Blocks.AIR);
+        h.assertTrue("message.rttc.teleporter.gone".equals(RecallDeviceItem.go(player, home)), "gone");
+        h.succeed();
     }
 }

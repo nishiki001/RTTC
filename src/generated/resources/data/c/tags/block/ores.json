@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:ores/tin",
-    "#c:ores/uranium"
+    "#c:ores/uranium",
+    "rttc:moon_cheese_ore",
+    "rttc:moon_crystal_ore"
   ]
 }

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -184,6 +185,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ROAD_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_CROSSING);
     public static final DeferredItem<BlockItem> ROAD_ARROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_ARROW);
     public static final DeferredItem<BlockItem> ROAD_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_LINE);
+    public static final DeferredItem<BlockItem> LIFE_SUPPORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIFE_SUPPORT);
+    public static final DeferredItem<BlockItem> MOON_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE);
+    public static final DeferredItem<BlockItem> MOON_CHEESE_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CHEESE_ORE);
+    public static final DeferredItem<BlockItem> MOON_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_DUST);
+    public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

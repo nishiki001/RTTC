@@ -69,6 +69,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        dropSelf(ModBlocks.LIFE_SUPPORT.get());
         dropSelf(ModBlocks.ROAD_LINE.get());
         dropSelf(ModBlocks.ROAD_ARROW.get());
         dropSelf(ModBlocks.ROAD_CROSSING.get());
@@ -78,7 +79,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WEATHER_STATION.get());
         dropSelf(ModBlocks.MOON_PANEL.get());
         dropSelf(ModBlocks.MOON_BRICKS.get());
-        dropSelf(ModBlocks.MOON_STONE.get());
+        add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
+        dropSelf(ModBlocks.MOON_DUST.get());
+        add(ModBlocks.MOON_CHEESE_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CHEESE.get()));
+        add(ModBlocks.MOON_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CRYSTAL.get()));
         dropSelf(ModBlocks.MISSION_CONTROL.get());
         dropSelf(ModBlocks.DRAFTING_TABLE.get());
         dropSelf(ModBlocks.PARCEL_OFFICE.get());

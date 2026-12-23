@@ -366,6 +366,19 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.life_support", "Life Support");
+        add("block.rttc.return_capsule", "Return Capsule");
+        add("block.rttc.moon_dust", "Moon Dust");
+        add("block.rttc.moon_cheese_ore", "Moon Cheese Ore");
+        add("block.rttc.moon_crystal_ore", "Moon Crystal Ore");
+        add("item.rttc.moon_crystal", "Moon Crystal");
+        add("item.rttc.recall_device", "Recall Device");
+        add("entity.rttc.rocket_seat", "Rocket");
+        add("message.rttc.life_support.no_power", "No power");
+        add("message.rttc.life_support.running", "Air for %s blocks around while somebody is near. Power for %s seconds");
+        add("message.rttc.recall_device.linked", "It will bring you here");
+        add("message.rttc.recall_device.not_linked", "Right-click a teleporter with it first");
+        add("message.rttc.recall_device.no_power", "Too little power for that way");
         add("message.rttc.monster_machine.alone", "Waits until somebody is within 120 blocks");
         add("block.rttc.moon_panel", "Moon Panel");
         add("jei.rttc.moon_panel", "Makes up to 400 W out of moonlight. Best under a full moon, still 160 W at new moon, and nothing by day.");
@@ -405,7 +418,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.cargo", "Unload the rocket first");
         add("message.rttc.moon.ready", "All systems go. Sneak and right-click to launch");
         add("message.rttc.moon.no_sky", "Something is above the pad");
-        add("message.rttc.moon.countdown", "Launch in %s");
+        add("message.rttc.moon.countdown", "Launch in %s. Right-click with an empty hand to climb in");
         add("message.rttc.moon.aborted", "Launch aborted: the pad is damaged");
         add("message.rttc.moon.rising", "Lift-off!");
         add("message.rttc.moon.away", "On its way to the moon and back. Lands in %s:%s");

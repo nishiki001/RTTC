@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -58,11 +59,11 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity implements Descri
 
     /** up: 1 for the sun, -1 for the moon, which is on the other side. */
     private static double sky(Level level, BlockPos pos, int up) {
-        if (!level.dimensionType().hasSkyLight() || level.dimensionType().hasFixedTime() || level.getBrightness(LightLayer.SKY, pos) < level.getMaxLightLevel()) {
+        if (!level.dimensionType().hasSkyLight() || level.getBrightness(LightLayer.SKY, pos) < level.getMaxLightLevel()) {
             return 0;
         }
         double height = Mth.clamp(2 * up * Mth.cos(level.getSunAngle(1)), 0, 1); // full power for most of the time
-        return height * Mth.lerp(level.getRainLevel(1), 1, RAIN);
+        return Moon.isMoon(level) ? height : height * Mth.lerp(level.getRainLevel(1), 1, RAIN); // no clouds up there
     }
 
     @Override

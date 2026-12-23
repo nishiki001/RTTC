@@ -80,6 +80,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.RECALL_DEVICE.get());
+                        out.accept(ModItems.MOON_CRYSTAL.get());
+                        out.accept(ModItems.LIFE_SUPPORT.get());
                         out.accept(ModItems.ROAD_LINE.get());
                         out.accept(ModItems.ROAD_ARROW.get());
                         out.accept(ModItems.ROAD_CROSSING.get());
@@ -93,6 +96,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MOON_ROCK.get());
                         out.accept(ModItems.MOON_BRICKS.get());
                         out.accept(ModItems.MOON_STONE.get());
+                        out.accept(ModItems.MOON_DUST.get());
+                        out.accept(ModItems.MOON_CHEESE_ORE.get());
+                        out.accept(ModItems.MOON_CRYSTAL_ORE.get());
                         out.accept(ModItems.MISSION_CONTROL.get());
                         out.accept(ModItems.DRAFTING_TABLE.get());
                         out.accept(ModItems.PARCEL_OFFICE.get());

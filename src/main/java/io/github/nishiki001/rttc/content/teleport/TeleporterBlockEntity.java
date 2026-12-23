@@ -121,20 +121,45 @@ public class TeleporterBlockEntity extends ElectricBlockEntity implements Descri
             tell(there, "message.rttc.teleporter.gone");
             return;
         }
-        if (!other.getBlockState(to.above()).getCollisionShape(other, to.above()).isEmpty() || !other.getBlockState(to.above(2)).getCollisionShape(other, to.above(2)).isEmpty()) {
+        if (!isClear(other, to)) {
             tell(there, "message.rttc.teleporter.blocked");
             return;
         }
         this.energy.use(cost(here(), this.target));
         setChanged();
         receiver.ready = false;
-        other.getChunkSource().addRegionTicket(TicketType.PORTAL, new ChunkPos(to), 3, to);
+        keepLoaded(other, to);
         flash(level, this.worldPosition);
         for (Entity entity : there) {
             Vec3 offset = entity.position().subtract(Vec3.atLowerCornerOf(this.worldPosition));
             entity.teleportTo(other, to.getX() + offset.x, to.getY() + offset.y, to.getZ() + offset.z, Set.of(), entity.getYRot(), entity.getXRot());
         }
         flash(other, to);
+    }
+
+    /** For whoever comes with a {@link RecallDeviceItem}. False if something is in the way. */
+    boolean receive(Player player) {
+        ServerLevel level = (ServerLevel) this.level;
+        if (!isClear(level, this.worldPosition)) {
+            return false;
+        }
+        this.ready = false; // not back at once
+        keepLoaded(level, this.worldPosition);
+        flash((ServerLevel) player.level(), player.blockPosition().below());
+        player.stopRiding();
+        player.resetFallDistance();
+        Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
+        player.teleportTo(level, top.x, top.y, top.z, Set.of(), player.getYRot(), player.getXRot());
+        flash(level, this.worldPosition);
+        return true;
+    }
+
+    private static boolean isClear(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty() && level.getBlockState(pos.above(2)).getCollisionShape(level, pos.above(2)).isEmpty();
+    }
+
+    private static void keepLoaded(ServerLevel level, BlockPos pos) {
+        level.getChunkSource().addRegionTicket(TicketType.PORTAL, new ChunkPos(pos), 3, pos);
     }
 
     private static void tell(List<Entity> there, String message) {

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlockEntity;
+import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
@@ -211,6 +213,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ShowcaseBlockEntity::new, ModBlocks.SHOWCASE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPumpBlockEntity>> FUEL_PUMP = ModRegistries.BLOCK_ENTITY_TYPES.register("fuel_pump",
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
+            () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReturnCapsuleBlockEntity>> RETURN_CAPSULE = ModRegistries.BLOCK_ENTITY_TYPES.register("return_capsule",
+            () -> BlockEntityType.Builder.of(ReturnCapsuleBlockEntity::new, ModBlocks.RETURN_CAPSULE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -403,6 +409,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

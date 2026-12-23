@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "L": {
+      "item": "rttc:linking_tool"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    "XEX",
+    "CLC",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:recall_device"
+  }
+}

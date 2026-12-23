@@ -2,6 +2,7 @@
   "values": [
     "rttc:reinforced_stone",
     "rttc:world_anchor",
-    "#c:ores/uranium"
+    "#c:ores/uranium",
+    "rttc:moon_crystal_ore"
   ]
 }

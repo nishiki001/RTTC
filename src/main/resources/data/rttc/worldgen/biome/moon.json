@@ -1,0 +1,28 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 2776831,
+    "water_fog_color": 791104
+  },
+  "features": [
+    [],
+    [],
+    [
+      "rttc:moon_craters"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rttc:ore_moon_cheese",
+      "rttc:ore_moon_crystal"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {},
+  "temperature": 0.5
+}

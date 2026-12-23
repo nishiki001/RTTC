@@ -1,5 +1,12 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
+import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -133,5 +140,116 @@ public final class MoonTests {
                 h.succeed();
             });
         });
+    }
+
+    /** One seat, only during the countdown. If the launch is called off, they are back on the ground. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void somebodyClimbsIn(GameTestHelper h) {
+        MissionControlBlockEntity control = pad(h);
+        parts(h, control);
+        supplies(h, control);
+        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL);
+        h.runAfterDelay(20, () -> {
+            h.assertFalse(control.board(h.getLevel(), first), "not before the countdown");
+            control.launch(h.getLevel());
+            h.assertTrue(control.board(h.getLevel(), first) && !control.board(h.getLevel(), second), "a seat for one");
+            h.setBlock(AT.south(1), Blocks.AIR);
+            control.skip(200);
+            h.runAfterDelay(4, () -> {
+                h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && !first.isPassenger(), "should have got out");
+                h.assertTrue(first.position().distanceTo(Vec3.atCenterOf(h.absolutePos(AT))) < 5, "next to it, is at " + first.position());
+                h.assertEntityNotPresent(ModEntities.ROCKET_SEAT.get());
+                h.succeed();
+            });
+        });
+    }
+
+    /** It goes up with the rocket. There is no moon in the test world, so they are brought back. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void travellerRisesWithTheRocket(GameTestHelper h) {
+        MissionControlBlockEntity control = pad(h);
+        parts(h, control);
+        supplies(h, control);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            control.board(h.getLevel(), player);
+            control.skip(200);
+            h.runAfterDelay(2, () -> {
+                control.skip(100);
+                h.runAfterDelay(3, () -> {
+                    h.assertTrue(player.getVehicle() != null && player.getVehicle().getY() > h.absolutePos(AT).getY() + 20, "should be high up");
+                    h.assertFalse(player.isOnFire(), "and not burn");
+                    control.skip(200);
+                    h.runAfterDelay(4, () -> {
+                        h.assertTrue(!player.isPassenger() && player.position().distanceTo(Vec3.atCenterOf(h.absolutePos(AT))) < 5, "should be back, is at " + player.position());
+                        h.succeed();
+                    });
+                });
+            });
+        });
+    }
+
+    /** One capsule for each pad, also if Mission Control has forgotten it. */
+    @GameTest(template = "empty")
+    public static void capsuleWaits(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.MISSION_CONTROL.get());
+        MissionControlBlockEntity control = h.getBlockEntity(AT);
+        BlockPos capsule = Moon.capsule(h.getLevel(), control);
+        h.assertTrue(h.getLevel().getBlockEntity(capsule) instanceof ReturnCapsuleBlockEntity there && there.home().pos().equals(control.getBlockPos()), "should know the way home");
+        h.assertTrue(Moon.capsule(h.getLevel(), control).equals(capsule), "the same one again");
+        h.setBlock(AT, Blocks.AIR);
+        h.setBlock(AT, ModBlocks.MISSION_CONTROL.get());
+        h.assertTrue(Moon.capsule(h.getLevel(), h.getBlockEntity(AT)).equals(capsule), "and for the next Mission Control at this place");
+        h.assertTrue(AirSupplies.of(h.getLevel()).reach(Vec3.atCenterOf(capsule), h.getLevel().getGameTime()), "with air around it");
+        h.getLevel().removeBlock(capsule, false);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void nothingToBreatheOnTheMoon(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        LivingBreatheEvent bare = new LivingBreatheEvent(player, true, 1, 4), near = new LivingBreatheEvent(player, true, 1, 4), diver = new LivingBreatheEvent(player, true, 1, 4), below = new LivingBreatheEvent(player, false, 1, 4);
+        Moon.breathe(bare, player, true, false);
+        Moon.breathe(near, player, true, true);
+        Moon.breathe(below, player, false, true);
+        h.assertTrue(!bare.canBreathe() && near.canBreathe() && below.canBreathe(), "only near a life support, and that helps under water, too");
+        ItemStack helmet = ModItems.DIVING_HELMET.toStack();
+        helmet.set(ModDataComponents.AIR.get(), 10);
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        Moon.breathe(diver, player, true, false);
+        DivingHelmetItem.onBreathe(diver);
+        h.assertTrue(diver.canBreathe(), "or with a helmet");
+        AirSupplies air = new AirSupplies();
+        air.supply(BlockPos.ZERO, 100);
+        h.assertTrue(air.reach(new Vec3(0, AirSupplies.RADIUS - 1, 0), 120) && !air.reach(new Vec3(0, AirSupplies.RADIUS + 2, 0), 120) && !air.reach(Vec3.ZERO, 200), "near it, and only while it runs");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lifeSupportNeedsPower(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.LIFE_SUPPORT.get());
+        LifeSupportBlockEntity support = h.getBlockEntity(AT);
+        Vec3 near = Vec3.atCenterOf(h.absolutePos(AT.above(2)));
+        support.second(h.getLevel(), true);
+        h.assertTrue(!h.getBlockState(AT).getValue(LifeSupportBlock.LIT) && !AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "nothing without power");
+        support.energy.set(1000);
+        support.second(h.getLevel(), false);
+        h.assertTrue(support.energy.energy() == 1000, "nobody there: costs nothing");
+        support.second(h.getLevel(), true);
+        h.assertTrue(support.energy.energy() == 1000 - LifeSupportBlockEntity.WATTS && h.getBlockState(AT).getValue(LifeSupportBlock.LIT) && AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "air");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lightOnTheMoonOnly(GameTestHelper h) {
+        var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        double before = zombie.getAttributeValue(Attributes.GRAVITY), fall = zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
+        Moon.setLight(zombie, true);
+        Moon.setLight(zombie, true);
+        h.assertTrue(Math.abs(zombie.getAttributeValue(Attributes.GRAVITY) - before * 0.4) < 1e-6 && zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE) == fall + 8, "light, once");
+        Moon.setLight(zombie, false);
+        h.assertTrue(zombie.getAttributeValue(Attributes.GRAVITY) == before && zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE) == fall, "and heavy again");
+        h.succeed();
     }
 }

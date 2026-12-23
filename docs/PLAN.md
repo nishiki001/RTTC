@@ -182,6 +182,11 @@ M20, something for the road (talked over with Gemini):
 100. [x] **Road car**: diesel, two seats, only fast on asphalt.
 101. [x] **Fuel pump and road markings**.
     Not: track layer (the tunnel bore lays rails), fireworks machine (a dispenser does it), bounce pad (the launch pad), chute.
+M21, the Moon itself (talked over with Gemini, which said yes to the smallest whole version: no new metals, mobs or airtight rooms):
+
+102. [x] **The Moon**: a dimension of cratered dust with two ores; black sky, light bodies, nothing to breathe.
+103. [x] **Flying along**: one seat during the countdown, a return capsule up there.
+104. [x] **Life support and recall device**.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

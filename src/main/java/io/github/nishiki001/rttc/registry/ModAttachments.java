@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.moon.AirSupplies;
 import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
@@ -49,6 +50,9 @@ public final class ModAttachments {
             ModRegistries.ATTACHMENT_TYPES.register("trains", () -> AttachmentType.builder(level -> new Trains((ServerLevel) level)).build());
 
     /** Server levels only, not saved. */
+    /** Only while the server runs: whatever makes air says so again. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<AirSupplies>> AIR_SUPPLIES =
+            ModRegistries.ATTACHMENT_TYPES.register("air_supplies", () -> AttachmentType.builder(AirSupplies::new).build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Timetable>> TIMETABLE =
             ModRegistries.ATTACHMENT_TYPES.register("timetable", () -> AttachmentType.builder(Timetable::new).build());
 

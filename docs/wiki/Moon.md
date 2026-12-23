@@ -51,6 +51,48 @@ If the pad is damaged during the countdown, the launch is called off and nothing
 
 A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows how much is loaded, and then how far the countdown or the flight is.
 
+## Fly Along
+
+There is a seat for one. Launch, and then **right-click Mission Control again with an empty hand while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) or a life support, blocks and a pickaxe.
+
+After the climb you stand on the Moon, next to your **Return Capsule**. It stays there for good, and nobody can break it. **Right-click it to go home**, whenever you like; you come out next to Mission Control. The rocket doesn't wait for you: it lands by itself and brings its cargo as always. If you climb out on the way up, or the launch is called off, you are back on the ground.
+
+If Mission Control is gone, the capsule brings you to your bed.
+
+## On the Moon
+
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule and around a running life support, and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
+- The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
+- No monsters.
+
+| Block | Where | Gives |
+|---|---|---|
+| Moon Dust | on top | Melts into Glass |
+| Moon Stone | below | Moon Rock; with Silk Touch, itself |
+| Moon Cheese Ore | height 16 to 80, common | Moon Cheese |
+| Moon Crystal Ore | height 6 to 48, rare, needs an iron pickaxe | Moon Crystal |
+
+### Life Support
+
+| | | |
+|---|---|---|
+| Oak Leaves | Glass | Oak Leaves |
+| Circuit | Machine Casing | Circuit |
+| Steel Plate | Battery | Steel Plate |
+
+Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels keep it going.
+
+### Recall Device
+
+| | | |
+|---|---|---|
+| Moon Crystal | Eye of Ender | Moon Crystal |
+| Circuit | Linking Tool | Circuit |
+| Steel Plate | Battery | Steel Plate |
+
+**Brings you to a [teleporter](Electricity.md#teleporter), from anywhere**, also from the Moon. Right-click the teleporter with it once, charge it like any electric tool, then hold right-click for 2 seconds. It costs 50 kJ and 50 J for each block of the way, at most 500 kJ, which is also the price from another dimension. It holds 1 MJ. The teleporter needs no power for that and may be linked to another one.
+
 ## What It Brings
 
 - **24 to 40 Moon Rocks**

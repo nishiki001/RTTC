@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.content.village.Engineer;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
@@ -63,7 +64,9 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RiceBlock::onToolUse);
+        NeoForge.EVENT_BUS.addListener(Moon::onBreathe); // before the helmet
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
+        NeoForge.EVENT_BUS.addListener(Moon::onJoin);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onPlayerTick);

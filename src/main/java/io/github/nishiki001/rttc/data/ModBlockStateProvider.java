@@ -144,7 +144,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         ModelFile control = models().orientable("mission_control", modLoc("block/machine_casing"), modLoc("block/mission_control_front"), modLoc("block/machine_casing"));
         horizontalBlock(ModBlocks.MISSION_CONTROL.get(), state -> control);
-        simpleBlock(ModBlocks.MOON_STONE.get());
+        simpleBlock(ModBlocks.MOON_STONE.get(), ConfiguredModel.allRotations(cubeAll(ModBlocks.MOON_STONE.get()), false));
+        simpleBlock(ModBlocks.MOON_DUST.get());
+        simpleBlock(ModBlocks.MOON_CHEESE_ORE.get());
+        simpleBlock(ModBlocks.MOON_CRYSTAL_ORE.get());
+        ModelFile support = models().cubeBottomTop("life_support", modLoc("block/life_support"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
+        ModelFile supporting = models().cubeBottomTop("life_support_on", modLoc("block/life_support_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
+        getVariantBuilder(ModBlocks.LIFE_SUPPORT.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? supporting : support).build());
         simpleBlock(ModBlocks.MOON_BRICKS.get());
         simpleBlock(ModBlocks.COLLECTOR.get(), models().cubeBottomTop("collector", modLoc("block/collector_side"), modLoc("block/machine_casing"), modLoc("block/collector_top")));
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
@@ -194,6 +200,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        returnCapsule();
         showcase();
         weatherStation();
         roadCar();
@@ -938,6 +945,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
         }
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
+    }
+
+    private void returnCapsule() {
+        BlockModelBuilder capsule = part("return_capsule", "rocket_hull").texture("hull", modLoc("block/rocket_hull")).texture("red", modLoc("block/rocket_red")).texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
+        for (int x = 1; x <= 12; x += 11) {
+            for (int z = 1; z <= 12; z += 11) { // legs
+                largeBox(capsule, "#dark", x, 0, z, x + 3, 3, z + 3);
+            }
+        }
+        largeBox(capsule, "#hull", 1, 2, 1, 15, 9, 15);
+        largeBox(capsule, "#hull", 3, 9, 3, 13, 13, 13);
+        largeBox(capsule, "#red", 5, 13, 5, 11, 16, 11);
+        for (int side = 0; side <= 1; side++) { // windows
+            largeBox(capsule, "#glass", 5, 4, side == 0 ? 0.75F : 15, 11, 8, side == 0 ? 1 : 15.25F);
+            largeBox(capsule, "#glass", side == 0 ? 0.75F : 15, 4, 5, side == 0 ? 1 : 15.25F, 8, 11);
+        }
+        simpleBlock(ModBlocks.RETURN_CAPSULE.get(), capsule);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

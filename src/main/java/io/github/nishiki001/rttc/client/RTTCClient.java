@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
@@ -77,6 +78,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
+            e.registerEntityRenderer(ModEntities.ROCKET_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
@@ -139,6 +141,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new));
+        modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> e.register(RTTC.id("moon"), new MoonSky()));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(RotorRenderer.Windmill.HUB);

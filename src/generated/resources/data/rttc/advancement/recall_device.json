@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:moon_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:recall_device"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.recall_device.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:recall_device"
+    },
+    "title": {
+      "translate": "advancements.rttc.recall_device.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

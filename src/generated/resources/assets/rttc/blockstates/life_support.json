@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/life_support"
+    },
+    "lit=true": {
+      "model": "rttc:block/life_support_on"
+    }
+  }
+}

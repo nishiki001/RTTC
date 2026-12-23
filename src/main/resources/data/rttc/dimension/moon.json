@@ -1,0 +1,8 @@
+{
+  "type": "rttc:moon",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "rttc:moon",
+    "biome_source": { "type": "minecraft:fixed", "biome": "rttc:moon" }
+  }
+}

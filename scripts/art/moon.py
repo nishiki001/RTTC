@@ -132,3 +132,88 @@ for x in range(8, 12):
     for y in range(16, 20):
         worn.putpixel((x, y), (52, 54, 62, 255))
 worn.save(OUT / "models/armor/moon_layer_1.png", optimize=True)
+
+
+def dust(x, y):
+    return shade(MOON, 0.72 + noise.uniform(-0.16, 0.16))
+
+
+CRYSTAL = [(20, 70, 110), (50, 140, 190), (120, 215, 240), (225, 252, 255)]
+
+
+def ore(ramp):
+    """Bits of it in the stone, dark below and bright above."""
+    bits = {(cx + dx, cy + dy): v for cx, cy in ((3, 3), (10, 2), (6, 8), (12, 10), (3, 12), (9, 13)) for dx, dy, v in ((0, 0, 0.95), (1, 0, 0.7), (0, 1, 0.6), (1, 1, 0.35), (-1, 1, 0.3), (2, 0, 0.15))}
+    return lambda x, y: shade(ramp, bits[x, y]) if (x, y) in bits else ground(x, y)
+
+
+save("block/moon_dust", dust)
+save("block/moon_cheese_ore", ore(CHEESE))
+save("block/moon_crystal_ore", ore(CRYSTAL))
+LEAF = [(20, 60, 16), (40, 104, 30), (70, 150, 46), (120, 200, 80)]
+
+
+def support(on):
+    """A plant behind glass."""
+    def pixel(x, y):
+        rim = min(x, y, 15 - x, 15 - y)
+        if rim < 3:
+            return shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 or rim == 2 else 0.5)
+        if y > 10:
+            return (92, 62, 38) if (x + y) % 3 else (70, 46, 28)
+        if (x - 7.5) ** 2 + (y - 7) ** 2 < 11 + noise.uniform(-3, 3) or x in (7, 8) and y > 8:
+            return shade(LEAF, (0.75 if on else 0.35) + noise.uniform(-0.2, 0.2))
+        return (190, 236, 200) if on else (52, 66, 74)
+    return pixel
+
+
+save("block/life_support", support(False))
+save("block/life_support_on", support(True))
+save("block/life_support_top", lambda x, y: shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 else 0.5 if min(x, y) < 3 or max(x, y) > 12 else 0.05 if y % 2 else 0.6))
+rows("item/moon_crystal", {c: shade(CRYSTAL, v) for c, v in zip("dmlw", (0, 0.35, 0.65, 1))}, """
+.......dd.......
+......dwld......
+......dwld..dd..
+.dd..dwwlmddwld.
+.dwd.dwllmddwmd.
+.dwldddwlmdwlmd.
+..dwlmdwlmdwmd..
+..dwllmwlmwlmd..
+...dwlmwlmlmd...
+...ddwlwlmmd....
+....ddddddd.....""")
+rows("item/recall_device", {**{c: shade(STEEL, v) for c, v in zip("dsw", (0, 0.45, 0.9))}, "c": shade(CRYSTAL, 0.6), "C": shade(CRYSTAL, 1), "r": (214, 44, 34), "g": (60, 190, 70)}, """
+.......dd.......
+......dCcd......
+......dccd......
+....dddccddd....
+...dwwwwwwwsd...
+...dwsssssssd...
+...dsdddddd.d...
+...dsdcCccdsd...
+...dsdccCcdsd...
+...dsddddddsd...
+...dsssssssdd...
+...dsgsssrssd...
+...dsssssssdd...
+...ddddddddd....""".replace("dsdddddd.d", "dsddddddsd").replace("dsssssssdd", "dssssssssd").replace("dsgsssrssd", "dssgssrssd").replace("...ddddddddd....", "...dddddddddd..."))
+
+
+def earth(x, y):
+    """The whole of it, lit from the top left."""
+    far = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+    if far > 15.5:
+        return None
+    land = any(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 for cx, cy, rx, ry in ((9, 10, 6, 5), (12, 20, 3.5, 7), (22, 9, 7, 5), (24, 18, 4, 4), (27, 25, 3, 2)))
+    colour = (238, 242, 246) if y < 3 or y > 28 or (3 * x + 7 * y) % 41 < 4 and 5 < y < 27 else (66, 142, 58) if land else (40, 86, 186)
+    light = 1 if x + y < 34 else 0.72 if x + y < 44 else 0.45
+    return tuple(int(c * light) for c in colour)
+
+
+globe = Image.new("RGBA", (32, 32))
+for x in range(32):
+    for y in range(32):
+        if earth(x, y):
+            globe.putpixel((x, y), (*earth(x, y), 255))
+(OUT / "environment").mkdir(exist_ok=True)
+globe.save(OUT / "environment/earth.png", optimize=True)
