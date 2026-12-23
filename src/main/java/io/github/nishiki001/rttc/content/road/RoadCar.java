@@ -136,7 +136,7 @@ public class RoadCar extends VehicleEntity {
 
     private boolean isOnRoad() {
         BlockState below = level().getBlockState(getBlockPosBelowThatAffectsMyMovement());
-        return below.getBlock().getSpeedFactor() > 1 || below.is(ModBlocks.MOON_DUST); // a moon buggy
+        return below.getBlock().getSpeedFactor() > 1 || below.is(ModBlocks.MOON_DUST) || below.is(ModBlocks.MARS_DUST); // a moon buggy
     }
 
     private Vec3 heading() {

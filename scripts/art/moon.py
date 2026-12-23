@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import STEEL, TITANIUM, shade
+from ramps import NIOBIUM, STEEL, TITANIUM, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 MOON, WHITE, RED = [(88, 86, 80), (136, 132, 122), (184, 180, 166), (222, 218, 202)], [(150, 152, 158), (196, 198, 204), (232, 233, 237), (252, 252, 252)], [(96, 16, 12), (150, 28, 22), (190, 44, 34), (222, 84, 66)]
@@ -142,10 +142,10 @@ def dust(x, y):
 CRYSTAL = [(20, 70, 110), (50, 140, 190), (120, 215, 240), (225, 252, 255)]
 
 
-def ore(ramp):
+def ore(ramp, stone=ground):
     """Bits of it in the stone, dark below and bright above."""
     bits = {(cx + dx, cy + dy): v for cx, cy in ((3, 3), (10, 2), (6, 8), (12, 10), (3, 12), (9, 13)) for dx, dy, v in ((0, 0, 0.95), (1, 0, 0.7), (0, 1, 0.6), (1, 1, 0.35), (-1, 1, 0.3), (2, 0, 0.15))}
-    return lambda x, y: shade(ramp, bits[x, y]) if (x, y) in bits else ground(x, y)
+    return lambda x, y: shade(ramp, bits[x, y]) if (x, y) in bits else stone(x, y)
 
 
 save("block/moon_dust", dust)
@@ -262,3 +262,31 @@ for x in range(18):
 effect.save(OUT / "mob_effect/moon_gravity.png", optimize=True)
 save("block/rocket_titanium", panel(TITANIUM))
 save("block/rocket_orange", panel(ORANGE))
+MARS = [(70, 24, 14), (118, 46, 24), (164, 74, 38), (206, 116, 66)]
+
+
+PEBBLES = ((3, 3, 2.4, 1.3), (11, 2, 2.8, 1.2), (7, 7, 3, 1.4), (13, 9, 2, 1.3), (3, 11, 2.6, 1.3), (10, 13, 2.8, 1.2))
+
+
+def mars(x, y):
+    """Rubble baked together: flat stones, light above and dark below."""
+    for cx, cy, rx, ry in PEBBLES:
+        far = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+        if far < 1:
+            return shade(MARS, (0.7 if y <= cy else 0.55) + noise.uniform(-0.05, 0.05))
+        if far < 2.2 and y > cy:
+            return shade(MARS, 0.26 + noise.uniform(-0.05, 0.05))
+    return shade(MARS, 0.46 + noise.uniform(-0.09, 0.09))
+
+
+def bands(x, y):
+    """The same rock with two darker layers that have crumbled a little."""
+    at = (y + (x * 5 // 7) % 3 % 2) % 8
+    return shade(MARS, (0.12 if at < 3 else 0.3 if at < 4 else 0.4) + noise.uniform(-0.11, 0.11))
+
+
+save("block/mars_stone", mars)
+save("block/banded_mars_stone", bands)
+save("block/mars_dust", lambda x, y: shade(MARS, 0.8 + noise.uniform(-0.13, 0.13)))
+save("block/mars_bricks", lambda x, y: shade(MARS, 0.06 if y % 4 == 3 or (x + 4 * (y // 4 % 2)) % 8 == 7 else (0.86 if y % 4 == 0 else 0.6) + noise.uniform(-0.07, 0.07)))
+save("block/niobium_ore", ore(NIOBIUM, mars))

@@ -1,0 +1,8 @@
+{
+  "type": "rttc:crater",
+  "config": {
+    "state": {
+      "Name": "rttc:mars_dust"
+    }
+  }
+}

@@ -50,7 +50,7 @@ public final class MoonTests {
         return h.getBlockEntity(AT);
     }
 
-    private static MissionControlBlockEntity buildPad(GameTestHelper h, BlockPos at, Rocket size) {
+    static MissionControlBlockEntity buildPad(GameTestHelper h, BlockPos at, Rocket size) {
         MissionControlBlock.SIZES.get(size.ordinal()).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
         h.setBlock(at, ModBlocks.MISSION_CONTROL.get());
         MissionControlBlockEntity control = h.getBlockEntity(at);
@@ -67,7 +67,7 @@ public final class MoonTests {
         });
     }
 
-    private static void clearPad(GameTestHelper h) {
+    static void clearPad(GameTestHelper h) {
         BlockPos.betweenClosed(0, 1, 0, 6, 10, 7).forEach(pos -> h.setBlock(pos, Blocks.AIR));
     }
 
@@ -79,7 +79,7 @@ public final class MoonTests {
         });
     }
 
-    private static void fillRocket(GameTestHelper h, MissionControlBlockEntity control, Rocket size) {
+    static void fillRocket(GameTestHelper h, MissionControlBlockEntity control, Rocket size) {
         for (Rocket.Need need : size.needs) {
             int max = need.item().get().getDefaultMaxStackSize();
             for (int remaining = need.count(); remaining > 0; remaining -= max) {
@@ -93,7 +93,7 @@ public final class MoonTests {
         control.energy.set(size.energy);
     }
 
-    private static MissionControlBlockEntity roundTrip(GameTestHelper h, MissionControlBlockEntity control) {
+    static MissionControlBlockEntity roundTrip(GameTestHelper h, MissionControlBlockEntity control) {
         CompoundTag saved = control.saveWithoutMetadata(h.getLevel().registryAccess());
         MissionControlBlockEntity loaded = new MissionControlBlockEntity(control.getBlockPos(), control.getBlockState());
         loaded.setLevel(h.getLevel());
@@ -275,18 +275,18 @@ public final class MoonTests {
     public static void nothingToBreatheOnTheMoon(GameTestHelper h) {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         LivingBreatheEvent bare = new LivingBreatheEvent(player, true, 1, 4), near = new LivingBreatheEvent(player, true, 1, 4), diver = new LivingBreatheEvent(player, true, 1, 4), below = new LivingBreatheEvent(player, false, 1, 4);
-        Moon.breathe(bare, player, true, false);
-        Moon.breathe(near, player, true, true);
-        Moon.breathe(below, player, false, true);
+        Moon.breathe(bare, player, Planet.MOON, false);
+        Moon.breathe(near, player, Planet.MOON, true);
+        Moon.breathe(below, player, null, true);
         h.assertTrue(!bare.canBreathe() && near.canBreathe() && below.canBreathe(), "only near a life support, and that helps under water, too");
         player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 200));
         LivingBreatheEvent potion = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(potion, player, true, false);
+        Moon.breathe(potion, player, Planet.MOON, false);
         h.assertFalse(potion.canBreathe(), "water breathing, which a turtle helmet gives, is for water");
         ItemStack helmet = ModItems.DIVING_HELMET.toStack();
         helmet.set(ModDataComponents.AIR.get(), 10);
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
-        Moon.breathe(diver, player, true, false);
+        Moon.breathe(diver, player, Planet.MOON, false);
         DivingHelmetItem.onBreathe(diver);
         h.assertTrue(diver.canBreathe(), "or with a helmet");
         AirSupplies air = new AirSupplies();
@@ -314,10 +314,10 @@ public final class MoonTests {
     public static void lightOnTheMoonOnly(GameTestHelper h) {
         var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
         double before = zombie.getAttributeValue(Attributes.GRAVITY), fall = zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
-        Moon.setLight(zombie, true);
-        Moon.setLight(zombie, true);
+        Moon.setLight(zombie, Planet.MOON);
+        Moon.setLight(zombie, Planet.MOON);
         h.assertTrue(Math.abs(zombie.getAttributeValue(Attributes.GRAVITY) - before * 0.4) < 1e-6 && zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE) == fall + 8, "light, once");
-        Moon.setLight(zombie, false);
+        Moon.setLight(zombie, null);
         h.assertTrue(zombie.getAttributeValue(Attributes.GRAVITY) == before && zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE) == fall, "and heavy again");
         h.succeed();
     }
@@ -443,44 +443,44 @@ public final class MoonTests {
         // On the Moon without other air: breathes and uses 1 mB on the second tick, 0 on other ticks
         player.tickCount = 20;
         LivingBreatheEvent moonHit = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(moonHit, player, true, false);
+        Moon.breathe(moonHit, player, Planet.MOON, false);
         h.assertTrue(moonHit.canBreathe() && PoweredSuit.oxygen(chest) == 49, "should breathe on the Moon for 1 mB/s, has " + PoweredSuit.oxygen(chest));
 
         player.tickCount = 21;
         LivingBreatheEvent midSecond = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(midSecond, player, true, false);
+        Moon.breathe(midSecond, player, Planet.MOON, false);
         h.assertTrue(midSecond.canBreathe() && PoweredSuit.oxygen(chest) == 49, "should only drain once a second");
 
         // Under water without other air
         player.tickCount = 40;
         LivingBreatheEvent underwater = new LivingBreatheEvent(player, false, 1, 4);
-        Moon.breathe(underwater, player, false, false);
+        Moon.breathe(underwater, player, null, false);
         h.assertTrue(underwater.canBreathe() && PoweredSuit.oxygen(chest) == 48, "should breathe under water for 1 mB/s");
 
         // Where there is air (supplied on Moon, or surface): uses nothing
         player.tickCount = 60;
         LivingBreatheEvent supplied = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(supplied, player, true, true);
+        Moon.breathe(supplied, player, Planet.MOON, true);
         h.assertTrue(supplied.canBreathe() && PoweredSuit.oxygen(chest) == 48, "supplied air costs no suit oxygen");
         LivingBreatheEvent surface = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(surface, player, false, false);
+        Moon.breathe(surface, player, null, false);
         h.assertTrue(surface.canBreathe() && PoweredSuit.oxygen(chest) == 48, "surface air costs no suit oxygen");
 
         // Missing helmet or wrong helmet
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         LivingBreatheEvent noHelmet = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(noHelmet, player, true, false);
+        Moon.breathe(noHelmet, player, Planet.MOON, false);
         h.assertTrue(!noHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "needs the eclipse helmet");
         player.setItemSlot(EquipmentSlot.HEAD, EnergyItem.full(ModItems.VOLT_HELMET.toStack()));
         LivingBreatheEvent wrongHelmet = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(wrongHelmet, player, true, false);
+        Moon.breathe(wrongHelmet, player, Planet.MOON, false);
         h.assertTrue(!wrongHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "volt helmet does not seal");
 
         // Missing chestplate
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
         player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         LivingBreatheEvent noChest = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(noChest, player, true, false);
+        Moon.breathe(noChest, player, Planet.MOON, false);
         h.assertFalse(noChest.canBreathe(), "needs the eclipse chestplate");
 
         // Either piece uncharged
@@ -488,13 +488,13 @@ public final class MoonTests {
         ItemStack emptyHelmet = ModItems.ECLIPSE_HELMET.toStack();
         player.setItemSlot(EquipmentSlot.HEAD, emptyHelmet);
         LivingBreatheEvent deadHelmet = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(deadHelmet, player, true, false);
+        Moon.breathe(deadHelmet, player, Planet.MOON, false);
         h.assertTrue(!deadHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "uncharged helmet gives no air");
 
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
         EnergyItem.drain(chest, Integer.MAX_VALUE);
         LivingBreatheEvent deadChest = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(deadChest, player, true, false);
+        Moon.breathe(deadChest, player, Planet.MOON, false);
         h.assertTrue(!deadChest.canBreathe() && PoweredSuit.oxygen(chest) == 48, "uncharged chestplate gives no air");
 
         // Empty oxygen
@@ -502,7 +502,7 @@ public final class MoonTests {
         ItemStack dryChest = EnergyItem.full(ModItems.ECLIPSE_CHESTPLATE.toStack());
         player.setItemSlot(EquipmentSlot.CHEST, dryChest);
         LivingBreatheEvent noAir = new LivingBreatheEvent(player, true, 1, 4);
-        Moon.breathe(noAir, player, true, false);
+        Moon.breathe(noAir, player, Planet.MOON, false);
         h.assertFalse(noAir.canBreathe(), "empty oxygen gives no air");
 
         // Auto-refills at 20 mB/s while standing in an active Oxygen Vent's room

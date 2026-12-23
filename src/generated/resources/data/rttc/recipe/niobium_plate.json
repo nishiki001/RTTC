@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "rttc:hammers"
+    },
+    {
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "tag": "c:ingots/niobium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:niobium_plate"
+  }
+}

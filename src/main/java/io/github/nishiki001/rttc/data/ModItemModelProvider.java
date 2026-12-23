@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import net.minecraft.world.item.BlockItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -144,6 +145,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RECALL_DEVICE.get());
         basicItem(ModItems.MOON_CRYSTAL.get());
         simpleBlockItem(ModBlocks.MOON_DUST.get());
+        for (var item : ModItems.MARS) {
+            if (item.get() instanceof BlockItem block) {
+                simpleBlockItem(block.getBlock());
+            } else {
+                basicItem(item.get());
+            }
+        }
         simpleBlockItem(ModBlocks.MOON_CHEESE_ORE.get());
         simpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE.get());
         simpleBlockItem(ModBlocks.LIFE_SUPPORT.get());

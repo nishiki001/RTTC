@@ -2,6 +2,7 @@
   "values": [
     "rttc:steel_block",
     "rttc:titanium_block",
+    "rttc:niobium_block",
     "#c:ores/tin"
   ]
 }

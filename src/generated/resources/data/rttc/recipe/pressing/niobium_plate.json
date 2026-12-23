@@ -1,0 +1,10 @@
+{
+  "type": "rttc:pressing",
+  "ingredient": {
+    "tag": "c:ingots/niobium"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:niobium_plate"
+  }
+}

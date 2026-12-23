@@ -22,7 +22,7 @@ public class MoonFieldBlockEntity extends AuraBlockEntity {
 
     @Override
     void second(ServerLevel level, boolean needed) {
-        super.second(level, needed && !Moon.isMoon(level) && !level.hasNeighborSignal(this.worldPosition));
+        super.second(level, needed && Planet.of(level) != Planet.MOON && !level.hasNeighborSignal(this.worldPosition));
     }
 
     @Override
@@ -34,7 +34,7 @@ public class MoonFieldBlockEntity extends AuraBlockEntity {
 
     @Override
     public Component describe() {
-        return Moon.isMoon(this.level) ? Component.translatable("message.rttc.moon_field.moon") : this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.moon_field.stopped") : super.describe();
+        return Planet.of(this.level) == Planet.MOON ? Component.translatable("message.rttc.moon_field.moon") : this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.moon_field.stopped") : super.describe();
     }
 
     @Override

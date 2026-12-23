@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import java.util.EnumMap;
+import java.util.Map;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
@@ -59,9 +61,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * entity that could get lost, and it goes on while nobody is near.
  */
 public class MissionControlBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described, Reading.Source {
-    /** In ticks; 0 lasts until something happens. */
+    /** In ticks; 0 lasts until something happens, or as long as the {@link Planet} is far. */
     public enum Phase {
-        ON_THE_PAD(0), COUNTDOWN(200), RISING(200), AWAY(6000), LANDING(200);
+        ON_THE_PAD(0), COUNTDOWN(200), RISING(200), AWAY(0), LANDING(200);
 
         final int ticks;
 
@@ -96,9 +98,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
     private int flights;
-    /** Where it brings travellers on the moon. */
-    @Nullable
-    private BlockPos capsule;
+    private Planet destination = Planet.MOON;
+    /** Where it brings travellers on each planet. */
+    private final Map<Planet, BlockPos> capsules = new EnumMap<>(Planet.class);
 
     /** Fill-only view over the fuel tank, and the oxygen tank when this rocket has one. */
     private final IFluidHandler inlet = new IFluidHandler() {
@@ -260,7 +262,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
             return;
         }
-        long left = this.since + this.phase.ticks - level.getGameTime();
+        long left = this.since + ticks() - level.getGameTime();
         if (left <= 0) {
             next(level);
         } else if (this.phase == Phase.COUNTDOWN && left % 20 == 0) {
@@ -305,6 +307,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         }
         this.rocket = next;
         this.delivered = kept;
+        if (!next.reaches(this.destination)) {
+            this.destination = Planet.MOON;
+        }
         resize();
         changed();
     }
@@ -357,6 +362,22 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         }
     }
 
+    /** To the next planet that this rocket can reach. Only on the pad. */
+    void choose() {
+        if (this.phase != Phase.ON_THE_PAD) {
+            return;
+        }
+        Planet[] all = Planet.values();
+        do {
+            this.destination = all[(this.destination.ordinal() + 1) % all.length];
+        } while (!this.rocket.reaches(this.destination));
+        changed();
+    }
+
+    Planet destination() {
+        return this.destination;
+    }
+
     /** During the countdown there are seats up to {@link Rocket#seats}. */
     boolean board(ServerLevel level, Player player) {
         if (this.phase != Phase.COUNTDOWN || player.isPassenger()) {
@@ -384,11 +405,11 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
 
     @Nullable
     BlockPos capsule() {
-        return this.capsule;
+        return this.capsules.get(this.destination);
     }
 
     void setCapsule(BlockPos capsule) {
-        this.capsule = capsule;
+        this.capsules.put(this.destination, capsule);
         setChanged();
     }
 
@@ -421,7 +442,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
             default -> {
                 this.cargo.clear();
-                List<ItemStack> brought = this.rocket.cargo(level.random, this.flights++ == 0);
+                List<ItemStack> brought = this.rocket.cargo(this.destination, level.random, this.destination == Planet.MOON && this.flights++ == 0);
                 for (int i = 0; i < brought.size(); i++) {
                     this.cargo.set(i, brought.get(i));
                 }
@@ -438,10 +459,14 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
 
     /** It began when the last one was over, even if nobody was near then. So it catches up. */
     private void follow(Phase next) {
-        long over = this.since + this.phase.ticks;
+        long over = this.since + ticks();
         this.phase = next;
         this.since = over;
         changed();
+    }
+
+    private int ticks() {
+        return this.phase == Phase.AWAY ? this.destination.flight : this.phase.ticks;
     }
 
     /** As if so much time had passed. */
@@ -538,7 +563,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     /** What the rocket still lacks, or null. */
     @Nullable
     private Component problem() {
-        if (Moon.isMoon(this.level)) {
+        if (Planet.of(this.level) != null) {
             return Component.translatable("message.rttc.moon.here");
         }
         if (hasCargo()) {
@@ -565,7 +590,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
 
     @Override
     public Component describe() {
-        long seconds = Math.max(0, this.since + this.phase.ticks - this.level.getGameTime()) / 20;
+        long seconds = Math.max(0, this.since + ticks() - this.level.getGameTime()) / 20;
         return switch (this.phase) {
             case ON_THE_PAD -> {
                 Component problem = problem();
@@ -574,7 +599,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             case COUNTDOWN -> this.rocket.seats == 1 ? Component.translatable("message.rttc.moon.countdown", seconds)
                     : Component.translatable("message.rttc.moon.countdown.seats", seconds, this.rocket.seats);
             case RISING -> Component.translatable("message.rttc.moon.rising");
-            case AWAY -> Component.translatable("message.rttc.moon.away", seconds / 60, String.format("%02d", seconds % 60));
+            case AWAY -> Component.translatable("message.rttc.moon.away", this.destination.title(), seconds / 60, String.format("%02d", seconds % 60));
             case LANDING -> Component.translatable("message.rttc.moon.back");
         };
     }
@@ -594,7 +619,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
             return new Reading(sum / total, describe());
         }
-        return new Reading(Math.clamp((this.level.getGameTime() - this.since) / (double) this.phase.ticks, 0, 1), describe());
+        return new Reading(Math.clamp((this.level.getGameTime() - this.since) / (double) ticks(), 0, 1), describe());
     }
 
     @Nullable
@@ -622,13 +647,12 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         }
         ContainerHelper.saveAllItems(tag, this.cargo, registries);
         tag.putInt("flights", this.flights);
-        if (this.capsule != null) {
-            tag.put("capsule", NbtUtils.writeBlockPos(this.capsule));
-        }
+        this.capsules.forEach((planet, pos) -> tag.put("capsule_" + planet.name(), NbtUtils.writeBlockPos(pos)));
     }
 
     private void saveLook(CompoundTag tag) {
         tag.putInt("size", this.sizes.current());
+        tag.putInt("destination", this.destination.ordinal());
         tag.putIntArray("delivered", this.delivered);
         tag.putInt("phase", this.phase.ordinal());
         tag.putLong("since", this.since);
@@ -638,6 +662,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         this.sizes.setCurrent(tag.getInt("size"));
         this.rocket = Rocket.bySize(this.sizes.current());
+        this.destination = Planet.values()[Mth.clamp(tag.getInt("destination"), 0, Planet.values().length - 1)];
         this.delivered = new int[this.rocket.needs.size()];
         resize(); // before energy and fluids are read, or they would be cut to the small size
         super.loadAdditional(tag, registries);
@@ -652,7 +677,10 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         this.cargo.clear();
         ContainerHelper.loadAllItems(tag, this.cargo, registries);
         this.flights = tag.getInt("flights");
-        this.capsule = NbtUtils.readBlockPos(tag, "capsule").orElse(null);
+        this.capsules.clear();
+        for (Planet planet : Planet.values()) {
+            NbtUtils.readBlockPos(tag, "capsule_" + planet.name()).ifPresent(pos -> this.capsules.put(planet, pos));
+        }
     }
 
     @Override
@@ -675,6 +703,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             panel.tank(this.oxygen);
         }
         panel.gauge(Panel.Look.SHAFT, this::built, () -> Component.translatable("gui.rttc.panel.built", Math.round(100 * built())));
+        if (this.rocket.reaches(Planet.MARS)) {
+            panel.button(() -> Component.translatable("gui.rttc.panel.destination", this.destination.title()), player -> choose());
+        }
         panel.button("gui.rttc.panel.unload", this::unload).button("gui.rttc.panel.launch", player -> launch(player.serverLevel())).button("gui.rttc.panel.board", player -> {
             if (board(player.serverLevel(), player)) {
                 player.closeContainer();

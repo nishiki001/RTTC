@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import net.minecraft.util.Mth;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.PanelMenu;
@@ -42,11 +43,11 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     protected void init() {
         super.init();
         this.buttons.clear();
-        int count = this.menu.buttons, width = count == 0 ? 0 : (this.imageWidth - 2 * MARGIN + 2) / count;
+        int count = this.menu.buttons, columns = count == 0 ? 1 : Mth.positiveCeilDiv(count, this.menu.buttonRows()), width = (this.imageWidth - 2 * MARGIN + 2) / columns;
         for (int i = 0; i < count; i++) {
             int id = i;
             this.buttons.add(addRenderableWidget(Button.builder(Component.empty(), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id))
-                    .bounds(this.leftPos + MARGIN + i * width, this.topPos + this.menu.buttonsY(), width - 2, BUTTON_H).build()));
+                    .bounds(this.leftPos + MARGIN + i % columns * width, this.topPos + this.menu.buttonsY() + i / columns * PanelMenu.BUTTONS, width - 2, BUTTON_H).build()));
         }
     }
 

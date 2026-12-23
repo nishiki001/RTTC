@@ -4,6 +4,7 @@
     "#c:ingots/bronze",
     "#c:ingots/steel",
     "#c:ingots/uranium",
-    "#c:ingots/titanium"
+    "#c:ingots/titanium",
+    "#c:ingots/niobium"
   ]
 }

@@ -1,5 +1,11 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.ObserverBlock;
 import com.google.common.hash.Hashing;
 import com.google.common.hash.HashingOutputStream;
 import io.github.nishiki001.rttc.RTTC;
@@ -68,7 +74,8 @@ final class RuinProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()),
-                save(output, "bunker", bunker()), save(output, "moon_ruins/lander", lander()), save(output, "moon_ruins/outpost", outpost()), save(output, "moon_ruins/monolith", monolith()));
+                save(output, "bunker", bunker()), save(output, "moon_ruins/lander", lander()), save(output, "moon_ruins/outpost", outpost()), save(output, "moon_ruins/monolith", monolith()),
+                save(output, "mars_ruins/rover", rover()), save(output, "mars_ruins/habitat", habitat()), save(output, "mars_ruins/greenhouse", greenhouse()));
     }
 
     /** Of a miller whose shaft still leads to the stone. */
@@ -172,6 +179,45 @@ final class RuinProvider implements DataProvider {
             drawing.layer("______", "_bbbb_", "______");
         }
         return drawing;
+    }
+
+    /** Stuck in the dust, and nobody came to push. */
+    private static Drawing rover() {
+        return new Drawing().with('_', Blocks.AIR).with('d', ModBlocks.MARS_DUST.get()).with('M', ModBlocks.MACHINE_CASING.get()).with('k', Blocks.BLACK_CONCRETE).with('p', ModBlocks.SOLAR_PANEL.get()).with('i', Blocks.IRON_BARS)
+                .with('o', Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.WEST)).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.WEST), loot(Ruins.MARS_LOOT))
+                .layer(".........", ".........", ".........", ".........", ".........", ".........")
+                .layer("_________", "_k__k_dd_", "_MMMMMkdd", "_RMMMMddd", "_k__k_kd_", "______d__")
+                .layer("_________", "_________", "_ipppp_d_", "__ppppd__", "_________", "_________")
+                .layer("_________", "_________", "_i_______", "_________", "_________", "_________")
+                .layer("_________", "_________", "_o_______", "_________", "_________", "_________");
+    }
+
+    /** With an oxygen vent, a tank behind it and an accumulator above it. It only wants its holes closed. */
+    private static Drawing habitat() {
+        return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MARS_BRICKS.get()).with('g', Blocks.GLASS).with('l', ModBlocks.MOON_LAMP.get()).with('d', ModBlocks.MARS_DUST.get()).with('c', Blocks.COARSE_DIRT).with('h', Blocks.DEAD_BUSH)
+                .with('V', ModBlocks.OXYGEN_VENT.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.SOUTH)).with('T', ModBlocks.TANKS.get(TankMaterial.GLASS).get()).with('A', ModBlocks.ACCUMULATOR.get())
+                .with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT))
+                .with('D', door(DoubleBlockHalf.LOWER)).with('E', door(DoubleBlockHalf.UPPER)).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.MARS_LOOT))
+                .layer(".....b.....", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bblbbblbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".....b.....")
+                .layer("_____T_____", "_bbbbVbbbb_", "_bn_t___Rb_", "_bu_____kb_", "_b______kb_", "_b_______bd", "_bc____dcdd", "_bbbbDbbbb_", "___________")
+                .layer("___________", "_bbbbAbbbb_", "_b_______b_", "_g_______g_", "_g_______g_", "_g_________", "_bh_____h__", "_bbbbEbbbb_", "___________")
+                .layer("___________", "_bbbbbbbbb_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_bbbbbbbbb_", "___________")
+                .layer("___________", "_bbbbbbbbb_", "_bbbbbbbbb_", "_bbgggggbb_", "_bbgg_ggbb_", "_bbgggggbb_", "_bbbbbbbbb_", "_bbbbbbbbb_", "___________");
+    }
+
+    /** Somebody tried to grow lemons. */
+    private static Drawing greenhouse() {
+        return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MARS_BRICKS.get()).with('g', Blocks.GLASS).with('c', Blocks.COARSE_DIRT).with('D', Blocks.DIRT).with('h', Blocks.DEAD_BUSH).with('s', ModBlocks.FRUIT_SAPLINGS.get(Fruit.LEMON).get())
+                .with('w', Blocks.COMPOSTER).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.MARS_LOOT))
+                .layer(".........", ".bbbbbbb.", ".bcccDcb.", ".bcDccDb.", ".bccccDb.", ".bbbbbbb.", "....b....")
+                .layer("_________", "_bbbbbbb_", "_b_h___b_", "_bh_s_Rb_", "_b___hwb_", "_bbb_bbb_", "_________")
+                .layer("_________", "_g_ggg_g_", "_g_____g_", "_______g_", "_g_______", "_gg__g_g_", "_________")
+                .layer("_________", "_gg__ggg_", "_g_______", "_g_______", "_______g_", "_g____gg_", "_________")
+                .layer("_________", "_________", "__g__gg__", "_____g___", "__gg_____", "_________", "_________");
+    }
+
+    private static BlockState door(DoubleBlockHalf half) {
+        return Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH).setValue(DoorBlock.HALF, half);
     }
 
     /** One layer of the way down: its first and last row, and the one in the middle. */

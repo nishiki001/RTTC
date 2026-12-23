@@ -152,7 +152,10 @@ public final class RTTCClient {
             e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.BEE.get(), BeeParticle.Provider::new);
         });
-        modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> e.register(RTTC.id("moon"), new MoonSky()));
+        modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> {
+            e.register(RTTC.id("moon"), new MoonSky());
+            e.register(RTTC.id("mars"), new MarsSky());
+        });
         modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
             if (e.getSkin(skin) instanceof PlayerRenderer renderer) {
                 renderer.addLayer(new HangGliderLayer(renderer));

@@ -3,6 +3,7 @@
     "#c:ores/tin",
     "#c:ores/uranium",
     "rttc:moon_cheese_ore",
-    "rttc:moon_crystal_ore"
+    "rttc:moon_crystal_ore",
+    "#c:ores/niobium"
   ]
 }

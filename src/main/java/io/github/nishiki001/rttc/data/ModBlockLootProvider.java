@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import java.util.List;
 import com.google.common.collect.Iterables;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
@@ -113,6 +114,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WEATHER_STATION.get());
         dropSelf(ModBlocks.MOON_PANEL.get());
         dropSelf(ModBlocks.MOON_BRICKS.get());
+        for (var block : List.of(ModBlocks.MARS_DUST, ModBlocks.MARS_STONE, ModBlocks.BANDED_MARS_STONE, ModBlocks.MARS_BRICKS, ModBlocks.NIOBIUM_BLOCK)) {
+            dropSelf(block.get());
+        }
+        add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
         add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
         dropSelf(ModBlocks.MOON_DUST.get());
         add(ModBlocks.MOON_CHEESE_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CHEESE.get()));

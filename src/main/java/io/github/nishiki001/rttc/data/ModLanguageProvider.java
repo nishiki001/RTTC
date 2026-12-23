@@ -546,7 +546,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.life_support", "Air for 8 blocks around it, on the Moon and under water. 300 W at 100 V, only while somebody is near.");
         add("jei.rttc.oxygen_vent", "Fills a closed room of up to 4096 blocks with air, on the Moon and under water. Needs 200 W at 100 V and 1 mB of oxygen a second for each 100 blocks, from any side except the front. A redstone signal switches it off.");
         add("jei.rttc.moon_field", "Everything alive within 8 blocks is as light as on the Moon. 500 W at 100 V, only while somebody is near. A redstone signal switches it off.");
-        add("message.rttc.moon.here", "This is the moon already");
+        add("message.rttc.moon.here", "A rocket can only be launched from home");
         add("message.rttc.moon.roof", "Launch aborted: something is above the pad");
         add("block.rttc.moon_field", "Moon Field");
         add("block.rttc.moon_lamp", "Moon Lamp");
@@ -566,6 +566,20 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.oxygen_vent.running", "Air for %s blocks");
         add("block.rttc.return_capsule", "Return Capsule");
         add("block.rttc.moon_dust", "Moon Dust");
+        add("planet.rttc.moon", "the Moon");
+        add("planet.rttc.mars", "Mars");
+        add("gui.rttc.panel.destination", "To %s");
+        add("block.rttc.mars_dust", "Mars Dust");
+        add("block.rttc.mars_stone", "Mars Stone");
+        add("block.rttc.banded_mars_stone", "Banded Mars Stone");
+        add("block.rttc.mars_bricks", "Mars Bricks");
+        add("block.rttc.niobium_ore", "Niobium Ore");
+        add("block.rttc.niobium_block", "Block of Niobium");
+        add("item.rttc.raw_niobium", "Raw Niobium");
+        add("item.rttc.crushed_niobium", "Crushed Niobium Ore");
+        add("item.rttc.niobium_ingot", "Niobium Ingot");
+        add("item.rttc.niobium_plate", "Niobium Plate");
+        add("jei.rttc.raw_niobium", "Only on Mars: niobium ore lies deep in Mars Stone, below height 45, and needs a diamond pickaxe. From the bottom of a canyon it is only a short way down.");
         add("block.rttc.moon_cheese_ore", "Moon Cheese Ore");
         add("block.rttc.moon_crystal_ore", "Moon Crystal Ore");
         add("item.rttc.moon_crystal", "Moon Crystal");
@@ -621,7 +635,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.full", "All seats are taken");
         add("message.rttc.moon.aborted", "Launch aborted: the pad is damaged");
         add("message.rttc.moon.rising", "Lift-off!");
-        add("message.rttc.moon.away", "On its way to the moon and back. Lands in %s:%s");
+        add("message.rttc.moon.away", "On its way to %s and back. Lands in %s:%s");
         add("message.rttc.moon.back", "The rocket is landing. Keep clear of the pad!");
         add("block.rttc.collector", "Item Collector");
         add("jei.rttc.collector", "Puts everything that lies within 6 blocks into the chests and pipes that touch it. Needs 100 V. A redstone signal stops it.");
@@ -944,7 +958,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
-        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone", "Bronze Casing"}) {
+        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Mars Stone", "Mars Brick", "Reinforced Stone", "Bronze Casing"}) {
             for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
                 add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
             }

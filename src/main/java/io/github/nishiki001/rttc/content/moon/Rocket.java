@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.world.item.Items;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -89,9 +90,19 @@ public enum Rocket {
         return this.seats <= 1 ? 0 : (seat == 0 ? -0.4 : 0.4);
     }
 
-    /** What comes back from a flight to the moon. */
-    List<ItemStack> cargo(RandomSource random, boolean firstFlight) {
+    /** Only the large one gets further than the moon. */
+    boolean reaches(Planet planet) {
+        return planet == Planet.MOON || this == LARGE;
+    }
+
+    /** What comes back from a flight. Never niobium: for that somebody has to go there. */
+    List<ItemStack> cargo(Planet from, RandomSource random, boolean firstFlight) {
         List<ItemStack> out = new ArrayList<>();
+        if (from == Planet.MARS) {
+            add(out, ModItems.MARS_STONE.get(), this.rocks + random.nextInt(this.moreRocks));
+            add(out, Items.ICE, this.cheese + random.nextInt(this.moreCheese));
+            return out;
+        }
         add(out, ModItems.MOON_ROCK.get(), this.rocks + random.nextInt(this.moreRocks));
         add(out, ModItems.MOON_CHEESE.get(), this.cheese + random.nextInt(this.moreCheese));
         if (this.crystals > 0) {

@@ -15,5 +15,8 @@ public final class Ruins {
     /** Of what stands on the moon. */
     public static final ResourceKey<LootTable> MOON_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/moon_ruin"));
 
+    /** Of what lies on Mars. */
+    public static final ResourceKey<LootTable> MARS_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/mars_ruin"));
+
     private Ruins() {}
 }

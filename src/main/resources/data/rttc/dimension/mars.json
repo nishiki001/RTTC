@@ -1,0 +1,11 @@
+{
+  "type": "rttc:mars",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "rttc:mars",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "rttc:mars"
+    }
+  }
+}

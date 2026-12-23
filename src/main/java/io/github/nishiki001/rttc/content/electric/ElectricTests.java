@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.moon.Planet;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
@@ -951,6 +952,14 @@ public final class ElectricTests {
     }
 
     /** By day and under the sky; not at night and not under a roof. Three panels and an inverter are one field, and the one in the shade adds nothing. */
+    @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)
+    public static void solarPanelGivesHalfOnMars(GameTestHelper h) {
+        BlockPos pos = h.absolutePos(new BlockPos(3, 60, 3));
+        double moon = SolarPanelBlock.light(h.getLevel(), pos, Planet.MOON), mars = SolarPanelBlock.light(h.getLevel(), pos, Planet.MARS);
+        h.assertTrue(moon > 0 && Math.abs(mars - moon / 2) < 1e-6, "moon " + moon + ", Mars " + mars);
+        h.succeed();
+    }
+
     @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)
     public static void solarFieldNeedsSun(GameTestHelper h) {
         ServerLevel level = h.getLevel();

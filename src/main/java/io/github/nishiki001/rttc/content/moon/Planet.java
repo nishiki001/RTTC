@@ -1,0 +1,50 @@
+package io.github.nishiki001.rttc.content.moon;
+
+import io.github.nishiki001.rttc.RTTC;
+import javax.annotation.Nullable;
+import java.util.Locale;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+
+/** Where rockets go: no air, no wind, no weather, and everybody is lighter. */
+public enum Planet {
+    MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000);
+
+    public final ResourceKey<Level> level;
+    /** Off the weight, and blocks one may fall further. */
+    public final double gravity, fall;
+    /** What is left of the sun for a solar panel. */
+    public final double sun;
+    /** How long a rocket is away, in ticks. */
+    final int flight;
+
+    Planet(double gravity, double fall, double sun, int flight) {
+        this.level = ResourceKey.create(Registries.DIMENSION, RTTC.id(id()));
+        this.gravity = gravity;
+        this.fall = fall;
+        this.sun = sun;
+        this.flight = flight;
+    }
+
+    private String id() {
+        return name().toLowerCase(Locale.ROOT);
+    }
+
+    /** With an article where it has one. */
+    public Component title() {
+        return Component.translatable("planet.rttc." + id());
+    }
+
+    /** Null at home. */
+    @Nullable
+    public static Planet of(Level level) {
+        for (Planet planet : values()) {
+            if (planet.level == level.dimension()) {
+                return planet;
+            }
+        }
+        return null;
+    }
+}

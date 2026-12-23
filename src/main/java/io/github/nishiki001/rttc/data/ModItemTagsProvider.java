@@ -47,6 +47,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.TITANIUM_INGOTS).add(ModItems.TITANIUM_INGOT.get());
         tag(ModTags.TITANIUM_PLATES).add(ModItems.TITANIUM_PLATE.get());
         copy(ModTags.TITANIUM_BLOCKS, ModTags.TITANIUM_BLOCK_ITEMS);
+        copy(ModTags.NIOBIUM_BLOCKS, ModTags.NIOBIUM_BLOCK_ITEMS);
+        copy(ModTags.NIOBIUM_ORES, ModTags.NIOBIUM_ORE_ITEMS);
+        tag(ModTags.RAW_NIOBIUM).add(ModItems.RAW_NIOBIUM.get());
+        tag(ModTags.NIOBIUM_INGOTS).add(ModItems.NIOBIUM_INGOT.get());
+        tag(ModTags.NIOBIUM_PLATES).add(ModItems.NIOBIUM_PLATE.get());
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         tag(ModTags.COKE).add(ModItems.COKE.get());
         tag(ModTags.BOILER_FUEL).addTag(ModTags.COKE);
@@ -89,10 +94,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.RAW_TIN).add(ModItems.RAW_TIN.get());
         tag(ModTags.RAW_URANIUM).add(ModItems.RAW_URANIUM.get());
         tag(ModTags.URANIUM_INGOTS).add(ModItems.URANIUM_INGOT.get());
-        tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN).addTag(ModTags.RAW_URANIUM);
+        tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.RAW_TIN).addTag(ModTags.RAW_URANIUM).addTag(ModTags.RAW_NIOBIUM);
         tag(ModTags.TIN_INGOTS).add(ModItems.TIN_INGOT.get());
         tag(ModTags.BRONZE_INGOTS).add(ModItems.BRONZE_INGOT.get());
-        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS).addTag(ModTags.TITANIUM_INGOTS);
+        tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS).addTag(ModTags.TITANIUM_INGOTS).addTag(ModTags.NIOBIUM_INGOTS);
         tag(ModTags.BORE_FILLING).addTag(Tags.Items.COBBLESTONES).addTag(Tags.Items.STONES).addTag(ItemTags.DIRT);
         copy(BlockTags.RAILS, ItemTags.RAILS);
         tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());

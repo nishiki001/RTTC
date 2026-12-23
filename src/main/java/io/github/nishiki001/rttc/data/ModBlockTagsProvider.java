@@ -84,11 +84,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.REINFORCED_STONE.get(), ModBlocks.WORLD_ANCHOR.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.NUKE.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.REINFORCED_GLASS.get(), ModBlocks.HARDENED_GLASS.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get());
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get(), ModBlocks.NIOBIUM_BLOCK.get());
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get(), ModBlocks.NIOBIUM_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.TITANIUM_BLOCKS).add(ModBlocks.TITANIUM_BLOCK.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS);
+        tag(ModTags.NIOBIUM_BLOCKS).add(ModBlocks.NIOBIUM_BLOCK.get());
+        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.SHOWCASE.get(), ModBlocks.DRAFTING_TABLE.get(), ModBlocks.PARCEL_OFFICE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.WILD_NEST.get(), ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.CENTRIFUGE.get());
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.COFFEE_PLANT.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
@@ -126,7 +127,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
         tag(Tags.Blocks.ORES).add(ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get());
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.MOON_CRYSTAL_ORE.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.MOON_DUST.get());
+        tag(ModTags.NIOBIUM_ORES).add(ModBlocks.NIOBIUM_ORE.get());
+        tag(Tags.Blocks.ORES).addTag(ModTags.NIOBIUM_ORES);
+        tag(BlockTags.NEEDS_DIAMOND_TOOL).addTag(ModTags.NIOBIUM_ORES);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.NIOBIUM_ORES).add(ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.NIOBIUM_BLOCK.get(), ModBlocks.MARS_STONE.get(), ModBlocks.MARS_BRICKS.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.URANIUM_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(ModTags.CHARCOAL_PIT_COVER).addTag(BlockTags.DIRT).addTag(BlockTags.SAND)

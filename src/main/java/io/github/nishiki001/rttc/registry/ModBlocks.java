@@ -297,6 +297,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MOON_DUST = ModRegistries.BLOCKS.registerSimpleBlock("moon_dust", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> MOON_CHEESE_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_cheese_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<Block> MOON_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    public static final DeferredBlock<Block> MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("mars_stone", marsStone(2));
+    public static final DeferredBlock<Block> BANDED_MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("banded_mars_stone", marsStone(2));
+    public static final DeferredBlock<Block> MARS_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("mars_bricks", marsStone(2));
+    public static final DeferredBlock<Block> MARS_DUST = ModRegistries.BLOCKS.registerSimpleBlock("mars_dust", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F).sound(SoundType.SAND));
+    public static final DeferredBlock<Block> NIOBIUM_ORE = ModRegistries.BLOCKS.registerSimpleBlock("niobium_ore", marsStone(3));
+    public static final DeferredBlock<Block> NIOBIUM_BLOCK = ModRegistries.BLOCKS.registerSimpleBlock("niobium_block", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLUE));
     public static final DeferredBlock<MissionControlBlock> MISSION_CONTROL = ModRegistries.BLOCKS.register("mission_control", () -> new MissionControlBlock(electricMachine()));
     public static final DeferredBlock<SolarPanelBlock> MOON_PANEL = ModRegistries.BLOCKS.register("moon_panel", () -> new SolarPanelBlock(true, electricMachine().noOcclusion()));
     public static final DeferredBlock<WeatherStationBlock> WEATHER_STATION = ModRegistries.BLOCKS.register("weather_station", () -> new WeatherStationBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
@@ -516,7 +522,7 @@ public final class ModBlocks {
 
     /** Stairs, slabs and walls of our stones, as strong as those are. */
     public static final Masonry BRONZE_CASINGS = masonry(BRONZE_CASING);
-    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
+    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, MARS_STONE, MARS_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
 
     public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
 
@@ -533,6 +539,10 @@ public final class ModBlocks {
         DeferredBlock<Block> block = ModRegistries.BLOCKS.register(name, () -> new Block(sheetMetal()));
         return new Cut(block, ModRegistries.BLOCKS.register(name + "_stairs", () -> new StairBlock(block.get().defaultBlockState(), sheetMetal())),
                 ModRegistries.BLOCKS.register(name + "_slab", () -> new SlabBlock(sheetMetal())));
+    }
+
+    private static BlockBehaviour.Properties marsStone(float hardness) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(hardness, 6).requiresCorrectToolForDrops().sound(SoundType.STONE);
     }
 
     private static BlockBehaviour.Properties sheetMetal() {

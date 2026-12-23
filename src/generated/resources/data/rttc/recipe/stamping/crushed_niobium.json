@@ -1,0 +1,10 @@
+{
+  "type": "rttc:stamping",
+  "ingredient": {
+    "tag": "c:raw_materials/niobium"
+  },
+  "result": {
+    "count": 3,
+    "id": "rttc:crushed_niobium"
+  }
+}

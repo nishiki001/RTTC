@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/mars_stone_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/mars_stone"
+    },
+    "type=top": {
+      "model": "rttc:block/mars_stone_slab_top"
+    }
+  }
+}

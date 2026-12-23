@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.moon.Rocket;
 import net.minecraft.advancements.critereon.LocationPredicate;
@@ -179,10 +180,13 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("life_support", "mission_control", ModItems.LIFE_SUPPORT, has(ModItems.LIFE_SUPPORT), "Houseplants", "Build a life support, for where there is no air"),
                 task("oxygen_vent", "life_support", ModItems.OXYGEN_VENT, placed(ModBlocks.OXYGEN_VENT.get()), "Room to Breathe", "Put up an oxygen vent"),
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
-                goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Moon.LEVEL)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
+                goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MOON.level)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
                 task("mixing_tank", "moon_landing", ModBlocks.MIXING_TANK, MultiblockTrigger.finished(ModBlocks.MIXING_TANK.get()), "Moon Soup", "Build a whole mixing tank"),
                 goal("titanium", "mixing_tank", ModItems.TITANIUM_INGOT, has(ModTags.TITANIUM_INGOTS), "Lighter than Steel", "Make a titanium ingot"),
                 goal("big_rocket", "titanium", ModItems.TITANIUM_PLATE, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get(), Rocket.LARGE.ordinal()), "We're Gonna Need a Bigger Pad", "Build the large rocket"),
+                goal("mars_landing", "big_rocket", ModItems.MARS_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MARS.level)), "Is There Life?", "Fly to Mars"),
+                goal("niobium", "mars_landing", ModItems.NIOBIUM_INGOT, has(ModTags.NIOBIUM_INGOTS), "Element 41", "Make a niobium ingot"),
+                task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
                 task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),
                 task("moon_ruin", "moon_landing", ModBlocks.MOON_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MOON_LOOT), "Not the First", "Find out who was on the moon before you"),

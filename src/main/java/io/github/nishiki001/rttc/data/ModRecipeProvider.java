@@ -173,6 +173,9 @@ public class ModRecipeProvider extends RecipeProvider {
         for (ItemLike from : new ItemLike[] {ModItems.RAW_URANIUM, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE, ModItems.CRUSHED_URANIUM}) {
             smelting(output, from, ModItems.URANIUM_INGOT, 1);
         }
+        for (ItemLike from : new ItemLike[] {ModItems.RAW_NIOBIUM, ModItems.NIOBIUM_ORE, ModItems.CRUSHED_NIOBIUM}) {
+            smelting(output, from, ModItems.NIOBIUM_INGOT, 1);
+        }
         smelting(output, ModItems.CRUSHED_COPPER, Items.COPPER_INGOT, 0.7F); // iron is for the bloomery
         smelting(output, ModItems.CRUSHED_GOLD, Items.GOLD_INGOT, 1);
         stamping(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
@@ -180,6 +183,7 @@ public class ModRecipeProvider extends RecipeProvider {
         stamping(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         stamping(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
         stamping(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM);
+        stamping(output, ModTags.RAW_NIOBIUM, ModItems.CRUSHED_NIOBIUM);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STAMP_MILL)
                 .pattern("III").pattern("PSP")
                 .define('I', ModTags.IRON_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
@@ -279,6 +283,8 @@ public class ModRecipeProvider extends RecipeProvider {
         plate(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
         hammering(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
         plate(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
+        hammering(output, ModItems.NIOBIUM_PLATE, ModTags.NIOBIUM_INGOTS);
+        plate(output, ModItems.NIOBIUM_PLATE, ModTags.NIOBIUM_INGOTS);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRATES.get(CrateMaterial.WOOD))
                 .pattern("PPP").pattern("PCP").pattern("PPP").define('P', ItemTags.PLANKS).define('C', Tags.Items.CHESTS_WOODEN)
                 .unlockedBy("has_chest", has(Tags.Items.CHESTS_WOODEN)).save(output);
@@ -753,6 +759,7 @@ public class ModRecipeProvider extends RecipeProvider {
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         macerating(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        macerating(output, ModTags.RAW_NIOBIUM, ModItems.CRUSHED_NIOBIUM);
         macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM, new ProcessingRecipe.Extra(ModItems.NEODYMIUM_DUST.toStack(), NEODYMIUM_CHANCE));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYZER).pattern("GKG").pattern("SMS").pattern(" C ").define('G', Tags.Items.INGOTS_GOLD).define('K', ModItems.COPPER_COIL).define('S', ModTags.STEEL_PLATES).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
@@ -781,6 +788,7 @@ public class ModRecipeProvider extends RecipeProvider {
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
         pressing(output, ModItems.STEEL_PLATE, ModTags.STEEL_INGOTS);
         pressing(output, ModItems.TITANIUM_PLATE, ModTags.TITANIUM_INGOTS);
+        pressing(output, ModItems.NIOBIUM_PLATE, ModTags.NIOBIUM_INGOTS);
         new SingleItemRecipeBuilder(RecipeCategory.MISC, ElectricSmeltingRecipe::new, Ingredient.of(ModTags.BLOOMERY_ORES), Items.IRON_INGOT, 1)
                 .unlockedBy("has_ore", has(ModTags.BLOOMERY_ORES)).save(output, RTTC.id("electric_smelting/iron_ingot"));
     }
@@ -985,6 +993,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEODYMIUM_DUST).pattern("PP").pattern("PP").define('P', ModItems.NEODYMIUM_PILE).unlockedBy("has_neodymium_pile", has(ModItems.NEODYMIUM_PILE)).save(output);
         smelting(output, ModItems.TITANIUM_DUST, ModItems.TITANIUM_INGOT, 1);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.TITANIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.TITANIUM_BLOCK);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.NIOBIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.NIOBIUM_BLOCK);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MARS_BRICKS, 4).pattern("SS").pattern("SS").define('S', Ingredient.of(ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE)).unlockedBy("has_mars_stone", has(ModItems.MARS_STONE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_STONE, 4).pattern("RR").pattern("RR").define('R', ModItems.MOON_ROCK).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_BRICKS, 4).pattern("SS").pattern("SS").define('S', ModItems.MOON_STONE).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOON_BOOTS).pattern("RBR").pattern("R R").define('R', ModItems.MOON_ROCK).define('B', Items.LEATHER_BOOTS).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);

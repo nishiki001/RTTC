@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.content.moon;
 
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.core.SectionPos;
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -13,21 +12,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 
 /** A bowl with a rim. Most are small; none reaches further than a feature may. */
-public class CraterFeature extends Feature<NoneFeatureConfiguration> {
+public class CraterFeature extends Feature<BlockStateConfiguration> {
     private static final int BIG_ONE_IN = 4, RIM = 2, LEAST_WITH_RIM = 5;
 
     public CraterFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+        super(BlockStateConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(FeaturePlaceContext<BlockStateConfiguration> context) {
         RandomSource random = context.random();
         int radius = random.nextInt(BIG_ONE_IN) == 0 ? Mth.nextInt(random, 7, 12) : Mth.nextInt(random, 3, 6);
-        return isClear(context.level(), context.origin(), radius + RIM) && dig(context.level(), context.origin(), radius);
+        return isClear(context.level(), context.origin(), radius + RIM) && dig(context.level(), context.origin(), radius, context.config().state);
     }
 
     /** Not under a ruin. */
@@ -42,10 +41,9 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
-    static boolean dig(WorldGenLevel level, BlockPos middle, int radius) {
+    static boolean dig(WorldGenLevel level, BlockPos middle, int radius, BlockState surface) {
         int ground = level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) - 1;
         double depth = radius * 0.45;
-        BlockState dust = ModBlocks.MOON_DUST.get().defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = -radius - RIM; x <= radius + RIM; x++) {
             for (int z = -radius - RIM; z <= radius + RIM; z++) {
@@ -58,10 +56,10 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
                         level.setBlock(pos.setY(y), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                     }
                     if (top >= floor) {
-                        level.setBlock(pos.setY(floor), dust, Block.UPDATE_CLIENTS);
+                        level.setBlock(pos.setY(floor), surface, Block.UPDATE_CLIENTS);
                     }
                 } else if (radius >= LEAST_WITH_RIM && far * radius <= radius + RIM - 0.5 && top > level.getMinBuildHeight()) {
-                    level.setBlock(pos.setY(top + 1), dust, Block.UPDATE_CLIENTS);
+                    level.setBlock(pos.setY(top + 1), surface, Block.UPDATE_CLIENTS);
                 }
             }
         }

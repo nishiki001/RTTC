@@ -174,6 +174,12 @@
     "rttc:moon_brick_stairs",
     "rttc:moon_brick_slab",
     "rttc:moon_brick_wall",
+    "rttc:mars_stone_stairs",
+    "rttc:mars_stone_slab",
+    "rttc:mars_stone_wall",
+    "rttc:mars_brick_stairs",
+    "rttc:mars_brick_slab",
+    "rttc:mars_brick_wall",
     "rttc:reinforced_stone_stairs",
     "rttc:reinforced_stone_slab",
     "rttc:reinforced_stone_wall",
@@ -194,6 +200,11 @@
     "rttc:iron_chest",
     "rttc:bronze_chest",
     "#c:ores/tin",
-    "#c:ores/uranium"
+    "#c:ores/uranium",
+    "#c:ores/niobium",
+    "rttc:banded_mars_stone",
+    "rttc:niobium_block",
+    "rttc:mars_stone",
+    "rttc:mars_bricks"
   ]
 }

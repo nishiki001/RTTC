@@ -1,0 +1,27 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 14264952,
+    "sky_color": 13145692,
+    "water_color": 2776831,
+    "water_fog_color": 791104
+  },
+  "features": [
+    [],
+    [],
+    [
+      "rttc:mars_craters"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rttc:ore_niobium"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {},
+  "temperature": 0.0
+}

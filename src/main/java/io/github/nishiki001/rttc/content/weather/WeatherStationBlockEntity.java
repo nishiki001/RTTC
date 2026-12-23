@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.content.weather;
 
-import io.github.nishiki001.rttc.content.moon.Moon;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -48,7 +48,7 @@ public class WeatherStationBlockEntity extends BlockEntity implements Panelled, 
 
     /** The levels of a world share one weather, but it only comes down in some. */
     private boolean hasWeather() {
-        return this.level.dimensionType().hasSkyLight() && !this.level.dimensionType().hasCeiling() && !Moon.isMoon(this.level);
+        return this.level.dimensionType().hasSkyLight() && !this.level.dimensionType().hasCeiling() && Planet.of(this.level) == null;
     }
 
     private Weather weather() {

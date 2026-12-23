@@ -21,8 +21,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Of every {@link Panelled} machine. Places everything in the middle; the server sends what the gauges show when that changes. */
 public final class PanelMenu extends MachineMenu {
-    public static final int TOP = 17, HEIGHT = 54, GAUGE_W = 12, GAUGE_H = 50, GRAPH_W = Panel.SAMPLES, GRAPH_PITCH = GRAPH_W + 6, WIDTH = 176, ARROW_W = 24;
-    private static final int GAUGE_PITCH = 18, GAP = 8, ROWS = 3, TEXT = 30, BUTTONS = 22, PLAYER = 84;
+    public static final int TOP = 17, HEIGHT = 54, GAUGE_W = 12, GAUGE_H = 50, GRAPH_W = Panel.SAMPLES, GRAPH_PITCH = GRAPH_W + 6, WIDTH = 176, ARROW_W = 24, BUTTONS = 22;
+    private static final int GAUGE_PITCH = 18, GAP = 8, ROWS = 3, TEXT = 30, PLAYER = 84, BUTTONS_IN_ROW = 3;
     /** How often it looks for changes, in ticks. */
     private static final int INTERVAL = 4;
 
@@ -58,7 +58,7 @@ public final class PanelMenu extends MachineMenu {
         this.arrowX = this.panel.progress == null ? -1 : x;
         addPlaces(this.panel.outputs, copies, client, false, x + arrow);
         this.ownSlots = this.slots.size();
-        this.imageHeight = TOP + HEIGHT + TEXT + (this.buttons > 0 ? BUTTONS : 0) + PLAYER;
+        this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * buttonRows() + PLAYER;
         addPlayerSlots(inventory, this.panel.inputs.size(), 8, this.imageHeight - 82);
     }
 
@@ -85,7 +85,12 @@ public final class PanelMenu extends MachineMenu {
     }
 
     public int buttonsY() {
-        return this.imageHeight - PLAYER - BUTTONS;
+        return this.imageHeight - PLAYER - BUTTONS * buttonRows();
+    }
+
+    /** With more than fit beside each other, they are spread over several rows. */
+    public int buttonRows() {
+        return Mth.positiveCeilDiv(this.buttons, BUTTONS_IN_ROW);
     }
 
     public PanelPayload shown() {

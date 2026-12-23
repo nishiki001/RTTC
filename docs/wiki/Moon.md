@@ -191,3 +191,5 @@ Both sizes are shown in JEI. If you rebuild the pad in the other size while the 
 | Cargo | 24–40 Moon Rocks, 4–8 Moon Cheese | 48–80 Moon Rocks, 8–16 Moon Cheese, 2–4 Moon Crystals |
 
 During the countdown, **two players** can press **Climb in**. Both see the climb and arrive beside the same Return Capsule, and each goes home on their own. One climbing out on the way doesn't throw the other out.
+
+The large rocket can also fly to **[Mars](Mars.md)**: choose that on Mission Control's screen. If you rebuild the pad in the small size, it goes back to the Moon.

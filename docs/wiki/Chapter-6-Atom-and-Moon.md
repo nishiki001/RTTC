@@ -49,3 +49,9 @@ The last thing to build, and it takes something from every chapter: steel, circu
 ![A base on the Moon: life support, solar panels and the capsule that brings you home](images/moon.png)
 
 Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. You find cheese there, crystals that make a [device to come home from anywhere](Moon.md#recall-device), and what others have left behind. Everything about it is on [To the Moon](Moon.md).
+
+## 6. Mars
+
+Moon Dust becomes [titanium](Titanium.md), and titanium becomes a [larger rocket](Moon.md#the-large-rocket) for two. That one also reaches **[Mars](Mars.md)**, where the niobium is.
+
+![A canyon on Mars](images/mars.png)

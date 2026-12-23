@@ -39,6 +39,12 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                 .withPool(LootPool.lootPool()
                         .add(some(ModItems.MOON_CRYSTAL, 10, 1, 3)).add(some(Items.DIAMOND, 4, 2, 5)).add(some(ModItems.DIVING_HELMET, 3, 1, 1)).add(some(ModItems.MOON_BOOTS, 2, 1, 1)).add(some(ModItems.MAGNET, 2, 1, 1))
                         .add(some(Items.MUSIC_DISC_FAR, 1, 1, 1))));
+        output.accept(Ruins.MARS_LOOT, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
+                        .add(some(ModItems.CANNED_FOOD, 8, 3, 8)).add(some(ModItems.COFFEE, 4, 1, 3)).add(some(ModItems.CIRCUIT, 6, 3, 8)).add(some(ModItems.TITANIUM_PLATE, 6, 2, 6)).add(some(ModItems.BATTERY, 4, 1, 3))
+                        .add(some(Items.BONE_MEAL, 4, 4, 12)).add(some(Items.POTATO, 2, 1, 1)))
+                .withPool(LootPool.lootPool()
+                        .add(some(ModItems.NIOBIUM_INGOT, 8, 1, 2)).add(some(ModItems.MOON_CRYSTAL, 8, 2, 5)).add(some(Items.DIAMOND, 4, 3, 7)).add(some(ModItems.ECLIPSE_HELMET, 1, 1, 1)).add(some(ModItems.ECLIPSE_BOOTS, 1, 1, 1))));
         output.accept(Ruins.BUNKER_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
                         .add(some(ModItems.STEEL_INGOT, 8, 2, 6)).add(some(ModItems.STEEL_PLATE, 6, 1, 4)).add(some(ModItems.COPPER_COIL, 6, 1, 3)).add(some(ModItems.INSULATED_COPPER_CABLE, 6, 4, 12))

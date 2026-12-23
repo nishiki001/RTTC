@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "rttc:block/mars_bricks",
+    "side": "rttc:block/mars_bricks",
+    "top": "rttc:block/mars_bricks"
+  }
+}

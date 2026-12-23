@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
-import io.github.nishiki001.rttc.content.moon.Moon;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -13,7 +13,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Whoever holds it in either hand while falling glides forwards instead. Needs air, so it is no use on the Moon. */
+/** Whoever holds it in either hand while falling glides forwards instead. Needs air, so it is no use on the Moon or Mars. */
 public class HangGliderItem extends Item {
     /** In blocks a tick. More than {@link Player}s may sink before the server takes them for cheats who fly. */
     public static final double SINK = 0.08;
@@ -29,7 +29,7 @@ public class HangGliderItem extends Item {
     /** On both sides. */
     public static boolean glides(Player player) {
         return player.isHolding(ModItems.HANG_GLIDER.get()) && !player.onGround() && speed(player) < 0 && !player.isInWaterOrBubble() && !player.isInLava() && !player.isPassenger()
-                && !player.isSpectator() && !player.isFallFlying() && !player.getAbilities().flying && !player.onClimbable() && !Moon.isMoon(player.level());
+                && !player.isSpectator() && !player.isFallFlying() && !player.getAbilities().flying && !player.onClimbable() && Planet.of(player.level()) == null;
     }
 
     /** Upwards. The server only knows how players move from what they tell it. */

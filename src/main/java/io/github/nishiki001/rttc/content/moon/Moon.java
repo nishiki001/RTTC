@@ -14,8 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,19 +23,15 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 
-/** What is different up there: nothing to breathe, and everybody is light. And how one gets there and back. */
+/** What is different on another {@link Planet}: nothing to breathe, and everybody is light. And how one gets there and back. */
 public final class Moon {
-    public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, RTTC.id("moon"));
     private static final ResourceLocation LIGHT = RTTC.id("moon_gravity");
-    /** Off the weight, and blocks one may fall further. */
-    public static final double LESS = -0.6, FALL = 8;
     /** With one less somebody drowns, and their own game shows the bubbles. */
     private static final int LAST_BREATH = -19;
     /** How far from the capsule or Mission Control somebody may get out. */
@@ -45,21 +39,17 @@ public final class Moon {
 
     private Moon() {}
 
-    public static boolean isMoon(Level level) {
-        return level.dimension().equals(LEVEL);
-    }
-
     /** Before the diving helmet, which helps here as it does under water. */
     public static void onBreathe(LivingBreatheEvent event) {
         if (!(event.getEntity() instanceof Player player)) {
             return;
         }
-        boolean moon = isMoon(player.level());
+        Planet planet = Planet.of(player.level());
         if (player.level().isClientSide) {
-            if (!moon && event.canBreathe()) {
+            if (planet == null && event.canBreathe()) {
                 return;
             }
-            if (moon || player.getAirSupply() > LAST_BREATH) { // only the server knows where there is air, and tells how much is left
+            if (planet != null || player.getAirSupply() > LAST_BREATH) { // only the server knows where there is air, and tells how much is left
                 event.setCanBreathe(true);
                 event.setRefillAirAmount(0);
             }
@@ -74,16 +64,16 @@ public final class Moon {
                 PoweredSuit.refillOxygen(player, vent.drawOxygen(Math.min(PoweredSuit.OXYGEN_REFILL, room)));
             }
         }
-        if (!moon && event.canBreathe()) {
+        if (planet == null && event.canBreathe()) {
             return; // almost always
         }
-        breathe(event, player, moon, supplies.reach(player.getEyePosition(), level.getGameTime()));
+        breathe(event, player, planet, supplies.reach(player.getEyePosition(), level.getGameTime()));
     }
 
-    static void breathe(LivingBreatheEvent event, Player player, boolean moon, boolean supplied) {
+    static void breathe(LivingBreatheEvent event, Player player, @Nullable Planet planet, boolean supplied) {
         if (supplied) {
             event.setCanBreathe(true);
-        } else if (moon && !player.getAbilities().invulnerable) { // water breathing doesn't help where there is no water
+        } else if (planet != null && !player.getAbilities().invulnerable) { // water breathing doesn't help where there is no water
             event.setCanBreathe(false);
         }
         PoweredSuit.breathe(event, player);
@@ -109,61 +99,60 @@ public final class Moon {
     }
 
     private static boolean isAirless(LevelAccessor in, BlockPos pos) {
-        return in instanceof ServerLevel level && isMoon(level) && !AirSupplies.of(level).reach(Vec3.atCenterOf(pos), level.getGameTime());
+        return in instanceof ServerLevel level && Planet.of(level) != null && !AirSupplies.of(level).reach(Vec3.atCenterOf(pos), level.getGameTime());
     }
 
     /** Also after a change of dimension and when somebody comes back to life. */
     public static void onJoin(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide && event.getEntity() instanceof LivingEntity entity) {
-            boolean moon = isMoon(event.getLevel());
-            if (moon || entity instanceof Player) {
-                setLight(entity, moon);
+            Planet planet = Planet.of(event.getLevel());
+            if (planet != null || entity instanceof Player) {
+                setLight(entity, planet);
             }
         }
     }
 
-    static void setLight(LivingEntity entity, boolean light) {
-        change(entity, Attributes.GRAVITY, new AttributeModifier(LIGHT, LESS, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), light);
-        change(entity, Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(LIGHT, FALL, AttributeModifier.Operation.ADD_VALUE), light);
+    static void setLight(LivingEntity entity, @Nullable Planet planet) {
+        change(entity, Attributes.GRAVITY, planet == null ? null : new AttributeModifier(LIGHT, planet.gravity, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        change(entity, Attributes.SAFE_FALL_DISTANCE, planet == null ? null : new AttributeModifier(LIGHT, planet.fall, AttributeModifier.Operation.ADD_VALUE));
     }
 
-    private static void change(LivingEntity entity, Holder<Attribute> attribute, AttributeModifier modifier, boolean on) {
+    private static void change(LivingEntity entity, Holder<Attribute> attribute, @Nullable AttributeModifier modifier) {
         AttributeInstance value = entity.getAttribute(attribute);
-        if (value != null && on) {
+        if (value != null && modifier != null) {
             value.addOrUpdateTransientModifier(modifier);
         } else if (value != null) {
             value.removeModifier(LIGHT);
         }
     }
 
-    /** Next to the capsule that belongs to this pad; the first time it lands with them. False if there is no moon in this world. */
+    /** Next to the capsule that belongs to this pad; the first time it lands with them. False if this world has no such planet. */
     static boolean land(ServerPlayer player, MissionControlBlockEntity control) {
-        ServerLevel moon = player.server.getLevel(LEVEL);
-        if (moon == null) {
+        ServerLevel there = player.server.getLevel(control.destination().level);
+        if (there == null) {
             return false;
         }
-        BlockPos capsule = capsule(moon, control);
-        go(player, moon, spot(moon, capsule));
+        go(player, there, spot(there, capsule(there, control)));
         return true;
     }
 
     /** Where it is, or where it has just come down. Loads the place. */
-    static BlockPos capsule(ServerLevel moon, MissionControlBlockEntity control) {
+    static BlockPos capsule(ServerLevel there, MissionControlBlockEntity control) {
         GlobalPos home = GlobalPos.of(control.getLevel().dimension(), control.getBlockPos());
         BlockPos known = control.capsule();
-        if (known != null && moon.getBlockEntity(known) instanceof ReturnCapsuleBlockEntity) {
+        if (known != null && there.getBlockEntity(known) instanceof ReturnCapsuleBlockEntity) {
             return known;
         }
-        moon.getChunk(home.pos());
-        BlockPos pos = moon.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, home.pos());
-        for (BlockPos below = pos.below(); below.getY() >= moon.getMinBuildHeight(); below = below.below()) {
-            if (moon.getBlockState(below).is(ModBlocks.RETURN_CAPSULE) && moon.getBlockEntity(below) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) {
+        there.getChunk(home.pos());
+        BlockPos pos = there.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, home.pos());
+        for (BlockPos below = pos.below(); below.getY() >= there.getMinBuildHeight(); below = below.below()) {
+            if (there.getBlockState(below).is(ModBlocks.RETURN_CAPSULE) && there.getBlockEntity(below) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) {
                 control.setCapsule(below); // of the Mission Control before, perhaps under a roof by now
                 return below;
             }
         }
-        moon.setBlockAndUpdate(pos, ModBlocks.RETURN_CAPSULE.get().defaultBlockState());
-        if (moon.getBlockEntity(pos) instanceof ReturnCapsuleBlockEntity capsule) {
+        there.setBlockAndUpdate(pos, ModBlocks.RETURN_CAPSULE.get().defaultBlockState());
+        if (there.getBlockEntity(pos) instanceof ReturnCapsuleBlockEntity capsule) {
             capsule.setHome(home);
         }
         control.setCapsule(pos);

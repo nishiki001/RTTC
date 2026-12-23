@@ -21,3 +21,7 @@ Its chest has steel, coils, cables, circuits, dynamite and one better thing: a b
 ## On the Moon
 
 There are [ruins on the Moon](Moon.md#ruins), too.
+
+## On Mars
+
+And [on Mars](Mars.md#ruins), with niobium in them.
