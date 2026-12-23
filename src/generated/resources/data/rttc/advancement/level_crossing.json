@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:steam_engine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:level_crossing",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.level_crossing.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:level_crossing"
+    },
+    "title": {
+      "translate": "advancements.rttc.level_crossing.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

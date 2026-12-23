@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.rail.LevelCrossingBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.builder.BuilderBlockEntity;
@@ -160,6 +162,10 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WhistleBlockEntity>> WHISTLE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FloodGateBlockEntity>> FLOOD_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("flood_gate",
+            () -> BlockEntityType.Builder.of(FloodGateBlockEntity::new, ModBlocks.FLOOD_GATE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LevelCrossingBlockEntity>> LEVEL_CROSSING = ModRegistries.BLOCK_ENTITY_TYPES.register("level_crossing",
+            () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -380,6 +386,7 @@ public final class ModBlockEntities {
         for (var gatherer : List.of(DRILL, HARVESTER, TREE_SAW)) { // they hold nothing for others, but pipes connect to their opening
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLOOD_GATE.get(), (gate, side) -> side == Direction.DOWN ? null : gate.inlet);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);

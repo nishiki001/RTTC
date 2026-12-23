@@ -141,6 +141,21 @@ isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 The water may also be deeper down: the pump lowers a **hose** through the air below it, up to 128 blocks. It pumps other liquids too, like lava or [oil](Oil.md), but **those it takes away**, block after block, up to 32
 blocks to each side: a bucket a second at 1 rad/s.
 
+## Flood Gate
+
+| | | |
+|---|---|---|
+| Bronze Plate | | Bronze Plate |
+| Bronze Plate | Bucket | Bronze Plate |
+| Iron Bars | Iron Bars | Iron Bars |
+
+**The opposite of the pump**: it pours what [fluid pipes](Pipes.md#fluid-pipes) bring into the hole below it, two buckets a second, **from the bottom up**. For lakes, moats and pools of lava.
+
+- It fills everything connected with the block below it, up to **16 blocks to each side**, and never higher than right below itself. Make sure the hole has walls.
+- It needs no power. A **redstone signal shuts it**.
+- Right-click it with an empty hand to see what it is doing. When all is full, it looks again every 10 seconds.
+- In the Nether it takes no water.
+
 ## Steam Drill
 
 Finds ores for you. It drills a hole down to bedrock and takes out **every ore up to 7 blocks to each side** of it, so a square of 15 x 15 blocks. The

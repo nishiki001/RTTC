@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
+import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
@@ -169,6 +171,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        simpleBlock(ModBlocks.FLOOD_GATE.get(), models().cubeBottomTop("flood_gate", modLoc("block/flood_gate_side"), modLoc("block/flood_gate_bottom"), modLoc("block/boiler_top")));
+        levelCrossing();
+        launchPad();
         powerSwitch();
         simpleBlock(ModBlocks.WINDING.get(), models().cubeColumn("copper_winding", modLoc("block/copper_winding"), modLoc("block/copper_winding_top")));
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
@@ -649,6 +654,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(middle, "#metal", from, from, from, to, to, to);
         box(arm, "#metal", from, from, 0, to, to, from);
         arms(getMultipartBuilder(block).part().modelFile(middle).addModel().end(), arm);
+    }
+
+    private void levelCrossing() {
+        BlockModelBuilder post = part("level_crossing", "machine_casing").texture("lamp", modLoc("block/level_crossing_lamp")).texture("cross", modLoc("block/level_crossing_arm"));
+        box(post, "#metal", 5, 0, 5, 11, 2, 11);
+        largeBox(post, "#metal", 7, 2, 7, 9, 27, 9);
+        box(post, "#metal", 7, 9, 6, 11, 13, 10); // where the arm turns
+        largeBox(post, "#metal", 7.5F, 16, 5, 8.5F, 18, 11);
+        for (int z : new int[] {1, 11}) {
+            largeBox(post, "#metal", 7, 15, z, 9, 19, z + 4);
+            largeBox(post, "#lamp", 6.5F, 15.5F, z + 0.5F, 9.5F, 18.5F, z + 3.5F);
+        }
+        for (float angle : new float[] {-45, 45}) {
+            float x = angle < 0 ? 6.4F : 9;
+            post.element().from(x, 24, 1).to(x + 0.6F, 26, 15).rotation().origin(8, 25, 8).axis(Direction.Axis.X).angle(angle).end()
+                    .allFaces((face, builder) -> builder.uvs(0, 0, 14, 2).texture("#cross")).end();
+        }
+        getVariantBuilder(ModBlocks.LEVEL_CROSSING.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(post)
+                .rotationY(((int) state.getValue(LevelCrossingBlock.FACING).toYRot() + 180) % 360).build());
+        BlockModelBuilder arm = part("level_crossing_arm", "level_crossing_arm");
+        largeBox(arm, "#metal", 11, 7, -15, 12, 9, 7);
+        largeBox(arm, "#metal", 10.5F, 6, 9, 12.5F, 10, 11); // the weight
+        largeBox(arm, "#metal", 11, 7, 7, 12, 9, 9);
+        box(part("level_crossing_lamp", "level_crossing_lamp_on"), "#metal", 6.4F, 15.4F, 6.4F, 9.6F, 18.6F, 9.6F);
+    }
+
+    private void launchPad() {
+        ModelFile pad = models().withExistingParent("launch_pad", mcLoc("block/block")).texture("particle", modLoc("block/launch_pad")).texture("top", modLoc("block/launch_pad")).texture("side", modLoc("block/hazard_block"))
+                .element().from(0, 0, 0).to(16, 4, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#top" : "#side")).end();
+        getVariantBuilder(ModBlocks.LAUNCH_PAD.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(pad)
+                .rotationY(((int) state.getValue(LaunchPadBlock.FACING).toYRot() + 180) % 360).build(), LaunchPadBlock.STRENGTH);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

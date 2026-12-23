@@ -366,6 +366,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.flood_gate", "Flood Gate");
+        add("block.rttc.level_crossing", "Level Crossing");
+        add("block.rttc.launch_pad", "Launch Pad");
+        add("message.rttc.flood_gate.off", "Shut by a redstone signal");
+        add("message.rttc.flood_gate.empty", "Waits for a bucket of something to pour out");
+        add("message.rttc.flood_gate.full", "Everything below is full");
+        add("message.rttc.flood_gate.working", "Pours out %s");
+        add("message.rttc.launch_pad.strength", "Strength: %s of %s");
+        add("jei.rttc.flood_gate", "Pours what pipes bring into the hole below it, block after block from the bottom up, 16 blocks to each side. A redstone signal shuts it.");
+        add("jei.rttc.level_crossing", "Lowers its arm, blinks and rings while it gets a redstone signal and 3 seconds longer. Put Detector Rails on the track before it. The arm reaches away from you when you place it.");
+        add("jei.rttc.launch_pad", "Throws whoever and whatever comes onto it the way its arrow points. Right-click it with an empty hand to set how far. Sneak to walk over it; a redstone signal stops it.");
         add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
         add("item.rttc.ore_scanner", "Ore Scanner");
         add("item.rttc.ore_scanner.title", "In the 3×3 chunks around you:");

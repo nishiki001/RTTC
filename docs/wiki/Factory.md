@@ -83,6 +83,22 @@ After a wrong code it doesn't listen for a second. To change the code, break the
 
 Shows the time of day on a wall, and glows a little. **Nine of them in a square**, 3x3, become **one big clock** that you can read from far away. Right-click it for the exact time. You can sleep from about 18:30.
 
+## Launch Pad
+
+**2 Launch Pads**
+
+| | | |
+|---|---|---|
+| Steel Plate | Steel Plate | Steel Plate |
+| Slimeball | Piston | Slimeball |
+| Steel Plate | Steel Plate | Steel Plate |
+
+**Throws whoever and whatever comes onto it** the way its arrow points: you, animals, monsters and items. It needs no power.
+
+- The arrow points away from you when you place it. Right-click with an empty hand to set the **strength**, from 1 to 4. With 4 you land about 13 blocks away.
+- **Sneak** to walk over it. A **redstone signal** stops it.
+- You aren't hurt by falling back to the height of the pad, only by what is deeper.
+
 ## Neon Tubes
 
 **8 Neon Tubes** in any of the 16 colours

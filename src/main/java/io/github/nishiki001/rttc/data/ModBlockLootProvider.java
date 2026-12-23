@@ -66,6 +66,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        dropSelf(ModBlocks.FLOOD_GATE.get());
+        dropSelf(ModBlocks.LEVEL_CROSSING.get());
+        dropSelf(ModBlocks.LAUNCH_PAD.get());
         dropSelf(ModBlocks.STATION_RAIL.get());
         dropSelf(ModBlocks.STEEL_RAIL.get());
         dropSelf(ModBlocks.ROUTING_RAIL.get());

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import IRON, STEEL, shade
+from ramps import BRONZE, IRON, STEEL, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 RUST = [(48, 28, 18), (82, 48, 30), (116, 70, 44), (142, 92, 62), (164, 114, 82)]
@@ -98,3 +98,54 @@ def wicker(x, y):
 
 WICKER = [(70, 46, 22), (118, 82, 42), (160, 118, 64), (196, 154, 92)]
 draw("wicker", wicker)
+
+
+def crossing_arm(x, y):
+    return (IRON, 1) if (x + y) // 4 % 2 else (SIGNAL, 0.6)
+
+
+def pad(x, y):
+    """An arrow to the north on a steel plate with a yellow edge."""
+    if x in (0, 15) or y in (0, 15):
+        return (YELLOW if (x + y) % 8 < 4 else BLACK), 0.5
+    across = abs(x - 7.5)
+    if 3 <= y <= 7 and across < y - 2 or 8 <= y <= 12 and across < 2:
+        return YELLOW, 0.8
+    return STEEL, 0.6 if x == 1 or y == 1 else 0.3 if x == 14 or y == 14 else 0.45
+
+
+def grate(x, y):
+    if x in (0, 15) or y in (0, 15):
+        return BRONZE, 0.7 if x == 0 or y == 0 else 0.35
+    return (BLACK, 0.2) if x % 4 in (1, 2) and y % 4 in (1, 2) else (IRON, 0.45)
+
+
+SIGNAL = [(96, 10, 10), (170, 24, 20), (226, 52, 40)]
+draw("level_crossing_arm", crossing_arm)
+draw("level_crossing_lamp", lambda x, y: (SIGNAL, 0.05))
+draw("level_crossing_lamp_on", lambda x, y: ([(255, 40, 24), (255, 90, 60)], 0.5))
+draw("launch_pad", pad)
+draw("flood_gate_bottom", grate)
+
+
+def crossing_item(x, y):
+    if y >= 13 and 1 <= x <= 5 or x == 3 and y >= 2:
+        return STEEL, 0.6 if y < 13 else 0.4
+    if y in (3, 4) and x in (1, 2, 4, 5):
+        return SIGNAL, 0.9 if x < 3 else 0.1
+    return crossing_arm(x, y) if y in (8, 9) and x >= 4 else None
+
+
+OUT = OUT.parent / "item"
+draw("level_crossing", crossing_item)
+
+
+def gate_side(x, y):
+    """Slats in a bronze frame."""
+    if x < 2 or y < 2 or x > 13 or y > 13:
+        return BRONZE, 0.75 if x == 0 or y == 0 else 0.3 if x == 15 or y == 15 else 0.55
+    return IRON, (0.8, 0.55, 0.3, 0.05)[(y - 2) % 4]
+
+
+OUT = OUT.parent / "block"
+draw("flood_gate_side", gate_side)

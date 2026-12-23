@@ -461,3 +461,5 @@
 - 2026-12-23: Power lines are part of the cable network: `BlockNetwork.farParts` gives parts that don't touch. A wire counts only if both ends know it, so one whose other end went while it wasn't loaded carries nothing.
   Losses go by the shortest way with weights, no longer by the number of parts. Ropes and wires share `rope/` (`RopeEnd`, `RopeItem`, `RopeLine`, `client/RopeRenderer`).
 - 2026-12-23: From the review of M15: several sprinklers over one field add up, each for its own water. At point-blank range the sentry does an arrow's plain damage, without the effect of a tipped one.
+- 2026-12-23: The level crossing's arm only warns: a collision shape that reaches over several blocks isn't found by the game, and blocks put there for it could be left behind. Its countdown is in the block state, with scheduled ticks, so it costs nothing while open.
+- 2026-12-23: The flood gate lists its places once, lowest first, and looks at most at 16384 blocks. `machine/Launching` is shared by steam cannon and launch pad.

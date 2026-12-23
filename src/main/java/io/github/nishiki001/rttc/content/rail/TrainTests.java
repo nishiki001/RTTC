@@ -623,4 +623,22 @@ public final class TrainTests {
             });
         });
     }
+
+    /** Closed as long as the cart is on the rail next to it, and three seconds more. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void levelCrossingCloses(GameTestHelper h) {
+        BlockPos post = new BlockPos(3, Y, 4);
+        special(h, Blocks.DETECTOR_RAIL, 3, 3, RailShape.EAST_WEST);
+        h.setBlock(post, ModBlocks.LEVEL_CROSSING.get());
+        AbstractMinecart cart = cart(h, EntityType.MINECART, 3.5, 3);
+        h.runAfterDelay(70, () -> {
+            h.assertBlockProperty(post, LevelCrossingBlock.CLOSED, LevelCrossingBlock.AFTER);
+            cart.discard();
+        });
+        h.runAfterDelay(110, () -> h.assertTrue(h.getBlockState(post).getValue(LevelCrossingBlock.CLOSED) > 0, "a train is longer than that"));
+        h.runAfterDelay(170, () -> {
+            h.assertBlockProperty(post, LevelCrossingBlock.CLOSED, 0);
+            h.succeed();
+        });
+    }
 }

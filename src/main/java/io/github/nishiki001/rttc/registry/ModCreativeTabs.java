@@ -79,6 +79,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.FLOOD_GATE.get());
                         out.accept(ModItems.STEAM_CANNON.get());
                         out.accept(ModItems.LOCOMOTIVE.get());
                         out.accept(ModItems.DIESEL_LOCOMOTIVE.get());
@@ -103,6 +104,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());
                         out.accept(ModItems.SIGNAL_RAIL.get());
+                        out.accept(ModItems.LEVEL_CROSSING.get());
+                        out.accept(ModItems.LAUNCH_PAD.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
                         out.accept(ModItems.ENDER_POUCH.get());

@@ -77,6 +77,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
@@ -153,6 +154,8 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(RopeRenderer.WIRE);
+            e.register(LevelCrossingRenderer.ARM);
+            e.register(LevelCrossingRenderer.LAMP);
             e.register(StampMillRenderer.STAMP);
             e.register(PumpRenderer.HOSE);
             e.register(OilRenderers.PISTON);

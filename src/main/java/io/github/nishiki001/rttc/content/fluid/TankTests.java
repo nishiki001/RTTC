@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.fluid;
 
+import io.github.nishiki001.rttc.registry.ModFluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
@@ -102,5 +105,38 @@ public final class TankTests {
         h.assertTrue(bigger.is(ModBlocks.TANKS.get(TankMaterial.COPPER).asItem()) && bigger.has(ModDataComponents.FLUID.get())
                 && bigger.get(ModDataComponents.FLUID.get()).getAmount() == 5500, "the copper tank should have the water, got " + bigger);
         h.succeed();
+    }
+
+    /** A hole of 2 × 1 with a deeper end: from the bottom up, never beside the gate, and not while there is a signal. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void floodGateFillsFromTheBottom(GameTestHelper h) {
+        BlockPos gate = new BlockPos(3, 4, 3), deep = new BlockPos(4, 2, 3);
+        for (BlockPos pos : BlockPos.betweenClosed(2, 1, 2, 5, 4, 4)) {
+            h.setBlock(pos, Blocks.STONE);
+        }
+        for (BlockPos pos : List.of(deep, deep.above(), gate.below())) {
+            h.setBlock(pos, Blocks.AIR);
+        }
+        h.setBlock(deep, Blocks.SHORT_GRASS);
+        h.setBlock(gate.east(), Blocks.AIR);
+        h.setBlock(gate, ModBlocks.FLOOD_GATE.get());
+        h.setBlock(gate.above(), Blocks.REDSTONE_BLOCK);
+        IFluidHandler inlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(gate), Direction.WEST);
+        h.assertTrue(inlet.fill(new FluidStack(ModFluids.STEAM.get(), 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "nobody can pour out steam");
+        h.assertTrue(inlet.fill(new FluidStack(Fluids.LAVA, 9000), IFluidHandler.FluidAction.EXECUTE) == 4000 && inlet.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "takes 4 buckets and keeps them");
+        h.runAfterDelay(15, () -> {
+            h.assertBlockPresent(Blocks.SHORT_GRASS, deep);
+            h.setBlock(gate.above(), Blocks.AIR);
+        });
+        h.onEachTick(() -> h.assertTrue(isLava(h, deep) || !isLava(h, gate.below()), "the deepest first"));
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(isLava(h, deep) && isLava(h, deep.above()) && isLava(h, gate.below()), "should be full");
+            h.assertTrue(inlet.getFluidInTank(0).getAmount() == 1000 && h.getBlockState(gate.east()).isAir(), "one bucket is left, and nothing is beside the gate");
+            h.succeed();
+        });
+    }
+
+    private static boolean isLava(GameTestHelper h, BlockPos pos) {
+        return h.getBlockState(pos).getFluidState().isSourceOfType(Fluids.LAVA);
     }
 }

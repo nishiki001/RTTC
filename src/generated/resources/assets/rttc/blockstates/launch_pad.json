@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/launch_pad",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/launch_pad"
+    },
+    "facing=south": {
+      "model": "rttc:block/launch_pad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/launch_pad",
+      "y": 270
+    }
+  }
+}

@@ -97,6 +97,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        simpleBlockItem(ModBlocks.FLOOD_GATE.get());
+        simpleBlockItem(ModBlocks.LAUNCH_PAD.get());
+        basicItem(ModItems.LEVEL_CROSSING.get());
         withExistingParent("calliope", modLoc("block/calliope_1"));
         ModItems.NEON_TUBES.forEach(tube -> withExistingParent(tube.getId().getPath(), modLoc("block/neon_tube")));
         withExistingParent("barbed_wire", mcLoc("item/generated")).texture("layer0", modLoc("block/barbed_wire"));

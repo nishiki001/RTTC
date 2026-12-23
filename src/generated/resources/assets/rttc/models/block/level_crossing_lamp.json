@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        6.4,
+        15.4,
+        6.4
+      ],
+      "to": [
+        9.6,
+        18.6,
+        9.6
+      ]
+    }
+  ],
+  "textures": {
+    "metal": "rttc:block/level_crossing_lamp_on",
+    "particle": "#metal"
+  }
+}

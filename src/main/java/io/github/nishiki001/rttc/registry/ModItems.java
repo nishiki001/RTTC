@@ -133,6 +133,9 @@ public final class ModItems {
     public static final DeferredItem<RockDrillItem> ROCK_DRILL = ModRegistries.ITEMS.registerItem("rock_drill", RockDrillItem::new);
     public static final DeferredItem<BlockItem> STEAM_CANNON = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CANNON);
     public static final DeferredItem<BlockItem> CALLIOPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CALLIOPE);
+    public static final DeferredItem<BlockItem> FLOOD_GATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLOOD_GATE);
+    public static final DeferredItem<BlockItem> LEVEL_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LEVEL_CROSSING);
+    public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

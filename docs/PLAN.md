@@ -144,11 +144,10 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 **M16**, talked over with Gemini (topic `m16`): far away and up in the air.
 
 77. [x] **Power lines** between insulators, up to 48 blocks each. Zip lines and they share `rope/`.
-78. [ ] **Flood gate**: the pump's opposite.
-79. [ ] **Level crossing**: a gate with a lamp and a bell, on redstone; a detector for trains if there is none yet.
-80. [ ] **Launch pad**: throws whoever steps on it.
-81. [ ] **Concrete** in the vat.
-    Not: submarine, fish trap.
+78. [x] **Flood gate**: the pump's opposite.
+79. [x] **Level crossing**: a gate with a lamp and a bell, on redstone. The game's own detector rail sees trains.
+80. [x] **Launch pad**: throws whoever steps on it.
+    Not: submarine, fish trap, concrete in the vat (its batches take ten minutes and tanning agent).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

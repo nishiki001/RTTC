@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.machine.Launching;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.mischief.Explosives;
@@ -60,7 +61,7 @@ public class SteamCannonBlockEntity extends BlockEntity {
         Vec3 way = SteamCannonBlock.way(getBlockState()), muzzle = Vec3.atCenterOf(this.worldPosition).add(way.scale(MUZZLE));
         List<Entity> riders = level.getEntities((Entity) null, new AABB(this.worldPosition.above()), e -> e instanceof LivingEntity && !e.isSpectator() && !e.isPassenger() && e.isAlive());
         if (!riders.isEmpty()) {
-            riders.forEach(rider -> launch(rider, way.scale(SPEED_LIVING)));
+            riders.forEach(rider -> Launching.launch(rider, way.scale(SPEED_LIVING)));
         } else {
             ItemStack stack = this.items.getStackInSlot(0);
             if (stack.isEmpty()) {
@@ -81,18 +82,6 @@ public class SteamCannonBlockEntity extends BlockEntity {
         level.playSound(null, this.worldPosition, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 0.7F, 1.7F);
         level.sendParticles(ParticleTypes.CLOUD, muzzle.x, muzzle.y, muzzle.z, 20, 0.1, 0.1, 0.1, 0.15);
         return null;
-    }
-
-    /** Like with a wind charge, only the part of the fall below the cannon hurts a player. */
-    private static void launch(Entity rider, Vec3 motion) {
-        rider.setDeltaMovement(motion);
-        rider.setOnGround(false);
-        rider.resetFallDistance();
-        rider.hurtMarked = true;
-        if (rider instanceof Player player) {
-            player.currentImpulseImpactPos = player.position();
-            player.setIgnoreFallDamageFromCurrentImpulse(true);
-        }
     }
 
     @Override

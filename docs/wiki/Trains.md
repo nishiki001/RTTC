@@ -57,6 +57,22 @@ rail is red and gives a redstone signal.
 
 2 of them from 2 Rails, a Bronze Plate and a Redstone Torch.
 
+## Level Crossing
+
+**2 Level Crossings**
+
+| | | |
+|---|---|---|
+| Redstone Torch | Note Block | Redstone Torch |
+| White Dye | Iron Plate | Red Dye |
+| | Iron Plate | |
+
+Where a road goes over the rails. With a **redstone signal** its arm comes down, the lamps blink and the bell rings, and that goes on for **3 seconds** after the signal, until the whole train has passed.
+
+- Put a **Detector Rail** on the track on each side, a few dozen blocks before the road, and lead its signal here with redstone or a [redstone cable](Logic.md). One more next to the road keeps it shut for long trains.
+- The arm reaches **away from you** when you place it, two and a half blocks over the road. For a wide road put one on each side.
+- It only warns. Nobody is stopped by it.
+
 ## Tank Cart
 
 A Minecart and a Copper Tank: **32 buckets** of one fluid. Use buckets on it, or actuators. Broken, it keeps what is inside.

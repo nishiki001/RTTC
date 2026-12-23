@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "closed=0,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=0,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=0,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=0,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=1,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=1,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=1,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=1,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=2,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=2,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=2,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=2,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=3,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=3,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=3,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=3,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=4,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=4,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=4,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=4,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=5,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=5,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=5,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=5,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    },
+    "closed=6,facing=east": {
+      "model": "rttc:block/level_crossing",
+      "y": 90
+    },
+    "closed=6,facing=north": {
+      "model": "rttc:block/level_crossing"
+    },
+    "closed=6,facing=south": {
+      "model": "rttc:block/level_crossing",
+      "y": 180
+    },
+    "closed=6,facing=west": {
+      "model": "rttc:block/level_crossing",
+      "y": 270
+    }
+  }
+}

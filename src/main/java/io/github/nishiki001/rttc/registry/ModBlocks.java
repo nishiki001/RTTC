@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
+import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
+import io.github.nishiki001.rttc.content.fluid.FloodGateBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
@@ -205,6 +208,9 @@ public final class ModBlocks {
             () -> new SignalRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<SteamCannonBlock> STEAM_CANNON = ModRegistries.BLOCKS.register("steam_cannon", () -> new SteamCannonBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<CalliopeBlock> CALLIOPE = ModRegistries.BLOCKS.register("calliope", () -> new CalliopeBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<FloodGateBlock> FLOOD_GATE = ModRegistries.BLOCKS.register("flood_gate", () -> new FloodGateBlock(steamMachine()));
+    public static final DeferredBlock<LevelCrossingBlock> LEVEL_CROSSING = ModRegistries.BLOCKS.register("level_crossing", () -> new LevelCrossingBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<LaunchPadBlock> LAUNCH_PAD = ModRegistries.BLOCKS.register("launch_pad", () -> new LaunchPadBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
