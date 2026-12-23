@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:diesel_generator"
+        "recipe": "rttc:diesel_engine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "rttc:diesel_generator"
+      "rttc:diesel_engine"
     ]
   }
 }

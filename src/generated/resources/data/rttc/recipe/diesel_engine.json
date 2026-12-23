@@ -15,7 +15,7 @@
       "tag": "c:plates/steel"
     },
     "W": {
-      "item": "rttc:copper_winding"
+      "item": "rttc:steel_shaft"
     }
   },
   "pattern": [
@@ -25,6 +25,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "rttc:diesel_generator"
+    "id": "rttc:diesel_engine"
   }
 }

@@ -299,7 +299,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR);
     /** What its tower is made of. */

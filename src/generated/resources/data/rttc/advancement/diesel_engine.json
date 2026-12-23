@@ -3,22 +3,22 @@
   "criteria": {
     "done": {
       "conditions": {
-        "controller": "rttc:diesel_generator"
+        "controller": "rttc:diesel_engine"
       },
       "trigger": "rttc:multiblock_finished"
     }
   },
   "display": {
     "description": {
-      "translate": "advancements.rttc.diesel_generator.description"
+      "translate": "advancements.rttc.diesel_engine.description"
     },
     "frame": "goal",
     "icon": {
       "count": 1,
-      "id": "rttc:diesel_generator"
+      "id": "rttc:diesel_engine"
     },
     "title": {
-      "translate": "advancements.rttc.diesel_generator.title"
+      "translate": "advancements.rttc.diesel_engine.title"
     }
   },
   "requirements": [

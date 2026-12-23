@@ -1,24 +1,33 @@
 package io.github.nishiki001.rttc.content.oil;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModWorldgen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
@@ -120,40 +129,96 @@ public final class OilTests {
         chunk.setUnsaved(false);
         h.<RefineryBlockEntity>getBlockEntity(at).oil.fill(new FluidStack(ModFluids.OIL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(chunk.isUnsaved(), "should be saved with its oil");
-        h.setBlock(at, ModBlocks.DIESEL_GENERATOR.get());
+        h.setBlock(at, ModBlocks.DIESEL_ENGINE.get());
         chunk.setUnsaved(false);
-        h.<DieselGeneratorBlockEntity>getBlockEntity(at).diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.<DieselEngineBlockEntity>getBlockEntity(at).diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(chunk.isUnsaved(), "should be saved with its diesel");
         h.succeed();
     }
 
-    /** A bucket is worth a megajoule; it stops with redstone, and when nobody needs more. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void generatorBurnsDiesel(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 1, 2), back = at.south(DieselGeneratorBlock.LENGTH);
-        ElectricTests.build(h, at, ModBlocks.DIESEL_GENERATOR.get());
-        DieselGeneratorBlockEntity generator = h.getBlockEntity(at);
-        PowerTerminalBlockEntity terminal = h.getBlockEntity(back);
-        h.assertTrue(fluids(h, back.above()).fill(new FluidStack(ModFluids.DIESEL.source, 2000), IFluidHandler.FluidAction.EXECUTE) == 2000, "takes diesel at the back");
-        h.runAfterDelay(100, () -> {
-            int used = 2000 - generator.diesel.getFluidAmount();
-            h.assertTrue(used >= 114 && used <= 126, "24 mB a second, used " + used);
-            h.assertTrue(Math.abs(terminal.energy.energy() / used - 1000) < 60, "1 kJ a mB, made " + terminal.energy.energy());
-            h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
-            h.runAfterDelay(5, () -> {
-                int left = generator.diesel.getFluidAmount();
-                h.assertFalse(h.getBlockState(at).getValue(DieselGeneratorBlock.LIT), "redstone should stop it");
-                h.runAfterDelay(20, () -> {
-                    h.assertTrue(generator.diesel.getFluidAmount() == left, "and then it uses nothing");
-                    h.setBlock(at.north(), Blocks.AIR);
-                    terminal.energy.set(terminal.energy.capacity);
-                    h.runAfterDelay(20, () -> {
-                        h.assertTrue(left - generator.diesel.getFluidAmount() <= 6 && !h.getBlockState(at).getValue(DieselGeneratorBlock.LIT), "should rest while its store is full");
+    /** One engine turns one alternator, burns what that takes, and nothing while that rests. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void engineTurnsAnAlternator(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 4), shaft = at.north(), alternator = shaft.north(), hatch = at.south(DieselEngineBlock.LENGTH).above();
+        ElectricTests.build(h, at, ModBlocks.DIESEL_ENGINE.get());
+        h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.STEEL).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        AlternatorBlock.PATTERN.forEach(alternator, Direction.SOUTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(alternator, ModBlocks.ALTERNATOR.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(alternator.north(2));
+        DieselEngineBlockEntity engine = h.getBlockEntity(at);
+        h.assertTrue(fluids(h, hatch).fill(new FluidStack(ModFluids.DIESEL.source, 2000), IFluidHandler.FluidAction.EXECUTE) == 2000, "takes diesel at the back");
+        h.runAfterDelay(40, () -> {
+            h.assertBlockProperty(at, KineticPart.TURNING, true);
+            h.assertTrue(engine.problem() == null && engine.details() != null, "should say how it is doing");
+            terminal.energy.set(0);
+            int before = engine.diesel.getFluidAmount();
+            h.runAfterDelay(50, () -> {
+                int used = before - engine.diesel.getFluidAmount();
+                h.assertTrue(used >= 110 && used <= 130, "48 mB a second at full power, used " + used);
+                h.assertTrue(Math.abs(terminal.energy.energy() - 120_000) < 10_000, "48 kW, made " + terminal.energy.energy());
+                terminal.energy.set(terminal.energy.capacity);
+                h.runAfterDelay(5, () -> {
+                    int left = engine.diesel.getFluidAmount();
+                    h.runAfterDelay(30, () -> {
+                        h.assertTrue(engine.diesel.getFluidAmount() == left && engine.supply() == DieselEngineBlockEntity.POWER, "should burn nothing for nothing, but be ready");
                         h.succeed();
                     });
                 });
             });
         });
+    }
+
+    /** Redstone, a missing wall and an empty tank each stop it, and it goes on afterwards. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void engineStops(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 2), wall = at.above();
+        ElectricTests.build(h, at, ModBlocks.DIESEL_ENGINE.get());
+        DieselEngineBlockEntity engine = h.getBlockEntity(at);
+        engine.diesel.fill(new FluidStack(ModFluids.DIESEL.source, DieselEngineBlockEntity.START - 1), IFluidHandler.FluidAction.EXECUTE);
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(engine.supply() == 0 && engine.problem() != null, "that is too little to start");
+            engine.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1), IFluidHandler.FluidAction.EXECUTE);
+        });
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(engine.supply() == DieselEngineBlockEntity.POWER && engine.problem() == null, "should run");
+            h.setBlock(at.west().north(), Blocks.REDSTONE_BLOCK);
+            h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
+        });
+        h.runAfterDelay(55, () -> {
+            h.assertTrue(engine.supply() == 0 && engine.problem() != null, "redstone should stop it");
+            h.setBlock(at.west().north(), Blocks.AIR);
+            h.setBlock(at.north(), Blocks.AIR);
+            h.setBlock(wall, Blocks.AIR);
+        });
+        h.runAfterDelay(85, () -> {
+            h.assertTrue(engine.supply() == 0, "a wall is missing");
+            h.setBlock(wall, ModBlocks.MACHINE_CASING.get());
+        });
+        h.runAfterDelay(115, () -> {
+            h.assertTrue(engine.supply() == DieselEngineBlockEntity.POWER, "should go on");
+            engine.diesel.drain(DieselEngineBlockEntity.START, IFluidHandler.FluidAction.EXECUTE);
+        });
+        h.runAfterDelay(118, () -> {
+            h.assertTrue(engine.supply() == 0, "the tank is empty");
+            h.succeed();
+        });
+    }
+
+    /** Worlds from before have it under its old name. */
+    @GameTest(template = EMPTY)
+    public static void generatorsBecomeEngines(GameTestHelper h) {
+        ResourceLocation old = RTTC.id("diesel_generator");
+        h.assertTrue(BuiltInRegistries.BLOCK.get(old) == ModBlocks.DIESEL_ENGINE.get() && BuiltInRegistries.ITEM.get(old) == ModBlocks.DIESEL_ENGINE.get().asItem()
+                && BuiltInRegistries.BLOCK_ENTITY_TYPE.get(old) == ModBlockEntities.DIESEL_ENGINE.get(), "the old name should lead to the engine");
+        CompoundTag tag = new CompoundTag();
+        tag.putString("Name", old.toString());
+        CompoundTag properties = new CompoundTag();
+        properties.putString("facing", "west");
+        properties.putString("lit", "true");
+        tag.put("Properties", properties);
+        BlockState state = BlockState.CODEC.parse(NbtOps.INSTANCE, tag).resultOrPartial().orElseThrow();
+        h.assertTrue(state.is(ModBlocks.DIESEL_ENGINE.get()) && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.WEST, "should keep where it faces, is " + state);
+        h.succeed();
     }
 
     private static IFluidHandler fluids(GameTestHelper h, BlockPos pos) {

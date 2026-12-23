@@ -2,7 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlockEntity;
+import io.github.nishiki001.rttc.content.oil.DieselEngineBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** What one sees through the glass of a refinery and a diesel generator. */
+/** What one sees through the glass of a refinery and a diesel engine. */
 final class OilRenderers {
     static final ModelResourceLocation PISTON = ModelResourceLocation.standalone(RTTC.id("block/diesel_piston"));
 
@@ -54,20 +54,20 @@ final class OilRenderers {
         }
     }
 
-    static final class Generator extends MovingPartRenderer<DieselGeneratorBlockEntity> {
+    static final class Engine extends MovingPartRenderer<DieselEngineBlockEntity> {
         private static final int PISTONS = 4;
         private static final float STROKE = 0.2F;
 
-        Generator(BlockEntityRendererProvider.Context context) {}
+        Engine(BlockEntityRendererProvider.Context context) {}
 
         @Override
-        public void render(DieselGeneratorBlockEntity generator, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            Direction facing = facing(generator.getBlockState());
-            int inside = LevelRenderer.getLightColor(generator.getLevel(), generator.getBlockPos().above().relative(facing.getOpposite()));
+        public void render(DieselEngineBlockEntity engine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+            Direction facing = facing(engine.getBlockState());
+            int inside = LevelRenderer.getLightColor(engine.getLevel(), engine.getBlockPos().above().relative(facing.getOpposite()));
             pose.pushPose();
             toFront(facing, pose);
             for (int i = 0; i < PISTONS; i++) {
-                double angle = Math.toRadians(generator.spin.angle(partialTick) + i * 180); // two and two
+                double angle = Math.toRadians(engine.spin.angle(partialTick) + i * 180); // two and two
                 pose.pushPose();
                 pose.translate(0, 0.8 + STROKE * Mth.cos((float) angle), 0.75 + i * 0.5);
                 draw(PISTON, pose, buffers, inside, overlay);
@@ -77,8 +77,8 @@ final class OilRenderers {
         }
 
         @Override
-        public AABB getRenderBoundingBox(DieselGeneratorBlockEntity generator) {
-            return new AABB(generator.getBlockPos()).inflate(3, 0, 3).expandTowards(0, 1, 0);
+        public AABB getRenderBoundingBox(DieselEngineBlockEntity engine) {
+            return new AABB(engine.getBlockPos()).inflate(3, 0, 3).expandTowards(0, 1, 0);
         }
     }
 }

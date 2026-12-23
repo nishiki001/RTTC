@@ -102,7 +102,7 @@ import io.github.nishiki001.rttc.content.mischief.IndustrialTntBlock;
 import io.github.nishiki001.rttc.content.mischief.NukeBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
-import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlock;
+import io.github.nishiki001.rttc.content.oil.DieselEngineBlock;
 import io.github.nishiki001.rttc.content.oil.RefineryBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
@@ -386,7 +386,7 @@ public final class ModBlocks {
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
     public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));
-    public static final DeferredBlock<DieselGeneratorBlock> DIESEL_GENERATOR = ModRegistries.BLOCKS.register("diesel_generator", () -> new DieselGeneratorBlock(electricMachine()));
+    public static final DeferredBlock<DieselEngineBlock> DIESEL_ENGINE = ModRegistries.BLOCKS.register("diesel_engine", () -> new DieselEngineBlock(electricMachine()));
     /** One walks about 40 % faster on it. */
     public static final DeferredBlock<Block> ASPHALT = ModRegistries.BLOCKS.register("asphalt", () -> new Block(asphalt()));
     public static final DeferredBlock<SlabBlock> ASPHALT_SLAB = ModRegistries.BLOCKS.register("asphalt_slab", () -> new SlabBlock(asphalt()));

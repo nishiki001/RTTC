@@ -85,6 +85,9 @@ public final class ModRegistries {
             register.addAlias(RTTC.id("extractor_pipe"), RTTC.id("item_pipe"));
             register.addAlias(RTTC.id("fluid_extractor_pipe"), RTTC.id("fluid_pipe"));
         }
+        for (DeferredRegister<?> register : List.of(BLOCKS, ITEMS, BLOCK_ENTITY_TYPES)) { // it was a generator before it turned a shaft
+            register.addAlias(RTTC.id("diesel_generator"), RTTC.id("diesel_engine"));
+        }
         BLOCKS.register(modBus);
         FEATURES.register(modBus);
         PARTICLE_TYPES.register(modBus);

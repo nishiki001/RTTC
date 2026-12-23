@@ -25,11 +25,11 @@ Electricity always begins with something that you already know:
 | 2 water wheels | 1 dynamo | 300 W, 100 V |
 | Windmill | 1 dynamo | 600 W, 100 V |
 | Steam engine | 5 dynamos in a row | 6 kW, 100 V |
-| Beam engine | 1 alternator | 48 kW, 1000 V |
+| Beam engine, or later a [diesel engine](Oil.md#diesel-engine) | 1 alternator | 48 kW, 1000 V |
 
 **A dynamo and an alternator do the same job.** The [dynamo](Electricity.md#dynamo) is one block and makes 100 V. The [alternator](Electricity.md#alternator) is a big machine, as good as 40 dynamos, and makes 1000 V. It isn't only for the Tesla coil: behind a [transformer](Electricity.md#transformer) it feeds everything you have.
 
-Some sources need no shaft at all: [solar panels](Electricity.md#solar-panel), the [lava generator](Electricity.md#lava-generator), both with 100 V, and later the [diesel generator](Oil.md#diesel-generator) with **1000 V**.
+Some sources need no shaft at all: [solar panels](Electricity.md#solar-panel), the [lava generator](Electricity.md#lava-generator), both with 100 V.
 
 ## 1. The first workshop
 

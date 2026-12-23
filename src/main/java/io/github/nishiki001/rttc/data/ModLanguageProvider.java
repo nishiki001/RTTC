@@ -866,7 +866,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.tar", "Tar");
         add("item.rttc.diesel_bucket", "Diesel Bucket");
         add("item.rttc.tar_bucket", "Tar Bucket");
-        add("jei.rttc.diesel_bucket", "Made of oil in a refinery. A bucket runs a diesel generator for 42 seconds, which is 1 MJ, or drives a diesel locomotive for 2400 blocks. It burns in furnaces too.");
+        add("jei.rttc.diesel_bucket", "Made of oil in a refinery. A bucket runs a diesel engine at full power for 21 seconds, which an alternator makes 1 MJ of, or drives a diesel locomotive for 2400 blocks. It burns in furnaces too.");
         add("jei.rttc.tar_bucket", "What is left of oil in a refinery. Makes asphalt with gravel, and burns in furnaces.");
         add("block.rttc.asphalt", "Asphalt");
         add("block.rttc.asphalt_slab", "Asphalt Slab");
@@ -878,12 +878,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.refinery.no_oil", "Needs oil. Oil: %s, diesel: %s, tar: %s buckets");
         add("message.rttc.refinery.full", "No room for more diesel. Oil: %s, diesel: %s, tar: %s buckets");
         add("message.rttc.refinery.no_power", "Needs 4 kW with 100 V. Oil: %s, diesel: %s, tar: %s buckets");
-        add("block.rttc.diesel_generator", "Diesel Generator");
-        add("jei.rttc.diesel_generator", "Makes 24 kW with 1000 V out of 24 mB of diesel a second. Starts at once, only runs when somebody needs power, and a redstone signal at its front block stops it.");
-        add("message.rttc.diesel_generator.running", "Running: %s W. Diesel: %s buckets");
-        add("message.rttc.diesel_generator.idle", "Nobody needs its power. Diesel: %2$s buckets");
-        add("message.rttc.diesel_generator.stopped", "Stopped by redstone. Diesel: %2$s buckets");
-        add("message.rttc.diesel_generator.no_fuel", "Needs diesel");
+        add("block.rttc.diesel_engine", "Diesel Engine");
+        add("jei.rttc.diesel_engine", "16000 Nm at 4 rad/s, as strong as a beam engine: enough for one Alternator. Burns up to 48 mB of diesel a second, less with less to do. The shaft comes out of its front: use steel ones. Starts at once, and a redstone signal at its front block stops it.");
+        add("message.rttc.diesel_engine.running", "%s / %s Nm used. Diesel: %s buckets");
+        add("message.rttc.diesel_engine.no_fuel", "Needs diesel");
         add("item.rttc.diesel_locomotive", "Diesel Locomotive");
         add("entity.rttc.diesel_locomotive", "Diesel Locomotive");
         add("jei.rttc.diesel_locomotive", "Half as fast again as the steam locomotive, and needs only diesel: 16 buckets drive it for 38 000 blocks.");
@@ -985,7 +983,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.crucible", "Crucible");
         add("block.rttc.crucible_lining", "Crucible Lining");
         add("item.rttc.bronze_ingot", "Bronze Ingot");
-        add("message.rttc.kinetic.mismatched", "Water wheels, windmills and steam engines turn at different speeds and jam each other");
+        add("message.rttc.kinetic.mismatched", "Water wheels, windmills and engines turn at different speeds and jam each other");
         add("message.rttc.kinetic.stuck", "The wheels push against each other");
         add("message.rttc.water_wheel.against", "Its water pushes against the other wheels");
         add("message.rttc.bellows.no_hatch", "Point it at the grate of an air hatch");

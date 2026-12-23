@@ -69,7 +69,7 @@ import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
-import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlockEntity;
+import io.github.nishiki001.rttc.content.oil.DieselEngineBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
@@ -404,8 +404,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryBlockEntity>> REFINERY = ModRegistries.BLOCK_ENTITY_TYPES.register("refinery",
             () -> BlockEntityType.Builder.of(RefineryBlockEntity::new, ModBlocks.REFINERY.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselGeneratorBlockEntity>> DIESEL_GENERATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("diesel_generator",
-            () -> BlockEntityType.Builder.of(DieselGeneratorBlockEntity::new, ModBlocks.DIESEL_GENERATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselEngineBlockEntity>> DIESEL_ENGINE = ModRegistries.BLOCK_ENTITY_TYPES.register("diesel_engine",
+            () -> BlockEntityType.Builder.of(DieselEngineBlockEntity::new, ModBlocks.DIESEL_ENGINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporterBlockEntity>> TELEPORTER = ModRegistries.BLOCK_ENTITY_TYPES.register("teleporter",
             () -> BlockEntityType.Builder.of(TeleporterBlockEntity::new, ModBlocks.TELEPORTER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

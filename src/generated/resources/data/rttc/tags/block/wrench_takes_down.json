@@ -101,7 +101,7 @@
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
     "rttc:refinery",
-    "rttc:diesel_generator",
+    "rttc:diesel_engine",
     "rttc:teleporter",
     "rttc:force_field_projector",
     "rttc:automatic_workbench",

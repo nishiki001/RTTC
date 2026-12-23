@@ -67,7 +67,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("dynamite", "iron", ModItems.DYNAMITE, has(ModItems.DYNAMITE), "Fire in the Hole", "Make dynamite, and mind your fingers"),
                 task("oil", "iron", ModFluids.OIL.bucket, has(ModFluids.OIL.bucket), "Black Gold", "Find an oil well and fill a bucket"),
                 task("refinery", "oil", ModBlocks.REFINERY, MultiblockTrigger.finished(ModBlocks.REFINERY.get()), "Refined Taste", "Build a whole refinery"),
-                goal("diesel_generator", "refinery", ModBlocks.DIESEL_GENERATOR, MultiblockTrigger.finished(ModBlocks.DIESEL_GENERATOR.get()), "Suck, Squeeze, Bang, Blow", "Build a whole diesel generator"),
+                goal("diesel_engine", "refinery", ModBlocks.DIESEL_ENGINE, MultiblockTrigger.finished(ModBlocks.DIESEL_ENGINE.get()), "Suck, Squeeze, Bang, Blow", "Build a whole diesel engine"),
                 task("diesel_locomotive", "refinery", ModItems.DIESEL_LOCOMOTIVE, has(ModItems.DIESEL_LOCOMOTIVE), "End of an Era", "Build a diesel locomotive"),
                 task("shutter", "iron", ModBlocks.SHUTTER, placed(ModBlocks.SHUTTER.get()), "Open for Business", "Give your factory a roller shutter"),
                 task("asphalt", "refinery", ModItems.ASPHALT, placed(ModBlocks.ASPHALT.get()), "Life in the Fast Lane", "Pave a road"),

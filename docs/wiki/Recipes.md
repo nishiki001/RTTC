@@ -802,13 +802,13 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Copper Tank | Machine Casing | Copper Tank |
 | Steel Plate | Copper Coil | Steel Plate |
 
-**Diesel Generator**
+**Diesel Engine**
 
 | | | |
 |---|---|---|
 | Piston | Piston | Piston |
 | Circuit | Machine Casing | Circuit |
-| Steel Plate | Copper Winding | Steel Plate |
+| Steel Plate | Steel Shaft | Steel Plate |
 
 **Diesel Locomotive**
 

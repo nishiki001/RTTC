@@ -37,22 +37,24 @@ Refinery block, which stands in front. From above:
 - Through the glass you see how much of both is in it: up to 8 buckets each.
 - Tar that has no room is **burnt off** at the top, so you can ignore it. When there is no room for diesel, the refinery stops.
 
-## Diesel Generator
+## Diesel Engine
 
-![Diesel Generator](images/structures/diesel_generator.png)
+![Diesel Engine](images/structures/diesel_engine.png)
 
-**24 kW with 1000 V**, out of 24 mB of diesel a second. One refinery is enough for almost three of them. You need **15 Machine Casings, 4 Hardened Glass, 1 Power Terminal, 1 Fluid Hatch and 1 Diesel Generator block**. `M` is
-Machine Casing, `G` Hardened Glass, `T` the Power Terminal, `H` the Fluid Hatch, `D` the Diesel Generator block. `.` stays empty: the pistons move there. From above:
+**16000 Nm at 4 rad/s**, as strong as a [beam engine](Steam.md#beam-engine), but without a boiler. It turns one [Alternator](Electricity.md#alternator), which makes 48 kW of it, or anything else that takes a shaft. You need **16 Machine Casings,
+4 Hardened Glass, 1 Fluid Hatch and 1 Diesel Engine block**. `M` is Machine Casing, `G` Hardened Glass, `H` the Fluid Hatch, `D` the Diesel Engine block. `.` stays empty: the pistons move there. From above:
 
 | Bottom | Top |
 |---|---|
-| `M T M` | `M H M` |
+| `M M M` | `M H M` |
 | `M M M` | `G . G` |
 | `M M M` | `G . G` |
 | `M D M` | `M M M` |
 
-- Diesel goes into the hatch at the back, [cables](Electricity.md#1000-volts) connect to the terminal below it.
-- It starts **at once** and only burns diesel when somebody needs power. A **redstone signal** at its front block stops it, so it makes a good reserve.
+- Diesel goes into the hatch at the back. The shaft comes out of the front of the Diesel Engine block. Use **steel shafts**, others break.
+- At full power it burns **48 mB of diesel a second**, so one refinery feeds one engine and has some left. With less to do it burns less, and without work nothing.
+- It starts **at once**, with a tenth of a bucket. A **redstone signal** at its front block stops it, so it makes a good reserve.
+- It used to be a generator. If you had one, put a Machine Casing where the Power Terminal was, and an Alternator at its front.
 
 ## What else
 

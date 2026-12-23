@@ -498,9 +498,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REFINERY)
                 .pattern("SCS").pattern("KMK").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .define('M', ModItems.MACHINE_CASING).define('P', ModItems.COPPER_COIL).unlockedBy("has_oil", has(ModFluids.OIL.bucket)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DIESEL_GENERATOR)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DIESEL_ENGINE)
                 .pattern("PPP").pattern("CMC").pattern("SWS").define('P', Items.PISTON).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES)
-                .define('W', ModBlocks.WINDING).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+                .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT, 8)
                 .pattern("GGG").pattern("GTG").pattern("GGG").define('G', Items.GRAVEL).define('T', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.ASPHALT_SLAB, ModItems.ASPHALT);

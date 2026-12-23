@@ -196,11 +196,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModFluids.DIESEL.block.get(), models().getBuilder("diesel").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.LAVA_GENERATOR)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
         }
+        ModelFile engine = electricMachine("diesel_engine", "diesel_engine_front"), engineOn = electricMachine("diesel_engine_on", "diesel_engine_front_on");
+        horizontalBlock(ModBlocks.DIESEL_ENGINE.get(), state -> state.getValue(KineticPart.TURNING) ? engineOn : engine);
         BlockModelBuilder piston = part("diesel_piston", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
         box(piston, "#iron", 3, 9, 5, 13, 11, 11);
         box(piston, "#dark", 3.5F, 8, 5.5F, 12.5F, 9, 10.5F);

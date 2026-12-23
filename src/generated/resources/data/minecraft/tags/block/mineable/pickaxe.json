@@ -101,7 +101,7 @@
     "rttc:acidity_sensor",
     "rttc:cultivator_motor",
     "rttc:refinery",
-    "rttc:diesel_generator",
+    "rttc:diesel_engine",
     "rttc:asphalt",
     "rttc:asphalt_slab",
     "rttc:accumulator",

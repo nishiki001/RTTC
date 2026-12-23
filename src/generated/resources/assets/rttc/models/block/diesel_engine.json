@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/orientable",
   "textures": {
-    "front": "rttc:block/diesel_generator_front_on",
+    "front": "rttc:block/diesel_engine_front",
     "side": "rttc:block/machine_casing",
     "top": "rttc:block/machine_casing"
   }

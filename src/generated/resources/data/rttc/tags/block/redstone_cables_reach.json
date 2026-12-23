@@ -38,7 +38,7 @@
     "rttc:force_field_projector",
     "rttc:filler",
     "rttc:builder",
-    "rttc:diesel_generator",
+    "rttc:diesel_engine",
     "rttc:teleporter",
     "rttc:world_anchor",
     "rttc:block_breaker",

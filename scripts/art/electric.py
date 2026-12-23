@@ -825,8 +825,8 @@ GENERATOR = """
 .....dddddd.....
 ................
 ................"""
-save(draw(GENERATOR, CASING), "diesel_generator_front")
-save(draw(GENERATOR.replace("kIkIkkIkIk", "kRkIkkIkRk", 1).replace("dddddd", "GGGGGG"), CASING), "diesel_generator_front_on")
+save(draw(GENERATOR, CASING), "diesel_engine_front")
+save(draw(GENERATOR.replace("kIkIkkIkIk", "kRkIkkIkRk", 1).replace("dddddd", "GGGGGG"), CASING), "diesel_engine_front_on")
 
 FABRICATOR = """
 ................

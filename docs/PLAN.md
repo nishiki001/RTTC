@@ -262,13 +262,15 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - Later, new trees with a wood of their own: **walnut** (nuts) and **maple** (syrup, collected from the trunk). In the Cultivator they get the same button.
 - Later (the user's idea, to talk over first): a **greenhouse**, a glass house around the field in which everything grows faster, together with the Cultivator.
 
-**R6, power**
-- [ ] Generators in 3 tiers by their magnets: iron, cobalt or nickel, neodymium. Alternator with coils to choose; turbine with blades to choose; both change efficiency.
-- [ ] Machines turn fuel into motion first, a generator makes electricity from that: diesel generator -> **diesel engine**.
-- [ ] Inverter for solar panels: without one they give nothing.
-- [ ] Power lines at a voltage of their own with a transformer at each end; losses, but for very long ways.
-- [ ] Lightning: a tower that can be built taller, with layouts that matter.
-- [ ] Reactor in several sizes.
+**R6, power** (talked over with Gemini on 2026-12-23), one commit for each step, with tests:
+- [x] A. **Diesel Engine** instead of the diesel generator: 16000 Nm at 4 rad/s, as strong as a beam engine, so it turns one alternator. 48 mB of diesel a second at full load, less with less to do. Built ones become engines (registry alias).
+- [ ] B. **Dynamos in three tiers by their magnets**: iron as now, cobalt, neodymium. Better ones get more out of the same shaft and take more torque. No new ore in the Overworld that explored worlds would lack: the metals come out of what we have.
+- [ ] C. **Alternator coils** to choose: copper, gold, Moon crystal. Mixed ones count one by one, so they can be replaced one at a time.
+- [ ] D. **Turbine blades** to choose: more power from the same steam, but never more than beam engines could make of it. Turbines that stand keep what they make now.
+- [ ] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.
+- [ ] F. **Power lines** with 10,000 V and a line transformer at each end, strong enough for a turbine. Insulators don't connect to ordinary cables. Very long, little loss.
+- [ ] G. **Reactor sizes**: a small one with 3x3 places and a large one with 7x7; the one there is stays as it is, with its fuel.
+- [ ] H. **Lightning tower**: the taller the mast, the more strikes; coils around its foot keep more of each. Looked at when something changes, not every tick.
 
 **R7, oil**: **distillation tower** instead of the refinery: every layer more gives one more product and needs more power: tar, diesel, gas, kerosene. Kerosene becomes rocket fuel in a refinery.
 
