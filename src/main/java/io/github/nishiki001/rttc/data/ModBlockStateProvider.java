@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.moon.AreaMachineBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
@@ -150,6 +151,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.MOON_CHEESE_ORE.get());
         simpleBlock(ModBlocks.MOON_CRYSTAL_ORE.get());
         simpleBlock(ModBlocks.MOON_LAMP.get());
+        enderBlock(ModBlocks.ENDER_CRATE, "ender_crate_side");
+        enderBlock(ModBlocks.ENDER_TANK, "ender_tank");
+        discoFloor();
         areaMachine(ModBlocks.LIFE_SUPPORT);
         areaMachine(ModBlocks.MOON_FIELD);
         simpleBlock(ModBlocks.MOON_BRICKS.get());
@@ -946,6 +950,22 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
         }
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
+    }
+
+    private void discoFloor() {
+        ConfiguredModel[] tiles = IntStream.range(0, 4).mapToObj(i -> new ConfiguredModel(models().cubeAll("disco_floor_" + i, modLoc("block/disco_floor_" + i)))).toArray(ConfiguredModel[]::new);
+        ModelFile dark = models().cubeAll("disco_floor", modLoc("block/disco_floor"));
+        getVariantBuilder(ModBlocks.DISCO_FLOOR.get()).partialState().with(DiscoFloorBlock.LIT, true).setModels(tiles).partialState().with(DiscoFloorBlock.LIT, false).setModels(new ConfiguredModel(dark));
+    }
+
+    /** With a band in its colour around it. */
+    private void enderBlock(DeferredBlock<? extends Block> block, String side) {
+        String name = block.getId().getPath();
+        BlockModelBuilder model = part(name, name).renderType("cutout").texture("side", modLoc("block/" + side)).texture("band", modLoc("block/" + name + "_band"));
+        model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face.getAxis().isVertical() ? "#metal" : "#side").cullface(face)).end();
+        ModelBuilder<BlockModelBuilder>.ElementBuilder band = model.element().from(0, 0, 0).to(16, 16, 16);
+        Direction.Plane.HORIZONTAL.forEach(face -> band.face(face).uvs(0, 0, 16, 16).texture("#band").tintindex(0).cullface(face).end());
+        simpleBlock(block.get(), model);
     }
 
     private void areaMachine(DeferredBlock<AreaMachineBlock> machine) {

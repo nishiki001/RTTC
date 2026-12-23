@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -69,6 +71,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        dropSelf(ModBlocks.DISCO_FLOOR.get());
+        ender(ModBlocks.ENDER_CRATE.get());
+        ender(ModBlocks.ENDER_TANK.get());
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());
@@ -187,5 +192,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ModRegistries.BLOCKS.getEntries().stream().map(h -> (Block) h.get()).filter(b -> !(b instanceof LiquidBlock)).toList();
+    }
+
+    /** Remembers its colour. */
+    private void ender(Block block) {
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(EnderBlock.COLOUR))))));
     }
 }

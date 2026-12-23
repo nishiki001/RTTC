@@ -111,6 +111,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("charging_pad", "accumulator", ModBlocks.CHARGING_PAD, placed(ModBlocks.CHARGING_PAD.get()), "Standing Charge", "Put down a charging pad"),
                 task("magnet", "accumulator", ModItems.MAGNET, has(ModItems.MAGNET), "Attractive Personality", "Make a magnet"),
                 task("ender_pouch", "accumulator", ModItems.ENDER_POUCH, has(ModItems.ENDER_POUCH), "Bigger on the Inside", "Make an ender pouch"),
+                task("ender_crate", "ender_pouch", ModItems.ENDER_CRATE, has(ModItems.ENDER_CRATE), "Spooky Storage at a Distance", "Make an ender crate"),
                 task("ore_scanner", "accumulator", ModItems.ORE_SCANNER, has(ModItems.ORE_SCANNER), "X Marks Nothing", "Make an ore scanner. It tells you how much, not where"),
                 goal("mining_laser", "transformer", ModItems.MINING_LASER, has(ModItems.MINING_LASER), "Pew Pew", "Make a mining laser"),
                 goal("quarry", "transformer", ModBlocks.QUARRY, placed(ModBlocks.QUARRY.get()), "Diggy Diggy Hole", "Put down a quarry"),

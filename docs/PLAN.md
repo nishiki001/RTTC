@@ -191,6 +191,13 @@ M21, the Moon itself (talked over with Gemini, which said yes to the smallest wh
 106. [x] **Moon field and moon lamp**: what else crystals are good for. The road car is fast on moon dust, too.
 107. [x] **Moon ruins**: a lander, an outpost and a monolith, each with a chest.
 
+M22, odds and ends (talked over with Gemini):
+108. [x] **Ender crate and tank**: 16 colours, each with one content everywhere.
+109. [x] **Grappling hook**.
+110. [x] **Disco floor**.
+111. [x] **Moon greenhouse**: crops need air up there.
+    Not: speed upgrades, trash can (the recycler), ticket gate.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -222,5 +229,6 @@ M21, the Moon itself (talked over with Gemini, which said yes to the smallest wh
 - [x] M19 (92-96 above) A reason to build it all: the rocket
 - [x] M20 (97-101 above) Something for the road
 - [x] M21 (102-107 above) The Moon itself
+- [x] M22 (108-111 above) Odds and ends
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

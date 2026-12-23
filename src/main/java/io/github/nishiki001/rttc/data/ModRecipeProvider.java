@@ -839,6 +839,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('S', ModTags.STEEL_PLATES).define('W', ModBlocks.WINDING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_LAMP, 4).pattern(" G ").pattern("GXG").pattern(" G ").define('G', Tags.Items.GLASS_BLOCKS).define('X', ModItems.MOON_CRYSTAL)
                 .unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENDER_CRATE).pattern("SPS").pattern("PCP").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.ENDER_PEARLS).define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_ender_pearl", has(Tags.Items.ENDER_PEARLS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENDER_TANK).pattern("SPS").pattern("PTP").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.ENDER_PEARLS).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS))
+                .unlockedBy("has_ender_pearl", has(Tags.Items.ENDER_PEARLS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.GRAPPLING_HOOK).pattern(" PP").pattern("SXP").pattern("S  ").define('P', ModTags.IRON_PLATES).define('S', Tags.Items.STRINGS).define('X', Items.PISTON)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DISCO_FLOOR, 8).pattern("GRG").pattern("YLB").pattern("GPG").define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DYES_RED).define('Y', Tags.Items.DYES_YELLOW)
+                .define('B', Tags.Items.DYES_BLUE).define('P', Tags.Items.DYES_PINK).define('L', Items.REDSTONE_LAMP).unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

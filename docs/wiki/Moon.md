@@ -65,6 +65,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
+- **Crops only grow where there is air**, so put a life support into your greenhouse.
 - No monsters.
 
 | Block | Where | Gives |

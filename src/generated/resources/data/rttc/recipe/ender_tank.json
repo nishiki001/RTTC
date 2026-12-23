@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ender_pearls"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:glass_tank"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "PTP",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:ender_tank"
+  }
+}

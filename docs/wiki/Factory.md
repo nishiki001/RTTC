@@ -187,3 +187,13 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 - **8 Rusty Corrugated Iron**: a Water Bucket with 8 Corrugated Iron around it. You get the bucket back.
 - **8 Hazard Blocks**: an Iron Plate, Yellow Dye and Black Dye.
 - Corrugated iron, rusty or not, and checker plates also come as **stairs and slabs**.
+
+## Disco Floor
+
+| | | |
+|---|---|---|
+| Glass | Red Dye | Glass |
+| Yellow Dye | Redstone Lamp | Blue Dye |
+| Glass | Pink Dye | Glass |
+
+Makes 8. It shines and changes its colours all the time, each tile in its own order. A redstone signal switches it off. Goes well with a [phonograph](#phonograph).

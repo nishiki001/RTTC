@@ -27,3 +27,25 @@ To break a full crate, hit it from **another side**. It keeps everything inside,
 ## With machines
 
 Hoppers, [pipes](Pipes.md) and machines put in and take out at every side. A comparator and a [gauge](Gauge.md) show how full it is. Crates don't fit into crates or shulker boxes.
+
+## Ender Crate
+
+| | | |
+|---|---|---|
+| Steel Plate | Ender Pearl | Steel Plate |
+| Ender Pearl | Chest | Ender Pearl |
+| Steel Plate | Ender Pearl | Steel Plate |
+
+**All Ender Crates of the same colour have the same 27 slots**, wherever they are, also in other dimensions and [on the Moon](Moon.md). Right-click one with a dye to change its colour, so there are 16 of these stores. Everybody in the world shares them.
+
+[Pipes](Pipes.md) and hoppers work: put the loot of a far quarry into a red one, and take it out of another red one at home. Taken down, a crate keeps its colour, and nothing is lost: the things aren't in the block.
+
+## Ender Tank
+
+| | | |
+|---|---|---|
+| Steel Plate | Ender Pearl | Steel Plate |
+| Ender Pearl | Glass Tank | Ender Pearl |
+| Steel Plate | Ender Pearl | Steel Plate |
+
+The same for liquids: **16 buckets for each colour**. An empty hand tells what is in it. Its colours have nothing to do with those of the crates.

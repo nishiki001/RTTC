@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
+import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import net.minecraft.world.level.ClipContext;
@@ -194,6 +196,10 @@ public final class ModItems {
     public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> MOON_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_LAMP);
     public static final DeferredItem<BlockItem> MOON_FIELD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_FIELD);
+    public static final DeferredItem<BlockItem> ENDER_TANK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_TANK, EnderBlock.item());
+    public static final DeferredItem<BlockItem> ENDER_CRATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_CRATE, EnderBlock.item());
+    public static final DeferredItem<BlockItem> DISCO_FLOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DISCO_FLOOR);
+    public static final DeferredItem<GrapplingHookItem> GRAPPLING_HOOK = ModRegistries.ITEMS.registerItem("grappling_hook", GrapplingHookItem::new, new Item.Properties().durability(256));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

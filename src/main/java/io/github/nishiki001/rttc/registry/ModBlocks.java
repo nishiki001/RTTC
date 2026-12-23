@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
+import io.github.nishiki001.rttc.content.ender.EnderCrateBlock;
+import io.github.nishiki001.rttc.content.ender.EnderTankBlock;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.moon.AreaMachineBlock;
@@ -265,6 +268,9 @@ public final class ModBlocks {
     public static final DeferredBlock<AreaMachineBlock> MOON_FIELD = ModRegistries.BLOCKS.register("moon_field", () -> new AreaMachineBlock(MoonFieldBlockEntity::new, () -> ParticleTypes.END_ROD, electricMachine()));
     public static final DeferredBlock<Block> MOON_LAMP = ModRegistries.BLOCKS.registerSimpleBlock("moon_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> 15));
     public static final DeferredBlock<ReturnCapsuleBlock> RETURN_CAPSULE = ModRegistries.BLOCKS.register("return_capsule", () -> new ReturnCapsuleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(-1, 3_600_000).noLootTable().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 10).sound(SoundType.METAL)));
+    public static final DeferredBlock<EnderTankBlock> ENDER_TANK = ModRegistries.BLOCKS.register("ender_tank", () -> new EnderTankBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3, 1200).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(state -> 7)));
+    public static final DeferredBlock<EnderCrateBlock> ENDER_CRATE = ModRegistries.BLOCKS.register("ender_crate", () -> new EnderCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3, 1200).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(state -> 7)));
+    public static final DeferredBlock<DiscoFloorBlock> DISCO_FLOOR = ModRegistries.BLOCKS.register("disco_floor", () -> new DiscoFloorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(DiscoFloorBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",

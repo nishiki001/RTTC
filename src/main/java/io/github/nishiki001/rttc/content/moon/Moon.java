@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Comparator;
@@ -69,6 +70,13 @@ public final class Moon {
             event.setCanBreathe(true);
         } else if (moon && !player.getAbilities().invulnerable) { // water breathing doesn't help where there is no water
             event.setCanBreathe(false);
+        }
+    }
+
+    /** Plants need air, too. */
+    public static void onCropGrow(CropGrowEvent.Pre event) {
+        if (event.getLevel() instanceof ServerLevel level && isMoon(level) && !AirSupplies.of(level).reach(Vec3.atCenterOf(event.getPos()), level.getGameTime())) {
+            event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
         }
     }
 

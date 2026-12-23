@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -18,7 +19,7 @@ import org.joml.Quaternionf;
 /** The ropes of a post. Each is drawn by only one of its two posts. */
 final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     /** Of a piece of rope, in blocks. */
-    private static final int PIECE = 2;
+    static final int PIECE = 2;
     /** In blocks. */
     private static final int DISTANCE = 128;
     static final ModelResourceLocation WIRE = ModelResourceLocation.standalone(RTTC.id("block/power_wire"));
@@ -40,15 +41,21 @@ final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
             RopeLine line = RopeLine.between(here, other);
             int pieces = Mth.ceil(line.length() / PIECE);
             for (int i = 0; i < pieces; i++) {
-                Vec3 from = line.at((double) i / pieces), way = line.at((i + 1.0) / pieces).subtract(from), middle = from.add(way.scale(0.5));
-                pose.pushPose();
-                pose.translate(middle.x - here.getX(), middle.y - here.getY(), middle.z - here.getZ());
-                pose.mulPose(new Quaternionf().rotationTo(0, 1, 0, (float) way.x, (float) way.y, (float) way.z));
-                pose.scale(1, (float) way.length(), 1);
-                MovingPartRenderer.draw(this.model, pose, buffers, LevelRenderer.getLightColor(post.getLevel(), BlockPos.containing(middle)), OverlayTexture.NO_OVERLAY);
-                pose.popPose();
+                Vec3 from = line.at((double) i / pieces), start = Vec3.atLowerCornerOf(here);
+                piece(this.model, post.getLevel(), start, from.subtract(start), line.at((i + 1.0) / pieces).subtract(from), pose, buffers);
             }
         }
+    }
+
+    /** A straight piece that begins at an offset from the origin, which is where the pose is. */
+    static void piece(ModelResourceLocation model, Level level, Vec3 origin, Vec3 from, Vec3 way, PoseStack pose, MultiBufferSource buffers) {
+        Vec3 middle = from.add(way.scale(0.5));
+        pose.pushPose();
+        pose.translate(middle.x, middle.y, middle.z);
+        pose.mulPose(new Quaternionf().rotationTo(0, 1, 0, (float) way.x, (float) way.y, (float) way.z));
+        pose.scale(1, (float) way.length(), 1);
+        MovingPartRenderer.draw(model, pose, buffers, LevelRenderer.getLightColor(level, BlockPos.containing(origin.add(middle))), OverlayTexture.NO_OVERLAY);
+        pose.popPose();
     }
 
     /** The rope can be in view while the post isn't. */

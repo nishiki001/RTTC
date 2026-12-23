@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "X": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    " PP",
+    "SXP",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:grappling_hook"
+  }
+}

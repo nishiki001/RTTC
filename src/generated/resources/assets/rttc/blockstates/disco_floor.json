@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/disco_floor"
+    },
+    "lit=true": [
+      {
+        "model": "rttc:block/disco_floor_0"
+      },
+      {
+        "model": "rttc:block/disco_floor_1"
+      },
+      {
+        "model": "rttc:block/disco_floor_2"
+      },
+      {
+        "model": "rttc:block/disco_floor_3"
+      }
+    ]
+  }
+}

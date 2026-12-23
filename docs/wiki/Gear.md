@@ -18,6 +18,16 @@ Right-click it to open: room for **18 stacks**, which stay in it wherever it goe
 
 It doesn't turn the fronts of big machines that are built out of blocks, doors, chests, or what hangs on a wall. Take them down and place them again.
 
+## Grappling Hook
+
+| | | |
+|---|---|---|
+| | Iron Plate | Iron Plate |
+| String | Piston | Iron Plate |
+| String | | |
+
+**Right-click a block up to 24 blocks away, and it pulls you there**, with a little hop at the end. **Aim at the topmost block of a wall** and you land on top of it. Sneak to let go. While it pulls, you don't fall. Good for 256 throws.
+
 ## Diving Helmet
 
 Holds air for **5 minutes** under water. It fills up in 10 seconds once your head is above water. The bar on it shows how much is left. As armour it is as good as an iron helmet.

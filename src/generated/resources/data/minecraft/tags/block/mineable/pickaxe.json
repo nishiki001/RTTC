@@ -23,6 +23,8 @@
     "rttc:block_placer",
     "rttc:whistle",
     "rttc:calliope",
+    "rttc:ender_crate",
+    "rttc:ender_tank",
     "rttc:moon_field",
     "rttc:moon_crystal_ore",
     "rttc:moon_cheese_ore",

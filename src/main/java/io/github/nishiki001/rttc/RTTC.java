@@ -67,6 +67,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Moon::onBreathe); // before the helmet
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
         NeoForge.EVENT_BUS.addListener(Moon::onJoin);
+        NeoForge.EVENT_BUS.addListener(Moon::onCropGrow);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onPlayerTick);
