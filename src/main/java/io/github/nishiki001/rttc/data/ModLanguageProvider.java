@@ -367,6 +367,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.weather_rocket", "Weather Rocket");
         add("jei.rttc.sunshine_rocket", "Right-click the ground under the open sky: it ends rain and storms, and the next day stays dry.");
         add("jei.rttc.storm_rocket", "Right-click the ground under the open sky: it brings a thunderstorm for ten minutes. Mind your wooden shafts!");
+        add("block.rttc.recycler", "Recycler");
+        add("jei.rttc.recycler", "Turns 8 of anything into 1 scrap. Of what doesn't stack, one is enough.");
+        add("item.rttc.scrap", "Scrap");
+        add("item.rttc.scrap_box", "Scrap Box");
+        add("jei.rttc.scrap_box", "Right-click to open it. Mostly junk, sometimes not! A dispenser can open it, too.");
+        add("block.rttc.charging_pad", "Charging Pad");
+        add("jei.rttc.charging_pad", "Stand on it, and it charges everything with a battery that you carry or wear.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

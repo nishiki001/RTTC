@@ -475,6 +475,22 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Electric Furnace | Furnace in the middle |
 | Plate Press | Steel Plate, Piston, Steel Plate |
 
+**Recycler**
+
+| | | |
+|---|---|---|
+| Dirt | Piston | Dirt |
+| Copper Coil | Machine Casing | Copper Coil |
+| Dirt | Circuit | Dirt |
+
+**Charging Pad**
+
+| | | |
+|---|---|---|
+| Copper Coil | Copper Coil | Copper Coil |
+| Steel Plate | Battery | Steel Plate |
+| | Circuit | |
+
 **Battery**
 
 | | | |

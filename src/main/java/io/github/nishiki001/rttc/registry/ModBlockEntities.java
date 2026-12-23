@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ChargingPadBlockEntity;
 import io.github.nishiki001.rttc.content.electric.DynamoBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlockEntity;
@@ -45,6 +46,7 @@ import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
+import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
@@ -241,6 +243,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatterFabricatorBlockEntity>> MATTER_FABRICATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("matter_fabricator",
             () -> BlockEntityType.Builder.of(MatterFabricatorBlockEntity::new, ModBlocks.MATTER_FABRICATOR.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RecyclerBlockEntity>> RECYCLER = ModRegistries.BLOCK_ENTITY_TYPES.register("recycler",
+            () -> BlockEntityType.Builder.of(RecyclerBlockEntity::new, ModBlocks.RECYCLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingPadBlockEntity>> CHARGING_PAD = ModRegistries.BLOCK_ENTITY_TYPES.register("charging_pad",
+            () -> BlockEntityType.Builder.of(ChargingPadBlockEntity::new, ModBlocks.CHARGING_PAD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlatePressBlockEntity>> PLATE_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("plate_press",
             () -> BlockEntityType.Builder.of(PlatePressBlockEntity::new, ModBlocks.PLATE_PRESS.get()).build(null));
 
@@ -316,8 +322,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, CHARGING_PAD.get(), (pad, side) -> pad.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAMP.get(), (lamp, side) -> lamp.port);
-        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, MATTER_FABRICATOR)) {
+        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, RECYCLER, MATTER_FABRICATOR)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }

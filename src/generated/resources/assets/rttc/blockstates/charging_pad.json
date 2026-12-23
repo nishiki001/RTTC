@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/charging_pad"
+    },
+    "lit=true": {
+      "model": "rttc:block/charging_pad_on"
+    }
+  }
+}

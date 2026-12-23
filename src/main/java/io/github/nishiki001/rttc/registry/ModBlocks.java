@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
+import io.github.nishiki001.rttc.content.electric.ChargingPadBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlock;
@@ -62,6 +63,7 @@ import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
+import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
@@ -292,6 +294,11 @@ public final class ModBlocks {
                     electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<ElectricMachineBlock> PLATE_PRESS = ModRegistries.BLOCKS.register("plate_press",
             () -> new ElectricMachineBlock(PlatePressBlockEntity::new, () -> SoundEvents.PISTON_EXTEND, electricMachine()));
+
+    public static final DeferredBlock<ElectricMachineBlock> RECYCLER = ModRegistries.BLOCKS.register("recycler",
+            () -> new ElectricMachineBlock(RecyclerBlockEntity::new, () -> SoundEvents.GRINDSTONE_USE, electricMachine()));
+    public static final DeferredBlock<ChargingPadBlock> CHARGING_PAD = ModRegistries.BLOCKS.register("charging_pad",
+            () -> new ChargingPadBlock(electricMachine().noOcclusion().lightLevel(s -> s.getValue(ChargingPadBlock.LIT) ? 7 : 0)));
 
     public static final DeferredBlock<ElectricMachineBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
             () -> new ElectricMachineBlock(MatterFabricatorBlockEntity::new, () -> SoundEvents.BEACON_AMBIENT, electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 10 : 0)));

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "KMK",
+    "DCD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:recycler"
+  }
+}

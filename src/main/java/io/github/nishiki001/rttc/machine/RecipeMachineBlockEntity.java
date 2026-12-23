@@ -34,6 +34,9 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
     /** What comes out, and how many items it takes. */
     protected record Made(ItemStack result, int needed) {
         static final Made NOTHING = new Made(ItemStack.EMPTY, 1);
+
+        /** Public, so that machines in other packages can make one. */
+        public Made {}
     }
 
     private final double work;

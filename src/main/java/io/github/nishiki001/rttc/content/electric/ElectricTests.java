@@ -17,6 +17,14 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
+import io.github.nishiki001.rttc.content.gear.BatteryItem;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.core.component.DataComponents;
+import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import io.github.nishiki001.rttc.electric.ElectricMenu;
@@ -689,5 +697,55 @@ public final class ElectricTests {
         h.onEachTick(() -> fabricator.port.give(fabricator.port.wanted(), 0));
         h.runAfterDelay(MatterFabricatorBlockEntity.TICKS - 100, () -> h.assertTrue(fabricator.getItem(OUTPUT).isEmpty(), "not that fast"));
         h.succeedWhen(() -> h.assertTrue(fabricator.getItem(OUTPUT).getCount() == 2 && fabricator.getItem(INPUT).getCount() == 1, "should have copied twice"));
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void recyclerEatsAnything(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.RECYCLER.get());
+        RecyclerBlockEntity recycler = h.getBlockEntity(at);
+        ItemStack full = new ItemStack(ModItems.BACKPACK.get());
+        h.assertTrue(recycler.accepts(full), "an empty backpack is junk");
+        full.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND))));
+        h.assertFalse(recycler.accepts(full) || recycler.accepts(new ItemStack(ModItems.SCRAP.get())), "a full one isn't, nor is scrap");
+        recycler.setItem(INPUT, new ItemStack(Items.COBBLESTONE, RecyclerBlockEntity.ITEMS + 3));
+        h.onEachTick(() -> recycler.port.give(RecyclerBlockEntity.WATTS / 20.0, 0));
+        h.runAfterDelay(2 * RecyclerBlockEntity.TICKS + 10, () -> {
+            h.assertTrue(recycler.getItem(OUTPUT).is(ModItems.SCRAP) && recycler.getItem(OUTPUT).getCount() == 1 && recycler.getItem(INPUT).getCount() == 3, "8 make one, 3 make nothing");
+            h.succeed();
+        });
+    }
+
+    /** With a dispenser, so that this is tested, too. */
+    @GameTest(template = EMPTY, timeoutTicks = 40)
+    public static void scrapBoxHoldsSomething(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.UP));
+        h.<DispenserBlockEntity>getBlockEntity(at).setItem(0, new ItemStack(ModItems.SCRAP_BOX.get()));
+        h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
+        h.succeedWhen(() -> {
+            var items = h.getEntities(EntityType.ITEM, at, 4);
+            h.assertTrue(items.size() == 1 && !items.getFirst().getItem().is(ModItems.SCRAP_BOX), "something should have come out");
+            h.assertTrue(h.<DispenserBlockEntity>getBlockEntity(at).isEmpty(), "and the box is gone");
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void chargingPadFillsWhatIsCarried(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.CHARGING_PAD.get());
+        ChargingPadBlockEntity pad = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().setItem(20, new ItemStack(ModItems.BATTERY.get()));
+        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.JETPACK.get()));
+        h.assertFalse(pad.charge(List.of(player)), "it is empty");
+        pad.port.give(ChargingPadBlockEntity.CAPACITY, 0);
+        for (int i = 0; i < 100; i++) {
+            pad.charge(List.of(player));
+        }
+        int battery = EnergyItem.energy(player.getInventory().getItem(20)), jetpack = EnergyItem.energy(player.getItemBySlot(EquipmentSlot.CHEST));
+        h.assertTrue(battery == BatteryItem.CAPACITY && battery + jetpack == ChargingPadBlockEntity.CAPACITY, "should all have gone over, was " + battery + " and " + jetpack);
+        h.assertFalse(pad.charge(List.of(player)), "empty again");
+        h.succeed();
     }
 }

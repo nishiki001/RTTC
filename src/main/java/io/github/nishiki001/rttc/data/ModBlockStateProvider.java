@@ -184,6 +184,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         factory();
         gauge();
         displayBoard();
+        chargingPad();
         alarm();
         radio();
         hotAirBalloon();
@@ -214,7 +215,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/" + name)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
         directional(ModBlocks.TRANSFORMER.get(), state -> transformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
         simpleBlock(ModBlocks.MACHINE_CASING.get());
-        for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.MATTER_FABRICATOR)) {
+        for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(ElectricMachineBlock.LIT) ? on : off);
@@ -1003,6 +1004,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
             mark.element().from(2, 2, 13.98F).to(14, 14, 13.98F).face(Direction.NORTH).texture("#mark").end().end();
             everyWay(gauge, mark, GaugeBlock.MARK, i);
         }
+    }
+
+    private void chargingPad() {
+        ModelFile off = chargingPad("charging_pad"), on = chargingPad("charging_pad_on");
+        getVariantBuilder(ModBlocks.CHARGING_PAD.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(BlockStateProperties.LIT) ? on : off).build());
+    }
+
+    private ModelFile chargingPad(String name) {
+        BlockModelBuilder model = part(name, "machine_casing").texture("top", modLoc("block/" + name));
+        model.element().from(0, 0, 0).to(16, 3, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#top" : "#metal")).end();
+        return model;
     }
 
     private void displayBoard() {

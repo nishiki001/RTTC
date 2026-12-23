@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -30,6 +31,7 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                 .withPool(LootPool.lootPool()
                         .add(EmptyLootItem.emptyItem().setWeight(4)).add(some(ModItems.DYNAMITE, 3, 1, 3)).add(some(ModItems.BRONZE_INGOT, 3, 1, 4)).add(some(ModItems.GAUGE, 2, 1, 1))
                         .add(some(ModBlocks.SHAFTS.get(KineticMaterial.IRON), 2, 1, 3)).add(some(Items.DIAMOND, 1, 1, 1))));
+        output.accept(ScrapBoxItem.LOOT, scrapBox());
         output.accept(Ruins.BUNKER_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
                         .add(some(ModItems.STEEL_INGOT, 8, 2, 6)).add(some(ModItems.STEEL_PLATE, 6, 1, 4)).add(some(ModItems.COPPER_COIL, 6, 1, 3)).add(some(ModItems.INSULATED_COPPER_CABLE, 6, 4, 12))
@@ -37,6 +39,17 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                 .withPool(LootPool.lootPool()
                         .add(some(ModItems.BATTERY, 4, 1, 1)).add(some(ModItems.STORM_ROCKET, 3, 1, 2)).add(some(ModItems.SUNSHINE_ROCKET, 3, 1, 2)).add(some(ModItems.CHARGES.getFirst(), 2, 1, 2))
                         .add(some(Items.DIAMOND, 3, 1, 3)).add(some(ModItems.MAGNET, 1, 1, 1))));
+    }
+
+    /** Mostly junk. All together it is worth less than what a macerator makes with the same electricity. */
+    private static LootTable.Builder scrapBox() {
+        return LootTable.lootTable().withPool(LootPool.lootPool()
+                .add(some(Items.STICK, 40, 1, 4)).add(some(Items.DIRT, 40, 1, 4)).add(some(Items.ROTTEN_FLESH, 30, 1, 2)).add(some(Items.WOODEN_HOE, 30, 1, 1)).add(some(Items.GRAVEL, 30, 1, 3))
+                .add(some(Items.BONE, 25, 1, 3)).add(some(Items.FLINT, 25, 1, 3)).add(some(Items.PAPER, 25, 1, 4)).add(some(Items.LEATHER, 20, 1, 2)).add(some(Items.BREAD, 20, 1, 1)).add(some(Items.PUMPKIN, 15, 1, 1))
+                .add(some(Items.COAL, 20, 1, 2)).add(some(Items.REDSTONE, 20, 1, 3)).add(some(Items.GLOWSTONE_DUST, 12, 1, 2)).add(some(Items.GUNPOWDER, 12, 1, 2)).add(some(Items.SLIME_BALL, 12, 1, 2))
+                .add(some(Items.RAW_COPPER, 15, 1, 3)).add(some(ModItems.RAW_TIN, 12, 1, 2)).add(some(Items.RAW_IRON, 12, 1, 2)).add(some(Items.RAW_GOLD, 6, 1, 2)).add(some(Items.CAKE, 6, 1, 1))
+                .add(some(Items.ENDER_PEARL, 4, 1, 1)).add(some(Items.NAME_TAG, 3, 1, 1)).add(some(Items.SADDLE, 3, 1, 1)).add(some(ModItems.DYNAMITE, 3, 1, 1)).add(some(Items.DIAMOND, 2, 1, 1))
+                .add(some(Items.MUSIC_DISC_CAT, 1, 1, 1)).add(some(Items.MUSIC_DISC_13, 1, 1, 1)));
     }
 
     private static LootPoolEntryContainer.Builder<?> some(ItemLike item, int weight, int min, int max) {

@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:charging_pad",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.charging_pad.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:charging_pad"
+    },
+    "title": {
+      "translate": "advancements.rttc.charging_pad.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

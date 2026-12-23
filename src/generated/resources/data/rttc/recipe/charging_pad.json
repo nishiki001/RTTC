@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "SBS",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:charging_pad"
+  }
+}

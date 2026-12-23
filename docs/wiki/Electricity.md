@@ -41,6 +41,7 @@ them from every side.
 | **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**. Also does everything a [millstone](Water-Power.md) does |
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
+| **Recycler** | 200 W | 3 s | **8 of anything → 1 scrap**, see [below](#recycler-and-scrap-boxes) |
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |
 | **Electric Motor** | up to 5 kW | | Turns a shaft at its front with **1000 Nm at 4 rad/s**, half as much as a steam engine. With less to do it uses less |
 
@@ -61,6 +62,18 @@ them from every side.
 - It takes blocks from **chests next to it**, always the first ones it finds, but only whole ones, no stairs or machines. What it digs comes out at its front. With a chest there it uses its own dirt for the holes.
 - Every block takes 0.5 kJ. With its full 4 kW it does **8 blocks a second**. 100 V.
 - It stops with a redstone signal, waits while its chunks aren't loaded or somebody stands in the way, and leaves chests and machines alone. Right-click it to see what it is doing.
+
+### Recycler and Scrap Boxes
+
+**Finally a use for all that cobblestone.** The Recycler grinds everything, even other machines, but always 8 of the same item for 1 **Scrap**. Of tools and other things that don't stack, one is enough.
+It refuses crates and backpacks that aren't empty.
+
+9 Scrap make a **Scrap Box**. **Right-click** to open it: mostly sticks, dirt and rotten flesh, but also ores, gunpowder or a cake, and with much luck a diamond. A dispenser opens boxes, too.
+
+### Charging Pad
+
+**Stand on it, and everything with a battery fills up**, whether you carry or wear it: drill, chainsaw, laser, magnet, jetpack, batteries. It keeps up to 200 kJ, which it takes from the cables with 2 kW and gives away
+ten times as fast. 100 V. Put it in front of your door.
 
 ### Solar Panel
 

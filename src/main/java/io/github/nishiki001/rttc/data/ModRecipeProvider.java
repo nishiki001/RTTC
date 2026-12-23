@@ -574,6 +574,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SPS").pattern("KMK").pattern(" C ")
                 .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.RECYCLER)
+                .pattern("DPD").pattern("KMK").pattern("DCD")
+                .define('D', Items.DIRT).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SCRAP_BOX).pattern("SSS").pattern("SSS").pattern("SSS").define('S', ModItems.SCRAP)
+                .unlockedBy("has_scrap", has(ModItems.SCRAP)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CHARGING_PAD)
+                .pattern("KKK").pattern("SBS").pattern(" C ")
+                .define('K', ModItems.COPPER_COIL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MATTER_FABRICATOR)
                 .pattern("RDR").pattern("WMW").pattern("RCR")
                 .define('R', ModBlocks.REACTOR_CASING).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)

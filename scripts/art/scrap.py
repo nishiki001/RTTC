@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Scrap (bent bits of metal and wood) and the scrap box (cardboard with a question mark). Usage: scripts/art/scrap.py"""
+from pathlib import Path
+
+from PIL import Image
+
+OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/item"
+COLOURS = {"k": (40, 34, 32), "i": (150, 150, 154), "I": (206, 206, 210), "d": (98, 98, 104), "r": (150, 82, 40), "R": (190, 116, 62), "w": (120, 90, 52), "W": (158, 122, 74),
+           "c": (170, 128, 78), "C": (204, 164, 108), "b": (128, 92, 54), "t": (228, 214, 170), "T": (196, 180, 132), "q": (60, 42, 26)}
+PICTURES = {"scrap": """
+................
+................
+.........kk.....
+...kkk..kIIk....
+..kIIikkIidk....
+..kiidkIidk.....
+...kdkkidkkkk...
+....kkRrkkWWwk..
+...kRRrrkWWwk...
+..kRrrkkWWwkkk..
+..krrkIkkwkkIik.
+...kkIIikkkIidk.
+....kIidkkkidk..
+.....kdk...kk...
+......k.........
+................""", "scrap_box": """
+................
+................
+....kkkkkkkkkk..
+...kCCCttCCCck..
+..kCCCttCCCckk..
+.kkkkkttkkkkbk..
+.kCCCCttCCCkbk..
+.kCCCqqqqCCkbk..
+.kCCqqCCqqCkbk..
+.kCCCCCCqqCkbk..
+.kCCCCqqqCCkbk..
+.kCCCCqqCCCkbk..
+.kCCCCCCCCCkk...
+.kccccqqcccck...
+.kkkkkkkkkkk....
+................"""}
+for name, rows in PICTURES.items():
+    im = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows.split()):
+        for x, c in enumerate(row):
+            if c != ".":
+                im.putpixel((x, y), (*COLOURS[c], 255))
+    im.save(OUT / f"{name}.png", optimize=True)

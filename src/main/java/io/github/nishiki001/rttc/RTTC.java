@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.lift.LiftCage;
 import io.github.nishiki001.rttc.content.mischief.Explosives;
 import io.github.nishiki001.rttc.content.rail.Locomotive;
 import io.github.nishiki001.rttc.content.rail.Trains;
+import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
@@ -41,6 +42,7 @@ public final class RTTC {
         ModRegistries.register(modBus);
         modBus.addListener(RTTCDataGen::gather);
         modBus.addListener(Explosives::onSetup);
+        modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener(ClassicWorldPayload::register);

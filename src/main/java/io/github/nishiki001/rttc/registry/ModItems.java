@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.mischief.DynamiteItem;
 import io.github.nishiki001.rttc.content.nuclear.FuelRodItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
+import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
@@ -142,12 +143,15 @@ public final class ModItems {
     public static final DeferredItem<JetpackItem> JETPACK = ModRegistries.ITEMS.registerItem("jetpack", p -> new JetpackItem(ModArmorMaterials.JETPACK, p.stacksTo(1)));
     public static final DeferredItem<BlockItem> COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.INSULATED_COPPER_CABLE);
+    public static final DeferredItem<Item> SCRAP = ModRegistries.ITEMS.registerSimpleItem("scrap");
+    public static final DeferredItem<ScrapBoxItem> SCRAP_BOX = ModRegistries.ITEMS.registerItem("scrap_box", ScrapBoxItem::new);
     public static final DeferredItem<Item> COPPER_COIL = ModRegistries.ITEMS.registerSimpleItem("copper_coil");
     public static final DeferredItem<Item> CIRCUIT = ModRegistries.ITEMS.registerSimpleItem("circuit");
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */
-    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.MATTER_FABRICATOR,
+    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
+                    ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
