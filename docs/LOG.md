@@ -27,3 +27,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a gantry over the rails. When a train stands under it, it fills or empties all carts at once, with liquids and items, and an arm comes down. With train schedules this ships oil home from any distance; the wiki has a guide for it (Trains, "Oil from Far Away").
 - **How to get it:** steel plates, hoppers, two Mechanical Actuators; 15 bronze casings and 8 steel beams.
 - **Not tried by hand:** a whole oil line over thousands of blocks.
+
+### Woodworking Bench and Parquet
+- **What:** a bench that mixes two kinds of planks in one of 12 patterns (herringbone, pinwheel, framed, diamond, ...). All vanilla woods, walnut, maple and Treated Planks: over 2000 different blocks.
+- **How to get it:** right after the first iron: an iron ingot, a crafting table and 5 planks. One plank of each kind makes two blocks.
+- **Not tried by hand:** nothing special; it is a plain building block.

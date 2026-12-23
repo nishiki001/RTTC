@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/inlaid_parquet_second",
+  "textures": {
+    "wood": "rttc:block/treated_planks"
+  }
+}

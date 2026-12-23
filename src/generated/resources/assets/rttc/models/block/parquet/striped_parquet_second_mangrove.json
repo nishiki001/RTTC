@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/striped_parquet_second",
+  "textures": {
+    "wood": "minecraft:block/mangrove_planks"
+  }
+}

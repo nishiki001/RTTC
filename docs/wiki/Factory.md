@@ -230,6 +230,24 @@ Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has
 - Corrugated iron, rusty or not, and checker plates also come as **stairs and slabs**.
 - Adobe Bricks, Kiln Bricks, Fire Bricks, Moon Stone, Moon Bricks, Reinforced Stone and Bronze Casings come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
 
+## Parquet
+
+![The twelve patterns](images/parquet.png)
+
+Two kinds of planks in one block. Put them into a **Woodworking Bench** and choose one of twelve patterns: checkered, tiled, striped, woven, herringbone, zigzag, framed, lattice, diamond, cross, inlaid or pinwheel. **One plank of each kind makes two blocks.** Swap the two and light becomes dark. The same kind twice works, too, and then you only see the grain.
+
+**Woodworking Bench**
+
+| | | |
+|---|---|---|
+| | Iron Ingot | |
+| Oak Planks | Crafting Table | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+
+Any planks do for the bench. For parquet, all of vanilla's work, and [walnut, maple](Farming.md) and Treated Planks.
+
+![Birch and dark oak on the walls, herringbone on the floor](images/parquet_room.png)
+
 ## Disco Floor
 
 ![A disco floor, smoke, neon and a phonograph](images/party.png)

@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/lattice_parquet_second",
+  "textures": {
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

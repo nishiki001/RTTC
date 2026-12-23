@@ -54,6 +54,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterMenuScreensEvent.class, e -> {
             e.register(ModMenus.BLOOMERY.get(), BloomeryScreen::new);
             e.register(ModMenus.CRUCIBLE.get(), CrucibleScreen::new);
+            e.register(ModMenus.WOODWORKING_BENCH.get(), WoodworkingScreen::new);
             e.register(ModMenus.STEAM_BLOOMERY.get(), BloomeryScreen::steam);
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
@@ -245,6 +246,7 @@ public final class RTTCClient {
         FlashPayload.clientHandler = FlashRenderer::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
         modBus.addListener(ClassicLook::wrapModels);
+        modBus.addListener(ParquetItemModel::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onJoin);
         NeoForge.EVENT_BUS.addListener(CouplingRenderer::onLeave);

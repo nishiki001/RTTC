@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/inlaid_parquet_first",
+  "textures": {
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

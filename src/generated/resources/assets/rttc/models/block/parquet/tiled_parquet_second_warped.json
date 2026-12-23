@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/tiled_parquet_second",
+  "textures": {
+    "wood": "minecraft:block/warped_planks"
+  }
+}

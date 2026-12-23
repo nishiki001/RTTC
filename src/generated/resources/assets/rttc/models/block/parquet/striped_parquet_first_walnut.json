@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/striped_parquet_first",
+  "textures": {
+    "wood": "rttc:block/walnut_planks"
+  }
+}

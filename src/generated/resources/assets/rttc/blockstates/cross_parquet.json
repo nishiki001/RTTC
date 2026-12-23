@@ -1,0 +1,228 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_oak"
+      },
+      "when": {
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_spruce"
+      },
+      "when": {
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_birch"
+      },
+      "when": {
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_jungle"
+      },
+      "when": {
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_acacia"
+      },
+      "when": {
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_dark_oak"
+      },
+      "when": {
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_mangrove"
+      },
+      "when": {
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_cherry"
+      },
+      "when": {
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_bamboo"
+      },
+      "when": {
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_crimson"
+      },
+      "when": {
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_warped"
+      },
+      "when": {
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_walnut"
+      },
+      "when": {
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_maple"
+      },
+      "when": {
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_first_treated"
+      },
+      "when": {
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_oak"
+      },
+      "when": {
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_spruce"
+      },
+      "when": {
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_birch"
+      },
+      "when": {
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_jungle"
+      },
+      "when": {
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_acacia"
+      },
+      "when": {
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_dark_oak"
+      },
+      "when": {
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_mangrove"
+      },
+      "when": {
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_cherry"
+      },
+      "when": {
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_bamboo"
+      },
+      "when": {
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_crimson"
+      },
+      "when": {
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_warped"
+      },
+      "when": {
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_walnut"
+      },
+      "when": {
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_maple"
+      },
+      "when": {
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/parquet/cross_parquet_second_treated"
+      },
+      "when": {
+        "second": "treated"
+      }
+    }
+  ]
+}

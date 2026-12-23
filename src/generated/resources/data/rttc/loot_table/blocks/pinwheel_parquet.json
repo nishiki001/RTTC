@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "rttc:pinwheel_parquet",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "first",
+                "second"
+              ]
+            }
+          ],
+          "name": "rttc:pinwheel_parquet"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:blocks/pinwheel_parquet"
+}

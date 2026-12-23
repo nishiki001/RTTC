@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.orchard.Timber;
+import io.github.nishiki001.rttc.content.wood.ParquetBlock;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import java.util.List;
 import com.google.common.collect.Iterables;
@@ -251,6 +252,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GREENHOUSE.get());
         dropSelf(ModBlocks.FUSION_REACTOR.get());
         dropSelf(ModBlocks.LOADING_STATION.get());
+        dropSelf(ModBlocks.WOODWORKING_BENCH.get());
+        ModBlocks.PARQUET.values().forEach(parquet -> add(parquet.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(ParquetBlock.FIRST).copy(ParquetBlock.SECOND)))))));
         dropSelf(ModBlocks.TITANIUM_SHELL.get());
         dropSelf(ModBlocks.FUSION_COIL.get());
         dropWhenSilkTouch(ModBlocks.GREENHOUSE_GLASS.get());

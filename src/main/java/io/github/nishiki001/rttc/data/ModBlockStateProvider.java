@@ -50,6 +50,9 @@ import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
+import io.github.nishiki001.rttc.content.wood.ParquetBlock;
+import io.github.nishiki001.rttc.content.wood.ParquetPattern;
+import io.github.nishiki001.rttc.content.wood.Wood;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
@@ -85,6 +88,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -275,6 +279,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.BANK_TERMINAL.get());
         simpleBlock(ModBlocks.TITANIUM_SHELL.get());
+        ModBlocks.PARQUET.forEach(this::parquet);
+        simpleBlock(ModBlocks.WOODWORKING_BENCH.get(), models().cubeBottomTop("woodworking_bench", modLoc("block/woodworking_bench_side"), mcLoc("block/spruce_planks"), modLoc("block/woodworking_bench_top")));
         ModelFile loading = models().orientable("loading_station", modLoc("block/bronze_casing"), modLoc("block/loading_station_front"), modLoc("block/bronze_casing"));
         horizontalBlock(ModBlocks.LOADING_STATION.get(), state -> loading);
         box(part("loading_station_pipe", "steel_block"), "#metal", 6, 0, 6, 10, 16, 10);
@@ -866,6 +872,44 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private ModelFile electricMachine(String name, String front) {
         ResourceLocation casing = modLoc("block/machine_casing");
         return models().orientable(name, casing, modLoc("block/" + front), casing);
+    }
+
+    /** One model for the pieces of each kind of planks, and both together are the block. */
+    private void parquet(ParquetPattern pattern, DeferredBlock<ParquetBlock> block) {
+        MultiPartBlockStateBuilder parts = getMultipartBuilder(block.get());
+        for (EnumProperty<Wood> which : List.of(ParquetBlock.FIRST, ParquetBlock.SECOND)) {
+            boolean first = which == ParquetBlock.FIRST;
+            String name = "block/parquet/" + pattern.id() + "_" + which.getName();
+            BlockModelBuilder pieces = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#wood");
+            for (ParquetPattern.Rectangle r : pattern.parts(first)) {
+                for (Direction side : Direction.values()) {
+                    piece(pieces, side, r, !first && pattern.across);
+                }
+            }
+            for (Wood wood : Wood.values()) {
+                ModelFile model = models().withExistingParent(name + "_" + wood.getSerializedName(), modLoc(name)).texture("wood", wood.texture());
+                parts.part().modelFile(model).addModel().condition(which, wood).end();
+            }
+        }
+    }
+
+    /** Flat, on one side of the block. */
+    private static void piece(BlockModelBuilder model, Direction side, ParquetPattern.Rectangle r, boolean across) {
+        float left = r.x1(), right = r.x2(), top = r.y1(), bottom = r.y2(), mirroredLeft = 16 - right, mirroredRight = 16 - left, low = 16 - bottom, high = 16 - top;
+        var element = switch (side) {
+            case NORTH -> model.element().from(mirroredLeft, low, 0).to(mirroredRight, high, 0);
+            case SOUTH -> model.element().from(left, low, 16).to(right, high, 16);
+            case WEST -> model.element().from(0, low, left).to(0, high, right);
+            case EAST -> model.element().from(16, low, mirroredLeft).to(16, high, mirroredRight);
+            case UP -> model.element().from(left, 16, top).to(right, 16, bottom);
+            case DOWN -> model.element().from(left, 0, low).to(right, 0, high);
+        };
+        var face = element.face(side).texture("#wood").cullface(side);
+        if (across) {
+            face.uvs(top, left, bottom, right).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
+        } else {
+            face.uvs(left, top, right, bottom);
+        }
     }
 
     /** An insulated cable through a box with a lamp. */

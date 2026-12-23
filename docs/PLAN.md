@@ -321,7 +321,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Fusion reactor** (R9c), with deuterium out of water from the electrolyzer.
 - [x] A2. **Biofuel** (Anton, 2026-12-25): crops into ethanol, seeds into plant oil, both into biodiesel, which runs engines and cars. Renewable power together with the Cultivator, sprinklers and the greenhouse.
 - [x] C. **Loading station** for trains, and a guide how to ship oil home over a long way.
-- [ ] D. **Woodworking bench**: patterns to choose from that mix two kinds of planks.
+- [x] D. **Woodworking bench**: patterns to choose from that mix two kinds of planks.
 - [ ] E. More **furniture**.
 - [ ] F. Maybe: a **storage terminal** that shows and crafts from the chests and crates it is connected to. Not a copy of AE2 or Refined Storage, which people play along with this.
 - [ ] F2. **Multiblock apiary** (Anton): climate control, many frames, and new breeds that give resources.

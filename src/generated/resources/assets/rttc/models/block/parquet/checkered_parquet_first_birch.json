@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/checkered_parquet_first",
+  "textures": {
+    "wood": "minecraft:block/birch_planks"
+  }
+}

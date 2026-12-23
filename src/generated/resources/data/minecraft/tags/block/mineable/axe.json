@@ -1,5 +1,18 @@
 {
   "values": [
+    "rttc:checkered_parquet",
+    "rttc:tiled_parquet",
+    "rttc:striped_parquet",
+    "rttc:woven_parquet",
+    "rttc:herringbone_parquet",
+    "rttc:zigzag_parquet",
+    "rttc:framed_parquet",
+    "rttc:lattice_parquet",
+    "rttc:diamond_parquet",
+    "rttc:cross_parquet",
+    "rttc:inlaid_parquet",
+    "rttc:pinwheel_parquet",
+    "rttc:woodworking_bench",
     "rttc:sofa",
     "rttc:trampoline",
     "rttc:smouldering_log_pile",

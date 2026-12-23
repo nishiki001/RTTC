@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/cross_parquet_first",
+  "textures": {
+    "wood": "rttc:block/treated_planks"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/zigzag_parquet_first",
+  "textures": {
+    "wood": "rttc:block/maple_planks"
+  }
+}

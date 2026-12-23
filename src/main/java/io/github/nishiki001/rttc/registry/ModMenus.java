@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
+import io.github.nishiki001.rttc.content.wood.WoodworkingMenu;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchMenu;
 import io.github.nishiki001.rttc.electric.ElectricMenu;
 import io.github.nishiki001.rttc.machine.PanelMenu;
@@ -54,6 +55,8 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<WorkbenchMenu>> WORKBENCH =
             ModRegistries.MENU_TYPES.register("automatic_workbench", () -> new MenuType<>(WorkbenchMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<WoodworkingMenu>> WOODWORKING_BENCH =
+            ModRegistries.MENU_TYPES.register("woodworking_bench", () -> new MenuType<>(WoodworkingMenu::new, FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcadeMenu>> ARCADE =
             ModRegistries.MENU_TYPES.register("arcade_machine", () -> new MenuType<>(ArcadeMenu::new, FeatureFlags.VANILLA_SET));
 

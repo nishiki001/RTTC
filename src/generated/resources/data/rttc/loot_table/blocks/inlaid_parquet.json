@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "rttc:inlaid_parquet",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "first",
+                "second"
+              ]
+            }
+          ],
+          "name": "rttc:inlaid_parquet"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:blocks/inlaid_parquet"
+}

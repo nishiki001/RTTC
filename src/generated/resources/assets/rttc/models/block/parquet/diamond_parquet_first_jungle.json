@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/parquet/diamond_parquet_first",
+  "textures": {
+    "wood": "minecraft:block/jungle_planks"
+  }
+}
