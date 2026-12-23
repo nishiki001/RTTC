@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "E": {
+      "item": "minecraft:ender_chest"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "W": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "LWL",
+    "LEL",
+    "LCL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:ender_pouch"
+  }
+}

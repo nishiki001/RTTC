@@ -442,3 +442,4 @@
 - 2026-12-23: Redstone cables hold their signal in the network, not in their block states: a change doesn't touch the blocks. They settle once at the end of a tick (`SettlingNetworks`, which shafts use as well), so no loop can run away.
   While they listen they are silent themselves, and what dust says counts one less, or the two would keep each other on for ever. They give no strong power, so nothing passes through blocks.
 - 2026-12-23: A zip line is an invisible seat that moves along a fixed curve (`ZipLine`, the same for the drawing and the ride), no physics. Both posts know a rope; one whose partner went away while it was unloaded notices at the next click.
+- 2026-12-23: The magnet pulls only what can be picked up and fits, five times a second, and respects `PreventRemoteMovement`, the flag other mods put on items that must stay. The ender pouch opens vanilla's own ender chest, so there is no storage of ours to lose.

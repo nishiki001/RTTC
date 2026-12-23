@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:ender_pouch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.ender_pouch.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:ender_pouch"
+    },
+    "title": {
+      "translate": "advancements.rttc.ender_pouch.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

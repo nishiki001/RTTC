@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "S S",
+    "K K",
+    "RBR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:magnet"
+  }
+}

@@ -90,13 +90,14 @@ public final class ModCreativeTabs {
                         ModItems.ELECTRIC.forEach(out::accept);
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);
-                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK).forEach(i -> out.accept(EnergyItem.full(i.toStack())));
+                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK).forEach(i -> out.accept(EnergyItem.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());
                         out.accept(ModItems.SIGNAL_RAIL.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
+                        out.accept(ModItems.ENDER_POUCH.get());
                         out.accept(ModItems.ZIP_POST.get());
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());

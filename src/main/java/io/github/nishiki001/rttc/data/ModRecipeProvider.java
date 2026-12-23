@@ -580,6 +580,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SSK").pattern("SSC").pattern("  B")
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MAGNET)
+                .pattern("S S").pattern("K K").pattern("RBR").define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', ModItems.BATTERY)
+                .unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ENDER_POUCH)
+                .pattern("LWL").pattern("LEL").pattern("LCL").define('L', Tags.Items.LEATHERS).define('W', Tags.Items.STRINGS).define('E', Items.ENDER_CHEST).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_ender_chest", has(Items.ENDER_CHEST)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ORE_SCANNER)
                 .pattern("KGK").pattern("SCS").pattern("SBS").define('K', ModItems.COPPER_COIL).define('G', Tags.Items.GLASS_BLOCKS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('B', ModItems.BATTERY).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);

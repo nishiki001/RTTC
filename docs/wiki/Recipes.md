@@ -499,6 +499,22 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Steel Plate | Circuit |
 | | | Battery |
 
+**Magnet**
+
+| | | |
+|---|---|---|
+| Steel Plate | | Steel Plate |
+| Copper Coil | | Copper Coil |
+| Block of Redstone | Battery | Block of Redstone |
+
+**Ender Pouch**
+
+| | | |
+|---|---|---|
+| Leather | String | Leather |
+| Leather | Ender Chest | Leather |
+| Leather | Circuit | Leather |
+
 **Ore Scanner**
 
 | | | |

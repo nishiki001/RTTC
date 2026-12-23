@@ -40,6 +40,18 @@ diamond axe, as long as it has energy.
 Right-click to learn **how much of each ore** there is in the 3×3 chunks around you, and at which height most of it lies. It doesn't tell you where, but that is enough to choose the place for a
 [quarry](Electricity.md#quarry), a [steam drill](Steam.md#steam-drill) or a mine. It also counts the blocks of [oil](Oil.md) below you. A scan takes 10 kJ, and it holds 100 kJ.
 
+## Magnet
+
+**Items and experience within 7 blocks fly to you**, while you carry it and it is switched on. Right-click to switch it. It holds 100 kJ, and every item takes about 0.1 kJ on its way.
+
+- **Sneak**, and it leaves everything where it is.
+- It doesn't pull what doesn't fit into your inventory.
+- What you have just thrown away gets 2 seconds to escape.
+
+## Ender Pouch
+
+**Your ender chest in your pocket.** Right-click to open it. It holds nothing itself, so nothing is lost with it. For whole loads, a [train](Trains.md) is still better.
+
 ## Mining Laser
 
 **Right-click to shoot**, up to 32 blocks far. **Sneak and right-click** for another mode:

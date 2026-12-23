@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -344,6 +345,45 @@ public final class GearTests {
         EnergyItem.charge(scanner, OreScannerItem.JOULES);
         h.assertTrue(scanner.use(h.getLevel(), player, InteractionHand.MAIN_HAND).getResult().consumesAction() && EnergyItem.energy(scanner) == 0, "a scan uses it up");
         h.setBlock(4, 1, 1, Blocks.AIR);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void magnetPullsWhatFits(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(1.5, 2, 1.5)));
+        ItemStack magnet = new ItemStack(ModItems.MAGNET.get());
+        ItemEntity apple = h.spawnItem(Items.APPLE, 5.5F, 2, 1.5F);
+        apple.setDeltaMovement(Vec3.ZERO);
+        apple.setNoPickUpDelay();
+        MagnetItem.pull(magnet, h.getLevel(), player);
+        h.assertTrue(apple.getDeltaMovement().x == 0, "empty, so nothing moves");
+        EnergyItem.charge(magnet, 1000);
+        apple.setPickUpDelay(10);
+        MagnetItem.pull(magnet, h.getLevel(), player);
+        h.assertTrue(apple.getDeltaMovement().x == 0 && EnergyItem.energy(magnet) == 1000, "not what was just thrown");
+        apple.setNoPickUpDelay();
+        MagnetItem.pull(magnet, h.getLevel(), player);
+        h.assertTrue(apple.getDeltaMovement().x < -0.3 && EnergyItem.energy(magnet) < 1000, "should fly to the player, for some power");
+        apple.setDeltaMovement(Vec3.ZERO);
+        player.getInventory().items.replaceAll(stack -> new ItemStack(Items.STONE, 64));
+        MagnetItem.pull(magnet, h.getLevel(), player);
+        h.assertTrue(apple.getDeltaMovement().x == 0, "no room for it");
+        h.succeed();
+    }
+
+    /** Also after an ender chest that has gone since. */
+    @GameTest(template = EMPTY)
+    public static void enderPouchNeedsNoChest(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos pos = new BlockPos(1, 2, 1);
+        h.setBlock(pos, Blocks.ENDER_CHEST);
+        player.getEnderChestInventory().setActiveChest(h.getBlockEntity(pos));
+        h.setBlock(pos, Blocks.AIR);
+        h.assertFalse(player.getEnderChestInventory().stillValid(player), "the chest is gone");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDER_POUCH.get()));
+        ModItems.ENDER_POUCH.get().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.getEnderChestInventory().stillValid(player), "the pouch doesn't care");
         h.succeed();
     }
 }

@@ -345,6 +345,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.redstone_cable.signal", "Redstone signal: %s");
         add("message.rttc.redstone_cable.too_long", "Too long: only %s cables can be connected");
         add("jei.rttc.redstone_cable", "Carries a redstone signal up walls, over ceilings and around corners, without getting weaker. It gives the signal to every block it touches. Colours don't mix.");
+        add("item.rttc.magnet", "Magnet");
+        add("item.rttc.magnet.on", "Switched on");
+        add("item.rttc.magnet.off", "Switched off");
+        add("item.rttc.ender_pouch", "Ender Pouch");
+        add("jei.rttc.magnet", "Right-click to switch it on: items and experience within 7 blocks fly to you. Sneak to leave them where they are. Runs on electricity.");
+        add("jei.rttc.ender_pouch", "Right-click to open your own ender chest, wherever you are.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");
