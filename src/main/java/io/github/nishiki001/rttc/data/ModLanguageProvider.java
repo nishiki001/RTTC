@@ -350,6 +350,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.cultivator.bushes", "Bushes: %s");
         add("gui.rttc.cultivator.forest", "Forest: %s");
         add("gui.rttc.cultivator.orchard", "Orchard: %s");
+        add("gui.rttc.cultivator.pick", "Picks the fruit. Click to cut the trees for wood");
+        add("gui.rttc.cultivator.cut", "Cuts the trees for wood. Click to pick the fruit");
         add("gui.rttc.cultivator.state.no_plan", "Put seeds into the field");
         add("message.rttc.cultivator.no_plan", "Nothing is planted. Open it and put seeds into its field");
         add("gui.rttc.cultivator.state.incomplete", "The tower is not complete");

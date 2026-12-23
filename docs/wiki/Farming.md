@@ -170,10 +170,11 @@ The sheep need grass to grow their wool again.
 | Tea Leaves, Sweet Berries | bushes, which are picked |
 | Sugar Cane | cane, where water is next to it |
 | Any other sapling (dark oak needs four each time) but no Mangrove Propagule | a **forest** that is felled |
-| Apple, Lemon or Mango Sapling | an **orchard** that is picked |
+| Apple, Lemon or Mango Sapling | an **orchard** that is picked, or a forest if you want their wood |
 
 ![A forest, an orchard, wheat and carrots](images/cultivator_screen.png)
 
+- **Fruit or wood?** Quarters with fruit trees have a small button. The apple means that it picks the fruit and leaves the trees, the axe that it cuts them for wood and plants them again. Click it to change.
 - What lies there is also its store of seeds. It fills it up from the harvest, and **pipes and hoppers can bring more** of the same through an Item Hatch. When it is empty, the machine waits for more. Take it out yourself to end the plan.
 - Nether Wart needs Soul Sand, and Rice needs water one block deep: you have to make that yourself. All the rest it does alone.
 - It only touches plants and free ground. Flowers, paths and your house are safe. The ground may be one block higher or lower than at the tower.

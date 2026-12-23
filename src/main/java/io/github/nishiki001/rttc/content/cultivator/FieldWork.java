@@ -316,7 +316,7 @@ final class FieldWork {
     private void addTrunks(LongArrayList tree) {
         LongSet parts = new LongOpenHashSet(tree);
         for (int quarter = 0; quarter < Field.QUARTERS && !tree.isEmpty(); quarter++) {
-            if (Plan.of(this.machine.items.plan(quarter)) != Plan.FOREST) {
+            if (this.machine.items.kind(quarter) != Plan.FOREST) {
                 continue;
             }
             for (int place = 0; place < this.field.places(); place++) {

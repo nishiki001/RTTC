@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.cultivator;
 
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.Arrays;
+import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -19,6 +20,8 @@ public class CultivatorInventory extends ItemStackHandler {
     private static final int MOST_SLOTS = 3;
 
     private final Item[] plans = new Item[Field.QUARTERS];
+    /** Fruit trees that are cut for their wood instead of picked. */
+    private final boolean[] forWood = new boolean[Field.QUARTERS];
     private final Runnable changed;
 
     CultivatorInventory(Runnable changed) {
@@ -32,16 +35,39 @@ public class CultivatorInventory extends ItemStackHandler {
         return this.plans[quarter];
     }
 
+    /** What a quarter becomes; null if there is no plan. */
+    @Nullable
+    Plan kind(int quarter) {
+        return isForWood(quarter) ? Plan.FOREST : Plan.of(this.plans[quarter]);
+    }
+
+    boolean isForWood(int quarter) {
+        return this.forWood[quarter] && Plan.canChoose(this.plans[quarter]);
+    }
+
+    /** Whether there was something to choose. */
+    boolean switchWood(int quarter) {
+        if (!Plan.canChoose(this.plans[quarter])) {
+            return false;
+        }
+        this.forWood[quarter] = !this.forWood[quarter];
+        this.changed.run();
+        return true;
+    }
+
     /** Only a player does that. */
     void forget(int quarter) {
         this.plans[quarter] = Items.AIR;
+        this.forWood[quarter] = false;
         this.changed.run();
     }
 
     @Override
     protected void onContentsChanged(int slot) {
         if (slot < Field.QUARTERS && !getStackInSlot(slot).isEmpty()) {
-            this.plans[slot] = getStackInSlot(slot).getItem();
+            Item item = getStackInSlot(slot).getItem();
+            this.forWood[slot] &= item == this.plans[slot];
+            this.plans[slot] = item;
         }
         this.changed.run();
     }
@@ -80,6 +106,7 @@ public class CultivatorInventory extends ItemStackHandler {
         CompoundTag tag = super.serializeNBT(registries);
         for (int i = 0; i < Field.QUARTERS; i++) {
             tag.putString("plan" + i, BuiltInRegistries.ITEM.getKey(this.plans[i]).toString());
+            tag.putBoolean("wood" + i, this.forWood[i]);
         }
         return tag;
     }
@@ -89,6 +116,7 @@ public class CultivatorInventory extends ItemStackHandler {
         super.deserializeNBT(registries, tag);
         for (int i = 0; i < Field.QUARTERS; i++) {
             this.plans[i] = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("plan" + i)));
+            this.forWood[i] = tag.getBoolean("wood" + i);
         }
     }
 

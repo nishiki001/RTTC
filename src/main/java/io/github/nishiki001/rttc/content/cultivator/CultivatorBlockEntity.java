@@ -69,7 +69,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     static final int FED = 100;
     private static final int LEAVES = 4; // at once
     private static final int BEES = 6000; // ticks for which they help after they were seen
-    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_PLANS = 6, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
+    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_WOOD = 6, DATA_PLANS = 7, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
     static final int PERCENT = 100;
 
     public final CultivatorInventory items = new CultivatorInventory(this::setChanged);
@@ -102,6 +102,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
                 case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
                 case DATA_WIDTH -> Field.width(Math.max(1, size));
                 case DATA_PROBLEMS -> problems();
+                case DATA_WOOD -> wood();
                 default -> BuiltInRegistries.ITEM.getId(items.plan(index - DATA_PLANS));
             };
         }
@@ -126,6 +127,15 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
             problems |= (this.lacksSeeds[i] && this.items.plan(i) != Items.AIR && this.items.getStackInSlot(i).isEmpty() ? 1 : 0) << 2 * i | (this.waiting.get(i).isEmpty() ? 0 : 2) << 2 * i;
         }
         return problems;
+    }
+
+    /** One bit for every quarter. */
+    private int wood() {
+        int wood = 0;
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            wood |= this.items.isForWood(i) ? 1 << i : 0;
+        }
+        return wood;
     }
 
     @Override
@@ -255,7 +265,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     }
 
     void visit(ServerLevel level, Field field, int quarter, int place) {
-        Plan plan = Plan.of(this.items.plan(quarter));
+        Plan plan = this.items.kind(quarter);
         if (plan != null && this.items.plan(quarter) instanceof BlockItem seed) {
             new FieldWork(level, this, field, quarter, seed, plan).visit(place);
         }

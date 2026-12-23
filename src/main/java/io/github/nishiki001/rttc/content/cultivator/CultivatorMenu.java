@@ -117,6 +117,22 @@ public class CultivatorMenu extends MachineMenu {
         return BuiltInRegistries.ITEM.byId(this.data.get(CultivatorBlockEntity.DATA_PLANS + quarter));
     }
 
+    /** Null if there is no plan. */
+    @Nullable
+    public Plan kind(int quarter) {
+        return isForWood(quarter) ? Plan.FOREST : Plan.of(plan(quarter));
+    }
+
+    public boolean isForWood(int quarter) {
+        return (this.data.get(CultivatorBlockEntity.DATA_WOOD) >> quarter & 1) != 0;
+    }
+
+    /** The button is the number of the quarter: whether its fruit trees are picked or cut. */
+    @Override
+    public boolean clickMenuButton(Player player, int button) {
+        return button >= 0 && button < Field.QUARTERS && this.items.switchWood(button);
+    }
+
     public boolean lacksSeeds(int quarter) {
         return (this.data.get(CultivatorBlockEntity.DATA_PROBLEMS) >> 2 * quarter & 1) != 0;
     }

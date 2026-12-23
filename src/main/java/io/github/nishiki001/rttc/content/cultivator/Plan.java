@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.TorchflowerCropBlock;
 
-/** What a quarter of the field becomes. The item that is planted there decides. */
+/** What a quarter of the field becomes. The item that is planted there decides, and for fruit trees the player, too. */
 public enum Plan {
     CROPS,
     /** Melons and pumpkins: every second row stays free for them. */
@@ -32,7 +32,12 @@ public enum Plan {
         return this == FOREST || this == ORCHARD;
     }
 
-    /** Null if it can't be planted by the machine. */
+    /** Trees with something to pick can be cut for their wood as well; the player decides. */
+    public static boolean canChoose(Item item) {
+        return of(item) == ORCHARD;
+    }
+
+    /** What it is at first. Null if it can't be planted by the machine. */
     @Nullable
     public static Plan of(Item item) {
         return switch (item instanceof BlockItem blockItem ? blockItem.getBlock() : null) {

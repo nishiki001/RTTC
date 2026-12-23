@@ -453,6 +453,38 @@ public final class CultivatorTests {
         h.succeed();
     }
 
+    /** The player decides, and may think again. The choice belongs to the plan and is saved with it. */
+    @GameTest(template = EMPTY)
+    public static void fruitTreesCanBeCutForWood(GameTestHelper h) {
+        CultivatorBlockEntity machine = machine(h);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        CultivatorMenu menu = (CultivatorMenu) machine.createMenu(1, player.getInventory(), player);
+        plan(machine, Items.OAK_SAPLING, 1);
+        h.assertTrue(!menu.clickMenuButton(player, QUARTER) && menu.kind(QUARTER) == Plan.FOREST, "an oak has nothing to pick");
+        h.assertTrue(!menu.clickMenuButton(player, 0) && !menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, Field.QUARTERS), "nothing to choose there");
+        Item sapling = ModItems.FRUIT_SAPLINGS.get(Fruit.LEMON).get();
+        plan(machine, sapling, 1);
+        machine.items.extractItem(QUARTER, 1, false); // so it plants nothing
+        h.assertTrue(menu.kind(QUARTER) == Plan.ORCHARD, "picked at first");
+        h.setBlock(plant(3), Blocks.BIRCH_LOG);
+        h.setBlock(plant(3).above(), Blocks.BIRCH_LOG);
+        h.setBlock(plant(3).above(2), ModBlocks.FRUIT_LEAVES.get(Fruit.LEMON).get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
+        visit(h, machine, 3);
+        h.assertTrue(!machine.isFelling(QUARTER), "it stays");
+        h.assertTrue(menu.clickMenuButton(player, QUARTER) && menu.isForWood(QUARTER) && menu.kind(QUARTER) == Plan.FOREST, "now for wood");
+        visit(h, machine, 3);
+        h.assertTrue(machine.isFelling(QUARTER), "it is cut");
+        CultivatorInventory loaded = new CultivatorInventory(() -> {});
+        loaded.deserializeNBT(h.getLevel().registryAccess(), machine.items.serializeNBT(h.getLevel().registryAccess()));
+        h.assertTrue(loaded.kind(QUARTER) == Plan.FOREST && loaded.plan(QUARTER) == sapling, "that is saved");
+        plan(machine, sapling, 2);
+        h.assertTrue(menu.isForWood(QUARTER), "more of the same changes nothing");
+        plan(machine, ModItems.FRUIT_SAPLINGS.get(Fruit.MANGO), 1);
+        h.assertTrue(menu.kind(QUARTER) == Plan.ORCHARD, "another plan begins anew");
+        machine.items.forget(QUARTER);
+        h.succeed();
+    }
+
     /** One quarter without room doesn't stop the others, and nothing gets lost, also not when it is loaded again. */
     @GameTest(template = EMPTY)
     public static void fullMachineWaits(GameTestHelper h) {
