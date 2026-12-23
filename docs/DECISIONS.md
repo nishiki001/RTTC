@@ -464,3 +464,4 @@
 - 2026-12-23: The level crossing's arm only warns: a collision shape that reaches over several blocks isn't found by the game, and blocks put there for it could be left behind. Its countdown is in the block state, with scheduled ticks, so it costs nothing while open.
 - 2026-12-23: The flood gate lists its places once, lowest first, and looks at most at 16384 blocks. `machine/Launching` is shared by steam cannon and launch pad.
 - 2026-12-23: The feeding trough uses no AI of its own: it sends two animals to itself and lets vanilla do the rest once both are there. It feeds them only together, so one alone behind a fence doesn't eat everything up.
+- 2026-12-23: The paint sprayer finds the colours of a block by name and only takes blocks of which there are all 16, so red sandstone stays red. Blocks with a block entity are left out.

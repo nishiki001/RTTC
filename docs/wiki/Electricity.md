@@ -46,7 +46,7 @@ like to a cable, and up to 6 wires fit on it.
 
 - A wire loses only **a quarter** of what a cable of the same length would: 48 blocks cost 12% with 100 V, and 1.2% with [1000 V](#1000-volts).
 - Nothing may be in the way of the wire. It is safe to touch, however much flows through it.
-- Break an insulator and its wires drop.
+- Break an insulator and its wires drop. If the other end is too far away to be loaded, the wire waits there until you click or break that one.
 - Power gets only through those that are loaded, like with everything here. For a line across the world you need a [World Anchor](Gear.md#world-anchor) now and then.
 
 ## Accumulator

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
@@ -193,6 +194,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? PaintSprayerItem.tint(stack) : -1, ModItems.PAINT_SPRAYER));
         modBus.addListener(ClassicTextures::onAddPackFinders);
         ClassicWorldPayload.clientHandler = classic -> {
             ClassicWorld.setActive(classic);

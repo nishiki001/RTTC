@@ -143,6 +143,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("logic_plate", "plate", ModItems.LOGIC_PLATE, placed(ModBlocks.LOGIC_PLATE.get()), "If This, Then That", "Place a logic plate"),
                 task("calliope", "steam_engine", ModItems.CALLIOPE, placed(ModBlocks.CALLIOPE.get()), "The Circus Is in Town", "Put down a calliope pipe"),
                 task("feeding_trough", "farming", ModItems.FEEDING_TROUGH, placed(ModBlocks.FEEDING_TROUGH.get()), "Dinner's Ready", "Put down a feeding trough for your animals"),
+                task("paint_sprayer", "iron", ModItems.PAINT_SPRAYER, has(ModItems.PAINT_SPRAYER), "Fresh Coat", "Make a paint sprayer"),
                 task("sprinkler", "steam_engine", ModItems.SPRINKLER, placed(ModBlocks.SPRINKLER.get()), "Scattered Showers", "Put down a sprinkler"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),

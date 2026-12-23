@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -30,7 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Shoots whoever stands on it, or else what is in it, with steam. Redstone or an empty hand fires it. */
-public class SteamCannonBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class SteamCannonBlock extends TurnableBlock implements EntityBlock {
     public static final MapCodec<SteamCannonBlock> CODEC = simpleCodec(SteamCannonBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     /** How steep it is, in steps of 22.5 degrees; 4 is straight up. */

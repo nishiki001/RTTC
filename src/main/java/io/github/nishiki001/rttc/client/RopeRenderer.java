@@ -34,8 +34,8 @@ final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     public void render(T post, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockPos here = post.getBlockPos();
         for (BlockPos other : post.others()) {
-            if (here.compareTo(other) > 0 && post.getLevel().getBlockEntity(other) instanceof RopeEnd) {
-                continue;
+            if (post.getLevel().isLoaded(other) && (!(post.getLevel().getBlockEntity(other) instanceof RopeEnd end) || !end.leadsTo(here) || here.compareTo(other) > 0)) {
+                continue; // it has gone, or draws the rope itself
             }
             RopeLine line = RopeLine.between(here, other);
             int pieces = Mth.ceil(line.length() / PIECE);

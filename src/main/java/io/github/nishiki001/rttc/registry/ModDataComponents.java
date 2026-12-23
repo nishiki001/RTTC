@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.paint.Paint;
 import io.github.nishiki001.rttc.content.builder.Blueprint;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
 import net.minecraft.core.GlobalPos;
@@ -38,6 +39,10 @@ public final class ModDataComponents {
     /** The first of two teleporters that a linking tool was used on. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
             .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    /** The colour in a paint sprayer. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Paint>> PAINT = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("paint", b -> b.persistent(Paint.CODEC).networkSynchronized(Paint.STREAM_CODEC));
 
     /** What a builder should build. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Blueprint>> BLUEPRINT = ModRegistries.DATA_COMPONENTS

@@ -31,7 +31,7 @@ public abstract class RopeEnd extends BlockEntity {
     /** What falls down when a rope does. */
     protected abstract Item rope();
 
-    /** Called for both ends, on both sides. */
+    /** Called for both ends, on the server. */
     protected void ropesChanged() {}
 
     int longest() {

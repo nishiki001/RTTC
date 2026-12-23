@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.builder;
 
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.logic.LogicMode;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
@@ -238,5 +243,18 @@ public final class BuilderTests {
             h.assertBlockPresent(Blocks.RED_BED, head);
             h.assertTrue(builder.isDone() && chest(h).isEmpty(), "should finish");
         }));
+    }
+
+    /** Or a blueprint would put it down the wrong way. */
+    @GameTest(template = EMPTY)
+    public static void everythingWithAFrontTurns(GameTestHelper h) {
+        for (Block block : BuiltInRegistries.BLOCK) {
+            BlockState state = block.defaultBlockState();
+            if (BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(RTTC.MODID) && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+                Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                h.assertTrue(state.rotate(h.getLevel(), h.absolutePos(BlockPos.ZERO), Rotation.CLOCKWISE_90).getValue(BlockStateProperties.HORIZONTAL_FACING) == facing.getClockWise(), block + " should turn");
+            }
+        }
+        h.succeed();
     }
 }

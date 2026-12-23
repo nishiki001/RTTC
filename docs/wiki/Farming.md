@@ -66,7 +66,7 @@ The sheep need grass to grow their wool again.
 
 ## Sprinkler
 
-**Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it.
+**Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it, unless there is a roof over it.
 
 - The field stays wet without water next to it, and **crops grow about twice as fast**.
 - It puts out fires there, too.

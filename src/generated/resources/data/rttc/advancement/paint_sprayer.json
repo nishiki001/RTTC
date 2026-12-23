@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:paint_sprayer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.paint_sprayer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:paint_sprayer"
+    },
+    "title": {
+      "translate": "advancements.rttc.paint_sprayer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

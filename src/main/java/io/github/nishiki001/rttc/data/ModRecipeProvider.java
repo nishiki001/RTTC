@@ -779,6 +779,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wheat", has(Items.WHEAT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SHEARER).pattern("PSP").pattern("BCB").define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('B', ModTags.BRONZE_PLATES).define('C', Items.SHEARS)
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.PAINT_SPRAYER).pattern(" B ").pattern("PGP").pattern(" P ").define('B', Items.STONE_BUTTON).define('G', Items.GLASS_BOTTLE).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

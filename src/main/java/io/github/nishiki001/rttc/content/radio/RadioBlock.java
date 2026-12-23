@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.radio;
 
+import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,7 +21,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Carries a redstone signal through the air: either it sends what it gets, or it gives what others send on the same three colours. */
-public class RadioBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class RadioBlock extends TurnableBlock implements EntityBlock {
     public static final MapCodec<RadioBlock> CODEC = simpleCodec(RadioBlock::new);
     public static final BooleanProperty SENDS = BooleanProperty.create("sends");
     /** What it sends or gives. */

@@ -80,7 +80,7 @@ public class SprinklerBlockEntity extends BlockEntity implements Described {
                     crop.randomTick(level, pos.above(), level.random);
                 }
                 return;
-            } else if (!state.getCollisionShape(level, pos).isEmpty()) {
+            } else if (!pos.equals(this.worldPosition) && !state.getCollisionShape(level, pos).isEmpty()) {
                 return; // under a roof
             }
         }

@@ -21,7 +21,7 @@ final class LevelCrossingRenderer extends MovingPartRenderer<LevelCrossingBlockE
     private static final float UP = 82;
     /** The model can only be half as long. */
     private static final float LONGER = 2;
-    private static final float PIVOT = 3 / 16F, LAMPS = 9 / 32F;
+    private static final float PIVOT = 3 / 16F, LAMPS = 5 / 16F;
     private static final int BLINK = 10, REACH = 3;
 
     LevelCrossingRenderer(BlockEntityRendererProvider.Context context) {}

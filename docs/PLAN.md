@@ -152,7 +152,7 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 **M17**, talked over with Gemini (topic `m16`): life in the factory.
 
 81. [x] **Feeding trough and shearer**: animals, which had nothing so far.
-82. [ ] **Paint sprayer**: another colour for whatever is coloured.
+82. [x] **Paint sprayer**: another colour for whatever is coloured.
 83. [ ] **Phonograph** and records with our own music.
 84. [ ] **Radar screen**.
 85. [ ] **Coffee**.

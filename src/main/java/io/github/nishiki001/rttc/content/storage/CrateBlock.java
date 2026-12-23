@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.storage;
 
+import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** A lot of one kind of item, which can be seen on the front. Clicks on the front put in and take out; broken from another side, it keeps what is inside. */
-public class CrateBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class CrateBlock extends TurnableBlock implements EntityBlock {
     public final CrateMaterial material;
 
     public CrateBlock(CrateMaterial material, Properties properties) {

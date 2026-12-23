@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.launch;
 
+import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.machine.Launching;
 import java.util.List;
@@ -28,7 +29,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Throws everything that comes onto it the way it points. */
-public class LaunchPadBlock extends HorizontalDirectionalBlock {
+public class LaunchPadBlock extends TurnableBlock {
     public static final int STRONGEST = 4;
     public static final IntegerProperty STRENGTH = IntegerProperty.create("strength", 1, STRONGEST);
     private static final VoxelShape SHAPE = box(0, 0, 0, 16, 4, 16);

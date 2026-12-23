@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.launch;
 
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -40,5 +42,34 @@ public final class LaunchTests {
                 h.succeed();
             }
         });
+    }
+
+    /** Whoever sneaks walks over it, and it rests for a moment after each throw. */
+    @GameTest(template = EMPTY)
+    public static void launchPadRests(GameTestHelper h) {
+        BlockPos pad = new BlockPos(3, 1, 3);
+        h.setBlock(pad, ModBlocks.LAUNCH_PAD.get());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(3.5, 1.25, 3.5)));
+        h.getLevel().addFreshEntity(player);
+        player.setOnGround(true);
+        player.setShiftKeyDown(true);
+        step(h, pad, player);
+        h.assertTrue(player.getDeltaMovement().y < 0.1, "sneaks");
+        player.setShiftKeyDown(false);
+        step(h, pad, player);
+        h.assertTrue(player.getDeltaMovement().y > 0.5 && player.isIgnoringFallDamageFromCurrentImpulse(), "should fly");
+        player.setDeltaMovement(Vec3.ZERO);
+        player.setOnGround(true);
+        step(h, pad, player);
+        h.assertTrue(player.getDeltaMovement().y < 0.1, "not again at once");
+        player.discard();
+        h.useBlock(pad, h.makeMockPlayer(GameType.SURVIVAL));
+        h.assertBlockProperty(pad, LaunchPadBlock.STRENGTH, 3);
+        h.succeed();
+    }
+
+    private static void step(GameTestHelper h, BlockPos pad, Player player) {
+        h.getBlockState(pad).entityInside(h.getLevel(), h.absolutePos(pad), player);
     }
 }

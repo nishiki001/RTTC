@@ -366,6 +366,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("item.rttc.paint_sprayer", "Paint Sprayer");
+        add("message.rttc.paint_sprayer.empty", "Empty. Hold a dye in your other hand");
+        add("message.rttc.paint_sprayer.left", "%s, enough for %s blocks");
+        add("jei.rttc.paint_sprayer", "Hold a dye in your other hand and right-click a block that comes in 16 colours. Sneak to paint up to 64 that touch each other. One dye is enough for 32 blocks.");
         add("block.rttc.feeding_trough", "Feeding Trough");
         add("block.rttc.shearer", "Shearer");
         add("message.rttc.feeding_trough.empty", "Empty. Put in what your animals eat");

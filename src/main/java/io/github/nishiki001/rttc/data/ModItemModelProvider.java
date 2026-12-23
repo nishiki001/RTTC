@@ -60,6 +60,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModFluids.OIL.bucket.get());
         basicItem(ModFluids.DIESEL.bucket.get());
         basicItem(ModFluids.TAR.bucket.get());
+        withExistingParent("paint_sprayer", mcLoc("item/generated")).texture("layer0", modLoc("item/paint_sprayer")).texture("layer1", modLoc("item/paint_sprayer_paint"));
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());

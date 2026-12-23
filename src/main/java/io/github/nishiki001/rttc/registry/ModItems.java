@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.boat.SteamboatItem;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
@@ -138,6 +139,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
     public static final DeferredItem<BlockItem> SHEARER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHEARER);
+    public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

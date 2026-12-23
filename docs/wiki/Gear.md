@@ -73,6 +73,20 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 
 It stops at chests, machines and everything else that has something inside. It also hurts, 5 hearts a shot, and Smelting sets on fire. A full one holds 200 kJ.
 
+## Paint Sprayer
+
+| | | |
+|---|---|---|
+| | Stone Button | |
+| Iron Plate | Glass Bottle | Iron Plate |
+| | Iron Plate | |
+
+**Gives blocks another colour** where they stand. Hold a **dye in your other hand** and right-click. One dye is enough for **32 blocks**, and what is left stays in the sprayer.
+
+- **Sneak** to paint everything of the same kind that touches, up to 64 blocks at once.
+- It works on whatever comes in all 16 colours: wool, carpets, concrete, terracotta, glass, candles, [neon tubes](Factory.md#neon-tubes), [redstone cables](Logic.md#redstone-cable), and blocks of other mods. Plain glass and terracotta take a colour too.
+- Not on beds, banners and shulker boxes. Sheep are fine.
+
 ## World Anchor
 
 Machines stop when nobody is near. A world anchor **keeps the 3x3 chunks around it loaded**, so a quarry, a farm or a station goes on without you. It burns an **ender pearl every 4 hours**: right-click it with pearls, or

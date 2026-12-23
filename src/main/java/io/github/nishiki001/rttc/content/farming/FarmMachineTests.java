@@ -173,6 +173,13 @@ public final class FarmMachineTests {
             h.assertBlockProperty(crop.below(), FarmBlock.MOISTURE, 7);
             h.assertTrue(h.getBlockState(crop).getValue(CropBlock.AGE) > 0, "should grow");
             h.assertBlockPresent(Blocks.AIR, fire);
+            h.setBlock(at.below(2), Blocks.FARMLAND);
+            sprinkler.water(h.getLevel(), h.absolutePos(at));
+            h.assertBlockProperty(at.below(2), FarmBlock.MOISTURE, 7);
+            h.setBlock(crop, Blocks.STONE);
+            h.setBlock(crop.below(), Blocks.FARMLAND);
+            sprinkler.water(h.getLevel(), h.absolutePos(crop));
+            h.assertBlockProperty(crop.below(), FarmBlock.MOISTURE, 0); // under a roof
         });
         h.runAfterDelay(70, () -> {
             h.assertBlockProperty(at, SprinklerBlock.RUNNING, false);

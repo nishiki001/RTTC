@@ -31,8 +31,10 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
     /** How far to the sides it fills, and how many blocks it looks at for that. */
     public static final int REACH = 16, MOST = 16384;
     private static final int INTERVAL = 10, BUCKETS = 4;
-    /** How long it waits when there is nothing left to fill. */
-    private static final int REST = 200;
+    /** How long it waits when there is nothing left to fill: longer each time, because a full lake mostly stays full. */
+    private static final int REST = 200, LONGEST_REST = 3200;
+    /** After so many blocks it looks again, because somebody may have built something in there. */
+    private static final int FRESH = 64;
     /** So many places where it may not put anything, like in protected land, it skips in one go. */
     private static final int MOST_REFUSED = 16;
 
@@ -43,6 +45,7 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
     private final LongArrayList places = new LongArrayList();
     private Fluid listed = Fluids.EMPTY; // what the places are for
     private long restsUntil;
+    private int rest = REST, placed;
 
     public FloodGateBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLOOD_GATE.get(), pos, state);
@@ -63,7 +66,8 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
             return;
         }
         Fluid fluid = this.tank.getFluid().getFluid();
-        if (fluid != this.listed) {
+        if (fluid != this.listed || this.placed >= FRESH) {
+            this.placed = 0;
             this.places.clear();
             this.listed = fluid;
         }
@@ -78,6 +82,8 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
                 continue;
             }
             if (Digging.place(level, pos, block(fluid))) {
+                this.placed++;
+                this.rest = REST;
                 this.tank.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE);
                 level.playSound(null, this.worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.3F, 0.8F);
                 return;
@@ -85,7 +91,8 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
             refused++;
         }
         if (this.places.isEmpty()) {
-            this.restsUntil = now + REST;
+            this.restsUntil = now + this.rest;
+            this.rest = Math.min(LONGEST_REST, 2 * this.rest);
         }
     }
 

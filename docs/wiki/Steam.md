@@ -153,7 +153,7 @@ blocks to each side: a bucket a second at 1 rad/s.
 
 - It fills everything connected with the block below it, up to **16 blocks to each side**, and never higher than right below itself. Make sure the hole has walls.
 - It needs no power. A **redstone signal shuts it**.
-- Right-click it with an empty hand to see what it is doing. When all is full, it looks again every 10 seconds.
+- Right-click it with an empty hand to see what it is doing. When all is full, it looks again after 10 seconds, then less and less often, at least every 3 minutes.
 - In the Nether it takes no water.
 
 ## Steam Drill

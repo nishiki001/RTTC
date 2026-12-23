@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
@@ -25,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Lowers its arm, blinks and rings while it gets a signal, and for a while after, because a train is longer than the rail that sees it. The arm only warns: nothing in the game could bump into it. */
-public class LevelCrossingBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class LevelCrossingBlock extends TurnableBlock implements EntityBlock {
     /** Ticks between two strokes of the bell. */
     static final int STROKE = 10;
     /** So many strokes after the signal. */

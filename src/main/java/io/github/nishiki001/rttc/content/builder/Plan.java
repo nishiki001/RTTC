@@ -47,7 +47,7 @@ import org.jetbrains.annotations.Nullable;
  */
 final class Plan extends SavedData {
     private static final Set<String> KEPT = Set.of("facing", "axis", "half", "type", "hinge", "open", "face", "shape", "rotation", "delay", "mode", "inverted", "hanging", "part", "attachment",
-            "orientation", "turned", "top", "time", "color", "aim", "note", "sound", "sends");
+            "orientation", "turned", "top", "time", "color", "aim", "note", "sound", "sends", "strength");
     private static final BlockState NOTHING = Blocks.AIR.defaultBlockState();
 
     final int width, height, depth;

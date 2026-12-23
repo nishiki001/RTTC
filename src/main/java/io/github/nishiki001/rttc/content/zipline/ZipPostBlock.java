@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Holds up to four ropes, see {@link ZipRopeItem}. Right-click it to slide down the one you look along. */
+/** Holds up to four ropes, see {@link io.github.nishiki001.rttc.rope.RopeItem}. Right-click it to slide down the one you look along. */
 public class ZipPostBlock extends BaseEntityBlock {
     public static final MapCodec<ZipPostBlock> CODEC = simpleCodec(ZipPostBlock::new);
     private static final VoxelShape SHAPE = box(6, 0, 6, 10, 16, 10);
