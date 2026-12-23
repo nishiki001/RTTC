@@ -8,7 +8,7 @@ The strongest source of electricity, and the only one that can take your base al
 
 ## The reactor
 
-A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): walls of **Reactor Casing**, windows of plain glass, and two **Fluid Hatches**.
+A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): walls of **Reactor Casing**, windows of [Hardened Glass](Factory.md#hardened-glass), and two **Fluid Hatches**.
 
 - **Water** goes in at the hatch at the back, **steam** comes out of the hatch at the top, into pipes.
 - Right-click the controller for the core: 5×5 places for three kinds of parts.

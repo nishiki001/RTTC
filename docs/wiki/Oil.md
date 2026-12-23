@@ -18,7 +18,7 @@ Oil is thick and flows slowly. Don't fall in: you see nothing.
 
 ## Refinery
 
-Turns oil into **diesel** and **tar**. You need **13 Machine Casings, 8 Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` Glass, `H` a Fluid Hatch, `R` the
+Turns oil into **diesel** and **tar**. You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` [Hardened Glass](Factory.md#hardened-glass), `H` a Fluid Hatch, `R` the
 Refinery block, which stands in front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
@@ -35,8 +35,8 @@ Refinery block, which stands in front. From above:
 
 ## Diesel Generator
 
-**24 kW with 1000 V**, out of 24 mB of diesel a second. One refinery is enough for almost three of them. You need **15 Machine Casings, 4 Glass, 1 Power Terminal, 1 Fluid Hatch and 1 Diesel Generator block**. `M` is
-Machine Casing, `G` Glass, `T` the Power Terminal, `H` the Fluid Hatch, `D` the Diesel Generator block. `.` stays empty: the pistons move there. From above:
+**24 kW with 1000 V**, out of 24 mB of diesel a second. One refinery is enough for almost three of them. You need **15 Machine Casings, 4 Hardened Glass, 1 Power Terminal, 1 Fluid Hatch and 1 Diesel Generator block**. `M` is
+Machine Casing, `G` Hardened Glass, `T` the Power Terminal, `H` the Fluid Hatch, `D` the Diesel Generator block. `.` stays empty: the pistons move there. From above:
 
 | Bottom | Top |
 |---|---|

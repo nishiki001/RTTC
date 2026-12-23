@@ -500,3 +500,8 @@
 - 2026-12-23: Known and not ours to fix: with Sodium 0.8.13, chests (vanilla ones too) are drawn dark after loading a world until the first animal or other entity comes into view. Without Sodium it does not happen. Not tried: Sodium without RTTC.
 - 2026-12-23: Extractor pipes are back (Anton), like BuildCraft's wooden pipe: the pipe sits at the chest, and the actuator at its side is the engine. What it takes only goes on into other pipes, and the fluid network doesn't push
   into tanks next to one. The actuator still moves things by itself as before, for old worlds and because it is what loads and empties carts. The ids are `wooden_pipe` and `wooden_fluid_pipe`: the old names are aliases for plain pipes.
+- 2026-12-23: Hardened Glass draws a bar along each edge that isn't shared with more of it (multipart model, six properties like a pipe), so it needs no mod for connected textures. Plain glass stays valid in the multiblocks, for
+  machines that already stand. Reinforced Glass is something else: no explosion breaks it.
+- 2026-12-23: Crates for copper, bronze and diamond. Each is still made from the one before, so an iron crate now needs a copper one first.
+- 2026-12-23: Locomotives are closed carts as long as vanilla's (Anton: the old one looked like a toy), and share their tub, frame and wheels. The tunnel bore has its own body, nearly as big as its tunnel; only its looks changed.
+- 2026-12-23: In a block model, anything above 16 pixels needs `largeBox` or `turnedBox`: `box` takes its texture from the place in the block and gets something of another texture out there.

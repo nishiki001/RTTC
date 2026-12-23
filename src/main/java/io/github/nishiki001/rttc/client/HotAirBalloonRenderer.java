@@ -19,7 +19,8 @@ public class HotAirBalloonRenderer extends EntityRenderer<HotAirBalloon> {
     static final ModelResourceLocation BASKET = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_basket"));
     static final ModelResourceLocation CLOTH = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_cloth"));
     static final ModelResourceLocation FLAME = ModelResourceLocation.standalone(RTTC.id("block/hot_air_balloon_flame"));
-    private static final double CLOTH_HEIGHT = 3.9; // of the middle of its block
+    private static final double CLOTH_HEIGHT = 4.5; // of the middle of its block
+    private static final float CLOTH_SIZE = 1.6F;
     private static final double FLAME_HEIGHT = 2;
     private static final int GLOW = 13;
 
@@ -44,6 +45,7 @@ public class HotAirBalloonRenderer extends EntityRenderer<HotAirBalloon> {
             pose.popPose();
         }
         pose.translate(0, CLOTH_HEIGHT - 0.5, 0);
+        pose.scale(CLOTH_SIZE, CLOTH_SIZE, CLOTH_SIZE);
         int glow = balloon.isBurning() ? LightTexture.pack(Math.max(GLOW, LightTexture.block(light)), LightTexture.sky(light)) : light;
         MovingPartRenderer.draw(CLOTH, balloon.colour().getTextureDiffuseColor(), pose, buffers, glow, OverlayTexture.NO_OVERLAY);
         pose.popPose();

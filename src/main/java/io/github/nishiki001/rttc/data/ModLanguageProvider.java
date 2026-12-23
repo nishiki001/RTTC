@@ -187,6 +187,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.reactor_casing", "Reactor Casing");
         add("block.rttc.reinforced_stone", "Reinforced Stone");
         add("block.rttc.reinforced_glass", "Reinforced Glass");
+        add("block.rttc.hardened_glass", "Hardened Glass");
         add("block.rttc.world_anchor", "World Anchor");
         add("message.rttc.world_anchor.empty", "It needs an ender pearl for every 4 hours");
         add("message.rttc.world_anchor.on", "Keeps 3x3 chunks loaded for %s h %s min, and there are %s more pearls");

@@ -83,7 +83,7 @@ public final class CrateTests {
         List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(POS)).inflate(1));
         h.assertTrue(drops.size() == 1, "should drop only itself");
         ItemStack item = drops.getFirst().getItem();
-        ItemStack plate = new ItemStack(ModItems.IRON_PLATE.get());
+        ItemStack plate = new ItemStack(ModItems.COPPER_PLATE.get());
         NonNullList<ItemStack> grid = NonNullList.withSize(9, ItemStack.EMPTY);
         for (int i : new int[] {1, 3, 5, 7}) {
             grid.set(i, plate);
@@ -91,7 +91,7 @@ public final class CrateTests {
         grid.set(4, item);
         CraftingInput input = CraftingInput.of(3, 3, grid);
         ItemStack bigger = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).orElseThrow().value().assemble(input, h.getLevel().registryAccess());
-        h.assertTrue(bigger.is(ModBlocks.CRATES.get(CrateMaterial.IRON).asItem()) && bigger.get(ModDataComponents.CRATE.get()).count() == 100, "should still have 100");
+        h.assertTrue(bigger.is(ModBlocks.CRATES.get(CrateMaterial.COPPER).asItem()) && bigger.get(ModDataComponents.CRATE.get()).count() == 100, "should still have 100");
         h.succeed();
     }
 

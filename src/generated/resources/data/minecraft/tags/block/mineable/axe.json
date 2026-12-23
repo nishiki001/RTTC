@@ -25,7 +25,10 @@
     "rttc:feeding_trough",
     "rttc:tree_saw",
     "rttc:wooden_crate",
+    "rttc:copper_crate",
     "rttc:iron_crate",
-    "rttc:steel_crate"
+    "rttc:bronze_crate",
+    "rttc:steel_crate",
+    "rttc:diamond_crate"
   ]
 }

@@ -34,7 +34,7 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
             .layer("GMG", "GMG", "   ")
             .layer("GMG", "GMG", "   ")
             .layer("MMM", "MMM", "   ")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH)
+            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH)
             .build();
 
     public RefineryBlock(Properties properties) {

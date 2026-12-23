@@ -168,6 +168,7 @@ public final class RTTCClient {
             e.register(TunnelBoreRenderer.HEAD);
             LocomotiveRenderer.STEAM.register(e);
             LocomotiveRenderer.DIESEL.register(e);
+            LocomotiveRenderer.BORE.register(e);
             e.register(HotAirBalloonRenderer.BASKET);
             e.register(SteamboatRenderer.HULL);
             e.register(SteamboatRenderer.WHEEL);
@@ -185,9 +186,12 @@ public final class RTTCClient {
             e.register(PumpRenderer.HOSE);
             e.register(OilRenderers.PISTON);
             MoonRocketRenderer.STAGES.stream().distinct().forEach(e::register);
-            e.register(StampMillRenderer.CAMS);
+            e.register(StampMillRenderer.CAM);
+            e.register(StampMillRenderer.GUIDE);
             e.register(BeamEngineRenderer.BEAM);
             e.register(BeamEngineRenderer.CRANK);
+            e.register(BeamEngineRenderer.BEARING_BLOCK);
+            e.register(BeamEngineRenderer.PIVOT_BLOCK);
             e.register(BeamEngineRenderer.ROD);
             e.register(DrillRenderer.ROD);
             e.register(DrillRenderer.BIT);

@@ -11,8 +11,11 @@ A crate holds **one kind of item, but a lot of it**, and shows on its front what
 | Crate | Made from | Holds |
 |---|---|---|
 | Wooden Crate | 8 Planks around a wooden chest | 32 stacks |
-| Iron Crate | 4 Iron Plates around a Wooden Crate | 128 stacks |
-| Steel Crate | 4 Steel Plates around an Iron Crate | 512 stacks |
+| Copper Crate | 4 Copper Plates around a Wooden Crate | 64 stacks |
+| Iron Crate | 4 Iron Plates around a Copper Crate | 128 stacks |
+| Bronze Crate | 4 Bronze Plates around an Iron Crate | 256 stacks |
+| Steel Crate | 4 Steel Plates around a Bronze Crate | 512 stacks |
+| Diamond Crate | 4 Diamonds around a Steel Crate | 2048 stacks |
 
 The bigger one keeps what was in the smaller one, so you can upgrade a full crate.
 

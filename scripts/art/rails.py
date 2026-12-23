@@ -14,21 +14,21 @@ art = zipfile.ZipFile(sys.argv[1])
 
 LOCOMOTIVE = """
 ................
+.xxxxx..........
+.xBBBx..........
 ..xxx...........
-...x............
-...x..gg........
-.xxxxxxxx....xx.
-.xBBBBBBBx..xBx.
-xkBbbbbbbx..xbx.
-xkBbbbbbbxxxxbx.
-xkBbbbbbbBBBBbx.
-xkbdddddddddddx.
+..xxx..xx.......
+..xxx..xx.xxxx..
 .xxxxxxxxxxxxxx.
-xiiiiiiiiiiiiiix
-.xIIx.xIIx.xIIx.
-.xiix.xiix.xiix.
-..xx...xx...xx..
-................
+xBBBBBBBBBBBBBBx
+xbbbbbbbbbbbbbbx
+.xxxxxxxxxxxxxx.
+IxBBBBBBBBBBBbxI
+.xBbbbbbbbbbbbx.
+.xbbbbbbbbbbbbx.
+..xxxxxxxxxxxx..
+..xIIx....xIIx..
+...xx......xx...
 """.split()
 COLOURS = {"x": shade(DARK, 0.1), "k": shade(DARK, 0.7), "B": shade(BRONZE, 0.9), "b": shade(BRONZE, 0.6), "d": shade(BRONZE, 0.3),
            "g": shade(GOLD, 0.8), "i": shade(IRON, 0.3), "I": shade(IRON, 0.8)}
@@ -106,18 +106,18 @@ for name, edge in (("routing_rail_plate", (70, 10, 10)), ("routing_rail_plate_on
             plate.putpixel((x, y), (*(edge if rim else (grey, grey, grey)), 255))
     plate.save(OUT / f"block/{name}.png", optimize=True)
 TUNNEL_BORE = """
-.xsx............
-.xsx............
-xIsx.xxx........
-.xsx..x.........
-xIsx..x.........
-.xsxxxxxxx..xxx.
-xIsxBBBBBBx.xBx.
-xsssbbbbbbxxxbx.
-xIsxbbbbbbBBBbx.
-.xsxddddddddddx.
+.xsx.xxx........
+.xsx..x..x......
 xIsxxxxxxxxxxxx.
-.xsxiiiiiiiiiix.
+.xsxBBBBBBBBBBx.
+xIsxBbbbbbbbbbx.
+.xsxbbsssssbbbx.
+xIsxbbxxxxxbbbx.
+xsssbbsssssbbbx.
+xIsxbbxxxxxbbbx.
+.xsxbbbbbbbbbbx.
+xIsxbbbbbbbbbbx.
+.xsxxxxxxxxxxxx.
 xIsx.xIIx.xIIx..
 .xsx.xiix.xiix..
 .xsx..xx...xx...
@@ -131,19 +131,19 @@ COLOURS |= {"y": (222, 164, 32), "Y": (248, 200, 64), "o": (176, 122, 20)}
 DIESEL_LOCOMOTIVE = """
 ................
 ................
-....x..x........
-....x..x........
-.xxxxxxxxx......
-.xYYYYYYYx..xxx.
-xsxyyyyyyx..xyx.
-xIsyyyyyyxxxxyx.
-xsxxxxxxxxxxxxx.
-xIsoooooooooyox.
+....xx.xx.......
+....xx.xx.......
+.xxxxxxxxxx.....
+.xIIIIIIIIx.....
+.xsxsxsxsIxxxxx.
+xYYYYYYYYYYYYYYx
+xyyyyyyyyyyyyyyx
 .xxxxxxxxxxxxxx.
-xiiiiiiiiiiiiiix
-.xIIx.xIIx.xIIx.
-.xiix.xiix.xiix.
-..xx...xx...xx..
-................
+IxYYYYYYYYYYYyxI
+.xYyyyyyyyyyyyx.
+.xooooooooooyox.
+..xxxxxxxxxxxx..
+..xIIx....xIIx..
+...xx......xx...
 """.split()
 drawn(DIESEL_LOCOMOTIVE).save(OUT / "item/diesel_locomotive.png", optimize=True)

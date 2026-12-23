@@ -33,7 +33,7 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
             .layer("RGHGR", "G...G", "G...G", "G...G", "RGCGR")
             .layer("RGGGR", "G...G", "G...G", "G...G", "RGGGR")
             .layer("RRRRR", "RRRRR", "RRHRR", "RRRRR", "RRRRR")
-            .controller('C').block('R', ModBlocks.REACTOR_CASING).block('G', () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.')
+            .controller('C').block('R', ModBlocks.REACTOR_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.')
             .build();
 
     public ReactorBlock(Properties properties) {

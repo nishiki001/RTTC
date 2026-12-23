@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -61,6 +62,21 @@ public final class FactoryTests {
         h.assertTrue(side(h, one, Direction.EAST) == CatwalkBlock.Side.RAILING, "a railing when the next one is gone");
         BlockState state = h.getBlockState(one);
         h.assertTrue(state.rotate(h.getLevel(), h.absolutePos(one), Rotation.CLOCKWISE_90).rotate(h.getLevel(), h.absolutePos(one), Rotation.COUNTERCLOCKWISE_90) == state, "should turn");
+        h.succeed();
+    }
+
+    /** Where two of them touch neither has a rim, and it comes back when one is gone. */
+    @GameTest(template = EMPTY)
+    public static void hardenedGlassIsOneWindow(GameTestHelper h) {
+        BlockPos one = new BlockPos(2, 2, 2), two = one.above();
+        h.setBlock(one.north(), Blocks.GLASS);
+        h.setBlock(one, ModBlocks.HARDENED_GLASS.get());
+        h.setBlock(two, ModBlocks.HARDENED_GLASS.get());
+        h.assertBlockProperty(one, PipeBlock.UP, true);
+        BlockState state = h.getBlockState(one);
+        h.assertTrue(Direction.Plane.HORIZONTAL.stream().noneMatch(side -> state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side))), "not to other glass");
+        h.setBlock(two, Blocks.AIR);
+        h.assertBlockProperty(one, PipeBlock.UP, false);
         h.succeed();
     }
 

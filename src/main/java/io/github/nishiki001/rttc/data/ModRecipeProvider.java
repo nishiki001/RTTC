@@ -266,8 +266,11 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRATES.get(CrateMaterial.WOOD))
                 .pattern("PPP").pattern("PCP").pattern("PPP").define('P', ItemTags.PLANKS).define('C', Tags.Items.CHESTS_WOODEN)
                 .unlockedBy("has_chest", has(Tags.Items.CHESTS_WOODEN)).save(output);
-        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.IRON), ModTags.IRON_PLATES, ModBlocks.CRATES.get(CrateMaterial.WOOD));
-        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.STEEL), ModTags.STEEL_PLATES, ModBlocks.CRATES.get(CrateMaterial.IRON));
+        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.COPPER), ModTags.COPPER_PLATES, ModBlocks.CRATES.get(CrateMaterial.WOOD));
+        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.IRON), ModTags.IRON_PLATES, ModBlocks.CRATES.get(CrateMaterial.COPPER));
+        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.BRONZE), ModTags.BRONZE_PLATES, ModBlocks.CRATES.get(CrateMaterial.IRON));
+        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.STEEL), ModTags.STEEL_PLATES, ModBlocks.CRATES.get(CrateMaterial.BRONZE));
+        upgrade(output, ModBlocks.CRATES.get(CrateMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND, ModBlocks.CRATES.get(CrateMaterial.STEEL));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TANKS.get(TankMaterial.GLASS).get())
                 .pattern("GGG").pattern("GPG").pattern("GGG")
                 .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.COPPER_PLATES)
@@ -469,6 +472,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_uranium", has(ModTags.URANIUM_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_STONE, 8)
                 .pattern("OOO").pattern("OPO").pattern("OOO").define('O', Items.STONE).define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS), RecipeCategory.BUILDING_BLOCKS, ModBlocks.HARDENED_GLASS, 0.1F, 200)
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS_COLORLESS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_GLASS, 8)
                 .pattern("OOO").pattern("OPO").pattern("OOO").define('O', Items.GLASS).define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WORLD_ANCHOR)

@@ -23,19 +23,19 @@
         }
       },
       "from": [
-        7,
+        6,
         0,
-        7
+        6
       ],
       "to": [
-        9,
+        10,
         16,
-        9
+        10
       ]
     }
   ],
   "textures": {
-    "metal": "rttc:block/steel_block",
+    "metal": "minecraft:block/iron_block",
     "particle": "#metal"
   }
 }

@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 
-/** A locomotive with a big wheel of teeth in front, which turns while it digs. */
+/** A machine as big as its tunnel, with a wheel of teeth in front, which turns while it digs. */
 final class TunnelBoreRenderer extends LocomotiveRenderer<TunnelBore> {
     static final ModelResourceLocation HEAD = ModelResourceLocation.standalone(RTTC.id("block/tunnel_bore_head"));
     private static final float DEGREES_PER_TICK = 9;
 
     TunnelBoreRenderer(EntityRendererProvider.Context context) {
-        super(context, STEAM);
+        super(context, BORE);
     }
 
     @Override

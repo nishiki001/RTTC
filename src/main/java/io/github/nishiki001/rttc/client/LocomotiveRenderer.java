@@ -32,7 +32,7 @@ class LocomotiveRenderer<T extends Locomotive> extends EntityRenderer<T> {
         }
     }
 
-    static final Parts STEAM = Parts.of("locomotive"), DIESEL = Parts.of("diesel_locomotive");
+    static final Parts STEAM = Parts.of("locomotive"), DIESEL = Parts.of("diesel_locomotive"), BORE = Parts.of("tunnel_bore");
     /** From the middle to where it touches the rails, like vanilla's. */
     private static final double AXLE = 0.3;
 

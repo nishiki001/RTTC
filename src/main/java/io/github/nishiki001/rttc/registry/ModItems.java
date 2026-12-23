@@ -272,7 +272,7 @@ public final class ModItems {
     public static final DeferredItem<Item> COOLANT_CHANNEL = ModRegistries.ITEMS.registerSimpleItem("coolant_channel");
     public static final DeferredItem<Item> NEUTRON_REFLECTOR = ModRegistries.ITEMS.registerSimpleItem("neutron_reflector");
     /** Everything around the reactor that isn't a block. */
-    public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
+    public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.HARDENED_GLASS, ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     public static final DeferredItem<WeatherRocketItem> SUNSHINE_ROCKET = ModRegistries.ITEMS.registerItem("sunshine_rocket", p -> new WeatherRocketItem(p, false));

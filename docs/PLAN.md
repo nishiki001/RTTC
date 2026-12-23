@@ -229,10 +229,10 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 
 **R2, extraction and looks**
 - [x] **Extractor pipe** as BuildCraft's wooden pipe: it sits at the chest, and the mechanical actuator is the engine at its side that drives it.
-- [ ] New models: stamp mill (nobody sees what it is), beam engine (more solid, less janky), locomotives (one closed cart, shaped like a minecart, bronze, short chimney in front), tunnel bore (big, as in Railcraft), shearer,
-      steamboat, balloon, diesel generator.
-- [ ] Clear multiblock glass: from glass in a furnace, only a rim, connected.
-- [ ] Crates for every main material.
+- [x] New models: stamp mill, beam engine (crankshaft with bearings, thicker wheel and beam), locomotives (one closed cart, bronze, short chimney), tunnel bore (as big as its tunnel), shearer, steamboat, balloon.
+      The diesel generator waits for R6, where it becomes an engine.
+- [x] Hardened Glass for multiblocks: from glass in a furnace, only a rim, connected.
+- [x] Crates of copper, bronze and diamond.
 
 **R3, bricks and boilers**
 - [ ] Fire bricks for the blast furnace only after the Nether: brick in the millstone -> brick dust; with clay and blaze powder -> fire clay -> furnace. The coke oven gets a brick of its own, before the Nether.

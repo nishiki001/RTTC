@@ -152,6 +152,11 @@ Shows one thing under glass, slowly turning. Right-click with it to put it in, a
 
 Hang up a few vanilla Paintings, and you find six of ours among them: a factory in the evening, gears, a blueprint, a train, a warning sign and an atom.
 
+## Hardened Glass
+
+Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has only one rim around all of it. The big machines with windows are built with it: the [refinery and the diesel generator](Oil.md), the
+[reactor and the steam turbine](Nuclear.md). Plain glass works in them just as well.
+
 ## Walls and floors
 
 **8 Corrugated Iron**

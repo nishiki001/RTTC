@@ -378,6 +378,12 @@ for i in range(1, 15):
         glass.putpixel((x, y), (*shade(STEEL, 0.55), 255))
 save(stone, "reinforced_stone")
 save(glass, "reinforced_glass")
+rim = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        level = 214 + (x * 7 + y * 5) % 3 * 8
+        rim.putpixel((x, y), (level - 14, level, level + 4, 255))
+save(rim, "hardened_glass")
 for on in (False, True):
     anchor = vanilla("obsidian")
     for i in range(16):

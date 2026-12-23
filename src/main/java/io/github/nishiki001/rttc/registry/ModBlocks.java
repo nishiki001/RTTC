@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import net.minecraft.world.level.block.WallBlock;
+import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
 import io.github.nishiki001.rttc.content.factory.SmokeMachineBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlock;
@@ -438,6 +439,8 @@ public final class ModBlocks {
     public static final DeferredBlock<IronBarsBlock> CHAIN_LINK_FENCE = ModRegistries.BLOCKS.register("chain_link_fence", () -> new IronBarsBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<TransparentBlock> FACTORY_WINDOW = ModRegistries.BLOCKS.register("factory_window",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 3)));
+    public static final DeferredBlock<HardenedGlassBlock> HARDENED_GLASS = ModRegistries.BLOCKS.register("hardened_glass",
+            () -> new HardenedGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 6)));
     public static final DeferredBlock<Block> HAZARD_BLOCK = ModRegistries.BLOCKS.register("hazard_block", () -> new Block(sheetMetal().mapColor(MapColor.COLOR_YELLOW)));
     /** A block, its stairs and its slab. */
     public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();

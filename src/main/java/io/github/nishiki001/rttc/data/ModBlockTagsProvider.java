@@ -81,7 +81,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.REINFORCED_STONE.get(), ModBlocks.WORLD_ANCHOR.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.NUKE.get());
-        tag(BlockTags.IMPERMEABLE).add(ModBlocks.REINFORCED_GLASS.get());
+        tag(BlockTags.IMPERMEABLE).add(ModBlocks.REINFORCED_GLASS.get(), ModBlocks.HARDENED_GLASS.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
