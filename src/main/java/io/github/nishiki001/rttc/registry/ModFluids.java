@@ -22,6 +22,8 @@ public final class ModFluids {
     /** Out of the refinery. */
     public static final Liquid DIESEL = new Liquid("diesel", 850, 1200, 5, 1, MapColor.COLOR_ORANGE);
     public static final Liquid TAR = new Liquid("tar", 1200, 8000, 30, 3, MapColor.COLOR_BLACK);
+    /** Out of the experience drain. */
+    public static final Liquid EXPERIENCE = new Liquid("liquid_experience", 1000, 1000, 5, 1, MapColor.COLOR_LIGHT_GREEN);
 
     private ModFluids() {}
 

@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.factory;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.component.DataComponents;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -119,6 +122,33 @@ public final class FactoryTests {
         h.assertTrue(flat.getXsize() == 1 && upright.getYsize() == 1 && flat.maxZ == 1 && upright.maxZ == 1, "should lie against the wall both ways");
         h.setBlock(wall, Blocks.AIR);
         h.assertBlockPresent(Blocks.AIR, tube);
+        h.succeed();
+    }
+
+    /** From a name tag that has a name; the tag stays, the dye is used. */
+    @GameTest(template = "empty")
+    public static void neonSignSaysWhatTheTagSays(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos.south(), Blocks.STONE);
+        h.setBlock(pos, ModBlocks.NEON_SIGN.get());
+        NeonSignBlockEntity sign = h.getBlockEntity(pos);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack tag = new ItemStack(Items.NAME_TAG);
+        player.setItemInHand(InteractionHand.MAIN_HAND, tag);
+        h.useBlock(pos, player);
+        h.assertTrue(sign.text().equals("NEON"), "no name, nothing to write");
+        tag.set(DataComponents.CUSTOM_NAME, Component.literal("Cafe"));
+        h.useBlock(pos, player);
+        h.assertTrue(sign.text().equals("Cafe") && tag.getCount() == 1, "should say Cafe, says " + sign.text());
+        ItemStack dye = new ItemStack(Items.LIME_DYE, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, dye);
+        h.useBlock(pos, player);
+        h.useBlock(pos, player);
+        h.assertTrue(sign.colour() == DyeColor.LIME && dye.getCount() == 1, "one dye");
+        h.setBlock(pos.above(), Blocks.REDSTONE_BLOCK);
+        h.assertBlockProperty(pos, NeonSignBlock.LIT, false);
+        h.setBlock(pos.south(), Blocks.AIR);
+        h.assertBlockNotPresent(ModBlocks.NEON_SIGN.get(), pos);
         h.succeed();
     }
 }

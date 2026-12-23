@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "tag": "rttc:neon_tubes"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:neon_sign"
+  }
+}

@@ -57,6 +57,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BRONZE_INGOT.get());
         basicItem(ModItems.COKE.get());
         basicItem(ModFluids.CREOSOTE.bucket.get());
+        basicItem(ModFluids.EXPERIENCE.bucket.get());
+        withExistingParent("neon_sign", mcLoc("item/generated")).texture("layer0", modLoc("item/neon_sign"));
         basicItem(ModFluids.OIL.bucket.get());
         basicItem(ModFluids.DIESEL.bucket.get());
         basicItem(ModFluids.TAR.bucket.get());
@@ -98,6 +100,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        simpleBlockItem(ModBlocks.EXPERIENCE_DRAIN.get());
         simpleBlockItem(ModBlocks.MONSTER_MACHINE.get());
         simpleBlockItem(ModBlocks.FREEZER.get());
         cubeAll("passenger_tube", modLoc("block/passenger_tube")).renderType("cutout");

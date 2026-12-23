@@ -157,6 +157,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PASSENGER_TUBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PASSENGER_TUBE);
     public static final DeferredItem<BlockItem> FREEZER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FREEZER);
     public static final DeferredItem<BlockItem> MONSTER_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MONSTER_MACHINE);
+    public static final DeferredItem<BlockItem> EXPERIENCE_DRAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPERIENCE_DRAIN);
+    public static final DeferredItem<BlockItem> NEON_SIGN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NEON_SIGN);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

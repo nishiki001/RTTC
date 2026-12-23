@@ -802,6 +802,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("BCB").pattern("DMD").pattern("BCB").define('B', Items.IRON_BARS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.GEMS_DIAMOND)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EXPERIENCE_DRAIN).pattern("BBB").pattern("LGL").pattern("PPP").define('B', Items.IRON_BARS).define('L', Tags.Items.GEMS_LAPIS).define('G', Items.GLASS_BOTTLE).define('P', ModTags.BRONZE_PLATES)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.NEON_SIGN).pattern("TTT").pattern("PRP").define('T', ModTags.NEON_TUBES).define('P', ModTags.IRON_PLATES).define('R', Items.REDSTONE)
+                .unlockedBy("has_tube", has(ModTags.NEON_TUBES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

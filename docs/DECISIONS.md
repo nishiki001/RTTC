@@ -470,3 +470,5 @@
 - 2026-12-23: The passenger tube carries the player with an entity of its own like the zip line does (both extend `machine/Carrier`), lying down (NeoForge's forced pose), because pushing a player through it would fight with their own game's prediction. No power needed: it only takes people.
 - 2026-12-23: The monster machine takes what a monster drops (data map `rttc:monster_bait`) instead of a caught monster: nothing about an entity has to be stored, and packs can add more. It needs no player and no dark, but 40 kJ for each, and stops at 8 of a kind.
 - 2026-12-23: Every item pipe can say how much goes through it, but it only starts to count when a gauge or a board asks, so that the others pay nothing.
+- 2026-12-23: Experience: 20 mB a point, as in most mods. Points are counted from the level and its bar, not from vanilla's total, which also keeps what was spent. The drain takes orbs with `stepOn`, so it never ticks.
+- 2026-12-23: A neon sign gets its text from a name tag instead of a screen of its own: no packet, and vanilla's anvil already limits the length.

@@ -159,3 +159,55 @@ def tube(x, y):
 
 
 draw("passenger_tube", tube)
+
+
+GLOW = [(80, 164, 24), (132, 226, 48), (206, 255, 120)]
+
+
+def drain_top(x, y):
+    """A grate, and something green shines from below."""
+    if x in (0, 15) or y in (0, 15):
+        return BRONZE, 0.75 if x == 0 or y == 0 else 0.4
+    if x % 3 == 0 or y % 3 == 0:
+        return BRONZE, 0.5 if x % 3 and y % 3 != 1 else 0.65
+    return GLOW, 0.4 if (x + y) % 5 else 1
+
+
+def drain_side(x, y):
+    if x in (0, 15) or y in (0, 15):
+        return BRONZE, 0.75 if x == 0 or y == 0 else 0.4
+    if 4 <= x <= 11 and 3 <= y <= 12:
+        if x in (4, 11) or y in (3, 12):
+            return BRONZE, 0.25
+        return GLOW, 0.2 if (x * 2 + y) % 5 else 0.8
+    return BRONZE, 0.58
+
+
+draw("experience_drain_top", drain_top)
+draw("experience_drain_side", drain_side)
+
+
+SIGN = """
+................
+................
+ssssssssssssssss
+................
+.R..R.RRR..RR.R.
+.RR.R.R...R..RR.
+.RRRR.RR..R..RR.
+.R.RR.R...R..RR.
+.R..R.RRR..RR.R.
+................
+................
+ssssssssssssssss
+................
+................
+................
+................
+"""
+sign = Image.new("RGBA", (16, 16))
+for y, row in enumerate(SIGN.split()):
+    for x, c in enumerate(row):
+        if c != ".":
+            sign.putpixel((x, y), (*((255, 84, 70) if c == "R" else shade(STEEL, 0.6)), 255))
+sign.save(OUT.parent / "item/neon_sign.png")

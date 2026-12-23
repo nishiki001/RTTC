@@ -366,6 +366,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.experience_drain", "Experience Drain");
+        add("block.rttc.liquid_experience", "Liquid Experience");
+        add("fluid_type.rttc.liquid_experience", "Liquid Experience");
+        add("item.rttc.liquid_experience_bucket", "Bucket of Liquid Experience");
+        add("message.rttc.experience_drain", "%s of %s points");
+        add("jei.rttc.experience_drain", "Right-click with an empty hand to put a level in, sneak and right-click to take one out. It also takes orbs that fall on it, and fills Glass Bottles. A bucket holds 50 points.");
+        add("block.rttc.neon_sign", "Neon Sign");
+        add("message.rttc.neon_sign", "Use a named Name Tag to write, and a dye to change the colour");
+        add("jei.rttc.neon_sign", "Hang it on a wall. A Name Tag that was named in an anvil writes on it, a dye changes the colour, and you keep the tag. Redstone puts it out.");
         add("block.rttc.freezer", "Freezer");
         add("jei.rttc.freezer", "Makes ice out of a bucket of water, or obsidian out of a bucket of lava, in 5 seconds with 100 V and 800 W. It throws them out at the front.");
         add("message.rttc.freezer.running", "Running. Buckets: %s of %s");

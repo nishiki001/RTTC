@@ -130,6 +130,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         bloomery(ModBlocks.BLAST_FURNACE.get(), "blast_furnace", "fire_bricks");
         simpleBlock(ModBlocks.STEEL_BLOCK.get());
         simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModFluids.EXPERIENCE.block.get(), models().getBuilder("liquid_experience").texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModBlocks.EXPERIENCE_DRAIN.get(), models().cubeBottomTop("experience_drain", modLoc("block/experience_drain_side"), modLoc("block/bronze_casing"), modLoc("block/experience_drain_top")));
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
         simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
         simpleBlock(ModFluids.DIESEL.block.get(), models().getBuilder("diesel").texture("particle", mcLoc("block/water_still")));
@@ -175,6 +177,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        neonSign();
         passengerTube();
         coffeeMachine();
         ModelFile radar = electricMachine("radar", "radar_front");
@@ -795,6 +798,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
             or.end().end();
         }
+    }
+
+    /** Only what holds the letters. */
+    private void neonSign() {
+        BlockModelBuilder model = part("neon_sign", "machine_casing");
+        box(model, "#metal", 0, 0, 15, 16, 1, 16);
+        box(model, "#metal", 0, 15, 15, 16, 16, 16);
+        directional(ModBlocks.NEON_SIGN.get(), state -> model);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

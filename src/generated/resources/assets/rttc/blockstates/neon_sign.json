@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,lit=false": {
+      "model": "rttc:block/neon_sign",
+      "x": 90
+    },
+    "facing=down,lit=true": {
+      "model": "rttc:block/neon_sign",
+      "x": 90
+    },
+    "facing=east,lit=false": {
+      "model": "rttc:block/neon_sign",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "rttc:block/neon_sign",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "rttc:block/neon_sign"
+    },
+    "facing=north,lit=true": {
+      "model": "rttc:block/neon_sign"
+    },
+    "facing=south,lit=false": {
+      "model": "rttc:block/neon_sign",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "rttc:block/neon_sign",
+      "y": 180
+    },
+    "facing=up,lit=false": {
+      "model": "rttc:block/neon_sign",
+      "x": 270
+    },
+    "facing=up,lit=true": {
+      "model": "rttc:block/neon_sign",
+      "x": 270
+    },
+    "facing=west,lit=false": {
+      "model": "rttc:block/neon_sign",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "rttc:block/neon_sign",
+      "y": 270
+    }
+  }
+}

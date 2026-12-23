@@ -81,6 +81,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
@@ -126,6 +127,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class, e -> {
             e.registerFluidType(LiquidLook.tinted(0xFF6B4220), ModFluids.CREOSOTE.type);
             e.registerFluidType(new LiquidLook(RTTC.id("block/oil_still"), RTTC.id("block/oil_flow"), 0xFFFFFFFF, 0xFF101014), ModFluids.OIL.type);
+            e.registerFluidType(LiquidLook.tinted(0xFF7FE02A), ModFluids.EXPERIENCE.type);
             e.registerFluidType(LiquidLook.tinted(0xFFD09A30), ModFluids.DIESEL.type);
             e.registerFluidType(new LiquidLook(RTTC.id("block/tar_still"), RTTC.id("block/tar_flow"), 0xFFFFFFFF, 0xFF1A130C), ModFluids.TAR.type);
         });

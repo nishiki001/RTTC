@@ -62,6 +62,7 @@ public final class ModCreativeTabs {
                         out.accept(ModFluids.OIL.bucket.get());
                         out.accept(ModFluids.DIESEL.bucket.get());
                         out.accept(ModFluids.TAR.bucket.get());
+                        out.accept(ModFluids.EXPERIENCE.bucket.get());
                         out.accept(ModItems.ASPHALT.get());
                         out.accept(ModItems.ASPHALT_SLAB.get());
                         out.accept(ModItems.BLAST_FURNACE.get());
@@ -79,6 +80,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.NEON_SIGN.get());
+                        out.accept(ModItems.EXPERIENCE_DRAIN.get());
                         out.accept(ModItems.MONSTER_MACHINE.get());
                         out.accept(ModItems.FREEZER.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());

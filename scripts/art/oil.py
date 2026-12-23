@@ -12,6 +12,7 @@ from ramps import BRONZE, STEEL, shade
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 TAR = [(12, 8, 6), (24, 17, 12), (38, 28, 20), (62, 48, 34)]
 DIESEL = [(110, 70, 12), (164, 112, 24), (212, 158, 48), (240, 200, 96)]
+EXPERIENCE = [(44, 104, 8), (88, 164, 20), (132, 220, 44), (206, 255, 120)]
 ASPHALT = [(22, 22, 25), (38, 38, 42), (54, 54, 59), (74, 74, 80)]
 YELLOW = [(120, 78, 12), (176, 122, 20), (222, 164, 32), (248, 200, 64)]
 OIL = [(6, 6, 8), (14, 14, 18), (24, 24, 30), (44, 44, 54)]
@@ -47,6 +48,7 @@ for name, colours in (("oil", OIL), ("tar", TAR)):
     liquid(name, colours)
     bucket(name, colours)
 bucket("diesel", DIESEL)
+bucket("liquid_experience", EXPERIENCE)
 
 gravel = vanilla("block/gravel")
 asphalt = Image.new("RGBA", (16, 16))

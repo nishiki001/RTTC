@@ -129,6 +129,15 @@ The game's own discs fit, and there are three of **our own records**, which also
 
 Light in a colour, for signs and ceilings. They need no electricity. **Right-click** one with an empty hand to turn it. A redstone signal puts it out, so a [logic plate](Logic.md) with a clock makes it blink. Eight tubes around another dye change their colour.
 
+## Neon Sign
+
+| | | |
+|---|---|---|
+| Red Neon Tube | Red Neon Tube | Red Neon Tube |
+| Iron Plate | Redstone Dust | Iron Plate |
+
+**Big glowing letters**, as high as a block; any colour of tube will do. Name a **Name Tag** in an anvil and right-click the sign with it to write that; you keep the tag. A **dye** changes the colour. Long texts reach over the blocks beside it, up to 8 blocks wide, then the letters get smaller. A redstone signal puts it out.
+
 ## Paintings
 
 Hang up a few vanilla Paintings, and you find six of ours among them: a factory in the evening, gears, a blueprint, a train, a warning sign and an atom.
