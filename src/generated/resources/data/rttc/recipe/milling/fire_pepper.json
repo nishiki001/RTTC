@@ -1,0 +1,10 @@
+{
+  "type": "rttc:milling",
+  "ingredient": {
+    "item": "rttc:fire_pepper"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:blaze_powder"
+  }
+}

@@ -607,3 +607,4 @@
 - 2026-12-25: **Balloons** are entities on vanilla's leash (`Leashable`), only that the balloon pulls. They lift with levitation and slow falling, which work for animals and players alike and don't get anybody kicked for flying. Not for lamps or crates: blocks that move need a system of their own.
 - 2026-12-25: The wiki has **eight chapters**. Rocket fuel used to need an oil well that no step had led to; now a Refinery also takes **ethanol**, two buckets for one, so that a farm is enough.
 - 2026-12-25: No quest system. The manual **ticks off a short list at the start of each chapter**, out of our advancements. In the wiki it is a comment, `<!-- goals: iron plate -->`, which nobody sees on the web.
+- 2026-12-25: **Odd crops instead of crop breeding.** `OddCropBlock` has one `Need`, checked in its random tick and for bone meal, so Greenhouse, Sprinkler and Cultivator keep to it by themselves. Bees set the age directly and don't; that is fine.

@@ -27,7 +27,7 @@ The land is wide and flat, with craters, table mountains and long, winding **can
 
 | Block | Where | Use |
 |---|---|---|
-| Mars Dust | on top | Melts into Glass |
+| Mars Dust | on top | Melts into Glass, and [Mars Potatoes](Farming.md#odd-crops) grow on it |
 | Mars Stone, Banded Mars Stone | below, and in the cliffs | 4 in a square make 4 **Mars Bricks** |
 | Ice | in the canyons | Water, and oxygen from it |
 | Niobium Ore | below height 45, needs a **diamond pickaxe** | Raw Niobium |
@@ -48,4 +48,4 @@ Somebody was here, too. About one every 300 blocks:
 - **A habitat** out of Mars Bricks. It has a door, a crafting table and a bed that you had better not use. Its [oxygen vent](Moon.md#oxygen-vent), tank and accumulator are still good: close the holes in the wall and the roof, bring oxygen and power, and you can live there.
 - **A greenhouse**, rarely. Hardly a pane is whole, but there is a [lemon](Farming.md#fruit-trees) sapling in it.
 
-In the barrels are canned food, coffee, circuits, titanium plates and batteries, and always one better thing: **niobium**, moon crystals, diamonds, or very rarely an empty helmet or boots of an [Eclipse Suit](Gear.md#eclipse-suit).
+In the barrels are canned food, coffee, circuits, titanium plates, batteries and often a few **[Mars Potatoes](Farming.md#odd-crops)**, which give you lithium. There is always one better thing, too: **niobium**, moon crystals, diamonds, or very rarely an empty helmet or boots of an [Eclipse Suit](Gear.md#eclipse-suit).

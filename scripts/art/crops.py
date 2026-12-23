@@ -415,3 +415,143 @@ for name, (wood, leaves, blossom, ripe) in TREES.items():
         put(sapling, x, y + 1, ripe[2])
         put(sapling, x + 1, y + 1, ripe[2])
     sapling.save(OUT / f"block/{name}_sapling.png", optimize=True)
+
+
+# the odd ones
+PEPPER = [(110, 14, 8), (196, 34, 14), (246, 92, 24), (255, 196, 72)]
+BELL = [(70, 74, 150), (128, 140, 220), (192, 206, 252), (248, 252, 255)]
+SLIME = [(40, 92, 34), (78, 146, 62), (118, 190, 92), (176, 232, 146)]
+RUST = [(74, 34, 20), (122, 58, 32), (168, 88, 50), (206, 128, 82)]
+DUSK = [(24, 44, 52), (38, 72, 76), (58, 104, 98), (90, 140, 124)]
+
+
+def fire_pepper(stage):
+    im, noise = Image.new("RGBA", (16, 16)), random.Random(9)
+    for i, x in enumerate((3, 8, 13)):
+        height = (3, 7, 10, 11)[stage] + (0, 2, -1)[i]
+        stem(im, noise, x, height, GREEN)
+        for y in range(16 - height, 14, 2):
+            for side in (-1, 1):
+                put(im, x + side, y + (side + 1) // 2, noise.choice(GREEN[1:]))
+                if stage and noise.random() < 0.6:
+                    put(im, x + 2 * side, y + 1, noise.choice(GREEN[:3]))
+        if stage >= 2:
+            ramp = PEPPER if stage == 3 else GREEN
+            for dx, y in ((-2, 17 - height), (2, 19 - height), (-1, 22 - height)):
+                for step in range(4 if stage == 3 else 2):
+                    put(im, x + dx, y + step, ramp[(2, 1, 1, 0)[step]])
+    return im
+
+
+def moonbell(stage):
+    """Hanging bells on a bent stem."""
+    im, noise = Image.new("RGBA", (16, 16)), random.Random(4)
+    for i, x in enumerate((2, 7, 12)):
+        height, side = (3, 6, 10, 12)[stage] + (0, 2, -1)[i], 1 if i % 2 else -1
+        tx, ty = stem(im, noise, x, height, DUSK)
+        for y in range(ty + 4, 15, 3):
+            put(im, x - side, y, noise.choice(DUSK[1:]))
+            put(im, x - 2 * side, y - 1, noise.choice(DUSK[1:]))
+        if stage >= 2:
+            put(im, tx + side, ty, DUSK[2])
+            for dx, dy, c in ((1, 1, 1), (2, 1, 1), (1, 2, 2), (2, 2, 2), (0, 3, 1), (1, 3, 3), (2, 3, 2), (3, 3, 1)) if stage == 3 else ((1, 1, 0), (1, 2, 1)):
+                put(im, tx + side * dx, ty + dy, BELL[c])
+    return im
+
+
+def slime_bulb(stage):
+    """Round lumps that get fatter."""
+    im = Image.new("RGBA", (16, 16))
+    size = (1.2, 2.0, 2.8, 3.6)[stage]
+    for cx, lift in ((4, 0), (11.5, 0), (7.5, (0, 0, 4, 6)[stage])):
+        cy = 16 - size - lift
+        for x in range(16):
+            for y in range(16):
+                far = (x - cx) ** 2 + (y + 0.5 - cy) ** 2
+                if far <= size ** 2:
+                    light = (cx - x) + (cy - y)
+                    put(im, x, y, SLIME[0] if far > (size - 0.9) ** 2 else SLIME[3] if light > size * 0.7 else SLIME[1] if light < -size * 0.5 else SLIME[2])
+        if stage == 3:
+            put(im, round(cx), round(cy), SLIME[0])
+    return im
+
+
+def mars_potato(stage):
+    """Broad dark leaves close to the ground, at last with pale flowers and the first potatoes to be seen."""
+    im, noise = Image.new("RGBA", (16, 16)), random.Random(6)
+    for cx, lift in ((3, 0), (12, 1), (8, 2)):
+        height = (3, 6, 8, 9)[stage] + (lift if stage else 0)
+        stem(im, noise, cx, height, DUSK)
+        for k, y in enumerate(range(16 - height, 15, 2)):
+            for side in (-1, 1):
+                for step in range(1, (2, 3, 4, 4)[stage]):
+                    put(im, cx + side * step, y + (step - 1) // 2 + (side + 1) // 2, (DUSK[3], DUSK[2], DUSK[1])[step - 1])
+        if stage == 3:
+            for dx, dy, c in ((0, -1, 3), (-1, 0, 2), (1, 0, 2), (0, 0, 3)):
+                put(im, cx + dx, 16 - height + dy, ((0, 0, 0), (0, 0, 0), (226, 196, 214), (250, 238, 244))[c])
+            for dx, dy, c in ((-1, 14, 2), (0, 14, 3), (1, 14, 1), (-1, 15, 1), (0, 15, 1), (1, 15, 0)):
+                put(im, cx + dx + 1, dy, RUST[c])
+    return im
+
+
+PEPPERS = """
+................
+...........##...
+..........#ff#..
+.........#ff#...
+........#ff##...
+......##gg##....
+.....#dcggb#....
+....#dccbbb#....
+....#ccbbbb#....
+...#ccbbbba#....
+...#cbbbba#.....
+..#cbbbba#......
+..#bbbaa#.......
+.#bbaa##........
+.#a###..........
+.##.............
+"""
+BELLS = """
+................
+......####......
+.....#ffff#.....
+....#f####f#....
+....#f#...#f#...
+...##f##...#f#..
+..#abba#...###..
+..#bccb#..#ab#..
+.#abdcba#.#bcb#.
+.#bcddcb#.#bdc#.
+.#bcddcb#.#cdc#.
+#abcdccba#abcba#
+#bb#cc#bb##b#b#.
+.##.##.##..#.#..
+................
+................
+"""
+BULB = """
+................
+.......##.......
+......#ff#......
+.....##ff#......
+......#ff##.....
+....##bbbb##....
+...#bdddbbba#...
+..#bdddbbbbba#..
+..#bddbbbbbba#..
+.#bbdbbbbbbbaa#.
+.#bbbbbbbbbbaa#.
+.#abbbbbbbbbaa#.
+..#abbbbbbaaa#..
+...#aaaaaaaa#...
+....########....
+................
+"""
+for i in range(4):
+    for plant in (fire_pepper, moonbell, slime_bulb, mars_potato):
+        plant(i).save(OUT / f"block/{plant.__name__}_stage{i}.png", optimize=True)
+drawn(PEPPERS, {"#": (62, 10, 8), "a": PEPPER[0], "b": PEPPER[1], "c": PEPPER[2], "d": PEPPER[3], "f": GREEN[2], "g": GREEN[1]}).save(OUT / "item/fire_pepper.png", optimize=True)
+drawn(BELLS, {"#": (30, 34, 76), "a": BELL[0], "b": BELL[1], "c": BELL[2], "d": BELL[3], "f": DUSK[2]}).save(OUT / "item/moonbell.png", optimize=True)
+drawn(BULB, {"#": (22, 54, 20), "a": SLIME[1], "b": SLIME[2], "d": SLIME[3], "f": GREEN[2]}).save(OUT / "item/slime_bulb.png", optimize=True)
+recoloured("potato", RUST).save(OUT / "item/mars_potato.png", optimize=True)

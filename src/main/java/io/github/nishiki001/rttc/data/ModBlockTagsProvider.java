@@ -101,6 +101,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.RICE_EARS.get());
+        ModBlocks.ODD_CROPS.forEach(crop -> tag(BlockTags.CROPS).add(crop.get()));
         ModBlocks.TIMBER.forEach((timber, parts) -> {
             tag(timber.logs).add(parts.log().get(), parts.wood().get(), parts.strippedLog().get(), parts.strippedWood().get());
             tag(BlockTags.LOGS_THAT_BURN).addTag(timber.logs);

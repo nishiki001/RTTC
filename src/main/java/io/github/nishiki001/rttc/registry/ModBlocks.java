@@ -30,6 +30,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
+import io.github.nishiki001.rttc.content.farming.OddCropBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
@@ -60,8 +61,11 @@ import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.WoodworkingBenchBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import java.util.Optional;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -670,6 +674,18 @@ public final class ModBlocks {
     /** The seeds are the harvest: full of oil. */
     public static final DeferredBlock<SeedCropBlock> RAPESEED = ModRegistries.BLOCKS.register("rapeseed",
             () -> new SeedCropBlock(() -> ModItems.RAPESEED.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    /** Each has a rule of its own, and is its own seed. */
+    public static final DeferredBlock<OddCropBlock> FIRE_PEPPER = oddCrop("fire_pepper", OddCropBlock.Need.LAVA, () -> ModItems.FIRE_PEPPER.get());
+    public static final DeferredBlock<OddCropBlock> MOONBELL = oddCrop("moonbell", OddCropBlock.Need.NIGHT, () -> ModItems.MOONBELL.get());
+    public static final DeferredBlock<OddCropBlock> SLIME_BULB = oddCrop("slime_bulb", OddCropBlock.Need.DARK, () -> ModItems.SLIME_BULB.get());
+    public static final DeferredBlock<OddCropBlock> MARS_POTATO = oddCrop("mars_potato", OddCropBlock.Need.MARS_DUST, () -> ModItems.MARS_POTATO.get());
+    public static final List<DeferredBlock<OddCropBlock>> ODD_CROPS = List.of(FIRE_PEPPER, MOONBELL, SLIME_BULB, MARS_POTATO);
+
+    private static DeferredBlock<OddCropBlock> oddCrop(String name, OddCropBlock.Need need, Supplier<ItemLike> seed) {
+        return ModRegistries.BLOCKS.register(name, () -> new OddCropBlock(need, seed, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
+                .lightLevel(state -> need == OddCropBlock.Need.NIGHT && state.getValue(CropBlock.AGE) == CropBlock.MAX_AGE ? 7 : 0)));
+    }
+
     /** Two halves: under water, and above it what you harvest. */
     public static final DeferredBlock<RiceBlock> RICE = ModRegistries.BLOCKS.register("rice",
             () -> new RiceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.WET_GRASS)));

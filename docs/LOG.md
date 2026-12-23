@@ -88,3 +88,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Checklists in the Manual
 - **What:** every chapter in the manual begins with a short list of what there is to do, and ticks off what you have done. Each player has their own.
 - **How to see it:** press H and open a chapter.
+
+### Odd Crops
+- **What:** four plants that each want one odd thing. Fire Peppers grow by lava and become blaze powder, Moonbells grow at night and leave glowstone dust, Slime Bulbs grow in the dark and leave slimeballs, and Mars Potatoes grow on Mars Dust and give lithium.
+- **Also:** right-click one, and it says what it is waiting for. Greenhouse, sprinkler and Cultivator work with all of them.
+- **How to get it:** crimson roots, tall grass at night, tall grass in a swamp, ruins on Mars.
+- **Not tried by hand:** a large field of each with a Cultivator.

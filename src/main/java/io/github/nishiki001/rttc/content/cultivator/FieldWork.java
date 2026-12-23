@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.cultivator;
 
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
+import io.github.nishiki001.rttc.content.farming.OddCropBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.farming.Trees;
@@ -225,7 +226,8 @@ final class FieldWork {
 
     private void plant(BlockPos pos, BlockState soil) {
         BlockState planted = this.seed.getBlock().defaultBlockState();
-        boolean needsField = this.plan == Plan.STEMS || planted.getBlock() instanceof CropBlock || planted.getBlock() instanceof RiceBlock;
+        boolean needsField = this.plan == Plan.STEMS || planted.getBlock() instanceof RiceBlock
+                || (planted.getBlock() instanceof OddCropBlock odd ? odd.needsField() : planted.getBlock() instanceof CropBlock);
         boolean tillable = soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK);
         if (!(planted.getBlock() instanceof RiceBlock ? state(pos).getFluidState().isSourceOfType(Fluids.WATER) && state(pos.above()).isAir() : state(pos).getFluidState().isEmpty())
                 || !(needsField && tillable) && !planted.canSurvive(this.level, pos)) {

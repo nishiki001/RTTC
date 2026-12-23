@@ -468,6 +468,14 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<ItemNameBlockItem> RAPESEED = ModRegistries.ITEMS.register("rapeseed", () -> new ItemNameBlockItem(ModBlocks.RAPESEED.get(), new Item.Properties()));
+    /** Hot: no fire hurts for a while. */
+    public static final DeferredItem<ItemNameBlockItem> FIRE_PEPPER = ModRegistries.ITEMS.register("fire_pepper", () -> new ItemNameBlockItem(ModBlocks.FIRE_PEPPER.get(), new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible().effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600), 1).build())));
+    public static final DeferredItem<ItemNameBlockItem> MOONBELL = ModRegistries.ITEMS.register("moonbell", () -> new ItemNameBlockItem(ModBlocks.MOONBELL.get(), new Item.Properties()));
+    public static final DeferredItem<ItemNameBlockItem> SLIME_BULB = ModRegistries.ITEMS.register("slime_bulb", () -> new ItemNameBlockItem(ModBlocks.SLIME_BULB.get(), new Item.Properties()));
+    public static final DeferredItem<ItemNameBlockItem> MARS_POTATO = ModRegistries.ITEMS.register("mars_potato", () -> new ItemNameBlockItem(ModBlocks.MARS_POTATO.get(), new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build())));
+    public static final List<DeferredItem<ItemNameBlockItem>> ODD_CROPS = List.of(FIRE_PEPPER, MOONBELL, SLIME_BULB, MARS_POTATO);
     public static final DeferredItem<ItemNameBlockItem> FLAX_SEEDS = ModRegistries.ITEMS.register("flax_seeds",
             () -> new ItemNameBlockItem(ModBlocks.FLAX.get(), new Item.Properties()));
     /** Its own seed. */

@@ -141,6 +141,20 @@ public final class CultivatorTests {
         });
     }
 
+    /** Mars Potatoes go on Mars Dust, and no soil is tilled for them in vain. */
+    @GameTest(template = EMPTY)
+    public static void marsPotatoesNeedNoField(GameTestHelper h) {
+        CultivatorBlockEntity machine = machine(h);
+        plan(machine, ModItems.MARS_POTATO, 5);
+        h.setBlock(plant(1).below(), ModBlocks.MARS_DUST.get());
+        visit(h, machine, 1);
+        visit(h, machine, 2);
+        h.assertBlockPresent(ModBlocks.MARS_POTATO.get(), plant(1));
+        h.assertBlockPresent(Blocks.DIRT, plant(2).below());
+        h.assertBlockPresent(Blocks.AIR, plant(2));
+        h.succeed();
+    }
+
     @GameTest(template = EMPTY)
     public static void cropsAreCutAndPlantedAgain(GameTestHelper h) {
         CultivatorBlockEntity machine = machine(h);

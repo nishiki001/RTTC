@@ -25,6 +25,21 @@ It grows in water and is two blocks tall. You harvest only the top, and the plan
 
 Bone meal works on both crops. Seeds and rice go into the composter, and chickens like them.
 
+## Odd Crops
+
+![Fire Pepper by the lava, Moonbell at night, Slime Bulb in a cellar and Mars Potato on Mars Dust](images/odd_crops.png)
+
+Four plants that don't care for light, but want something else. **Right-click one to see what it is waiting for.** Each is its own seed, and a ripe one gives 1 to 4 of them back.
+
+| Crop | Where to find the first one | Grows only | What for |
+|---|---|---|---|
+| **Fire Pepper** | crimson roots in the Nether | with **lava within 2 blocks** | 1 blaze powder in a [millstone](Water-Power.md#millstone). Eat one, and fire doesn't hurt for 30 seconds |
+| **Moonbell** | tall grass, **at night** | **at night**, with nothing but glass above it. On the Moon all the time | 1 glowstone dust, and it glows |
+| **Slime Bulb** | tall grass in a swamp | **in the dark**: a light of 7 or less, so in a cellar | 1 slimeball |
+| **Mars Potato** | the barrels in the [ruins on Mars](Mars.md#ruins) | on **Mars Dust**, not on farmland | lithium in an [Electrolyzer](Electricity.md#machines), or a good meal |
+
+The first three grow on farmland like any crop. On the Moon and on Mars all of them need air from a [greenhouse](#greenhouse), and at home a greenhouse and a [sprinkler](#sprinkler) make them faster. A [Cultivator](#cultivator) looks after them, too. But none of these makes a plant forget its rule. Only bees do.
+
 ## Canned Food
 
 **8 Tin Cans**

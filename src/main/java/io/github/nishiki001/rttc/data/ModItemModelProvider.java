@@ -45,6 +45,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TANNING_AGENT.get());
         basicItem(ModItems.FLAX_SEEDS.get());
         basicItem(ModItems.RAPESEED.get());
+        ModItems.ODD_CROPS.forEach(crop -> basicItem(crop.get()));
         for (Liquid liquid : List.of(ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL)) {
             basicItem(liquid.bucket.get());
         }

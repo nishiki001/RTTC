@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
+import java.util.Map;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -72,6 +73,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.FLAX.get(), block -> createCropDrops(block, Items.STRING, ModItems.FLAX_SEEDS.get(), ripeFlax));
         add(ModBlocks.RAPESEED.get(), block -> createCropDrops(block, ModItems.RAPESEED.get(), ModItems.RAPESEED.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE))));
+        Map.of(ModBlocks.FIRE_PEPPER, ModItems.FIRE_PEPPER, ModBlocks.MOONBELL, Items.GLOWSTONE_DUST, ModBlocks.SLIME_BULB, Items.SLIME_BALL, ModBlocks.MARS_POTATO, ModItems.MARS_POTATO)
+                .forEach((crop, harvest) -> add(crop.get(), block -> createCropDrops(block, harvest.asItem(), crop.asItem(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE)))));
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
             dropSelf(machine.get());
         }

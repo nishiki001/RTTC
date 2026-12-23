@@ -832,6 +832,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK, 0);
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
+        electrolyzing(output, ModItems.LITHIUM, 1, ModItems.MARS_POTATO, 0);
         electrolyzing(output, ModItems.MOON_ROCK, 1, ModBlocks.MOON_DUST, 250);
         output.accept(RTTC.id("electrolyzing/oxygen"), new ElectrolyzingRecipe(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), ItemStack.EMPTY, List.of(), FluidType.BUCKET_VOLUME), null);
         output.accept(RTTC.id("electrolyzing/titanium_pile"), new ElectrolyzingRecipe(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME),
@@ -862,7 +863,7 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private static void electrolyzing(RecipeOutput output, ItemLike result, int count, ItemLike from, int oxygen) {
-        output.accept(RTTC.id("electrolyzing/" + getItemName(result)), new ElectrolyzingRecipe(Ingredient.of(from), new ItemStack(result, count), oxygen), null);
+        output.accept(RTTC.id("electrolyzing/" + getItemName(from)), new ElectrolyzingRecipe(Ingredient.of(from), new ItemStack(result, count), oxygen), null);
     }
 
     private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
@@ -1245,6 +1246,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_log", has(ItemTags.LOGS)).save(output, RTTC.id("milling/logs"));
         milling(output, Items.BONE, Items.BONE_MEAL, 6);
         milling(output, Items.BLAZE_ROD, Items.BLAZE_POWDER, 4);
+        milling(output, ModItems.FIRE_PEPPER.get(), Items.BLAZE_POWDER, 1);
         milling(output, Items.SUGAR_CANE, Items.SUGAR, 2);
         milling(output, Items.WHEAT, ModItems.FLOUR.get(), 1);
         milling(output, Items.COBBLESTONE, Items.GRAVEL, 1);

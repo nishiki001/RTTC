@@ -142,6 +142,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
             simpleBlock(ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), models().cross(sapling, modLoc("block/" + sapling)).renderType("cutout"));
         }
         crop(ModBlocks.FLAX.get(), "flax", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
+        for (var crop : ModBlocks.ODD_CROPS) {
+            crop(crop.get(), crop.getId().getPath(), CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
+        }
         crop(ModBlocks.RAPESEED.get(), "rapeseed", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);

@@ -339,7 +339,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R14, a road through all of it** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
 - [x] A. **Eight chapters** instead of six: fuel has one of its own, before the rocket needs it, and so have Mars and fusion. Rocket fuel also out of ethanol, so that nobody has to find oil.
 - [x] B. **The manual ticks off** what a player has done: a short list at the start of each chapter, out of the advancements that exist.
-- [ ] C. **A few odd crops**, each with one clear rule of its own (steam, lava, moonlight, Mars dust under glass). The Cultivator and the Greenhouse keep to the rules. One from Mars gives lithium.
+- [x] C. **Four odd crops**, each with one clear rule of its own (lava, night, darkness, Mars Dust). The Cultivator and the Greenhouse keep to the rules. One from Mars gives lithium.
 - [ ] D. Maybe a **keg**: a few drinks and mugs to put on a table, for fun more than for effects.
 - Not: crop breeding (the bees do that), a theme park (loops fight the trains), a weather and time machine (bad for others on a server).
 

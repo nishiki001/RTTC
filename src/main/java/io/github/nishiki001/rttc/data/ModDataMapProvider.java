@@ -42,6 +42,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.MANGO, new Compostable(0.65F), false)
                 .add(ModItems.RICE, new Compostable(0.3F), false)
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
+        ModItems.ODD_CROPS.forEach(crop -> builder(NeoForgeDataMaps.COMPOSTABLES).add(crop, new Compostable(0.65F), false));
         var goods = builder(ExportGoods.ITEMS);
         goods.add(ModItems.IRON_PLATE, new ExportGoods(256, 48, 1), false);
         goods.add(ModItems.BRONZE_INGOT, new ExportGoods(256, 44, 1), false);

@@ -41,6 +41,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TANNING_AGENT.get());
                         out.accept(ModItems.FLAX_SEEDS.get());
                         out.accept(ModItems.RAPESEED.get());
+                        ModItems.ODD_CROPS.forEach(out::accept);
                         out.accept(ModItems.RICE.get());
                         out.accept(ModItems.RICE_BREAD.get());
                         out.accept(ModItems.RICE_BALL.get());

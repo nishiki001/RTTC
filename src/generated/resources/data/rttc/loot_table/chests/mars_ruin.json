@@ -107,14 +107,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
+                "max": 3.0,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:potato",
-          "weight": 2
+          "name": "rttc:mars_potato",
+          "weight": 8
         }
       ],
       "rolls": {

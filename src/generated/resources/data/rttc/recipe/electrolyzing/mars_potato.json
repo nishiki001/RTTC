@@ -1,0 +1,10 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "rttc:mars_potato"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:lithium"
+  }
+}

@@ -3,6 +3,9 @@
     "rttc:coffee_beans": {
       "chance": 0.3
     },
+    "rttc:fire_pepper": {
+      "chance": 0.65
+    },
     "rttc:flax_seeds": {
       "chance": 0.3
     },
@@ -18,6 +21,12 @@
     "rttc:maple_sapling": {
       "chance": 0.3
     },
+    "rttc:mars_potato": {
+      "chance": 0.65
+    },
+    "rttc:moonbell": {
+      "chance": 0.65
+    },
     "rttc:rapeseed": {
       "chance": 0.3
     },
@@ -26,6 +35,9 @@
     },
     "rttc:rice_bread": {
       "chance": 0.85
+    },
+    "rttc:slime_bulb": {
+      "chance": 0.65
     },
     "rttc:tea_leaves": {
       "chance": 0.3
