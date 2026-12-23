@@ -124,6 +124,25 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry) or a 
 - It takes **40 kW with 1000 V** all the time. A redstone signal turns it off.
 - Monsters with a name tag may stay, and bosses don't care. Zombie villagers are monsters too: name one that you want to cure.
 
+## Matter Fabricator
+
+**Makes something out of nothing.** Put one thing in, and it makes copies of it for as long as it has power. The original stays.
+
+- It takes **80 kW with 1000 V**, most of what a [steam turbine](Nuclear.md#steam-turbine) makes. With less it is slower.
+- One round takes 50 seconds with full power and gives:
+
+| Copies | How many |
+|---|---|
+| Diamond, Emerald | 1 |
+| Ender Pearl | 2 |
+| Raw Gold | 4 |
+| Raw Iron, Slime Ball, Obsidian, Amethyst Shard, Prismarine Crystals | 8 |
+| Raw Copper, Raw Tin | 12 |
+| Redstone, Lapis Lazuli, Nether Quartz, Glowstone Dust | 16 |
+| Clay Ball | 32 |
+
+It can't copy anything that burns, uranium or netherite.
+
 ## Building it
 
 Electric machines are built into a **Machine Casing** of 4 steel plates and 4 iron plates, so you need [steel](Coke-and-Steel.md) first. Most also need **Copper Coils** and a **Circuit**.

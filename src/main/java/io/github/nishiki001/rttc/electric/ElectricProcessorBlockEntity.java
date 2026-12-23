@@ -17,7 +17,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Turns one item into another with electricity. With less power than it wants it works slower. It only takes power while it works. */
 public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEntity implements MenuProvider, ElectricBlock.Ticking {
-    static final int DATA_PROGRESS = 0, DATA_RECEIVED = 1, DATA_LOSS = 2, DATA_WORKING = 3, DATA_POWER = 4, DATA_SIZE = 5;
+    static final int DATA_PROGRESS = 0, DATA_RECEIVED = 1, DATA_LOSS = 3, DATA_WORKING = 4, DATA_POWER = 5, DATA_SIZE = 7;
+    /** Only 16 bits of a number get to the client, so the watts are sent in two parts, the lower one first. */
+    static final int DATA_BITS = 15;
     /** How long it looks busy after it last was, so that it doesn't flicker. */
     private static final int GLOW = 10;
 
@@ -32,10 +34,12 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
         public int get(int index) {
             return switch (index) {
                 case DATA_PROGRESS -> (int) (progress() * 1000);
-                case DATA_RECEIVED -> port.received();
+                case DATA_RECEIVED -> port.received() & (1 << DATA_BITS) - 1;
+                case DATA_RECEIVED + 1 -> port.received() >> DATA_BITS;
                 case DATA_LOSS -> (int) Math.round(port.loss() * 100);
                 case DATA_WORKING -> working ? 1 : 0;
-                default -> watts;
+                case DATA_POWER -> watts & (1 << DATA_BITS) - 1;
+                default -> watts >> DATA_BITS;
             };
         }
 
@@ -49,12 +53,12 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
     };
 
     /** ticks is how long one result takes with full power. */
-    protected ElectricProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts, int ticks, SoundEvent sound) {
+    protected ElectricProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Voltage voltage, int watts, int ticks, SoundEvent sound) {
         super(type, pos, state, watts / 20.0 * ticks, sound);
         this.watts = watts;
         this.energy = new EnergyStore(watts / 20.0 * 2, watts / 20.0);
         this.energy.setOpen(false);
-        this.port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+        this.port = new StorePort(this, ElectricPort.Role.MACHINE, voltage, this.energy, true);
     }
 
     @Override

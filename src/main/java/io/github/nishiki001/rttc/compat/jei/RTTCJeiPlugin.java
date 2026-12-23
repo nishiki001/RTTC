@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
@@ -44,6 +45,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
             ProcessingCategory.Machine.onShaft(ModRecipes.STAMPING, ModBlocks.STAMP_MILL, StampMillBlockEntity.TICKS, StampMillBlockEntity.POWER, StampMillBlockEntity.MIN_SPEED),
             ProcessingCategory.Machine.electric(ModRecipes.MACERATING, ModBlocks.MACERATOR, MaceratorBlockEntity.TICKS, MaceratorBlockEntity.WATTS),
             ProcessingCategory.Machine.electric(ModRecipes.PRESSING, ModBlocks.PLATE_PRESS, PlatePressBlockEntity.TICKS, PlatePressBlockEntity.WATTS),
+            ProcessingCategory.Machine.electric(ModRecipes.COPYING, ModBlocks.MATTER_FABRICATOR, MatterFabricatorBlockEntity.TICKS, MatterFabricatorBlockEntity.WATTS),
             ProcessingCategory.Machine.electric(ModRecipes.ELECTRIC_SMELTING, ModBlocks.ELECTRIC_FURNACE, ElectricFurnaceBlockEntity.TICKS, ElectricFurnaceBlockEntity.WATTS));
 
     @Override
@@ -82,7 +84,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
         for (DeferredHolder<?, ? extends ItemLike> item : List.<DeferredHolder<?, ? extends ItemLike>>of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.LOCOMOTIVE, ModItems.TANK_CART, ModItems.TUNNEL_BORE,
                 ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.COPPER_CABLE, ModItems.INSULATED_COPPER_CABLE, ModItems.ACCUMULATOR, ModBlocks.DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.FILLER, ModBlocks.LAMP, ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR, ModBlocks.QUARRY, ModBlocks.LANDMARK,
-                ModItems.MANUAL, ModBlocks.BLOCK_BREAKER, ModBlocks.BLOCK_PLACER, ModItems.GAUGE, ModItems.LOGIC_PLATE, ModItems.HOT_AIR_BALLOON, ModItems.STEAM_CANNON, ModItems.RADIO, ModItems.CATWALK, ModBlocks.SHUTTER, ModItems.DYNAMITE, ModItems.STICKY_DYNAMITE, ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE, ModBlocks.PUMP, ModFluids.OIL.bucket, ModFluids.DIESEL.bucket, ModFluids.TAR.bucket, ModBlocks.ASPHALT, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModItems.DIESEL_LOCOMOTIVE, ModBlocks.WORLD_ANCHOR, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.WORKBENCH, ModItems.LINKING_TOOL, ModBlocks.REACTOR, ModBlocks.STEAM_TURBINE, ModItems.FUEL_ROD, ModItems.COOLANT_CHANNEL, ModItems.NEUTRON_REFLECTOR,
+                ModItems.MANUAL, ModBlocks.BLOCK_BREAKER, ModBlocks.BLOCK_PLACER, ModItems.GAUGE, ModItems.LOGIC_PLATE, ModBlocks.MATTER_FABRICATOR, ModItems.HOT_AIR_BALLOON, ModItems.STEAM_CANNON, ModItems.RADIO, ModItems.CATWALK, ModBlocks.SHUTTER, ModItems.DYNAMITE, ModItems.STICKY_DYNAMITE, ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE, ModBlocks.PUMP, ModFluids.OIL.bucket, ModFluids.DIESEL.bucket, ModFluids.TAR.bucket, ModBlocks.ASPHALT, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModItems.DIESEL_LOCOMOTIVE, ModBlocks.WORLD_ANCHOR, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.WORKBENCH, ModItems.LINKING_TOOL, ModBlocks.REACTOR, ModBlocks.STEAM_TURBINE, ModItems.FUEL_ROD, ModItems.COOLANT_CHANNEL, ModItems.NEUTRON_REFLECTOR,
                 ModItems.STATION_RAIL, ModItems.SIGNAL_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
             registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
         }

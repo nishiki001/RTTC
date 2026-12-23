@@ -54,7 +54,7 @@ stage is water and wind.
 12. **[Electricity](Electricity.md).** A Dynamo on a windmill or steam engine, some copper cables, and a Macerator that makes 2 ingots out of every ore. The Electric Furnace also smelts iron, so the
     bloomery can retire, and the Plate Press makes a plate from every ingot. Then come [battery tools](Gear.md#battery) and a jetpack.
 13. **[1000 volts](Electricity.md#1000-volts).** An alternator turns the beam engine into 48 kW, transformers bring that to every corner of the base, a Tesla Coil guards it, and a [Quarry](Electricity.md#quarry) digs for you.
-14. **[Nuclear power](Nuclear.md).** Uranium from deep down, a hall of Reactor Casing, and a core that you lay out yourself. A good one drives two Steam Turbines with 96 kW each. A bad one leaves a crater.
+14. **[Nuclear power](Nuclear.md).** Uranium from deep down, a hall of Reactor Casing, and a core that you lay out yourself. A good one drives two Steam Turbines with 96 kW each. A bad one leaves a crater. With that much power, a [Matter Fabricator](Electricity.md#matter-fabricator) makes diamonds out of nothing.
 
 **[Oil](Oil.md)** is for whenever you find it. A pump works from the steam age on. As soon as you have electricity, a refinery makes diesel of it, for a generator that starts at once, a faster locomotive and asphalt roads. [Dynamite](Explosives.md) opens hills from your first gunpowder on.
 

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:slime_ball"
+  },
+  "result": {
+    "count": 8,
+    "id": "minecraft:slime_ball"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "count": 16,
+    "id": "minecraft:glowstone_dust"
+  }
+}

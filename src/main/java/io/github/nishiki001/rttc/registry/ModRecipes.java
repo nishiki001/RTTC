@@ -2,16 +2,17 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
-import io.github.nishiki001.rttc.content.storage.UpgradeRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
+import io.github.nishiki001.rttc.content.storage.UpgradeRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
@@ -66,6 +67,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("pressing", () -> RecipeType.simple(RTTC.id("pressing")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("pressing", () -> new Serializer<>(PressingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CopyingRecipe>> COPYING =
+            ModRegistries.RECIPE_TYPES.register("copying", () -> RecipeType.simple(RTTC.id("copying")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CopyingRecipe>> COPYING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("copying", () -> new Serializer<>(CopyingRecipe::new));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ElectricSmeltingRecipe>> ELECTRIC_SMELTING =
             ModRegistries.RECIPE_TYPES.register("electric_smelting", () -> RecipeType.simple(RTTC.id("electric_smelting")));

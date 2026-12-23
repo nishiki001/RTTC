@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:raw_copper"
+  },
+  "result": {
+    "count": 12,
+    "id": "minecraft:raw_copper"
+  }
+}

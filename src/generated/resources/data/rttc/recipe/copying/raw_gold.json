@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:raw_gold"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:raw_gold"
+  }
+}

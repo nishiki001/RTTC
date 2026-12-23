@@ -434,3 +434,5 @@
 - 2026-12-23: Crates show pipes and hoppers one stack in the first slot and an always empty second slot, not the real number in one slot: vanilla's hopper takes a slot at its limit for full, and other mods save what they see in a slot. Three sizes, no filter for what is too much (Gemini wanted one).
 - 2026-12-23: Clicks on a crate's front go through `LeftClickBlock`, which comes before vanilla's checks for reach and spawn protection, so the crate checks both itself.
 - 2026-12-23: The logic plate extends vanilla's `DiodeBlock` and keeps everything in its state, also whether there was a signal before; every change goes through a scheduled tick. No counter: it would need a second input for the reset, and a number to show.
+- 2026-12-23: The matter fabricator copies an item that stays in it, instead of making a "matter" item with crafting patterns: one block, one recipe type (`rttc:copying`), and JEI shows it all. Every round costs the same 4 MJ, the recipe
+  says how many copies that gives. Fuels, uranium and netherite are left out. Watts go to the screen in two halves, because menu data only has 16 bits.

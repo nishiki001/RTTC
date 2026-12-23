@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LampBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
@@ -235,6 +236,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("electric_furnace",
             () -> BlockEntityType.Builder.of(ElectricFurnaceBlockEntity::new, ModBlocks.ELECTRIC_FURNACE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatterFabricatorBlockEntity>> MATTER_FABRICATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("matter_fabricator",
+            () -> BlockEntityType.Builder.of(MatterFabricatorBlockEntity::new, ModBlocks.MATTER_FABRICATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlatePressBlockEntity>> PLATE_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("plate_press",
             () -> BlockEntityType.Builder.of(PlatePressBlockEntity::new, ModBlocks.PLATE_PRESS.get()).build(null));
 
@@ -307,7 +310,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAMP.get(), (lamp, side) -> lamp.port);
-        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS)) {
+        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, MATTER_FABRICATOR)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }

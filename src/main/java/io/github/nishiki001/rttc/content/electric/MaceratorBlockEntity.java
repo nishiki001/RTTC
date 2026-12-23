@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
+import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.Optional;
@@ -10,7 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
-import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 
 /** Raw ore becomes two crushed ores. It also does what a millstone does. */
 public class MaceratorBlockEntity extends ElectricProcessorBlockEntity {
@@ -20,7 +21,7 @@ public class MaceratorBlockEntity extends ElectricProcessorBlockEntity {
     private final RecipeManager.CachedCheck<SingleRecipeInput, MillingRecipe> others = RecipeManager.createCheck(ModRecipes.MILLING.get());
 
     public MaceratorBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.MACERATOR.get(), pos, state, WATTS, TICKS, SoundEvents.GRINDSTONE_USE);
+        super(ModBlockEntities.MACERATOR.get(), pos, state, Voltage.LOW, WATTS, TICKS, SoundEvents.GRINDSTONE_USE);
     }
 
     @Override

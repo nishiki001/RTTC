@@ -605,6 +605,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Copper Winding | Machine Casing | Copper Winding |
 | Steel Plate | Circuit | Steel Plate |
 
+**Matter Fabricator**
+
+| | | |
+|---|---|---|
+| Reactor Casing | Block of Diamond | Reactor Casing |
+| Copper Winding | Machine Casing | Copper Winding |
+| Reactor Casing | Circuit | Reactor Casing |
+
 ## Nuclear power
 
 **Empty Fuel Rod** (4): Steel Plate, Glass, Steel Plate, from top to bottom

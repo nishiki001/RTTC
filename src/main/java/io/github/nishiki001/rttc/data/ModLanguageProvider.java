@@ -120,6 +120,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.macerator", "Macerator");
         add("block.rttc.electric_furnace", "Electric Furnace");
         add("block.rttc.plate_press", "Plate Press");
+        add("block.rttc.matter_fabricator", "Matter Fabricator");
+        add("jei.rttc.matter_fabricator", "Makes copies of what you put in, out of nothing but 80 kW with 1000 V. The original isn't used up. It knows ores, gems and other things from the ground, but nothing that burns.");
         add("death.attack.rttc.shock", "%1$s touched a live wire");
         add("death.attack.rttc.shock.player", "%1$s touched a live wire while fighting %2$s");
         add("message.rttc.electric.too_long", "Too many cables: at most %s");

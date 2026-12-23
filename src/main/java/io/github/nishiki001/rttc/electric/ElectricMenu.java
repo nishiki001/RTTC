@@ -37,12 +37,16 @@ public class ElectricMenu extends MachineMenu {
 
     /** In W. */
     public int received() {
-        return this.data.get(ElectricProcessorBlockEntity.DATA_RECEIVED);
+        return watts(ElectricProcessorBlockEntity.DATA_RECEIVED);
     }
 
     /** In W. */
     public int power() {
-        return this.data.get(ElectricProcessorBlockEntity.DATA_POWER);
+        return watts(ElectricProcessorBlockEntity.DATA_POWER);
+    }
+
+    private int watts(int index) {
+        return this.data.get(index) | this.data.get(index + 1) << ElectricProcessorBlockEntity.DATA_BITS;
     }
 
     /** In percent. */

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
@@ -22,6 +23,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -102,6 +104,7 @@ public class ModRecipeProvider extends RecipeProvider {
         output.accept(RTTC.id("alloying/bronze_ingot"), new AlloyingRecipe(SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
                 SizedIngredient.of(ModTags.TIN_INGOTS, 1), new ItemStack(ModItems.BRONZE_INGOT.get(), 2)), null);
         coking(output);
+        copying(output);
         for (KineticMaterial material : KineticMaterial.values()) {
             var shaft = ModBlocks.SHAFTS.get(material).get();
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, shaft, 4)
@@ -549,6 +552,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SPS").pattern("KMK").pattern(" C ")
                 .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MATTER_FABRICATOR)
+                .pattern("RDR").pattern("WMW").pattern("RCR")
+                .define('R', ModBlocks.REACTOR_CASING).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_reactor_casing", has(ModBlocks.REACTOR_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BATTERY)
                 .pattern(" C ").pattern("TRT").pattern("TRT")
                 .define('C', ModItems.INSULATED_COPPER_CABLE).define('T', ModTags.TIN_INGOTS).define('R', Tags.Items.DUSTS_REDSTONE)
@@ -593,6 +600,15 @@ public class ModRecipeProvider extends RecipeProvider {
     private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, PressingRecipe::new, Ingredient.of(ingots), plate, 1)
                 .unlockedBy("has_ingot", has(ingots)).save(output, RTTC.id("pressing/" + getItemName(plate)));
+    }
+
+    /** What can be mined or is a nuisance to get. No fuel, no uranium: that would be energy for nothing. No netherite either. */
+    private static void copying(RecipeOutput output) {
+        Map.ofEntries(Map.entry(Items.DIAMOND, 1), Map.entry(Items.EMERALD, 1), Map.entry(Items.RAW_GOLD, 4), Map.entry(Items.RAW_IRON, 8), Map.entry(Items.RAW_COPPER, 12),
+                Map.entry(ModItems.RAW_TIN.get(), 12), Map.entry(Items.REDSTONE, 16), Map.entry(Items.LAPIS_LAZULI, 16), Map.entry(Items.QUARTZ, 16), Map.entry(Items.GLOWSTONE_DUST, 16),
+                Map.entry(Items.AMETHYST_SHARD, 8), Map.entry(Items.PRISMARINE_CRYSTALS, 8), Map.entry(Items.OBSIDIAN, 8), Map.entry(Items.CLAY_BALL, 32), Map.entry(Items.SLIME_BALL, 8), Map.entry(Items.ENDER_PEARL, 2))
+                .forEach((item, count) -> new SingleItemRecipeBuilder(RecipeCategory.MISC, CopyingRecipe::new, Ingredient.of(item), item, count)
+                        .unlockedBy("has_item", has(item)).save(output, RTTC.id("copying/" + getItemName(item))));
     }
 
     private static void coking(RecipeOutput output) {

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
+import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.Optional;
@@ -19,7 +20,7 @@ public class PlatePressBlockEntity extends ElectricProcessorBlockEntity {
     private final RecipeManager.CachedCheck<SingleRecipeInput, PressingRecipe> recipes = RecipeManager.createCheck(ModRecipes.PRESSING.get());
 
     public PlatePressBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.PLATE_PRESS.get(), pos, state, WATTS, TICKS, SoundEvents.ANVIL_LAND);
+        super(ModBlockEntities.PLATE_PRESS.get(), pos, state, Voltage.LOW, WATTS, TICKS, SoundEvents.ANVIL_LAND);
     }
 
     @Override

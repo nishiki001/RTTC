@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "R": {
+      "item": "rttc:reactor_casing"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    "RDR",
+    "WMW",
+    "RCR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:matter_fabricator"
+  }
+}

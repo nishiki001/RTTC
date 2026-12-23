@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlock;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlock;
@@ -286,6 +287,9 @@ public final class ModBlocks {
                     electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<ElectricMachineBlock> PLATE_PRESS = ModRegistries.BLOCKS.register("plate_press",
             () -> new ElectricMachineBlock(PlatePressBlockEntity::new, () -> SoundEvents.PISTON_EXTEND, electricMachine()));
+
+    public static final DeferredBlock<ElectricMachineBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
+            () -> new ElectricMachineBlock(MatterFabricatorBlockEntity::new, () -> SoundEvents.BEACON_AMBIENT, electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 10 : 0)));
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));

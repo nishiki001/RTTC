@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "count": 16,
+    "id": "minecraft:lapis_lazuli"
+  }
+}

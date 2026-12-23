@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "rttc:raw_tin"
+  },
+  "result": {
+    "count": 12,
+    "id": "rttc:raw_tin"
+  }
+}

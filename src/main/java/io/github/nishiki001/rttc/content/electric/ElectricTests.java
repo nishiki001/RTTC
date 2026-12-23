@@ -17,6 +17,9 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import io.github.nishiki001.rttc.electric.ElectricMenu;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -669,5 +672,22 @@ public final class ElectricTests {
                 h.succeed();
             });
         });
+    }
+
+    /** One goes in and stays, two diamonds come out; its screen tells the client all of the 80 kW. */
+    @GameTest(template = EMPTY, timeoutTicks = 2 * MatterFabricatorBlockEntity.TICKS + 100)
+    public static void fabricatorCopies(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.MATTER_FABRICATOR.get());
+        MatterFabricatorBlockEntity fabricator = h.getBlockEntity(at);
+        h.assertFalse(fabricator.accepts(new ItemStack(Items.COAL)) || fabricator.accepts(new ItemStack(ModItems.RAW_URANIUM.get())), "no fuel");
+        h.assertTrue(fabricator.port.voltage() == Voltage.HIGH, "should need 1000 V");
+        fabricator.setItem(INPUT, new ItemStack(Items.DIAMOND));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ElectricMenu menu = (ElectricMenu) fabricator.createMenu(1, player.getInventory(), player);
+        h.assertTrue(menu.power() == MatterFabricatorBlockEntity.WATTS, "power is " + menu.power());
+        h.onEachTick(() -> fabricator.port.give(fabricator.port.wanted(), 0));
+        h.runAfterDelay(MatterFabricatorBlockEntity.TICKS - 100, () -> h.assertTrue(fabricator.getItem(OUTPUT).isEmpty(), "not that fast"));
+        h.succeedWhen(() -> h.assertTrue(fabricator.getItem(OUTPUT).getCount() == 2 && fabricator.getItem(INPUT).getCount() == 1, "should have copied twice"));
     }
 }

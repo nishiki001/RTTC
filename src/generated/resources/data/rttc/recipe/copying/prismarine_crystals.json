@@ -1,0 +1,10 @@
+{
+  "type": "rttc:copying",
+  "ingredient": {
+    "item": "minecraft:prismarine_crystals"
+  },
+  "result": {
+    "count": 8,
+    "id": "minecraft:prismarine_crystals"
+  }
+}
