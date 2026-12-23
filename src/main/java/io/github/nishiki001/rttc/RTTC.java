@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.rail.Horn;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.machine.PanelPayload;
@@ -62,6 +63,7 @@ public final class RTTC {
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);
+        modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);
         modBus.addListener(PanelPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);

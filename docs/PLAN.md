@@ -285,7 +285,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R8, balance** (done 2026-12-24): much bigger nuke; monster machine stronger and more expensive; sentry gun with bullets and power; passenger tube with a limit, so that the lift stays worth it.
 
-**R9, space** (Claude alone since 2026-12-24; Anton needs the Gemini usage):
+**R9, space** (Claude writes the code, Gemini Neon only advises):
 - [x] A. **Oxygen and sealed rooms**: the electrolyzer splits water or Moon Dust; an Oxygen Vent fills a closed room, and what water can't flow through holds air. An open door is fine for 10 seconds.
 - [x] B. **Titanium** (Anton: Moon Dust in water, then split): a Mixing Tank makes Lunar Solution, the electrolyzer splits it into small piles of titanium and sometimes neodymium. For the best turbine rotor and the bigger rocket.
   - [x] B2. In the **Cryostat** instead of steel (its cable needs a Moon Crystal already, so nobody loses anything).
@@ -295,7 +295,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R9b, powered armour** (Anton: three tiers like IC2's nano and quantum armour, one before the Moon, one after it, one after Mars, and the gravity suit made out of the last; names of our own, not after the metals; no code or textures from IC2 or GraviSuite). Each suit is made out of the one before and keeps its charge. A hit takes charge in proportion to its damage, and heavy hits more than that: no god mode.
 - [x] E. **Volt Suit** (before the Moon: steel, circuits, batteries): about as good as diamond while charged.
 - [x] F. **Eclipse Suit** (Moon: titanium): better than netherite, and with its own oxygen, so it is the space suit.
-- [ ] G. **Nova Suit** (Mars: niobium): takes nearly every hit, and has what goggles, electric leggings and spring boots do.
+- [x] G. **Nova Suit** (Mars: niobium): takes nearly every hit, and has what goggles, electric leggings and spring boots do.
 - [ ] H. **Zero-G Suit** (made out of the Nova Suit, a jetpack and a Moon Field): real flight like in creative mode while it is charged.
 
 **R9c, fusion reactor**: the absolute last thing in the mod. Needs Mars: titanium shell, niobium-tin coils, nitrogen cooling, a jolt from a lightning tower or battery bank to start.

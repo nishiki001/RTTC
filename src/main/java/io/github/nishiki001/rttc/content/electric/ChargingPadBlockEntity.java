@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Fills slowly from the cables and gives it away quickly. The cables bring the power, so it doesn't tick. */
 public class ChargingPadBlockEntity extends BlockEntity implements Panelled, Described {
     /** In J, and in W: what comes in, and what goes out. */
-    public static final int CAPACITY = 200_000, WATTS_IN = 2000, WATTS_OUT = 20_000;
+    public static final int CAPACITY = 200_000, WATTS_IN = 10_000, WATTS_OUT = 20_000;
 
     private final EnergyStore energy = new EnergyStore(CAPACITY, WATTS_IN / 20.0);
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);

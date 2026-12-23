@@ -377,6 +377,12 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     /** 3 crushed ores from {@link StampingRecipe#INPUTS} raw ones. */
+    private static void nova(RecipeOutput output, ItemLike result, ItemLike eclipse, ItemLike gear, String... pattern) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result).pattern(pattern[0]).pattern(pattern[1]).pattern(pattern[2])
+                .define('N', ModTags.NIOBIUM_PLATES).define('M', ModItems.MOON_CRYSTAL).define('E', eclipse).define('G', gear)
+                .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+    }
+
     private static void stamping(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, StampingRecipe::new, Ingredient.of(raw), crushed, 3)
                 .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("stamping/" + getItemName(crushed)));
@@ -755,6 +761,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("T T").pattern("TVT").pattern(" C ")
                 .define('T', ModTags.TITANIUM_PLATES).define('V', ModItems.VOLT_BOOTS).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
+        nova(upgrading, ModItems.NOVA_HELMET, ModItems.ECLIPSE_HELMET, ModItems.GOGGLES, "NMN", "NEN", " G ");
+        nova(upgrading, ModItems.NOVA_CHESTPLATE, ModItems.ECLIPSE_CHESTPLATE, ModBlocks.LITHIUM_CELL, "NMN", "NEN", "NGN");
+        nova(upgrading, ModItems.NOVA_LEGGINGS, ModItems.ECLIPSE_LEGGINGS, ModItems.ELECTRIC_LEGGINGS, "NMN", "NEN", "NGN");
+        nova(upgrading, ModItems.NOVA_BOOTS, ModItems.ECLIPSE_BOOTS, ModItems.SPRING_BOOTS, "NMN", "NEN", " G ");
         macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);

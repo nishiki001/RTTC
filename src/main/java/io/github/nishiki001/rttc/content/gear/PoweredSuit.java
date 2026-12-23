@@ -42,8 +42,9 @@ public final class PoweredSuit {
     public static final int OXYGEN_PER_SECOND = 1, OXYGEN_REFILL = 20;
 
     public enum Tier {
-        VOLT(ModArmorMaterials.VOLT, 400_000, 1000, 0.20, DIAMOND_ARMOR, 2, 0, 0),
-        ECLIPSE(ModArmorMaterials.ECLIPSE, 1_600_000, 1000, 0.40, DIAMOND_ARMOR, 3, 0.1, 2000);
+        VOLT(ModArmorMaterials.VOLT, 400_000, 1000, 0.20, 2, 0, 0, false),
+        ECLIPSE(ModArmorMaterials.ECLIPSE, 1_600_000, 1000, 0.40, 3, 0.1, 2000, false),
+        NOVA(ModArmorMaterials.NOVA, 4_000_000, 2500, 0.85, 4, 0.2, 4000, true);
 
         public final DeferredHolder<ArmorMaterial, ArmorMaterial> material;
         /** Capacity of one piece, in J. */
@@ -52,28 +53,25 @@ public final class PoweredSuit {
         public final int joulesPerDamage;
         /** Fraction of post-armour damage a full charged suit removes. */
         public final double reduction;
-        private final Map<ArmorItem.Type, Integer> armor;
         /** Toughness of each piece while charged. */
         public final float toughness;
         /** Knockback resistance of each piece while charged (0.1 matches netherite). */
         public final double knockbackResistance;
         /** Oxygen held by the chestplate, in mB; 0 if the tier has no air supply. */
         public final int oxygen;
+        /** Whether it also does what goggles, electric leggings and spring boots do ({@link ElectricGear}). */
+        public final boolean gear;
 
         Tier(DeferredHolder<ArmorMaterial, ArmorMaterial> material, int capacity, int joulesPerDamage, double reduction,
-                Map<ArmorItem.Type, Integer> armor, float toughness, double knockbackResistance, int oxygen) {
+                float toughness, double knockbackResistance, int oxygen, boolean gear) {
             this.material = material;
             this.capacity = capacity;
             this.joulesPerDamage = joulesPerDamage;
             this.reduction = reduction;
-            this.armor = armor;
             this.toughness = toughness;
             this.knockbackResistance = knockbackResistance;
             this.oxygen = oxygen;
-        }
-
-        public int armor(ArmorItem.Type type) {
-            return this.armor.getOrDefault(type, 0);
+            this.gear = gear;
         }
     }
 
@@ -98,14 +96,7 @@ public final class PoweredSuit {
 
     @Nullable
     public static Tier tier(ItemStack stack) {
-        if (stack.getItem() instanceof PoweredArmorItem armor) {
-            for (Tier tier : Tier.values()) {
-                if (armor.getMaterial().is(tier.material.getKey())) {
-                    return tier;
-                }
-            }
-        }
-        return null;
+        return stack.getItem() instanceof PoweredArmorItem armor ? armor.tier() : null;
     }
 
     /** Share of the suit's reduction and energy cost carried by one slot. */
@@ -209,7 +200,7 @@ public final class PoweredSuit {
             return;
         }
         ArmorItem.Type type = armor.getType();
-        int extraArmor = tier.armor(type) - armor.getDefense();
+        int extraArmor = DIAMOND_ARMOR.get(type) - armor.getDefense();
         float extraToughness = tier.toughness - armor.getMaterial().value().toughness();
         double extraKnockback = tier.knockbackResistance - armor.getMaterial().value().knockbackResistance();
         EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(type.getSlot());
@@ -243,11 +234,11 @@ public final class PoweredSuit {
                 continue;
             }
             double share = share(slot);
-            reduction += tier.reduction * share;
+            double needed = cost(tier, incoming) * share, paid = 1; // what is almost empty only helps for as much as it can pay
             if (!player.hasInfiniteMaterials()) {
-                int joules = (int) Math.min(Integer.MAX_VALUE, Math.round(cost(tier, incoming) * share));
-                EnergyItem.drain(worn, joules);
+                paid = Math.min(1, EnergyItem.drain(worn, (int) Math.min(Integer.MAX_VALUE, Math.ceil(needed))) / needed);
             }
+            reduction += tier.reduction * share * paid;
         }
         if (reduction > 0) {
             event.setNewDamage((float) (event.getNewDamage() * Math.max(0, 1 - reduction)));

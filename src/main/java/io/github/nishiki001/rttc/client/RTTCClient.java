@@ -254,8 +254,10 @@ public final class RTTCClient {
         modBus.addListener(RegisterKeyMappingsEvent.class, e -> {
             e.register(ManualScreen.KEY);
             e.register(HornKey.KEY);
+            e.register(NightVisionKey.KEY);
         });
         NeoForge.EVENT_BUS.addListener(HornKey::onTick);
+        NeoForge.EVENT_BUS.addListener(NightVisionKey::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots

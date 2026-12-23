@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.neoforged.neoforge.registries.DeferredItem;
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -456,9 +457,10 @@ public final class GearTests {
         LivingFallEvent slime = new LivingFallEvent(player, 23, 0);
         ElectricGear.onFall(slime);
         h.assertTrue(!slime.isCanceled() && EnergyItem.energy(boots) == 1000, "slime catches it already");
+        EnergyItem.charge(boots, 20 * ElectricGear.FALL - EnergyItem.energy(boots)); // for one fall
         LivingFallEvent step = new LivingFallEvent(player, 2, 1), fall = new LivingFallEvent(player, 23, 1), again = new LivingFallEvent(player, 23, 1);
         ElectricGear.onFall(step);
-        h.assertTrue(!step.isCanceled() && EnergyItem.energy(boots) == 1000, "nothing to catch");
+        h.assertTrue(!step.isCanceled() && EnergyItem.energy(boots) == 20 * ElectricGear.FALL, "nothing to catch");
         ElectricGear.onFall(fall);
         ElectricGear.onFall(again);
         h.assertTrue(fall.isCanceled() && !again.isCanceled() && EnergyItem.energy(boots) == 0, "should catch one fall with its last energy");
@@ -829,6 +831,111 @@ public final class GearTests {
         int[] shares = {2250, 6000, 4500, 2250};
         for (int i = 0; i < 4; i++) {
             h.assertTrue(EnergyItem.energy(suit[i]) == cap - shares[i], "slot " + slots[i] + " drained " + (cap - EnergyItem.energy(suit[i])));
+        }
+        h.succeed();
+    }
+
+    private static ServerPlayer novaPlayer(GameTestHelper h, int joules) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "nova"));
+        player.setGameMode(GameType.SURVIVAL);
+        for (DeferredItem<PoweredArmorItem> piece : ModItems.NOVA_SUIT) {
+            ItemStack stack = piece.toStack();
+            EnergyItem.charge(stack, joules);
+            player.setItemSlot(piece.get().getEquipmentSlot(), stack);
+        }
+        return player;
+    }
+
+    /** Nearly every hit, at a price; and what is almost empty helps almost nothing. */
+    @GameTest(template = EMPTY)
+    public static void novaSuitTakesNearlyEveryHit(GameTestHelper h) {
+        DamageSource hit = h.getLevel().damageSources().cactus();
+        ServerPlayer full = novaPlayer(h, Integer.MAX_VALUE), poor = novaPlayer(h, 1), mixed = novaPlayer(h, Integer.MAX_VALUE);
+        ItemStack chest = full.getItemBySlot(EquipmentSlot.CHEST);
+        h.assertTrue(attribute(chest, Attributes.ARMOR) == 8 && attribute(chest, Attributes.ARMOR_TOUGHNESS) == 4
+                && Math.abs(attribute(chest, Attributes.KNOCKBACK_RESISTANCE) - 0.2) < 1e-6, "charged chestplate");
+        float left = suitHit(full, hit, 20, 10);
+        h.assertTrue(Math.abs(left - 1.5F) < 1e-3F, "should take 85% off, left " + left);
+        int paid = PoweredSuit.Tier.NOVA.capacity - EnergyItem.energy(chest);
+        h.assertTrue(paid == 40_000, "40% of 2500 * 20 * 2, took " + paid);
+        float almost = suitHit(poor, hit, 20, 10);
+        h.assertTrue(almost > 9.99F && almost < 10 && EnergyItem.energy(poor.getItemBySlot(EquipmentSlot.CHEST)) == 0, "one joule should not stop a blast, left " + almost);
+        mixed.setItemSlot(EquipmentSlot.CHEST, EnergyItem.full(ModItems.VOLT_CHESTPLATE.toStack()));
+        float both = suitHit(mixed, hit, 20, 10);
+        h.assertTrue(Math.abs(both - 10 * (1 - 0.6 * 0.85 - 0.4 * 0.2)) < 1e-3, "each piece for its own share, left " + both);
+        h.succeed();
+    }
+
+    /** What goggles, electric leggings and spring boots do, only while it is charged. */
+    @GameTest(template = EMPTY)
+    public static void novaSuitHasTheGearBuiltIn(GameTestHelper h) {
+        int joules = 1_000_000;
+        ServerPlayer player = novaPlayer(h, joules);
+        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD), leggings = player.getItemBySlot(EquipmentSlot.LEGS), boots = player.getItemBySlot(EquipmentSlot.FEET);
+        h.assertTrue(attribute(leggings, Attributes.MOVEMENT_SPEED) > 0 && attribute(boots, Attributes.JUMP_STRENGTH) > 0 && attribute(boots, Attributes.STEP_HEIGHT) > 0, "runs and jumps");
+        h.assertTrue(attribute(ModItems.NOVA_LEGGINGS.toStack(), Attributes.MOVEMENT_SPEED) == 0 && attribute(EnergyItem.full(ModItems.ECLIPSE_LEGGINGS.toStack()), Attributes.MOVEMENT_SPEED) == 0,
+                "not empty, nor the suit before");
+        player.tickCount = 20;
+        player.setSprinting(true);
+        ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION) && EnergyItem.energy(helmet) == joules - ElectricGear.SEEING && EnergyItem.energy(leggings) == joules - ElectricGear.RUNNING, "sees and runs");
+        ElectricGear.onChange(new LivingEquipmentChangeEvent(player, EquipmentSlot.HEAD, helmet, EnergyItem.full(ModItems.GOGGLES.toStack())));
+        h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION), "goggles instead see as well");
+        LivingFallEvent fall = new LivingFallEvent(player, 23, 1);
+        ElectricGear.onFall(fall);
+        h.assertTrue(fall.isCanceled() && EnergyItem.energy(boots) == joules - 20 * ElectricGear.FALL, "catches falls");
+        h.succeed();
+    }
+
+    /** With the key: off at once, stays off, costs nothing, and on again. */
+    @GameTest(template = EMPTY)
+    public static void nightVisionCanBeSwitchedOff(GameTestHelper h) {
+        for (ItemStack worn : List.of(EnergyItem.full(ModItems.GOGGLES.toStack()), EnergyItem.full(ModItems.NOVA_HELMET.toStack()))) {
+            ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "switch"));
+            h.assertFalse(ElectricGear.switchNightVision(player), "wears nothing");
+            player.setItemSlot(EquipmentSlot.HEAD, worn);
+            player.tickCount = 20;
+            ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+            h.assertTrue(ElectricGear.switchNightVision(player) && !player.hasEffect(MobEffects.NIGHT_VISION), "off at once");
+            int left = EnergyItem.energy(worn);
+            ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+            h.assertTrue(!player.hasEffect(MobEffects.NIGHT_VISION) && EnergyItem.energy(worn) == left, "stays off for nothing");
+            ElectricGear.switchNightVision(player);
+            ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+            h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION), "and on again");
+        }
+        h.succeed();
+    }
+
+    /** Boots that can't pay for all of a fall only take a part of it. */
+    @GameTest(template = EMPTY)
+    public static void almostEmptyBootsCatchPartOfAFall(GameTestHelper h) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "faller"));
+        ItemStack boots = ModItems.SPRING_BOOTS.toStack();
+        EnergyItem.charge(boots, 10 * ElectricGear.FALL);
+        player.setItemSlot(EquipmentSlot.FEET, boots);
+        LivingFallEvent fall = new LivingFallEvent(player, 43, 1); // 40 too many
+        ElectricGear.onFall(fall);
+        h.assertTrue(!fall.isCanceled() && Math.abs(fall.getDamageMultiplier() - 0.75F) < 1e-3F && EnergyItem.energy(boots) == 0, "a quarter less, was " + fall.getDamageMultiplier());
+        h.succeed();
+    }
+
+    /** The Eclipse piece counts, not the charged goggles beside it, even if it is empty itself. */
+    @GameTest(template = EMPTY)
+    public static void novaSuitUpgradeKeepsTheRightCharge(GameTestHelper h) {
+        ItemStack n = ModItems.NIOBIUM_PLATE.toStack(), m = ModItems.MOON_CRYSTAL.toStack(), e = ItemStack.EMPTY;
+        List<ItemStack> built = List.of(EnergyItem.full(ModItems.GOGGLES.toStack()), new ItemStack(ModBlocks.LITHIUM_CELL), EnergyItem.full(ModItems.ELECTRIC_LEGGINGS.toStack()), EnergyItem.full(ModItems.SPRING_BOOTS.toStack()));
+        for (int joules : new int[] {0, 1_234_567}) {
+            for (int i = 0; i < 4; i++) {
+                ItemStack old = ModItems.ECLIPSE_SUIT.get(i).toStack(), side = i == 0 || i == 3 ? e : n;
+                EnergyItem.charge(old, joules);
+                PoweredSuit.fillOxygen(old, 700);
+                CraftingInput grid = CraftingInput.of(3, 3, List.of(n, m, n, n, old, n, side, built.get(i), side));
+                ItemStack made = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel())
+                        .map(r -> r.value().assemble(grid, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+                h.assertTrue(made.is(ModItems.NOVA_SUIT.get(i)) && EnergyItem.energy(made) == joules && PoweredSuit.oxygen(made) == (i == 1 ? 700 : 0),
+                        made + " has " + EnergyItem.energy(made) + " J of " + joules + " and " + PoweredSuit.oxygen(made) + " mB");
+            }
         }
         h.succeed();
     }

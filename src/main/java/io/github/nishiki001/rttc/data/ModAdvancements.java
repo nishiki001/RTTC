@@ -186,6 +186,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("big_rocket", "titanium", ModItems.TITANIUM_PLATE, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get(), Rocket.LARGE.ordinal()), "We're Gonna Need a Bigger Pad", "Build the large rocket"),
                 goal("mars_landing", "big_rocket", ModItems.MARS_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MARS.level)), "Is There Life?", "Fly to Mars"),
                 goal("niobium", "mars_landing", ModItems.NIOBIUM_INGOT, has(ModTags.NIOBIUM_INGOTS), "Element 41", "Make a niobium ingot"),
+                goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
                 task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),

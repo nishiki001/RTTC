@@ -671,6 +671,40 @@ Each **Eclipse Suit** piece upgrades the Volt piece in the middle and keeps its 
 | Titanium Plate | Volt Boots | Titanium Plate |
 | | Circuit | |
 
+Each **Nova Suit** piece upgrades the Eclipse piece in the middle and keeps its charge.
+
+**Nova Helmet**
+
+| | | |
+|---|---|---|
+| Niobium Plate | Moon Crystal | Niobium Plate |
+| Niobium Plate | Eclipse Helmet | Niobium Plate |
+| | Night Vision Goggles | |
+
+**Nova Chestplate**
+
+| | | |
+|---|---|---|
+| Niobium Plate | Moon Crystal | Niobium Plate |
+| Niobium Plate | Eclipse Chestplate | Niobium Plate |
+| Niobium Plate | Lithium Cell | Niobium Plate |
+
+**Nova Leggings**
+
+| | | |
+|---|---|---|
+| Niobium Plate | Moon Crystal | Niobium Plate |
+| Niobium Plate | Eclipse Leggings | Niobium Plate |
+| Niobium Plate | Electric Leggings | Niobium Plate |
+
+**Nova Boots**
+
+| | | |
+|---|---|---|
+| Niobium Plate | Moon Crystal | Niobium Plate |
+| Niobium Plate | Eclipse Boots | Niobium Plate |
+| | Spring Boots | |
+
 **Power Switch**: Lever, Insulated Copper Cable, Iron Plate
 
 **Copper Winding**: 4 Copper Coils in a square

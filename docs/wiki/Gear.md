@@ -162,6 +162,10 @@ They only do something while they are **charged**: in an [accumulator](Electrici
 | **Electric Leggings** | 0.4 kJ for each second you sprint, of 200 kJ | You walk and run a third faster |
 | **Spring Boots** | 0.2 kJ for each jump, of 200 kJ | You jump two blocks high, walk up whole blocks and don't get hurt when you fall. Every block that would have hurt takes another 0.2 kJ |
 
+**Press N** to switch the goggles off and on again; off, they use nothing. You can choose another key in the controls.
+
+Boots that are almost empty only catch the part of a fall that they can pay for.
+
 With a [jetpack](#jetpack) for the chest you have the whole set.
 
 ## Jetpack
@@ -194,6 +198,18 @@ The space suit, upgraded from a Volt Suit with [Titanium Plates](Titanium.md) an
 |---|---|---|---|---|
 | **Volt Suit** | 400 kJ | 20 armour, 8 toughness (diamond) | 20% | none |
 | **Eclipse Suit** | 1600 kJ | 20 armour, 12 toughness, 0.4 knockback resistance (netherite) | 40% | 2000 mB oxygen |
+| **[Nova Suit](#nova-suit)** | 4000 kJ | 20 armour, 16 toughness, 0.8 knockback resistance | 85% | 4000 mB oxygen |
 
 - **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by a return capsule, near a life support or inside a sealed room — it uses nothing.
 - **Filling:** right-click any [tank](Tanks.md) or [Electrolyzer](Electricity.md#machines) that holds oxygen with the chestplate in hand. Standing in the air of a running [Oxygen Vent](Moon.md#oxygen-vent) also refills a worn chestplate by itself at **20 mB a second** from the vent's tank.
+
+## Nova Suit
+
+The best armour there is, upgraded from an Eclipse Suit with [Niobium Plates](Mars.md#niobium), Moon Crystals and the [electric clothes](#electric-clothes) ([recipes](Recipes.md#electricity)). Each piece keeps the charge and the oxygen of the Eclipse piece; what was in the goggles, leggings or boots is lost.
+
+- **It takes 85% off** whatever armour has let through. In return a hit costs **2500 × damage × (1 + damage / 20) J**, two and a half times as much as with the other suits. A blow by a Warden on Hard (45 damage) takes 146 kJ out of the chestplate, so it lasts for 27 of them.
+- **Everything electric is built in:** the helmet sees in the dark, the leggings run a third faster, and the boots jump two blocks high, walk up whole blocks and catch falls, for the same energy as the [electric clothes](#electric-clothes).
+- **It isn't invincible.** Whatever goes through armour still hurts: a Warden's shriek, poison, drowning, fire on your clothes and the void. Empty, it is no better than leather.
+- It breathes like the Eclipse Suit, for twice as long.
+
+**A suit that is almost empty** only takes off as much of a hit as it can still pay for. That is so for all three.

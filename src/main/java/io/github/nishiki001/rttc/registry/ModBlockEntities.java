@@ -561,7 +561,7 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
-        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new PoweredSuit.OxygenTank(stack, PoweredSuit.Tier.ECLIPSE.oxygen), ModItems.ECLIPSE_CHESTPLATE);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new PoweredSuit.OxygenTank(stack, PoweredSuit.oxygenCapacity(stack)), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end

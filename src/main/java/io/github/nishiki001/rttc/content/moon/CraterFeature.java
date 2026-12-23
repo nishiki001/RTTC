@@ -18,6 +18,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfi
 public class CraterFeature extends Feature<BlockStateConfiguration> {
     private static final int BIG_ONE_IN = 4, RIM = 2, LEAST_WITH_RIM = 5;
 
+    /** How far the ground may rise or fall below a crater. */
+    private static final int STEEP = 6;
+
     public CraterFeature() {
         super(BlockStateConfiguration.CODEC);
     }
@@ -26,7 +29,7 @@ public class CraterFeature extends Feature<BlockStateConfiguration> {
     public boolean place(FeaturePlaceContext<BlockStateConfiguration> context) {
         RandomSource random = context.random();
         int radius = random.nextInt(BIG_ONE_IN) == 0 ? Mth.nextInt(random, 7, 12) : Mth.nextInt(random, 3, 6);
-        return isClear(context.level(), context.origin(), radius + RIM) && dig(context.level(), context.origin(), radius, context.config().state);
+        return isClear(context.level(), context.origin(), radius + RIM) && isFlat(context.level(), context.origin(), radius + RIM, context.config().state) && dig(context.level(), context.origin(), radius, context.config().state);
     }
 
     /** Not under a ruin. */
@@ -39,6 +42,22 @@ public class CraterFeature extends Feature<BlockStateConfiguration> {
             }
         }
         return true;
+    }
+
+    /** Not half in a cliff, nor on ice or bare rock. */
+    static boolean isFlat(WorldGenLevel level, BlockPos middle, int reach, BlockState surface) {
+        int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                BlockPos top = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, middle.offset(x * reach, 0, z * reach)).below();
+                if (level.getBlockState(top) != surface) {
+                    return false;
+                }
+                low = Math.min(low, top.getY());
+                high = Math.max(high, top.getY());
+            }
+        }
+        return high - low <= STEEP;
     }
 
     static boolean dig(WorldGenLevel level, BlockPos middle, int radius, BlockState surface) {

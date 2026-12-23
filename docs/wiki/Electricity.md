@@ -149,8 +149,8 @@ It refuses crates and backpacks that aren't empty.
 
 ### Charging Pad
 
-**Stand on it, and everything with a battery fills up**, whether you carry or wear it: drill, chainsaw, laser, magnet, jetpack, batteries. It keeps up to 200 kJ, which it takes from the cables with 2 kW and gives away
-ten times as fast. 100 V. Put it in front of your door.
+**Stand on it, and everything with a battery fills up**, whether you carry or wear it: drill, chainsaw, laser, magnet, jetpack, batteries. It keeps up to 200 kJ, which it takes from the cables with 10 kW and gives away
+twice as fast. 100 V. Put it in front of your door.
 
 ### Solar Panel
 

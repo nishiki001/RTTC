@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.storage;
 
+import io.github.nishiki001.rttc.electric.EnergyItem;
+import java.util.Comparator;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.core.HolderLookup;
@@ -24,10 +26,15 @@ public class UpgradeRecipe extends ShapedRecipe {
         ItemStack result = super.assemble(input, registries);
         Class<?> kind = result.getItem().getClass();
         input.items().stream()
-                .filter(s -> !s.isComponentsPatchEmpty() && (kind.isInstance(s.getItem()) || s.getItem().getClass().isInstance(result.getItem())))
-                .findFirst()
+                .filter(s -> (kind.isInstance(s.getItem()) || s.getItem().getClass().isInstance(result.getItem())))
+                .max(Comparator.comparingInt(UpgradeRecipe::capacity).thenComparing(s -> !s.isComponentsPatchEmpty()))
                 .ifPresent(s -> result.applyComponents(s.getComponentsPatch()));
         return result;
+    }
+
+    /** Of two with a battery, the larger one is being upgraded and the other one is built in. */
+    private static int capacity(ItemStack stack) {
+        return stack.getItem() instanceof EnergyItem item ? item.capacity() : 0;
     }
 
     @Override

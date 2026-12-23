@@ -194,7 +194,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.chainsaw", "Chainsaw");
         add("item.rttc.jetpack", "Jetpack");
         add("item.rttc.goggles", "Night Vision Goggles");
-        add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. Charge them in an accumulator, with a battery or on a charging pad.");
+        add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. A key switches them off and on (N). Charge them in an accumulator, with a battery or on a charging pad.");
         add("item.rttc.electric_leggings", "Electric Leggings");
         add("jei.rttc.electric_leggings", "A third faster while they are charged. They only use energy while you sprint.");
         add("item.rttc.spring_boots", "Spring Boots");
@@ -211,6 +211,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.eclipse_leggings", "Eclipse Leggings");
         add("item.rttc.eclipse_boots", "Eclipse Boots");
         add("jei.rttc.eclipse_suit", "Protects like netherite while charged and takes 40% off hits across a whole suit; empty, only like leather. Holds 1600 kJ a piece. Wearing the charged helmet and chestplate lets you breathe on the Moon and under water from the chestplate's 2000 mB oxygen tank (1 mB a second). Fill it from a tank or electrolyzer with oxygen, or by standing in the air of an oxygen vent.");
+        add("item.rttc.nova_helmet", "Nova Helmet");
+        add("item.rttc.nova_chestplate", "Nova Chestplate");
+        add("item.rttc.nova_leggings", "Nova Leggings");
+        add("item.rttc.nova_boots", "Nova Boots");
+        add("tooltip.rttc.suit_gear.helmet", "Sees in the dark");
+        add("tooltip.rttc.suit_gear.leggings", "Runs a third faster");
+        add("tooltip.rttc.suit_gear.boots", "Jumps two blocks high and catches falls");
+        add("key.rttc.night_vision", "Switch night vision off or on");
+        add("message.rttc.night_vision.on", "Night vision on");
+        add("message.rttc.night_vision.off", "Night vision off");
+        add("jei.rttc.nova_suit", "Takes 85% off hits across a whole suit while charged, but hits drain it two and a half times as fast as the others. Holds 4000 kJ a piece, and 4000 mB oxygen in the chestplate. It also sees in the dark, runs faster, jumps two blocks high and catches falls, like the electric clothes that are built into it.");
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");

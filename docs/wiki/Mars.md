@@ -27,7 +27,7 @@ The land is wide and flat, with craters, table mountains and long, winding **can
 
 | Block | Where | Use |
 |---|---|---|
-| Mars Dust | on top | |
+| Mars Dust | on top | Melts into Glass |
 | Mars Stone, Banded Mars Stone | below, and in the cliffs | 4 in a square make 4 **Mars Bricks** |
 | Ice | in the canyons | Water, and oxygen from it |
 | Niobium Ore | below height 45, needs a **diamond pickaxe** | Raw Niobium |
@@ -38,7 +38,7 @@ A hard, bluish metal. The ore only lies deep down. **Climb into a canyon and dig
 
 Smelt it, or crush it first in a [stamp mill or macerator](Recipes.md) for more, like any other ore. Ingots become plates and blocks as usual.
 
-So far you can only build with it. The next suit, the largest battery cells and in the end the fusion reactor are going to need it.
+It makes the [Nova Suit](Gear.md#nova-suit), the best armour there is: 20 plates for all of it. The largest battery cells and in the end the fusion reactor are going to need it, too.
 
 ## Ruins
 

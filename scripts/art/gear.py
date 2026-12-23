@@ -463,10 +463,10 @@ ECLIPSE = [(10, 11, 16), (20, 22, 30), (34, 38, 48), (52, 56, 70), (74, 80, 96)]
 
 
 def powered_suit(ramp, seam, accent, dim, core, pattern):
-    """Worn layers for tiered powered armour. pattern is 'volt' (live wires + round chest light) or 'eclipse' (pale gold rim + crescent visor + chest ring + oxygen bottles)."""
+    """Worn layers for tiered powered armour. pattern is 'volt' (live wires + round chest light) or 'eclipse' (pale gold rim + crescent visor + chest ring + oxygen bottles); 'nova' is the latter with a wide bright visor and a star."""
     first, second = Image.new("RGBA", (64, 32)), Image.new("RGBA", (64, 32))
     visor, bottle, bottle_hi = (14, 18, 28, 255), (88, 106, 122, 255), (148, 174, 194, 255)
-    eclipse = pattern == "eclipse"
+    eclipse, nova = pattern != "volt", pattern == "nova"
 
     def plate(x, y, base=0.30):
         noise = ((x * 7 + y * 13) % 5 - 2) * 0.03
@@ -484,7 +484,9 @@ def powered_suit(ramp, seam, accent, dim, core, pattern):
     for x in range(32):
         for y in range(8, 16):
             if eclipse:
-                if 9 <= x <= 14 and 10 <= y <= 13:  # dark visor with a crescent of light on the left arc
+                if nova and 8 <= x <= 15 and 10 <= y <= 12:  # one band of light, brightest in the middle
+                    colour = seam if x in (8, 15) else core if y == 11 and 10 <= x <= 13 else accent
+                elif 9 <= x <= 14 and 10 <= y <= 13 and not nova:  # dark visor with a crescent of light on the left arc
                     colour = core if (x == 9 and y in (11, 12)) else accent if (x == 10 and y in (10, 13)) else visor
                 elif 9 <= x <= 14 and y in (9, 14):
                     colour = seam
@@ -518,7 +520,11 @@ def powered_suit(ramp, seam, accent, dim, core, pattern):
         for y in range(20, 32):
             if 20 <= x <= 27:  # front
                 if eclipse:
-                    if x in (23, 24) and y in (23, 24):
+                    if nova and (y in (23, 24) and 21 <= x <= 26 or x in (23, 24) and 21 <= y <= 27):  # a star with four long rays
+                        colour = core if x in (23, 24) and y in (23, 24) else accent
+                    elif nova and 22 <= x <= 25 and 22 <= y <= 25:
+                        colour = dim
+                    elif x in (23, 24) and y in (23, 24):
                         colour = seam  # dark centre of the eclipse ring
                     elif (x in (22, 25) and y in (23, 24)) or (x in (23, 24) and y in (22, 25)):
                         colour = core if y <= 23 else accent  # ring of light
@@ -764,3 +770,23 @@ kGGGGk....kGGGGk
 kkkkkk....kkkkkk
 ................
 ................""").save(OUT / "item/eclipse_boots.png", optimize=True)
+
+# the Nova Suit: the Eclipse Suit's cut in niobium with violet light, and its own visor and star
+NOVA_LIGHT = {"g": (134, 54, 172), "G": (214, 104, 246), "L": (255, 226, 255)}
+for number, layer in enumerate(powered_suit([(22, 24, 48), (44, 50, 92), (74, 86, 138), (110, 126, 180), (156, 174, 216)], (14, 14, 32, 255), (*NOVA_LIGHT["G"], 255), (*NOVA_LIGHT["g"], 255), (*NOVA_LIGHT["L"], 255), "nova"), 1):
+    layer.save(OUT / f"models/armor/nova_layer_{number}.png", optimize=True)
+NOVA = {COLOURS[letter]: colour for letter, colour in (NOVA_LIGHT | {"k": (14, 14, 32), "d": (44, 50, 92), "s": (80, 92, 146), "S": (124, 142, 196), "u": (214, 104, 246), "b": (92, 114, 132), "B": (156, 184, 204)}).items()}
+for piece in ("helmet", "chestplate", "leggings", "boots"):
+    im = Image.open(OUT / f"item/eclipse_{piece}.png").convert("RGBA")
+    for x in range(16):
+        for y in range(16):
+            r, g, b, a = im.getpixel((x, y))
+            if a:
+                im.putpixel((x, y), (*NOVA[r, g, b], a))
+    if piece == "chestplate":
+        for x in range(5, 11):  # a star with four rays in place of the ring
+            for y in range(5, 11):
+                ray, middle = x in (7, 8) or y in (7, 8), x in (7, 8) and y in (7, 8)
+                corner = x in (6, 9) and y in (6, 9)
+                im.putpixel((x, y), (*(NOVA_LIGHT["L" if middle else "G" if ray else "g"] if ray or corner else (44, 50, 92)), 255))
+    im.save(OUT / f"item/nova_{piece}.png", optimize=True)

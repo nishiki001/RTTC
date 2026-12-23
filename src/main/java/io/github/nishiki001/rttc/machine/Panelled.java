@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.machine;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.protocol.Packet;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import net.minecraft.core.BlockPos;
@@ -25,6 +27,10 @@ public interface Panelled {
             if (state.getBlock() instanceof MultiblockController controller
                     && !check(server, player, state.getBlock(), controller, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH))) {
                 return InteractionResult.CONSUME;
+            }
+            Packet<?> now = level.getBlockEntity(pos).getUpdatePacket();
+            if (now != null && player instanceof ServerPlayer user) {
+                user.connection.send(now); // a change of this tick would come after the screen, and what it shows can depend on it
             }
             player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PanelMenu(id, inventory, level.getBlockEntity(pos)), state.getBlock().getName()), pos);
         }

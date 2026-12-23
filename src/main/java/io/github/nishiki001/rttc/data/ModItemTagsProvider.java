@@ -87,7 +87,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         ModItems.REDSTONE_CABLES.forEach(cable -> tag(ModTags.REDSTONE_CABLES).add(cable.get()));
         copy(ModTags.TIN_ORES, ModTags.TIN_ORE_ITEMS);
         copy(ModTags.URANIUM_ORES, ModTags.URANIUM_ORE_ITEMS);
-        tag(ItemTags.SMELTS_TO_GLASS).add(ModItems.MOON_DUST.get());
+        tag(ItemTags.SMELTS_TO_GLASS).add(ModItems.MOON_DUST.get(), ModItems.MARS_DUST.get());
         copy(Tags.Blocks.ORES, Tags.Items.ORES);
         copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
         copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
@@ -101,10 +101,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.BORE_FILLING).addTag(Tags.Items.COBBLESTONES).addTag(Tags.Items.STONES).addTag(ItemTags.DIRT);
         copy(BlockTags.RAILS, ItemTags.RAILS);
         tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());
-        tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get(), ModItems.GOGGLES.get(), ModItems.VOLT_HELMET.get(), ModItems.ECLIPSE_HELMET.get());
-        tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get(), ModItems.VOLT_CHESTPLATE.get(), ModItems.ECLIPSE_CHESTPLATE.get());
-        tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get(), ModItems.VOLT_LEGGINGS.get(), ModItems.ECLIPSE_LEGGINGS.get());
-        tag(ItemTags.FOOT_ARMOR).add(ModItems.SPRING_BOOTS.get(), ModItems.MOON_BOOTS.get(), ModItems.VOLT_BOOTS.get(), ModItems.ECLIPSE_BOOTS.get());
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get(), ModItems.GOGGLES.get(), ModItems.VOLT_HELMET.get(), ModItems.ECLIPSE_HELMET.get(), ModItems.NOVA_HELMET.get());
+        tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get(), ModItems.VOLT_CHESTPLATE.get(), ModItems.ECLIPSE_CHESTPLATE.get(), ModItems.NOVA_CHESTPLATE.get());
+        tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get(), ModItems.VOLT_LEGGINGS.get(), ModItems.ECLIPSE_LEGGINGS.get(), ModItems.NOVA_LEGGINGS.get());
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.SPRING_BOOTS.get(), ModItems.MOON_BOOTS.get(), ModItems.VOLT_BOOTS.get(), ModItems.ECLIPSE_BOOTS.get(), ModItems.NOVA_BOOTS.get());
         tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get());
         tag(ModTags.CHEESE).add(ModItems.CHEESE.get(), ModItems.MOON_CHEESE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());

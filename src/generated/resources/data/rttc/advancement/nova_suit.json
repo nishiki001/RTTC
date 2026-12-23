@@ -1,0 +1,51 @@
+{
+  "parent": "rttc:niobium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "chest": {
+                  "items": "rttc:nova_chestplate"
+                },
+                "feet": {
+                  "items": "rttc:nova_boots"
+                },
+                "head": {
+                  "items": "rttc:nova_helmet"
+                },
+                "legs": {
+                  "items": "rttc:nova_leggings"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.nova_suit.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:nova_chestplate"
+    },
+    "title": {
+      "translate": "advancements.rttc.nova_suit.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

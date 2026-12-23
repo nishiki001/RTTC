@@ -310,6 +310,11 @@ public final class ModItems {
     public static final DeferredItem<PoweredArmorItem> ECLIPSE_LEGGINGS = suit("eclipse_leggings", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<PoweredArmorItem> ECLIPSE_BOOTS = suit("eclipse_boots", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.BOOTS);
     public static final List<DeferredItem<PoweredArmorItem>> ECLIPSE_SUIT = List.of(ECLIPSE_HELMET, ECLIPSE_CHESTPLATE, ECLIPSE_LEGGINGS, ECLIPSE_BOOTS);
+    public static final DeferredItem<PoweredArmorItem> NOVA_HELMET = suit("nova_helmet", PoweredSuit.Tier.NOVA, ArmorItem.Type.HELMET);
+    public static final DeferredItem<PoweredArmorItem> NOVA_CHESTPLATE = suit("nova_chestplate", PoweredSuit.Tier.NOVA, ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<PoweredArmorItem> NOVA_LEGGINGS = suit("nova_leggings", PoweredSuit.Tier.NOVA, ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<PoweredArmorItem> NOVA_BOOTS = suit("nova_boots", PoweredSuit.Tier.NOVA, ArmorItem.Type.BOOTS);
+    public static final List<DeferredItem<PoweredArmorItem>> NOVA_SUIT = List.of(NOVA_HELMET, NOVA_CHESTPLATE, NOVA_LEGGINGS, NOVA_BOOTS);
     /** On the moon everybody is light: jumps twice as high, falls slowly. */
     public static final DeferredItem<ArmorItem> MOON_BOOTS = ModRegistries.ITEMS.registerItem("moon_boots", p -> new ArmorItem(ModArmorMaterials.MOON, ArmorItem.Type.BOOTS, p),
             new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(30)).rarity(Rarity.RARE).attributes(ItemAttributeModifiers.builder()
@@ -462,7 +467,7 @@ public final class ModItems {
     }
 
     private static DeferredItem<PoweredArmorItem> suit(String name, PoweredSuit.Tier tier, ArmorItem.Type type) {
-        return ModRegistries.ITEMS.registerItem(name, p -> new PoweredArmorItem(tier.material, type, tier.capacity, p));
+        return ModRegistries.ITEMS.registerItem(name, p -> new PoweredArmorItem(tier, type, p));
     }
 
     private static DeferredItem<TeaItem> tea(String name, MobEffectInstance... effects) {

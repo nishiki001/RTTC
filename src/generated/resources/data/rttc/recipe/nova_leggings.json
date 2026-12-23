@@ -1,0 +1,27 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "rttc:eclipse_leggings"
+    },
+    "G": {
+      "item": "rttc:electric_leggings"
+    },
+    "M": {
+      "item": "rttc:moon_crystal"
+    },
+    "N": {
+      "tag": "c:plates/niobium"
+    }
+  },
+  "pattern": [
+    "NMN",
+    "NEN",
+    "NGN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:nova_leggings"
+  }
+}

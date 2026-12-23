@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Unit;
 import io.github.nishiki001.rttc.content.paint.Paint;
 import io.github.nishiki001.rttc.content.builder.Blueprint;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
@@ -27,6 +29,10 @@ public final class ModDataComponents {
     /** Joules in a battery and everything that has one. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = ModRegistries.DATA_COMPONENTS
             .registerComponentType("energy", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** On goggles whose wearer doesn't want to see in the dark now. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> NIGHT_VISION_OFF = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("night_vision_off", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
     /** Which mode a tool is in, counted from 0. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MODE = ModRegistries.DATA_COMPONENTS

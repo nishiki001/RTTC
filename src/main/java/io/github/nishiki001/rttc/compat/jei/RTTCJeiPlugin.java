@@ -93,6 +93,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         }
         registration.addItemStackInfo(ModItems.VOLT_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.volt_suit"));
         registration.addItemStackInfo(ModItems.ECLIPSE_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.eclipse_suit"));
+        registration.addItemStackInfo(ModItems.NOVA_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.nova_suit"));
         registration.addItemStackInfo(ModItems.NEON_TUBES.stream().map(t -> new ItemStack(t.get())).toList(), Component.translatable("jei.rttc.neon_tube"));
         registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.redstone_cable"));
         registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.crate"));

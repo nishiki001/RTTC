@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.util.Unit;
+import net.minecraft.util.Mth;
+import net.minecraft.network.chat.Component;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -39,9 +44,9 @@ public final class ElectricGear {
         if (!(stack.getItem() instanceof PoweredArmorItem) || EnergyItem.energy(stack) == 0) {
             return;
         }
-        if (stack.is(ModItems.ELECTRIC_LEGGINGS)) {
+        if (has(stack, ModItems.ELECTRIC_LEGGINGS.get())) {
             event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(RTTC.id("electric_leggings"), SPEED, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.LEGS);
-        } else if (stack.is(ModItems.SPRING_BOOTS)) {
+        } else if (has(stack, ModItems.SPRING_BOOTS.get())) {
             event.addModifier(Attributes.JUMP_STRENGTH, new AttributeModifier(RTTC.id("spring_boots"), SPRING, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
             event.addModifier(Attributes.STEP_HEIGHT, new AttributeModifier(RTTC.id("spring_boots"), STEP, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
         }
@@ -52,45 +57,80 @@ public final class ElectricGear {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % SECOND != 0) {
             return;
         }
-        if (use(player, EquipmentSlot.HEAD, ModItems.GOGGLES.get(), SEEING)) {
+        if (!player.getItemBySlot(EquipmentSlot.HEAD).has(ModDataComponents.NIGHT_VISION_OFF) && use(player, ModItems.GOGGLES.get(), SEEING) > 0) {
             MobEffectInstance potion = player.getEffect(MobEffects.NIGHT_VISION);
             if (potion == null || potion.endsWithin(NIGHT_VISION)) { // or a potion would lose its icon
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION, 0, true, false, false));
             }
         }
         if (player.isSprinting() && !player.isSwimming() && !player.getAbilities().flying && !player.isFallFlying() && !player.isPassenger()) { // also between jumps
-            use(player, EquipmentSlot.LEGS, ModItems.ELECTRIC_LEGGINGS.get(), RUNNING);
+            use(player, ModItems.ELECTRIC_LEGGINGS.get(), RUNNING);
         }
     }
 
-    /** Uses up to so much out of what is worn there. Returns whether there was anything in it. */
-    private static boolean use(Player player, EquipmentSlot slot, PoweredArmorItem item, int joules) {
-        ItemStack worn = player.getItemBySlot(slot);
-        return worn.is(item) && EnergyItem.energy(worn) > 0 && (player.hasInfiniteMaterials() || EnergyItem.drain(worn, joules) > 0);
+    /** Whether it is that, or the piece of a suit that has it built in. */
+    private static boolean has(ItemStack stack, PoweredArmorItem gear) {
+        PoweredSuit.Tier tier = PoweredSuit.tier(stack);
+        return stack.is(gear) || tier != null && tier.gear && ((PoweredArmorItem) stack.getItem()).getType() == gear.getType();
+    }
+
+    /** Uses up to so much out of what is worn for that. Returns how much of it there was. */
+    private static int use(Player player, PoweredArmorItem gear, int joules) {
+        ItemStack worn = player.getItemBySlot(gear.getEquipmentSlot());
+        if (!has(worn, gear) || EnergyItem.energy(worn) == 0) {
+            return 0;
+        }
+        return player.hasInfiniteMaterials() ? joules : EnergyItem.drain(worn, joules);
     }
 
     public static void onJump(LivingEvent.LivingJumpEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            use(player, EquipmentSlot.FEET, ModItems.SPRING_BOOTS.get(), JUMP);
+            use(player, ModItems.SPRING_BOOTS.get(), JUMP);
         }
     }
 
-    /** They catch every fall while there is anything in them. */
+    /** They catch every fall that they can pay for, and otherwise a part of it. */
     public static void onFall(LivingFallEvent event) {
         double deep = (event.getDistance() - event.getEntity().getAttributeValue(Attributes.SAFE_FALL_DISTANCE)) * event.getDamageMultiplier(); // none on slime
-        if (deep > 0 && event.getEntity() instanceof ServerPlayer player && use(player, EquipmentSlot.FEET, ModItems.SPRING_BOOTS.get(), (int) (deep * FALL))) {
-            event.setCanceled(true);
+        if (deep <= 0 || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        int needed = Mth.ceil(deep * FALL), paid = use(player, ModItems.SPRING_BOOTS.get(), needed);
+        if (paid > 0) {
+            event.setDamageMultiplier(event.getDamageMultiplier() * (needed - paid) / needed);
+            event.setCanceled(paid == needed);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_BLOCK_FALL, SoundSource.PLAYERS, 1, 1.3F);
         }
     }
 
     /** Whoever takes the goggles off sees nothing any more, unless they drank a potion. */
     public static void onChange(LivingEquipmentChangeEvent event) {
-        if (event.getSlot() == EquipmentSlot.HEAD && event.getFrom().is(ModItems.GOGGLES) && !event.getTo().is(ModItems.GOGGLES)) {
-            MobEffectInstance effect = event.getEntity().getEffect(MobEffects.NIGHT_VISION);
-            if (effect != null && effect.isAmbient() && !effect.showIcon() && effect.endsWithin(NIGHT_VISION)) {
-                event.getEntity().removeEffect(MobEffects.NIGHT_VISION);
-            }
+        if (event.getSlot() == EquipmentSlot.HEAD && has(event.getFrom(), ModItems.GOGGLES.get()) && !has(event.getTo(), ModItems.GOGGLES.get())) {
+            blind(event.getEntity());
         }
+    }
+
+    private static void blind(LivingEntity entity) {
+        MobEffectInstance effect = entity.getEffect(MobEffects.NIGHT_VISION);
+        if (effect != null && effect.isAmbient() && !effect.showIcon() && effect.endsWithin(NIGHT_VISION)) {
+            entity.removeEffect(MobEffects.NIGHT_VISION);
+        }
+    }
+
+    /** Switches the goggles or the helmet that is worn off or on again. Returns whether there was one. */
+    static boolean switchNightVision(Player player) {
+        ItemStack worn = player.getItemBySlot(EquipmentSlot.HEAD);
+        if (!has(worn, ModItems.GOGGLES.get())) {
+            return false;
+        }
+        boolean off = !worn.has(ModDataComponents.NIGHT_VISION_OFF);
+        if (off) {
+            worn.set(ModDataComponents.NIGHT_VISION_OFF, Unit.INSTANCE);
+            blind(player);
+        } else {
+            worn.remove(ModDataComponents.NIGHT_VISION_OFF);
+        }
+        player.displayClientMessage(Component.translatable("message.rttc.night_vision." + (off ? "off" : "on")), true);
+        return true;
     }
 }
