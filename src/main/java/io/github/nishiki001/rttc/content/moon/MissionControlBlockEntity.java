@@ -88,7 +88,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private static final float HOT = 8;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.HIGH, this.energy, true);
-    public final FluidTank tank = new SavedTank(this, FUEL, fluid -> fluid.is(ModFluids.DIESEL.source));
+    public final FluidTank tank = new SavedTank(this, FUEL, fluid -> fluid.is(ModFluids.ROCKET_FUEL.source));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.tank);
     private final int[] delivered = new int[NEEDS.size()];
     private final NonNullList<ItemStack> cargo = NonNullList.withSize(CARGO, ItemStack.EMPTY);
@@ -388,7 +388,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
         }
         if (!parts && this.tank.getSpace() > 0) {
-            missing.add(Component.translatable("message.rttc.moon.diesel", Mth.positiveCeilDiv(this.tank.getSpace(), FluidType.BUCKET_VOLUME)));
+            missing.add(Component.translatable("message.rttc.moon.fuel", Mth.positiveCeilDiv(this.tank.getSpace(), FluidType.BUCKET_VOLUME)));
         }
         if (!parts && this.energy.energy() < ENERGY) {
             missing.add(Component.translatable("message.rttc.moon.power", (int) (100 * this.energy.energy() / ENERGY)));

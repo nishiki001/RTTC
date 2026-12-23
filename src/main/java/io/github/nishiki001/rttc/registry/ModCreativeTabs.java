@@ -67,6 +67,8 @@ public final class ModCreativeTabs {
                         out.accept(ModFluids.OIL.bucket.get());
                         out.accept(ModFluids.DIESEL.bucket.get());
                         out.accept(ModFluids.TAR.bucket.get());
+                        out.accept(ModFluids.KEROSENE.bucket.get());
+                        out.accept(ModFluids.ROCKET_FUEL.bucket.get());
                         out.accept(ModFluids.EXPERIENCE.bucket.get());
                         out.accept(ModItems.ASPHALT.get());
                         out.accept(ModItems.ASPHALT_SLAB.get());

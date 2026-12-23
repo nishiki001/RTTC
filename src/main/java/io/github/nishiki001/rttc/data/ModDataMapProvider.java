@@ -70,6 +70,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.COKE, new FurnaceFuel(3200), false)
                 .add(ModFluids.CREOSOTE.bucket, new FurnaceFuel(4800), false)
                 .add(ModFluids.TAR.bucket, new FurnaceFuel(4800), false)
-                .add(ModFluids.DIESEL.bucket, new FurnaceFuel(12800), false);
+                .add(ModFluids.DIESEL.bucket, new FurnaceFuel(12800), false)
+                .add(ModFluids.KEROSENE.bucket, new FurnaceFuel(12800), false);
     }
 }

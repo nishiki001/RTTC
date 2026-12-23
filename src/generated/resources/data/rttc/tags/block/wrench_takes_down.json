@@ -100,6 +100,7 @@
     "rttc:quarry",
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
+    "rttc:distillation_tower",
     "rttc:refinery",
     "rttc:diesel_engine",
     "rttc:teleporter",

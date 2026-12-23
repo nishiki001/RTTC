@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_oil": {
+    "has_kerosene": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:oil_bucket"
+            "items": "rttc:kerosene_bucket"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_oil"
+      "has_kerosene"
     ]
   ],
   "rewards": {

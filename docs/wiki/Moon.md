@@ -1,6 +1,6 @@
 # To the Moon
 
-The biggest thing there is to build. It needs [steel](Coke-and-Steel.md), [diesel](Oil.md), [uranium](Nuclear.md), [circuits](Electricity.md), 1000 V, canned food and [coffee](Farming.md#coffee). In return there is something from the moon.
+The biggest thing there is to build. It needs [steel](Coke-and-Steel.md), [rocket fuel](Oil.md#refinery), [uranium](Nuclear.md), [circuits](Electricity.md), 1000 V, canned food and [coffee](Farming.md#coffee). In return there is something from the moon.
 
 ## Launch Pad
 
@@ -16,7 +16,7 @@ This is **Mission Control**, the front of the pad. The pad takes, too:
 
 - 14 Asphalt around the edge and 8 Fire Bricks inside it
 - 1 Reactor Casing in the middle
-- 1 Fluid Hatch in the middle of the back, for diesel
+- 1 Fluid Hatch in the middle of the back, for rocket fuel
 - 8 Machine Casings and 2 Iron Bars for the two towers at the back
 
 JEI shows it in 3D, and a right-click tells what is missing. **Above the pad there must be nothing but sky.**
@@ -40,7 +40,7 @@ It comes back in one piece, so that is needed only **once**. Each flight takes:
 |---|---|
 | Canned Food | 8 |
 | Coffee | 4 |
-| Diesel | 16 buckets, through the hatch or by hand |
+| [Rocket fuel](Oil.md#refinery) | 16 buckets, through the hatch or by hand |
 | Power | 1000 V, 1 MJ. At most 20 kW, so at least 50 seconds |
 
 ## Launch
@@ -51,7 +51,7 @@ It comes back in one piece, so that is needed only **once**. Each flight takes:
 4. It is back **after about 5 minutes**. It lands by itself, even if nobody is near when it is due.
 5. Press **Unload**. Hoppers and [actuators](Pipes.md#mechanical-actuator) can do that, too.
 
-If the pad is damaged during the countdown, the launch is called off and nothing is used up. If you break Mission Control, you get all parts of the rocket back, but not the diesel and the power.
+If the pad is damaged during the countdown, the launch is called off and nothing is used up. If you break Mission Control, you get all parts of the rocket back, but not the fuel and the power.
 
 A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows how much is loaded, and then how far the countdown or the flight is.
 

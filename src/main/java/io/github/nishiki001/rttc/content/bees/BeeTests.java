@@ -112,9 +112,10 @@ public final class BeeTests {
         h.succeed();
     }
 
-    /** With the ticks that it schedules itself. */
-    @GameTest(template = EMPTY, timeoutTicks = 300)
+    /** With the ticks that it schedules itself. In a batch of its own at noon, because these bees sleep at night, and the other tests may take until then. */
+    @GameTest(template = EMPTY, timeoutTicks = 300, batch = "bees")
     public static void hiveTicksByItself(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
         for (int i = 0; i < 5; i++) {
             flower(h, new BlockPos(1 + i, 2, 3), new Block[] {Blocks.DANDELION, Blocks.POPPY, Blocks.ALLIUM, Blocks.CORNFLOWER, Blocks.AZURE_BLUET}[i]);
         }

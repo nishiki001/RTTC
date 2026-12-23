@@ -103,6 +103,7 @@
     "rttc:hygrometer",
     "rttc:acidity_sensor",
     "rttc:cultivator_motor",
+    "rttc:distillation_tower",
     "rttc:refinery",
     "rttc:diesel_engine",
     "rttc:asphalt",

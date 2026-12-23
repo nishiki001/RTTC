@@ -1,5 +1,5 @@
 {
-  "parent": "rttc:oil",
+  "parent": "rttc:distillation_tower",
   "criteria": {
     "done": {
       "conditions": {

@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
+import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -398,6 +399,7 @@ public final class ModBlocks {
     public static final DeferredBlock<ReactorBlock> REACTOR = ModRegistries.BLOCKS.register("nuclear_reactor",
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
+    public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
     public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));
     public static final DeferredBlock<DieselEngineBlock> DIESEL_ENGINE = ModRegistries.BLOCKS.register("diesel_engine", () -> new DieselEngineBlock(electricMachine()));
     /** One walks about 40 % faster on it. */

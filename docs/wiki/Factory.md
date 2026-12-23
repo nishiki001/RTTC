@@ -158,7 +158,7 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 
 ## Hardened Glass
 
-Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has only one rim around all of it. The big machines with windows are built with it: the [refinery and the diesel engine](Oil.md), the
+Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has only one rim around all of it. The big machines with windows are built with it: the [distillation tower, the refinery and the diesel engine](Oil.md), the
 [reactor and the steam turbine](Nuclear.md). Plain glass works in them just as well.
 
 ## Walls and floors

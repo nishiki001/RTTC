@@ -559,3 +559,6 @@
   The panel system got **graphs** for its screen. The coils in machines need no nitrogen (casual); the electrolyzer stays and can split water later.
 - 2026-12-23: Too much current **quenches** a superconducting cable (120 K, nothing flows) instead of being cut to the limit; for that a strike leaves the tower as a pulse, twice the average at first, instead of all at once. The graphs
   tremble on purpose, more under load: only what the cryostat's screen shows, never the real temperature.
+- 2026-12-23: **Distillation tower** (R7), talked over with Gemini. Each level only adds: nobody should lose diesel by building higher. Its idea: anything but tar without room stops the tower, because wells are finite, and a button burns it off
+  instead. Hatches may be on any side; the tower claims them, so they need no search over ten blocks. Against its advice the liquids are shown (we had the drawing), and old worlds don't count. The **refinery** stays, but makes rocket
+  fuel of kerosene, 1:1; an oxidizer can come with the electrolyzer in R9. `RefiningBlockEntity` is what both share. **Gas** goes into large boilers: 1 mB is a tick of a small boiler's fire, so one tower heats one bronze boiler.

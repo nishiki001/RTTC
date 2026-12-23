@@ -1,5 +1,5 @@
 {
-  "parent": "rttc:refinery",
+  "parent": "rttc:distillation_tower",
   "criteria": {
     "done": {
       "conditions": {

@@ -17,12 +17,18 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> COMPRESSED_AIR = piped("compressed_air", -100, 200, 300);
     public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_NITROGEN = piped("liquid_nitrogen", 800, 200, 77);
 
+    /** Out of the distillation tower, for boilers. */
+    public static final DeferredHolder<Fluid, FlowingFluid> PETROLEUM_GAS = piped("petroleum_gas", -500, 200, 300);
+
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);
     public static final Liquid OIL = new Liquid("oil", 900, 4000, 20, 2, MapColor.COLOR_BLACK);
-    /** Out of the refinery. */
+    /** Out of the distillation tower. */
     public static final Liquid DIESEL = new Liquid("diesel", 850, 1200, 5, 1, MapColor.COLOR_ORANGE);
     public static final Liquid TAR = new Liquid("tar", 1200, 8000, 30, 3, MapColor.COLOR_BLACK);
+    public static final Liquid KEROSENE = new Liquid("kerosene", 810, 1100, 5, 1, MapColor.SAND);
+    /** Out of the refinery. */
+    public static final Liquid ROCKET_FUEL = new Liquid("rocket_fuel", 820, 1000, 5, 1, MapColor.COLOR_RED);
     /** Out of the experience drain. */
     public static final Liquid EXPERIENCE = new Liquid("liquid_experience", 1000, 1000, 5, 1, MapColor.COLOR_LIGHT_GREEN);
 

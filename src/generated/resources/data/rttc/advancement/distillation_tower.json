@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:oil",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:distillation_tower"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.distillation_tower.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:distillation_tower"
+    },
+    "title": {
+      "translate": "advancements.rttc.distillation_tower.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -354,6 +354,25 @@ public final class SteamTests {
         });
     }
 
+    /** Gas through a hatch in the firebox: three times as much as a small one would burn, and before the coal. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void largeBoilerBurnsGas(GameTestHelper h) {
+        build(h, ModBlocks.LARGE_BOILER.get());
+        BlockPos hatch = CONTROLLER.south().west();
+        h.setBlock(hatch, ModBlocks.FLUID_HATCH.get());
+        LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
+        boiler.tank.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        boiler.fuel.insertItem(0, new ItemStack(Items.COAL), false);
+        IFluidHandler side = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(hatch), Direction.WEST);
+        h.assertTrue(side.fill(new FluidStack(Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "no water there");
+        h.assertTrue(side.fill(new FluidStack(ModFluids.PETROLEUM_GAS, 180), IFluidHandler.FluidAction.EXECUTE) == 180, "but gas");
+        h.runAfterDelay(50, () -> h.assertTrue(h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT) && boiler.gas.isEmpty() && boiler.fuel.count() == 1, "180 mB should last for three seconds, " + boiler.gas.getFluidAmount() + " left"));
+        h.runAfterDelay(70, () -> {
+            h.assertTrue(h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT) && boiler.fuel.count() == 0, "then it should take the coal");
+            h.succeed();
+        });
+    }
+
     /** Cold, it makes little steam; hot, twice as much as one of bronze. Without a fire it cools down again, but slowly. */
     @GameTest(template = EMPTY, timeoutTicks = 320)
     public static void largeBoilersHeatUp(GameTestHelper h) {

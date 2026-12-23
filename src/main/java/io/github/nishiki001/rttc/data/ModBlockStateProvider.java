@@ -57,6 +57,7 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
+import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Arrays;
@@ -198,10 +199,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
         simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
-        simpleBlock(ModFluids.DIESEL.block.get(), models().getBuilder("diesel").texture("particle", mcLoc("block/water_still")));
+        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL)) {
+            simpleBlock(liquid.block.get(), models().getBuilder(liquid.block.getId().getPath()).texture("particle", mcLoc("block/water_still")));
+        }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);

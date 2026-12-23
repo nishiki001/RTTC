@@ -48,6 +48,7 @@ A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and
 - It has to **heat up**: a cold one makes hardly any steam, and more with every second of fire. A full boiler stays hot. One without coal or water cools down again, four times as slowly.
 - **Water** goes in at the hatch at the back, through a pipe or from a pump, or with a bucket at the front.
 - **Coal** goes in at the front, by hand, hopper or item pipe.
+- **Gas instead of coal**: put a third Fluid Hatch in the place of any `F` and lead [petroleum gas](Oil.md#distillation-tower) into it. The bronze one burns 60 mB a second, the steel one 100 mB. It takes coal only when the gas runs out.
 - **Steam** comes out of the hatch on top, into a [fluid pipe](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
 - When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing, or how far it has heated up.
 

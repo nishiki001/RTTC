@@ -506,6 +506,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CDC").pattern("URU").pattern("CDC").define('C', ModItems.CIRCUIT).define('D', Tags.Items.GEMS_DIAMOND).define('U', ModTags.URANIUM_INGOTS).define('R', ModBlocks.REACTOR_CASING)
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REFINERY)
+                .pattern("SCS").pattern("GMG").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('G', ModBlocks.TANKS.get(TankMaterial.GLASS))
+                .define('M', ModItems.MACHINE_CASING).unlockedBy("has_kerosene", has(ModFluids.KEROSENE.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DISTILLATION_TOWER)
                 .pattern("SCS").pattern("KMK").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .define('M', ModItems.MACHINE_CASING).define('P', ModItems.COPPER_COIL).unlockedBy("has_oil", has(ModFluids.OIL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DIESEL_ENGINE)

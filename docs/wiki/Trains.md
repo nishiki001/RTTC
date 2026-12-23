@@ -29,7 +29,7 @@ Or get in: **forward** drives the way you look, **back** stops. Get out and it g
 
 ## Diesel Locomotive
 
-Works like the steam locomotive, but takes only [diesel](Oil.md#refinery): 16 buckets, and each lasts for 2400 blocks. It drives **12 blocks per second**, and 19 on steel rails. Build it from 2 Pistons, 2 Steel Plates, a Copper Tank
+Works like the steam locomotive, but takes only [diesel](Oil.md#distillation-tower): 16 buckets, and each lasts for 2400 blocks. It drives **12 blocks per second**, and 19 on steel rails. Build it from 2 Pistons, 2 Steel Plates, a Copper Tank
 and a Minecart ([recipe](Recipes.md#oil)). Put it in front: when a normal cart is the first one, the train goes only as fast as that.
 
 ## Horn

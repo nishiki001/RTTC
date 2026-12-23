@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -73,45 +74,119 @@ public final class OilTests {
         h.succeed();
     }
 
-    /** Oil in at the back; diesel and tar leave through their own hatches, and tar without room doesn't stop it. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void refineryMakesDiesel(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 1, 2), oil = at.south(2), diesel = at.south().east(), tar = at.south().west();
-        ElectricTests.build(h, at, ModBlocks.REFINERY.get());
-        TankBlock tank = ModBlocks.TANKS.get(TankMaterial.COPPER).get();
-        h.setBlock(diesel.east(), tank);
-        RefineryBlockEntity refinery = h.getBlockEntity(at);
-        refinery.tar.setFluid(new FluidStack(ModFluids.TAR.source, RefineryBlockEntity.CAPACITY - 30));
-        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(at), Direction.WEST) == refinery.port, "cables should connect to the front block");
-        h.onEachTick(() -> refinery.energy.set(refinery.energy.capacity()));
+    private static final BlockPos TOWER = new BlockPos(3, 1, 2);
+
+    /** Higher than the test's own box, so {@link #remove} it. */
+    private static DistillationTowerBlockEntity tower(GameTestHelper h, int levels) {
+        DistillationTowerBlock.SIZES.get(levels - 1).forEach(TOWER, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(TOWER, ModBlocks.DISTILLATION_TOWER.get());
+        DistillationTowerBlockEntity tower = h.getBlockEntity(TOWER);
+        tower.energy.set(tower.energy.capacity());
+        return tower;
+    }
+
+    private static void remove(GameTestHelper h) {
+        BlockPos.betweenClosed(TOWER.offset(-1, 0, 0), TOWER.offset(1, 10, 3)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+    }
+
+    /** Everything a tower with four levels makes comes out at its own height, at any side, also right after it was built. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void towerMakesFourProducts(GameTestHelper h) {
+        DistillationTowerBlockEntity tower = tower(h, 4);
+        BlockPos oil = TOWER.south(2), side = TOWER.south().west().above(8);
+        h.setBlock(side, ModBlocks.FLUID_HATCH.get()); // a second one for kerosene
+        h.setBlock(side.west(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(TOWER), Direction.WEST) == tower.port, "cables should connect to the front block");
+        h.onEachTick(() -> tower.energy.set(tower.energy.capacity()));
         h.assertTrue(fluids(h, oil).fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no water");
-        h.assertTrue(fluids(h, oil).fill(new FluidStack(ModFluids.OIL.source, 550), IFluidHandler.FluidAction.EXECUTE) == 550, "takes oil at the back");
-        h.assertTrue(fluids(h, diesel).fill(new FluidStack(ModFluids.OIL.source, 550), IFluidHandler.FluidAction.EXECUTE) == 0, "but not at the side");
-        h.runAfterDelay(45, () -> h.assertTrue(h.getBlockState(at).getValue(RefineryBlock.LIT) && refinery.isBurningTar(), "should run and burn off tar"));
-        h.runAfterDelay(140, () -> {
-            h.assertTrue(refinery.oil.getFluidAmount() == 50 && !h.getBlockState(at).getValue(RefineryBlock.LIT), "too little is left, but " + refinery.oil.getFluidAmount());
-            TankBlockEntity made = h.getBlockEntity(diesel.east());
-            h.assertTrue(made.tank.getFluid().is(ModFluids.DIESEL.source) && made.tank.getFluidAmount() == 5 * RefineryBlockEntity.DIESEL, "the diesel should be in the tank, has " + made.tank.getFluidAmount());
-            h.assertTrue(refinery.tar.getSpace() == 0 && fluids(h, tar).drain(100, IFluidHandler.FluidAction.EXECUTE).is(ModFluids.TAR.source), "tar should be on the other side");
+        h.assertTrue(fluids(h, oil).fill(new FluidStack(ModFluids.OIL.source, 350), IFluidHandler.FluidAction.EXECUTE) == 350, "takes oil at its foot");
+        h.runAfterDelay(100, () -> {
+            h.assertTrue(tower.oil.getFluidAmount() == 50 && !h.getBlockState(TOWER).getValue(DistillationTowerBlock.LIT) && tower.levels() == 4, "three times, and then too little is left, but " + tower.oil.getFluidAmount());
+            for (DistillationTowerBlockEntity.Product product : DistillationTowerBlockEntity.Product.values()) {
+                BlockPos hatch = oil.above(2 * product.ordinal() + 2);
+                FluidStack made = fluids(h, hatch).drain(1000, IFluidHandler.FluidAction.EXECUTE);
+                if (product == DistillationTowerBlockEntity.Product.KEROSENE) {
+                    made = h.<TankBlockEntity>getBlockEntity(side.west()).tank.getFluid();
+                }
+                h.assertTrue(made.is(product.stack().getFluid()) && made.getAmount() == 3 * product.amount, product + " should come out there, but " + made);
+                h.assertTrue(fluids(h, hatch).fill(new FluidStack(ModFluids.OIL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "and no oil goes in");
+            }
+            remove(h);
             h.succeed();
         });
     }
 
-    /** Without power, or with a wall missing, nothing happens to the oil. */
-    @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void refineryNeedsPowerAndWalls(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 1, 2);
-        ElectricTests.build(h, at, ModBlocks.REFINERY.get());
-        RefineryBlockEntity refinery = h.getBlockEntity(at);
-        refinery.oil.setFluid(new FluidStack(ModFluids.OIL.source, 1000));
-        h.runAfterDelay(50, () -> {
-            h.assertTrue(refinery.oil.getFluidAmount() == 1000, "should need power");
-            refinery.energy.set(refinery.energy.capacity());
-            h.setBlock(at.south().above(3), Blocks.AIR);
-            h.runAfterDelay(50, () -> {
-                h.assertTrue(refinery.oil.getFluidAmount() == 1000, "should need its walls");
+    /** Tar without room is burnt off. Anything else stops it, unless somebody has said to burn that off too. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void fullTowerStops(GameTestHelper h) {
+        DistillationTowerBlockEntity tower = tower(h, 2);
+        h.onEachTick(() -> tower.energy.set(tower.energy.capacity()));
+        tower.oil.setFluid(new FluidStack(ModFluids.OIL.source, 5000));
+        tower.tanks.get(0).setFluid(new FluidStack(ModFluids.TAR.source, RefiningBlockEntity.CAPACITY));
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(tower.isBurning() && h.getBlockState(TOWER).getValue(DistillationTowerBlock.LIT) && tower.oil.getFluidAmount() < 5000, "should burn off tar");
+            tower.tanks.get(1).setFluid(new FluidStack(ModFluids.DIESEL.source, RefiningBlockEntity.CAPACITY));
+            int left = tower.oil.getFluidAmount();
+            h.runAfterDelay(45, () -> {
+                h.assertTrue(tower.oil.getFluidAmount() == left && !h.getBlockState(TOWER).getValue(DistillationTowerBlock.LIT), "should stop with all full");
+                CompoundTag tag = tower.saveCustomOnly(h.getLevel().registryAccess());
+                tag.putBoolean("burns_off", true);
+                tower.loadCustomOnly(tag, h.getLevel().registryAccess());
+            });
+            h.runAfterDelay(90, () -> {
+                h.assertTrue(tower.oil.getFluidAmount() == left, "also then, or it would burn oil for nothing");
+                tower.tanks.get(0).setFluid(FluidStack.EMPTY);
+            });
+            h.runAfterDelay(135, () -> {
+                h.assertTrue(tower.oil.getFluidAmount() < left && tower.isBurning(), "goes on for the tar, and burns the diesel");
+                remove(h);
                 h.succeed();
             });
+        });
+    }
+
+    /** Without power, or with a wall missing, nothing happens to the oil. More levels need more power. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void towerNeedsPowerAndWalls(GameTestHelper h) {
+        DistillationTowerBlockEntity tower = tower(h, 2);
+        tower.oil.setFluid(new FluidStack(ModFluids.OIL.source, 1000));
+        tower.energy.set(DistillationTowerBlockEntity.Product.TAR.watts);
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(tower.oil.getFluidAmount() == 1000 && tower.energy.energy() == DistillationTowerBlockEntity.Product.TAR.watts, "that is only enough for one level");
+            tower.energy.set(tower.energy.capacity());
+            h.setBlock(TOWER.south().above(5), Blocks.AIR);
+            h.runAfterDelay(50, () -> {
+                h.assertTrue(tower.oil.getFluidAmount() == 1000, "should need its flare on top");
+                remove(h);
+                h.succeed();
+            });
+        });
+    }
+
+    /** Kerosene in at the back, as much rocket fuel out at the sides; nothing without a wall. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void refineryMakesRocketFuel(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 2), back = at.south(2), left = at.south().east(), right = at.south().west(), wall = at.south().above(3);
+        ElectricTests.build(h, at, ModBlocks.REFINERY.get());
+        h.setBlock(left.east(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        RefineryBlockEntity refinery = h.getBlockEntity(at);
+        h.assertTrue(fluids(h, back).fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no diesel");
+        h.assertTrue(fluids(h, back).fill(new FluidStack(ModFluids.KEROSENE.source, 120), IFluidHandler.FluidAction.EXECUTE) == 120, "takes kerosene");
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(refinery.kerosene.getFluidAmount() == 120, "should need power");
+            refinery.energy.set(refinery.energy.capacity());
+            h.setBlock(wall, Blocks.AIR);
+        });
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(refinery.kerosene.getFluidAmount() == 120, "should need its walls");
+            h.setBlock(wall, ModBlocks.MACHINE_CASING.get());
+        });
+        h.runAfterDelay(160, () -> {
+            FluidStack made = h.<TankBlockEntity>getBlockEntity(left.east()).tank.getFluid();
+            h.assertTrue(refinery.kerosene.getFluidAmount() == 20 && made.is(ModFluids.ROCKET_FUEL.source) && made.getAmount() == 100, "should have made 100 mB, but " + made);
+            refinery.fuel.setFluid(new FluidStack(ModFluids.ROCKET_FUEL.source, 50));
+            h.assertTrue(fluids(h, right).drain(50, IFluidHandler.FluidAction.EXECUTE).is(ModFluids.ROCKET_FUEL.source), "also comes out on the other side");
+            h.succeed();
         });
     }
 
@@ -119,10 +194,10 @@ public final class OilTests {
     @GameTest(template = EMPTY)
     public static void tanksAreSaved(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 1, 2);
-        h.setBlock(at, ModBlocks.REFINERY.get());
+        h.setBlock(at, ModBlocks.DISTILLATION_TOWER.get());
         LevelChunk chunk = h.getLevel().getChunkAt(h.absolutePos(at));
         chunk.setUnsaved(false);
-        h.<RefineryBlockEntity>getBlockEntity(at).oil.fill(new FluidStack(ModFluids.OIL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.<DistillationTowerBlockEntity>getBlockEntity(at).oil.fill(new FluidStack(ModFluids.OIL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         h.assertTrue(chunk.isUnsaved(), "should be saved with its oil");
         h.setBlock(at, ModBlocks.DIESEL_ENGINE.get());
         chunk.setUnsaved(false);

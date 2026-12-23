@@ -97,6 +97,6 @@ the alternator runs. For the reactor you need about 50 steel plates, for its tur
 
 ## On the side
 
-A [Cultivator](Farming.md#cultivator), which does all of the farming. [Oil](Oil.md): a refinery, a generator that starts at once, roads and a car. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
+A [Cultivator](Farming.md#cultivator), which does all of the farming. [Oil](Oil.md): a distillation tower, a generator that starts at once, roads and a car. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
 
 Next: **[6. The Atom and the Moon](Chapter-6-Atom-and-Moon.md)**

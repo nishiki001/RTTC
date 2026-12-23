@@ -8,7 +8,6 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -25,10 +24,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Oil in at the back, diesel out on the left and tar on the right, as seen from the front; both can be seen in its windows. */
+/** Kerosene in at the back, rocket fuel out on both sides; both can be seen in its windows. */
 public class RefineryBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    public static final int HEIGHT = 4;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MHM", "HMH", " C ")
             .layer("GMG", "GMG", "   ")
@@ -58,15 +56,15 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
         return PATTERN;
     }
 
-    static BlockPos oilHatch(BlockPos pos, Direction facing) {
+    static BlockPos backHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite(), 2);
     }
 
-    static BlockPos dieselHatch(BlockPos pos, Direction facing) {
+    static BlockPos leftHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite()).relative(facing.getClockWise());
     }
 
-    static BlockPos tarHatch(BlockPos pos, Direction facing) {
+    static BlockPos rightHatch(BlockPos pos, Direction facing) {
         return pos.relative(facing.getOpposite()).relative(facing.getCounterClockWise());
     }
 
@@ -87,13 +85,6 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
         }
         if (random.nextInt(4) == 0) {
             level.playLocalSound(pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.3F, 0.6F, false);
-        }
-        if (level.getBlockEntity(pos) instanceof RefineryBlockEntity refinery && refinery.isBurningTar()) {
-            BlockPos top = pos.relative(state.getValue(FACING).getOpposite()).above(HEIGHT);
-            for (int i = 0; i < 4; i++) {
-                double x = top.getX() + 0.3 + 0.4 * random.nextDouble(), z = top.getZ() + 0.3 + 0.4 * random.nextDouble();
-                level.addParticle(i == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME, x, top.getY() + 0.1, z, 0, 0.08, 0);
-            }
         }
     }
 }

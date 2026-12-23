@@ -5,14 +5,11 @@
     "C": {
       "item": "rttc:circuit"
     },
-    "K": {
-      "item": "rttc:copper_tank"
+    "G": {
+      "item": "rttc:glass_tank"
     },
     "M": {
       "item": "rttc:machine_casing"
-    },
-    "P": {
-      "item": "rttc:copper_coil"
     },
     "S": {
       "tag": "c:plates/steel"
@@ -20,8 +17,8 @@
   },
   "pattern": [
     "SCS",
-    "KMK",
-    "SPS"
+    "GMG",
+    "SCS"
   ],
   "result": {
     "count": 1,

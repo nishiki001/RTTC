@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.oil.DieselEngineBlockEntity;
+import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,7 +21,7 @@ final class OilRenderers {
 
     private OilRenderers() {}
 
-    /** Diesel on one side, tar on the other. */
+    /** Kerosene on one side, rocket fuel on the other. */
     static final class Refinery extends MovingPartRenderer<RefineryBlockEntity> {
         private static final int WINDOWS = 2;
 
@@ -29,8 +30,8 @@ final class OilRenderers {
         @Override
         public void render(RefineryBlockEntity refinery, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             Direction facing = facing(refinery.getBlockState());
-            column(refinery, refinery.diesel, facing.getClockWise(), pose, buffers);
-            column(refinery, refinery.tar, facing.getCounterClockWise(), pose, buffers);
+            column(refinery, refinery.kerosene, facing.getClockWise(), pose, buffers);
+            column(refinery, refinery.fuel, facing.getCounterClockWise(), pose, buffers);
         }
 
         private void column(RefineryBlockEntity refinery, FluidTank tank, Direction side, PoseStack pose, MultiBufferSource buffers) {
@@ -51,6 +52,40 @@ final class OilRenderers {
         @Override
         public AABB getRenderBoundingBox(RefineryBlockEntity refinery) {
             return new AABB(refinery.getBlockPos()).inflate(2, 0, 2).expandTowards(0, 3, 0);
+        }
+    }
+
+    /** Each level is full of what it makes, behind its four windows. */
+    static final class Tower extends MovingPartRenderer<DistillationTowerBlockEntity> {
+        private static final float EDGE = 0.02F;
+        /** Between the scaffolding in the corners: one box from window to window, and one at each side of it. */
+        private static final AABB[] CROSS = {new AABB(EDGE - 1, EDGE, EDGE, 2 - EDGE, 1, 1 - EDGE), new AABB(EDGE, EDGE, EDGE - 1, 1 - EDGE, 1, EDGE), new AABB(EDGE, EDGE, 1 - EDGE, 1 - EDGE, 1, 2 - EDGE)};
+
+        Tower(BlockEntityRendererProvider.Context context) {}
+
+        @Override
+        public void render(DistillationTowerBlockEntity tower, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+            Direction back = facing(tower.getBlockState()).getOpposite();
+            for (int i = 0; i < tower.levels(); i++) {
+                FluidTank tank = tower.tanks.get(i);
+                if (tank.isEmpty()) {
+                    continue;
+                }
+                float level = tank.getFluidAmount() / (float) tank.getCapacity();
+                double top = tank.getFluid().getFluidType().isLighterThanAir() ? 1 - EDGE : EDGE + (1 - 2 * EDGE) * level;
+                pose.pushPose();
+                pose.translate(back.getStepX(), 1 + 2 * i, back.getStepZ());
+                int inside = LevelRenderer.getLightColor(tower.getLevel(), tower.getBlockPos().relative(back).above(1 + 2 * i));
+                for (AABB box : CROSS) {
+                    TankRenderer.draw(tank.getFluid(), level, box.setMaxY(top), side -> true, pose, buffers, inside);
+                }
+                pose.popPose();
+            }
+        }
+
+        @Override
+        public AABB getRenderBoundingBox(DistillationTowerBlockEntity tower) {
+            return new AABB(tower.getBlockPos()).inflate(2, 0, 2).expandTowards(0, 2 * tower.levels(), 0);
         }
     }
 

@@ -18,12 +18,51 @@ The pump lowers its hose while the oil sinks, and takes everything down to the l
 
 Oil is thick and flows slowly. Don't fall in: you see nothing.
 
+## Distillation Tower
+
+![Distillation Tower](images/structures/distillation_tower.png)
+
+Boils oil and catches what comes out of it. You choose how tall it is, from **one to four levels**. **Each level gives you one more product and needs more power**, and it never takes anything away from the levels below.
+
+| Levels | Height | New product | A second | Power |
+|---|---|---|---|---|
+| 1 | 4 blocks | **Tar** | 20 mB | 2 kW |
+| 2 | 6 blocks | **Diesel** | 60 mB | 4 kW |
+| 3 | 8 blocks | **Petroleum Gas** | 60 mB | 8 kW |
+| 4 | 10 blocks | **Kerosene** | 20 mB | 12 kW |
+
+It always boils 100 mB of oil a second, however tall it is. What has no level of its own is lost, so a taller tower gets more out of a well.
+
+It is 3 blocks wide and deep. You need the **Distillation Tower block** ([recipes](Recipes.md#oil)) and:
+
+| Levels | Machine Casing | Fluid Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Copper Scaffolding](Lightning.md#lightning-tower) |
+|---|---|---|---|---|
+| 1 | 15 | 2 | 4 | 5 |
+| 2 | 23 | 3 | 8 | 9 |
+| 3 | 31 | 4 | 12 | 13 |
+| 4 | 39 | 5 | 16 | 17 |
+
+`M` is Machine Casing, `H` a Fluid Hatch, `G` Hardened Glass, `S` Copper Scaffolding, `D` the Distillation Tower block, `.` stays empty. From above:
+
+| Bottom | Each level, first layer | Each level, second layer | Very top |
+|---|---|---|---|
+| `M H M` | `S G S` | `M H M` | `. . .` |
+| `M M M` | `G . G` | `M M M` | `. S .` |
+| `M D M` | `S G S` | `M M M` | `. . .` |
+
+To add a level later, take the scaffolding off the top and go on building there.
+
+- **Oil** goes into the hatch in the bottom layer. The power, with **100 V**, goes to the Distillation Tower block.
+- **Each product** comes out of the hatch of its own level, into the pipes or tanks there. Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
+- Through the glass you see how much of each there is, up to 8 buckets.
+- **Tar that has no room is burnt off** at the top, so you can ignore it. When anything else is full, the tower **stops**, because a well doesn't last forever. With the button on its screen you can have it **burn off** whatever has no room instead. Then it goes on as long as it has room for one of its products.
+
 ## Refinery
 
 ![Refinery](images/structures/refinery.png)
 
-Turns oil into **diesel** and **tar**. You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)). `M` is Machine Casing, `G` [Hardened Glass](Factory.md#hardened-glass), `H` a Fluid Hatch, `R` the
-Refinery block, which stands in front. From above:
+Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. A [rocket to the Moon](Moon.md) takes 16 buckets. You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
+`M` is Machine Casing, `G` Hardened Glass, `H` a Fluid Hatch, `R` the Refinery block, which stands in front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
 |---|---|---|
@@ -31,11 +70,8 @@ Refinery block, which stands in front. From above:
 | `H M H` | `G M G` | `M M M` |
 | `  R  ` | | |
 
-- **Oil** goes in at the back. Seen from the front, **diesel** comes out on the left and **tar** on the right, into the pipes or tanks at those hatches. A bucket works on a hatch too.
+- **Kerosene** goes in at the back, and **rocket fuel** comes out on both sides.
 - It needs **4 kW with 100 V**. The cable goes to the Refinery block.
-- A bucket of oil becomes **700 mB of diesel and 200 mB of tar** in 10 seconds.
-- Through the glass you see how much of both is in it: up to 8 buckets each.
-- Tar that has no room is **burnt off** at the top, so you can ignore it. When there is no room for diesel, the refinery stops.
 
 ## Diesel Engine
 
@@ -52,12 +88,12 @@ Refinery block, which stands in front. From above:
 | `M D M` | `M M M` |
 
 - Diesel goes into the hatch at the back. The shaft comes out of the front of the Diesel Engine block. Use **steel shafts**, others break.
-- At full power it burns **48 mB of diesel a second**, so one refinery feeds one engine and has some left. With less to do it burns less, and without work nothing.
+- At full power it burns **48 mB of diesel a second**, so one Distillation Tower feeds one engine and has some left. With less to do it burns less, and without work nothing.
 - It starts **at once**, with a tenth of a bucket. A **redstone signal** at its front block stops it, so it makes a good reserve.
-- It used to be a generator. If you had one, put a Machine Casing where the Power Terminal was, and an Alternator at its front.
 
 ## What else
 
 - **Diesel Locomotive**: half as fast again as the steam locomotive, and it needs no water. See [Trains](Trains.md#diesel-locomotive).
 - **Asphalt**: 8 Gravel around a Tar Bucket make 8. You walk about **40 % faster** on it, also on its slabs. A [road car](Roads.md) is even faster.
-- Diesel and tar buckets also burn in furnaces: 64 and 24 items.
+- **Petroleum Gas** heats a [large boiler](Steam.md#large-boilers) instead of coal. One tower makes just enough for a Large Bronze Boiler.
+- Buckets also burn in furnaces: diesel and kerosene for 64 items, tar for 24.

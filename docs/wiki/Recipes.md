@@ -853,13 +853,21 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 ## Oil
 
-**Refinery**
+**Distillation Tower**
 
 | | | |
 |---|---|---|
 | Steel Plate | Circuit | Steel Plate |
 | Copper Tank | Machine Casing | Copper Tank |
 | Steel Plate | Copper Coil | Steel Plate |
+
+**Refinery**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Glass Tank | Machine Casing | Glass Tank |
+| Steel Plate | Circuit | Steel Plate |
 
 **Diesel Engine**
 

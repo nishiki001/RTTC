@@ -44,7 +44,7 @@ Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1
 
 ![Mission Control](images/structures/mission_control.png)
 
-The last thing to build, and it takes something from every chapter: steel, circuits, uranium, [diesel](Oil.md), 1000 V, [canned food](Farming.md#canned-food) and [coffee](Farming.md#coffee). Send the rocket for Moon Rock, or **climb in yourself**.
+The last thing to build, and it takes something from every chapter: steel, circuits, uranium, [rocket fuel](Oil.md#refinery), 1000 V, [canned food](Farming.md#canned-food) and [coffee](Farming.md#coffee). Send the rocket for Moon Rock, or **climb in yourself**.
 
 ![A base on the Moon: life support, solar panels and the capsule that brings you home](images/moon.png)
 

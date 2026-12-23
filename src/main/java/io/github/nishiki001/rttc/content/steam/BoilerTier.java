@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 
@@ -25,7 +26,7 @@ public enum BoilerTier {
                 .layer("WWW", "W.W", "WWW")
                 .layer("WWW", "W.W", "WWW")
                 .layer("WWW", "WHW", "WWW")
-                .controller('C').block('F', firebox).block('W', wall).block('H', ModBlocks.FLUID_HATCH).clear('.')
+                .controller('C').wall('F', firebox, List.of(ModBlocks.FLUID_HATCH)).block('W', wall).block('H', ModBlocks.FLUID_HATCH).clear('.')
                 .build();
     }
 }

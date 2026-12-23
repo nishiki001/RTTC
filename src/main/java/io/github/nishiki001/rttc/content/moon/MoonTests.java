@@ -60,7 +60,7 @@ public final class MoonTests {
         left(control, new ItemStack(ModItems.COFFEE.get(), 4));
         control.energy.set(MissionControlBlockEntity.ENERGY);
         IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(AT.south(4)), null);
-        h.assertTrue(hatch.fill(new FluidStack(ModFluids.DIESEL.source, 20_000), IFluidHandler.FluidAction.EXECUTE) == MissionControlBlockEntity.FUEL, "16 buckets of diesel at the back");
+        h.assertTrue(hatch.fill(new FluidStack(ModFluids.ROCKET_FUEL.source, 20_000), IFluidHandler.FluidAction.EXECUTE) == MissionControlBlockEntity.FUEL, "16 buckets of rocket fuel at the back");
     }
 
     /** All the way there and back, with redstone; the rocket stays, the supplies don't. */

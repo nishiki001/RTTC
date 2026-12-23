@@ -137,7 +137,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.
         } else if (this.steam <= full - REKINDLE * this.size) {
             this.heating = true;
         }
-        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || this.fuel.count() > 0)
+        boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || hasFuel())
                 && isWhole() && (this.burning > 0 || refuel());
         if (lit) {
             this.burning -= this.coal;
@@ -188,8 +188,18 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.
         }
     }
 
+    /** Whether there is something to burn after what burns now. */
+    protected boolean hasFuel() {
+        return this.fuel.count() > 0;
+    }
+
+    /** Takes some of it and returns for how many ticks a small boiler burns it. */
+    protected int burnMore() {
+        return this.fuel.burnOne();
+    }
+
     private boolean refuel() {
-        this.burning += this.fuel.burnOne();
+        this.burning += burnMore();
         return this.burning > 0;
     }
 
@@ -203,7 +213,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.
     public Component describe() {
         Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
                 this.fuel.count(), this.warmUp == 0 ? 100 : 100 * this.heat / this.warmUp};
-        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.count() == 0 ? "no_fuel" : this.heat < this.warmUp && getBlockState().getValue(BoilerBlock.LIT) ? "warming" : "status";
+        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && !hasFuel() ? "no_fuel" : this.heat < this.warmUp && getBlockState().getValue(BoilerBlock.LIT) ? "warming" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
     }
 
