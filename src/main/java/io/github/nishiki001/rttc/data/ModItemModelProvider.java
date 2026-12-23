@@ -158,6 +158,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         basicItem(ModItems.CONFETTI.get());
         basicItem(ModItems.ARCADE_MACHINE.get());
+        basicItem(ModItems.DART.get());
+        simpleBlockItem(ModBlocks.DART_BOARD.get());
+        withExistingParent("bowling_pins", modLoc("block/bowling_pins_item"));
+        withExistingParent("bowling_ball", modLoc("block/bowling_ball"));
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
         basicItem(ModItems.RAW_PIZZA.get());

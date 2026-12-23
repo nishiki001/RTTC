@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -157,18 +156,17 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
             player.displayClientMessage(Component.translatable("message.rttc.finish_line.nobody"), true);
             return;
         }
-        player.displayClientMessage(Component.translatable("message.rttc.finish_line.best").withStyle(ChatFormatting.GOLD), false);
-        for (int i = 0; i < best.size(); i++) {
-            player.displayClientMessage(Component.literal(i + 1 + ". " + best.get(i).name() + "  " + time(best.get(i).score())), false);
-        }
+        this.best.tell(player, Component.translatable("message.rttc.finish_line.best"), FinishLineBlockEntity::time);
     }
 
     @Override
     public Reading reading() {
         FinishLineBlockEntity first = getBlockState().getBlock() instanceof FinishLineBlock line ? line.first(this.level, this.worldPosition, getBlockState()) : null;
-        List<BestList.Entry> best = first == null ? List.of() : first.best();
-        return new Reading(best.size() / (double) BestList.PLACES, "--", best.isEmpty() ? Component.translatable("message.rttc.finish_line.nobody") : Component.translatable("message.rttc.finish_line.fastest", best.getFirst().name(), time(best.getFirst().score())),
-                IntStream.range(0, best.size()).mapToObj(i -> new Reading.Line(i + 1 + " " + best.get(i).name(), time(best.get(i).score()))).toList());
+        if (first == null || first.best().isEmpty()) {
+            return new Reading(0, "--", Component.translatable("message.rttc.finish_line.nobody"));
+        }
+        BestList.Entry best = first.best().getFirst();
+        return first.best.reading(Component.translatable("message.rttc.finish_line.fastest", best.name(), time(best.score())), FinishLineBlockEntity::time);
     }
 
     /** Laps too: on a long track the line isn't loaded all the time. */

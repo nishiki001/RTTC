@@ -20,6 +20,8 @@ import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
+import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
+import io.github.nishiki001.rttc.content.games.DartBoardBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
@@ -455,6 +457,12 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LaserProjectorBlockEntity::new, ModBlocks.LASER_PROJECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GarlandHookBlockEntity>> GARLAND_HOOK = ModRegistries.BLOCK_ENTITY_TYPES.register("garland_hook",
             () -> BlockEntityType.Builder.of(GarlandHookBlockEntity::new, ModBlocks.GARLAND_HOOK.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DartBoardBlockEntity>> DART_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("dart_board",
+            () -> BlockEntityType.Builder.of(DartBoardBlockEntity::new, ModBlocks.DART_BOARD.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BowlingPinsBlockEntity>> BOWLING_PINS = ModRegistries.BLOCK_ENTITY_TYPES.register("bowling_pins",
+            () -> BlockEntityType.Builder.of(BowlingPinsBlockEntity::new, ModBlocks.BOWLING_PINS.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CablePostBlockEntity>> CABLE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("cable_post",
             () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));

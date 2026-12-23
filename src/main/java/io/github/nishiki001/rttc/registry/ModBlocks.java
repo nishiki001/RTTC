@@ -33,6 +33,8 @@ import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
+import io.github.nishiki001.rttc.content.games.BowlingPinsBlock;
+import io.github.nishiki001.rttc.content.games.DartBoardBlock;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
 import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
@@ -373,6 +375,8 @@ public final class ModBlocks {
     public static final DeferredBlock<GraveBlock> GRAVE = ModRegistries.BLOCKS.register("grave", () -> new GraveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 3_600_000).sound(SoundType.STONE).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<SofaBlock> SOFA = ModRegistries.BLOCKS.register("sofa", () -> new SofaBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(SofaBlock.COLOUR).getMapColor()).strength(0.8F).sound(SoundType.WOOL).ignitedByLava().noOcclusion()));
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
+    public static final DeferredBlock<DartBoardBlock> DART_BOARD = ModRegistries.BLOCKS.register("dart_board", () -> new DartBoardBlock(treatedWood().strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<BowlingPinsBlock> BOWLING_PINS = ModRegistries.BLOCKS.register("bowling_pins", () -> new BowlingPinsBlock(treatedWood().strength(1).noOcclusion().noCollission()));
     public static final DeferredBlock<ArcadeMachineBlock> ARCADE_MACHINE = ModRegistries.BLOCKS.register("arcade_machine", () -> new ArcadeMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)));
     public static final DeferredBlock<LaserProjectorBlock> LASER_PROJECTOR = ModRegistries.BLOCKS.register("laser_projector", () -> new LaserProjectorBlock(electricMachine().lightLevel(state -> state.getValue(LaserProjectorBlock.POWERED) ? 7 : 0)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));

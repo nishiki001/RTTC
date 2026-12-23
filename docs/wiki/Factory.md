@@ -345,6 +345,56 @@ Makes 2. **Right-click it to sit down**, and sneak to get up. Several side by si
 
 **Right-click** to throw it over your friends. A **dispenser** is a confetti cannon: it shoots it much further. It does no harm and leaves nothing behind.
 
+## Darts
+
+![Three darts in the board, and confetti for a new record](images/darts.png)
+
+**Dart Board**
+
+| | | |
+|---|---|---|
+| String | Red Dye | String |
+| Green Dye | Oak Planks | Green Dye |
+| String | Red Dye | String |
+
+**Dart**, gives 3
+
+| |
+|---|
+| Iron Nugget |
+| Stick |
+| Feather |
+
+Hang the board on a wall, stand **3 blocks away** and right-click to throw. The rings are worth **50, 25, 15, 10 and 5**. Three darts are a round, and everybody has a round of their own, so you can take turns.
+
+**Right-click the board** close up or with an empty hand to get the darts back. When there are none in it, it tells you the eight best rounds. A [display board](Control-Room.md#display-board) shows them as well. Confetti means a new record.
+
+## Bowling
+
+![Three bowling lanes](images/bowling.png)
+
+**Bowling Pins**
+
+| | | |
+|---|---|---|
+| Oak Planks | White Dye | Oak Planks |
+| Oak Planks | Red Dye | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+
+**Bowling Ball**
+
+| | | |
+|---|---|---|
+| | Coal | |
+| Coal | Blue Dye | Coal |
+| | Coal | |
+
+1. Build a lane of whatever you like, flat and **at least 7 blocks long**. Put the pins at its end, looking at them from the lane, and a wall behind them.
+2. Stand at the other end and right-click with the ball. It rolls where you look, and **comes back to you by itself**.
+3. Ten frames with two balls each, and the usual points: a **strike** counts your next two balls again, a **spare** the next one. The best possible game has 300.
+
+Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
+
 ## Arcade Machine
 
 ![Playing Moon Buggy on an arcade machine](images/arcade.png)

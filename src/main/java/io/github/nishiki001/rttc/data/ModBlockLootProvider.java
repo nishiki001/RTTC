@@ -209,6 +209,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.GARLAND_HOOK.get());
         dropSelf(ModBlocks.ZIP_POST.get());
+        dropSelf(ModBlocks.DART_BOARD.get());
+        dropSelf(ModBlocks.BOWLING_PINS.get());
         dropSelf(ModBlocks.CABLE_CAR_STATION.get());
         dropSelf(ModBlocks.CABLE_PYLON.get());
         dropSelf(ModBlocks.POWER_POLE.get());

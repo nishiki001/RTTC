@@ -64,3 +64,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a red cabin for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
 - **How to get it:** steel plates, steel beams and steel shafts; 200 Nm at each station.
 - **Not tried by hand:** four real players in one cabin, and a very long line over many pylons.
+
+### Darts and Bowling
+- **What:** a dart board with rings and rounds of three darts, and a bowling lane: ten pins, a ball that rolls and comes back, strikes and spares as everywhere. Both keep a list of the best eight, and a display board can show it. Confetti for a new record.
+- **How to get it:** planks, dyes, string and coal; possible on the first day.
+- **Not tried by hand:** a whole game of ten frames, and two real players taking turns.

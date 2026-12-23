@@ -190,3 +190,48 @@ for y in range(16):
         pad.putpixel((x, y), (light, light, light, 255))
 save(mat, "block/trampoline_mat")
 save(pad, "block/trampoline_pad")
+
+# the dart board: rings as DartBoardBlockEntity counts them, in a black frame
+rng = random.Random(3)
+RINGS = [(1.2, (206, 40, 34)), (2.5, (44, 132, 52)), (4, (226, 208, 164)), (5.5, (44, 132, 52)), (7, (206, 40, 34))]
+board, side = Image.new("RGBA", (16, 16)), Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        colour = next((c for r, c in RINGS if far <= r), (30, 28, 30))
+        light = rng.randrange(-8, 9)
+        board.putpixel((x, y), (*(max(0, min(255, c + light)) for c in colour), 255))
+        side.putpixel((x, y), (*(c + rng.randrange(10) for c in (34, 32, 34)), 255))
+save(board, "block/dart_board")
+save(side, "block/dart_board_side")
+
+# a dart, as an item and, laid out as vanilla's arrow is, in the air: feathers, shaft, tip
+dart, flying = Image.new("RGBA", (16, 16)), Image.new("RGBA", (32, 32))
+for i in range(11):
+    x, y = 3 + i, 12 - i
+    dart.putpixel((x, y), (*((206, 206, 214) if i > 8 else (120, 120, 130) if i > 5 else (96, 66, 34)), 255))
+    if i < 4:
+        for dx, dy, colour in ((-1, 0, (206, 40, 34)), (0, 1, (150, 24, 22)), (-1, 1, (206, 40, 34) if i else (150, 24, 22))):
+            dart.putpixel((x + dx, y + dy), (*colour, 255))
+    elif 5 < i < 9:
+        dart.putpixel((x, y + 1), (74, 74, 84, 255))
+for x in range(4, 16):
+    flying.putpixel((x, 2), (*((206, 206, 214) if x > 13 else (120, 120, 130) if x > 9 else (96, 66, 34)), 255))
+    if 9 < x < 14:
+        flying.putpixel((x, 3), (74, 74, 84, 255))
+for x in range(4, 8):
+    for y in (0, 1, 3, 4):
+        flying.putpixel((x, y), (*((206, 40, 34) if y in (1, 3) or x > 4 else (150, 24, 22)), 255))
+for i in range(5):
+    flying.putpixel((i, 5 + i), (206, 40, 34, 255))
+    flying.putpixel((i, 9 - i), (206, 40, 34, 255))
+save(dart, "item/dart")
+save(flying, "entity/dart")
+
+# the bowling ball: dark blue with swirls
+ball = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        swirl = (x * 2 + y * 3 + (x * y) // 5) % 11
+        ball.putpixel((x, y), (*((74, 96, 196) if swirl == 0 else (44, 58, 140) if swirl < 4 else (28, 36, 96)), 255))
+save(ball, "block/bowling_ball")

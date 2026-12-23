@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/bowling_pins",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/bowling_pins"
+    },
+    "facing=south": {
+      "model": "rttc:block/bowling_pins",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/bowling_pins",
+      "y": 270
+    }
+  }
+}

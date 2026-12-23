@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
+import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -213,6 +214,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         laserProjector();
         trampoline();
+        games();
         sofa();
         sleepingBag();
         BlockModelBuilder grave = part("grave", "grave").texture("stone", mcLoc("block/stone"));
@@ -1566,6 +1568,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A pad along each edge that isn't shared with another one, and a leg in each corner between two of those. */
+    /** The renderer draws the pins and the ball. */
+    private void games() {
+        BlockModelBuilder board = part("dart_board", "dart_board_side").texture("front", modLoc("block/dart_board"));
+        board.element().from(1, 1, 14).to(15, 15, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
+        directional(ModBlocks.DART_BOARD.get(), board);
+        BlockModelBuilder mat = part("bowling_pins", "treated_planks");
+        box(mat, "#metal", 0, 0, 0, 16, 0.5F, 16);
+        horizontalBlock(ModBlocks.BOWLING_PINS.get(), state -> mat);
+        pin(models().withExistingParent("bowling_pin", mcLoc("block/block")), 8, 8);
+        BlockModelBuilder item = part("bowling_pins_item", "treated_planks");
+        box(item, "#metal", 0, 0, 0, 16, 0.5F, 16);
+        for (int row = 0; row < BowlingPinsBlockEntity.ROWS; row++) {
+            for (int pin = 0; pin <= row; pin++) {
+                pin(item, 8 + (float) BowlingPinsBlockEntity.across(row, pin) * 16, (float) BowlingPinsBlockEntity.deep(row) * 16);
+            }
+        }
+        BlockModelBuilder ball = part("bowling_ball", "bowling_ball");
+        box(ball, "#metal", 4, 5, 5, 12, 11, 11);
+        box(ball, "#metal", 5, 4, 5, 11, 12, 11);
+        box(ball, "#metal", 5, 5, 4, 11, 11, 12);
+    }
+
+    /** Standing here, 9 pixels high. */
+    private void pin(BlockModelBuilder model, float x, float z) {
+        model.texture("white", mcLoc("block/white_wool")).texture("red", mcLoc("block/red_wool")).texture("particle", "#white");
+        box(model, "#white", x - 1.25F, 0, z - 1.25F, x + 1.25F, 5, z + 1.25F);
+        box(model, "#red", x - 0.75F, 5, z - 0.75F, x + 0.75F, 6.5F, z + 0.75F);
+        box(model, "#white", x - 1, 6.5F, z - 1, x + 1, 9, z + 1);
+    }
+
     private void trampoline() {
         BlockModelBuilder mat = part("trampoline_mat", "trampoline_mat"), pad = cloth("trampoline_pad", RTTC.MODID + ":block/trampoline_pad"), leg = part("trampoline_leg", "machine_casing");
         BlockModelBuilder all = cloth("trampoline", RTTC.MODID + ":block/trampoline_pad");

@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.SofaSeat;
+import io.github.nishiki001.rttc.content.games.BowlingBall;
+import io.github.nishiki001.rttc.content.games.Dart;
 import io.github.nishiki001.rttc.content.grapple.GrappleHook;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.road.RoadCar;
@@ -62,6 +64,10 @@ public final class ModEntities {
             () -> EntityType.Builder.<GrappleHook>of(GrappleHook::new, MobCategory.MISC).sized(0.2F, 0.2F).noSave().noSummon().fireImmune().clientTrackingRange(6).build("grapple_hook"));
     public static final DeferredHolder<EntityType<?>, EntityType<CableCar>> CABLE_CAR = ModRegistries.ENTITY_TYPES.register("cable_car",
             () -> EntityType.Builder.<CableCar>of(CableCar::new, MobCategory.MISC).sized((float) CableCar.WIDTH, (float) CableCar.HEIGHT).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("cable_car"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Dart>> DART = ModRegistries.ENTITY_TYPES.register("dart",
+            () -> EntityType.Builder.<Dart>of(Dart::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(20).build("dart"));
+    public static final DeferredHolder<EntityType<?>, EntityType<BowlingBall>> BOWLING_BALL = ModRegistries.ENTITY_TYPES.register("bowling_ball",
+            () -> EntityType.Builder.<BowlingBall>of(BowlingBall::new, MobCategory.MISC).sized(BowlingBall.SIZE, BowlingBall.SIZE).noSummon().fireImmune().clientTrackingRange(6).updateInterval(2).build("bowling_ball"));
     public static final DeferredHolder<EntityType<?>, EntityType<ZipSeat>> ZIP_SEAT = ModRegistries.ENTITY_TYPES.register("zip_seat",
             () -> EntityType.Builder.<ZipSeat>of(ZipSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("zip_seat"));
 

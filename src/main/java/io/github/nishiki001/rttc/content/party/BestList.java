@@ -1,14 +1,19 @@
 package io.github.nishiki001.rttc.content.party;
 
+import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.IntFunction;
+import java.util.stream.IntStream;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
@@ -64,6 +69,20 @@ public final class BestList {
     public void takeFrom(BestList other) {
         other.entries.forEach(this::add);
         other.entries.clear();
+    }
+
+    /** In the player's chat. show makes a text of the score. */
+    public void tell(Player player, Component title, IntFunction<String> show) {
+        player.displayClientMessage(title.copy().withStyle(ChatFormatting.GOLD), false);
+        for (int i = 0; i < this.entries.size(); i++) {
+            player.displayClientMessage(Component.literal(i + 1 + ". " + this.entries.get(i).name + "  " + show.apply(this.entries.get(i).score)), false);
+        }
+    }
+
+    /** For a display board. */
+    public Reading reading(Component text, IntFunction<String> show) {
+        return new Reading(this.entries.size() / (double) PLACES, "--", text,
+                IntStream.range(0, this.entries.size()).mapToObj(i -> new Reading.Line(i + 1 + " " + this.entries.get(i).name, show.apply(this.entries.get(i).score))).toList());
     }
 
     public ListTag save() {
