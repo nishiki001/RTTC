@@ -637,6 +637,40 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Circuit | Battery | Circuit |
 | Steel Plate | | Steel Plate |
 
+Each **Eclipse Suit** piece upgrades the Volt piece in the middle and keeps its charge.
+
+**Eclipse Helmet**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Moon Crystal | Titanium Plate |
+| Titanium Plate | Volt Helmet | Titanium Plate |
+| | Circuit | |
+
+**Eclipse Chestplate**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Moon Crystal | Titanium Plate |
+| Titanium Plate | Volt Chestplate | Titanium Plate |
+| Titanium Plate | Glass Tank | Titanium Plate |
+
+**Eclipse Leggings**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Circuit | Titanium Plate |
+| Titanium Plate | Volt Leggings | Titanium Plate |
+| Titanium Plate | | Titanium Plate |
+
+**Eclipse Boots**
+
+| | | |
+|---|---|---|
+| Titanium Plate | | Titanium Plate |
+| Titanium Plate | Volt Boots | Titanium Plate |
+| | Circuit | |
+
 **Power Switch**: Lever, Insulated Copper Cable, Iron Plate
 
 **Copper Winding**: 4 Copper Coils in a square

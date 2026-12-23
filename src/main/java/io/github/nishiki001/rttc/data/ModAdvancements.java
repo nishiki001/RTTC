@@ -139,9 +139,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("chainsaw", "accumulator", ModItems.CHAINSAW, has(ModItems.CHAINSAW), "Timber!", "Make a chainsaw"),
                 task("spring_boots", "accumulator", ModItems.SPRING_BOOTS, has(ModItems.SPRING_BOOTS), "One Giant Leap", "Make spring boots"),
                 goal("jetpack", "accumulator", ModItems.JETPACK, has(ModItems.JETPACK), "Up, Up and Away", "Make a jetpack"),
-                goal("volt_suit", "accumulator", ModItems.VOLT_CHESTPLATE,
-                        wearing(ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS),
-                        "Live Wire", "Wear a whole Volt Suit"),
+                goal("volt_suit", "accumulator", ModItems.VOLT_CHESTPLATE, wearing(ModItems.VOLT_SUIT), "Live Wire", "Wear a whole Volt Suit"),
+                goal("eclipse_suit", "volt_suit", ModItems.ECLIPSE_CHESTPLATE, wearing(ModItems.ECLIPSE_SUIT), "Total Eclipse", "Wear a whole Eclipse Suit"),
                 task("station_clock", "steam_engine", ModItems.STATION_CLOCK, placed(ModBlocks.STATION_CLOCK.get()), "Right on Time", "Hang up a station clock"),
                 task("canned_food", "steam_engine", ModItems.CANNED_FOOD, has(ModItems.CANNED_FOOD), "Best Before: Never", "Put food into tin cans"),
                 task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
@@ -247,13 +246,13 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
         return ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block);
     }
 
-    private static Criterion<?> wearing(ItemLike head, ItemLike chest, ItemLike legs, ItemLike feet) {
+    private static Criterion<?> wearing(List<? extends ItemLike> suit) {
         return CriteriaTriggers.INVENTORY_CHANGED.createCriterion(new InventoryChangeTrigger.TriggerInstance(
                 Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment()
-                        .head(ItemPredicate.Builder.item().of(head))
-                        .chest(ItemPredicate.Builder.item().of(chest))
-                        .legs(ItemPredicate.Builder.item().of(legs))
-                        .feet(ItemPredicate.Builder.item().of(feet))))),
+                        .head(ItemPredicate.Builder.item().of(suit.get(0)))
+                        .chest(ItemPredicate.Builder.item().of(suit.get(1)))
+                        .legs(ItemPredicate.Builder.item().of(suit.get(2)))
+                        .feet(ItemPredicate.Builder.item().of(suit.get(3)))))),
                 InventoryChangeTrigger.TriggerInstance.Slots.ANY, List.of()));
     }
 }

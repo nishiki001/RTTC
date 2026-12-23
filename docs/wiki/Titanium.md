@@ -42,3 +42,4 @@ In all, **8 Moon Dust** (and 2 buckets of water) make **1 Titanium Ingot**.
 - **Block of Titanium**: 9 Titanium Ingots, and back again.
 - **[Titanium Turbine Rotor](Recipes.md#nuclear-power)**: 8 Titanium Plates around a Steel Shaft. In a [Steam Turbine](Nuclear.md#steam-turbine) it makes **122 kW** from the same steam as bronze (96 kW) or steel (110 kW).
 - **[Cryostat](Lightning.md#superconducting-cable)**: 4 Titanium Plates. It keeps a superconducting cable cold.
+- **[Eclipse Suit](Gear.md#eclipse-suit)**: upgraded from a Volt Suit with Titanium Plates and Moon Crystals ([recipes](Recipes.md#electricity)). Protects like netherite with 40% off hits, and carries 2000 mB of oxygen for the Moon and under water.

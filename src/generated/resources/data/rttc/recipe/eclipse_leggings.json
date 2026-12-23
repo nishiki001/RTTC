@@ -1,0 +1,24 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "V": {
+      "item": "rttc:volt_leggings"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "TVT",
+    "T T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:eclipse_leggings"
+  }
+}

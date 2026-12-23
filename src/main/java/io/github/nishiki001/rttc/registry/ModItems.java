@@ -293,6 +293,11 @@ public final class ModItems {
     public static final DeferredItem<PoweredArmorItem> VOLT_LEGGINGS = suit("volt_leggings", PoweredSuit.Tier.VOLT, ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<PoweredArmorItem> VOLT_BOOTS = suit("volt_boots", PoweredSuit.Tier.VOLT, ArmorItem.Type.BOOTS);
     public static final List<DeferredItem<PoweredArmorItem>> VOLT_SUIT = List.of(VOLT_HELMET, VOLT_CHESTPLATE, VOLT_LEGGINGS, VOLT_BOOTS);
+    public static final DeferredItem<PoweredArmorItem> ECLIPSE_HELMET = suit("eclipse_helmet", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.HELMET);
+    public static final DeferredItem<PoweredArmorItem> ECLIPSE_CHESTPLATE = suit("eclipse_chestplate", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<PoweredArmorItem> ECLIPSE_LEGGINGS = suit("eclipse_leggings", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<PoweredArmorItem> ECLIPSE_BOOTS = suit("eclipse_boots", PoweredSuit.Tier.ECLIPSE, ArmorItem.Type.BOOTS);
+    public static final List<DeferredItem<PoweredArmorItem>> ECLIPSE_SUIT = List.of(ECLIPSE_HELMET, ECLIPSE_CHESTPLATE, ECLIPSE_LEGGINGS, ECLIPSE_BOOTS);
     /** On the moon everybody is light: jumps twice as high, falls slowly. */
     public static final DeferredItem<ArmorItem> MOON_BOOTS = ModRegistries.ITEMS.registerItem("moon_boots", p -> new ArmorItem(ModArmorMaterials.MOON, ArmorItem.Type.BOOTS, p),
             new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(30)).rarity(Rarity.RARE).attributes(ItemAttributeModifiers.builder()

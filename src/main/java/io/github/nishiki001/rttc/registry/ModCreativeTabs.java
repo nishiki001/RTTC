@@ -1,6 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -201,7 +201,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WRENCH.get());
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);
-                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS).forEach(i -> out.accept(EnergyItem.full(i.toStack())));
+                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());

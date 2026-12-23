@@ -5,6 +5,7 @@ import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Comparator;
 import java.util.stream.StreamSupport;
@@ -54,10 +55,10 @@ public final class Moon {
             return;
         }
         boolean moon = isMoon(player.level());
-        if (!moon && event.canBreathe()) {
-            return; // almost always
-        }
         if (player.level().isClientSide) {
+            if (!moon && event.canBreathe()) {
+                return;
+            }
             if (moon || player.getAirSupply() > LAST_BREATH) { // only the server knows where there is air, and tells how much is left
                 event.setCanBreathe(true);
                 event.setRefillAirAmount(0);
@@ -65,7 +66,18 @@ public final class Moon {
             return;
         }
         ServerLevel level = (ServerLevel) player.level();
-        breathe(event, player, moon, AirSupplies.of(level).reach(player.getEyePosition(), level.getGameTime()));
+        AirSupplies supplies = AirSupplies.of(level);
+        int room;
+        if (player.tickCount % 20 == 0 && (room = PoweredSuit.oxygenRoom(player)) > 0) {
+            BlockPos ventPos = supplies.ventAt(player.getEyePosition(), level.getGameTime());
+            if (ventPos != null && level.isLoaded(ventPos) && level.getBlockEntity(ventPos) instanceof OxygenVentBlockEntity vent) {
+                PoweredSuit.refillOxygen(player, vent.drawOxygen(Math.min(PoweredSuit.OXYGEN_REFILL, room)));
+            }
+        }
+        if (!moon && event.canBreathe()) {
+            return; // almost always
+        }
+        breathe(event, player, moon, supplies.reach(player.getEyePosition(), level.getGameTime()));
     }
 
     static void breathe(LivingBreatheEvent event, Player player, boolean moon, boolean supplied) {
@@ -74,6 +86,7 @@ public final class Moon {
         } else if (moon && !player.getAbilities().invulnerable) { // water breathing doesn't help where there is no water
             event.setCanBreathe(false);
         }
+        PoweredSuit.breathe(event, player);
     }
 
     /** Plants need air, too. */

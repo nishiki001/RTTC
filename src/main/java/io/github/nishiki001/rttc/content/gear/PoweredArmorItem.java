@@ -1,15 +1,24 @@
 package io.github.nishiki001.rttc.content.gear;
 
 import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Something to wear with a battery inside. It doesn't wear out. */
 public class PoweredArmorItem extends ArmorItem implements EnergyItem {
@@ -26,10 +35,33 @@ public class PoweredArmorItem extends ArmorItem implements EnergyItem {
     }
 
     @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        ItemStack held = context.getItemInHand();
+        int cap = PoweredSuit.oxygenCapacity(held);
+        if (player == null || cap <= 0) {
+            return super.useOn(context);
+        }
+        Level level = context.getLevel();
+        IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, context.getClickedPos(), context.getClickedFace());
+        if (tank == null) {
+            return super.useOn(context);
+        }
+        if (!level.isClientSide && FluidUtil.interactWithFluidHandler(player, context.getHand(), tank)) {
+            return InteractionResult.SUCCESS;
+        }
+        return PoweredSuit.oxygen(held) < cap && !tank.drain(new FluidStack(ModFluids.OXYGEN, 1), IFluidHandler.FluidAction.SIMULATE).isEmpty()
+                ? InteractionResult.sidedSuccess(level.isClientSide) : super.useOn(context);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(EnergyItem.describe(stack));
         PoweredSuit.Tier tier = PoweredSuit.tier(stack);
         if (tier != null) {
+            if (getType() == Type.CHESTPLATE && tier.oxygen > 0) {
+                lines.add(Component.translatable("tooltip.rttc.suit_oxygen", PoweredSuit.oxygen(stack), tier.oxygen).withStyle(ChatFormatting.GRAY));
+            }
             lines.add(Component.translatable("tooltip.rttc.powered_suit", Math.round(tier.reduction * PoweredSuit.share(getType().getSlot()) * 100))
                     .withStyle(ChatFormatting.GRAY));
         }

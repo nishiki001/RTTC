@@ -204,7 +204,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.volt_leggings", "Volt Leggings");
         add("item.rttc.volt_boots", "Volt Boots");
         add("tooltip.rttc.powered_suit", "Takes %s%% off hits while charged");
+        add("tooltip.rttc.suit_oxygen", "%s of %s mB oxygen");
         add("jei.rttc.volt_suit", "Protects like diamond while charged and takes 20% off hits across a whole suit; empty, only like leather. Holds 400 kJ a piece. Heavy hits drain more than their share. Charge it in an accumulator, with a battery or on a charging pad.");
+        add("item.rttc.eclipse_helmet", "Eclipse Helmet");
+        add("item.rttc.eclipse_chestplate", "Eclipse Chestplate");
+        add("item.rttc.eclipse_leggings", "Eclipse Leggings");
+        add("item.rttc.eclipse_boots", "Eclipse Boots");
+        add("jei.rttc.eclipse_suit", "Protects like netherite while charged and takes 40% off hits across a whole suit; empty, only like leather. Holds 1600 kJ a piece. Wearing the charged helmet and chestplate lets you breathe on the Moon and under water from the chestplate's 2000 mB oxygen tank (1 mB a second). Fill it from a tank or electrolyzer with oxygen, or by standing in the air of an oxygen vent.");
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");

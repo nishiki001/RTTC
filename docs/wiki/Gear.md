@@ -185,3 +185,15 @@ While **charged**, every piece protects like diamond (20 armour and 8 toughness 
 - Every hit that armour helps against drains **1000 × damage × (1 + damage / 20) J** across the suit, counted from the damage before armour and split by the shares above. Heavy hits drain much more than light ones.
 - Damage that bypasses armour (magic, starvation, the void) costs nothing and is not reduced.
 - **Example:** a zombie on Normal hits for 3 damage, which costs **3.45 kJ** across the suit — **1.38 kJ** on the chestplate (40%). Its 400 kJ are good for **290 zombie hits** before it runs dry (leggings 387, helmet and boots 773). A heavy 20-damage blast costs **40 kJ** (16 kJ on the chestplate, 25 such hits).
+
+## Eclipse Suit
+
+The space suit, upgraded from a Volt Suit with [Titanium Plates](Titanium.md) and [Moon Crystals](Moon.md) ([recipes](Recipes.md#electricity)); each piece keeps its charge when upgraded. It uses the same hit-cost formula and slot shares as the Volt Suit, and falls back to leather protection when empty.
+
+| Suit | Charge a piece | Charged protection | Extra off hits | Own air |
+|---|---|---|---|---|
+| **Volt Suit** | 400 kJ | 20 armour, 8 toughness (diamond) | 20% | none |
+| **Eclipse Suit** | 1600 kJ | 20 armour, 12 toughness, 0.4 knockback resistance (netherite) | 40% | 2000 mB oxygen |
+
+- **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by a return capsule, near a life support or inside a sealed room — it uses nothing.
+- **Filling:** right-click any [tank](Tanks.md) or [Electrolyzer](Electricity.md#machines) that holds oxygen with the chestplate in hand. Standing in the air of a running [Oxygen Vent](Moon.md#oxygen-vent) also refills a worn chestplate by itself at **20 mB a second** from the vent's tank.

@@ -142,6 +142,10 @@ public class OxygenVentBlockEntity extends ElectricBlockEntity implements Descri
         return Mth.positiveCeilDiv(blocks, BLOCKS_PER_MB);
     }
 
+    int drawOxygen(int wanted) {
+        return this.tank.drain(wanted, IFluidHandler.FluidAction.EXECUTE).getAmount();
+    }
+
     private Component leakText() {
         return this.leak != null
                 ? Component.translatable("message.rttc.oxygen_vent.sky", this.leak.getX(), this.leak.getY(), this.leak.getZ())

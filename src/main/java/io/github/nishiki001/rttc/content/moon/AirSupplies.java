@@ -49,4 +49,17 @@ public final class AirSupplies {
         }
         return false;
     }
+
+    /** The position of an active room vent covering {@code eyes}, or null if none. */
+    @Nullable
+    BlockPos ventAt(Vec3 eyes, long now) {
+        long at = BlockPos.asLong(Mth.floor(eyes.x), Mth.floor(eyes.y), Mth.floor(eyes.z));
+        for (Map.Entry<BlockPos, Supply> entry : this.supplies.entrySet()) {
+            Supply supply = entry.getValue();
+            if (supply.until >= now && supply.room != null && supply.room.contains(at)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
 }

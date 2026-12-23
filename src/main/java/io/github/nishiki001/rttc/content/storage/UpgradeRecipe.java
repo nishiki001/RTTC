@@ -10,7 +10,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-/** A shaped recipe that keeps what is in the tank or crate that is made bigger, and its name. */
+/** A shaped recipe that keeps what is in the tank, crate or suit piece being upgraded, and its name. */
 public class UpgradeRecipe extends ShapedRecipe {
     private final ShapedRecipe shaped;
 
@@ -22,7 +22,11 @@ public class UpgradeRecipe extends ShapedRecipe {
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         ItemStack result = super.assemble(input, registries);
-        input.items().stream().filter(s -> !s.isComponentsPatchEmpty()).findFirst().ifPresent(s -> result.applyComponents(s.getComponentsPatch()));
+        Class<?> kind = result.getItem().getClass();
+        input.items().stream()
+                .filter(s -> !s.isComponentsPatchEmpty() && (kind.isInstance(s.getItem()) || s.getItem().getClass().isInstance(result.getItem())))
+                .findFirst()
+                .ifPresent(s -> result.applyComponents(s.getComponentsPatch()));
         return result;
     }
 

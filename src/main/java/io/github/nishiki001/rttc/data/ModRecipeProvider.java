@@ -392,24 +392,28 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
-    /** Four plates around the next smaller tank, which keeps its fluid. */
     /** Four plates around the next smaller tank or crate, which keeps what is in it. */
     private static void upgrade(RecipeOutput output, ItemLike bigger, TagKey<Item> plates, ItemLike smaller) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, bigger)
                 .pattern(" P ").pattern("PTP").pattern(" P ")
                 .define('P', plates).define('T', smaller)
                 .unlockedBy("has_smaller", has(smaller))
-                .save(new RecipeOutput() {
-                    @Override
-                    public void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions) {
-                        output.accept(id, new UpgradeRecipe((ShapedRecipe) recipe), advancement, conditions);
-                    }
+                .save(upgradeOutput(output));
+    }
 
-                    @Override
-                    public Advancement.Builder advancement() {
-                        return output.advancement();
-                    }
-                });
+    /** Wraps shaped recipes as {@link UpgradeRecipe} so components on the upgraded item are kept. */
+    private static RecipeOutput upgradeOutput(RecipeOutput output) {
+        return new RecipeOutput() {
+            @Override
+            public void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions) {
+                output.accept(id, new UpgradeRecipe((ShapedRecipe) recipe), advancement, conditions);
+            }
+
+            @Override
+            public Advancement.Builder advancement() {
+                return output.advancement();
+            }
+        };
     }
 
     /** Four plates around the next smaller chest. */
@@ -728,6 +732,23 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CBC").pattern("S S")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        RecipeOutput upgrading = upgradeOutput(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ECLIPSE_HELMET)
+                .pattern("TMT").pattern("TVT").pattern(" C ")
+                .define('T', ModTags.TITANIUM_PLATES).define('M', ModItems.MOON_CRYSTAL).define('V', ModItems.VOLT_HELMET).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ECLIPSE_CHESTPLATE)
+                .pattern("TMT").pattern("TVT").pattern("TOT")
+                .define('T', ModTags.TITANIUM_PLATES).define('M', ModItems.MOON_CRYSTAL).define('V', ModItems.VOLT_CHESTPLATE).define('O', ModBlocks.TANKS.get(TankMaterial.GLASS))
+                .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ECLIPSE_LEGGINGS)
+                .pattern("TCT").pattern("TVT").pattern("T T")
+                .define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT).define('V', ModItems.VOLT_LEGGINGS)
+                .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ECLIPSE_BOOTS)
+                .pattern("T T").pattern("TVT").pattern(" C ")
+                .define('T', ModTags.TITANIUM_PLATES).define('V', ModItems.VOLT_BOOTS).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
         macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);

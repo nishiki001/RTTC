@@ -57,7 +57,7 @@ A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows ho
 
 ## Fly Along
 
-There is a seat for one. Launch, and then **press Climb in while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) or a life support, blocks and a pickaxe.
+There is a seat for one. Launch, and then **press Climb in while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) — or an [Eclipse Suit](Gear.md#eclipse-suit) once you have [titanium](Titanium.md) — or a life support, blocks and a pickaxe.
 
 After the climb you stand on the Moon, next to your **Return Capsule**. It stays there for good, and nobody can break it. **Right-click it to go home**, whenever you like; you come out next to Mission Control. The rocket doesn't wait for you: it lands by itself and brings its cargo as always. If you climb out on the way up, or the launch is called off, you are back on the ground.
 
@@ -67,7 +67,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 ![Life support, solar panels, a lander and an outpost](images/moon.png)
 
-- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
@@ -113,6 +113,7 @@ Fills a **closed room** of up to 4096 blocks with air, on the Moon and under wat
 
 - **Build a sealed room:** solid walls, floor and roof, glass windows, closed doors and trapdoors all hold. Slabs hold as a floor or a roof, but not in a wall. Glass panes, fences and bars let air through. Pipes, cables, redstone cables and shafts can go through a wall without letting air out.
 - **Opening a door** doesn't cut the air off at once: the room keeps its air for 10 more seconds, long enough to walk through and shut it behind you.
+- Standing in its air also refills a worn [Eclipse Chestplate](Gear.md#eclipse-suit) at 20 mB a second from the vent's tank.
 - Right-click it to see how many blocks it fills, or where a leak is open to the sky.
 
 ### Moon Field

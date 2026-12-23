@@ -67,6 +67,7 @@ import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlockEntity;
+import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
@@ -560,6 +561,7 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new PoweredSuit.OxygenTank(stack, PoweredSuit.Tier.ECLIPSE.oxygen), ModItems.ECLIPSE_CHESTPLATE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end

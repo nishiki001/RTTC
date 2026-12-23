@@ -9,6 +9,8 @@ import net.minecraft.world.entity.player.Player;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
+import io.github.nishiki001.rttc.content.gear.PoweredSuit;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -372,6 +374,100 @@ public final class MoonTests {
         vent.second(h.getLevel(), true);
         h.assertTrue(!AirSupplies.of(h.getLevel()).reach(inside, now) && !h.getBlockState(ventPos).getValue(OxygenVentBlock.LIT), "loses air after 10 s");
         h.assertTrue(vent.energy.energy() == energyBefore && vent.tank.getFluidAmount() == oxygenBefore, "uses nothing once room is lost");
+        h.succeed();
+    }
+
+    /** Charged Eclipse helmet and chestplate with oxygen give air on the Moon and under water at 1 mB/s, cost nothing where there is air, and refill in a vent's room. */
+    @GameTest(template = "empty")
+    public static void eclipseSuitBreathesOnTheMoon(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack helmet = EnergyItem.full(ModItems.ECLIPSE_HELMET.toStack());
+        ItemStack chest = EnergyItem.full(ModItems.ECLIPSE_CHESTPLATE.toStack());
+        PoweredSuit.fillOxygen(chest, 50);
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        player.setItemSlot(EquipmentSlot.CHEST, chest);
+
+        // On the Moon without other air: breathes and uses 1 mB on the second tick, 0 on other ticks
+        player.tickCount = 20;
+        LivingBreatheEvent moonHit = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(moonHit, player, true, false);
+        h.assertTrue(moonHit.canBreathe() && PoweredSuit.oxygen(chest) == 49, "should breathe on the Moon for 1 mB/s, has " + PoweredSuit.oxygen(chest));
+
+        player.tickCount = 21;
+        LivingBreatheEvent midSecond = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(midSecond, player, true, false);
+        h.assertTrue(midSecond.canBreathe() && PoweredSuit.oxygen(chest) == 49, "should only drain once a second");
+
+        // Under water without other air
+        player.tickCount = 40;
+        LivingBreatheEvent underwater = new LivingBreatheEvent(player, false, 1, 4);
+        Moon.breathe(underwater, player, false, false);
+        h.assertTrue(underwater.canBreathe() && PoweredSuit.oxygen(chest) == 48, "should breathe under water for 1 mB/s");
+
+        // Where there is air (supplied on Moon, or surface): uses nothing
+        player.tickCount = 60;
+        LivingBreatheEvent supplied = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(supplied, player, true, true);
+        h.assertTrue(supplied.canBreathe() && PoweredSuit.oxygen(chest) == 48, "supplied air costs no suit oxygen");
+        LivingBreatheEvent surface = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(surface, player, false, false);
+        h.assertTrue(surface.canBreathe() && PoweredSuit.oxygen(chest) == 48, "surface air costs no suit oxygen");
+
+        // Missing helmet or wrong helmet
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        LivingBreatheEvent noHelmet = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(noHelmet, player, true, false);
+        h.assertTrue(!noHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "needs the eclipse helmet");
+        player.setItemSlot(EquipmentSlot.HEAD, EnergyItem.full(ModItems.VOLT_HELMET.toStack()));
+        LivingBreatheEvent wrongHelmet = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(wrongHelmet, player, true, false);
+        h.assertTrue(!wrongHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "volt helmet does not seal");
+
+        // Missing chestplate
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+        LivingBreatheEvent noChest = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(noChest, player, true, false);
+        h.assertFalse(noChest.canBreathe(), "needs the eclipse chestplate");
+
+        // Either piece uncharged
+        player.setItemSlot(EquipmentSlot.CHEST, chest);
+        ItemStack emptyHelmet = ModItems.ECLIPSE_HELMET.toStack();
+        player.setItemSlot(EquipmentSlot.HEAD, emptyHelmet);
+        LivingBreatheEvent deadHelmet = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(deadHelmet, player, true, false);
+        h.assertTrue(!deadHelmet.canBreathe() && PoweredSuit.oxygen(chest) == 48, "uncharged helmet gives no air");
+
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        EnergyItem.drain(chest, Integer.MAX_VALUE);
+        LivingBreatheEvent deadChest = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(deadChest, player, true, false);
+        h.assertTrue(!deadChest.canBreathe() && PoweredSuit.oxygen(chest) == 48, "uncharged chestplate gives no air");
+
+        // Empty oxygen
+        EnergyItem.full(chest);
+        ItemStack dryChest = EnergyItem.full(ModItems.ECLIPSE_CHESTPLATE.toStack());
+        player.setItemSlot(EquipmentSlot.CHEST, dryChest);
+        LivingBreatheEvent noAir = new LivingBreatheEvent(player, true, 1, 4);
+        Moon.breathe(noAir, player, true, false);
+        h.assertFalse(noAir.canBreathe(), "empty oxygen gives no air");
+
+        // Auto-refills at 20 mB/s while standing in an active Oxygen Vent's room
+        stoneRoom(h);
+        BlockPos ventPos = new BlockPos(3, 2, 5);
+        h.setBlock(ventPos, ModBlocks.OXYGEN_VENT.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.NORTH));
+        OxygenVentBlockEntity vent = h.getBlockEntity(ventPos);
+        vent.energy.set(10_000);
+        vent.tank.fill(new FluidStack(ModFluids.OXYGEN, 1000), IFluidHandler.FluidAction.EXECUTE);
+        vent.second(h.getLevel(), true);
+        player.setItemSlot(EquipmentSlot.CHEST, chest);
+        player.setPos(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3, 2, 3))));
+        player.tickCount = 80;
+        Moon.onBreathe(new LivingBreatheEvent(player, true, 1, 4));
+        h.assertTrue(PoweredSuit.oxygen(chest) == 48 + PoweredSuit.OXYGEN_REFILL
+                && vent.tank.getFluidAmount() == 999 - PoweredSuit.OXYGEN_REFILL,
+                "should refill 20 mB from the vent, chest has " + PoweredSuit.oxygen(chest) + ", vent has " + vent.tank.getFluidAmount());
+        AirSupplies.of(h.getLevel()).remove(h.absolutePos(ventPos));
         h.succeed();
     }
 }

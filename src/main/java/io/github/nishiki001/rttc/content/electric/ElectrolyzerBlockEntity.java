@@ -87,7 +87,7 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
 
     @Override
     public IFluidHandler bucketTank() {
-        return this.liquid;
+        return this.fluids;
     }
 
     @Override

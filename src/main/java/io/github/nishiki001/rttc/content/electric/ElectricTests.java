@@ -405,7 +405,7 @@ public final class ElectricTests {
         h.succeed();
     }
 
-    /** Buckets fill and empty by hand without opening the screen; lava is refused and non-bucket items fall through to the screen. */
+    /** Buckets fill it by hand without opening the screen; lava is refused and non-bucket items fall through to the screen. */
     @GameTest(template = EMPTY)
     public static void electrolyzerTakesBucketsByHand(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 2, 3), abs = h.absolutePos(at);
@@ -426,7 +426,8 @@ public final class ElectricTests {
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
         ItemInteractionResult empty = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
-        h.assertTrue(empty.consumesAction() && player.getMainHandItem().is(Items.WATER_BUCKET) && electrolyzer.liquid.isEmpty(), "empty bucket scoops liquid back out");
+        h.assertTrue(empty.consumesAction() && player.getMainHandItem().is(Items.BUCKET) && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME, "by hand, too, only oxygen comes out");
+        electrolyzer.liquid.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE);
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModFluids.LUNAR_SOLUTION.bucket.get()));
         ItemInteractionResult solution = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);

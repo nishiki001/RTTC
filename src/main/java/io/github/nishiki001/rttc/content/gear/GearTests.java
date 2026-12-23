@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.gear;
 
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlock;
@@ -47,6 +49,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -58,6 +62,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -67,7 +72,9 @@ import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.Nullable;
@@ -779,6 +786,118 @@ public final class GearTests {
         battery.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         h.assertTrue(EnergyItem.energy(emptyChest) == BatteryItem.CAPACITY && EnergyItem.energy(battery) == 0,
                 "battery should charge volt suit, got " + EnergyItem.energy(emptyChest));
+        h.succeed();
+    }
+
+    /** Charged Eclipse pieces match netherite (plus 40% reduction); empty pieces match leather; Volt keeps 0 knockback resistance. */
+    @GameTest(template = EMPTY)
+    public static void eclipseSuitAttributesAndReduction(GameTestHelper h) {
+        int[] emptyArmor = {1, 3, 2, 1}, chargedArmor = {3, 8, 6, 3};
+        Set<ResourceLocation> ids = new HashSet<>();
+        for (int i = 0; i < ModItems.ECLIPSE_SUIT.size(); i++) {
+            ItemStack volt = EnergyItem.full(ModItems.VOLT_SUIT.get(i).toStack());
+            h.assertTrue(attribute(volt, Attributes.KNOCKBACK_RESISTANCE) == 0, "volt suit has no knockback resistance");
+
+            ItemStack piece = ModItems.ECLIPSE_SUIT.get(i).toStack();
+            h.assertFalse(piece.isDamageableItem() || piece.isEnchantable(), "no durability or enchanting: " + piece);
+            h.assertTrue(attribute(piece, Attributes.ARMOR) == emptyArmor[i]
+                    && attribute(piece, Attributes.ARMOR_TOUGHNESS) == 0
+                    && attribute(piece, Attributes.KNOCKBACK_RESISTANCE) == 0, "empty eclipse piece should match leather: " + piece);
+            EnergyItem.full(piece);
+            h.assertTrue(attribute(piece, Attributes.ARMOR) == chargedArmor[i]
+                    && attribute(piece, Attributes.ARMOR_TOUGHNESS) == 3
+                    && Math.abs(attribute(piece, Attributes.KNOCKBACK_RESISTANCE) - 0.1) < 1e-6, "charged eclipse piece should match netherite: " + piece);
+            for (var entry : piece.getAttributeModifiers().modifiers()) {
+                if (entry.attribute().equals(Attributes.ARMOR)) {
+                    h.assertTrue(ids.add(entry.modifier().id()), "modifier ids must not collide across slots: " + entry.modifier().id());
+                }
+            }
+        }
+
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "eclipse"));
+        player.setGameMode(GameType.SURVIVAL);
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        ItemStack[] suit = new ItemStack[4];
+        int cap = PoweredSuit.Tier.ECLIPSE.capacity;
+        for (int i = 0; i < 4; i++) {
+            suit[i] = EnergyItem.full(ModItems.ECLIPSE_SUIT.get(i).toStack());
+            player.setItemSlot(slots[i], suit[i]);
+        }
+        DamageSource hit = h.getLevel().damageSources().cactus();
+        float reduced = suitHit(player, hit, 10, 10);
+        h.assertTrue(Math.abs(reduced - 6.0F) < 1e-4F, "full eclipse suit should take 40% off, got " + reduced);
+        int[] shares = {2250, 6000, 4500, 2250};
+        for (int i = 0; i < 4; i++) {
+            h.assertTrue(EnergyItem.energy(suit[i]) == cap - shares[i], "slot " + slots[i] + " drained " + (cap - EnergyItem.energy(suit[i])));
+        }
+        h.succeed();
+    }
+
+    /** Upgrading Volt pieces to Eclipse keeps their charge, and ignores components on the glass tank. */
+    @GameTest(template = EMPTY)
+    public static void eclipseSuitUpgradeKeepsCharge(GameTestHelper h) {
+        ItemStack t = ModItems.TITANIUM_PLATE.toStack(), m = ModItems.MOON_CRYSTAL.toStack(), c = ModItems.CIRCUIT.toStack(),
+                o = new ItemStack(ModBlocks.TANKS.get(TankMaterial.GLASS)), e = ItemStack.EMPTY;
+        int charge = 123_456;
+        ItemStack vh = ModItems.VOLT_HELMET.toStack(), vc = ModItems.VOLT_CHESTPLATE.toStack(),
+                vl = ModItems.VOLT_LEGGINGS.toStack(), vb = ModItems.VOLT_BOOTS.toStack();
+        for (ItemStack piece : List.of(vh, vc, vl, vb)) {
+            EnergyItem.charge(piece, charge);
+        }
+        List<List<ItemStack>> grids = List.of(
+                List.of(t, m, t, t, vh, t, e, c, e),
+                List.of(t, m, t, t, vc, t, t, o, t),
+                List.of(t, c, t, t, vl, t, t, e, t),
+                List.of(t, e, t, t, vb, t, e, c, e));
+        for (int i = 0; i < 4; i++) {
+            CraftingInput grid = CraftingInput.of(3, 3, grids.get(i));
+            ItemStack made = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel())
+                    .map(r -> r.value().assemble(grid, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+            h.assertTrue(made.is(ModItems.ECLIPSE_SUIT.get(i)) && EnergyItem.energy(made) == charge,
+                    "upgraded piece should keep charge, got " + made + " with " + EnergyItem.energy(made));
+        }
+
+        // Empty Volt chestplate + water-filled glass tank must not copy water onto the Eclipse chestplate
+        ItemStack waterTank = o.copy();
+        waterTank.set(ModDataComponents.FLUID, SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 1000)));
+        CraftingInput wetGrid = CraftingInput.of(3, 3, List.of(t, m, t, t, ModItems.VOLT_CHESTPLATE.toStack(), t, t, waterTank, t));
+        ItemStack dryChest = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, wetGrid, h.getLevel())
+                .map(r -> r.value().assemble(wetGrid, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(dryChest.is(ModItems.ECLIPSE_CHESTPLATE) && PoweredSuit.oxygen(dryChest) == 0 && !dryChest.has(ModDataComponents.FLUID),
+                "must not copy fluid from the glass tank");
+        h.succeed();
+    }
+
+    /** Right-clicking a tank fills the Eclipse Chestplate with oxygen, refuses other fluids, and saves it on the stack. */
+    @GameTest(template = EMPTY)
+    public static void eclipseSuitOxygenTankFilling(GameTestHelper h) {
+        BlockPos tankPos = new BlockPos(2, 2, 2), absPos = h.absolutePos(tankPos);
+        h.setBlock(tankPos, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        TankBlockEntity tank = h.getBlockEntity(tankPos);
+        tank.tank.fill(new FluidStack(ModFluids.OXYGEN, 3000), IFluidHandler.FluidAction.EXECUTE);
+
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack chest = ModItems.ECLIPSE_CHESTPLATE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, chest);
+        h.getLevel().getBlockState(absPos).useItemOn(chest, h.getLevel(), player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(absPos), Direction.UP, absPos, false));
+        ItemStack filled = player.getMainHandItem();
+        h.assertTrue(PoweredSuit.oxygen(filled) == PoweredSuit.Tier.ECLIPSE.oxygen && tank.tank.getFluidAmount() == 1000,
+                "should fill 2000 mB from tank, has " + PoweredSuit.oxygen(filled) + ", tank left " + tank.tank.getFluidAmount());
+        h.assertTrue(filled.has(ModDataComponents.FLUID) && PoweredSuit.oxygen(filled.copy()) == PoweredSuit.Tier.ECLIPSE.oxygen,
+                "oxygen should be saved on the stack");
+        IFluidHandlerItem handler = filled.getCapability(Capabilities.FluidHandler.ITEM);
+        h.assertTrue(handler != null && handler.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "oxygen only goes in");
+
+        // Refuses water
+        tank.tank.drain(3000, IFluidHandler.FluidAction.EXECUTE);
+        tank.tank.fill(new FluidStack(Fluids.WATER, 3000), IFluidHandler.FluidAction.EXECUTE);
+        ItemStack empty = ModItems.ECLIPSE_CHESTPLATE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, empty);
+        h.getLevel().getBlockState(absPos).useItemOn(empty, h.getLevel(), player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(absPos), Direction.UP, absPos, false));
+        h.assertTrue(PoweredSuit.oxygen(player.getMainHandItem()) == 0 && !player.getMainHandItem().has(ModDataComponents.FLUID)
+                && tank.tank.getFluidAmount() == 3000, "should refuse water");
         h.succeed();
     }
 }

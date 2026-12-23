@@ -89,11 +89,11 @@ public final class BalloonTests {
         h.runAfterDelay(5, () -> {
             h.assertTrue(balloon.fuel() == HotAirBalloon.MOST && !balloon.isBurning(), "burns only when asked");
             balloon.setFuel(1);
-            player.getInventory().setItem(5, new ItemStack(Items.CHARCOAL, 2));
+            player.getInventory().setItem(0, new ItemStack(Items.CHARCOAL, 2)); // first, so that nothing picked up from another test burns before it
             player.setJumping(true);
         });
         h.runAfterDelay(15, () -> {
-            h.assertTrue(balloon.isBurning() && balloon.fuel() < HotAirBalloon.COAL && balloon.fuel() > HotAirBalloon.COAL - 20 && player.getInventory().getItem(5).getCount() == 1,
+            h.assertTrue(balloon.isBurning() && balloon.fuel() < HotAirBalloon.COAL && balloon.fuel() > HotAirBalloon.COAL - 20 && player.getInventory().getItem(0).getCount() == 1,
                     "takes the next piece from the pilot: " + balloon.fuel());
             HotAirBalloon loaded = ModEntities.HOT_AIR_BALLOON.get().create(h.getLevel());
             loaded.load(balloon.saveWithoutId(new CompoundTag()));

@@ -23,14 +23,19 @@ public final class ModArmorMaterials {
             () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.LEGGINGS, 5, ArmorItem.Type.BOOTS, 2), 0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY,
                     List.of(new ArmorMaterial.Layer(RTTC.id("electric"))), 0, 0));
 
-    /** Uncharged Volt Suit protects like leather; charged stats come from PoweredSuit. */
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VOLT = ModRegistries.ARMOR_MATERIALS.register("volt",
-            () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.CHESTPLATE, 3, ArmorItem.Type.LEGGINGS, 2, ArmorItem.Type.BOOTS, 1),
-                    0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(RTTC.id("volt"))), 0, 0));
+    /** Uncharged suits protect like leather; charged stats come from PoweredSuit. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VOLT = suit("volt");
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ECLIPSE = suit("eclipse");
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MOON = ModRegistries.ARMOR_MATERIALS.register("moon",
             () -> new ArmorMaterial(Map.of(ArmorItem.Type.BOOTS, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ModItems.MOON_ROCK),
                     List.of(new ArmorMaterial.Layer(RTTC.id("moon"))), 0, 0));
+
+    private static DeferredHolder<ArmorMaterial, ArmorMaterial> suit(String name) {
+        return ModRegistries.ARMOR_MATERIALS.register(name, () -> new ArmorMaterial(
+                Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.CHESTPLATE, 3, ArmorItem.Type.LEGGINGS, 2, ArmorItem.Type.BOOTS, 1),
+                0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(RTTC.id(name))), 0, 0));
+    }
 
     private ModArmorMaterials() {}
 

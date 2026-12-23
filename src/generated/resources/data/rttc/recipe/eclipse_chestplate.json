@@ -1,0 +1,27 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "rttc:moon_crystal"
+    },
+    "O": {
+      "item": "rttc:glass_tank"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "V": {
+      "item": "rttc:volt_chestplate"
+    }
+  },
+  "pattern": [
+    "TMT",
+    "TVT",
+    "TOT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:eclipse_chestplate"
+  }
+}
