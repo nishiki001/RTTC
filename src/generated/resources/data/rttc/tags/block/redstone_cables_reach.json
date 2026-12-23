@@ -16,6 +16,8 @@
     "rttc:power_switch",
     "rttc:electric_lamp",
     "rttc:whistle",
+    "rttc:calliope",
+    "rttc:sprinkler",
     "rttc:alarm",
     "rttc:sentry_gun",
     "rttc:land_mine",

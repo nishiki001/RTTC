@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraft.world.effect.MobEffects;
@@ -425,6 +426,26 @@ public final class GearTests {
         ElectricGear.onFall(fall);
         ElectricGear.onFall(again);
         h.assertTrue(fall.isCanceled() && !again.isCanceled() && EnergyItem.energy(boots) == 0, "should catch one fall with its last energy");
+        h.succeed();
+    }
+
+    /** Each signal is a note, and notes cost less than a whistle. */
+    @GameTest(template = EMPTY)
+    public static void calliopePlaysNotes(GameTestHelper h) {
+        BlockPos pipe = new BlockPos(2, 2, 2);
+        h.setBlock(pipe, ModBlocks.CALLIOPE.get());
+        WhistleBlockEntity steam = h.getBlockEntity(pipe);
+        steam.inlet.fill(new FluidStack(ModFluids.STEAM.get(), 30), IFluidHandler.FluidAction.EXECUTE);
+        h.setBlock(pipe.east(), Blocks.REDSTONE_BLOCK);
+        int left = steam.inlet.getFluidInTank(0).getAmount();
+        h.assertTrue(left > 0 && left < 30, "one note, has " + left);
+        h.setBlock(pipe.east(), Blocks.AIR);
+        h.setBlock(pipe.east(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(steam.inlet.getFluidInTank(0).getAmount() == left, "not enough for another one");
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setShiftKeyDown(true);
+        h.useBlock(pipe, player);
+        h.assertBlockProperty(pipe, CalliopeBlock.NOTE, 1);
         h.succeed();
     }
 }

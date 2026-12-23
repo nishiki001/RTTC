@@ -134,6 +134,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("block_breaker", "plate", ModBlocks.BLOCK_BREAKER, placed(ModBlocks.BLOCK_BREAKER.get()), "Breaking the Block", "Set up a block breaker"),
                 task("redstone_cable", "root", ModBlocks.REDSTONE_CABLES.get(DyeColor.RED), has(ModTags.REDSTONE_CABLES), "Cut the Red One", "Make redstone cables"),
                 task("logic_plate", "plate", ModItems.LOGIC_PLATE, placed(ModBlocks.LOGIC_PLATE.get()), "If This, Then That", "Place a logic plate"),
+                task("calliope", "steam_engine", ModItems.CALLIOPE, placed(ModBlocks.CALLIOPE.get()), "The Circus Is in Town", "Put down a calliope pipe"),
+                task("sprinkler", "steam_engine", ModItems.SPRINKLER, placed(ModBlocks.SPRINKLER.get()), "Scattered Showers", "Put down a sprinkler"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),
                 task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Deep Breath", "Make a diving helmet"),

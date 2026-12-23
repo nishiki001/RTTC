@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "note=0": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=1": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=10": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=11": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=12": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=13": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=14": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=15": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=16": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=17": {
+      "model": "rttc:block/calliope_1"
+    },
+    "note=18": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=19": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=2": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=20": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=21": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=22": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=23": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=24": {
+      "model": "rttc:block/calliope_2"
+    },
+    "note=3": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=4": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=5": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=6": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=7": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=8": {
+      "model": "rttc:block/calliope_0"
+    },
+    "note=9": {
+      "model": "rttc:block/calliope_1"
+    }
+  }
+}

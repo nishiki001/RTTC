@@ -389,6 +389,21 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Boiler | Steam Engine |
 | Bronze Plate | Minecart |
 
+**Calliope Pipe** (4)
+
+| | | |
+|---|---|---|
+| | Gold Ingot | |
+| Copper Plate | Redstone Dust | Copper Plate |
+| Copper Plate | Copper Plate | Copper Plate |
+
+**Sprinkler**
+
+| | | |
+|---|---|---|
+| Copper Plate | Iron Bars | Copper Plate |
+| | Fluid Pipe | |
+
 **Steam Whistle**
 
 | | | |

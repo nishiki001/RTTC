@@ -14,6 +14,11 @@ public final class ModSounds {
             ModRegistries.SOUND_EVENTS.register("steam_whistle", () -> SoundEvent.createFixedRangeEvent(RTTC.id("steam_whistle"), WHISTLE_RANGE));
 
     /** In blocks. */
+    public static final int CALLIOPE_RANGE = 64;
+    public static final DeferredHolder<SoundEvent, SoundEvent> CALLIOPE =
+            ModRegistries.SOUND_EVENTS.register("calliope", () -> SoundEvent.createFixedRangeEvent(RTTC.id("calliope"), CALLIOPE_RANGE));
+
+    /** In blocks. */
     public static final int ALARM_RANGE = 64;
     public static final List<DeferredHolder<SoundEvent, SoundEvent>> ALARMS = Stream.of("alarm_siren", "alarm_klaxon", "alarm_beeper", "alarm_two_tone")
             .map(name -> ModRegistries.SOUND_EVENTS.register(name, () -> SoundEvent.createFixedRangeEvent(RTTC.id(name), ALARM_RANGE))).toList();

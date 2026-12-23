@@ -35,6 +35,15 @@
     ],
     "subtitle": "subtitles.rttc.alarm"
   },
+  "calliope": {
+    "sounds": [
+      {
+        "attenuation_distance": 64,
+        "name": "rttc:calliope"
+      }
+    ],
+    "subtitle": "subtitles.rttc.calliope"
+  },
   "steam_whistle": {
     "sounds": [
       {

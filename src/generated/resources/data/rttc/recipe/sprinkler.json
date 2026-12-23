@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "rttc:fluid_pipe"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    "PIP",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:sprinkler"
+  }
+}

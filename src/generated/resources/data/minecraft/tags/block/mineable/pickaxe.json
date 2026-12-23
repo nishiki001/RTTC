@@ -22,6 +22,8 @@
     "rttc:block_breaker",
     "rttc:block_placer",
     "rttc:whistle",
+    "rttc:calliope",
+    "rttc:sprinkler",
     "rttc:station_rail",
     "rttc:signal_rail",
     "rttc:routing_rail",

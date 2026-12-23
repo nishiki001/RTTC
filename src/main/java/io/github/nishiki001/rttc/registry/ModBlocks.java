@@ -34,6 +34,7 @@ import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
+import io.github.nishiki001.rttc.content.farming.SprinklerBlock;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlock;
 import io.github.nishiki001.rttc.content.field.ProjectorBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
@@ -71,6 +72,7 @@ import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
@@ -194,6 +196,8 @@ public final class ModBlocks {
     public static final DeferredBlock<SignalRailBlock> SIGNAL_RAIL = ModRegistries.BLOCKS.register("signal_rail",
             () -> new SignalRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<SteamCannonBlock> STEAM_CANNON = ModRegistries.BLOCKS.register("steam_cannon", () -> new SteamCannonBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<CalliopeBlock> CALLIOPE = ModRegistries.BLOCKS.register("calliope", () -> new CalliopeBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));

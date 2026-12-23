@@ -23,6 +23,14 @@ It grows in water and is two blocks tall. You harvest only the top, and the plan
 
 Bone meal works on both crops. Seeds and rice go into the composter, and chickens like them.
 
+## Sprinkler
+
+**Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it.
+
+- The field stays wet without water next to it, and **crops grow about twice as fast**.
+- It puts out fires there, too.
+- It uses 10 mB of water a second, so a [pump](Steam.md) can feed many of them. A redstone signal turns it off.
+
 ## Harvester
 
 Four long scythes on a hub. It cuts everything ripe in a field of **9 x 9**, plants it again, and puts the rest out at its front.

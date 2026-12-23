@@ -21,6 +21,14 @@ It runs on steam: right-click a [boiler](Steam.md) that has pressure. A full dri
 Put it on top of a boiler or a fluid pipe with steam. Right-click it or give it a redstone signal to blow it; you can hear it 96 blocks away. Sneak and right-click to tune it: there are
 5 notes. A blow takes 200 mB of steam, and it holds enough for 4.
 
+## Calliope Pipe
+
+**A steam organ.** Every pipe plays one of the **25 notes of a Note Block**, and you hear it 64 blocks away. Put a row of them on fluid pipes with steam.
+
+- Right-click it or give it a redstone signal to play it. A [radio](Radio.md) or a [redstone cable](Logic.md) for each note makes an organ that you can play from far away.
+- **Sneak and right-click** to tune it. The higher the note, the shorter the pipe.
+- A note takes 25 mB of steam.
+
 ## Battery
 
 Holds **100 kJ**. Charge it in an [accumulator](Electricity.md#accumulator), and right-click with it to charge everything electric that you wear and have in the hotbar. A second accumulator can empty it again, so it also

@@ -453,3 +453,4 @@
 - 2026-12-23: The sentry gun shoots real arrows out of its slot, made the way a dispenser makes them, so every mod's arrows work. It tells the clients where it aims with block events, only when it shoots. `Targets` finds monsters for it and the Tesla coil.
 - 2026-12-23: The steamboat is vanilla's boat with a chest, with more push while it burns coal out of that chest. No water tank and no screen of its own. Its deck is above the water line, so it needs no water mask.
 - 2026-12-23: Electric clothes use vanilla's attributes through `ItemAttributeModifierEvent`, only while charged, and drain at most once a second, or the stack would be synced all the time. Everything worn with a battery is a `PoweredArmorItem`.
+- 2026-12-23: The sprinkler wets 8 random places a second instead of going through its field. Whistle and calliope share `BlownBlock`.

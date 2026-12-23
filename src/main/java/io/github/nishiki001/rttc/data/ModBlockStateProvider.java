@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.data;
 
-import java.util.Map;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
@@ -24,6 +23,7 @@ import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
@@ -38,6 +38,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -155,6 +156,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
         routingRail();
         whistle();
+        calliope();
+        sprinkler();
         harvester();
         treeSaw();
         fan();
@@ -779,6 +782,32 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#gold", 5, 10, 5, 11, 15, 11);
         box(model, "#metal", 7, 15, 7, 9, 16, 9);
         simpleBlock(ModBlocks.WHISTLE.get(), model);
+    }
+
+    /** The higher the note, the shorter the pipe. */
+    private void calliope() {
+        ModelFile[] models = new ModelFile[3];
+        for (int i = 0; i < models.length; i++) {
+            float top = 16 - 3 * i;
+            BlockModelBuilder model = part("calliope_" + i, "bronze_casing").texture("gold", mcLoc("block/gold_block")).texture("dark", mcLoc("block/coal_block"));
+            models[i] = model;
+            box(model, "#metal", 5, 0, 5, 11, 2, 11);
+            box(model, "#gold", 7, 2, 7, 9, 4, 9);
+            box(model, "#gold", 6, 4, 6, 10, top, 10);
+            box(model, "#dark", 7, 5, 5.9F, 9, 7, 6);
+            box(model, "#metal", 5.5F, top - 2, 5.5F, 10.5F, top - 1, 10.5F);
+        }
+        getVariantBuilder(ModBlocks.CALLIOPE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(CalliopeBlock.NOTE) / 9]).build(), CalliopeBlock.POWERED);
+    }
+
+    private void sprinkler() {
+        BlockModelBuilder model = part("sprinkler", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        box(model, "#metal", 6, 0, 6, 10, 12, 10);
+        box(model, "#iron", 5, 12, 5, 11, 14, 11);
+        box(model, "#iron", 4, 14, 7, 12, 16, 9);
+        box(model, "#iron", 7, 14, 4, 9, 16, 12);
+        box(model, "#dark", 7, 15.9F, 7, 9, 16.05F, 9);
+        simpleBlock(ModBlocks.SPRINKLER.get(), model);
     }
 
     /** The hub; the renderer draws the arms, three times as big as their model. */

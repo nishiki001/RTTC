@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.electric.SolarPanelBlockEntity;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlockEntity;
 import io.github.nishiki001.rttc.content.electric.TransformerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.HarvesterBlockEntity;
+import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
 import io.github.nishiki001.rttc.content.farming.TreeSawBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -155,7 +156,9 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("tree_saw", () -> BlockEntityType.Builder.of(TreeSawBlockEntity::new, ModBlocks.TREE_SAW.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WhistleBlockEntity>> WHISTLE =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get()).build(null));
+            ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
+            () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StampMillBlockEntity>> STAMP_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("stamp_mill", () -> BlockEntityType.Builder.of(StampMillBlockEntity::new, ModBlocks.STAMP_MILL.get()).build(null));
@@ -368,6 +371,7 @@ public final class ModBlockEntities {
         for (var gatherer : List.of(DRILL, HARVESTER, TREE_SAW)) { // they hold nothing for others, but pipes connect to their opening
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> cannon.items);

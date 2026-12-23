@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** Steam for a few blows. */
+/** Steam for a few blows of a whistle or calliope. */
 public class WhistleBlockEntity extends BlockEntity {
     /** In mB. A blow takes as much as an engine in 2 seconds. */
     public static final int BLOW = 40 * BoilerBlockEntity.MB, CAPACITY = 4 * BLOW;
@@ -29,8 +29,9 @@ public class WhistleBlockEntity extends BlockEntity {
         super(ModBlockEntities.WHISTLE.get(), pos, state);
     }
 
-    boolean blow() {
-        return this.tank.getFluidAmount() >= BLOW && !this.tank.drain(BLOW, IFluidHandler.FluidAction.EXECUTE).isEmpty();
+    /** Whether there was this much. */
+    boolean blow(int steam) {
+        return this.tank.getFluidAmount() >= steam && !this.tank.drain(steam, IFluidHandler.FluidAction.EXECUTE).isEmpty();
     }
 
     @Override

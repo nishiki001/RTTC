@@ -759,6 +759,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BE").pattern("PM")
                 .define('B', ModBlocks.BOILER).define('E', ModBlocks.STEAM_ENGINE).define('P', ModTags.BRONZE_PLATES).define('M', Items.MINECART)
                 .unlockedBy("has_engine", has(ModBlocks.STEAM_ENGINE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.CALLIOPE, 4)
+                .pattern(" G ").pattern("PRP").pattern("PPP")
+                .define('P', ModTags.COPPER_PLATES).define('G', Tags.Items.INGOTS_GOLD).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_whistle", has(ModItems.WHISTLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
+                .pattern("PIP").pattern(" F ")
+                .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)
+                .unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.WHISTLE)
                 .pattern(" G ").pattern("BRB").pattern(" B ")
                 .define('B', ModTags.BRONZE_PLATES).define('G', Tags.Items.INGOTS_GOLD).define('R', Tags.Items.DUSTS_REDSTONE)

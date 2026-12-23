@@ -307,6 +307,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.rock_drill", "%s of %s mB steam");
         add("message.rttc.whistle.no_steam", "It needs steam: put it on a boiler that is more than half full, or on a pipe");
         add("subtitles.rttc.steam_whistle", "Steam whistle blows");
+        add("subtitles.rttc.calliope", "Calliope plays");
+        add("block.rttc.calliope", "Calliope Pipe");
+        add("message.rttc.calliope.note", "Note %s: %s");
+        add("jei.rttc.calliope", "One pipe of a steam organ. It needs steam from below. Right-click it or give it a redstone signal to play it, sneak and right-click to tune it. It has the 25 notes of a Note Block, but you hear it 64 blocks away.");
+        add("block.rttc.sprinkler", "Sprinkler");
+        add("message.rttc.sprinkler.running", "It is running");
+        add("message.rttc.sprinkler.empty", "It needs water from a pipe, below or above it");
+        add("message.rttc.sprinkler.off", "Turned off by redstone");
+        add("jei.rttc.sprinkler", "Keeps a field of 9×9 wet, puts out fires there, and crops grow about twice as fast. It uses 10 mB of water a second, from a pipe below or above it. A redstone signal turns it off.");
         add("jei.rttc.backpack", "Right-click to open. Has room for 18 stacks, but not for another backpack. Can be dyed.");
         add("jei.rttc.diving_helmet", "Holds air for 5 minutes under water, and fills up again above in a few seconds.");
         add("jei.rttc.rock_drill", "Digs stone and earth faster than diamond, and never breaks. Uses 10 mB of steam for each block. Right-click a boiler or a tank of steam to fill it.");
