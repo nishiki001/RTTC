@@ -61,6 +61,8 @@ A train carries more than any pipe, as far as you like. The shortest line that w
 
 It waits at each station until nothing has moved for 5 seconds, and then goes. That is its timetable: it runs all day, also while you are away, because it keeps its own chunks loaded. A redstone signal at the Station Rail sends it off at once, from a button or a [logic plate](Logic.md#logic-plate). The [Trains](Trains.md) page goes on with signals, junctions and the tunnel bore.
 
+More than two stations? A [schedule](Trains.md#schedules) sends a train to any of them by name, and it sets the junctions itself.
+
 ## Usual mistakes
 
 - **The beam engine broke my shafts.** All but steel ones, even when nothing needs its power.

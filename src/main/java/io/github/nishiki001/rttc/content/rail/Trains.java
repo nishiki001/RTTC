@@ -301,6 +301,17 @@ public final class Trains {
         return train == null ? List.of() : train.carts;
     }
 
+    /** Whether another train stands in that station or is on its way there. */
+    boolean isTaken(BlockPos station, Train but) {
+        return this.trains.stream().anyMatch(train -> train != but && train.takes(station));
+    }
+
+    /** What the train of a locomotive with a schedule is up to. */
+    static Component describe(Locomotive engine) {
+        Train train = engine.level() instanceof ServerLevel level ? of(level).byCart.get(engine) : null;
+        return train == null ? engine.status() : train.describe(engine.nextStop());
+    }
+
     /** Of all trains that are loaded. */
     Stream<AbstractMinecart> carts() {
         return this.byCart.keySet().stream();

@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -9,6 +12,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +22,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -41,6 +46,9 @@ public abstract class Locomotive extends RailCart {
     private static final double SEAT_BACK = 0.3, SEAT_HEIGHT = 0.25;
 
     private long lastPull = -1;
+    /** The item with its {@link Schedule}, and which of the stops comes next. */
+    private ItemStack schedule = ItemStack.EMPTY;
+    private int stop;
     /** The chunk around which chunks are kept loaded, or null. */
     @Nullable
     private ChunkPos loaded;
@@ -77,6 +85,26 @@ public abstract class Locomotive extends RailCart {
 
     public boolean isRunning() {
         return this.entityData.get(RUNNING);
+    }
+
+    /** Where its schedule sends it, or null without one. */
+    @Nullable
+    Schedule.Stop nextStop() {
+        List<Schedule.Stop> stops = this.schedule.getOrDefault(ModDataComponents.SCHEDULE, Schedule.NONE).stops();
+        return stops.isEmpty() ? null : stops.get(this.stop % stops.size());
+    }
+
+    /** It is done at this stop. */
+    void goOn() {
+        this.stop = (this.stop + 1) % this.schedule.getOrDefault(ModDataComponents.SCHEDULE, Schedule.NONE).stops().size();
+    }
+
+    /** Puts another one in, or none, and returns the one that was there. */
+    ItemStack exchange(ItemStack schedule) {
+        ItemStack before = this.schedule;
+        this.schedule = schedule;
+        this.stop = 0;
+        return before;
     }
 
     /** Whether it has pulled just now. */
@@ -183,6 +211,7 @@ public abstract class Locomotive extends RailCart {
     public void remove(RemovalReason reason) {
         if (reason.shouldDestroy() && this.level() instanceof ServerLevel level) {
             keepLoaded(level, null);
+            spawnAtLocation(exchange(ItemStack.EMPTY));
         }
         super.remove(reason);
     }
@@ -215,6 +244,19 @@ public abstract class Locomotive extends RailCart {
             }
             return InteractionResult.sidedSuccess(client);
         }
+        ItemStack held = player.getItemInHand(hand);
+        boolean gives = held.is(ModItems.TRAIN_SCHEDULE);
+        if (gives || held.is(ModItems.WRENCH) && (client || !this.schedule.isEmpty())) { // the wrench takes it out
+            if (!client) {
+                ItemStack before = exchange(gives ? held.split(1) : ItemStack.EMPTY);
+                if (!before.isEmpty()) {
+                    player.getInventory().placeItemBackInInventory(before);
+                }
+                this.level().playSound(null, blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1, 1);
+                player.displayClientMessage(nextStop() != null ? Trains.describe(this) : Component.translatable("message.rttc.schedule." + (gives ? "empty" : "taken")), true);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
         if (fill(player, hand)) {
             return InteractionResult.sidedSuccess(client);
         }
@@ -227,7 +269,7 @@ public abstract class Locomotive extends RailCart {
             } else {
                 start(player.getYRot());
             }
-            player.displayClientMessage(status(), true);
+            player.displayClientMessage(isRunning() && hasFuel() && nextStop() != null ? Trains.describe(this) : status(), true);
         }
         return InteractionResult.sidedSuccess(client);
     }
@@ -252,6 +294,10 @@ public abstract class Locomotive extends RailCart {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("running", isRunning());
         tag.putInt("color", color());
+        if (!this.schedule.isEmpty()) {
+            tag.put("schedule", this.schedule.save(registryAccess()));
+            tag.putInt("stop", this.stop);
+        }
         tag.putFloat("heading", this.entityData.get(HEADING));
         if (this.loaded != null) {
             tag.putLong("loaded", this.loaded.toLong());
@@ -264,6 +310,8 @@ public abstract class Locomotive extends RailCart {
         this.entityData.set(RUNNING, tag.getBoolean("running"));
         setColor(Mth.clamp(tag.getInt("color"), 0, DyeColor.values().length));
         this.entityData.set(HEADING, tag.getFloat("heading"));
+        this.schedule = ItemStack.parseOptional(registryAccess(), tag.getCompound("schedule"));
+        this.stop = Math.max(0, tag.getInt("stop"));
         this.loaded = tag.contains("loaded") ? new ChunkPos(tag.getLong("loaded")) : null;
     }
 }

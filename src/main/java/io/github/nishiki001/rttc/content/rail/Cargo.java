@@ -30,6 +30,24 @@ final class Cargo {
         return false;
     }
 
+    /** Whether nothing more fits into its slots and tanks. */
+    static boolean isFull(AbstractMinecart cart) {
+        IItemHandler items = cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null);
+        for (int slot = 0; items != null && slot < items.getSlots(); slot++) {
+            ItemStack stack = items.getStackInSlot(slot);
+            if (stack.isEmpty() || stack.getCount() < Math.min(items.getSlotLimit(slot), stack.getMaxStackSize())) {
+                return false;
+            }
+        }
+        IFluidHandler fluids = cart.getCapability(Capabilities.FluidHandler.ENTITY, null);
+        for (int tank = 0; fluids != null && tank < fluids.getTanks(); tank++) {
+            if (fluids.getFluidInTank(tank).getAmount() < fluids.getTankCapacity(tank)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** Changes when anything in it does. */
     static int hash(AbstractMinecart cart) {
         int hash = 0;

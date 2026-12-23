@@ -61,3 +61,23 @@ ROLL = """
 ................
 ................"""
 drawn(ROLL, {"#": (24, 44, 16), "g": (62, 98, 34), "G": (84, 126, 46), "d": (42, 70, 24), "w": (206, 200, 182), "s": (112, 74, 40)}).save(OUT / "item/sleeping_bag.png", optimize=True)
+
+# a train schedule: a sheet with a red line of stations
+SHEET = """
+................
+...#########....
+...#pppppppd#...
+...#prrrrrppd#..
+...#pppppppppd..
+...#pRpkkkkkpd..
+...#prppppppp#..
+...#prppppppp#..
+...#pRpkkkkpp#..
+...#prppppppp#..
+...#prppppppp#..
+...#pRpkkkkkp#..
+...#pppppppppp..
+...###########..
+................
+................"""
+drawn(SHEET, {"#": (110, 92, 58), "p": (240, 230, 204), "d": (200, 186, 150), "r": (196, 52, 44), "R": (110, 20, 18), "k": (92, 82, 70)}).save(OUT / "item/train_schedule.png", optimize=True)

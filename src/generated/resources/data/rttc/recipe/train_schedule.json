@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:train_schedule"
+  }
+}

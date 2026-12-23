@@ -21,8 +21,6 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
@@ -122,14 +120,14 @@ final class Signals extends SavedData {
         if (BlockNetworks.loadedChunk(level, beside) == null) {
             return false;
         }
-        boolean leads = leads(level, rail, side);
+        boolean leads = Rails.leads(level, rail, side);
         for (int y = -1; y <= 1; y++) {
             BlockPos next = beside.above(y);
-            if (rails.contains(next) || !BaseRailBlock.isRail(level, next) || !leads && !leads(level, next, side.getOpposite())) {
+            if (rails.contains(next) || !BaseRailBlock.isRail(level, next) || !leads && !Rails.leads(level, next, side.getOpposite())) {
                 continue;
             }
             if (level.getBlockState(next).getBlock() instanceof SignalRailBlock) {
-                if (leads(level, next, side.getOpposite())) {
+                if (Rails.leads(level, next, side.getOpposite())) {
                     ends.add(new End(next, side.getOpposite()));
                 }
             } else {
@@ -138,20 +136,6 @@ final class Signals extends SavedData {
             }
         }
         return true;
-    }
-
-    /** Whether one of the two ends of a rail is on that side. */
-    private static boolean leads(ServerLevel level, BlockPos pos, Direction side) {
-        BlockState state = level.getBlockState(pos);
-        RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level, pos, null);
-        return switch (shape) {
-            case NORTH_SOUTH, ASCENDING_NORTH, ASCENDING_SOUTH -> side.getAxis() == Direction.Axis.Z;
-            case EAST_WEST, ASCENDING_EAST, ASCENDING_WEST -> side.getAxis() == Direction.Axis.X;
-            case SOUTH_EAST -> side == Direction.SOUTH || side == Direction.EAST;
-            case SOUTH_WEST -> side == Direction.SOUTH || side == Direction.WEST;
-            case NORTH_WEST -> side == Direction.NORTH || side == Direction.WEST;
-            case NORTH_EAST -> side == Direction.NORTH || side == Direction.EAST;
-        };
     }
 
     /** The cart doesn't exist any more. */

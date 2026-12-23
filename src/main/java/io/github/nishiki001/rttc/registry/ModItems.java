@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.gear.ZeroGItem;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
+import io.github.nishiki001.rttc.content.rail.ScheduleItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import java.util.EnumMap;
 import java.util.Map;
@@ -300,6 +301,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
+    public static final DeferredItem<ScheduleItem> TRAIN_SCHEDULE = ModRegistries.ITEMS.registerItem("train_schedule", ScheduleItem::new);
     public static final DeferredItem<BlockItem> STATION_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STATION_RAIL);
     public static final DeferredItem<BlockItem> SIGNAL_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_RAIL);
     public static final DeferredItem<BlockItem> ROUTING_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROUTING_RAIL);

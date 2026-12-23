@@ -949,6 +949,8 @@ public class ModRecipeProvider extends RecipeProvider {
         electric(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TANK_CART).requires(Items.MINECART).requires(ModBlocks.TANKS.get(TankCart.MATERIAL))
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TRAIN_SCHEDULE).requires(Items.BOOK).requires(Tags.Items.DUSTS_REDSTONE).requires(ModTags.BRONZE_PLATES)
+                .unlockedBy("has_station", has(ModItems.STATION_RAIL)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.STATION_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.SIGNAL_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Items.REDSTONE_TORCH)

@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
 import io.github.nishiki001.rttc.content.gear.BackpackMenu;
 import io.github.nishiki001.rttc.content.nuclear.ReactorMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
+import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
@@ -55,6 +56,8 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ArcadeMenu>> ARCADE =
             ModRegistries.MENU_TYPES.register("arcade_machine", () -> new MenuType<>(ArcadeMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ScheduleMenu>> SCHEDULE = ModRegistries.MENU_TYPES.register("train_schedule", () -> IMenuTypeExtension.create(ScheduleMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<KeypadMenu>> KEYPAD =
             ModRegistries.MENU_TYPES.register("keypad", () -> new MenuType<>(KeypadMenu::new, FeatureFlags.VANILLA_SET));

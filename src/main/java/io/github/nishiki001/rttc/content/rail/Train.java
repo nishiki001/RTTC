@@ -7,8 +7,10 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
@@ -57,12 +59,14 @@ final class Train {
     private BlockPos station;
     private boolean mayLeave;
     private double push; // to get it off, less than 0 if backwards
-    private int quiet, cargo;
+    private int quiet, here, cargo;
 
     /** The signal under the first cart and the way it leads, and the ticks until it asks again; 0 if it may go. */
     @Nullable
     private Signals.End signal;
     private int waitsFor;
+
+    private final Autopilot autopilot = new Autopilot();
 
     Train(List<AbstractMinecart> carts, boolean incomplete) {
         this.carts = carts;
@@ -103,7 +107,8 @@ final class Train {
             first.setPos(this.way.getFirst()); // or it would creep down a slope
         }
         double moved = advance(first);
-        double speed = speed(first, moved);
+        Locomotive pilot = pilot();
+        double speed = speed(first, moved, pilot);
         if (this.stopped) {
             this.speed = 0;
             first.setDeltaMovement(Vec3.ZERO);
@@ -140,7 +145,7 @@ final class Train {
     }
 
     /** How fast it goes on, less than 0 if backwards. */
-    private double speed(AbstractMinecart first, double moved) {
+    private double speed(AbstractMinecart first, double moved, @Nullable Locomotive pilot) {
         Vec3 motion = first.getDeltaMovement();
         double speed = motion.horizontalDistance();
         if (speed < LITTLE) {
@@ -172,9 +177,12 @@ final class Train {
                 pull += !engine.isRunning() ? 0 : heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        this.stopped = pull >= 0 && ((pull > 0 || !engines) && (waitsInStation(first, engines) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
+        this.stopped = pull >= 0 && ((pull > 0 || !engines) && (waitsInStation(first, engines, pilot) || waitsForWay(pilot) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
         if (this.stopped) {
             return 0;
+        }
+        if (pilot != null) {
+            this.autopilot.steer((ServerLevel) first.level(), first, moved);
         }
         if (this.push != 0) {
             speed = this.push;
@@ -189,6 +197,32 @@ final class Train {
         }
         speed += pushes / this.carts.size();
         return Math.abs(speed) < LITTLE ? 0 : speed;
+    }
+
+    /** The locomotive with the schedule, if it runs. */
+    @Nullable
+    private Locomotive pilot() {
+        for (AbstractMinecart cart : this.carts) {
+            if (cart instanceof Locomotive engine && engine.isRunning() && engine.nextStop() != null) {
+                return engine;
+            }
+        }
+        return null;
+    }
+
+    /** Until the way to the next stop is known. */
+    private boolean waitsForWay(@Nullable Locomotive pilot) {
+        ServerLevel level = (ServerLevel) this.carts.getFirst().level();
+        return pilot != null && !this.autopilot.knowsWay(level, this.carts, this.ahead, pilot.nextStop().station(), pos -> Trains.in(level).isTaken(pos, this));
+    }
+
+    /** Whether one of its carts stands there, or it is on its way there. */
+    boolean takes(BlockPos station) {
+        return station.equals(this.autopilot.goal()) || this.carts.stream().anyMatch(c -> c.getCurrentRailPosition().equals(station));
+    }
+
+    Component describe(Schedule.Stop stop) {
+        return this.autopilot.describe(stop.station());
     }
 
     /** Until no other train is on the stretch ahead. */
@@ -218,8 +252,8 @@ final class Train {
         return this.waitsFor > 0;
     }
 
-    /** Until nothing has been put into the carts or taken out for a while, or redstone says go. */
-    private boolean waitsInStation(AbstractMinecart first, boolean pulled) {
+    /** Until nothing has been put into the carts or taken out for a while, or redstone says go. With a schedule only at the next stop, and for what that says. */
+    private boolean waitsInStation(AbstractMinecart first, boolean pulled, @Nullable Locomotive pilot) {
         BlockPos pos = first.getCurrentRailPosition();
         if (!first.level().getBlockState(pos).is(ModBlocks.STATION_RAIL)) {
             this.station = null;
@@ -229,15 +263,17 @@ final class Train {
             this.station = pos;
             this.mayLeave = false;
             this.quiet = 0;
+            this.here = 0;
             this.cargo = cargo();
         }
-        if (this.mayLeave) {
+        ServerLevel level = (ServerLevel) first.level();
+        if (this.mayLeave || pilot != null && !pilot.nextStop().station().equals(Stations.of(level).name(pos))) {
             return false;
         }
-        if (this.quiet % LOOK_INTERVAL == 0) {
-            Timetable.of((ServerLevel) first.level()).waits(pos, first.level().getGameTime());
+        if (this.here++ % LOOK_INTERVAL == 0) {
+            Timetable.of(level).waits(pos, level.getGameTime());
         }
-        boolean signal = first.level().hasNeighborSignal(pos);
+        boolean signal = level.hasNeighborSignal(pos);
         if (!signal && ++this.quiet % LOOK_INTERVAL == 0) {
             int cargo = cargo();
             if (cargo != this.cargo) {
@@ -245,12 +281,27 @@ final class Train {
                 this.quiet = 0;
             }
         }
-        this.mayLeave = signal || this.quiet >= QUIET;
+        this.mayLeave = signal || (pilot == null ? this.quiet >= QUIET : isDone(pilot.nextStop().leave()));
         if (this.mayLeave) {
-            Timetable.of((ServerLevel) first.level()).leaves(pos);
-            leave(first, pos, pulled);
+            Timetable.of(level).leaves(pos);
+            if (pilot == null) {
+                leave(first, pos, pulled);
+            } else {
+                pilot.goOn();
+                this.autopilot.forget();
+            }
         }
         return !this.mayLeave;
+    }
+
+    private boolean isDone(Schedule.Leave leave) {
+        return switch (leave) {
+            case DONE -> this.quiet >= QUIET;
+            case SIGNAL -> false;
+            case FULL -> this.here % LOOK_INTERVAL == 0 && this.carts.stream().allMatch(c -> c instanceof Locomotive || Cargo.isFull(c));
+            case EMPTY -> this.here % LOOK_INTERVAL == 0 && this.carts.stream().noneMatch(Cargo::isLoaded);
+            default -> this.here >= leave.seconds * SharedConstants.TICKS_PER_SECOND;
+        };
     }
 
     /** Back where it came from if the rails end here. Without a locomotive it gets a push. */

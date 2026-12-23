@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.rail.Horn;
+import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.machine.PanelPayload;
 import net.neoforged.bus.api.EventPriority;
@@ -73,6 +74,7 @@ public final class RTTC {
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);
         modBus.addListener(ArcadePayloads::register);
+        modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);
         modBus.addListener(PanelPayload::register);

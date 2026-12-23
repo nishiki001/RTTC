@@ -66,6 +66,7 @@ public final class RTTCClient {
             e.register(ModMenus.REACTOR.get(), ReactorScreen::new);
             e.register(ModMenus.KEYPAD.get(), KeypadScreen::new);
             e.register(ModMenus.ARCADE.get(), ArcadeScreen::new);
+            e.register(ModMenus.SCHEDULE.get(), ScheduleScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
             ModMenus.METAL_CHESTS.values().forEach(menu -> e.register(menu.get(), MetalChestScreen::new));

@@ -30,6 +30,7 @@ import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -276,8 +277,8 @@ public final class ModBlocks {
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));
     /** Trains wait here. */
-    public static final DeferredBlock<StraightRailBlock> STATION_RAIL = ModRegistries.BLOCKS.register("station_rail",
-            () -> new StraightRailBlock(StraightRailBlock.NORMAL, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
+    public static final DeferredBlock<StationRailBlock> STATION_RAIL = ModRegistries.BLOCKS.register("station_rail",
+            () -> new StationRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<StraightRailBlock> STEEL_RAIL = ModRegistries.BLOCKS.register("steel_rail",
             () -> new StraightRailBlock(StraightRailBlock.FAST, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<RoutingRailBlock> ROUTING_RAIL = ModRegistries.BLOCKS.register("routing_rail",

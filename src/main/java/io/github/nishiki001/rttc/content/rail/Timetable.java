@@ -41,6 +41,12 @@ public final class Timetable {
 
     /** For gauges and display boards. In steps of 5 seconds, or a board would have to tell all players about it every second. */
     public static Reading read(ServerLevel level, BlockPos station) {
+        Reading reading = next(level, station);
+        String name = Stations.of(level).name(station);
+        return name == null ? reading : new Reading(reading.part(), reading.big(), Component.literal(name + ": ").append(reading.text()));
+    }
+
+    private static Reading next(ServerLevel level, BlockPos station) {
         Visit visit = of(level).visits.get(station);
         if (visit != null && visit.isHere(level.getGameTime())) {
             return new Reading(1, "HERE", Component.translatable("message.rttc.station.here"));

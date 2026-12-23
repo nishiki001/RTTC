@@ -139,6 +139,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("trampoline", modLoc("block/trampoline"));
         withExistingParent("sofa", modLoc("block/sofa"));
         basicItem(ModItems.SLEEPING_BAG.get());
+        basicItem(ModItems.TRAIN_SCHEDULE.get());
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         basicItem(ModItems.CONFETTI.get());
         basicItem(ModItems.ARCADE_MACHINE.get());

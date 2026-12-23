@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.rail.Schedule;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
 import io.github.nishiki001.rttc.content.paint.Paint;
@@ -49,6 +50,10 @@ public final class ModDataComponents {
     /** The colour in a paint sprayer. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Paint>> PAINT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("paint", b -> b.persistent(Paint.CODEC).networkSynchronized(Paint.STREAM_CODEC));
+
+    /** Where a train should go. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Schedule>> SCHEDULE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("schedule", b -> b.persistent(Schedule.CODEC).networkSynchronized(Schedule.STREAM_CODEC));
 
     /** What a builder should build. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Blueprint>> BLUEPRINT = ModRegistries.DATA_COMPONENTS

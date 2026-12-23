@@ -53,20 +53,20 @@ public final class TrainTests {
 
     private TrainTests() {}
 
-    private static void rail(GameTestHelper h, int x, int z, RailShape shape) {
+    static void rail(GameTestHelper h, int x, int z, RailShape shape) {
         BlockPos pos = new BlockPos(x, Y, z);
         h.setBlock(pos.below(), Blocks.STONE);
         h.getLevel().setBlock(h.absolutePos(pos), Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     /** From 0 to 7 along x. */
-    private static void line(GameTestHelper h) {
+    static void line(GameTestHelper h) {
         for (int x = 0; x < 8; x++) {
             rail(h, x, 3, RailShape.EAST_WEST);
         }
     }
 
-    private static void special(GameTestHelper h, Block rail, int x, int z, RailShape shape) {
+    static void special(GameTestHelper h, Block rail, int x, int z, RailShape shape) {
         BlockPos pos = new BlockPos(x, Y, z);
         h.setBlock(pos.below(), Blocks.STONE);
         h.getLevel().setBlock(h.absolutePos(pos), rail.defaultBlockState().setValue(StraightRailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
@@ -90,14 +90,14 @@ public final class TrainTests {
         rail(h, 0, 6, RailShape.NORTH_EAST);
     }
 
-    private static <T extends AbstractMinecart> T cart(GameTestHelper h, EntityType<T> type, double x, int z) {
+    static <T extends AbstractMinecart> T cart(GameTestHelper h, EntityType<T> type, double x, int z) {
         T cart = type.create(h.getLevel());
         cart.setPos(h.absoluteVec(new Vec3(x, Y + 0.0625, z + 0.5)));
         h.getLevel().addFreshEntity(cart);
         return cart;
     }
 
-    private static SteamLocomotive locomotive(GameTestHelper h, double x, int z) {
+    static SteamLocomotive locomotive(GameTestHelper h, double x, int z) {
         return fuelled(cart(h, ModEntities.LOCOMOTIVE.get(), x, z));
     }
 
@@ -107,12 +107,12 @@ public final class TrainTests {
         return locomotive;
     }
 
-    private static void couple(GameTestHelper h, AbstractMinecart cart) {
+    static void couple(GameTestHelper h, AbstractMinecart cart) {
         String problem = Trains.in(h.getLevel()).couple(cart);
         h.assertTrue(problem == null, "should couple, but " + problem);
     }
 
-    private static double x(GameTestHelper h, Entity entity) {
+    static double x(GameTestHelper h, Entity entity) {
         return entity.getX() - h.absolutePos(BlockPos.ZERO).getX();
     }
 
@@ -161,7 +161,7 @@ public final class TrainTests {
         });
     }
 
-    private static DieselLocomotive diesel(GameTestHelper h, double x, int z) {
+    static DieselLocomotive diesel(GameTestHelper h, double x, int z) {
         DieselLocomotive locomotive = cart(h, ModEntities.DIESEL_LOCOMOTIVE.get(), x, z);
         locomotive.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         return locomotive;

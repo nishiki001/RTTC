@@ -57,6 +57,32 @@ Load and unload with
 - a **[Mechanical Actuator](Pipes.md) next to the rail**: with its mouth to the rail it empties carts, with its back to the rail it fills them. It moves items and fluids, and it can also
   fill a locomotive with coal and water. Leave room for one actuator per cart: carts of a train are 1.6 blocks apart.
 
+## Schedules
+
+![A schedule with three stops](images/schedule.png)
+
+With a **Train Schedule** a train finds its own way through your whole network, and sets the junctions by itself. Make one from a Book, a Redstone Dust and a Bronze Plate.
+
+1. **Name your stations.** Write a name on a Name Tag in an anvil and right-click the Station Rail with it. The tag isn't used up. A right-click with an empty hand shows the name.
+2. **Write the schedule.** Right-click with it. Click a station on the left to add it as a stop, up to 16. Click on what the train waits for to change it.
+3. **Right-click the locomotive** with the schedule to put it in, then start the locomotive as always.
+
+It drives from stop to stop, and after the last one it begins again. At a stop it waits
+
+- **until done**: nothing has been moved for 5 seconds, as without a schedule,
+- **until full** or **until empty**: every slot and tank of all its carts,
+- **until redstone**, or
+- for **10 seconds** up to **5 minutes**.
+
+A redstone signal at the station rail always sends it on. All other stations it drives through without stopping.
+
+- A junction is a **normal, level rail with rails on three or four sides**. Put at least one other rail between two junctions. Nothing else is needed, no levers and no redstone.
+- **Platforms:** give several station rails the same name, and the train takes the nearest one that is free.
+- It takes the shortest way, and turns round at the start if that is better.
+- When there is no way, it waits, tells you so when you right-click it, and looks again every 10 seconds.
+- Several trains still need [Signal Rails](#signal-rail), also in front of junctions.
+- To take the schedule out, right-click the locomotive with a **Wrench**.
+
 ## Signal Rail
 
 For **more than one train on the same track**. A train stops on a Signal Rail as long as another train is on the rails ahead, up to the next Signal Rail or the end. Then it goes on by itself. While it waits, the
