@@ -269,6 +269,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 - **Every quarter has a colour**, red, green, blue or yellow, on the screen and in the world when you hold a Wrench.
 - **Fruit or wood?** At the side is a button for every quarter, with a border in its colour. It is grey as long as no trees are planted there. The **axe** means that it cuts the trees for wood and plants them again. If they are fruit trees, click it: the **apple** means that it picks the fruit and leaves the trees.
 - What lies there is also its store of seeds. It fills it up from the harvest, and **pipes and hoppers can bring more** of the same through an Item Hatch. When it is empty, the machine waits for more. Take it out yourself to end the plan.
+- **"A quarter has no ground for its plants"** means that it went over all of it and found no place. Most plants need dirt or grass, and light.
 - Nether Wart needs Soul Sand, and Rice needs water one block deep: you have to make that yourself. All the rest it does alone.
 - It only touches plants and free ground. Flowers, paths and your house are safe. The ground may be one block higher or lower than at the tower.
 - The harvest goes into the 9 slots, at most 3 for one kind of thing. An [extractor pipe](Pipes.md) or a hopper at an **Item Hatch** takes it out. If there is no room for one quarter, the others go on.

@@ -81,6 +81,22 @@ public final class BiofuelTests {
         });
     }
 
+    /** A single seed isn't enough for 50 mB, but it must not keep the wheat out that waits in the pipe. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void lastSeedDoesntBlockTheFermenter(GameTestHelper h) {
+        ElectricTests.build(h, AT, ModBlocks.FERMENTER.get());
+        FermenterBlockEntity fermenter = h.getBlockEntity(AT);
+        fermenter.water.setFluid(new FluidStack(Fluids.WATER, 1000));
+        fermenter.energy.set(fermenter.energy.capacity());
+        h.assertTrue(fermenter.input.insertItem(0, new ItemStack(Items.WHEAT_SEEDS), false).isEmpty(), "a seed goes in");
+        h.assertTrue(fermenter.input.insertItem(0, new ItemStack(Items.WHEAT), false).getCount() == 1, "and there is one slot");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(fermenter.input.insertItem(0, new ItemStack(Items.WHEAT), true).isEmpty(), "now the wheat can go in"))
+                .thenExecute(() -> h.assertTrue(fermenter.product.isEmpty(), "30 mB are not enough yet"))
+                .thenExecute(() -> fermenter.input.insertItem(0, new ItemStack(Items.WHEAT), false))
+                .thenWaitUntil(() -> h.assertTrue(fermenter.product.getFluidAmount() == 50, "both together are"))
+                .thenSucceed();
+    }
+
     /** Four parts oil and one part ethanol, through either side. */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void bioRefineryMakesBiodiesel(GameTestHelper h) {

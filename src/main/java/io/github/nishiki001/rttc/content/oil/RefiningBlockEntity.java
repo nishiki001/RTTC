@@ -50,6 +50,9 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
 
     protected abstract int watts();
 
+    /** Every second, before it looks for a {@link #problem}. */
+    protected void prepare() {}
+
     /** One second of it, when there is no {@link #problem}. */
     protected abstract void work();
 
@@ -70,6 +73,7 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
         if ((level.getGameTime() + (this.worldPosition.hashCode() & 0xFF)) % INTERVAL != 0) {
             return;
         }
+        prepare();
         boolean ready = problem() == null, pushes = hasProducts() && (ready || level.getGameTime() >= this.nextPush), whole = (ready || pushes) && isWhole(level);
         boolean works = whole && problem() == null; // asked again: now it knows its size
         if (works) {

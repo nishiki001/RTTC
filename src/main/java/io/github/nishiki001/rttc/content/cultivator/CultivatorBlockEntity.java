@@ -47,7 +47,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /** Goes over its field one place after another, a few times a second, so that a large field costs no more than a small one: it only takes longer. */
 public class CultivatorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described, MenuProvider {
-    public enum State { NO_PLAN, INCOMPLETE, OFF, NO_POWER, FULL, NO_SEEDS, NO_WATER, RUNNING;
+    public enum State { NO_PLAN, INCOMPLETE, OFF, NO_POWER, FULL, NO_SEEDS, NO_SOIL, NO_WATER, RUNNING;
         boolean works() {
             return ordinal() >= FULL.ordinal();
         }
@@ -81,6 +81,8 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     /** By quarter: harvest that had no room. That quarter isn't harvested until it is gone, the others go on. */
     private final List<List<ItemStack>> waiting = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
     private final boolean[] lacksSeeds = new boolean[Field.QUARTERS];
+    /** By quarter: how many places in a row were no good for what is planned there. */
+    private final int[] barren = new int[Field.QUARTERS];
     /** By quarter: what is left of the tree it fells there, from the trunk up, then the leaves. Taken from the end. */
     private final List<LongArrayList> trees = List.of(new LongArrayList(), new LongArrayList(), new LongArrayList(), new LongArrayList());
     private int fed;
@@ -192,7 +194,17 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
             visitNext(level);
         }
         int problems = problems();
-        return (problems & 0b10101010) != 0 ? State.FULL : (problems & 0b01010101) != 0 ? State.NO_SEEDS : this.dry ? State.NO_WATER : State.RUNNING;
+        return (problems & 0b10101010) != 0 ? State.FULL : (problems & 0b01010101) != 0 ? State.NO_SEEDS : hasNoSoil() ? State.NO_SOIL : this.dry ? State.NO_WATER : State.RUNNING;
+    }
+
+    /** After a whole round without a place for its plants, a quarter is not worth much. */
+    private boolean hasNoSoil() {
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            if (this.items.plan(i) != Items.AIR && this.barren[i] > Field.width(this.size) * Field.width(this.size) / Field.QUARTERS) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Once a second. */
@@ -267,7 +279,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     void visit(ServerLevel level, Field field, int quarter, int place) {
         Plan plan = this.items.kind(quarter);
         if (plan != null && this.items.plan(quarter) instanceof BlockItem seed) {
-            new FieldWork(level, this, field, quarter, seed, plan).visit(place);
+            this.barren[quarter] = new FieldWork(level, this, field, quarter, seed, plan).visit(place) ? 0 : this.barren[quarter] + 1;
         }
     }
 

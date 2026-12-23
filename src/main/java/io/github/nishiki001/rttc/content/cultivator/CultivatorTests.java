@@ -124,6 +124,32 @@ public final class CultivatorTests {
         h.succeed();
     }
 
+    /** Nether Wart without Soul Sand: it says so after a whole round, and no longer once there is some. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void cultivatorTellsOfBadGround(GameTestHelper h) {
+        CultivatorBlockEntity machine = machine(h);
+        plan(machine, Items.NETHER_WART, 5);
+        int round = Field.width(1) * Field.width(1) / Field.QUARTERS;
+        for (int i = 0; i < round / 2; i++) {
+            visit(h, machine, 1);
+        }
+        h.startSequence().thenExecuteAfter(5, () -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.RUNNING, "it doesn't know yet, but " + machine.state()))
+                .thenExecute(() -> {
+                    for (int i = 0; i <= round / 2 + 1; i++) {
+                        visit(h, machine, 1);
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.NO_SOIL, "no Soul Sand, but " + machine.state()))
+                .thenExecute(() -> {
+                    h.setBlock(plant(1).below(), Blocks.SOUL_SAND);
+                    visit(h, machine, 1);
+                    h.assertBlockPresent(Blocks.NETHER_WART, plant(1));
+                })
+                .thenWaitUntil(() -> h.assertTrue(machine.state() == CultivatorBlockEntity.State.RUNNING, "all is well, but " + machine.state()))
+                .thenExecute(() -> machine.items.forget(QUARTER))
+                .thenSucceed();
+    }
+
     /** By itself, with three seeds so that it can't plant anything outside of the test. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void cultivatorTillsAndPlants(GameTestHelper h) {

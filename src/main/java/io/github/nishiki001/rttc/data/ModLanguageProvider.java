@@ -492,6 +492,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.cultivator.full", "A quarter has no room for its harvest");
         add("gui.rttc.cultivator.state.no_seeds", "A quarter needs seeds");
         add("message.rttc.cultivator.no_seeds", "A quarter needs more seeds");
+        add("gui.rttc.cultivator.state.no_soil", "A quarter has no ground for its plants");
+        add("message.rttc.cultivator.no_soil", "Works, but one quarter has no ground for what is planned there. Most plants need dirt or grass, Nether Wart Soul Sand, Sugar Cane and Rice water");
         add("gui.rttc.cultivator.state.no_water", "No water: plants grow slowly");
         add("message.rttc.cultivator.no_water", "Works, but plants grow no faster than usual without water in a Fluid Hatch");
         add("gui.rttc.cultivator.state.running", "Working on %s×%s blocks");

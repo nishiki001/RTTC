@@ -108,6 +108,16 @@ public abstract class StirredTankBlockEntity extends RefiningBlockEntity {
         return this.watts;
     }
 
+    /** Too little for a second of work goes in at once, or it would keep something else out of the only slot for ever. */
+    @Override
+    protected void prepare() {
+        ItemStack stack = this.input.stack();
+        if (!stack.isEmpty() && this.left < this.amount && this.left + stack.getCount() * worth(stack) < this.amount) {
+            this.left += stack.getCount() * worth(stack);
+            this.input.takeAll();
+        }
+    }
+
     @Override
     protected void work() {
         while (this.left < this.amount && !this.input.stack().isEmpty()) {

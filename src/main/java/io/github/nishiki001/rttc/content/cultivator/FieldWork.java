@@ -63,30 +63,28 @@ final class FieldWork {
         this.plan = plan;
     }
 
-    void visit(int place) {
+    /** Returns whether something of the plan grows there or could, if there are seeds. */
+    boolean visit(int place) {
         BlockPos column = this.field.place(this.quarter, place), free = null;
         boolean plants = this.plan.hasTrees() ? this.field.isForTree(place) : this.plan != Plan.STEMS || !this.field.isFreeRow(place);
         for (int y = STEP; y >= -STEP - 1; y--) {
             BlockPos pos = column.above(y);
             BlockState state = state(pos);
             if (state == null) {
-                return;
+                return true; // who knows
             }
             if (state.getBlock() instanceof HiveBlock) {
                 if (state.getValue(HiveBlock.BUSY)) {
                     this.machine.seeBees();
                 }
-                return;
+                return false;
             }
             if (!state.canBeReplaced()) {
-                if (tend(pos, state, plants) || !plants || free == null) {
-                    return;
-                }
-                plant(free, state);
-                return;
+                return tend(pos, state, plants) || plants && free != null && plant(free, state);
             }
             free = y >= -STEP ? pos : null;
         }
+        return false;
     }
 
     /** Null where nothing is loaded. */
@@ -224,21 +222,22 @@ final class FieldWork {
         }
     }
 
-    private void plant(BlockPos pos, BlockState soil) {
+    /** Returns whether the ground is right. */
+    private boolean plant(BlockPos pos, BlockState soil) {
         BlockState planted = this.seed.getBlock().defaultBlockState();
         boolean needsField = this.plan == Plan.STEMS || planted.getBlock() instanceof RiceBlock
                 || (planted.getBlock() instanceof OddCropBlock odd ? odd.needsField() : planted.getBlock() instanceof CropBlock);
         boolean tillable = soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK);
         if (!(planted.getBlock() instanceof RiceBlock ? state(pos).getFluidState().isSourceOfType(Fluids.WATER) && state(pos.above()).isAir() : state(pos).getFluidState().isEmpty())
                 || !(needsField && tillable) && !planted.canSurvive(this.level, pos)) {
-            return;
+            return false;
         }
         if (!this.machine.hasSeeds(this.quarter)) {
-            return;
+            return true;
         }
         if (needsField && tillable) {
             if (!Digging.place(this.level, pos.below(), Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE))) {
-                return;
+                return true;
             }
             this.machine.energy.use(CultivatorBlockEntity.ACTION);
         }
@@ -247,6 +246,7 @@ final class FieldWork {
         } else {
             put(pos, planted);
         }
+        return true;
     }
 
     private void put(BlockPos pos, BlockState planted) {
