@@ -99,7 +99,15 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.KEYPAD.get());
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
+        withExistingParent("road_parking", "item/generated").texture("layer0", modLoc("block/road_parking"));
+        withExistingParent("road_crossing", "item/generated").texture("layer0", modLoc("block/road_crossing"));
+        withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));
+        withExistingParent("road_line", "item/generated").texture("layer0", modLoc("block/road_line"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        simpleBlockItem(ModBlocks.SHOWCASE.get());
+        simpleBlockItem(ModBlocks.FUEL_PUMP.get());
+        simpleBlockItem(ModBlocks.WEATHER_STATION.get());
+        simpleBlockItem(ModBlocks.MOON_PANEL.get());
         basicItem(ModItems.MOON_CHEESE.get());
         basicItem(ModItems.MOON_BOOTS.get());
         basicItem(ModItems.MOON_ROCK.get());
@@ -133,6 +141,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.STEAMBOAT.get());
+        basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.ZIP_ROPE.get());
         ModItems.RECORDS.forEach(record -> basicItem(record.get()));
         basicItem(ModItems.POWER_LINE.get());

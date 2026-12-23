@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.boat;
 
+import io.github.nishiki001.rttc.machine.VehicleItem;
 import net.minecraft.nbt.CompoundTag;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -65,7 +66,7 @@ public final class SteamboatTests {
     @GameTest(template = EMPTY, timeoutTicks = 60)
     public static void steamboatSurvivesFall(GameTestHelper h) {
         BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
-        Steamboat boat = Steamboat.at(h.getLevel(), h.absoluteVec(new Vec3(4, 6, 4)), 0);
+        Steamboat boat = VehicleItem.at(ModEntities.STEAMBOAT.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 6, 4)), 0);
         h.getLevel().addFreshEntity(boat);
         h.runAfterDelay(30, () -> {
             h.assertTrue(boat.onGround(), "should be on the ground");

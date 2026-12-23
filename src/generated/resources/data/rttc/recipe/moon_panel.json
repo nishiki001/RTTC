@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:solar_panel"
+    },
+    {
+      "item": "rttc:moon_rock"
+    },
+    {
+      "item": "rttc:moon_rock"
+    },
+    {
+      "item": "rttc:moon_rock"
+    },
+    {
+      "item": "rttc:moon_rock"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_panel"
+  }
+}

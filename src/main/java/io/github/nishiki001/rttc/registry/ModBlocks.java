@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
+import io.github.nishiki001.rttc.content.road.FuelPumpBlock;
+import io.github.nishiki001.rttc.content.factory.ShowcaseBlock;
+import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
 import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlock;
@@ -242,6 +246,14 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MOON_STONE = ModRegistries.BLOCKS.registerSimpleBlock("moon_stone", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<Block> MOON_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("moon_bricks", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<MissionControlBlock> MISSION_CONTROL = ModRegistries.BLOCKS.register("mission_control", () -> new MissionControlBlock(electricMachine()));
+    public static final DeferredBlock<SolarPanelBlock> MOON_PANEL = ModRegistries.BLOCKS.register("moon_panel", () -> new SolarPanelBlock(true, electricMachine().noOcclusion()));
+    public static final DeferredBlock<WeatherStationBlock> WEATHER_STATION = ModRegistries.BLOCKS.register("weather_station", () -> new WeatherStationBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredBlock<ShowcaseBlock> SHOWCASE = ModRegistries.BLOCKS.register("showcase", () -> new ShowcaseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.GLASS).noOcclusion().isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
+    public static final DeferredBlock<FuelPumpBlock> FUEL_PUMP = ModRegistries.BLOCKS.register("fuel_pump", () -> new FuelPumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<RoadMarkingBlock> ROAD_PARKING = ModRegistries.BLOCKS.register("road_parking", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RoadMarkingBlock> ROAD_CROSSING = ModRegistries.BLOCKS.register("road_crossing", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RoadMarkingBlock> ROAD_ARROW = ModRegistries.BLOCKS.register("road_arrow", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
@@ -334,7 +346,7 @@ public final class ModBlocks {
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(5, 1200)));
     public static final DeferredBlock<BuilderBlock> BUILDER = ModRegistries.BLOCKS.register("builder", () -> new BuilderBlock(electricMachine()));
     public static final DeferredBlock<FillerBlock> FILLER = ModRegistries.BLOCKS.register("filler", () -> new FillerBlock(electricMachine()));
-    public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = ModRegistries.BLOCKS.register("solar_panel", () -> new SolarPanelBlock(electricMachine().noOcclusion()));
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = ModRegistries.BLOCKS.register("solar_panel", () -> new SolarPanelBlock(false, electricMachine().noOcclusion()));
     /** Three of them mark what a quarry digs, or where a filler works. */
     public static final DeferredBlock<TorchBlock> LANDMARK = ModRegistries.BLOCKS.register("landmark",
             () -> new TorchBlock(ParticleTypes.CRIT, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s -> 7)));

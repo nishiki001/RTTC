@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "G G",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:showcase"
+  }
+}

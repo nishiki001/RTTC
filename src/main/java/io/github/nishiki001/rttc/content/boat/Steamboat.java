@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.boat;
 
-import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import net.minecraft.core.BlockPos;
@@ -46,14 +45,6 @@ public class Steamboat extends ChestBoat {
 
     public Steamboat(EntityType<? extends Steamboat> type, Level level) {
         super(type, level);
-    }
-
-    static Steamboat at(Level level, Vec3 place, float yaw) {
-        Steamboat boat = new Steamboat(ModEntities.STEAMBOAT.get(), level);
-        boat.setPos(place);
-        boat.setYRot(yaw);
-        boat.setOldPosAndRot();
-        return boat;
     }
 
     @Override

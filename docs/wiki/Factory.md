@@ -138,6 +138,16 @@ Light in a colour, for signs and ceilings. They need no electricity. **Right-cli
 
 **Big glowing letters**, as high as a block; any colour of tube will do. Name a **Name Tag** in an anvil and right-click the sign with it to write that; you keep the tag. A **dye** changes the colour. Long texts reach over the blocks beside it, up to 8 blocks wide, then the letters get smaller. A redstone signal puts it out.
 
+## Showcase
+
+| | | |
+|---|---|---|
+| Glass Pane | Glass Pane | Glass Pane |
+| Glass Pane | | Glass Pane |
+| Treated Planks | Treated Planks | Treated Planks |
+
+Shows one thing under glass, slowly turning. Right-click with it to put it in, and with an empty hand to take it out.
+
 ## Paintings
 
 Hang up a few vanilla Paintings, and you find six of ours among them: a factory in the evening, gears, a blueprint, a train, a warning sign and an atom.

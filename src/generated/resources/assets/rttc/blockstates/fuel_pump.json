@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/fuel_pump",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/fuel_pump"
+    },
+    "facing=south": {
+      "model": "rttc:block/fuel_pump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/fuel_pump",
+      "y": 270
+    }
+  }
+}

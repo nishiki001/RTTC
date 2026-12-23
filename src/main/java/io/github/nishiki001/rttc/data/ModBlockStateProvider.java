@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
@@ -132,6 +133,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModFluids.EXPERIENCE.block.get(), models().getBuilder("liquid_experience").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.EXPERIENCE_DRAIN.get(), models().cubeBottomTop("experience_drain", modLoc("block/experience_drain_side"), modLoc("block/bronze_casing"), modLoc("block/experience_drain_top")));
+        simpleBlock(ModBlocks.MOON_PANEL.get(), models().withExistingParent("moon_panel", "block/template_daylight_detector").texture("top", modLoc("block/moon_panel_top")).texture("side", modLoc("block/solar_panel_side")));
+        ModelFile fuelPump = models().orientable("fuel_pump", modLoc("block/fuel_pump_side"), modLoc("block/fuel_pump_front"), modLoc("block/machine_casing"));
+        horizontalBlock(ModBlocks.FUEL_PUMP.get(), state -> fuelPump);
+        for (DeferredBlock<RoadMarkingBlock> marking : List.of(ModBlocks.ROAD_LINE, ModBlocks.ROAD_ARROW, ModBlocks.ROAD_CROSSING, ModBlocks.ROAD_PARKING)) {
+            String name = marking.getId().getPath();
+            BlockModelBuilder paint = models().withExistingParent(name, mcLoc("block/block")).renderType("cutout").texture("paint", modLoc("block/" + name)).texture("particle", "#paint");
+            paint.element().from(0, 0.2F, 0).to(16, 0.2F, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#paint").end().end();
+            horizontalBlock(marking.get(), state -> paint, 180);
+        }
         ModelFile control = models().orientable("mission_control", modLoc("block/machine_casing"), modLoc("block/mission_control_front"), modLoc("block/machine_casing"));
         horizontalBlock(ModBlocks.MISSION_CONTROL.get(), state -> control);
         simpleBlock(ModBlocks.MOON_STONE.get());
@@ -184,6 +194,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        showcase();
+        weatherStation();
+        roadCar();
         moonRocket();
         draftingTable();
         neonSign();
@@ -859,6 +872,72 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private BlockModelBuilder rocketPart(String name) {
         return part("moon_rocket_" + name, "rocket_hull").texture("hull", modLoc("block/rocket_hull")).texture("red", modLoc("block/rocket_red")).texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
+    }
+
+    private void showcase() {
+        BlockModelBuilder model = part("showcase", "treated_planks").renderType("cutout").texture("glass", mcLoc("block/glass"));
+        box(model, "#metal", 0, 0, 0, 16, 2, 16);
+        model.element().from(0.5F, 2, 0.5F).to(15.5F, 16, 15.5F).allFaces((face, builder) -> {
+            if (face != Direction.DOWN) {
+                builder.uvs(0, 0, 16, face == Direction.UP ? 16 : 14).texture("#glass");
+            }
+        }).end();
+        simpleBlock(ModBlocks.SHOWCASE.get(), model);
+    }
+
+    /** The renderer turns the cups. */
+    private void weatherStation() {
+        BlockModelBuilder model = part("weather_station", "machine_casing").texture("iron", mcLoc("block/iron_block")).texture("dial", modLoc("block/weather_station_dial"));
+        model.element().from(3, 0, 3).to(13, 8, 13).allFaces((face, builder) -> builder.uvs(3, face.getAxis() == Direction.Axis.Y ? 3 : 8, 13, face.getAxis() == Direction.Axis.Y ? 13 : 16).texture(face.getAxis() == Direction.Axis.Y ? "#metal" : "#dial")).end();
+        box(model, "#iron", 7.5F, 8, 7.5F, 8.5F, 13, 8.5F);
+        simpleBlock(ModBlocks.WEATHER_STATION.get(), model);
+        BlockModelBuilder cups = part("weather_station_cups", "bronze_casing").texture("iron", mcLoc("block/iron_block"));
+        box(cups, "#iron", 7, 12, 7, 9, 14, 9);
+        box(cups, "#iron", 1, 12.5F, 7.5F, 15, 13.5F, 8.5F);
+        box(cups, "#iron", 7.5F, 12.5F, 1, 8.5F, 13.5F, 15);
+        box(cups, "#metal", 0, 11.5F, 8.5F, 3, 14.5F, 11);
+        box(cups, "#metal", 13, 11.5F, 5, 16, 14.5F, 7.5F);
+        box(cups, "#metal", 5, 11.5F, 0, 7.5F, 14.5F, 3);
+        box(cups, "#metal", 8.5F, 11.5F, 13, 11, 14.5F, 16);
+    }
+
+    /** Its front to the north, its wheels on their own. */
+    private void roadCar() {
+        BlockModelBuilder body = part("road_car_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
+                .texture("light", mcLoc("block/yellow_wool")).texture("red", mcLoc("block/red_wool"));
+        largeBox(body, "#dark", -1, 3, -12, 17, 6, 28); // the frame
+        largeBox(body, "#paint", 0, 6, -12, 16, 12, 2); // the bonnet
+        largeBox(body, "#paint", -2, 5, 2, 0, 12, 20); // doors
+        largeBox(body, "#paint", 16, 5, 2, 18, 12, 20);
+        largeBox(body, "#paint", -2, 6, 20, 18, 12, 28); // the boot
+        for (int x : new int[] {-4, 16}) { // mudguards over the wheels
+            largeBox(body, "#paint", x, 10, -11, x + 4, 11.5F, 1);
+            largeBox(body, "#paint", x, 10, 16, x + 4, 11.5F, 28);
+        }
+        for (int i = body.getElementCount() - 1; i > 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        for (int x : new int[] {1, 9}) {
+            box(body, "#seat", x, 6, 9, x + 6, 8, 16);
+            box(body, "#seat", x, 8, 16, x + 6, 17, 18);
+        }
+        largeBox(body, "#iron", -1, 12, 1.5F, 0, 19, 2.5F); // the windscreen, without glass
+        largeBox(body, "#iron", 16, 12, 1.5F, 17, 19, 2.5F);
+        largeBox(body, "#iron", -1, 19, 1.5F, 17, 20, 2.5F);
+        box(body, "#dark", 2, 11, 5, 6, 15, 6); // the steering wheel
+        largeBox(body, "#iron", 4, 6.5F, -12.5F, 12, 11, -12); // the grille
+        largeBox(body, "#light", 0.5F, 7.5F, -12.75F, 3.5F, 10.5F, -12);
+        largeBox(body, "#light", 12.5F, 7.5F, -12.75F, 15.5F, 10.5F, -12);
+        largeBox(body, "#iron", -2, 3.5F, -14, 18, 5.5F, -12);
+        largeBox(body, "#iron", -2, 3.5F, 28, 18, 5.5F, 30);
+        largeBox(body, "#red", -1, 8, 28, 2, 10, 28.5F);
+        largeBox(body, "#red", 14, 8, 28, 17, 10, 28.5F);
+        BlockModelBuilder wheel = part("road_car_wheel", "rocket_hull").texture("tyre", mcLoc("block/coal_block")).texture("iron", mcLoc("block/iron_block"));
+        for (int angle : new int[] {0, 45}) { // round enough
+            box(wheel, angle, "#tyre", 6, 6, 3.2F, 10, 10, 12.8F);
+            box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
+        }
+        box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

@@ -1,0 +1,147 @@
+package io.github.nishiki001.rttc.content.road;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.machine.VehicleItem;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class RoadTests {
+    private RoadTests() {}
+
+    private static void floor(GameTestHelper h, Block block) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, block));
+    }
+
+    private static RoadCar car(GameTestHelper h, double x, double z, float yaw) {
+        RoadCar car = VehicleItem.at(ModEntities.ROAD_CAR.get(), h.getLevel(), h.absoluteVec(new Vec3(x, 2, z)), yaw);
+        h.getLevel().addFreshEntity(car);
+        return car;
+    }
+
+    /** Its speed after so many ticks ahead, always from the same place. */
+    private static double speed(RoadCar car, int ticks) {
+        Vec3 start = car.position();
+        for (int i = 0; i < ticks; i++) {
+            car.drive(1, 0);
+            car.setPos(start);
+        }
+        return car.getDeltaMovement().horizontalDistance();
+    }
+
+    /** Not without diesel; fast on asphalt, also with paint on it, and slow on grass. */
+    @GameTest(template = "empty")
+    public static void carNeedsRoad(GameTestHelper h) {
+        floor(h, ModBlocks.ASPHALT.get());
+        RoadCar car = car(h, 4, 4, 0);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(speed(car, 20) == 0, "no diesel");
+            car.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        });
+        h.runAfterDelay(8, () -> {
+            double road = speed(car, 80);
+            floor(h, Blocks.GRASS_BLOCK);
+            double rough = speed(car, 200);
+            h.assertTrue(Math.abs(road - RoadCar.ROAD) < 0.03 && Math.abs(rough - RoadCar.ROUGH) < 0.03, "road " + road + ", grass " + rough);
+            h.succeed();
+        });
+    }
+
+    /** Up a block, but not up two. */
+    @GameTest(template = "empty")
+    public static void carClimbs(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        BlockPos.betweenClosed(0, 2, 4, 7, 2, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos.betweenClosed(0, 3, 7, 7, 4, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        Vec3 ahead = h.absoluteVec(new Vec3(4, 2, 5)).subtract(h.absoluteVec(new Vec3(4, 2, 2)));
+        RoadCar car = car(h, 4, 1.5, (float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)));
+        car.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.runAfterDelay(5, () -> {
+            for (int i = 0; i < 100; i++) {
+                car.drive(1, 0);
+            }
+            double up = car.getY() - h.absolutePos(new BlockPos(0, 2, 0)).getY();
+            h.assertTrue(Math.abs(up - 1) < 0.01 && car.getDeltaMovement().horizontalDistance() < 0.05, "should stand on the step in front of the wall, is at " + up);
+            h.succeed();
+        });
+    }
+
+    /** Colour, a bucket, two seats, and it keeps everything when it is picked up. */
+    @GameTest(template = "empty")
+    public static void carKeepsItsColour(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        RoadCar car = car(h, 4, 4, 0);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL), friend = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
+        car.interact(player, InteractionHand.MAIN_HAND);
+        h.assertTrue(car.colour() == DyeColor.BLUE && player.getMainHandItem().isEmpty(), "blue");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModFluids.DIESEL.bucket.get()));
+        car.interact(player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.getMainHandItem().is(Items.BUCKET), "should take the diesel");
+        car.interact(player, InteractionHand.OFF_HAND);
+        car.interact(friend, InteractionHand.MAIN_HAND);
+        car.interact(third, InteractionHand.MAIN_HAND);
+        h.assertTrue(car.getControllingPassenger() == player && friend.getVehicle() == car && third.getVehicle() == null, "two seats");
+        player.stopRiding();
+        friend.stopRiding();
+        h.assertTrue(player.distanceTo(car) < 2, "should stand beside it");
+        car.hurt(h.getLevel().damageSources().playerAttack(player), 100);
+        var item = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, car.getBoundingBox().inflate(3)).getFirst();
+        h.assertTrue(item.getItem().is(ModItems.ROAD_CAR), "should drop itself");
+        player.setItemInHand(InteractionHand.MAIN_HAND, item.getItem().copy());
+        item.discard();
+        player.moveTo(h.absoluteVec(new Vec3(4, 4, 4)));
+        player.setXRot(90);
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        RoadCar again = h.getEntities(ModEntities.ROAD_CAR.get()).getFirst();
+        h.assertTrue(again.colour() == DyeColor.BLUE && again.status().getString().contains("1.0"), "should be the same car: " + again.status().getString());
+        h.succeed();
+    }
+
+    /** Only while there is some, and no more than fits. */
+    @GameTest(template = "empty")
+    public static void fuelPumpFillsCars(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        BlockPos at = new BlockPos(1, 2, 1);
+        h.setBlock(at, ModBlocks.FUEL_PUMP.get());
+        FuelPumpBlockEntity pump = h.getBlockEntity(at);
+        RoadCar car = car(h, 4, 3, 0);
+        pump.tank.fill(new FluidStack(ModFluids.DIESEL.source, 5500), IFluidHandler.FluidAction.EXECUTE);
+        pump.pump();
+        h.assertTrue(pump.tank.getFluidAmount() == 4500, "a bucket at a time");
+        for (int i = 0; i < 5; i++) {
+            pump.pump();
+        }
+        h.assertTrue(pump.tank.getFluidAmount() == 1500 && car.status().getString().contains("4.0"), "should be full, " + car.status().getString());
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void markingsNeedGround(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), ModBlocks.ASPHALT.get());
+        h.setBlock(at, ModBlocks.ROAD_ARROW.get());
+        h.setBlock(at.below(), Blocks.AIR);
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.succeed();
+    }
+}

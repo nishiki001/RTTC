@@ -817,6 +817,19 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_STONE, 4).pattern("RR").pattern("RR").define('R', ModItems.MOON_ROCK).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_BRICKS, 4).pattern("SS").pattern("SS").define('S', ModItems.MOON_STONE).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOON_BOOTS).pattern("RBR").pattern("R R").define('R', ModItems.MOON_ROCK).define('B', Items.LEATHER_BOOTS).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MOON_PANEL).requires(ModBlocks.SOLAR_PANEL).requires(ModItems.MOON_ROCK, 4).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.WEATHER_STATION).pattern("BIB").pattern(" I ").pattern("PRP").define('B', Items.BOWL).define('I', Tags.Items.INGOTS_IRON).define('P', ModTags.IRON_PLATES).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SHOWCASE).pattern("GGG").pattern("G G").pattern("TTT").define('G', Tags.Items.GLASS_PANES).define('T', ModBlocks.TREATED_PLANKS)
+                .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FUEL_PUMP).pattern("SGS").pattern("PTP").pattern("SSS").define('S', ModTags.STEEL_PLATES).define('G', ModItems.GAUGE).define('P', ModBlocks.FLUID_PIPE).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER))
+                .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)
+                .define('E', Items.PISTON).define('C', Items.COAL_BLOCK).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_LINE, 12).pattern("W").pattern("W").pattern("W").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_ARROW, 16).pattern(" W ").pattern("W W").pattern(" W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_CROSSING, 16).pattern("W W").pattern("W W").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

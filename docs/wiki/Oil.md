@@ -51,5 +51,5 @@ Machine Casing, `G` Glass, `T` the Power Terminal, `H` the Fluid Hatch, `D` the 
 ## What else
 
 - **Diesel Locomotive**: half as fast again as the steam locomotive, and it needs no water. See [Trains](Trains.md#diesel-locomotive).
-- **Asphalt**: 8 Gravel around a Tar Bucket make 8. You walk about **40 % faster** on it, also on its slabs.
+- **Asphalt**: 8 Gravel around a Tar Bucket make 8. You walk about **40 % faster** on it, also on its slabs. A [road car](Roads.md) is even faster.
 - Diesel and tar buckets also burn in furnaces: 64 and 24 items.

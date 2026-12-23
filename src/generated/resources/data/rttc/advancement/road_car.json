@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:asphalt",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:road_car"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.road_car.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:road_car"
+    },
+    "title": {
+      "translate": "advancements.rttc.road_car.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

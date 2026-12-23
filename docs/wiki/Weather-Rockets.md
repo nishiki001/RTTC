@@ -23,3 +23,15 @@ Brings a **thunderstorm** for ten minutes: twice the wind for your [windmills](W
 - **Right-click the ground** under the open sky, and stand back. Or let a dispenser do it.
 - If it hits something on its way up, it falls down again and can be used once more. So it does in the Nether and the End, where there is no weather.
 - The bucket isn't used up.
+
+## Weather Station
+
+| | | |
+|---|---|---|
+| Bowl | Iron Ingot | Bowl |
+| | Iron Ingot | |
+| Iron Plate | Redstone Dust | Iron Plate |
+
+**Knows the weather, and when it will change.** Right-click it, or link a [display board](Control-Room.md#display-board): that says for example RAIN 5m.
+
+It gives **redstone**: nothing when it is clear, 7 in rain and 15 in a thunderstorm. That can stop your windmills before the shafts break, or ring an [alarm](Control-Room.md#alarm).

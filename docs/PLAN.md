@@ -175,6 +175,14 @@ M19, a reason to build it all (talked over with Gemini):
 96. [x] **Moon rocket**: the end goal. A big multiblock that needs every branch of the mod; it takes off, and there is something to bring home.
     Not: vending block, ferry, concrete machine (the flood gate wets powder).
 
+M20, something for the road (talked over with Gemini):
+97. [x] **Moon panel**: a solar panel for the night, made with moon rock.
+98. [x] **Weather station**: redstone for rain and storms, and says when the weather changes.
+99. [x] **Showcase**: one thing under glass.
+100. [x] **Road car**: diesel, two seats, only fast on asphalt.
+101. [x] **Fuel pump and road markings**.
+    Not: track layer (the tunnel bore lays rails), fireworks machine (a dispenser does it), bounce pad (the launch pad), chute.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

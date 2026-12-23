@@ -1,0 +1,75 @@
+package io.github.nishiki001.rttc.content.weather;
+
+import io.github.nishiki001.rttc.content.gauge.Reading;
+import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.Locale;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ServerLevelData;
+
+/** Vanilla knows in advance when the weather will change. So does this. */
+public class WeatherStationBlockEntity extends BlockEntity implements Described, Reading.Source {
+    private static final int INTERVAL = 40, MINUTE = 1200;
+
+    enum Weather {
+        CLEAR(0), RAIN(7), THUNDER(15);
+
+        final int signal;
+
+        Weather(int signal) {
+            this.signal = signal;
+        }
+    }
+
+    public WeatherStationBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.WEATHER_STATION.get(), pos, state);
+    }
+
+    void serverTick() {
+        if (Math.floorMod(this.level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
+            look();
+        }
+    }
+
+    void look() {
+        int signal = weather().signal;
+        if (getBlockState().getValue(WeatherStationBlock.POWER) != signal) {
+            this.level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(WeatherStationBlock.POWER, signal));
+        }
+    }
+
+    private Weather weather() {
+        if (!this.level.dimensionType().hasSkyLight() || this.level.dimensionType().hasCeiling() || !this.level.getLevelData().isRaining()) {
+            return Weather.CLEAR;
+        }
+        return this.level.getLevelData().isThundering() ? Weather.THUNDER : Weather.RAIN;
+    }
+
+    /** Minutes until it changes, or -1 if it never does. For clear weather it may take longer. */
+    private int minutes(Weather weather) {
+        if (!(this.level.getLevelData() instanceof ServerLevelData data) || !this.level.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE)) {
+            return -1;
+        }
+        int ticks = weather == Weather.THUNDER ? Math.min(data.getRainTime(), data.getThunderTime()) : weather == Weather.CLEAR && data.getClearWeatherTime() > 0 ? data.getClearWeatherTime() : data.getRainTime();
+        return Mth.positiveCeilDiv(ticks, MINUTE);
+    }
+
+    @Override
+    public Component describe() {
+        Weather weather = weather();
+        int minutes = minutes(weather);
+        return Component.translatable("message.rttc.weather_station." + weather.name().toLowerCase(Locale.ROOT) + (minutes < 0 ? ".forever" : ""), minutes);
+    }
+
+    @Override
+    public Reading reading() {
+        Weather weather = weather();
+        int minutes = minutes(weather);
+        return new Reading(weather.signal / 15.0, (weather == Weather.CLEAR ? "SUN" : weather == Weather.RAIN ? "RAIN" : "STORM") + (minutes < 0 ? "" : " " + minutes + "m"), describe());
+    }
+}

@@ -337,6 +337,13 @@ for y in range(16):
         colour = shade(STEEL, 0.8 if x in (0, 15) or y in (0, 15) else 0.55) if x in (0, 15) or y in (0, 15) or cx in (0, 7) and 0 < x < 15 or cy in (0, 7) and 0 < y < 15 else CELL[3 if cx + cy == 5 else 2 if cx + cy in (4, 6) else 0 if cx == 3 or cy == 4 else 1]
         panel.putpixel((x, y), (*colour, 255))
 save(panel, "solar_panel_top")
+moon = panel.copy()
+for y in range(16):  # the same with cells of silver
+    for x in range(16):
+        c = panel.getpixel((x, y))[:3]
+        if c in CELL:
+            moon.putpixel((x, y), (*((48, 40, 74), (92, 84, 124), (150, 144, 178), (226, 224, 240))[CELL.index(c)], 255))
+save(moon, "moon_panel_top")
 side = CASING.copy()
 for x in range(16):  # only the lowest 6 rows show
     for y, level in ((10, 0.9), (11, 0.6), (12, 0.6), (13, 0.55), (14, 0.5), (15, 0.25)):
@@ -938,3 +945,38 @@ def slits(x, y):
 
 front("collector_top", funnel)
 front("collector_side", slits)
+
+
+def dial(x, y):
+    """Sun, cloud and lightning, on the lower half."""
+    if y in (8, 15) or x in (3, 12):
+        return 44, 45, 50
+    if 9 <= y <= 14 and 4 <= x <= 11:
+        if (x, y) in ((5, 10), (6, 10), (5, 11), (6, 11), (4, 9), (7, 9), (4, 12), (7, 12)):
+            return 250, 204, 60
+        if y in (10, 11) and 9 <= x <= 11 or (x, y) == (10, 9):
+            return 190, 200, 214
+        if (x, y) in ((10, 12), (9, 13), (10, 13), (9, 14)):
+            return 250, 204, 60
+        return 34, 52, 84
+    return None
+
+
+front("weather_station_dial", dial)
+
+
+def pump(face):
+    def pixel(x, y):
+        rim = min(x, y, 15 - x, 15 - y)
+        if rim == 0:
+            return None
+        if face and 3 <= x <= 12 and 2 <= y <= 5:
+            return (24, 26, 30) if x in (3, 12) or y in (2, 5) else (236, 232, 210)
+        if face and x == 11 and 7 <= y <= 12 or face and (x, y) in ((10, 7), (9, 7), (10, 12), (9, 13), (12, 8)):
+            return 18, 18, 20
+        return (150, 28, 22) if y == 14 or x == 14 else (222, 84, 66) if y == 1 or x == 1 else (190, 44, 34)
+    return pixel
+
+
+front("fuel_pump_front", pump(True))
+front("fuel_pump_side", pump(False))

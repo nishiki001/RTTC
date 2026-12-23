@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
 import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
 import io.github.nishiki001.rttc.content.boat.Steamboat;
@@ -36,6 +37,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<HotAirBalloon>> HOT_AIR_BALLOON = ModRegistries.ENTITY_TYPES.register("hot_air_balloon",
             () -> EntityType.Builder.<HotAirBalloon>of(HotAirBalloon::new, MobCategory.MISC).sized(HotAirBalloon.WIDTH, HotAirBalloon.HEIGHT).clientTrackingRange(10).build("hot_air_balloon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RoadCar>> ROAD_CAR = ModRegistries.ENTITY_TYPES.register("road_car",
+            () -> EntityType.Builder.<RoadCar>of(RoadCar::new, MobCategory.MISC).sized(RoadCar.WIDTH, RoadCar.HEIGHT).clientTrackingRange(10).build("road_car"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Steamboat>> STEAMBOAT = ModRegistries.ENTITY_TYPES.register("steamboat",
             () -> EntityType.Builder.<Steamboat>of(Steamboat::new, MobCategory.MISC).sized(Steamboat.WIDTH, Steamboat.HEIGHT).clientTrackingRange(10).build("steamboat"));

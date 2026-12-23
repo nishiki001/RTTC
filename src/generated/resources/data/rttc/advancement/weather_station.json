@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:plate",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:weather_station",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.weather_station.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:weather_station"
+    },
+    "title": {
+      "translate": "advancements.rttc.weather_station.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

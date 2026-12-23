@@ -640,10 +640,13 @@ public final class ElectricTests {
             h.assertTrue(((SolarPanelBlockEntity) level.getBlockEntity(at)).energy.energy() > 0, "should have made something");
         }).thenExecute(() -> {
             level.setDayTime(18000);
-            double night = SolarPanelBlockEntity.light(level, at);
+            double night = SolarPanelBlockEntity.light(level, at), moon = SolarPanelBlockEntity.moonlight(level, at);
+            level.setDayTime(18000 + 4 * 24000);
+            double newMoon = SolarPanelBlockEntity.moonlight(level, at);
             level.setDayTime(time);
             BlockPos.betweenClosed(at.offset(-1, 0, -1), other.offset(1, 1, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
             h.assertTrue(night == 0, "should do nothing at night");
+            h.assertTrue(moon == 1 && Math.abs(newMoon - 0.4) < 1e-6, "full moon " + moon + ", new moon " + newMoon);
         }).thenSucceed();
     }
 

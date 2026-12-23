@@ -244,3 +244,20 @@ def plan(x, y):
 
 
 draw("drafting_table_top", plan)
+
+ROAD_PAINT, CAR = [(168, 168, 160), (208, 208, 200), (232, 232, 226), (248, 248, 244)], [(120, 120, 120), (190, 190, 190), (226, 226, 226), (255, 255, 255)]
+
+
+def marking(shape):
+    """White, a little worn; nothing where there is no paint."""
+    def pixel(x, y):
+        return (ROAD_PAINT, 0.25 if (x * 7 + y * 13) % 11 == 0 else 0.75) if shape(x, y) else None
+    return pixel
+
+
+P = ("######.", "##..##.", "##..##.", "######.", "##.....", "##.....", "##.....")
+draw("road_line", marking(lambda x, y: x in (7, 8) and 2 <= y <= 13))
+draw("road_arrow", marking(lambda x, y: y <= 7 and abs(x - 7.5) <= y - 1 or 7 < y <= 14 and 6 <= x <= 9))
+draw("road_crossing", marking(lambda x, y: x % 4 in (1, 2)))
+draw("road_parking", marking(lambda x, y: 1 <= y <= 14 and 1 <= x <= 14 and P[(y - 1) // 2][(x - 1) // 2] == "#"))
+draw("car_paint", lambda x, y: (CAR, 0.95 if y == 0 or x == 0 else 0.35 if y == 15 or x == 15 else 0.75))

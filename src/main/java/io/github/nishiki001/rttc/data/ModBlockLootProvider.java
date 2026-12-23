@@ -69,6 +69,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        dropSelf(ModBlocks.ROAD_LINE.get());
+        dropSelf(ModBlocks.ROAD_ARROW.get());
+        dropSelf(ModBlocks.ROAD_CROSSING.get());
+        dropSelf(ModBlocks.ROAD_PARKING.get());
+        dropSelf(ModBlocks.FUEL_PUMP.get());
+        dropSelf(ModBlocks.SHOWCASE.get());
+        dropSelf(ModBlocks.WEATHER_STATION.get());
+        dropSelf(ModBlocks.MOON_PANEL.get());
         dropSelf(ModBlocks.MOON_BRICKS.get());
         dropSelf(ModBlocks.MOON_STONE.get());
         dropSelf(ModBlocks.MISSION_CONTROL.get());

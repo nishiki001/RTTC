@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.weather;
 
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -82,5 +83,25 @@ public final class WeatherRocketTests {
             h.assertTrue(storm, "there should be a storm");
             h.succeed();
         });
+    }
+
+    /** The signal goes with the weather. Alone in its batch, because the weather is everybody's. */
+    @GameTest(template = "empty", batch = "weather_station")
+    public static void weatherStationKnowsTheWeather(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.WEATHER_STATION.get());
+        WeatherStationBlockEntity station = h.getBlockEntity(at);
+        h.getLevel().setWeatherParameters(0, 6000, true, true);
+        station.look();
+        int storm = h.getBlockState(at).getValue(WeatherStationBlock.POWER);
+        String text = station.reading().big();
+        h.getLevel().setWeatherParameters(0, 6000, true, false);
+        station.look();
+        int rain = h.getBlockState(at).getValue(WeatherStationBlock.POWER);
+        h.getLevel().setWeatherParameters(6000, 0, false, false);
+        station.look();
+        h.assertTrue(storm == 15 && rain == 7 && h.getBlockState(at).getValue(WeatherStationBlock.POWER) == 0, "storm " + storm + ", rain " + rain);
+        h.assertTrue(text.startsWith("STORM"), "not " + text);
+        h.succeed();
     }
 }

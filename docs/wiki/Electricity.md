@@ -121,6 +121,10 @@ ten times as fast. 100 V. Put it in front of your door.
 Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
 to it from below and from the sides.
 
+### Moon Panel
+
+1 Solar Panel and 4 [Moon Rocks](Moon.md#what-it-brings) make 1. It works at night: up to **400 W with 100 V** under a full moon, less each night after that, and still 160 W at new moon. By day it makes nothing, so put it next to your solar panels.
+
 ### Item Collector
 
 | | | |

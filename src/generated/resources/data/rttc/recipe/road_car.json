@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:coal_block"
+    },
+    "E": {
+      "item": "minecraft:piston"
+    },
+    "L": {
+      "tag": "c:dyes/red"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "PLP",
+    "SES",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:road_car"
+  }
+}

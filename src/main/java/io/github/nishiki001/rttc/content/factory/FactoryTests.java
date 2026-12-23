@@ -151,4 +151,24 @@ public final class FactoryTests {
         h.assertBlockNotPresent(ModBlocks.NEON_SIGN.get(), pos);
         h.succeed();
     }
+
+    /** One of them goes in, and it comes back by hand or when the case breaks. */
+    @GameTest(template = "empty")
+    public static void showcaseGivesItBack(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.SHOWCASE.get());
+        ShowcaseBlockEntity showcase = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 2));
+        h.useBlock(at, player);
+        h.useBlock(at, player);
+        h.assertTrue(showcase.shown().getCount() == 1 && player.getMainHandItem().getCount() == 1, "one goes in");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        h.useBlock(at, player);
+        h.assertTrue(showcase.shown().isEmpty() && player.getInventory().countItem(Items.DIAMOND) == 1, "and comes out");
+        showcase.show(new ItemStack(Items.EMERALD));
+        h.setBlock(at, Blocks.AIR);
+        h.assertItemEntityCountIs(Items.EMERALD, at, 2, 1);
+        h.succeed();
+    }
 }

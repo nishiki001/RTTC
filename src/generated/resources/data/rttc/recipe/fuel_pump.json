@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "rttc:gauge"
+    },
+    "P": {
+      "item": "rttc:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:copper_tank"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "PTP",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:fuel_pump"
+  }
+}

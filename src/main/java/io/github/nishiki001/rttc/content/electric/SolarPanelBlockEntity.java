@@ -16,10 +16,10 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class SolarPanelBlockEntity extends ElectricBlockEntity implements Described {
-    /** At noon, without clouds. */
-    public static final int WATTS = 200;
+    /** At noon, and under a full moon; without clouds. */
+    public static final int WATTS = 200, MOON_WATTS = 400;
     private static final int INTERVAL = 40;
-    private static final double RAIN = 0.3;
+    private static final double RAIN = 0.3, NEW_MOON = 0.4;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.LOW, this.energy, true);
     private final Outlets outlets = new Outlets(this);
@@ -27,7 +27,7 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity implements Descri
     private long lookAt;
 
     public SolarPanelBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.SOLAR_PANEL.get(), pos, state, new EnergyStore(WATTS, WATTS / 10.0));
+        super(ModBlockEntities.SOLAR_PANEL.get(), pos, state, new EnergyStore(MOON_WATTS, MOON_WATTS / 20.0));
     }
 
     @Override
@@ -35,7 +35,8 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity implements Descri
         long now = this.level.getGameTime();
         if (now >= this.lookAt) {
             this.lookAt = now + INTERVAL;
-            this.watts = light(this.level, this.worldPosition) * WATTS;
+            boolean moon = getBlockState().getBlock() instanceof SolarPanelBlock panel && panel.moon;
+            this.watts = moon ? moonlight(this.level, this.worldPosition) * MOON_WATTS : light(this.level, this.worldPosition) * WATTS;
         }
         if (this.watts > 0 && this.energy.energy() < this.energy.capacity) {
             this.energy.add(this.watts / 20);
@@ -47,11 +48,21 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity implements Descri
 
     /** From 0 at night to 1 at noon. It must see the sky. */
     public static double light(Level level, BlockPos pos) {
+        return sky(level, pos, 1);
+    }
+
+    /** From 0 by day to 1 at midnight under a full moon; less with each night until the new moon. */
+    public static double moonlight(Level level, BlockPos pos) {
+        return sky(level, pos, -1) * Mth.lerp(level.getMoonBrightness(), NEW_MOON, 1);
+    }
+
+    /** up: 1 for the sun, -1 for the moon, which is on the other side. */
+    private static double sky(Level level, BlockPos pos, int up) {
         if (!level.dimensionType().hasSkyLight() || level.dimensionType().hasFixedTime() || level.getBrightness(LightLayer.SKY, pos) < level.getMaxLightLevel()) {
             return 0;
         }
-        double sun = Mth.clamp(2 * Mth.cos(level.getSunAngle(1)), 0, 1); // full power for most of the day
-        return sun * Mth.lerp(level.getRainLevel(1), 1, RAIN);
+        double height = Mth.clamp(2 * up * Mth.cos(level.getSunAngle(1)), 0, 1); // full power for most of the time
+        return height * Mth.lerp(level.getRainLevel(1), 1, RAIN);
     }
 
     @Override

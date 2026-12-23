@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
+import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
+import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
 import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlockEntity;
 import io.github.nishiki001.rttc.content.storage.CollectorBlockEntity;
@@ -202,6 +205,12 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ParcelOfficeBlockEntity::new, ModBlocks.PARCEL_OFFICE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MissionControlBlockEntity>> MISSION_CONTROL = ModRegistries.BLOCK_ENTITY_TYPES.register("mission_control",
             () -> BlockEntityType.Builder.of(MissionControlBlockEntity::new, ModBlocks.MISSION_CONTROL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeatherStationBlockEntity>> WEATHER_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("weather_station",
+            () -> BlockEntityType.Builder.of(WeatherStationBlockEntity::new, ModBlocks.WEATHER_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShowcaseBlockEntity>> SHOWCASE = ModRegistries.BLOCK_ENTITY_TYPES.register("showcase",
+            () -> BlockEntityType.Builder.of(ShowcaseBlockEntity::new, ModBlocks.SHOWCASE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPumpBlockEntity>> FUEL_PUMP = ModRegistries.BLOCK_ENTITY_TYPES.register("fuel_pump",
+            () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -339,7 +348,7 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamCannonBlockEntity>> STEAM_CANNON = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_cannon",
             () -> BlockEntityType.Builder.of(SteamCannonBlockEntity::new, ModBlocks.STEAM_CANNON.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL = ModRegistries.BLOCK_ENTITY_TYPES.register("solar_panel",
-            () -> BlockEntityType.Builder.of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get()).build(null));
+            () -> BlockEntityType.Builder.of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get(), ModBlocks.MOON_PANEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY = ModRegistries.BLOCK_ENTITY_TYPES.register("quarry",
             () -> BlockEntityType.Builder.of(QuarryBlockEntity::new, ModBlocks.QUARRY.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -392,6 +401,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

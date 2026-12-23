@@ -80,6 +80,14 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.ROAD_LINE.get());
+                        out.accept(ModItems.ROAD_ARROW.get());
+                        out.accept(ModItems.ROAD_CROSSING.get());
+                        out.accept(ModItems.ROAD_PARKING.get());
+                        out.accept(ModItems.FUEL_PUMP.get());
+                        out.accept(ModItems.SHOWCASE.get());
+                        out.accept(ModItems.WEATHER_STATION.get());
+                        out.accept(ModItems.MOON_PANEL.get());
                         out.accept(ModItems.MOON_CHEESE.get());
                         out.accept(ModItems.MOON_BOOTS.get());
                         out.accept(ModItems.MOON_ROCK.get());
@@ -141,6 +149,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());
                         out.accept(ModItems.STEAMBOAT.get());
+                        out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.DISPLAY_BOARD.get());
                         out.accept(ModItems.ALARM.get());

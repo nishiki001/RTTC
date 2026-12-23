@@ -21,13 +21,17 @@ public class SolarPanelBlock extends ElectricBlock {
     public static final int HEIGHT = 6;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, HEIGHT, 16);
 
-    public SolarPanelBlock(Properties properties) {
+    /** Whether it runs on moonlight. */
+    public final boolean moon;
+
+    public SolarPanelBlock(boolean moon, Properties properties) {
         super(properties);
+        this.moon = moon;
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(SolarPanelBlock::new);
+        return simpleCodec(p -> new SolarPanelBlock(this.moon, p));
     }
 
     @Override
