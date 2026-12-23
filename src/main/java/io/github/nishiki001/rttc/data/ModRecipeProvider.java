@@ -706,6 +706,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SCS").pattern("BSB").pattern("F F")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY).define('F', ModBlocks.FAN)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.VOLT_HELMET)
+                .pattern("SCS").pattern("SBS")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.VOLT_CHESTPLATE)
+                .pattern("SBS").pattern("SCS").pattern("SSS")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.VOLT_LEGGINGS)
+                .pattern("SCS").pattern("SBS").pattern("S S")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.VOLT_BOOTS)
+                .pattern("CBC").pattern("S S")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);

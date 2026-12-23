@@ -13,23 +13,31 @@ import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.HashSet;
 import java.util.List;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -50,8 +58,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -635,6 +646,139 @@ public final class GearTests {
         h.assertTrue(opened[0] instanceof CraftingMenu && opened[0].stillValid(mock), "should be open and stay so");
         mock.getInventory().clearContent();
         h.assertFalse(opened[0].stillValid(mock), "not without it");
+        h.succeed();
+    }
+
+    private static double attribute(ItemStack stack, Holder<Attribute> attribute) {
+        double sum = 0;
+        for (var entry : stack.getAttributeModifiers().modifiers()) {
+            if (entry.attribute().equals(attribute)) {
+                sum += entry.modifier().amount();
+            }
+        }
+        return sum;
+    }
+
+    private static float suitHit(ServerPlayer player, DamageSource source, float original, float postArmor) {
+        LivingDamageEvent.Pre event = new LivingDamageEvent.Pre(player, new DamageContainer(source, original));
+        event.setNewDamage(postArmor);
+        NeoForge.EVENT_BUS.post(event);
+        return event.getNewDamage();
+    }
+
+    /** Charged pieces protect like diamond, empty ones only like leather, and their modifiers stack across slots. */
+    @GameTest(template = EMPTY)
+    public static void voltSuitAttributesFollowCharge(GameTestHelper h) {
+        int[] emptyArmor = {1, 3, 2, 1}, chargedArmor = {3, 8, 6, 3};
+        Set<ResourceLocation> ids = new HashSet<>();
+        for (int i = 0; i < ModItems.VOLT_SUIT.size(); i++) {
+            ItemStack piece = ModItems.VOLT_SUIT.get(i).toStack();
+            h.assertFalse(piece.isDamageableItem() || piece.isEnchantable(), "no durability or enchanting: " + piece);
+            h.assertTrue(attribute(piece, Attributes.ARMOR) == emptyArmor[i] && attribute(piece, Attributes.ARMOR_TOUGHNESS) == 0,
+                    "empty piece should match leather: " + piece);
+            EnergyItem.full(piece);
+            h.assertTrue(attribute(piece, Attributes.ARMOR) == chargedArmor[i] && attribute(piece, Attributes.ARMOR_TOUGHNESS) == 2,
+                    "charged piece should match diamond: " + piece);
+            for (var entry : piece.getAttributeModifiers().modifiers()) {
+                if (entry.attribute().equals(Attributes.ARMOR)) {
+                    h.assertTrue(ids.add(entry.modifier().id()), "modifier ids must not collide across slots: " + entry.modifier().id());
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    /** Takes 20% off armour-mitigated hits for the formula's energy, shared by piece; heavy hits cost disproportionately more. */
+    @GameTest(template = EMPTY)
+    public static void voltSuitAbsorbsHitsAndDrains(GameTestHelper h) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "volt"));
+        player.setGameMode(GameType.SURVIVAL);
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        ItemStack[] suit = new ItemStack[4];
+        int cap = PoweredSuit.Tier.VOLT.capacity;
+        for (int i = 0; i < 4; i++) {
+            suit[i] = EnergyItem.full(ModItems.VOLT_SUIT.get(i).toStack());
+            player.setItemSlot(slots[i], suit[i]);
+        }
+        DamageSource hit = h.getLevel().damageSources().cactus(), bypass = h.getLevel().damageSources().magic();
+        h.assertTrue(!hit.is(DamageTypeTags.BYPASSES_ARMOR) && bypass.is(DamageTypeTags.BYPASSES_ARMOR), "unexpected damage tags");
+
+        // 10 incoming before armour (reduced to 4 after armour): whole suit costs 1000 * 10 * 1.5 = 15000 J
+        float chargedDamage = suitHit(player, hit, 10, 4);
+        int[] shares = {2250, 6000, 4500, 2250};
+        for (int i = 0; i < 4; i++) {
+            h.assertTrue(EnergyItem.energy(suit[i]) == cap - shares[i], "slot " + slots[i] + " drained " + (cap - EnergyItem.energy(suit[i])));
+        }
+        h.assertTrue(Math.abs(chargedDamage - 3.2F) < 1e-4F, "should take 20% off post-armour damage, got " + chargedDamage);
+
+        // 20 incoming: 1000 * 20 * 2 = 40000 J > 2 * 15000 J
+        for (ItemStack piece : suit) {
+            EnergyItem.full(piece);
+        }
+        suitHit(player, hit, 20, 8);
+        int heavyCost = 0;
+        for (ItemStack piece : suit) {
+            heavyCost += cap - EnergyItem.energy(piece);
+        }
+        h.assertTrue(heavyCost == 40_000 && heavyCost > 2 * 15_000, "heavy hit should cost more than twice half-size: " + heavyCost);
+
+        // 20 just after a hit of 10: only the other 10 count
+        for (ItemStack piece : suit) {
+            EnergyItem.full(piece);
+        }
+        DamageContainer second = new DamageContainer(hit, 20);
+        second.setReduction(DamageContainer.Reduction.INVULNERABILITY, 10);
+        NeoForge.EVENT_BUS.post(new LivingDamageEvent.Pre(player, second));
+        h.assertTrue(EnergyItem.energy(suit[1]) == cap - shares[1], "should pay only for what is new, took " + (cap - EnergyItem.energy(suit[1])));
+
+        // Never drains below 0
+        ItemStack lowHelmet = ModItems.VOLT_HELMET.toStack();
+        EnergyItem.charge(lowHelmet, 100);
+        player.setItemSlot(EquipmentSlot.HEAD, lowHelmet);
+        suitHit(player, hit, 10, 4);
+        h.assertTrue(EnergyItem.energy(lowHelmet) == 0, "should clamp at 0");
+
+        // Empty suit costs nothing and leaves damage higher than charged
+        for (int i = 0; i < 4; i++) {
+            suit[i] = ModItems.VOLT_SUIT.get(i).toStack();
+            player.setItemSlot(slots[i], suit[i]);
+        }
+        float emptyDamage = suitHit(player, hit, 10, 4);
+        h.assertTrue(emptyDamage == 4.0F && chargedDamage < emptyDamage, "empty suit should not reduce damage");
+        for (ItemStack piece : suit) {
+            h.assertTrue(EnergyItem.energy(piece) == 0, "empty suit costs nothing");
+        }
+
+        // Armour-bypassing damage costs nothing and is unchanged
+        for (ItemStack piece : suit) {
+            EnergyItem.full(piece);
+        }
+        float bypassDamage = suitHit(player, bypass, 10, 10);
+        h.assertTrue(bypassDamage == 10.0F, "bypass damage should not be reduced");
+        for (ItemStack piece : suit) {
+            h.assertTrue(EnergyItem.energy(piece) == cap, "bypass damage costs nothing");
+        }
+
+        // Creative players pay nothing
+        player.setGameMode(GameType.CREATIVE);
+        suitHit(player, hit, 10, 4);
+        for (ItemStack piece : suit) {
+            h.assertTrue(EnergyItem.energy(piece) == cap, "creative pays nothing");
+        }
+
+        // Batteries charge the suit
+        player.setGameMode(GameType.SURVIVAL);
+        for (EquipmentSlot slot : slots) {
+            player.setItemSlot(slot, ItemStack.EMPTY);
+        }
+        ItemStack emptyChest = ModItems.VOLT_CHESTPLATE.toStack();
+        player.setItemSlot(EquipmentSlot.CHEST, emptyChest);
+        ItemStack battery = EnergyItem.full(ModItems.BATTERY.toStack());
+        player.getInventory().setItem(0, battery);
+        player.getInventory().selected = 0;
+        battery.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(EnergyItem.energy(emptyChest) == BatteryItem.CAPACITY && EnergyItem.energy(battery) == 0,
+                "battery should charge volt suit, got " + EnergyItem.energy(emptyChest));
         h.succeed();
     }
 }

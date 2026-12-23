@@ -48,7 +48,7 @@ Those three together want 2.4 kW: two dynamos. Put the machines next to each oth
 
 ## 2. Save some for later
 
-An [accumulator](Electricity.md#accumulator) on the same cable keeps 500 kJ of what is left over, and gives it back when it is needed: enough for a Macerator for almost 14 minutes. It also charges [batteries and tools](Gear.md#battery): an electric drill, a chainsaw, a jetpack.
+An [accumulator](Electricity.md#accumulator) on the same cable keeps 500 kJ of what is left over, and gives it back when it is needed: enough for a Macerator for almost 14 minutes. It also charges [batteries and tools](Gear.md#battery): an electric drill, a chainsaw, a jetpack and a [Volt Suit](Gear.md#volt-suit).
 
 ## 3. The big one: 1000 volts
 

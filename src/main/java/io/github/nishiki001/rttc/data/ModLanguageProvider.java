@@ -190,6 +190,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.electric_leggings", "A third faster while they are charged. They only use energy while you sprint.");
         add("item.rttc.spring_boots", "Spring Boots");
         add("jei.rttc.spring_boots", "Jump two blocks high, walk up whole blocks and fall as deep as you like, while they are charged. Every jump takes 0.2 kJ, and so does every block that you fall too far.");
+        add("item.rttc.volt_helmet", "Volt Helmet");
+        add("item.rttc.volt_chestplate", "Volt Chestplate");
+        add("item.rttc.volt_leggings", "Volt Leggings");
+        add("item.rttc.volt_boots", "Volt Boots");
+        add("tooltip.rttc.powered_suit", "Takes %s%% off hits while charged");
+        add("jei.rttc.volt_suit", "Protects like diamond while charged and takes 20% off hits across a whole suit; empty, only like leather. Holds 400 kJ a piece. Heavy hits drain more than their share. Charge it in an accumulator, with a battery or on a charging pad.");
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");

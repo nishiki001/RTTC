@@ -457,3 +457,189 @@ for y, row in enumerate(((235, 255, 235, 200, 190, 170), (225, 245, 215, 205, 18
     for x, grey in enumerate(row):
         paint.putpixel((2 + x, 9 + y), (grey, grey, grey, 255))
 paint.save(OUT / "item/paint_sprayer_paint.png", optimize=True)
+
+
+def volt_suit():
+    """Dark steel plates with yellow-green live wires and one small round light on the chest."""
+    first, second = Image.new("RGBA", (64, 32)), Image.new("RGBA", (64, 32))
+    wire, dim, core = (186, 242, 42, 255), (118, 178, 28, 255), (242, 255, 160, 255)
+    seam = (18, 22, 28, 255)
+
+    def plate(x, y, base=0.30):
+        noise = ((x * 7 + y * 13) % 5 - 2) * 0.03
+        return (*shade(STEEL, base + noise), 255)
+
+    # helmet (layer 1: top 8..15 x 0..7, sides/front/back 0..31 x 8..15)
+    for x in range(8, 16):
+        for y in range(0, 8):
+            border = x in (8, 15) or y in (0, 7)
+            first.putpixel((x, y), wire if x in (11, 12) and 1 <= y <= 6 else seam if border else plate(x, y, 0.34))
+    for x in range(32):
+        for y in range(8, 16):
+            if 9 <= x <= 14 and y == 11:
+                colour = wire
+            elif 9 <= x <= 14 and y in (10, 12):
+                colour = seam
+            elif (x < 8 or x >= 16) and y == 11:
+                colour = wire if x % 8 not in (0, 7) else dim
+            elif y in (8, 15) or x % 8 == 0:
+                colour = plate(x, y, 0.14)
+            else:
+                colour = plate(x, y, 0.32 - 0.015 * (y - 8))
+            first.putpixel((x, y), colour)
+
+    # chestplate torso (layer 1: shoulders 20..27 x 16..19, wrap 16..39 x 20..31)
+    for x in range(20, 28):
+        for y in range(16, 20):
+            first.putpixel((x, y), wire if x in (21, 26) else plate(x, y, 0.36))
+    for x in range(16, 40):
+        for y in range(20, 32):
+            if 20 <= x <= 27:  # front with live wires feeding the small round chest light
+                if x in (23, 24) and y in (23, 24):
+                    colour = core
+                elif (x in (22, 25) and y in (23, 24)) or (x in (23, 24) and y in (22, 25)):
+                    colour = seam
+                elif (x in (21, 26) and y in (20, 21, 27, 28, 29)) or (x in (22, 25) and y == 22):
+                    colour = wire
+                elif y in (20, 31) or x in (20, 27):
+                    colour = plate(x, y, 0.16)
+                else:
+                    colour = plate(x, y, 0.32)
+            elif 32 <= x <= 39:  # back spine conduit
+                colour = wire if x in (35, 36) and 21 <= y <= 29 else seam if x in (34, 37) and 21 <= y <= 29 else plate(x, y, 0.28)
+            else:  # sides
+                colour = wire if x in (17, 29) and 22 <= y <= 29 else plate(x, y, 0.24)
+            first.putpixel((x, y), colour)
+
+    # chestplate arms (layer 1: top 44..47 x 16..19, sleeves 40..55 x 20..29)
+    for x in range(44, 48):
+        for y in range(16, 20):
+            first.putpixel((x, y), plate(x, y, 0.42 if y == 16 else 0.32))
+    for x in range(40, 56):
+        for y in range(20, 30):
+            if y in (22, 28):
+                colour = wire if x % 4 in (1, 2) else dim
+            elif y in (20, 29):
+                colour = seam
+            else:
+                colour = plate(x, y, 0.32 - 0.01 * (y - 20))
+            first.putpixel((x, y), colour)
+
+    # boots (layer 1: wrap 0..15 x 25..31, sole 8..11 x 16..19)
+    for x in range(16):
+        for y in range(25, 32):
+            if y == 26:
+                colour = wire if x % 4 in (1, 2) else dim
+            elif y >= 30:
+                colour = seam if (x + y) % 2 == 0 else plate(x, y, 0.14)
+            else:
+                colour = plate(x, y, 0.34 if y == 25 else 0.26)
+            first.putpixel((x, y), colour)
+    for x in range(8, 12):
+        for y in range(16, 20):
+            first.putpixel((x, y), seam)
+
+    # leggings (layer 2: belt 16..39 x 27..31, legs 0..15 x 20..30)
+    for x in range(28, 36):
+        for y in range(16, 20):
+            second.putpixel((x, y), plate(x, y, 0.22))
+    for x in range(16, 40):
+        for y in range(27, 32):
+            if x in (23, 24) and y in (28, 29):
+                colour = wire
+            elif y == 29:
+                colour = dim if x % 2 == 0 else plate(x, y, 0.22)
+            elif y == 27:
+                colour = seam
+            else:
+                colour = plate(x, y, 0.28)
+            second.putpixel((x, y), colour)
+    for x in range(4, 8):
+        for y in range(16, 20):
+            second.putpixel((x, y), plate(x, y, 0.26))
+    for x in range(16):
+        for y in range(20, 31):
+            if x == 1 and 21 <= y <= 29:
+                colour = wire
+            elif y in (25, 26) and 4 <= x <= 7:
+                colour = wire if x in (5, 6) and y == 25 else seam
+            elif y == 20 or x % 4 == 0:
+                colour = plate(x, y, 0.18)
+            else:
+                colour = plate(x, y, 0.30 - 0.01 * (y - 20))
+            second.putpixel((x, y), colour)
+    return first, second
+
+
+for number, layer in enumerate(volt_suit(), 1):
+    layer.save(OUT / f"models/armor/volt_layer_{number}.png", optimize=True)
+COLOURS.update({"k": (18, 22, 28), "d": shade(STEEL, 0.12), "s": shade(STEEL, 0.28), "S": shade(STEEL, 0.48), "w": shade(STEEL, 0.68),
+                "v": (118, 178, 28), "V": (186, 242, 42), "L": (242, 255, 160)})
+draw("""
+................
+................
+....kkkkkkkk....
+...kwSSVVSssk...
+..kwSSsVVssddk..
+..kSskssssksdk..
+..kSVkSssSkVdk..
+..kSVkddddkVdk..
+..kSkvVVVVvkdk..
+..kSkkvvvvkkdk..
+..kSsskkkkssdk..
+..kSSsk..ksddk..
+...kssk..kddk...
+....kkk..kkk....
+................
+................""").save(OUT / "item/volt_helmet.png", optimize=True)
+draw("""
+................
+..kkkk....kkkk..
+.kwSSsk..ksSSdk.
+kwwSSSVkkVSSSddk
+kwSSskVssVkssddk
+kSSsskVkkVssdddk
+kSsskSkLLkSksddk
+.kkkksVLLVskkkk.
+...kSsVkkVsdk...
+...kSssvvssdk...
+...kSVksskVdk...
+...kSVsSSsVdk...
+...kSsskkssdk...
+...kssddddsdk...
+....kkkkkkkk....
+................""").save(OUT / "item/volt_chestplate.png", optimize=True)
+draw("""
+................
+..kkkkkkkkkkkk..
+..kwSSsVVsSSdk..
+..kSSskvvksddk..
+..kSVsskkssVdk..
+..kSVSk..kSVdk..
+..kSssk..ksddk..
+..kSVSk..kSVdk..
+..kwVsk..kSVdk..
+..kSVsk..ksVdk..
+..kSssk..ksddk..
+..kSSsk..ksddk..
+..kSVsk..ksVdk..
+..kssdk..kdddk..
+..kkkkk..kkkkk..
+................""").save(OUT / "item/volt_leggings.png", optimize=True)
+draw("""
+................
+................
+................
+..kkkk....kkkk..
+..kwSk....kSdk..
+..kVVk....kVVk..
+..kSSk....kSdk..
+..kSVk....kVdk..
+.kwSSk....kSddk.
+kwwSSk....kSSddk
+kSVSSk....kSSVdk
+kSvvSk....kSvvdk
+kssssk....kddddk
+kkkkkk....kkkkkk
+................
+................""").save(OUT / "item/volt_boots.png", optimize=True)

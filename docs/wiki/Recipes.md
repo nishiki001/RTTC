@@ -607,6 +607,36 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Battery | Steel Plate | Battery |
 | Fan | | Fan |
 
+**Volt Helmet**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Steel Plate | Battery | Steel Plate |
+
+**Volt Chestplate**
+
+| | | |
+|---|---|---|
+| Steel Plate | Battery | Steel Plate |
+| Steel Plate | Circuit | Steel Plate |
+| Steel Plate | Steel Plate | Steel Plate |
+
+**Volt Leggings**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Steel Plate | Battery | Steel Plate |
+| Steel Plate | | Steel Plate |
+
+**Volt Boots**
+
+| | | |
+|---|---|---|
+| Circuit | Battery | Circuit |
+| Steel Plate | | Steel Plate |
+
 **Power Switch**: Lever, Insulated Copper Cable, Iron Plate
 
 **Copper Winding**: 4 Copper Coils in a square

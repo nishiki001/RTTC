@@ -15,13 +15,17 @@ import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.EntityEquipmentPredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
@@ -135,6 +139,9 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("chainsaw", "accumulator", ModItems.CHAINSAW, has(ModItems.CHAINSAW), "Timber!", "Make a chainsaw"),
                 task("spring_boots", "accumulator", ModItems.SPRING_BOOTS, has(ModItems.SPRING_BOOTS), "One Giant Leap", "Make spring boots"),
                 goal("jetpack", "accumulator", ModItems.JETPACK, has(ModItems.JETPACK), "Up, Up and Away", "Make a jetpack"),
+                goal("volt_suit", "accumulator", ModItems.VOLT_CHESTPLATE,
+                        wearing(ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS),
+                        "Live Wire", "Wear a whole Volt Suit"),
                 task("station_clock", "steam_engine", ModItems.STATION_CLOCK, placed(ModBlocks.STATION_CLOCK.get()), "Right on Time", "Hang up a station clock"),
                 task("canned_food", "steam_engine", ModItems.CANNED_FOOD, has(ModItems.CANNED_FOOD), "Best Before: Never", "Put food into tin cans"),
                 task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
@@ -236,5 +243,15 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
 
     private static Criterion<?> placed(Block block) {
         return ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block);
+    }
+
+    private static Criterion<?> wearing(ItemLike head, ItemLike chest, ItemLike legs, ItemLike feet) {
+        return CriteriaTriggers.INVENTORY_CHANGED.createCriterion(new InventoryChangeTrigger.TriggerInstance(
+                Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment()
+                        .head(ItemPredicate.Builder.item().of(head))
+                        .chest(ItemPredicate.Builder.item().of(chest))
+                        .legs(ItemPredicate.Builder.item().of(legs))
+                        .feet(ItemPredicate.Builder.item().of(feet))))),
+                InventoryChangeTrigger.TriggerInstance.Slots.ANY, List.of()));
     }
 }

@@ -168,3 +168,20 @@ With a [jetpack](#jetpack) for the chest you have the whole set.
 
 **Hold jump to fly.** A full one (200 kJ) lasts for **100 seconds** in the air. It also stops a fall, but it needs a moment for that, so don't wait too long. It doesn't work under water. What is left is shown beside the
 hotbar.
+
+## Volt Suit
+
+Powered steel armour that never wears out, [made of](Recipes.md#electricity) Steel Plates, Circuits and Batteries. Each piece holds **400 kJ**: charge it in an [accumulator](Electricity.md#accumulator), with a [battery](#battery) or on a [charging pad](Electricity.md#charging-pad).
+
+While **charged**, every piece protects like diamond (20 armour and 8 toughness for the whole suit) and takes another **20% off** every hit that armour helps against. When a piece is **empty**, it protects only like leather (7 armour in all, no toughness, no extra reduction).
+
+| Piece | Charged | Empty | Share |
+|---|---|---|---|
+| **Volt Helmet** | 3 armour, 2 toughness | 1 armour | 15% (3% off hits) |
+| **Volt Chestplate** | 8 armour, 2 toughness | 3 armour | 40% (8% off hits) |
+| **Volt Leggings** | 6 armour, 2 toughness | 2 armour | 30% (6% off hits) |
+| **Volt Boots** | 3 armour, 2 toughness | 1 armour | 15% (3% off hits) |
+
+- Every hit that armour helps against drains **1000 × damage × (1 + damage / 20) J** across the suit, counted from the damage before armour and split by the shares above. Heavy hits drain much more than light ones.
+- Damage that bypasses armour (magic, starvation, the void) costs nothing and is not reduced.
+- **Example:** a zombie on Normal hits for 3 damage, which costs **3.45 kJ** across the suit — **1.38 kJ** on the chestplate (40%). Its 400 kJ are good for **290 zombie hits** before it runs dry (leggings 387, helmet and boots 773). A heavy 20-damage blast costs **40 kJ** (16 kJ on the chestplate, 25 such hits).

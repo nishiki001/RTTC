@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.gear;
 
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -27,6 +28,11 @@ public class PoweredArmorItem extends ArmorItem implements EnergyItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(EnergyItem.describe(stack));
+        PoweredSuit.Tier tier = PoweredSuit.tier(stack);
+        if (tier != null) {
+            lines.add(Component.translatable("tooltip.rttc.powered_suit", Math.round(tier.reduction * PoweredSuit.share(getType().getSlot()) * 100))
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 
     @Override

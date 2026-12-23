@@ -52,6 +52,7 @@ import io.github.nishiki001.rttc.content.gear.MagnetItem;
 import io.github.nishiki001.rttc.content.gear.MiningLaserItem;
 import io.github.nishiki001.rttc.content.gear.OreScannerItem;
 import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
+import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
@@ -281,6 +282,11 @@ public final class ModItems {
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.LEGGINGS, ElectricGear.LEGGINGS, p));
     public static final DeferredItem<PoweredArmorItem> SPRING_BOOTS = ModRegistries.ITEMS.registerItem("spring_boots",
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.BOOTS, ElectricGear.BOOTS, p));
+    public static final DeferredItem<PoweredArmorItem> VOLT_HELMET = suit("volt_helmet", PoweredSuit.Tier.VOLT, ArmorItem.Type.HELMET);
+    public static final DeferredItem<PoweredArmorItem> VOLT_CHESTPLATE = suit("volt_chestplate", PoweredSuit.Tier.VOLT, ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<PoweredArmorItem> VOLT_LEGGINGS = suit("volt_leggings", PoweredSuit.Tier.VOLT, ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<PoweredArmorItem> VOLT_BOOTS = suit("volt_boots", PoweredSuit.Tier.VOLT, ArmorItem.Type.BOOTS);
+    public static final List<DeferredItem<PoweredArmorItem>> VOLT_SUIT = List.of(VOLT_HELMET, VOLT_CHESTPLATE, VOLT_LEGGINGS, VOLT_BOOTS);
     /** On the moon everybody is light: jumps twice as high, falls slowly. */
     public static final DeferredItem<ArmorItem> MOON_BOOTS = ModRegistries.ITEMS.registerItem("moon_boots", p -> new ArmorItem(ModArmorMaterials.MOON, ArmorItem.Type.BOOTS, p),
             new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(30)).rarity(Rarity.RARE).attributes(ItemAttributeModifiers.builder()
@@ -429,6 +435,10 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));
         return List.copyOf(items);
+    }
+
+    private static DeferredItem<PoweredArmorItem> suit(String name, PoweredSuit.Tier tier, ArmorItem.Type type) {
+        return ModRegistries.ITEMS.registerItem(name, p -> new PoweredArmorItem(tier.material, type, tier.capacity, p));
     }
 
     private static DeferredItem<TeaItem> tea(String name, MobEffectInstance... effects) {

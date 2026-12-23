@@ -1,0 +1,51 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "chest": {
+                  "items": "rttc:volt_chestplate"
+                },
+                "feet": {
+                  "items": "rttc:volt_boots"
+                },
+                "head": {
+                  "items": "rttc:volt_helmet"
+                },
+                "legs": {
+                  "items": "rttc:volt_leggings"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.volt_suit.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:volt_chestplate"
+    },
+    "title": {
+      "translate": "advancements.rttc.volt_suit.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
