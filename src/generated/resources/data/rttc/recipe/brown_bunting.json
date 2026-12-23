@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_bunting",
+  "ingredients": [
+    {
+      "item": "rttc:bunting"
+    },
+    {
+      "tag": "c:dyes/brown"
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:base_color": "brown"
+    },
+    "count": 1,
+    "id": "rttc:bunting"
+  }
+}

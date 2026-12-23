@@ -26,7 +26,7 @@ public class RopeItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof RopeEnd post) || post.rope() != this) {
+        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof RopeEnd post) || !post.takes(context.getItemInHand())) {
             return InteractionResult.PASS;
         }
         if (context.getLevel() instanceof ServerLevel level) {
@@ -57,7 +57,7 @@ public class RopeItem extends Item {
         if (post.leadsTo(other.getBlockPos())) {
             return "tied_already";
         }
-        RopeLine line = RopeLine.between(other.getBlockPos(), here);
+        RopeLine line = other.line(here);
         if (line.length() > post.longest()) {
             return "too_long";
         }
@@ -67,7 +67,7 @@ public class RopeItem extends Item {
         if (other.isFull()) {
             return "full";
         }
-        post.tie(other);
+        post.tie(other, rope);
         if (!free) {
             rope.shrink(1);
         }

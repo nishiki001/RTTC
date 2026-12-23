@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_garland": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:string_lights"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:purple_string_lights"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_garland"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:purple_string_lights"
+    ]
+  }
+}

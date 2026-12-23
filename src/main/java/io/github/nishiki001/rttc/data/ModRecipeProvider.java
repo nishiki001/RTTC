@@ -37,6 +37,7 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -50,6 +51,7 @@ import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -571,6 +573,20 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOT_AIR_BALLOON)
                 .pattern("WWW").pattern("SFS").pattern("TPT").define('W', ItemTags.WOOL).define('S', Tags.Items.STRINGS).define('F', Items.FURNACE).define('T', ItemTags.PLANKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GARLAND_HOOK, 8).pattern("II").pattern("I ").define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STRING_LIGHTS, 4).pattern("SSS").pattern("GRG").define('S', Tags.Items.STRINGS).define('G', Tags.Items.DUSTS_GLOWSTONE).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_glowstone", has(Tags.Items.DUSTS_GLOWSTONE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BUNTING, 4).pattern("SSS").pattern("WWW").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL)
+                .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
+        for (DyeColor color : DyeColor.values()) {
+            for (ItemLike garland : List.of(ModItems.STRING_LIGHTS, ModItems.BUNTING)) {
+                ItemStack dyed = new ItemStack(garland);
+                dyed.set(DataComponents.BASE_COLOR, color);
+                ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, dyed).requires(garland).requires(color.getTag()).group("dyed_" + getItemName(garland))
+                        .unlockedBy("has_garland", has(garland)).save(output, RTTC.id(color.getName() + "_" + getItemName(garland)));
+            }
+        }
         ModBlocks.NEON_TUBES.forEach((color, tube) -> {
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, tube, 8).pattern("PPP").pattern("GDG").pattern("PPP").define('P', Tags.Items.GLASS_PANES).define('G', Tags.Items.DUSTS_GLOWSTONE).define('D', color.getTag())
                     .group("neon_tube").unlockedBy("has_glowstone", has(Tags.Items.DUSTS_GLOWSTONE)).save(output);

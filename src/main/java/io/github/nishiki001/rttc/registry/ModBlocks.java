@@ -19,6 +19,7 @@ import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -487,6 +488,8 @@ public final class ModBlocks {
     public static final DeferredBlock<BatteryCellBlock> LITHIUM_CELL = ModRegistries.BLOCKS.register("lithium_cell", () -> new BatteryCellBlock(BatteryCellBlock.LITHIUM, electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> NIOBIUM_CELL = ModRegistries.BLOCKS.register("niobium_cell", () -> new BatteryCellBlock(BatteryCellBlock.NIOBIUM, electricMachine()));
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE = ModRegistries.BLOCKS.register("power_pole", () -> new PowerPoleBlock(cable().strength(1.5F).sound(SoundType.STONE)));
+    public static final DeferredBlock<GarlandHookBlock> GARLAND_HOOK = ModRegistries.BLOCKS.register("garland_hook", () -> new GarlandHookBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.3F)
+            .sound(SoundType.LANTERN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(GarlandHookBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));

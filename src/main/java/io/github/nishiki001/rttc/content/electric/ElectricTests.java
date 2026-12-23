@@ -1198,7 +1198,7 @@ public final class ElectricTests {
             place(h, end.above(), ModBlocks.POWER_POLE.get());
         }
         h.setBlock(up.north(), Blocks.REDSTONE_BLOCK);
-        h.<PowerPoleBlockEntity>getBlockEntity(up.above()).tie(h.getBlockEntity(down.above()));
+        h.<PowerPoleBlockEntity>getBlockEntity(up.above()).tie(h.getBlockEntity(down.above()), ModItems.POWER_LINE.toStack());
         LineTransformerBlockEntity sends = h.getBlockEntity(up), gets = h.getBlockEntity(down);
         sends.energy.set(sends.energy.capacity());
         h.runAfterDelay(10, () -> {
@@ -1257,7 +1257,7 @@ public final class ElectricTests {
         h.setBlock(from, ModBlocks.POWER_POLE.get());
         h.setBlock(to, ModBlocks.POWER_POLE.get());
         PowerPoleBlockEntity first = h.getBlockEntity(from), second = h.getBlockEntity(to);
-        first.tie(second);
+        first.tie(second, ModItems.POWER_LINE.toStack());
         h.assertTrue(network(h, to).size() == 2, "connected");
         h.setBlock(from.east(), ModBlocks.ZIP_POST.get());
         ItemStack wire = ModItems.POWER_LINE.toStack();

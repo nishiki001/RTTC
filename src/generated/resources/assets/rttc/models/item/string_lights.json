@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/string_lights",
+    "layer1": "rttc:item/string_lights_1",
+    "layer2": "rttc:item/string_lights_2",
+    "layer3": "rttc:item/string_lights_3",
+    "layer4": "rttc:item/string_lights_4"
+  }
+}

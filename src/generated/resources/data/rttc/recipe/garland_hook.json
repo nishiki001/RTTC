@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "II",
+    "I "
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:garland_hook"
+  }
+}

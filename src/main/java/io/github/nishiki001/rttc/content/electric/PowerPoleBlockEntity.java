@@ -6,7 +6,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.rope.RopeEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class PowerPoleBlockEntity extends RopeEnd {
@@ -17,8 +17,8 @@ public class PowerPoleBlockEntity extends RopeEnd {
     }
 
     @Override
-    protected Item rope() {
-        return ModItems.POWER_LINE.get();
+    protected boolean takes(ItemStack rope) {
+        return rope.is(ModItems.POWER_LINE);
     }
 
     @Override

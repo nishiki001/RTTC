@@ -4,7 +4,7 @@ import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.rope.RopeEnd;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ZipPostBlockEntity extends RopeEnd {
@@ -15,7 +15,7 @@ public class ZipPostBlockEntity extends RopeEnd {
     }
 
     @Override
-    protected Item rope() {
-        return ModItems.ZIP_ROPE.get();
+    protected boolean takes(ItemStack rope) {
+        return rope.is(ModItems.ZIP_ROPE);
     }
 }

@@ -102,7 +102,7 @@ public final class ZipLineTests {
     @GameTest(template = EMPTY)
     public static void zipLineDropsLostRopeOnce(GameTestHelper h) {
         ZipPostBlockEntity high = post(h, HIGH);
-        high.tie(post(h, LOW));
+        high.tie(post(h, LOW), ModItems.ZIP_ROPE.toStack());
         h.getLevel().removeBlockEntity(h.absolutePos(LOW)); // so that it can't say goodbye
         h.setBlock(LOW, Blocks.AIR);
         h.assertTrue(high.others().size() == 1, "doesn't know yet");

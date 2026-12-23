@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
+import io.github.nishiki001.rttc.content.party.GarlandItem;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
@@ -94,6 +95,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
+            e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
@@ -190,6 +192,9 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(RopeRenderer.WIRE);
+            e.register(GarlandRenderer.STRING);
+            e.register(GarlandRenderer.BULB);
+            e.register(GarlandRenderer.FLAG);
             e.register(LevelCrossingRenderer.ARM);
             e.register(LevelCrossingRenderer.LAMP);
             e.register(StampMillRenderer.STAMP);
@@ -243,6 +248,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? PaintSprayerItem.tint(stack) : -1, ModItems.PAINT_SPRAYER));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? -1 : GarlandItem.colour(stack, layer - 1), ModItems.STRING_LIGHTS, ModItems.BUNTING));
         modBus.addListener(ClassicTextures::onAddPackFinders);
         ClassicWorldPayload.clientHandler = classic -> {
             ClassicWorld.setActive(classic);

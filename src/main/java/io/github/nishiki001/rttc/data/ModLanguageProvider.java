@@ -917,6 +917,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.power_line.blocked", "Something is in the way of the power line");
         add("message.rttc.power_line.full", "No more power lines fit on this insulator");
         add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. Power lines have 10000 V and lose next to nothing. Insulators don't connect to cables: at each end goes a Line Transformer.");
+        add("block.rttc.garland_hook", "Garland Hook");
+        add("item.rttc.string_lights", "String Lights");
+        add("item.rttc.bunting", "Bunting");
+        add("tooltip.rttc.garland.many", "In many colours");
+        add("message.rttc.garland.first", "Now click the other hook");
+        add("message.rttc.garland.tied", "It hangs");
+        add("message.rttc.garland.tied_already", "These two have a garland already");
+        add("message.rttc.garland.too_long", "Too far: a garland is %s blocks long");
+        add("message.rttc.garland.blocked", "Something is in the way of the garland");
+        add("message.rttc.garland.full", "No more garlands fit on this hook");
+        add("jei.rttc.string_lights", "Click one Garland Hook, then another one up to 24 blocks away. The hooks shine where lights hang. With a redstone signal at either end the lights run along the string. Craft them with a dye for a single colour.");
+        add("jei.rttc.bunting", "Click one Garland Hook, then another one up to 24 blocks away. Craft it with a dye for a single colour.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

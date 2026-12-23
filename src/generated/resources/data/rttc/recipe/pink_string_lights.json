@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_string_lights",
+  "ingredients": [
+    {
+      "item": "rttc:string_lights"
+    },
+    {
+      "tag": "c:dyes/pink"
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:base_color": "pink"
+    },
+    "count": 1,
+    "id": "rttc:string_lights"
+  }
+}

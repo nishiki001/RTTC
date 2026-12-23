@@ -10,6 +10,7 @@ import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -218,6 +219,13 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        withExistingParent("garland_hook", modLoc("block/garland_hook"));
+        for (String garland : List.of("string_lights", "bunting")) {
+            ItemModelBuilder model = withExistingParent(garland, mcLoc("item/generated")).texture("layer0", modLoc("item/" + garland));
+            for (int i = 1; i <= 4; i++) {
+                model.texture("layer" + i, modLoc("item/" + garland + "_" + i));
+            }
+        }
         ModItems.RECORDS.forEach(record -> basicItem(record.get()));
         basicItem(ModItems.POWER_LINE.get());
         simpleBlockItem(ModBlocks.POWER_POLE.get());

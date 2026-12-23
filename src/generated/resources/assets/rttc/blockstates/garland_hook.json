@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "rttc:block/garland_hook",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "rttc:block/garland_hook",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/garland_hook"
+    },
+    "facing=south": {
+      "model": "rttc:block/garland_hook",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "rttc:block/garland_hook",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "rttc:block/garland_hook",
+      "y": 270
+    }
+  }
+}

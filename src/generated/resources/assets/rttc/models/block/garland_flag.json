@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        -2,
+        8
+      ],
+      "to": [
+        13,
+        8,
+        8
+      ]
+    }
+  ],
+  "textures": {
+    "flag": "rttc:block/garland_flag",
+    "particle": "#flag"
+  }
+}

@@ -2,13 +2,15 @@ package io.github.nishiki001.rttc.rope;
 
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -17,9 +19,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Something that ropes are tied to. Knows the others that they lead to; each of them knows this one, too. */
 public abstract class RopeEnd extends BlockEntity {
+    /** Where the other end is from here, so that a structure can be moved, and one of the item that the rope is made of. */
+    public record Rope(BlockPos way, ItemStack item) {}
+
     private final int most, longest;
-    /** Where the others are from here, so that a structure can be moved. */
-    private final List<BlockPos> ropes = new ArrayList<>();
+    private final List<Rope> ropes = new ArrayList<>();
 
     /** How many ropes it holds, and how long they can be, in blocks. */
     protected RopeEnd(BlockEntityType<?> type, BlockPos pos, BlockState state, int most, int longest) {
@@ -28,8 +32,13 @@ public abstract class RopeEnd extends BlockEntity {
         this.longest = longest;
     }
 
-    /** What falls down when a rope does. */
-    protected abstract Item rope();
+    /** Whether this can be tied to it. */
+    protected abstract boolean takes(ItemStack rope);
+
+    /** The same curve for whoever draws the rope and whoever slides down on it. */
+    public RopeLine line(BlockPos other) {
+        return RopeLine.between(this.worldPosition, other);
+    }
 
     /** Called for both ends, on the server. */
     protected void ropesChanged() {}
@@ -40,20 +49,25 @@ public abstract class RopeEnd extends BlockEntity {
 
     /** The posts at the other ends. */
     public List<BlockPos> others() {
-        return this.ropes.stream().map(this.worldPosition::offset).toList();
+        return this.ropes.stream().map(rope -> this.worldPosition.offset(rope.way)).toList();
+    }
+
+    public List<Rope> ropes() {
+        return Collections.unmodifiableList(this.ropes);
     }
 
     public boolean leadsTo(BlockPos other) {
-        return this.ropes.contains(other.subtract(this.worldPosition));
+        BlockPos way = other.subtract(this.worldPosition);
+        return this.ropes.stream().anyMatch(rope -> rope.way.equals(way));
     }
 
     boolean isFull() {
         return this.ropes.size() >= this.most;
     }
 
-    public void tie(RopeEnd other) {
-        this.ropes.add(other.worldPosition.subtract(this.worldPosition));
-        other.ropes.add(this.worldPosition.subtract(other.worldPosition));
+    public void tie(RopeEnd other, ItemStack item) {
+        this.ropes.add(new Rope(other.worldPosition.subtract(this.worldPosition), item.copyWithCount(1)));
+        other.ropes.add(new Rope(this.worldPosition.subtract(other.worldPosition), item.copyWithCount(1)));
         changed();
         other.changed();
     }
@@ -64,11 +78,12 @@ public abstract class RopeEnd extends BlockEntity {
      */
     public void untieAll(ServerLevel level) {
         check(level);
-        for (BlockPos pos : others()) {
+        for (Rope rope : this.ropes) {
+            BlockPos pos = this.worldPosition.offset(rope.way);
             if (BlockNetworks.loadedChunk(level, pos) != null && level.getBlockEntity(pos) instanceof RopeEnd other) {
-                other.ropes.remove(this.worldPosition.subtract(pos));
+                other.ropes.removeIf(back -> back.way.equals(this.worldPosition.subtract(pos)));
                 other.changed();
-                drop(level, 1);
+                Block.popResource(level, this.worldPosition, rope.item.copy());
             }
         }
         this.ropes.clear();
@@ -76,17 +91,13 @@ public abstract class RopeEnd extends BlockEntity {
 
     /** Drops ropes whose other post has gone while this one wasn't loaded. */
     public void check(ServerLevel level) {
-        int before = this.ropes.size();
-        this.ropes.removeIf(way -> BlockNetworks.loadedChunk(level, this.worldPosition.offset(way)) != null
-                && !(level.getBlockEntity(this.worldPosition.offset(way)) instanceof RopeEnd other && other.leadsTo(this.worldPosition)));
-        if (this.ropes.size() < before) {
-            drop(level, before - this.ropes.size());
+        List<Rope> loose = this.ropes.stream().filter(rope -> BlockNetworks.loadedChunk(level, this.worldPosition.offset(rope.way)) != null
+                && !(level.getBlockEntity(this.worldPosition.offset(rope.way)) instanceof RopeEnd other && other.leadsTo(this.worldPosition))).toList();
+        if (!loose.isEmpty()) {
+            this.ropes.removeAll(loose);
+            loose.forEach(rope -> Block.popResource(level, this.worldPosition, rope.item.copy()));
             changed();
         }
-    }
-
-    private void drop(ServerLevel level, int ropes) {
-        Block.popResource(level, this.worldPosition, new ItemStack(rope(), ropes));
     }
 
     private void changed() {
@@ -100,15 +111,23 @@ public abstract class RopeEnd extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putLongArray("ropes", this.ropes.stream().mapToLong(BlockPos::asLong).toArray());
+        ListTag list = new ListTag();
+        for (Rope rope : this.ropes) {
+            CompoundTag one = new CompoundTag();
+            one.putLong("way", rope.way.asLong());
+            one.put("item", rope.item.save(registries));
+            list.add(one);
+        }
+        tag.put("ropes", list);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.ropes.clear();
-        for (long way : tag.getLongArray("ropes")) {
-            this.ropes.add(BlockPos.of(way));
+        for (Tag rope : tag.getList("ropes", Tag.TAG_COMPOUND)) {
+            CompoundTag one = (CompoundTag) rope;
+            this.ropes.add(new Rope(BlockPos.of(one.getLong("way")), ItemStack.parseOptional(registries, one.getCompound("item"))));
         }
     }
 

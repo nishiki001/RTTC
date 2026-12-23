@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_bunting",
+  "ingredients": [
+    {
+      "item": "rttc:bunting"
+    },
+    {
+      "tag": "c:dyes/yellow"
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:base_color": "yellow"
+    },
+    "count": 1,
+    "id": "rttc:bunting"
+  }
+}

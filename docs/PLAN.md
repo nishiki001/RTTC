@@ -301,6 +301,15 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R9c, fusion reactor**: the absolute last thing in the mod. Needs Mars: titanium shell, niobium-tin coils, nitrogen cooling, a jolt from a lightning tower or battery bank to start.
 - [x] **Niobium cell** for the battery bank, the third after sodium and lithium: titanium and niobium (real batteries use the two together). Big enough to hold what fusion makes. Mars is enough for it, so that a bank of them can start the reactor.
 
+**R11, for the fun of it** (Anton, 2026-12-24: like old Tekkit worlds, long play with friends, not a race to fusion; free choice of extras):
+- [x] A. **String lights** and **bunting** between two hooks, in all colours.
+- [ ] B. **Laser projector** and **confetti cannon** for the disco.
+- [ ] C. **Arcade machine**: little games of our own on a screen in the game, with a list of the best scores that everybody on the server sees.
+- [ ] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
+- [ ] E. **Walnut and maple** (see the farm): wood, nuts, syrup and pancakes.
+- [ ] F. **Trampoline** and other small things for a base.
+- [ ] G. Quality of life: a sleeping bag, a grave that keeps your things, and what else turns up.
+
 **R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)
 - [ ] Schedules like in Create: a list of named stations with a condition for leaving each (time, loaded, empty, redstone), given to a locomotive, which then finds its own way over switches. Own design, no code or textures of Create.
 - [ ] Trains go through portals to other dimensions, whole, with their couplings and cargo.

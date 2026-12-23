@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#white",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#white",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        6,
+        3,
+        6
+      ],
+      "to": [
+        10,
+        7,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        }
+      },
+      "from": [
+        7,
+        7,
+        7
+      ],
+      "to": [
+        9,
+        8.5,
+        9
+      ]
+    }
+  ],
+  "textures": {
+    "cap": "minecraft:block/coal_block",
+    "particle": "#white",
+    "white": "minecraft:block/white_concrete"
+  }
+}

@@ -131,6 +131,38 @@ The game's own discs fit, and there are four of **our own records**, which also 
 
 Light in a colour, for signs and ceilings. They need no electricity. **Right-click** one with an empty hand to turn it. A redstone signal puts it out, so a [logic plate](Logic.md) with a clock makes it blink. Eight tubes around another dye change their colour.
 
+## String Lights and Bunting
+
+![String lights and bunting between hooks](images/garlands.png)
+
+**8 Garland Hooks**
+
+| | |
+|---|---|
+| Iron Ingot | Iron Ingot |
+| Iron Ingot | |
+
+**4 String Lights**
+
+| | | |
+|---|---|---|
+| String | String | String |
+| Glowstone Dust | Redstone Dust | Glowstone Dust |
+
+**4 Bunting**
+
+| | | |
+|---|---|---|
+| String | String | String |
+| White Wool | White Wool | White Wool |
+
+Put hooks on walls, floors or ceilings. Click one with the lights or the flags in your hand, then another one, **up to 24 blocks** away with nothing in between. A hook holds six of them.
+
+- Any wool will do. They come in **many colours**. Craft one with a **dye** and it has only that colour.
+- Hooks with lights on them light up the place around them.
+- With a **redstone signal** at either end the lights run along the string.
+- Break a hook to get everything back that hangs on it.
+
 ## Neon Sign
 
 | | | |

@@ -147,6 +147,7 @@
     "rttc:battery_bank",
     "rttc:bank_terminal",
     "rttc:power_pole",
+    "rttc:garland_hook",
     "rttc:zip_post",
     "rttc:display_board",
     "rttc:station_clock",

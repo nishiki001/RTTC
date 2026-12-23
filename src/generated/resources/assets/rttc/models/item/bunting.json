@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/bunting",
+    "layer1": "rttc:item/bunting_1",
+    "layer2": "rttc:item/bunting_2",
+    "layer3": "rttc:item/bunting_3",
+    "layer4": "rttc:item/bunting_4"
+  }
+}

@@ -8,15 +8,14 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
-/** The rope between two posts: the same curve for whoever draws it and whoever slides down on it. */
-public record RopeLine(Vec3 from, Vec3 to) {
+/** The rope between two posts. sag is how far it hangs down in the middle, for each block of its length. */
+public record RopeLine(Vec3 from, Vec3 to, double sag) {
     /** Where the rope is tied, above the bottom of a post. */
     private static final double KNOT = 0.9;
-    /** How far it hangs down in the middle, for each block of its length. */
     private static final double SAG = 0.03;
 
     public static RopeLine between(BlockPos from, BlockPos to) {
-        return new RopeLine(Vec3.atBottomCenterOf(from).add(0, KNOT, 0), Vec3.atBottomCenterOf(to).add(0, KNOT, 0));
+        return new RopeLine(Vec3.atBottomCenterOf(from).add(0, KNOT, 0), Vec3.atBottomCenterOf(to).add(0, KNOT, 0), SAG);
     }
 
     public double length() {
@@ -25,7 +24,7 @@ public record RopeLine(Vec3 from, Vec3 to) {
 
     /** part goes from 0 to 1. */
     public Vec3 at(double part) {
-        return this.from.lerp(this.to, part).subtract(0, 4 * part * (1 - part) * SAG * length(), 0);
+        return this.from.lerp(this.to, part).subtract(0, 4 * part * (1 - part) * this.sag * length(), 0);
     }
 
     /** Whether no block is in the way of the rope. The posts themselves don't count. */

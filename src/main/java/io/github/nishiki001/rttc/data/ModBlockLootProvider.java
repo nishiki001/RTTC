@@ -182,6 +182,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.STEEL_DOOR.get(), this::createDoorTable);
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
+        dropSelf(ModBlocks.GARLAND_HOOK.get());
         dropSelf(ModBlocks.ZIP_POST.get());
         dropSelf(ModBlocks.POWER_POLE.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> dropSelf(tube.get()));

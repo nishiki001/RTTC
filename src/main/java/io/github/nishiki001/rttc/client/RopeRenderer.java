@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 /** The ropes of a post. Each is drawn by only one of its two posts. */
-final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
+class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     /** Of a piece of rope, in blocks. */
     static final int PIECE = 2;
     /** In blocks. */
@@ -25,27 +25,38 @@ final class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     static final ModelResourceLocation WIRE = ModelResourceLocation.standalone(RTTC.id("block/power_wire"));
 
     private final ModelResourceLocation model;
+    private final double piece;
 
-    /** model is a piece of rope, one block long and upright. */
     RopeRenderer(ModelResourceLocation model) {
+        this(model, PIECE);
+    }
+
+    /** model is a piece of rope, one block long and upright. piece is how long the straight pieces are, in blocks. */
+    RopeRenderer(ModelResourceLocation model, double piece) {
         this.model = model;
+        this.piece = piece;
     }
 
     @Override
     public void render(T post, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockPos here = post.getBlockPos();
-        for (BlockPos other : post.others()) {
+        for (RopeEnd.Rope rope : post.ropes()) {
+            BlockPos other = here.offset(rope.way());
             if (post.getLevel().isLoaded(other) && (!(post.getLevel().getBlockEntity(other) instanceof RopeEnd end) || !end.leadsTo(here) || here.compareTo(other) > 0)) {
                 continue; // it has gone, or draws the rope itself
             }
-            RopeLine line = RopeLine.between(here, other);
-            int pieces = Mth.ceil(line.length() / PIECE);
+            RopeLine line = post.line(other);
+            int pieces = Mth.ceil(line.length() / this.piece);
             for (int i = 0; i < pieces; i++) {
                 Vec3 from = line.at((double) i / pieces), start = Vec3.atLowerCornerOf(here);
                 piece(this.model, post.getLevel(), start, from.subtract(start), line.at((i + 1.0) / pieces).subtract(from), pose, buffers);
             }
+            decorate(post, rope, line, partialTick, pose, buffers);
         }
     }
+
+    /** What hangs on it. The origin of the pose is the corner of the post's block. */
+    protected void decorate(T post, RopeEnd.Rope rope, RopeLine line, float partialTick, PoseStack pose, MultiBufferSource buffers) {}
 
     /** A straight piece that begins at an offset from the origin, which is where the pose is. */
     static void piece(ModelResourceLocation model, Level level, Vec3 origin, Vec3 from, Vec3 way, PoseStack pose, MultiBufferSource buffers) {

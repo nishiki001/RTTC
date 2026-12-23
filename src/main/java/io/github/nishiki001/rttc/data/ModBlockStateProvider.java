@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -328,6 +329,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
         logicPlate();
         zipPost();
+        garlands();
         redstoneCables();
         neonTubes();
         simpleBlock(ModBlocks.BARBED_WIRE.get(), models().cross("barbed_wire", modLoc("block/barbed_wire")).renderType("cutout"));
@@ -1895,6 +1897,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
                 .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
+    }
+
+    /** The renderer hangs lights and flags on the strings, white until it colours them. */
+    private void garlands() {
+        BlockModelBuilder hook = models().withExistingParent("garland_hook", mcLoc("block/block")).texture("particle", "#iron").texture("iron", mcLoc("block/iron_block"));
+        box(hook, "#iron", 6, 6, 15, 10, 10, 16);
+        box(hook, "#iron", 7.5F, 7.5F, 8, 8.5F, 8.5F, 15);
+        box(hook, "#iron", 7.5F, 8.5F, 7.5F, 8.5F, 9.5F, 8.5F);
+        getVariantBuilder(ModBlocks.GARLAND_HOOK.get()).forAllStatesExcept(state -> {
+            Direction facing = state.getValue(GarlandHookBlock.FACING);
+            return ConfiguredModel.builder().modelFile(hook).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0).rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
+        }, GarlandHookBlock.LIT, GarlandHookBlock.POWERED);
+        box(models().withExistingParent("garland_string", mcLoc("block/block")).texture("particle", "#dark").texture("dark", mcLoc("block/black_wool")), "#dark", 7.6F, 0, 7.6F, 8.4F, 16, 8.4F);
+        BlockModelBuilder bulb = models().withExistingParent("garland_bulb", mcLoc("block/block")).texture("particle", "#white").texture("white", mcLoc("block/white_concrete"));
+        box(bulb, "#white", 6, 3, 6, 10, 7, 10);
+        tint(bulb);
+        bulb.texture("cap", mcLoc("block/coal_block"));
+        box(bulb, "#cap", 7, 7, 7, 9, 8.5F, 9);
+        BlockModelBuilder flag = models().withExistingParent("garland_flag", mcLoc("block/block")).texture("particle", "#flag").texture("flag", modLoc("block/garland_flag"));
+        flag.element().from(3, -2, 8).to(13, 8, 8).face(Direction.NORTH).uvs(3, 0, 13, 10).texture("#flag").end().face(Direction.SOUTH).uvs(3, 0, 13, 10).texture("#flag").end().end();
+        tint(flag);
     }
 
     private void zipPost() {
