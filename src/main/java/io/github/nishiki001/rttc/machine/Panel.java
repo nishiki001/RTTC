@@ -64,7 +64,7 @@ public final class Panel {
     }
 
     public Panel tank(FluidTank tank) {
-        return fluid(() -> tank.getFluid().getFluid(), () -> tank.getFluidAmount() / (double) tank.getCapacity(),
+        return fluid(() -> tank.getFluid().getFluid(), () -> tank.getCapacity() == 0 ? 0 : tank.getFluidAmount() / (double) tank.getCapacity(),
                 () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
                         String.format(Locale.ROOT, "%.1f", tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), tank.getCapacity() / FluidType.BUCKET_VOLUME));
     }

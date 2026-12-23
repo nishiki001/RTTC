@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.GameType;
@@ -39,13 +41,64 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class MoonTests {
-    private static final BlockPos AT = new BlockPos(3, 1, 2);
+    private static final BlockPos AT = new BlockPos(3, 1, 2), LARGE_AT = new BlockPos(3, 1, 1);
 
     private MoonTests() {}
 
     private static MissionControlBlockEntity pad(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.MISSION_CONTROL.get());
         return h.getBlockEntity(AT);
+    }
+
+    private static MissionControlBlockEntity buildPad(GameTestHelper h, BlockPos at, Rocket size) {
+        MissionControlBlock.SIZES.get(size.ordinal()).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(at, ModBlocks.MISSION_CONTROL.get());
+        MissionControlBlockEntity control = h.getBlockEntity(at);
+        control.look();
+        return control;
+    }
+
+    private static void rebuildPad(GameTestHelper h, BlockPos at, Rocket size) {
+        clearPadExcept(h, at);
+        MissionControlBlock.SIZES.get(size.ordinal()).forEach(at, Direction.NORTH, (pos, part) -> {
+            if (!pos.equals(at)) {
+                h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get());
+            }
+        });
+    }
+
+    private static void clearPad(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 6, 10, 7).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+    }
+
+    private static void clearPadExcept(GameTestHelper h, BlockPos keep) {
+        BlockPos.betweenClosed(0, 1, 0, 6, 10, 7).forEach(pos -> {
+            if (!pos.equals(keep)) {
+                h.setBlock(pos, Blocks.AIR);
+            }
+        });
+    }
+
+    private static void fillRocket(GameTestHelper h, MissionControlBlockEntity control, Rocket size) {
+        for (Rocket.Need need : size.needs) {
+            int max = need.item().get().getDefaultMaxStackSize();
+            for (int remaining = need.count(); remaining > 0; remaining -= max) {
+                h.assertTrue(left(control, new ItemStack(need.item().get(), Math.min(remaining, max))) == 0, "should take " + need.item().get());
+            }
+        }
+        control.tank.setFluid(new FluidStack(ModFluids.ROCKET_FUEL.source, size.fuel));
+        if (size.oxygen > 0) {
+            control.oxygen.setFluid(new FluidStack(ModFluids.OXYGEN, size.oxygen));
+        }
+        control.energy.set(size.energy);
+    }
+
+    private static MissionControlBlockEntity roundTrip(GameTestHelper h, MissionControlBlockEntity control) {
+        CompoundTag saved = control.saveWithoutMetadata(h.getLevel().registryAccess());
+        MissionControlBlockEntity loaded = new MissionControlBlockEntity(control.getBlockPos(), control.getBlockState());
+        loaded.setLevel(h.getLevel());
+        loaded.loadWithComponents(saved, h.getLevel().registryAccess());
+        return loaded;
     }
 
     private static int left(MissionControlBlockEntity control, ItemStack stack) {
@@ -469,5 +522,270 @@ public final class MoonTests {
                 "should refill 20 mB from the vent, chest has " + PoweredSuit.oxygen(chest) + ", vent has " + vent.tank.getFluidAmount());
         AirSupplies.of(h.getLevel()).remove(h.absolutePos(ventPos));
         h.succeed();
+    }
+
+    /** Large pad: needs, 50 kW charge rate, both fluid hatches, oxygen in describe/Reading, and doubled cargo plus crystals. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void largeRocketNeedsAndCargo(GameTestHelper h) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
+        h.assertTrue(control.rocket() == Rocket.LARGE, "large pad should form as LARGE");
+        h.assertTrue(Math.abs(control.port.wanted() - Rocket.LARGE.watts / 20.0) < 1e-6, "50 kW charge rate, got " + control.port.wanted());
+
+        // Parts: 32 titanium, 32 steel, 16 circuits, 8 batteries, 4 uranium
+        h.assertTrue(left(control, new ItemStack(ModItems.TITANIUM_PLATE.get(), 40)) == 8
+                && left(control, new ItemStack(ModItems.STEEL_PLATE.get(), 40)) == 8
+                && left(control, new ItemStack(ModItems.CIRCUIT.get(), 20)) == 4
+                && left(control, new ItemStack(Items.DIRT)) == 1, "takes exact large parts and rejects junk");
+        for (int i = 0; i < 8; i++) {
+            h.assertTrue(left(control, new ItemStack(ModItems.BATTERY.get())) == 0, "battery " + i);
+        }
+        h.assertTrue(left(control, new ItemStack(ModItems.BATTERY.get())) == 1, "no 9th battery");
+        h.assertTrue(left(control, new ItemStack(ModItems.URANIUM_INGOT.get(), 4)) == 0, "4 uranium");
+        h.assertTrue(control.built() == 1, "large rocket should be whole, is " + control.built());
+        h.assertTrue(control.describe().getString().contains("oxygen"), "describe should name missing oxygen: " + control.describe().getString());
+
+        // Both back hatches take rocket fuel and oxygen, refuse other fluids, and never drain
+        IFluidHandler leftHatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(LARGE_AT.south(6).east()), null);
+        IFluidHandler rightHatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(LARGE_AT.south(6).west()), null);
+        h.assertTrue(leftHatch != null && rightHatch != null, "both back hatches should connect");
+        h.assertTrue(leftHatch.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "refuses water");
+        h.assertTrue(rightHatch.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "refuses diesel");
+        h.assertTrue(leftHatch.fill(new FluidStack(ModFluids.ROCKET_FUEL.source, 16_000), IFluidHandler.FluidAction.EXECUTE) == 16_000, "fuel in left hatch");
+        h.assertTrue(rightHatch.fill(new FluidStack(ModFluids.ROCKET_FUEL.source, 20_000), IFluidHandler.FluidAction.EXECUTE) == 16_000, "rest of 32 buckets in right hatch");
+        double readingBeforeOxygen = control.reading().part();
+        h.assertTrue(rightHatch.fill(new FluidStack(ModFluids.OXYGEN, 16_000), IFluidHandler.FluidAction.EXECUTE) == 16_000, "oxygen in right hatch");
+        h.assertTrue(leftHatch.fill(new FluidStack(ModFluids.OXYGEN, 20_000), IFluidHandler.FluidAction.EXECUTE) == 16_000, "rest of 32 buckets in left hatch");
+        h.assertTrue(control.reading().part() > readingBeforeOxygen, "Reading should count oxygen");
+        h.assertTrue(leftHatch.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty() && rightHatch.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "fill-only hatches");
+        h.assertFalse(control.describe().getString().contains("oxygen"), "oxygen filled: " + control.describe().getString());
+
+        h.assertTrue(left(control, new ItemStack(ModItems.CANNED_FOOD.get(), 16)) == 0 && left(control, new ItemStack(ModItems.COFFEE.get(), 8)) == 0, "supplies");
+        control.launch(h.getLevel());
+        h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD, "not without 4 MJ");
+        control.energy.set(Rocket.LARGE.energy);
+        h.assertTrue(Math.abs(control.reading().part() - 1.0) < 1e-6, "full reading should be 1, got " + control.reading().part());
+
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.COUNTDOWN, "should count, but " + control.describe().getString());
+            h.assertTrue(control.describe().getString().contains("2"), "countdown should mention 2 seats: " + control.describe().getString());
+            control.skip(200);
+        });
+        h.runAfterDelay(22, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.RISING && control.tank.isEmpty() && control.oxygen.isEmpty() && control.energy.energy() == 0, "lift-off uses fuel, oxygen, energy");
+            control.skip(200);
+        });
+        h.runAfterDelay(24, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.AWAY && control.height(0) < 0, "gone");
+            control.skip(6000);
+        });
+        h.runAfterDelay(26, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.LANDING && control.height(0) > 100, "landing");
+            control.skip(200);
+        });
+        h.runAfterDelay(28, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && control.built() == 1 && control.rocket() == Rocket.LARGE, "home intact");
+            int rocks = 0, cheese = 0, crystals = 0, records = 0;
+            for (int slot = 0; slot < control.items.getSlots(); slot++) {
+                ItemStack stack = control.items.extractItem(slot, 64, false);
+                rocks += stack.is(ModItems.MOON_ROCK) ? stack.getCount() : 0;
+                cheese += stack.is(ModItems.MOON_CHEESE) ? stack.getCount() : 0;
+                crystals += stack.is(ModItems.MOON_CRYSTAL) ? stack.getCount() : 0;
+                records += stack.is(ModItems.RECORDS.getLast()) ? 1 : 0;
+            }
+            h.assertTrue(rocks >= 48 && rocks <= 80 && cheese >= 8 && cheese <= 16 && crystals >= 2 && crystals <= 4 && records == 1,
+                    rocks + " rocks, " + cheese + " cheese, " + crystals + " crystals, " + records + " records");
+            h.assertTrue(left(control, new ItemStack(ModItems.COFFEE.get(), 8)) == 0, "large supplies were used up");
+            clearPad(h);
+            h.succeed();
+        });
+    }
+
+    /** Switching pads keeps overlapping parts up to the new limit, drops the rest in front, trims fluids/energy, and breaking drops all parts. */
+    @GameTest(template = "empty")
+    public static void padSwitchKeepsAndDropsParts(GameTestHelper h) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.SMALL);
+        fillRocket(h, control, Rocket.SMALL);
+        h.assertTrue(control.rocket() == Rocket.SMALL && control.built() == 1, "starts small");
+
+        // SMALL -> LARGE: keeps 32 steel, drops 32 steel; keeps all circuits, batteries, uranium, food, coffee, fuel, energy
+        rebuildPad(h, LARGE_AT, Rocket.LARGE);
+        control.look();
+        h.assertTrue(control.rocket() == Rocket.LARGE, "switched to large");
+        h.assertItemEntityCountIs(ModItems.STEEL_PLATE.get(), LARGE_AT.north(), 3, 32);
+        h.assertItemEntityCountIs(ModItems.CIRCUIT.get(), LARGE_AT.north(), 3, 0);
+        h.assertTrue(control.items.getStackInSlot(0).isEmpty() && control.items.getStackInSlot(1).getCount() == 32
+                && control.items.getStackInSlot(2).getCount() == 16 && control.items.getStackInSlot(3).getCount() == 4
+                && control.items.getStackInSlot(4).getCount() == 4 && control.items.getStackInSlot(5).getCount() == 8
+                && control.items.getStackInSlot(6).getCount() == 4, "overlapping items kept");
+        h.assertTrue(control.tank.getFluidAmount() == Rocket.SMALL.fuel && control.oxygen.isEmpty() && control.energy.energy() == Rocket.SMALL.energy, "fuel and energy kept");
+        h.killAllEntities();
+
+        // Top up to full LARGE, then switch LARGE -> SMALL
+        h.assertTrue(left(control, new ItemStack(ModItems.TITANIUM_PLATE.get(), 32)) == 0, "titanium");
+        for (int i = 0; i < 4; i++) {
+            h.assertTrue(left(control, new ItemStack(ModItems.BATTERY.get())) == 0, "more batteries");
+        }
+        h.assertTrue(left(control, new ItemStack(ModItems.CANNED_FOOD.get(), 8)) == 0 && left(control, new ItemStack(ModItems.COFFEE.get(), 4)) == 0, "more supplies");
+        control.tank.setFluid(new FluidStack(ModFluids.ROCKET_FUEL.source, Rocket.LARGE.fuel));
+        control.oxygen.setFluid(new FluidStack(ModFluids.OXYGEN, Rocket.LARGE.oxygen));
+        control.energy.set(Rocket.LARGE.energy);
+
+        rebuildPad(h, LARGE_AT, Rocket.SMALL);
+        control.look();
+        h.assertTrue(control.rocket() == Rocket.SMALL, "switched back to small");
+        h.assertItemEntityCountIs(ModItems.TITANIUM_PLATE.get(), LARGE_AT.north(), 3, 32);
+        h.assertItemEntityCountIs(ModItems.BATTERY.get(), LARGE_AT.north(), 3, 4);
+        h.assertItemEntityCountIs(ModItems.CANNED_FOOD.get(), LARGE_AT.north(), 3, 8);
+        h.assertItemEntityCountIs(ModItems.COFFEE.get(), LARGE_AT.north(), 3, 4);
+        h.assertItemEntityCountIs(ModItems.STEEL_PLATE.get(), LARGE_AT.north(), 3, 0);
+        h.assertTrue(control.items.getStackInSlot(0).getCount() == 32 && control.items.getStackInSlot(1).getCount() == 16
+                && control.items.getStackInSlot(2).getCount() == 4 && control.items.getStackInSlot(3).getCount() == 4
+                && control.items.getStackInSlot(4).getCount() == 8 && control.items.getStackInSlot(5).getCount() == 4, "small kept exact overlap");
+        h.assertTrue(control.tank.getFluidAmount() == Rocket.SMALL.fuel && control.oxygen.isEmpty() && control.energy.energy() == Rocket.SMALL.energy, "fluids and energy trimmed to small");
+        h.killAllEntities();
+
+        // Rebuild LARGE, finish it, and break Mission Control: all parts come back
+        rebuildPad(h, LARGE_AT, Rocket.LARGE);
+        control.look();
+        left(control, new ItemStack(ModItems.TITANIUM_PLATE.get(), 32));
+        for (int i = 0; i < 4; i++) {
+            left(control, new ItemStack(ModItems.BATTERY.get()));
+        }
+        h.assertTrue(control.built() == 1, "full large rocket");
+        h.setBlock(LARGE_AT, Blocks.AIR);
+        h.assertItemEntityCountIs(ModItems.TITANIUM_PLATE.get(), LARGE_AT, 3, 32);
+        h.assertItemEntityCountIs(ModItems.STEEL_PLATE.get(), LARGE_AT, 3, 32);
+        h.assertItemEntityCountIs(ModItems.CIRCUIT.get(), LARGE_AT, 3, 16);
+        h.assertItemEntityCountIs(ModItems.BATTERY.get(), LARGE_AT, 3, 8);
+        h.assertItemEntityCountIs(ModItems.URANIUM_INGOT.get(), LARGE_AT, 3, 4);
+        h.killAllEntities();
+        clearPad(h);
+        h.succeed();
+    }
+
+    /** Two players fly together, a third is refused, and one leaving on the way doesn't throw the other out. */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void twoPlayersFlyAndOneLeaves(GameTestHelper h) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
+        fillRocket(h, control, Rocket.LARGE);
+        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL);
+
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            h.assertTrue(control.board(h.getLevel(), first), "first boards");
+            h.assertTrue(control.board(h.getLevel(), second), "second boards");
+            h.assertFalse(control.board(h.getLevel(), third), "third refused");
+            h.assertTrue(first.getVehicle() instanceof RocketSeat && second.getVehicle() instanceof RocketSeat && first.getVehicle() != second.getVehicle(), "two separate seats");
+            control.skip(200);
+        });
+        h.runAfterDelay(22, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.RISING, "rising");
+            control.skip(100);
+        });
+        h.runAfterDelay(25, () -> {
+            int padY = h.absolutePos(LARGE_AT).getY();
+            h.assertTrue(first.getVehicle() != null && first.getVehicle().getY() > padY + 20 && !first.isOnFire(), "first rising safely");
+            h.assertTrue(second.getVehicle() != null && second.getVehicle().getY() > padY + 20 && !second.isOnFire(), "second rising safely");
+            first.stopRiding();
+        });
+        h.runAfterDelay(28, () -> {
+            int padY = h.absolutePos(LARGE_AT).getY();
+            h.assertTrue(!first.isPassenger() && first.position().distanceTo(Vec3.atCenterOf(h.absolutePos(LARGE_AT))) < 5, "first returned safely");
+            h.assertTrue(second.isPassenger() && second.getVehicle().getY() > padY + 20, "second stays in seat");
+            control.skip(200);
+        });
+        h.runAfterDelay(32, () -> {
+            h.assertTrue(!second.isPassenger() && second.position().distanceTo(Vec3.atCenterOf(h.absolutePos(LARGE_AT))) < 5, "second returned safely");
+            h.assertEntityNotPresent(ModEntities.ROCKET_SEAT.get());
+            clearPad(h);
+            h.succeed();
+        });
+    }
+
+    /** Breaking the pad after lift-off doesn't stop the flight or change the rocket's size. */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void flightGoesOnWhenPadIsBroken(GameTestHelper h) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
+        fillRocket(h, control, Rocket.LARGE);
+
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            control.skip(200);
+        });
+        h.runAfterDelay(22, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.RISING && control.rocket() == Rocket.LARGE, "rising");
+            clearPadExcept(h, LARGE_AT);
+            control.skip(200);
+        });
+        h.runAfterDelay(24, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.AWAY && control.rocket() == Rocket.LARGE, "away as LARGE");
+            control.skip(6000);
+        });
+        h.runAfterDelay(26, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.LANDING && control.rocket() == Rocket.LARGE, "landing as LARGE");
+            control.skip(200);
+        });
+        h.runAfterDelay(28, () -> {
+            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && control.rocket() == Rocket.LARGE, "landed as LARGE");
+            int rocks = 0, crystals = 0;
+            for (int slot = 0; slot < control.items.getSlots(); slot++) {
+                ItemStack stack = control.items.extractItem(slot, 64, false);
+                rocks += stack.is(ModItems.MOON_ROCK) ? stack.getCount() : 0;
+                crystals += stack.is(ModItems.MOON_CRYSTAL) ? stack.getCount() : 0;
+            }
+            h.assertTrue(rocks >= 48 && crystals >= 2, "brought large cargo: " + rocks + " rocks, " + crystals + " crystals");
+            clearPad(h);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void smallSavedInEveryPhase(GameTestHelper h) {
+        checkSaveLoadInEveryPhase(h, Rocket.SMALL);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void largeSavedInEveryPhase(GameTestHelper h) {
+        checkSaveLoadInEveryPhase(h, Rocket.LARGE);
+    }
+
+    private static void checkSaveLoadInEveryPhase(GameTestHelper h, Rocket size) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, size);
+        fillRocket(h, control, size);
+
+        MissionControlBlockEntity onPad = roundTrip(h, control);
+        h.assertTrue(onPad.rocket() == size && onPad.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && onPad.built() == 1
+                && onPad.tank.getFluidAmount() == size.fuel && onPad.oxygen.getFluidAmount() == size.oxygen && onPad.energy.energy() == size.energy,
+                size + " ON_THE_PAD save/load");
+
+        h.runAfterDelay(20, () -> {
+            control.launch(h.getLevel());
+            MissionControlBlockEntity countdown = roundTrip(h, control);
+            h.assertTrue(countdown.rocket() == size && countdown.phase() == MissionControlBlockEntity.Phase.COUNTDOWN && countdown.built() == 1
+                    && countdown.tank.getFluidAmount() == size.fuel && countdown.oxygen.getFluidAmount() == size.oxygen && countdown.energy.energy() == size.energy,
+                    size + " COUNTDOWN save/load");
+            control.skip(200);
+        });
+        h.runAfterDelay(22, () -> {
+            MissionControlBlockEntity rising = roundTrip(h, control);
+            h.assertTrue(rising.rocket() == size && rising.phase() == MissionControlBlockEntity.Phase.RISING && rising.built() == 1
+                    && Math.abs(rising.height(0) - control.height(0)) < 1e-6 && rising.tank.isEmpty() && rising.oxygen.isEmpty() && rising.energy.energy() == 0,
+                    size + " RISING save/load");
+            control.skip(200);
+        });
+        h.runAfterDelay(24, () -> {
+            MissionControlBlockEntity away = roundTrip(h, control);
+            h.assertTrue(away.rocket() == size && away.phase() == MissionControlBlockEntity.Phase.AWAY && away.height(0) < 0,
+                    size + " AWAY save/load");
+            control.skip(6000);
+        });
+        h.runAfterDelay(26, () -> {
+            MissionControlBlockEntity landing = roundTrip(h, control);
+            h.assertTrue(landing.rocket() == size && landing.phase() == MissionControlBlockEntity.Phase.LANDING && Math.abs(landing.height(0) - control.height(0)) < 1e-6,
+                    size + " LANDING save/load");
+            clearPad(h);
+            h.succeed();
+        });
     }
 }

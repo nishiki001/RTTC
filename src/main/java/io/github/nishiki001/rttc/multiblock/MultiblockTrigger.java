@@ -20,16 +20,25 @@ public final class MultiblockTrigger extends SimpleCriterionTrigger<MultiblockTr
     }
 
     public void trigger(ServerPlayer player, Block controller) {
-        trigger(player, instance -> instance.controller == controller);
+        trigger(player, controller, 0);
+    }
+
+    public void trigger(ServerPlayer player, Block controller, int size) {
+        trigger(player, instance -> instance.controller == controller && instance.size == size);
     }
 
     public static Criterion<Instance> finished(Block controller) {
-        return ModTriggers.MULTIBLOCK.get().createCriterion(new Instance(Optional.empty(), controller));
+        return finished(controller, 0);
     }
 
-    public record Instance(Optional<ContextAwarePredicate> player, Block controller) implements SimpleInstance {
+    public static Criterion<Instance> finished(Block controller, int size) {
+        return ModTriggers.MULTIBLOCK.get().createCriterion(new Instance(Optional.empty(), controller, size));
+    }
+
+    public record Instance(Optional<ContextAwarePredicate> player, Block controller, int size) implements SimpleInstance {
         static final Codec<Instance> CODEC = RecordCodecBuilder.create(i -> i.group(
                 EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Instance::player),
-                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("controller").forGetter(Instance::controller)).apply(i, Instance::new));
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("controller").forGetter(Instance::controller),
+                Codec.INT.optionalFieldOf("size", 0).forGetter(Instance::size)).apply(i, Instance::new));
     }
 }

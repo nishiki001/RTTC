@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lower",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -3,
+        0,
+        -3
+      ],
+      "to": [
+        19,
+        16,
+        19
+      ]
+    }
+  ],
+  "textures": {
+    "dark": "rttc:block/machine_casing",
+    "glass": "minecraft:block/light_blue_concrete",
+    "hull": "rttc:block/rocket_hull",
+    "lower": "rttc:block/rocket_titanium",
+    "metal": "rttc:block/rocket_hull",
+    "particle": "#metal",
+    "trim": "rttc:block/rocket_orange"
+  }
+}

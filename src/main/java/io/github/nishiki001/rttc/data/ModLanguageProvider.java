@@ -611,11 +611,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.parts", "The rocket still needs %s");
         add("message.rttc.moon.supplies", "For the flight it still needs %s");
         add("message.rttc.moon.fuel", "%s buckets of rocket fuel");
+        add("message.rttc.moon.oxygen", "%s buckets of oxygen");
         add("message.rttc.moon.power", "power at 1000 V (%s %% charged)");
         add("message.rttc.moon.cargo", "Unload the rocket first");
         add("message.rttc.moon.ready", "All systems go");
         add("message.rttc.moon.no_sky", "Something is above the pad");
         add("message.rttc.moon.countdown", "Launch in %s. There is a seat for one");
+        add("message.rttc.moon.countdown.seats", "Launch in %s. There are seats for %s");
+        add("message.rttc.moon.full", "All seats are taken");
         add("message.rttc.moon.aborted", "Launch aborted: the pad is damaged");
         add("message.rttc.moon.rising", "Lift-off!");
         add("message.rttc.moon.away", "On its way to the moon and back. Lands in %s:%s");

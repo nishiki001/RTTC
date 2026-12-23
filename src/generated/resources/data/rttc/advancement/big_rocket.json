@@ -1,0 +1,31 @@
+{
+  "parent": "rttc:titanium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:mission_control",
+        "size": 1
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.big_rocket.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:titanium_plate"
+    },
+    "title": {
+      "translate": "advancements.rttc.big_rocket.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

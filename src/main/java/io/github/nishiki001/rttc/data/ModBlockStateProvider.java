@@ -1146,33 +1146,40 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** Each part is a block high; the renderer puts them on top of each other. */
     private void moonRocket() {
-        BlockModelBuilder engine = rocketPart("engine");
+        rocket("moon_rocket_", "rocket_hull", "rocket_hull", "rocket_red");
+        rocket("large_rocket_", "rocket_hull", "rocket_titanium", "rocket_orange");
+    }
+
+    private void rocket(String prefix, String hull, String lower, String trim) {
+        BlockModelBuilder engine = rocketPart(prefix, "engine", hull, lower, trim);
         largeBox(engine, "#dark", 1, 0, 1, 15, 5, 15);
         largeBox(engine, "#dark", 3, 5, 3, 13, 8, 13);
-        largeBox(engine, "#hull", -3, 8, -3, 19, 16, 19);
+        largeBox(engine, "#lower", -3, 8, -3, 19, 16, 19);
         for (int side = -1; side <= 1; side += 2) { // four fins that it stands on
             for (int step = 0; step < 3; step++) {
                 float near = 11 + 3 * step, from = 8 + side * near, to = from + side * 3, low = Math.min(from, to), high = Math.max(from, to), top = 16 - 4 * step;
-                largeBox(engine, "#red", low, 0, 7, high, top, 9);
-                largeBox(engine, "#red", 7, 0, low, 9, top, high);
+                largeBox(engine, "#trim", low, 0, 7, high, top, 9);
+                largeBox(engine, "#trim", 7, 0, low, 9, top, high);
             }
         }
-        largeBox(rocketPart("hull"), "#hull", -3, 0, -3, 19, 16, 19);
-        BlockModelBuilder window = rocketPart("window");
-        largeBox(window, "#red", -3, 0, -3, 19, 2, 19);
+        largeBox(rocketPart(prefix, "lower", hull, lower, trim), "#lower", -3, 0, -3, 19, 16, 19);
+        largeBox(rocketPart(prefix, "hull", hull, lower, trim), "#hull", -3, 0, -3, 19, 16, 19);
+        BlockModelBuilder window = rocketPart(prefix, "window", hull, lower, trim);
+        largeBox(window, "#trim", -3, 0, -3, 19, 2, 19);
         largeBox(window, "#hull", -3, 2, -3, 19, 16, 19);
         largeBox(window, "#dark", 3, 4, -3.5F, 13, 14, -3);
         largeBox(window, "#glass", 4, 5, -3.75F, 12, 13, -3.5F);
-        BlockModelBuilder nose = rocketPart("nose");
-        largeBox(nose, "#red", -2, 0, -2, 18, 4, 18);
-        largeBox(nose, "#red", 0, 4, 0, 16, 8, 16);
-        largeBox(nose, "#red", 3, 8, 3, 13, 12, 13);
-        largeBox(nose, "#red", 6, 12, 6, 10, 16, 10);
+        BlockModelBuilder nose = rocketPart(prefix, "nose", hull, lower, trim);
+        largeBox(nose, "#trim", -2, 0, -2, 18, 4, 18);
+        largeBox(nose, "#trim", 0, 4, 0, 16, 8, 16);
+        largeBox(nose, "#trim", 3, 8, 3, 13, 12, 13);
+        largeBox(nose, "#trim", 6, 12, 6, 10, 16, 10);
         largeBox(nose, "#dark", 7.5F, 16, 7.5F, 8.5F, 24, 8.5F);
     }
 
-    private BlockModelBuilder rocketPart(String name) {
-        return part("moon_rocket_" + name, "rocket_hull").texture("hull", modLoc("block/rocket_hull")).texture("red", modLoc("block/rocket_red")).texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
+    private BlockModelBuilder rocketPart(String prefix, String name, String hull, String lower, String trim) {
+        return part(prefix + name, hull).texture("hull", modLoc("block/" + hull)).texture("lower", modLoc("block/" + lower)).texture("trim", modLoc("block/" + trim))
+                .texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
     }
 
     private void showcase() {

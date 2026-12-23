@@ -74,8 +74,9 @@
     "dark": "rttc:block/machine_casing",
     "glass": "minecraft:block/light_blue_concrete",
     "hull": "rttc:block/rocket_hull",
+    "lower": "rttc:block/rocket_hull",
     "metal": "rttc:block/rocket_hull",
     "particle": "#metal",
-    "red": "rttc:block/rocket_red"
+    "trim": "rttc:block/rocket_red"
   }
 }

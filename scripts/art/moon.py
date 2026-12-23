@@ -5,10 +5,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import STEEL, shade
+from ramps import STEEL, TITANIUM, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 MOON, WHITE, RED = [(88, 86, 80), (136, 132, 122), (184, 180, 166), (222, 218, 202)], [(150, 152, 158), (196, 198, 204), (232, 233, 237), (252, 252, 252)], [(96, 16, 12), (150, 28, 22), (190, 44, 34), (222, 84, 66)]
+ORANGE = [(126, 48, 12), (186, 82, 20), (228, 122, 34), (252, 168, 76)]
 CHEESE = [(150, 96, 16), (206, 148, 30), (240, 196, 60), (255, 230, 128)]
 noise = random.Random(7)
 
@@ -259,3 +260,5 @@ for x in range(18):
             effect.putpixel((x, y), (*shade(MOON, 0.95 if x < 5 else 0.65), 255))
 (OUT / "mob_effect").mkdir(exist_ok=True)
 effect.save(OUT / "mob_effect/moon_gravity.png", optimize=True)
+save("block/rocket_titanium", panel(TITANIUM))
+save("block/rocket_orange", panel(ORANGE))

@@ -60,16 +60,21 @@ public class StorePort implements ElectricPort {
         return 1;
     }
 
+    /** In J a tick. */
+    protected double rate() {
+        return this.rate;
+    }
+
     @Override
     public double available() {
         EnergyStore store = this.role == Role.MACHINE ? null : store();
-        return store == null ? 0 : Math.min(store.energy() / shares(), this.rate - (now() == this.sentAt ? this.sent : 0));
+        return store == null ? 0 : Math.min(store.energy() / shares(), rate() - (now() == this.sentAt ? this.sent : 0));
     }
 
     @Override
     public double wanted() {
         EnergyStore store = this.role == Role.SOURCE ? null : store();
-        return store == null ? 0 : Math.min(store.room() / shares(), this.rate - (now() == this.receivedAt ? this.received : 0));
+        return store == null ? 0 : Math.min(store.room() / shares(), rate() - (now() == this.receivedAt ? this.received : 0));
     }
 
     @Override

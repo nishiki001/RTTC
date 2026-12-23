@@ -4,7 +4,7 @@
     {
       "faces": {
         "down": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -13,7 +13,7 @@
           ]
         },
         "east": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -22,7 +22,7 @@
           ]
         },
         "north": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -31,7 +31,7 @@
           ]
         },
         "south": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -40,7 +40,7 @@
           ]
         },
         "up": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -49,7 +49,7 @@
           ]
         },
         "west": {
-          "texture": "#red",
+          "texture": "#trim",
           "uv": [
             0.0,
             0.0,
@@ -278,8 +278,9 @@
     "dark": "rttc:block/machine_casing",
     "glass": "minecraft:block/light_blue_concrete",
     "hull": "rttc:block/rocket_hull",
+    "lower": "rttc:block/rocket_hull",
     "metal": "rttc:block/rocket_hull",
     "particle": "#metal",
-    "red": "rttc:block/rocket_red"
+    "trim": "rttc:block/rocket_red"
   }
 }

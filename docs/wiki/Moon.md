@@ -158,3 +158,36 @@ With these on you are only half as heavy: you jump about twice as high, fall slo
 ### Moon Stone
 
 4 Moon Rocks in a square make 4 Moon Stone, and 4 of that make 4 Moon Bricks.
+
+## The Large Rocket
+
+![The small and the large rocket on their launch pads](images/large_rocket.png)
+
+The same **Mission Control** block also builds a **7×7 launch pad** for a larger, two-seat titanium rocket:
+
+- 21 Asphalt around the edge and 24 Fire Bricks inside it
+- 1 Reactor Casing in the middle
+- 2 Fluid Hatches at the back (left and right of the middle; either hatch takes both rocket fuel and oxygen)
+- 14 Machine Casings and 2 Iron Bars for the two taller towers at the back (7 casings high plus bars)
+
+Both sizes are shown in JEI. If you rebuild the pad in the other size while the rocket is on it, parts that both rockets need stay up to the new limit and the rest drops in front of Mission Control; fuel and power stay up to the new limit. While a rocket is in flight, its size never changes even if the pad is taken apart.
+
+| Part (once) | Small | Large |
+|---|---|---|
+| [Titanium Plate](Titanium.md) | — | 32 |
+| Steel Plate | 64 | 32 |
+| Circuit | 16 | 16 |
+| Battery | 4 | 8 |
+| Uranium Ingot | 4 | 4 |
+
+| Each flight | Small | Large |
+|---|---|---|
+| Canned Food | 8 | 16 |
+| [Coffee](Farming.md#coffee) | 4 | 8 |
+| [Rocket fuel](Oil.md#refinery) | 16 buckets | 32 buckets |
+| [Oxygen](Electricity.md#machines) | — | 32 buckets |
+| Power (1000 V) | 1 MJ (up to 20 kW) | 4 MJ (up to 50 kW) |
+| Seats | 1 | 2 |
+| Cargo | 24–40 Moon Rocks, 4–8 Moon Cheese | 48–80 Moon Rocks, 8–16 Moon Cheese, 2–4 Moon Crystals |
+
+During the countdown, **two players** can press **Climb in**. Both see the climb and arrive beside the same Return Capsule, and each goes home on their own. One climbing out on the way doesn't throw the other out.

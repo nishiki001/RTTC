@@ -4,7 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlock;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
+import io.github.nishiki001.rttc.content.moon.Rocket;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,27 +20,37 @@ import net.minecraft.world.phys.AABB;
 
 /** The rocket: as much of it as has been built, and as high as it has flown. */
 final class MoonRocketRenderer extends MovingPartRenderer<MissionControlBlockEntity> {
-    /** From the bottom up, each a block high. */
-    static final List<ModelResourceLocation> STAGES = Stream.of("engine", "hull", "window", "hull", "nose").map(name -> ModelResourceLocation.standalone(RTTC.id("block/moon_rocket_" + name))).toList();
+    /** From the bottom up, each a block high before scaling. */
+    private static final Map<Rocket, List<ModelResourceLocation>> STAGES = Arrays.stream(Rocket.values())
+            .collect(Collectors.toMap(rocket -> rocket, rocket -> Stream.of("engine", "lower", "window", "hull", "nose")
+                    .map(name -> ModelResourceLocation.standalone(RTTC.id("block/" + rocket.modelPrefix + name))).toList()));
     private static final int VIEW = 256;
 
     MoonRocketRenderer(BlockEntityRendererProvider.Context context) {}
 
+    static Stream<ModelResourceLocation> allStages() {
+        return STAGES.values().stream().flatMap(List::stream).distinct();
+    }
+
     @Override
     public void render(MissionControlBlockEntity control, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        Rocket rocket = control.rocket();
+        List<ModelResourceLocation> models = STAGES.get(rocket);
         double height = control.height(partialTick);
-        int stages = (int) (control.built() * STAGES.size());
+        int stages = (int) (control.built() * models.size());
         if (height < 0 || stages == 0) {
             return;
         }
         Direction facing = control.getBlockState().getValue(MissionControlBlock.FACING);
-        BlockPos stand = control.getBlockPos().relative(facing.getOpposite(), 2).above();
+        BlockPos stand = MissionControlBlock.pad(control.getBlockPos(), facing, rocket).above();
         int outside = LevelRenderer.getLightColor(control.getLevel(), stand.above((int) Math.min(height, VIEW)));
         pose.pushPose();
         toFront(facing, pose);
-        pose.translate(0, 1 + height, 2);
+        pose.translate(0, 0.5 + height, rocket.padBack);
+        pose.scale(rocket.scale, rocket.scale, rocket.scale);
+        pose.translate(0, 0.5, 0);
         for (int i = 0; i < stages; i++) {
-            draw(STAGES.get(i), pose, buffers, outside, overlay);
+            draw(models.get(i), pose, buffers, outside, overlay);
             pose.translate(0, 1, 0);
         }
         pose.popPose();
@@ -54,6 +68,7 @@ final class MoonRocketRenderer extends MovingPartRenderer<MissionControlBlockEnt
 
     @Override
     public AABB getRenderBoundingBox(MissionControlBlockEntity control) {
-        return new AABB(control.getBlockPos()).inflate(4, 0, 4).expandTowards(0, 2 * VIEW, 0);
+        int reach = control.rocket().padBack + 3;
+        return new AABB(control.getBlockPos()).inflate(reach, 0, reach).expandTowards(0, 2 * VIEW, 0);
     }
 }
