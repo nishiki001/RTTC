@@ -90,16 +90,6 @@ A single windmill can fill it at night for a whole workshop in the morning.
 
 **1 kW with 100 V out of lava**, almost as much as a dynamo at full speed. A bucket lasts 100 seconds, 8 fit in. Right-click it with a bucket, or connect a [fluid pipe](Pipes.md): a pump in the Nether and an [ender tank](Crates.md#ender-tank) keep it going for a very long time. It rests while nobody needs power.
 
-## Lightning Collector
-
-| | | |
-|---|---|---|
-| Steel Plate | Copper Coil | Steel Plate |
-| Copper Coil | Accumulator | Copper Coil |
-| Steel Plate | Machine Casing | Steel Plate |
-
-**Put a Lightning Rod on top. Each lightning that hits it brings 500 kJ.** It keeps two of them and gives them away with 1000 V and up to 20 kW, so connect an accumulator through a transformer or something else that is hungry. A rod draws the lightning from far around during a thunderstorm, and a [weather station](Weather-Rockets.md#weather-station) can call one.
-
 ## Machines
 
 All of them only use power while they work. Right-click for the screen; the gauge at the left shows how much of the power they want arrives. Hoppers, pipes and [actuators](Pipes.md) can fill and empty
@@ -163,7 +153,7 @@ ten times as fast. 100 V. Put it in front of your door.
 
 ### Solar Panel
 
-![Solar panels, moon panels, a lightning collector and a weather station](images/sky.png)
+![Solar panels, moon panels, a lightning rod and a weather station](images/sky.png)
 
 Makes up to **200 W** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky.
 

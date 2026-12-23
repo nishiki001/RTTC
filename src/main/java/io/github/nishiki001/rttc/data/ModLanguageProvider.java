@@ -452,20 +452,23 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.smoke_machine", "Makes fog while it has a redstone signal. Dye changes its colour.");
         add("message.rttc.moon_field.moon", "No use: everything is light here already");
         add("message.rttc.moon_field.stopped", "Stopped by redstone");
-        add("block.rttc.lightning_collector", "Lightning Collector");
+        add("block.rttc.lightning_tower", "Lightning Tower");
         add("block.rttc.lava_generator", "Lava Generator");
         add("block.rttc.pizza", "Pizza");
         add("item.rttc.cheese", "Cheese");
         add("item.rttc.raw_pizza", "Raw Pizza");
         add("item.rttc.hang_glider", "Hang Glider");
         add("tooltip.rttc.hang_glider", "Hold it while you fall");
-        add("message.rttc.lightning_collector", "%s of %s kJ");
-        add("message.rttc.lightning_collector.empty", "Empty. It waits for lightning to hit the rod on top");
+        add("message.rttc.lightning_tower.calm", "Waits for a thunderstorm. Then lightning strikes about every %s seconds and brings %s MJ");
+        add("message.rttc.lightning_tower.storm", "Draws lightning about every %s seconds. Each brings %s MJ");
+        add("message.rttc.lightning_tower.incomplete", "Something of the tower is missing");
+        add("message.rttc.lightning_tower.no_sky", "Something is above its tip");
+        add("message.rttc.lightning_tower.shadow", "A higher tower within %s blocks takes the lightning");
         add("message.rttc.lava_generator.running", "Running: %s W. Lava: %s buckets");
         add("message.rttc.lava_generator.idle", "Nobody needs its power. Lava: %2$s buckets");
         add("message.rttc.lava_generator.no_fuel", "Needs lava");
         add("jei.rttc.hang_glider", "Hold it in either hand while you fall: it stops the fall and carries you forwards, where you look. It needs air, so not on the Moon.");
-        add("jei.rttc.lightning_collector", "Put a Lightning Rod on top. Each lightning that hits it brings 500 kJ, which go into cables with 1000 V and up to 20 kW. A Weather Station can call the storm.");
+        add("jei.rttc.lightning_tower", "Draws lightning out of thunderstorms, more often the higher its tip is. There are three sizes. A strike lasts for 2 seconds, and what is not used or stored by then is lost. 1000 V, and up to 1 MW into ordinary cables. The better its coils, the more of a strike they keep.\n\nOnly one tower works within 64 blocks. A Storm Rocket can call the storm.");
         add("jei.rttc.lava_generator", "Makes 1 kW with 100 V out of lava; a bucket lasts 100 seconds. Only runs when somebody needs power. Fill it with buckets or pipes.");
         add("jei.rttc.pizza", "Put it down and eat it slice by slice: there are four.");
         add("jei.rttc.mission_control", "The front of the launch site for rockets. It shows what the rocket still needs and starts it. The multiblock is on its own page here, the flight in the manual under Rocket.");
@@ -957,7 +960,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
         for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},
-                {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"},
+                {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"}, {"coils", "Its coils keep %s%% of a strike"},
                 {"open", "Open"}, {"seal", "Seal"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
                 {"refuse", "Refuse"}, {"store_level", "Store a level"}, {"take_level", "Take a level"}}) {
             add("gui.rttc.panel." + text[0], text[1]);

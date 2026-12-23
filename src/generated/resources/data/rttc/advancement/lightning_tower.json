@@ -3,25 +3,26 @@
   "criteria": {
     "done": {
       "conditions": {
-        "items": [
+        "location": [
           {
-            "items": "rttc:lightning_collector"
+            "block": "rttc:lightning_tower",
+            "condition": "minecraft:block_state_property"
           }
         ]
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:placed_block"
     }
   },
   "display": {
     "description": {
-      "translate": "advancements.rttc.lightning_collector.description"
+      "translate": "advancements.rttc.lightning_tower.description"
     },
     "icon": {
       "count": 1,
-      "id": "rttc:lightning_collector"
+      "id": "rttc:lightning_tower"
     },
     "title": {
-      "translate": "advancements.rttc.lightning_collector.title"
+      "translate": "advancements.rttc.lightning_tower.title"
     }
   },
   "requirements": [

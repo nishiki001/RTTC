@@ -1,14 +1,16 @@
 package io.github.nishiki001.rttc.content.storm;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.electric.WindingBlock;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -16,28 +18,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class LightningTests {
+    private static final BlockPos AT = new BlockPos(4, 2, 3);
+    private static final MultiblockPattern SMALL = LightningTowerBlock.SIZES.getFirst();
+    private static final BlockPos TIP = AT.south().above(SMALL.height() - 1);
+
     private LightningTests() {}
 
-    /** Real lightning at the tip of the rod, as a storm makes it. One that hits the ground next to it brings nothing, nor does a rod that is switched on. */
-    @GameTest(template = "empty")
-    public static void lightningFillsTheCollector(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 2, 3);
-        h.setBlock(at.below(), Blocks.STONE);
-        h.setBlock(at, ModBlocks.LIGHTNING_COLLECTOR.get());
-        h.setBlock(at.above(), Blocks.LIGHTNING_ROD.defaultBlockState().setValue(BlockStateProperties.POWERED, true));
-        LightningCollectorBlockEntity collector = h.getBlockEntity(at);
-        strike(h, at.offset(2, 0, 0));
-        h.assertTrue(collector.energy.energy() == 0, "that one missed");
-        strike(h, at.above(2));
-        h.assertTrue(collector.energy.energy() == LightningCollectorBlockEntity.STRIKE, "should have caught it, has " + collector.energy.energy());
-        strike(h, at.above(2));
-        strike(h, at.above(2));
-        h.assertTrue(collector.energy.energy() == LightningCollectorBlockEntity.CAPACITY, "there is only room for two");
-        h.setBlock(at.above(), Blocks.AIR);
-        collector.energy.set(0);
-        strike(h, at.above(2));
-        h.assertTrue(collector.energy.energy() == 0, "not without the rod");
-        h.succeed();
+    private static LightningTowerBlockEntity tower(GameTestHelper h) {
+        SMALL.forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
+        h.setBlock(AT, ModBlocks.LIGHTNING_TOWER.get());
+        return h.getBlockEntity(AT);
+    }
+
+    /** It is higher than the test's own box, which is all that gets cleared. */
+    private static void remove(GameTestHelper h) {
+        SMALL.forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, Blocks.AIR));
+        h.setBlock(AT, Blocks.AIR);
     }
 
     private static void strike(GameTestHelper h, BlockPos at) {
@@ -45,5 +41,62 @@ public final class LightningTests {
         bolt.moveTo(Vec3.atBottomCenterOf(h.absolutePos(at)));
         bolt.setVisualOnly(true); // no fire in the other tests
         h.getLevel().addFreshEntity(bolt);
+    }
+
+    /** Real lightning at its tip, as a storm makes it. One that hits a platform brings nothing, and what nobody takes is soon gone. */
+    @GameTest(template = "empty")
+    public static void towerCatchesLightning(GameTestHelper h) {
+        LightningTowerBlockEntity tower = tower(h);
+        h.runAfterDelay(2, () -> { // it signs up in the tick after it was built
+            strike(h, TIP.below(2).east());
+            h.assertTrue(tower.energy.energy() == 0, "that one missed");
+            strike(h, TIP.above());
+            double caught = LightningTowerBlockEntity.STRIKE[0] * (double) WindingBlock.COPPER / WindingBlock.PERFECT;
+            h.assertTrue(Math.abs(tower.energy.energy() - caught) < 1, "should have caught " + caught + ", has " + tower.energy.energy());
+            h.assertTrue(tower.port.available() == LightningTowerBlockEntity.WATTS / 20.0, "cables take no more than they can");
+            h.runAfterDelay(LightningTowerBlockEntity.BURST + 2, () -> {
+                h.assertTrue(tower.energy.energy() == 0, "the rest goes into the ground");
+                remove(h);
+                h.succeed();
+            });
+        });
+    }
+
+    /** Better coils keep more, one by one; and nothing without all of its beams. */
+    @GameTest(template = "empty")
+    public static void towerNeedsItsCoilsAndBeams(GameTestHelper h) {
+        LightningTowerBlockEntity tower = tower(h);
+        for (BlockPos pos : BlockPos.betweenClosed(AT.offset(-1, 0, 0), AT.offset(1, 0, 2))) {
+            if (!pos.equals(AT)) {
+                h.setBlock(pos, ModBlocks.SUPERCONDUCTING_WINDING.get());
+            }
+        }
+        h.runAfterDelay(2, () -> {
+            strike(h, TIP.above());
+            double caught = LightningTowerBlockEntity.STRIKE[0] * (double) WindingBlock.SUPERCONDUCTING / WindingBlock.PERFECT;
+            h.assertTrue(Math.abs(tower.energy.energy() - caught) < 1, "the best coils: " + tower.energy.energy());
+            tower.energy.set(0);
+            h.setBlock(TIP.below(), Blocks.AIR);
+            strike(h, TIP.above());
+            h.assertTrue(tower.energy.energy() == 0 && !tower.isStanding(), "its mast is broken");
+            remove(h);
+            strike(h, TIP.above()); // and nobody is there any more
+            h.succeed();
+        });
+    }
+
+    /** Higher is better, but only up to a point, and only one tower draws the lightning of a place. */
+    @GameTest(template = "empty")
+    public static void towersShareTheSky(GameTestHelper h) {
+        h.assertTrue(LightningTowerBlockEntity.interval(-50) == 45 && LightningTowerBlockEntity.interval(100) == 35 && LightningTowerBlockEntity.interval(999) == 25, "seconds between strikes");
+        BlockPos high = new BlockPos(0, 100, 0), low = new BlockPos(40, 90, 40), faraway = new BlockPos(64, 90, 0), same = new BlockPos(5, 100, 5);
+        h.assertTrue(LightningTowers.isHigher(high, low) && !LightningTowers.isHigher(low, high) && !LightningTowers.isHigher(high, faraway), "the lower one gets nothing if it is near");
+        h.assertTrue(LightningTowers.isHigher(high, same) != LightningTowers.isHigher(same, high), "one of two equal ones works");
+        int before = 0;
+        for (MultiblockPattern size : LightningTowerBlock.SIZES) {
+            h.assertTrue(size.height() > before + 5 && size.materials().get(ModBlocks.STEEL_BEAM.get()) > 0, "each is taller than the one before");
+            before = size.height();
+        }
+        h.succeed();
     }
 }

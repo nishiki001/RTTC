@@ -185,7 +185,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         discoFloor();
-        simpleBlock(ModBlocks.LIGHTNING_COLLECTOR.get(), models().cubeBottomTop("lightning_collector", modLoc("block/lightning_collector"), modLoc("block/machine_casing"), modLoc("block/lightning_collector_top")));
+        horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
         pizza();
         hangGlider();
         auraBlock(ModBlocks.LIFE_SUPPORT);

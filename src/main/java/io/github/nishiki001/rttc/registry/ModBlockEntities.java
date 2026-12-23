@@ -8,7 +8,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
-import io.github.nishiki001.rttc.content.storm.LightningCollectorBlockEntity;
+import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import net.minecraft.server.level.ServerLevel;
 import io.github.nishiki001.rttc.content.ender.EnderChannels;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
@@ -232,8 +232,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ReturnCapsuleBlockEntity::new, ModBlocks.RETURN_CAPSULE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MoonFieldBlockEntity>> MOON_FIELD = ModRegistries.BLOCK_ENTITY_TYPES.register("moon_field",
             () -> BlockEntityType.Builder.of(MoonFieldBlockEntity::new, ModBlocks.MOON_FIELD.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LightningCollectorBlockEntity>> LIGHTNING_COLLECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("lightning_collector",
-            () -> BlockEntityType.Builder.of(LightningCollectorBlockEntity::new, ModBlocks.LIGHTNING_COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LightningTowerBlockEntity>> LIGHTNING_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("lightning_tower",
+            () -> BlockEntityType.Builder.of(LightningTowerBlockEntity::new, ModBlocks.LIGHTNING_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LavaGeneratorBlockEntity>> LAVA_GENERATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("lava_generator",
             () -> BlockEntityType.Builder.of(LavaGeneratorBlockEntity::new, ModBlocks.LAVA_GENERATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
@@ -458,7 +458,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOON_FIELD.get(), (field, side) -> field.port);
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? new InvWrapper(EnderChannels.of(server).items(state.getValue(EnderBlock.COLOUR))) : null, ModBlocks.ENDER_CRATE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
-        event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_COLLECTOR.get(), (collector, side) -> collector.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (collector, side) -> collector.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAVA_GENERATOR.get(), (generator, side) -> generator.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LAVA_GENERATOR.get(), (generator, side) -> generator.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);

@@ -70,7 +70,7 @@ public final class NuclearTests {
     }
 
     private static void shell(GameTestHelper h, BlockPos at, int width) {
-        ReactorBlock.size(width).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        ReactorBlock.SIZES.get(width / 2 - 1).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
     }
 
     /** Where the controller of a reactor of this width stands. The largest one just fits. */

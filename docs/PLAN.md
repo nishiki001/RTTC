@@ -271,7 +271,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] F. **Power lines** with 10,000 V and a line transformer (200 kW) at each end, a multiblock whose coils decide what gets lost. Insulators don't connect to ordinary cables. Very long, little loss.
 - [x] G. **Reactor sizes**: 3x3, 5x5 and 7x7 places, as wide as the reactor.
 - [x] G2. **Screens** for every machine but the crudest (asked for on 2026-12-23): one shared panel.
-- [ ] H. **Lightning tower** (Anton, 2026-12-23): a multiblock in 3 tiers shaped like the Eiffel Tower, taller and wider with each; some logic behind the height as in GregTech, but no fences to count. Coils
+- [x] H. **Lightning tower** (Anton, 2026-12-23): a multiblock in 3 tiers shaped like the Eiffel Tower, taller and wider with each; some logic behind the height as in GregTech, but no fences to count. Coils
       at its foot keep more of each strike. A strike is a huge burst: what the cables can't take is lost.
 - [ ] I. **Battery bank**: a multiblock store that takes in as much as comes and gives it out at a voltage of choice; dearer than transformers, so it doesn't replace them. Better cells with better materials (sodium, lithium).
 - [ ] J. **Liquid nitrogen**: something that compresses air, the freezer cools it down, and pipes bring it to a **superconducting cable** (our alloy inside glass) that carries any power as long as it is cold.

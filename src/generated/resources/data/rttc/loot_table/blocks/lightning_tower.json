@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:lightning_collector"
+          "name": "rttc:lightning_tower"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/lightning_collector"
+  "random_sequence": "rttc:blocks/lightning_tower"
 }

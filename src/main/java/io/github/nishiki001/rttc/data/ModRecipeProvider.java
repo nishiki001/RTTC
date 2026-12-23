@@ -936,7 +936,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('B', Tags.Items.DYES_BLUE).define('P', Tags.Items.DYES_PINK).define('L', Items.REDSTONE_LAMP).unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HANG_GLIDER).pattern("LLL").pattern("LIL").pattern("S S").define('L', Tags.Items.LEATHERS).define('I', ModTags.IRON_PLATES).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_COLLECTOR).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_TOWER).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_accumulator", has(ModItems.ACCUMULATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LAVA_GENERATOR).pattern("SGS").pattern("OTO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('G', Tags.Items.GLASS_BLOCKS).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('C', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_copper_coil", has(ModItems.COPPER_COIL)).save(output);

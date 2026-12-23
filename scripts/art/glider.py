@@ -65,8 +65,8 @@ def coil_top(x, y):
 
 save("block/lava_generator_front", lava_front(False))
 save("block/lava_generator_front_on", lava_front(True))
-save("block/lightning_collector", coil)
-save("block/lightning_collector_top", coil_top)
+save("block/lightning_tower", coil)
+save("block/lightning_tower_top", coil_top)
 save("block/hang_glider", lambda x, y: shade(CLOTH if (x // 4) % 2 == 0 else CREAM, (0.25 if y in (0, 15) else 0.7) + noise.uniform(-0.08, 0.08)))
 
 toppings = {(4, 4), (11, 5), (5, 11), (10, 10), (8, 3), (3, 8), (12, 9), (8, 13)}

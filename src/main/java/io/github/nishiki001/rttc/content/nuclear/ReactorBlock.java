@@ -31,7 +31,7 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** How wide they are, and how many places a row of their core has. */
     static final int[] WIDTHS = {3, 5, 7};
-    private static final List<MultiblockPattern> SIZES = List.of(
+    static final List<MultiblockPattern> SIZES = List.of(
             pattern(MultiblockPattern.builder()
                     .layer("RRR", "RRR", "RRR")
                     .layer("RHR", "G.G", "RCR")
@@ -76,10 +76,6 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
 
     private static MultiblockPattern pattern(MultiblockPattern.Builder layers) {
         return layers.controller('C').block('R', ModBlocks.REACTOR_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.').build();
-    }
-
-    static MultiblockPattern size(int width) {
-        return SIZES.get(width / 2 - 1);
     }
 
     static BlockPos waterHatch(BlockState state, BlockPos pos, int width) {

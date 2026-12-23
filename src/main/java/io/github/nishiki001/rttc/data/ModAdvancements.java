@@ -178,7 +178,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("road_car", "asphalt", ModItems.ROAD_CAR, has(ModItems.ROAD_CAR), "Are We There Yet?", "Build a road car"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),
                 task("weather_station", "plate", ModItems.WEATHER_STATION, placed(ModBlocks.WEATHER_STATION.get()), "Partly Cloudy", "Put up a weather station"),
-                task("lightning_collector", "weather_station", ModItems.LIGHTNING_COLLECTOR, has(ModItems.LIGHTNING_COLLECTOR), "1.21 Gigawatts", "Make a lightning collector"),
+                task("lightning_tower", "weather_station", ModItems.LIGHTNING_TOWER, placed(ModBlocks.LIGHTNING_TOWER.get()), "1.21 Gigawatts", "Put up the foot of a lightning tower"),
                 task("hang_glider", "steam_engine", ModItems.HANG_GLIDER, has(ModItems.HANG_GLIDER), "Falling With Style", "Make a hang glider"),
                 task("pizza", "steam_engine", ModItems.PIZZA, has(ModItems.PIZZA), "Delivery", "Bake a pizza"),
                 task("builders_wand", "plate", ModItems.BUILDERS_WAND, has(ModItems.BUILDERS_WAND), "Swish and Flick", "Make a builder's wand"),

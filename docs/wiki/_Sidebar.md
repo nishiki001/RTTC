@@ -65,6 +65,7 @@
 - [Defence](Defence.md)
 - [Explosives](Explosives.md)
 - [Factory Blocks](Factory.md)
+- [Lightning](Lightning.md)
 - [Weather Rockets](Weather-Rockets.md)
 
 ## The world

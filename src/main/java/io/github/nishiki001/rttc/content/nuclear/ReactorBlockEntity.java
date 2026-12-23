@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.multiblock.MultiblockSizes;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -24,7 +25,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -79,6 +79,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     private ReactorCore core = new ReactorCore(i -> ItemStack.EMPTY);
     private State state = State.EMPTY;
     private int heat;
+    private final MultiblockSizes sizes = new MultiblockSizes(ReactorBlock.SIZES);
     /** Of the reactor that stood here last. */
     private int width = ReactorBlock.WIDTHS[0];
     private boolean coreChanged = true;
@@ -172,19 +173,16 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     /** Whether it is whole, and which size. What has no place in a smaller one falls out. */
     MultiblockPattern.Status measure() {
         Direction facing = getBlockState().getValue(ReactorBlock.FACING);
-        MultiblockPattern.Status status = ReactorBlock.size(this.width).status(this.level, this.worldPosition, facing);
-        for (int i = 0; i < ReactorBlock.WIDTHS.length && status == MultiblockPattern.Status.INCOMPLETE; i++) {
-            int other = ReactorBlock.WIDTHS[i];
-            if (other != this.width && ReactorBlock.size(other).status(this.level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED) {
-                status = MultiblockPattern.Status.FORMED;
-                this.width = other;
-                for (int place = 0; place < ReactorCore.SIZE; place++) {
-                    if (!ReactorCore.has(other, place)) {
-                        Block.popResourceFromFace(this.level, this.worldPosition, facing, removeItemNoUpdate(CORE + place));
-                    }
+        MultiblockPattern.Status status = this.sizes.look(this.level, this.worldPosition, facing);
+        int width = ReactorBlock.WIDTHS[this.sizes.current()];
+        if (width != this.width) {
+            this.width = width;
+            for (int place = 0; place < ReactorCore.SIZE; place++) {
+                if (!ReactorCore.has(width, place)) {
+                    Block.popResourceFromFace(this.level, this.worldPosition, facing, removeItemNoUpdate(CORE + place));
                 }
-                setChanged();
             }
+            setChanged();
         }
         return status;
     }
@@ -368,7 +366,8 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         this.water.readFromNBT(registries, tag.getCompound("water"));
         this.steam.readFromNBT(registries, tag.getCompound("steam"));
         this.heat = tag.getInt("heat");
-        this.width = Mth.clamp(tag.getInt("width") | 1, ReactorBlock.WIDTHS[0], ReactorCore.WIDTH);
+        this.sizes.setCurrent(tag.getInt("width") / 2 - 1);
+        this.width = ReactorBlock.WIDTHS[this.sizes.current()];
         this.core = readCore();
         this.coreChanged = true;
     }
