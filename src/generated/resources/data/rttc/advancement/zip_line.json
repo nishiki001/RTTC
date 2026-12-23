@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:zip_rope"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.zip_line.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:zip_rope"
+    },
+    "title": {
+      "translate": "advancements.rttc.zip_line.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

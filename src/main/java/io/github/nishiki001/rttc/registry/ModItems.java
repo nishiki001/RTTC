@@ -23,6 +23,7 @@ import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
 import io.github.nishiki001.rttc.content.storage.CrateItem;
 import io.github.nishiki001.rttc.content.teleport.LinkingToolItem;
+import io.github.nishiki001.rttc.content.zipline.ZipRopeItem;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
 import java.util.ArrayList;
@@ -162,6 +163,8 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
+    public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
+    public static final DeferredItem<ZipRopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", ZipRopeItem::new);
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> REDSTONE_CABLES = ModBlocks.REDSTONE_CABLES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();

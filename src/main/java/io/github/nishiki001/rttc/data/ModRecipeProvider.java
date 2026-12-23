@@ -485,6 +485,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.STEAM_CANNON)
                 .pattern("P P").pattern("PTP").pattern("CCC").define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('C', ModItems.BRONZE_CASING)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_POST, 2).pattern("I").pattern("F").pattern("F").define('I', Tags.Items.INGOTS_IRON).define('F', ItemTags.WOODEN_FENCES)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOT_AIR_BALLOON)
                 .pattern("WWW").pattern("SFS").pattern("TPT").define('W', ItemTags.WOOL).define('S', Tags.Items.STRINGS).define('F', Items.FURNACE).define('T', ItemTags.PLANKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);

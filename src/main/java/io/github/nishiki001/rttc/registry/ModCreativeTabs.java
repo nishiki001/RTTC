@@ -97,6 +97,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SIGNAL_RAIL.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
+                        out.accept(ModItems.ZIP_POST.get());
+                        out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());
                         out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.LOGIC_PLATE.get());

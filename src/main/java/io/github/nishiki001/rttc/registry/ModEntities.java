@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
 import io.github.nishiki001.rttc.content.rail.TankCart;
 import io.github.nishiki001.rttc.content.rail.TunnelBore;
+import io.github.nishiki001.rttc.content.zipline.ZipSeat;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -32,6 +33,9 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<HotAirBalloon>> HOT_AIR_BALLOON = ModRegistries.ENTITY_TYPES.register("hot_air_balloon",
             () -> EntityType.Builder.<HotAirBalloon>of(HotAirBalloon::new, MobCategory.MISC).sized(HotAirBalloon.WIDTH, HotAirBalloon.HEIGHT).clientTrackingRange(10).build("hot_air_balloon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZipSeat>> ZIP_SEAT = ModRegistries.ENTITY_TYPES.register("zip_seat",
+            () -> EntityType.Builder.<ZipSeat>of(ZipSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("zip_seat"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Dynamite>> DYNAMITE = ModRegistries.ENTITY_TYPES.register("dynamite",
             () -> EntityType.Builder.<Dynamite>of(Dynamite::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(8).updateInterval(5).build("dynamite"));

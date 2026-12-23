@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The conveyor belt: leather with seams that run north, between treated planks; and the rope of the winch. Run creosote.py first. Usage: scripts/art/belt.py <programmer_art.zip>"""
+import math
 import json
 import sys
 import zipfile
@@ -65,3 +66,14 @@ for y in range(16):
     for x in range(16):
         rope.putpixel((x, y), (*shade(HEMP, (0.05, 0.55, 0.95, 0.6)[(x + y) % 4]), 255))
 rope.save(OUT / "rope.png", optimize=True)
+
+# the zip line's rope as an item: a coil of it with a loose end
+coil = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        far = math.hypot((x - 7) / 1.15, y - 7)
+        if 2.6 < far < 6.2 or (y in (12, 13) and 8 <= x <= 14):
+            strand = (x + y) % 3
+            edge = far > 5.4 or 2.6 < far < 3.2
+            coil.putpixel((x, y), ((104, 76, 42) if edge or strand == 0 else (164, 126, 74) if strand == 1 else (190, 152, 96)) + (255,))
+coil.save(OUT.parent / "item" / "zip_rope.png", optimize=True)

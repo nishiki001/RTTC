@@ -441,3 +441,4 @@
 - 2026-12-23: Machines without a screen implement `Described`: one line about how they are doing, for a right-click and for Jade alike. It replaced a dozen copies of the same `useWithoutItem`. Asking must not change anything, a test asks every block.
 - 2026-12-23: Redstone cables hold their signal in the network, not in their block states: a change doesn't touch the blocks. They settle once at the end of a tick (`SettlingNetworks`, which shafts use as well), so no loop can run away.
   While they listen they are silent themselves, and what dust says counts one less, or the two would keep each other on for ever. They give no strong power, so nothing passes through blocks.
+- 2026-12-23: A zip line is an invisible seat that moves along a fixed curve (`ZipLine`, the same for the drawing and the ride), no physics. Both posts know a rope; one whose partner went away while it was unloaded notices at the next click.

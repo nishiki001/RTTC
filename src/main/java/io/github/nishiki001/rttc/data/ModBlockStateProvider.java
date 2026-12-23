@@ -185,6 +185,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         radio();
         hotAirBalloon();
         logicPlate();
+        zipPost();
         redstoneCables();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
@@ -1054,6 +1055,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
                 .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
+    }
+
+    private void zipPost() {
+        BlockModelBuilder model = part("zip_post", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("rope", modLoc("block/rope"));
+        box(model, "#metal", 6, 0, 6, 10, 16, 10);
+        box(model, "#iron", 5.5F, 11, 5.5F, 10.5F, 12, 10.5F);
+        box(model, "#rope", 5.25F, 13.25F, 5.25F, 10.75F, 15.5F, 10.75F);
+        simpleBlock(ModBlocks.ZIP_POST.get(), model);
     }
 
     /** White, the game colours them. The item is a piece that goes on at both ends, with the red inside showing. */
