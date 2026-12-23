@@ -1,7 +1,12 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "end": "rttc:block/machine_casing",
-    "side": "rttc:block/inverter"
+    "down": "rttc:block/machine_casing",
+    "east": "rttc:block/inverter",
+    "north": "rttc:block/power_terminal",
+    "particle": "rttc:block/machine_casing",
+    "south": "rttc:block/inverter",
+    "up": "rttc:block/machine_casing",
+    "west": "rttc:block/inverter"
   }
 }

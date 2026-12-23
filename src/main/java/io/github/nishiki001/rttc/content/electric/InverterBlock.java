@@ -1,10 +1,11 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
-import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.electric.DirectionalElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -14,8 +15,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Between solar panels and cables, which don't connect to each other. */
-public class InverterBlock extends ElectricBlock {
+/** Between solar panels and cables, which don't connect to each other. Cables go to its front, panels to every other side. */
+public class InverterBlock extends DirectionalElectricBlock {
     public InverterBlock(Properties properties) {
         super(properties);
     }
@@ -30,7 +31,12 @@ public class InverterBlock extends ElectricBlock {
         return new InverterBlockEntity(pos, state);
     }
 
-    /** The fields count their inverters. */
+    /** Whether a panel at this side of it is connected. */
+    static boolean takes(BlockState state, Direction side) {
+        return side != state.getValue(FACING) && SolarField.connects(side.getOpposite());
+    }
+
+    /** The fields count their inverters. Also when it is only turned. */
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);

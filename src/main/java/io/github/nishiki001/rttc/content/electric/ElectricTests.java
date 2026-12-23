@@ -770,9 +770,14 @@ public final class ElectricTests {
         SolarField field = SolarFields.at(level, h.absolutePos(first));
         h.assertTrue(field.size() == 5 && !field.hasInverter(), "both kinds are one field, is " + field.size());
         BlockPos inverter = last.east();
-        h.setBlock(inverter, ModBlocks.INVERTER.get());
+        BlockState up = ModBlocks.INVERTER.get().defaultBlockState().setValue(InverterBlock.FACING, Direction.UP);
+        h.setBlock(inverter, up.setValue(InverterBlock.FACING, Direction.WEST));
+        h.assertFalse(SolarFields.at(level, h.absolutePos(first)).hasInverter(), "a panel at the contact is not connected");
+        h.setBlock(inverter, up);
         place(h, inverter.above(), ModBlocks.COPPER_CABLE.get());
-        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(inverter.above()), Direction.DOWN), "cables connect to the inverter");
+        place(h, inverter.south(), ModBlocks.COPPER_CABLE.get());
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(inverter.above()), Direction.DOWN), "cables connect to the contact");
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(inverter.south()), Direction.NORTH), "and to no other side");
         h.assertTrue(SolarFields.at(level, h.absolutePos(first)).hasInverter(), "the field knows its inverter");
         h.setBlock(first.east(2), Blocks.AIR);
         h.assertTrue(!SolarFields.at(level, h.absolutePos(first)).hasInverter() && SolarFields.at(level, h.absolutePos(last)).hasInverter(), "two fields now, and one has no inverter");

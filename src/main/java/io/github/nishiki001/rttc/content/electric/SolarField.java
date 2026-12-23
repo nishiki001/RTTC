@@ -34,7 +34,8 @@ public final class SolarField extends BlockNetwork {
     @Override
     protected void foundEnd(BlockPos pos, BlockState part, Direction side) {
         BlockPos end = pos.relative(side);
-        if (loadedState(end).is(ModBlocks.INVERTER)) {
+        BlockState there = loadedState(end);
+        if (there.is(ModBlocks.INVERTER) && InverterBlock.takes(there, side.getOpposite())) {
             this.inverters.add(end);
         }
     }

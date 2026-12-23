@@ -48,7 +48,7 @@ public class InverterBlockEntity extends ElectricBlockEntity implements Describe
     private Set<SolarField> fields() {
         Set<SolarField> fields = new HashSet<>();
         for (Direction side : Direction.values()) {
-            SolarField field = SolarField.connects(side.getOpposite()) ? SolarFields.at((ServerLevel) this.level, this.worldPosition.relative(side)) : null;
+            SolarField field = InverterBlock.takes(getBlockState(), side) ? SolarFields.at((ServerLevel) this.level, this.worldPosition.relative(side)) : null;
             if (field != null) {
                 fields.add(field);
             }

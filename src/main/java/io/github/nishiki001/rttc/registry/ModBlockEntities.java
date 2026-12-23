@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlockEntity;
@@ -429,7 +430,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, FILLER.get(), (filler, side) -> filler.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BUILDER.get(), (builder, side) -> builder.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, INVERTER.get(), (inverter, side) -> inverter.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, INVERTER.get(), (inverter, side) -> side == inverter.getBlockState().getValue(InverterBlock.FACING) ? inverter.port : null);
         event.registerBlockEntity(ElectricPort.CAPABILITY, QUARRY.get(), (quarry, side) -> quarry.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);

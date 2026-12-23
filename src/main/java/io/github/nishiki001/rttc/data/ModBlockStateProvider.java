@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
+import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
@@ -266,7 +267,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             simpleBlock(winding.get(), models().cubeColumn(name, modLoc("block/" + name), modLoc("block/" + name + "_top")));
         }
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
-        simpleBlock(ModBlocks.INVERTER.get(), models().cubeColumn("inverter", modLoc("block/inverter"), modLoc("block/machine_casing")));
+        inverter();
         simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
         ModelFile motor = models().cube("electric_motor", modLoc("block/electric_motor"), modLoc("block/electric_motor"), modLoc("block/dynamo_front"), modLoc("block/machine_casing"),
                 modLoc("block/electric_motor"), modLoc("block/electric_motor")).texture("particle", modLoc("block/machine_casing"));
@@ -1282,6 +1283,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
             largeBox(capsule, "#glass", side == 0 ? 0.75F : 15, 4, 5, side == 0 ? 1 : 15.25F, 8, 11);
         }
         simpleBlock(ModBlocks.RETURN_CAPSULE.get(), capsule);
+    }
+
+    /** The screens stay upright, wherever its front is. */
+    private void inverter() {
+        ResourceLocation casing = modLoc("block/machine_casing"), screen = modLoc("block/inverter"), front = modLoc("block/power_terminal");
+        ModelFile side = models().cube("inverter", casing, casing, front, screen, screen, screen).texture("particle", casing);
+        ModelFile up = models().cube("inverter_up", casing, front, screen, screen, screen, screen).texture("particle", casing);
+        ModelFile down = models().cube("inverter_down", front, casing, screen, screen, screen, screen).texture("particle", casing);
+        getVariantBuilder(ModBlocks.INVERTER.get()).forAllStates(state -> {
+            Direction facing = state.getValue(InverterBlock.FACING);
+            return ConfiguredModel.builder().modelFile(facing == Direction.UP ? up : facing == Direction.DOWN ? down : side)
+                    .rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
+        });
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

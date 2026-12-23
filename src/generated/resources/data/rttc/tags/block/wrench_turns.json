@@ -55,6 +55,7 @@
     "rttc:automatic_workbench",
     "rttc:builder",
     "rttc:filler",
+    "rttc:inverter",
     "rttc:dynamo",
     "rttc:cobalt_dynamo",
     "rttc:neodymium_dynamo",

@@ -169,7 +169,7 @@ Makes up to **200 W** out of nothing but sunlight, so about 10 of them for a sma
 
 ![A field of solar and moon panels, the inverter and a cable](images/inverter.png)
 
-Goes **between solar panels and cables**. Put it beside or under any panel of a field, and it collects what the whole field makes and gives it to the cables, with **100 V**. One lets 10 kW through, as much as 50 solar panels make; two at
+Goes **between solar panels and cables**. Put it beside or under any panel of a field, and it collects what the whole field makes. The cable goes to the side with the **copper contact**, which faces you when you put it down, and gets **100 V**; a [wrench](Gear.md#wrench) turns it. One lets 10 kW through, as much as 50 solar panels make; two at
 one field share it. A field can have up to 512 panels, solar and [moon panels](#moon-panel) mixed. A right-click says how much it gets and from how many panels.
 
 ### Moon Panel

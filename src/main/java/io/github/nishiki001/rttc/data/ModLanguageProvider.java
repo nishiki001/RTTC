@@ -290,9 +290,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.inverter.running", "%s W from %s panels");
         add("message.rttc.inverter.dark", "%s W from %s panels: no light");
         add("message.rttc.inverter.full", "%s W from %s panels, but it only lets %s W through");
-        add("message.rttc.inverter.no_panels", "Needs a solar panel next to it or on top of it");
+        add("message.rttc.inverter.no_panels", "Needs a solar panel beside it or on top of it, but not at its copper contact");
         add("message.rttc.inverter.too_many", "More than %s panels in one field");
-        add("jei.rttc.inverter", "Connects solar and moon panels with cables. Panels that touch each other are one field, and one Inverter beside or under it is enough for all of them. It gives 100 V and lets 10 kW through, as much as 50 solar panels make.");
+        add("jei.rttc.inverter", "Connects solar and moon panels with cables. Panels that touch each other are one field, and one Inverter beside or under it is enough for all of them. The cable goes to its side with the copper contact; a Wrench turns it. It gives 100 V and lets 10 kW through, as much as 50 solar panels make.");
         add("jei.rttc.solar_panel", "Makes 200 W with 100 V while the sun shines on it, less in the morning, in the evening and in the rain, and nothing at night. Panels that touch each other work together, and cables need an Inverter next to them.");
         add("message.rttc.motor.empty", "Not enough electricity");
         add("message.rttc.quarry.done", "Finished: %s blocks dug");

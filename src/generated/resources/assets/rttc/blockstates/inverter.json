@@ -1,7 +1,25 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "rttc:block/inverter_down"
+    },
+    "facing=east": {
+      "model": "rttc:block/inverter",
+      "y": 90
+    },
+    "facing=north": {
       "model": "rttc:block/inverter"
+    },
+    "facing=south": {
+      "model": "rttc:block/inverter",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "rttc:block/inverter_up"
+    },
+    "facing=west": {
+      "model": "rttc:block/inverter",
+      "y": 270
     }
   }
 }
