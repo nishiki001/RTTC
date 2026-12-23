@@ -40,7 +40,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
         for (KineticMaterial material : KineticMaterial.values()) {

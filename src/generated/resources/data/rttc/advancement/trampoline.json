@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:trampoline"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.trampoline.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:trampoline"
+    },
+    "title": {
+      "translate": "advancements.rttc.trampoline.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

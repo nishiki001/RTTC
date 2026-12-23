@@ -957,6 +957,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.power_line.full", "No more power lines fit on this insulator");
         add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. Power lines have 10000 V and lose next to nothing. Insulators don't connect to cables: at each end goes a Line Transformer.");
         add("block.rttc.laser_projector", "Laser Projector");
+        add("block.rttc.trampoline", "Trampoline");
+        add("jei.rttc.trampoline", "Jump on it: it throws you higher each time, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts. Right-click it with a dye for another colour.");
+        add("block.rttc.sofa", "Sofa");
+        add("jei.rttc.sofa", "Right-click it to sit down, and sneak to get up. Several side by side are one long sofa. Right-click it with a dye for another colour.");
         add("block.rttc.arcade_machine", "Arcade Machine");
         add("gui.rttc.arcade.worm", "Worm");
         add("gui.rttc.arcade.bricks", "Bricks");

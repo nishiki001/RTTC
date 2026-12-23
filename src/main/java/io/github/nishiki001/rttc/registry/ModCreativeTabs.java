@@ -98,6 +98,8 @@ public final class ModCreativeTabs {
                         ModItems.CULTIVATOR_PARTS.forEach(part -> out.accept(part.get()));
                         out.accept(ModItems.BUILDERS_WAND.get());
                         out.accept(ModItems.POCKET_WORKBENCH.get());
+                        out.accept(ModItems.TRAMPOLINE.get());
+                        out.accept(ModItems.SOFA.get());
                         out.accept(ModItems.SMOKE_MACHINE.get());
                         out.accept(ModItems.LASER_PROJECTOR.get());
                         out.accept(ModItems.ARCADE_MACHINE.get());

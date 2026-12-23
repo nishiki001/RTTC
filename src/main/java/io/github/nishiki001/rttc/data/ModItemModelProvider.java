@@ -136,6 +136,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SPRINKLER.get());
         basicItem(ModItems.POCKET_WORKBENCH.get());
         simpleBlockItem(ModBlocks.SMOKE_MACHINE.get());
+        withExistingParent("trampoline", modLoc("block/trampoline"));
+        withExistingParent("sofa", modLoc("block/sofa"));
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         basicItem(ModItems.CONFETTI.get());
         basicItem(ModItems.ARCADE_MACHINE.get());

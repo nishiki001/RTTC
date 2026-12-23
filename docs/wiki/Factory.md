@@ -242,6 +242,28 @@ Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has
 
 Makes 8. It shines and changes its colours all the time, each tile in its own order. A redstone signal switches it off. Goes well with a [phonograph](#phonograph).
 
+## Trampoline
+
+![A big trampoline and a corner of sofas](images/trampoline.png)
+
+| | | |
+|---|---|---|
+| String | White Wool | String |
+| String | White Wool | String |
+| Iron Ingot | | Iron Ingot |
+
+Makes 4. Any wool will do. **Jump on it, and it throws you higher each time**, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts, from however high, so it is also good under a [zip line](Zip-Line.md) or a balloon. Dye changes the colour of its edge.
+
+## Sofa
+
+| | | |
+|---|---|---|
+| White Wool | | |
+| White Wool | White Wool | White Wool |
+| Oak Planks | | Oak Planks |
+
+Makes 2. **Right-click it to sit down**, and sneak to get up. Several side by side are one long sofa. Dye changes its colour.
+
 ## Smoke Machine
 
 | | | |

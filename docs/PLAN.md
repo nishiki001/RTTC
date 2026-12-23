@@ -307,7 +307,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Arcade machine**: little games of our own on a screen in the game, with a list of the best scores that everybody on the server sees.
 - [x] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
 - [x] E. **Walnut and maple** (see the farm): wood, nuts, syrup and pancakes.
-- [ ] F. **Trampoline** and other small things for a base.
+- [x] F. **Trampoline** and **sofa** for a base.
 - [ ] G. Quality of life: a sleeping bag, a grave that keeps your things, and what else turns up.
 
 **R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)

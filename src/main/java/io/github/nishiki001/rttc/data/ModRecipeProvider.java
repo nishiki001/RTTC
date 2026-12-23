@@ -1093,6 +1093,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.POCKET_WORKBENCH).requires(Items.CRAFTING_TABLE).requires(Tags.Items.LEATHERS).requires(Tags.Items.STRINGS).unlockedBy("has_leather", has(Tags.Items.LEATHERS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BUILDERS_WAND).pattern(" PD").pattern(" SP").pattern("S  ").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_steel_plate", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TRAMPOLINE, 4).pattern("SWS").pattern("SWS").pattern("I I").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SOFA, 2).pattern("W  ").pattern("WWW").pattern("P P").define('W', ItemTags.WOOL).define('P', ItemTags.PLANKS).unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SMOKE_MACHINE).pattern("PBP").pattern("RCR").pattern("PPP").define('P', ModTags.IRON_PLATES).define('B', Items.IRON_BARS).define('R', Tags.Items.DUSTS_REDSTONE).define('C', Items.CAMPFIRE)
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)

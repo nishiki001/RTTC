@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.comfort.SofaSeat;
 import io.github.nishiki001.rttc.content.grapple.GrappleHook;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.road.RoadCar;
@@ -54,6 +55,8 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<RocketSeat>> ROCKET_SEAT = ModRegistries.ENTITY_TYPES.register("rocket_seat",
             () -> EntityType.Builder.<RocketSeat>of(RocketSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("rocket_seat"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SofaSeat>> SOFA_SEAT = ModRegistries.ENTITY_TYPES.register("sofa_seat",
+            () -> EntityType.Builder.<SofaSeat>of(SofaSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).build("sofa_seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<GrappleHook>> GRAPPLE_HOOK = ModRegistries.ENTITY_TYPES.register("grapple_hook",
             () -> EntityType.Builder.<GrappleHook>of(GrappleHook::new, MobCategory.MISC).sized(0.2F, 0.2F).noSave().noSummon().fireImmune().clientTrackingRange(6).build("grapple_hook"));
     public static final DeferredHolder<EntityType<?>, EntityType<ZipSeat>> ZIP_SEAT = ModRegistries.ENTITY_TYPES.register("zip_seat",

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
@@ -196,6 +197,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         laserProjector();
+        trampoline();
+        sofa();
         arcadeMachine();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
@@ -1314,6 +1317,67 @@ public class ModBlockStateProvider extends BlockStateProvider {
         upper.element().from(0, 12, 2).to(16, 16, 7).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#sign" : "#metal")).end();
         upper.element().from(0, 12, 1.9F).to(16, 16, 2).shade(false).face(Direction.NORTH).uvs(0, 0, 16, 4).texture("#sign").emissivity(15, 15).end().end();
         horizontalBlock(ModBlocks.ARCADE_MACHINE.get(), state -> TwoHigh.isUpper(state) ? upper : lower);
+    }
+
+    private BlockModelBuilder cloth(String name, String texture) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#cloth").texture("cloth", texture);
+    }
+
+    /** A pad along each edge that isn't shared with another one, and a leg in each corner between two of those. */
+    private void trampoline() {
+        BlockModelBuilder mat = part("trampoline_mat", "trampoline_mat"), pad = cloth("trampoline_pad", RTTC.MODID + ":block/trampoline_pad"), leg = part("trampoline_leg", "machine_casing");
+        BlockModelBuilder all = cloth("trampoline", RTTC.MODID + ":block/trampoline_pad");
+        box(mat, "#metal", 0, 7, 0, 16, 8, 16);
+        box(pad, "#cloth", 0, 6, 0, 16, 8.5F, 2);
+        tint(pad);
+        box(leg, "#metal", 0, 0, 0, 2, 6, 2);
+        box(all, "#cloth", 0, 6, 0, 16, 8.5F, 2);
+        box(all, "#cloth", 0, 6, 14, 16, 8.5F, 16);
+        box(all, "#cloth", 0, 6, 2, 2, 8.5F, 14);
+        box(all, "#cloth", 14, 6, 2, 16, 8.5F, 14);
+        tint(all);
+        all.texture("mat", modLoc("block/trampoline_mat")).texture("leg", modLoc("block/machine_casing"));
+        box(all, "#mat", 2, 7, 2, 14, 8, 14);
+        for (int corner = 0; corner < 4; corner++) {
+            int x = corner % 2 * 14, z = corner / 2 * 14;
+            box(all, "#leg", x, 0, z, x + 2, 6, z + 2);
+        }
+        MultiPartBlockStateBuilder block = getMultipartBuilder(ModBlocks.TRAMPOLINE.get()).part().modelFile(mat).addModel().end();
+        Direction[] sides = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        for (int i = 0; i < sides.length; i++) {
+            BooleanProperty side = PipeBlock.PROPERTY_BY_DIRECTION.get(sides[i]), before = PipeBlock.PROPERTY_BY_DIRECTION.get(sides[(i + 3) % 4]);
+            block.part().modelFile(pad).rotationY(90 * i).addModel().condition(side, false).end();
+            block.part().modelFile(leg).rotationY(90 * i).addModel().condition(side, false).condition(before, false).end();
+        }
+    }
+
+    /** Whoever sits on it looks north. */
+    private void sofa() {
+        BlockModelBuilder seat = sofaSeat("sofa_seat"), left = cloth("sofa_left", "minecraft:block/white_wool"), right = cloth("sofa_right", "minecraft:block/white_wool"), all = sofaSeat("sofa");
+        box(left, "#cloth", 0, 2, 0, 2, 11, 12);
+        box(right, "#cloth", 14, 2, 0, 16, 11, 12);
+        box(all, "#cloth", 0, 2, 0, 2, 11, 12);
+        box(all, "#cloth", 14, 2, 0, 16, 11, 12);
+        Stream.of(seat, left, right, all).forEach(ModBlockStateProvider::tint);
+        for (BlockModelBuilder model : List.of(seat, all)) {
+            model.texture("wood", mcLoc("block/oak_planks"));
+            box(model, "#wood", 1, 0, 1, 15, 2, 15);
+        }
+        MultiPartBlockStateBuilder block = getMultipartBuilder(ModBlocks.SOFA.get());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            int turn = ((int) facing.toYRot() + 180) % 360;
+            block.part().modelFile(seat).rotationY(turn).addModel().condition(SofaBlock.FACING, facing).end();
+            block.part().modelFile(left).rotationY(turn).addModel().condition(SofaBlock.FACING, facing).condition(SofaBlock.LEFT, true).end();
+            block.part().modelFile(right).rotationY(turn).addModel().condition(SofaBlock.FACING, facing).condition(SofaBlock.RIGHT, true).end();
+        }
+    }
+
+    private BlockModelBuilder sofaSeat(String name) {
+        BlockModelBuilder seat = cloth(name, "minecraft:block/white_wool");
+        box(seat, "#cloth", 0, 2, 0, 16, 5, 12);
+        box(seat, "#cloth", 0.5F, 5, 0.5F, 15.5F, 8, 12); // the cushion
+        box(seat, "#cloth", 0, 2, 12, 16, 16, 16);
+        return seat;
     }
 
     private void laserProjector() {

@@ -102,6 +102,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.ENDER_CRATE.get());
         dyed(ModBlocks.ENDER_TANK.get());
         dyed(ModBlocks.SMOKE_MACHINE.get());
+        dyed(ModBlocks.TRAMPOLINE.get());
+        dyed(ModBlocks.SOFA.get());
         dyed(ModBlocks.LASER_PROJECTOR.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());

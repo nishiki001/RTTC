@@ -178,3 +178,15 @@ for x in range(3, 12):
     item.putpixel((x, 9), (34, 34, 42, 255))
 item.putpixel((5, 8), (226, 60, 50, 255))
 save(item, "item/arcade_machine")
+
+# the trampoline: a black mat of woven bands, and springs along its rim that the game colours
+rng = random.Random(8)
+mat, pad = Image.new("RGBA", (16, 16)), Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        dark = (24, 26, 32) if (x // 2 + y // 2) % 2 else (38, 40, 48)
+        mat.putpixel((x, y), (*(c + rng.randrange(6) for c in dark), 255))
+        light = 178 if x % 8 == 0 else 252 if x % 8 == 1 else 222 + rng.randrange(18)
+        pad.putpixel((x, y), (light, light, light, 255))
+save(mat, "block/trampoline_mat")
+save(pad, "block/trampoline_pad")
