@@ -159,6 +159,14 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 86. [x] **Tube for people**, with a carrier like the zip line's.
     Not: vending machine, slot machine.
 
+M18, more to do with power (talked over with Gemini):
+87. [x] **Freezer**: ice out of water and obsidian out of lava, with electricity.
+88. [x] **Monster machine**: put in what a monster drops, and with a lot of power that monster comes out. For sentry guns and Tesla coils.
+89. [ ] **Liquid experience**: a drain that takes levels and orbs, gives them back, and fills Bottles o' Enchanting. Goes through fluid pipes.
+90. [ ] **Neon sign**: big glowing letters; the text comes from a name tag, the colour from a dye.
+91. [x] **Pipe meter**: items a minute on a gauge or a display board.
+    Not: elevator (tubes, zip lines and teleporters are enough, and a floor that moves lets people fall through), weather machine, incinerator (the recycler eats everything), Ferris wheel.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

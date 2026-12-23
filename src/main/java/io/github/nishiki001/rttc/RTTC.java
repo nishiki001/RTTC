@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc;
 
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import io.github.nishiki001.rttc.machine.Carrier;
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
@@ -47,6 +49,7 @@ public final class RTTC {
         modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
+        modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MonsterBait.MAP));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(FlashPayload::register);

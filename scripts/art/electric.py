@@ -885,3 +885,42 @@ for y in range(16):
         elif far < 7:
             im.putpixel((x, y), (28, 28, 30, 255) if x + y < 15 else (120, 120, 126, 255))
 save(im, "radar_front")
+
+
+def front(name, pixel):
+    """pixel gives a colour or None for the casing."""
+    im = CASING.copy()
+    for y in range(16):
+        for x in range(16):
+            if pixel(x, y):
+                im.putpixel((x, y), (*pixel(x, y), 255))
+    save(im, name)
+
+
+def freezer(x, y):
+    """A frosted window with a snowflake, and the slot where the ice comes out."""
+    if 3 <= x <= 12 and 12 <= y <= 13:
+        return (20, 24, 30)
+    if not (2 <= x <= 13 and 2 <= y <= 10):
+        return None
+    if x in (2, 13) or y in (2, 10):
+        return (60, 74, 92)
+    dx, dy = abs(x - 7), abs(y - 6)
+    if x < 12 and (dx == 0 and dy < 4 or dy == 0 and dx < 4 or dx == dy and dx < 3):
+        return (244, 252, 255)
+    return (120, 174, 214) if (x * 3 + y * 5) % 4 else (142, 194, 228)
+
+
+def monsters(x, y):
+    """Behind bars, two red eyes."""
+    if not (2 <= x <= 13 and 3 <= y <= 12):
+        return None
+    if x in (2, 13) or y in (3, 12):
+        return (52, 52, 56)
+    if x in (4, 7, 8, 11):
+        return (134, 134, 140) if x in (4, 8) else (96, 96, 102)
+    return (226, 38, 28) if x in (5, 6, 9, 10) and y == 6 or x in (6, 9) and y == 7 else (16, 12, 20)
+
+
+front("freezer_front", freezer)
+front("monster_machine_front", monsters)

@@ -798,6 +798,10 @@ public class ModRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.COFFEE_BEANS), RecipeCategory.FOOD, ModItems.ROASTED_COFFEE_BEANS, 0.1F, 100).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output, RTTC.id("roasted_coffee_beans_from_smoking"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_TUBE, 8).pattern("GGG").pattern("P P").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FREEZER).pattern("WCW").pattern("PMP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("BCB").pattern("DMD").pattern("BCB").define('B', Items.IRON_BARS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.GEMS_DIAMOND)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

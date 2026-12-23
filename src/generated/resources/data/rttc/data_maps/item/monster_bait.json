@@ -1,0 +1,12 @@
+{
+  "values": {
+    "minecraft:blaze_rod": "minecraft:blaze",
+    "minecraft:bone": "minecraft:skeleton",
+    "minecraft:ender_pearl": "minecraft:enderman",
+    "minecraft:gunpowder": "minecraft:creeper",
+    "minecraft:magma_cream": "minecraft:magma_cube",
+    "minecraft:rotten_flesh": "minecraft:zombie",
+    "minecraft:slime_ball": "minecraft:slime",
+    "minecraft:string": "minecraft:spider"
+  }
+}

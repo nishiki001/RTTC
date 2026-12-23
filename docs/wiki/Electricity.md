@@ -121,6 +121,15 @@ ten times as fast. 100 V. Put it in front of your door.
 Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
 to it from below and from the sides.
 
+### Freezer
+
+| | | |
+|---|---|---|
+| Copper Winding | Circuit | Copper Winding |
+| Iron Plate | Machine Casing | Iron Plate |
+
+Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava, one in 5 seconds. It needs 100 V and 800 W. Fill it with buckets or a [fluid pipe](Pipes.md#fluid-pipes); what it makes comes out at the front, into a chest or a pipe if there is one. It keeps going with one kind at a time: the tank has to be empty before the other goes in.
+
 ## 1000 volts
 
 Everything so far runs on 100 V. With 1000 V, cables lose **only 0.1%** for each block instead of 1%, so power can come from far away. But **machines for 100 V blow up** when they are on the same cable: only the

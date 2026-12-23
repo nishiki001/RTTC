@@ -39,6 +39,31 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 - **Whoever sneaks isn't seen**, and nobody who is invisible.
 - It needs 100 V and 200 W. See [Electricity](Electricity.md). Right-click it for the number of monsters.
 
+## Monster Machine
+
+| | | |
+|---|---|---|
+| Iron Bars | Circuit | Iron Bars |
+| Diamond | Machine Casing | Diamond |
+| Iron Bars | Circuit | Iron Bars |
+
+**Put in what a monster drops, and out comes the monster.** One item makes 4 of them, one every 10 seconds, up to 3 blocks away. Build a room around it, with a [sentry gun](#sentry-gun) or a [Tesla coil](Electricity.md#tesla-coil) and hoppers in the floor.
+
+| Item | Monster |
+|---|---|
+| Rotten Flesh | Zombie |
+| Bone | Skeleton |
+| String | Spider |
+| Gunpowder | Creeper |
+| Slimeball | Slime |
+| Ender Pearl | Enderman |
+| Magma Cream | Magma Cube |
+| Blaze Rod | Blaze |
+
+- It needs **100 V and 4 kW**. Light doesn't matter, and nobody has to be near.
+- It waits when there are 8 of the kind within 8 blocks, or when there is no floor with room around it.
+- A **redstone signal stops it**. Sneak and right-click with an empty hand to take the items out.
+
 ## Sentry Gun
 
 | | | |

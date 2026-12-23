@@ -25,22 +25,28 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
+import io.github.nishiki001.rttc.content.gauge.Reading;
+import net.minecraft.network.chat.Component;
 
 /**
  * Items go into an inventory next to the pipe if one has room, otherwise on to another pipe, and back only from a dead end, after a wait
  * that gets longer each time: a full line would keep sending them to and fro otherwise. Without any way they wait. An item is always in exactly one place: it leaves here in the same call in which the next one takes it. Players are only
  * told when an item gets a new way; in between, the client moves it by itself.
  */
-public class ItemPipeBlockEntity extends BlockEntity {
+public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     /** Stacks in one pipe. */
     public static final int CAPACITY = 8;
     private static final int RETRY_INTERVAL = 8;
     private static final int MAX_BACKOFF = 4; // doublings, so 128 ticks
+    /** Items a minute, for a gauge that is all the way up. */
+    private static final int BUSY = 1200;
 
     private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
     private final List<PipeItem> items = new ArrayList<>();
     private boolean changed;
     private long lastTick;
+    @Nullable
+    private PipeMeter meter;
 
     public ItemPipeBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntities.ITEM_PIPE.get(), pos, state);
@@ -76,6 +82,9 @@ public class ItemPipeBlockEntity extends BlockEntity {
         if (!hasRoom()) {
             return false;
         }
+        if (this.meter != null) {
+            this.meter.add(level.getGameTime(), stack.getCount());
+        }
         PipeItem item = new PipeItem(stack, from, turns);
         item.to = findWay(level, item, false);
         this.items.add(item);
@@ -85,6 +94,16 @@ public class ItemPipeBlockEntity extends BlockEntity {
             sync(level); // its own turn is over, and the item would be gone for a tick
         }
         return true;
+    }
+
+    /** It counts from the first time that a gauge or a board asks. */
+    @Override
+    public Reading reading() {
+        if (this.meter == null) {
+            this.meter = new PipeMeter();
+        }
+        int items = this.meter.minute(this.level.getGameTime());
+        return new Reading(Math.min(1, items / (double) BUSY), Component.translatable("message.rttc.gauge.pipe", items));
     }
 
     void serverTick() {

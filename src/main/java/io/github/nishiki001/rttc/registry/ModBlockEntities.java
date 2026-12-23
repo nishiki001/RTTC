@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
+import io.github.nishiki001.rttc.content.freezer.FreezerBlockEntity;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.music.PhonographBlockEntity;
@@ -181,6 +183,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeMachineBlockEntity>> COFFEE_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("coffee_machine",
             () -> BlockEntityType.Builder.of(CoffeeMachineBlockEntity::new, ModBlocks.COFFEE_MACHINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreezerBlockEntity>> FREEZER = ModRegistries.BLOCK_ENTITY_TYPES.register("freezer",
+            () -> BlockEntityType.Builder.of(FreezerBlockEntity::new, ModBlocks.FREEZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MonsterMachineBlockEntity>> MONSTER_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("monster_machine",
+            () -> BlockEntityType.Builder.of(MonsterMachineBlockEntity::new, ModBlocks.MONSTER_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -362,6 +368,10 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.STEAMBOAT.get(), (boat, side) -> new InvWrapper(boat));
         event.registerBlockEntity(ElectricPort.CAPABILITY, TESLA_COIL.get(), (coil, side) -> coil.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, RADAR.get(), (radar, side) -> radar.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, FREEZER.get(), (freezer, side) -> freezer.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FREEZER.get(), (freezer, side) -> freezer.inlet);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, MONSTER_MACHINE.get(), (machine, side) -> machine.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MONSTER_MACHINE.get(), (machine, side) -> machine.bait);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

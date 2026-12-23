@@ -1,9 +1,12 @@
 package io.github.nishiki001.rttc.content.gauge;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraft.network.chat.Component;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.GlobalPos;
@@ -196,6 +199,20 @@ public final class GaugeTests {
         h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 4, 4));
         BlockPos.betweenClosed(2, 2, 4, 3, 4, 4).forEach(pos -> h.assertBlockProperty(pos, StationClockBlock.PART, StationClockBlock.SMALL));
         h.assertTrue(StationClockBlock.hours(0) == 6 && StationClockBlock.hours(6000) == 12 && StationClockBlock.hours(24000 * 5 + 18500) == 0.5F, "the time");
+        h.succeed();
+    }
+
+    /** Counts from the first look on, whole stacks. */
+    @GameTest(template = "empty")
+    public static void gaugeCountsWhatGoesThroughAPipe(GameTestHelper h) {
+        BlockPos pipe = new BlockPos(3, 2, 3);
+        h.setBlock(pipe, ModBlocks.ITEM_PIPES.get(PipeMaterial.STONE).get());
+        var entrance = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pipe), Direction.UP);
+        entrance.insertItem(0, new ItemStack(Items.COBBLESTONE, 5), false);
+        h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).part() == 0, "nobody asked before");
+        entrance.insertItem(0, new ItemStack(Items.COBBLESTONE, 30), false);
+        entrance.insertItem(0, new ItemStack(Items.COBBLESTONE, 30), false);
+        h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).equals(new Reading(0.05, Component.translatable("message.rttc.gauge.pipe", 60))), "60 items, not " + Reading.of(h.getLevel(), h.absolutePos(pipe)));
         h.succeed();
     }
 }

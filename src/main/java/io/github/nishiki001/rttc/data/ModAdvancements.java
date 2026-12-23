@@ -148,6 +148,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
                 task("passenger_tube", "bronze", ModItems.PASSENGER_TUBE, placed(ModBlocks.PASSENGER_TUBE.get()), "Good News, Everyone", "Build a tube for people"),
+                task("freezer", "accumulator", ModItems.FREEZER, placed(ModBlocks.FREEZER.get()), "Ice, Ice", "Put up a freezer"),
+                task("monster_machine", "accumulator", ModItems.MONSTER_MACHINE, placed(ModBlocks.MONSTER_MACHINE.get()), "What Could Go Wrong?", "Put up a monster machine"),
                 task("sprinkler", "steam_engine", ModItems.SPRINKLER, placed(ModBlocks.SPRINKLER.get()), "Scattered Showers", "Put down a sprinkler"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),

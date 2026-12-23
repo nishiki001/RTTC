@@ -50,6 +50,10 @@ is in it.
 
 Don't let a pipe touch the chest you take from, or items go straight back in.
 
+## How much goes through
+
+Put a [gauge](Gauge.md) on a pipe, or link a [display board](Control-Room.md#display-board) to it: it shows how many **items a minute** went through. It counts from the moment it is there. A full gauge is 1200 items a minute.
+
 ## Sorting
 
 Each arm of a Diamond Pipe has a colour. Right-click the pipe: there is a row for each colour. Click a slot with an item to put a picture of it

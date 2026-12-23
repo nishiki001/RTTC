@@ -179,6 +179,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         coffeeMachine();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
+        ModelFile freezer = electricMachine("freezer", "freezer_front"), monsters = electricMachine("monster_machine", "monster_machine_front");
+        horizontalBlock(ModBlocks.FREEZER.get(), state -> freezer);
+        horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
         phonograph();
         livestock();
         simpleBlock(ModBlocks.FLOOD_GATE.get(), models().cubeBottomTop("flood_gate", modLoc("block/flood_gate_side"), modLoc("block/flood_gate_bottom"), modLoc("block/boiler_top")));

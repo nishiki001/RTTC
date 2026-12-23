@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "DMD",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:monster_machine"
+  }
+}

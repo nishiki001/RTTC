@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/freezer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/freezer"
+    },
+    "facing=south": {
+      "model": "rttc:block/freezer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/freezer",
+      "y": 270
+    }
+  }
+}
