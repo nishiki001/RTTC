@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/grave",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/grave"
+    },
+    "facing=south": {
+      "model": "rttc:block/grave",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/grave",
+      "y": 270
+    }
+  }
+}

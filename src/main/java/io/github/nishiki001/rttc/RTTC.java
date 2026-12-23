@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc;
 
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
+import io.github.nishiki001.rttc.content.comfort.Graves;
+import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
@@ -63,6 +65,7 @@ public final class RTTC {
         modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener(ConfettiItem::onSetup);
         modBus.addListener(Timber::onSetup);
+        modBus.addListener(Graves::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, ParcelOrder.MAP).forEach(event::register));
@@ -89,6 +92,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Moon::onBonemeal);
         NeoForge.EVENT_BUS.addListener(HangGliderItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LightningTowers::onLightning); // only if nobody cancelled it
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Graves::onDrops);
+        NeoForge.EVENT_BUS.addListener(SleepingBagBlock::onSetSpawn);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(PoweredSuit::onAttributes);

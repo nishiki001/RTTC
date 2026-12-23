@@ -19,6 +19,7 @@ import io.github.nishiki001.rttc.content.party.GarlandItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.world.item.BedItem;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -291,6 +292,7 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
     public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> TRAMPOLINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRAMPOLINE, DyedBlock.item());
+    public static final DeferredItem<BedItem> SLEEPING_BAG = ModRegistries.ITEMS.register("sleeping_bag", () -> new BedItem(ModBlocks.SLEEPING_BAG.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> SOFA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOFA, DyedBlock.item());
     public static final DeferredItem<BlockItem> SMOKE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKE_MACHINE, DyedBlock.item());
     public static final DeferredItem<PocketWorkbenchItem> POCKET_WORKBENCH = ModRegistries.ITEMS.registerItem("pocket_workbench", PocketWorkbenchItem::new, new Item.Properties().stacksTo(1));

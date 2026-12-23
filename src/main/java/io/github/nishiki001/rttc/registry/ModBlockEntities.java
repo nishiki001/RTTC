@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
+import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
@@ -253,6 +254,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenVentBlockEntity>> OXYGEN_VENT = ModRegistries.BLOCK_ENTITY_TYPES.register("oxygen_vent",
             () -> BlockEntityType.Builder.of(OxygenVentBlockEntity::new, ModBlocks.OXYGEN_VENT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GraveBlockEntity>> GRAVE = ModRegistries.BLOCK_ENTITY_TYPES.register("grave",
+            () -> BlockEntityType.Builder.of(GraveBlockEntity::new, ModBlocks.GRAVE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReturnCapsuleBlockEntity>> RETURN_CAPSULE = ModRegistries.BLOCK_ENTITY_TYPES.register("return_capsule",
             () -> BlockEntityType.Builder.of(ReturnCapsuleBlockEntity::new, ModBlocks.RETURN_CAPSULE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MoonFieldBlockEntity>> MOON_FIELD = ModRegistries.BLOCK_ENTITY_TYPES.register("moon_field",

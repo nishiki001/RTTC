@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:sleeping_bag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.sleeping_bag.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:sleeping_bag"
+    },
+    "title": {
+      "translate": "advancements.rttc.sleeping_bag.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

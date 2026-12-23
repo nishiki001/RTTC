@@ -75,9 +75,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -199,6 +201,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         laserProjector();
         trampoline();
         sofa();
+        sleepingBag();
+        BlockModelBuilder grave = part("grave", "grave").texture("stone", mcLoc("block/stone"));
+        box(grave, "#stone", 1, 0, 1, 15, 2, 15);
+        box(grave, "#metal", 2, 2, 9, 14, 13, 12);
+        box(grave, "#stone", 3, 13, 9, 13, 14, 12);
+        horizontalBlock(ModBlocks.GRAVE.get(), grave);
         arcadeMachine();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
@@ -1349,6 +1357,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
             block.part().modelFile(pad).rotationY(90 * i).addModel().condition(side, false).end();
             block.part().modelFile(leg).rotationY(90 * i).addModel().condition(side, false).condition(before, false).end();
         }
+    }
+
+    /** The head is in the north. */
+    private void sleepingBag() {
+        BlockModelBuilder foot = cloth("sleeping_bag_foot", "minecraft:block/green_wool"), head = cloth("sleeping_bag_head", "minecraft:block/green_wool").texture("pillow", mcLoc("block/white_wool"));
+        box(foot, "#cloth", 1, 0, 0, 15, 3, 15);
+        box(head, "#cloth", 1, 0, 9, 15, 3, 16);
+        box(head, "#cloth", 1, 0, 1, 15, 1, 9);
+        box(head, "#pillow", 3, 1, 2, 13, 3, 8);
+        box(head, "#pillow", 1, 3, 9, 15, 3.5F, 11); // turned down
+        getVariantBuilder(ModBlocks.SLEEPING_BAG.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(state.getValue(BedBlock.PART) == BedPart.HEAD ? head : foot)
+                .rotationY(((int) state.getValue(BedBlock.FACING).toYRot() + 180) % 360).build(), BedBlock.OCCUPIED);
     }
 
     /** Whoever sits on it looks north. */

@@ -6,6 +6,26 @@ Things to carry and wear. The [recipes](Recipes.md#gear) are easy; the Rock Dril
 
 Right-click it to open: room for **18 stacks**, which stay in it wherever it goes. It doesn't fit into another backpack or a shulker box. Craft it with dye to colour it.
 
+## Sleeping Bag
+
+![A camp with a sleeping bag, and a grave](images/sleeping_bag.png)
+
+| | | |
+|---|---|---|
+| Leather | White Wool | White Wool |
+
+Any wool will do. **Sleep anywhere without losing your bed at home**: when you die, you still come back there. Put it on the ground, right-click it at night, and in the morning **sneak and right-click** it with an empty hand to roll it up. It is as safe as a bed: no monsters may be near.
+
+## Graves
+
+When you die, your things wait for you in a **grave** right there, and the chat tells you where. They don't burn or disappear, however long you take. If you fell into the void, it stands above the hole.
+
+- **Right-click** the grave to get everything back. You wear your armour again at once.
+- Your friends can do that for you, too. Breaking it drops everything.
+- Experience isn't kept. That is as always.
+
+Don't want graves on your server? `/gamerule rttcGraves false`. With `keepInventory` there are none either.
+
 ## Wrench
 
 | | | |

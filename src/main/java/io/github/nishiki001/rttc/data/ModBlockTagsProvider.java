@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.comfort.GraveBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.machine.TwoHigh;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -41,7 +43,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GRAVE.get(), ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
         for (KineticMaterial material : KineticMaterial.values()) {
             tag(material.tool).add(ModBlocks.SHAFTS.get(material).get(), ModBlocks.GEARBOXES.get(material).get(), ModBlocks.CLUTCHES.get(material).get());
@@ -168,8 +170,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.WRENCH_TAKES_DOWN).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.HOPPER);
         for (var entry : ModRegistries.BLOCKS.getEntries()) {
             Block block = entry.get();
-            if (ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
-                continue; // nor are vanilla's doors and gates
+            if (block instanceof BedBlock || block instanceof GraveBlock || ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
+                continue; // nor are vanilla's beds, doors and gates
             }
             if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
                     || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block.defaultBlockState().hasProperty(TwoHigh.HALF))) {

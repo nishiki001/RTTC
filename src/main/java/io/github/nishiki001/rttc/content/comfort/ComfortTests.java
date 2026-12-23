@@ -3,19 +3,26 @@ package io.github.nishiki001.rttc.content.comfort;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -103,5 +110,101 @@ public final class ComfortTests {
             h.assertTrue(h.getLevel().getEntitiesOfClass(SofaSeat.class, h.getBounds()).isEmpty(), "no seat is left");
             h.succeed();
         });
+    }
+
+    private static void leave(GameTestHelper h, ServerPlayer player) {
+        h.getLevel().getServer().getPlayerList().remove(player);
+    }
+
+    /** All of it is in the grave, not on the ground, also after it was saved; the owner wears their armour again. */
+    @GameTest(template = EMPTY)
+    public static void graveKeepsEverything(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(Vec3.atBottomCenterOf(h.absolutePos(AT)));
+        player.getInventory().add(new ItemStack(Items.DIAMOND, 5));
+        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+        player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        player.die(h.getLevel().damageSources().generic());
+        h.assertBlockPresent(ModBlocks.GRAVE.get(), AT);
+        h.assertTrue(player.getInventory().isEmpty() && h.getEntities(EntityType.ITEM, AT, 3).isEmpty(), "nothing lies around");
+        GraveBlockEntity grave = h.getBlockEntity(AT);
+        grave.loadWithComponents(grave.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        player.setHealth(20);
+        BlockPos pos = h.absolutePos(AT);
+        h.getBlockState(AT).useWithoutItem(h.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        leave(h, player);
+        h.assertTrue(player.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE) && player.getInventory().countItem(Items.DIAMOND) == 5 && player.getInventory().countItem(Items.SHIELD) == 1, "all is back");
+        h.assertBlockPresent(Blocks.AIR, AT);
+        h.assertTrue(h.getEntities(EntityType.ITEM, AT, 3).isEmpty(), "and only once");
+        h.succeed();
+    }
+
+    /** Broken, it drops them. Without the rule, or with nothing to keep, there is none. */
+    @GameTest(template = EMPTY)
+    public static void graveOnlyWhenNeeded(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(Vec3.atBottomCenterOf(h.absolutePos(AT)));
+        player.die(h.getLevel().damageSources().generic());
+        h.assertBlockPresent(Blocks.AIR, AT);
+        GameRules.BooleanValue rule = h.getLevel().getGameRules().getRule(Graves.rule());
+        rule.set(false, h.getLevel().getServer());
+        player.getInventory().add(new ItemStack(Items.EMERALD));
+        player.die(h.getLevel().damageSources().generic());
+        rule.set(true, h.getLevel().getServer());
+        h.assertBlockPresent(Blocks.AIR, AT);
+        h.assertItemEntityCountIs(Items.EMERALD, AT, 3, 1);
+        h.killAllEntities();
+        player.getInventory().add(new ItemStack(Items.DIAMOND, 3));
+        player.die(h.getLevel().damageSources().generic());
+        leave(h, player);
+        h.destroyBlock(AT);
+        h.assertItemEntityCountIs(Items.DIAMOND, AT, 3, 3);
+        h.killAllEntities();
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void graveFindsRoom(GameTestHelper h) {
+        BlockPos.betweenClosed(AT.offset(-1, 0, -1), AT.offset(1, 1, 1)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos pos = h.absolutePos(AT), beside = Graves.place(h.getLevel(), pos);
+        h.assertTrue(beside != null && !beside.equals(pos) && beside.distManhattan(pos) <= 2 && h.getLevel().getBlockState(beside).canBeReplaced(), "close by, not " + beside);
+        h.setBlock(AT, Blocks.CHEST);
+        h.assertTrue(!pos.equals(Graves.place(h.getLevel(), pos)), "never in the place of a chest");
+        h.setBlock(AT, Blocks.LAVA);
+        h.assertTrue(pos.equals(Graves.place(h.getLevel(), pos)), "lava may go");
+        h.setBlock(AT, Blocks.STONE);
+        BlockPos fallen = Graves.place(h.getLevel(), pos.atY(h.getLevel().getMinBuildHeight() - 40));
+        h.assertTrue(fallen != null && fallen.getY() > h.getLevel().getMinBuildHeight(), "out of the void, not at " + fallen);
+        BlockPos.betweenClosed(AT.offset(-1, 0, -1), AT.offset(1, 1, 1)).forEach(p -> h.setBlock(p, Blocks.AIR));
+        h.succeed();
+    }
+
+    /** One lies low in it, keeps the bed at home, and rolls it up in one piece. */
+    @GameTest(template = EMPTY)
+    public static void sleepingBagKeepsHome(GameTestHelper h) {
+        BlockState foot = ModBlocks.SLEEPING_BAG.get().defaultBlockState().setValue(BedBlock.FACING, Direction.EAST);
+        h.setBlock(AT, foot);
+        h.setBlock(AT.east(), foot.setValue(BedBlock.PART, BedPart.HEAD));
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        BlockPos pos = h.absolutePos(AT), home = pos.above(50);
+        player.setPos(Vec3.atBottomCenterOf(pos.south()));
+        player.setRespawnPosition(h.getLevel().dimension(), home, 0, false, false);
+        player.setRespawnPosition(h.getLevel().dimension(), pos, 0, false, true);
+        boolean kept = home.equals(player.getRespawnPosition());
+        player.startSleeping(pos.east());
+        double lying = player.getY() - pos.getY();
+        player.stopSleeping();
+        player.setShiftKeyDown(true);
+        h.getBlockState(AT).useWithoutItem(h.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        leave(h, player);
+        h.assertTrue(kept, "the bed at home stays");
+        h.assertTrue(lying == SleepingBagBlock.LYING, "should lie low, not " + lying);
+        h.assertBlockPresent(Blocks.AIR, AT);
+        h.assertBlockPresent(Blocks.AIR, AT.east());
+        h.assertTrue(player.getInventory().countItem(ModItems.SLEEPING_BAG.get()) == 1 && h.getEntities(EntityType.ITEM, AT, 3).isEmpty(), "one bag, not two");
+        h.succeed();
     }
 }

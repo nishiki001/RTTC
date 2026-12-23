@@ -308,7 +308,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
 - [x] E. **Walnut and maple** (see the farm): wood, nuts, syrup and pancakes.
 - [x] F. **Trampoline** and **sofa** for a base.
-- [ ] G. Quality of life: a sleeping bag, a grave that keeps your things, and what else turns up.
+- [x] G. Quality of life: a **sleeping bag**, and a **grave** that keeps your things.
 
 **R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)
 - [ ] Schedules like in Create: a list of named stations with a condition for leaving each (time, loaded, empty, redstone), given to a locomotive, which then finds its own way over switches. Own design, no code or textures of Create.

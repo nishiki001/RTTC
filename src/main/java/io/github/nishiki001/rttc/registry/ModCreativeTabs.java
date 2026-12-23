@@ -89,6 +89,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEEL_HOE.get());
                         out.accept(ModItems.STEEL_SWORD.get());
                         out.accept(ModItems.BACKPACK.get());
+                        out.accept(ModItems.SLEEPING_BAG.get());
                         out.accept(ModItems.DIVING_HELMET.get());
                         out.accept(ModItems.ROCK_DRILL.get());
                         out.accept(ModItems.WHISTLE.get());

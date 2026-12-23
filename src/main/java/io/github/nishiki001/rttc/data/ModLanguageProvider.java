@@ -960,6 +960,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.trampoline", "Trampoline");
         add("jei.rttc.trampoline", "Jump on it: it throws you higher each time, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts. Right-click it with a dye for another colour.");
         add("block.rttc.sofa", "Sofa");
+        add("block.rttc.sleeping_bag", "Sleeping Bag");
+        add("jei.rttc.sleeping_bag", "Sleep through the night anywhere: you still come back to your bed at home when you die. Sneak and right-click with an empty hand to roll it up.");
+        add("message.rttc.sleeping_bag.not_here", "You can't sleep here");
+        add("block.rttc.grave", "Grave");
+        add("message.rttc.grave", "Your things are in a grave at %s, %s, %s");
+        add("message.rttc.grave.of", "Grave of %s, with %s stacks");
+        add("gamerule.rttcGraves", "Keep the things of dead players in a grave");
         add("jei.rttc.sofa", "Right-click it to sit down, and sneak to get up. Several side by side are one long sofa. Right-click it with a dye for another colour.");
         add("block.rttc.arcade_machine", "Arcade Machine");
         add("gui.rttc.arcade.worm", "Worm");

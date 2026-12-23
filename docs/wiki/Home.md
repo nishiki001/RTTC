@@ -29,6 +29,7 @@ All other pages look at one thing each, with every number. The list at the side 
 - No wooden tools. Flint tools replace them.
 - Furnaces and blast furnaces can't make iron. You need a [bloomery](Bloomery.md), or much later an [Electric Furnace](Electricity.md#machines).
 - Gravel drops flint about 1 time in 3 (normally 1 in 10).
+- When you die, your things stay in a [grave](Gear.md#graves).
 - The game always uses the old "Programmer Art" textures.
 
 ## Credits

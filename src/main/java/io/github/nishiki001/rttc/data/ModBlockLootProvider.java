@@ -9,6 +9,8 @@ import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
@@ -104,6 +106,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.SMOKE_MACHINE.get());
         dyed(ModBlocks.TRAMPOLINE.get());
         dyed(ModBlocks.SOFA.get());
+        add(ModBlocks.SLEEPING_BAG.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
         dyed(ModBlocks.LASER_PROJECTOR.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
