@@ -114,6 +114,6 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 | 4 to 7 | 3 or 4 | Strays from 4, Cave Spiders from 5, Pillagers from 6, Vindicators from 7 | Diamonds, Emeralds, Blaze Rods, Crossbows |
 | 8 to 10 | 5 | Witches | Totems of Undying, Tridents, Enchanted Golden Apples, Wither Skeleton Skulls |
 
-From level 3 on the last wave brings **a giant Husk** with 70 health and more. More players mean more monsters.
+From level 3 on the last wave brings **a giant Husk** with 70 health and more. More players mean more monsters. **One sentry gun is enough for level 1, but not for level 3**, and level 10 takes about five and 500 Bullets, or you and your friends.
 
 It must stand under the **open sky**, outside of a force field, and somebody has to stay within 64 blocks. A wave that isn't beaten in 5 minutes gives up, and that counts as lost. After a raid that you won it needs 10 minutes of rest, after a lost one a minute.

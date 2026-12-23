@@ -56,9 +56,14 @@ public record Raider(BlockPos siren, long raid) {
         private static final int STRIKE = 20;
         /** From the middle of the siren, in blocks. */
         private static final double REACH = 2.2;
+        /** Strikes without getting nearer until it tries another way, as from a cliff or a roof. */
+        private static final int PATIENCE = 15;
         private final PathfinderMob mob;
         private final Raider raider;
         private int wait;
+        /** How near it has come, and how many strikes ago that was. */
+        private double nearest = Double.MAX_VALUE;
+        private int stuck;
 
         March(PathfinderMob mob, Raider raider) {
             this.mob = mob;
@@ -84,6 +89,15 @@ public record Raider(BlockPos siren, long raid) {
             }
             this.wait = STRIKE;
             Vec3 middle = Vec3.atCenterOf(this.raider.siren);
+            double distance = this.mob.position().distanceTo(middle);
+            if (distance < this.nearest - 1) {
+                this.nearest = distance;
+                this.stuck = 0;
+            } else if (++this.stuck > PATIENCE && siren.startAgain(this.mob, distance)) {
+                this.nearest = Double.MAX_VALUE;
+                this.stuck = 0;
+                return;
+            }
             if (this.mob.getBoundingBox().distanceToSqr(middle) < REACH * REACH) {
                 this.mob.getNavigation().stop();
                 this.mob.getLookControl().setLookAt(middle);

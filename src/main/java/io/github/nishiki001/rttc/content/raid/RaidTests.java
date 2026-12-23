@@ -93,6 +93,25 @@ public final class RaidTests {
         });
     }
 
+    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_stuck", timeoutTicks = 1000)
+    public static void raiderOnARoofFindsAnotherWay(GameTestHelper h) {
+        ServerPlayer player = player(h);
+        RaidSirenBlockEntity siren = siren(h);
+        BlockPos roof = new BlockPos(1, 7, 1);
+        h.runAfterDelay(2, () -> h.assertTrue(siren.sound(), "should begin"));
+        h.runAfterDelay(FIRST, () -> {
+            h.setBlock(roof, Blocks.STONE);
+            raiders(h).stream().skip(1).forEach(Mob::kill);
+            raiders(h).getFirst().teleportTo(h.absoluteVec(roof.above().getBottomCenter()).x, h.absolutePos(roof.above()).getY(), h.absoluteVec(roof.above().getBottomCenter()).z);
+        });
+        h.runAfterDelay(FIRST + 60, () -> h.assertTrue(raiders(h).getFirst().getY() > h.absolutePos(roof).getY(), "should be stuck up there"));
+        h.runAfterDelay(FIRST + 500, () -> {
+            h.assertTrue(siren.strength() < RaidSirenBlockEntity.STRENGTH, "should have come down and to the siren");
+            h.setBlock(SIREN, Blocks.AIR);
+            h.runAfterDelay(20, () -> close(h, player));
+        });
+    }
+
     /** The raiders vanish with it, and a loaded one still knows its raid. */
     @GameTest(template = EMPTY, skyAccess = true, batch = "raid_broken", timeoutTicks = 400)
     public static void raidEndsWithItsSiren(GameTestHelper h) {

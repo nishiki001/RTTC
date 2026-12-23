@@ -25,6 +25,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -194,6 +195,18 @@ public class RaidSirenBlockEntity extends BlockEntity implements Panelled, Descr
         } else {
             win();
         }
+    }
+
+    /** Somewhere else, for a raider that is stuck far away. Those who stand at a wall close by stay there. */
+    boolean startAgain(Mob mob, double distance) {
+        Vec3 place = distance < this.near * 0.6 ? null : Wave.place((ServerLevel) this.level, this.worldPosition, mob, this.from, this.near, this.far);
+        if (place == null) {
+            return false;
+        }
+        Raider.poof(mob);
+        mob.teleportTo(place.x, place.y, place.z);
+        Raider.poof(mob);
+        return true;
     }
 
     /** By a raider. */

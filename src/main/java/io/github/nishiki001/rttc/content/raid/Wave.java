@@ -115,7 +115,7 @@ final class Wave {
 
     /** On dry ground, in a chunk where things move. */
     @Nullable
-    private static Vec3 place(ServerLevel level, BlockPos siren, Mob mob, Direction from, int near, int far) {
+    static Vec3 place(ServerLevel level, BlockPos siren, Mob mob, Direction from, int near, int far) {
         RandomSource random = level.random;
         for (int i = 0; i < TRIES; i++) {
             double angle = Math.atan2(from.getStepZ(), from.getStepX()) + (random.nextDouble() * 2 - 1) * SPREAD, distance = Mth.lerp(random.nextDouble(), near, far);
