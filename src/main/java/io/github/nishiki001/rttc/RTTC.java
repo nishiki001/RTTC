@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
+import io.github.nishiki001.rttc.content.village.Engineer;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import io.github.nishiki001.rttc.machine.Carrier;
@@ -49,13 +51,14 @@ public final class RTTC {
         modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
-        modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MonsterBait.MAP));
+        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, ParcelOrder.MAP).forEach(event::register));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(FlashPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(Engineer::onTrades);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStopped);
         NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);

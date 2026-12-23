@@ -211,3 +211,36 @@ for y, row in enumerate(SIGN.split()):
         if c != ".":
             sign.putpixel((x, y), (*((255, 84, 70) if c == "R" else shade(STEEL, 0.6)), 255))
 sign.save(OUT.parent / "item/neon_sign.png")
+
+CREOSOTED, BOARD = [(38, 24, 14), (66, 44, 26), (92, 64, 38), (116, 84, 52)], [(150, 126, 84), (206, 184, 136), (236, 220, 180)]
+BLUEPRINT = [(24, 52, 116), (40, 78, 156), (150, 186, 236), (236, 244, 255)]
+
+
+def office(kind):
+    def pixel(x, y):
+        rim = min(x, y, 15 - x, 15 - y)
+        if rim == 0:
+            return CREOSOTED, 0.35
+        if kind == "front":
+            return (CREOSOTED, 0.1) if rim == 1 else (BOARD, 0.9 if y < 11 else 0.7)
+        if kind == "top" and (x in (7, 8) or y in (7, 8)):  # tied up with string
+            return BOARD, 0.6
+        return CREOSOTED, 0.15 if y % 5 == 0 else 0.7
+    return pixel
+
+
+for kind in ("front", "side", "top"):
+    draw(f"parcel_office_{kind}", office(kind))
+
+
+def plan(x, y):
+    """A gear on blue paper."""
+    far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+    if x in (1, 14) or y in (1, 14):
+        return BLUEPRINT, 0.95
+    if 3 < far < 4.4 or far < 1.4 or 4 < far < 5.8 and (x in (7, 8) or y in (7, 8)):
+        return BLUEPRINT, 0.9
+    return BLUEPRINT, 0.45 if x % 4 == 0 or y % 4 == 0 else 0.22
+
+
+draw("drafting_table_top", plan)

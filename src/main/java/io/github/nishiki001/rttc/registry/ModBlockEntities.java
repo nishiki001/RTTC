@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlockEntity;
+import io.github.nishiki001.rttc.content.storage.CollectorBlockEntity;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
 import io.github.nishiki001.rttc.content.experience.ExperienceDrainBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
@@ -193,6 +195,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ExperienceDrainBlockEntity::new, ModBlocks.EXPERIENCE_DRAIN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> NEON_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("neon_sign",
             () -> BlockEntityType.Builder.of(NeonSignBlockEntity::new, ModBlocks.NEON_SIGN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CollectorBlockEntity>> COLLECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("collector",
+            () -> BlockEntityType.Builder.of(CollectorBlockEntity::new, ModBlocks.COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParcelOfficeBlockEntity>> PARCEL_OFFICE = ModRegistries.BLOCK_ENTITY_TYPES.register("parcel_office",
+            () -> BlockEntityType.Builder.of(ParcelOfficeBlockEntity::new, ModBlocks.PARCEL_OFFICE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -379,6 +385,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MONSTER_MACHINE.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MONSTER_MACHINE.get(), (machine, side) -> machine.bait);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

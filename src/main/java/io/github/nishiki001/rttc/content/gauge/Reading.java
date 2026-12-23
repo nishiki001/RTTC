@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gauge;
 
+import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -24,7 +25,11 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /** What a gauge shows: how full or how busy something is, from 0 to 1, and that in words. */
-public record Reading(double part, Component text) {
+public record Reading(double part, String big, Component text) {
+    public Reading(double part, Component text) {
+        this(part, Math.round(part * 100) + "%", text);
+    }
+
     /** The highest value of the dial, and of redstone. */
     static final int FULL = 15;
 
@@ -82,6 +87,9 @@ public record Reading(double part, Component text) {
         BlockEntity entity = chunk.getBlockEntity(pos);
         if (entity instanceof Source source) {
             return source.reading();
+        }
+        if (state.is(ModBlocks.STATION_RAIL)) {
+            return Timetable.read(level, pos);
         }
         KineticNetwork shafts = KineticNetworks.at(level, pos);
         if (shafts != null) {

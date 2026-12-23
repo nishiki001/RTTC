@@ -167,6 +167,14 @@ M18, more to do with power (talked over with Gemini):
 91. [x] **Pipe meter**: items a minute on a gauge or a display board.
     Not: elevator (tubes, zip lines and teleporters are enough, and a floor that moves lets people fall through), weather machine, incinerator (the recycler eats everything), Ferris wheel.
 
+M19, a reason to build it all (talked over with Gemini):
+92. [x] **Item collector**: pulls in what lies around it and puts it into a chest or pipe.
+93. [x] **Parcel office**: somebody far away wants so many of something, and pays in emeralds. Works with pipes.
+94. [x] **Engineer**: a villager who works at a drafting table, buys what we make and sells parts.
+95. [x] **Departure board**: a display board on a station rail says when the next train is due.
+96. [ ] **Moon rocket**: the end goal. A big multiblock that needs every branch of the mod; it takes off, and there is something to bring home.
+    Not: vending block, ferry, concrete machine (the flood gate wets powder).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

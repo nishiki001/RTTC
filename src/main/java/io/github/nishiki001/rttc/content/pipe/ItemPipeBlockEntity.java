@@ -103,7 +103,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
             this.meter = new PipeMeter();
         }
         int items = this.meter.minute(this.level.getGameTime());
-        return new Reading(Math.min(1, items / (double) BUSY), Component.translatable("message.rttc.gauge.pipe", items));
+        return new Reading(Math.min(1, items / (double) BUSY), items + "/m", Component.translatable("message.rttc.gauge.pipe", items));
     }
 
     void serverTick() {

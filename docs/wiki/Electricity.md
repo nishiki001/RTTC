@@ -121,6 +121,16 @@ ten times as fast. 100 V. Put it in front of your door.
 Makes up to **200 W with 100 V** out of nothing but sunlight, so about 10 of them for a small workshop. It is weaker in the morning, in the evening and in the rain, and makes nothing at night, so add an [accumulator](#accumulator). It must see the sky. Cables connect
 to it from below and from the sides.
 
+### Item Collector
+
+| | | |
+|---|---|---|
+| | Hopper | |
+| Copper Winding | Machine Casing | Copper Winding |
+| | Circuit | |
+
+Once a second it puts **everything that lies within 6 blocks** (3 up and down) into the chests and pipes that touch it. For farms, [monster machines](Defence.md#monster-machine) and quarries that throw things on the ground. It needs 100 V, and only 50 J for each stack. A redstone signal stops it. It also takes things off [conveyor belts](Conveyor-Belts.md), so keep it away from those.
+
 ### Freezer
 
 | | | |

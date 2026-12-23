@@ -37,6 +37,8 @@ A **Station Rail** makes a train wait when its first cart drives onto it. It lea
 - when **nothing has been loaded or unloaded for 5 seconds**, or
 - at once when the rail gets a **redstone signal**.
 
+**When does the next train come?** Link a [display board](Control-Room.md#display-board) to the station rail. After two trains it knows how often they come, and counts down to the next one. It says HERE while one waits.
+
 **Where the rails end behind the station, the locomotive turns round** and goes back. So one track with a station at each end is already a working line.
 
 Load and unload with

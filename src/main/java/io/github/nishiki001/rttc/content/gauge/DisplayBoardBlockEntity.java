@@ -28,6 +28,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
     @Nullable
     private BlockPos away;
     private int percent = NOTHING;
+    private String big = "--";
     private Block block = Blocks.AIR;
 
     public DisplayBoardBlockEntity(BlockPos pos, BlockState state) {
@@ -40,6 +41,11 @@ public class DisplayBoardBlockEntity extends BlockEntity {
 
     public int percent() {
         return this.percent;
+    }
+
+    /** The big text: the percentage, if the block has nothing better. */
+    public String big() {
+        return this.big;
     }
 
     /** What is measured, for its name. */
@@ -55,9 +61,11 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         }
         Reading reading = Reading.of(level, target);
         int percent = reading == null ? NOTHING : (int) Math.round(reading.part() * 100);
+        String big = reading == null ? "--" : reading.big();
         Block block = level.getBlockState(target).getBlock();
-        if (percent != this.percent || block != this.block) {
+        if (percent != this.percent || !big.equals(this.big) || block != this.block) {
             this.percent = percent;
+            this.big = big;
             this.block = block;
             setChanged();
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -80,6 +88,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
             tag.putLong(AWAY, this.away.asLong());
         }
         tag.putInt("percent", this.percent);
+        tag.putString("big", this.big);
         tag.putString("block", BuiltInRegistries.BLOCK.getKey(this.block).toString());
     }
 
@@ -89,6 +98,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         this.away = tag.contains(AWAY) ? BlockPos.of(tag.getLong(AWAY)) : null;
         if (tag.contains("block")) {
             this.percent = tag.getInt("percent");
+            this.big = tag.contains("big") ? tag.getString("big") : this.percent == NOTHING ? "--" : this.percent + "%";
             this.block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(tag.getString("block")));
         }
     }

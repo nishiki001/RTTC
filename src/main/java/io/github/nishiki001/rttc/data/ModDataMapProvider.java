@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
@@ -26,6 +27,31 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
                 .add(ModItems.RICE, new Compostable(0.3F), false)
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
+        builder(ParcelOrder.MAP)
+                .add(ModItems.BRONZE_INGOT, new ParcelOrder(32, 6), false)
+                .add(ModItems.STEEL_INGOT, new ParcelOrder(16, 6), false)
+                .add(ModItems.TIN_INGOT, new ParcelOrder(32, 4), false)
+                .add(ModItems.IRON_PLATE, new ParcelOrder(24, 6), false)
+                .add(ModItems.COKE, new ParcelOrder(48, 5), false)
+                .add(ModItems.TREATED_PLANKS, new ParcelOrder(64, 6), false)
+                .add(ModItems.CIRCUIT, new ParcelOrder(8, 10), false)
+                .add(ModItems.COPPER_CABLE, new ParcelOrder(32, 5), false)
+                .add(ModItems.CANNED_FOOD, new ParcelOrder(24, 7), false)
+                .add(ModItems.COFFEE, new ParcelOrder(8, 6), false)
+                .add(ModItems.ASPHALT, new ParcelOrder(64, 7), false)
+                .add(ModItems.FLOUR, new ParcelOrder(32, 3), false)
+                .add(ModItems.FIRE_BRICKS, new ParcelOrder(16, 6), false)
+                .add(ModItems.DYNAMITE, new ParcelOrder(16, 7), false)
+                .add(ModItems.BATTERY, new ParcelOrder(4, 10), false)
+                .add(Items.GLASS.builtInRegistryHolder(), new ParcelOrder(64, 5), false)
+                .add(Items.BRICKS.builtInRegistryHolder(), new ParcelOrder(32, 5), false)
+                .add(Items.ICE.builtInRegistryHolder(), new ParcelOrder(32, 5), false)
+                .add(Items.BREAD.builtInRegistryHolder(), new ParcelOrder(32, 5), false)
+                .add(Items.WHITE_WOOL.builtInRegistryHolder(), new ParcelOrder(32, 5), false)
+                .add(Items.RAIL.builtInRegistryHolder(), new ParcelOrder(64, 6), false)
+                .add(Items.PAPER.builtInRegistryHolder(), new ParcelOrder(64, 4), false)
+                .add(Items.LEATHER.builtInRegistryHolder(), new ParcelOrder(16, 4), false)
+                .add(Items.REDSTONE_LAMP.builtInRegistryHolder(), new ParcelOrder(8, 5), false);
         builder(MonsterBait.MAP)
                 .add(Items.ROTTEN_FLESH.builtInRegistryHolder(), EntityType.ZOMBIE, false)
                 .add(Items.BONE.builtInRegistryHolder(), EntityType.SKELETON, false)

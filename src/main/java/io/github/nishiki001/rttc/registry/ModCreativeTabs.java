@@ -80,6 +80,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.DRAFTING_TABLE.get());
+                        out.accept(ModItems.PARCEL_OFFICE.get());
+                        out.accept(ModItems.COLLECTOR.get());
                         out.accept(ModItems.NEON_SIGN.get());
                         out.accept(ModItems.EXPERIENCE_DRAIN.get());
                         out.accept(ModItems.MONSTER_MACHINE.get());

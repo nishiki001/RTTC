@@ -641,4 +641,22 @@ public final class TrainTests {
             h.succeed();
         });
     }
+
+    /** Two trains make a timetable. */
+    @GameTest(template = "empty")
+    public static void stationKnowsWhenTheNextOneComes(GameTestHelper h) {
+        BlockPos station = h.absolutePos(new BlockPos(3, 2, 3));
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 2, 3), ModBlocks.STATION_RAIL.get());
+        long now = h.getLevel().getGameTime();
+        Timetable times = Timetable.of(h.getLevel());
+        times.arrive(station, now - 1300);
+        times.leave(station);
+        h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("--"), "one isn't enough");
+        times.arrive(station, now - 100);
+        h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("HERE"), "waits");
+        times.leave(station);
+        h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("0:55"), "every minute, 5 seconds ago, not " + Timetable.read(h.getLevel(), station).big());
+        h.succeed();
+    }
 }

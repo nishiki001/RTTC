@@ -37,6 +37,7 @@ public final class RTTCDataGen {
         gen.addProvider(event.includeServer(), new RuinProvider(out));
         gen.addProvider(event.includeServer(), new ModGrassLoot.Modifiers(out, lookup));
         gen.addProvider(event.includeServer(), new AdvancementProvider(out, lookup, files, List.of(new ModAdvancements())));
+        gen.addProvider(event.includeServer(), new ModPoiTagsProvider(out, lookup, files));
         gen.addProvider(event.includeServer(), new ModDataMapProvider(out, lookup));
         ModBlockTagsProvider blockTags = gen.addProvider(event.includeServer(), new ModBlockTagsProvider(out, lookup, files));
         gen.addProvider(event.includeServer(), new ModItemTagsProvider(out, lookup, blockTags.contentsGetter(), files));

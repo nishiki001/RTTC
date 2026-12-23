@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:bronze",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:parcel_office",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.parcel_office.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:parcel_office"
+    },
+    "title": {
+      "translate": "advancements.rttc.parcel_office.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/parcel_office",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/parcel_office"
+    },
+    "facing=south": {
+      "model": "rttc:block/parcel_office",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/parcel_office",
+      "y": 270
+    }
+  }
+}

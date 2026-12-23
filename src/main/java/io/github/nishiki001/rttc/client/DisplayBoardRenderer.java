@@ -32,7 +32,7 @@ final class DisplayBoardRenderer implements BlockEntityRenderer<DisplayBoardBloc
         pose.translate(0.5, 0.5, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-board.getBlockState().getValue(HangingBlock.FACING).toYRot()));
         pose.translate(0, 0, GLASS);
-        write(percent == DisplayBoardBlockEntity.NOTHING ? "--" : percent + "%", 0.13F, NUMBER, BRIGHT, pose, buffers);
+        write(board.big(), 0.13F, NUMBER, BRIGHT, pose, buffers);
         if (percent != DisplayBoardBlockEntity.NOTHING) {
             write(board.block().getName().getString(), 0.34F, NAME, DIM, pose, buffers);
             VertexConsumer quads = buffers.getBuffer(RenderType.textBackground());

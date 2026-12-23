@@ -22,6 +22,7 @@
 - [Zip Line](Zip-Line.md)
 - [Passenger Tube](Passenger-Tube.md)
 - [Liquid Experience](Experience.md)
+- [Trade](Trade.md)
 - [Ruins](Ruins.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)

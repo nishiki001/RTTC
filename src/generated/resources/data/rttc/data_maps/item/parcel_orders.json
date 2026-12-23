@@ -1,0 +1,100 @@
+{
+  "values": {
+    "minecraft:bread": {
+      "count": 32,
+      "emeralds": 5
+    },
+    "minecraft:bricks": {
+      "count": 32,
+      "emeralds": 5
+    },
+    "minecraft:glass": {
+      "count": 64,
+      "emeralds": 5
+    },
+    "minecraft:ice": {
+      "count": 32,
+      "emeralds": 5
+    },
+    "minecraft:leather": {
+      "count": 16,
+      "emeralds": 4
+    },
+    "minecraft:paper": {
+      "count": 64,
+      "emeralds": 4
+    },
+    "minecraft:rail": {
+      "count": 64,
+      "emeralds": 6
+    },
+    "minecraft:redstone_lamp": {
+      "count": 8,
+      "emeralds": 5
+    },
+    "minecraft:white_wool": {
+      "count": 32,
+      "emeralds": 5
+    },
+    "rttc:asphalt": {
+      "count": 64,
+      "emeralds": 7
+    },
+    "rttc:battery": {
+      "count": 4,
+      "emeralds": 10
+    },
+    "rttc:bronze_ingot": {
+      "count": 32,
+      "emeralds": 6
+    },
+    "rttc:canned_food": {
+      "count": 24,
+      "emeralds": 7
+    },
+    "rttc:circuit": {
+      "count": 8,
+      "emeralds": 10
+    },
+    "rttc:coffee": {
+      "count": 8,
+      "emeralds": 6
+    },
+    "rttc:coke": {
+      "count": 48,
+      "emeralds": 5
+    },
+    "rttc:copper_cable": {
+      "count": 32,
+      "emeralds": 5
+    },
+    "rttc:dynamite": {
+      "count": 16,
+      "emeralds": 7
+    },
+    "rttc:fire_bricks": {
+      "count": 16,
+      "emeralds": 6
+    },
+    "rttc:flour": {
+      "count": 32,
+      "emeralds": 3
+    },
+    "rttc:iron_plate": {
+      "count": 24,
+      "emeralds": 6
+    },
+    "rttc:steel_ingot": {
+      "count": 16,
+      "emeralds": 6
+    },
+    "rttc:tin_ingot": {
+      "count": 32,
+      "emeralds": 4
+    },
+    "rttc:treated_planks": {
+      "count": 64,
+      "emeralds": 6
+    }
+  }
+}

@@ -924,3 +924,17 @@ def monsters(x, y):
 
 front("freezer_front", freezer)
 front("monster_machine_front", monsters)
+
+
+def funnel(x, y):
+    """Into the dark."""
+    rim = min(x, y, 15 - x, 15 - y)
+    return None if rim < 2 else (70, 72, 78) if rim == 2 else (44, 45, 50) if rim == 3 else (24, 24, 28) if rim < 6 else (8, 8, 10)
+
+
+def slits(x, y):
+    return None if not (3 <= x <= 12 and 4 <= y <= 11) else (18, 18, 20) if y % 3 == 1 else (92, 94, 102) if y % 3 == 2 else None
+
+
+front("collector_top", funnel)
+front("collector_side", slits)

@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.village.Engineer;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
 import java.util.List;
@@ -52,6 +55,8 @@ public final class ModRegistries {
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, RTTC.MODID);
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGER_TYPES = DeferredRegister.create(Registries.TRIGGER_TYPE, RTTC.MODID);
+    public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, RTTC.MODID);
+    public static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, RTTC.MODID);
 
     private ModRegistries() {}
 
@@ -72,6 +77,7 @@ public final class ModRegistries {
         ModFluids.init();
         ModCreativeTabs.init();
         ModWorldgen.init();
+        Engineer.init();
         for (DeferredRegister<?> register : List.of(BLOCKS, ITEMS)) { // the extractor pipes are gone: worlds that had them get the plain ones
             register.addAlias(RTTC.id("extractor_pipe"), RTTC.id("item_pipe"));
             register.addAlias(RTTC.id("fluid_extractor_pipe"), RTTC.id("fluid_pipe"));
@@ -93,6 +99,8 @@ public final class ModRegistries {
         DATA_COMPONENTS.register(modBus);
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
+        POI_TYPES.register(modBus);
+        PROFESSIONS.register(modBus);
         DENSITY_FUNCTION_TYPES.register(modBus);
         BIOME_SOURCES.register(modBus);
     }

@@ -212,7 +212,7 @@ public final class GaugeTests {
         h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).part() == 0, "nobody asked before");
         entrance.insertItem(0, new ItemStack(Items.COBBLESTONE, 30), false);
         entrance.insertItem(0, new ItemStack(Items.COBBLESTONE, 30), false);
-        h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).equals(new Reading(0.05, Component.translatable("message.rttc.gauge.pipe", 60))), "60 items, not " + Reading.of(h.getLevel(), h.absolutePos(pipe)));
+        h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).equals(new Reading(0.05, "60/m", Component.translatable("message.rttc.gauge.pipe", 60))), "60 items, not " + Reading.of(h.getLevel(), h.absolutePos(pipe)));
         h.succeed();
     }
 }

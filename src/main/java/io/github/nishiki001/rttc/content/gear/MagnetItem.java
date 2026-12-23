@@ -77,10 +77,15 @@ public class MagnetItem extends ChargedItem {
         }
     }
 
+    /** Other mods mark what must stay on their belts. */
+    public static boolean mayMove(ItemEntity item) {
+        return !item.getPersistentData().getBoolean(LEAVE_ALONE);
+    }
+
     /** Only what can be picked up and fits. */
     private static boolean wants(Player player, ItemEntity item) {
         Inventory inventory = player.getInventory();
-        return !item.hasPickUpDelay() && !item.getPersistentData().getBoolean(LEAVE_ALONE) && (item.getTarget() == null || item.getTarget().equals(player.getUUID()))
+        return !item.hasPickUpDelay() && mayMove(item) && (item.getTarget() == null || item.getTarget().equals(player.getUUID()))
                 && (inventory.getFreeSlot() >= 0 || inventory.getSlotWithRemainingSpace(item.getItem()) >= 0);
     }
 

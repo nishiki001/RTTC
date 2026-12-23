@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
 import io.github.nishiki001.rttc.content.rail.Trains;
@@ -46,6 +47,10 @@ public final class ModAttachments {
     /** Server levels only. Not saved: found again from the carts. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Trains>> TRAINS =
             ModRegistries.ATTACHMENT_TYPES.register("trains", () -> AttachmentType.builder(level -> new Trains((ServerLevel) level)).build());
+
+    /** Server levels only, not saved. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Timetable>> TIMETABLE =
+            ModRegistries.ATTACHMENT_TYPES.register("timetable", () -> AttachmentType.builder(Timetable::new).build());
 
     /** On minecarts of any kind. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Couplings>> COUPLINGS = ModRegistries.ATTACHMENT_TYPES.register("couplings",
