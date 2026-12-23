@@ -2,13 +2,20 @@ package io.github.nishiki001.rttc.content.mischief;
 
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -36,6 +43,26 @@ public final class Explosives {
     /** Everything it breaks drops. */
     static void mine(Entity charge, float power) {
         charge.level().explode(charge, Explosion.getDefaultDamageSource(charge.level(), charge), MINING, charge.getX(), charge.getY(0.5), charge.getZ(), power, false, Level.ExplosionInteraction.TNT);
+    }
+
+    /** One of these, lit and in the world, or null if it isn't an explosive. The stack stays as it is. */
+    @Nullable
+    public static Entity light(ServerLevel level, Vec3 at, ItemStack stack, @Nullable LivingEntity igniter) {
+        if (stack.getItem() instanceof DynamiteItem dynamite) {
+            return dynamite.launch(level, at, Vec3.ZERO, igniter);
+        }
+        Entity charge;
+        if (stack.is(Items.TNT)) {
+            charge = new PrimedTnt(level, at.x, at.y, at.z, igniter);
+        } else if (stack.getItem() instanceof BlockItem item && item.getBlock() instanceof ChargeBlock block) {
+            charge = block.charge(level, BlockPos.containing(at), igniter);
+            charge.setPos(at);
+        } else {
+            return null;
+        }
+        level.addFreshEntity(charge);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1, 1);
+        return charge;
     }
 
     public static void onSetup(FMLCommonSetupEvent event) {

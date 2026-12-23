@@ -117,6 +117,7 @@ public final class ModItems {
     public static final DeferredItem<DivingHelmetItem> DIVING_HELMET = ModRegistries.ITEMS.registerItem("diving_helmet",
             p -> new DivingHelmetItem(ModArmorMaterials.DIVING, p.durability(ArmorItem.Type.HELMET.getDurability(15))));
     public static final DeferredItem<RockDrillItem> ROCK_DRILL = ModRegistries.ITEMS.registerItem("rock_drill", RockDrillItem::new);
+    public static final DeferredItem<BlockItem> STEAM_CANNON = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CANNON);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
     public static final DeferredItem<BlockItem> STATION_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STATION_RAIL);

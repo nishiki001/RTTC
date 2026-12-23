@@ -79,6 +79,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.CHARGES.forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("gauge", modLoc("block/gauge_5"));
         simpleBlockItem(ModBlocks.RADIO.get());
+        withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
         simpleBlockItem(ModBlocks.CATWALK.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();

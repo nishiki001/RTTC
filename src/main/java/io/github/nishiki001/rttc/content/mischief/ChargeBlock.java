@@ -43,6 +43,11 @@ public abstract class ChargeBlock extends TntBlock {
         light(level, pos, explosion.getIndirectSourceEntity(), shortFuse(level));
     }
 
+    /** With its whole fuse. */
+    PrimedCharge charge(Level level, BlockPos pos, @Nullable LivingEntity igniter) {
+        return new PrimedCharge(level, pos, defaultBlockState(), igniter, this.fuse);
+    }
+
     void light(Level level, BlockPos pos, @Nullable LivingEntity igniter, int fuse) {
         if (!level.isClientSide) {
             level.addFreshEntity(new PrimedCharge(level, pos, defaultBlockState(), igniter, fuse));

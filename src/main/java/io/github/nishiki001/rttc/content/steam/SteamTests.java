@@ -25,8 +25,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -631,5 +635,57 @@ public final class SteamTests {
             h.assertTrue(water.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "pipes must not take the water out");
             h.succeed();
         });
+    }
+
+    private static SteamCannonBlockEntity cannon(GameTestHelper h, BlockPos pos, int aim, ItemStack load) {
+        h.setBlock(pos, ModBlocks.STEAM_CANNON.get().defaultBlockState().setValue(SteamCannonBlock.FACING, Direction.SOUTH).setValue(SteamCannonBlock.AIM, aim));
+        SteamCannonBlockEntity cannon = h.getBlockEntity(pos);
+        cannon.items.setStackInSlot(0, load);
+        return cannon;
+    }
+
+    private static void steam(SteamCannonBlockEntity cannon) {
+        cannon.inlet.fill(new FluidStack(ModFluids.STEAM.get(), SteamCannonBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    @GameTest(template = EMPTY, batch = "steam_cannon")
+    public static void cannonShootsItems(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 1);
+        SteamCannonBlockEntity cannon = cannon(h, pos, 2, new ItemStack(Items.COAL, 40));
+        h.setBlock(pos.west(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(cannon.items.getStackInSlot(0).getCount() == 40, "not without steam");
+        steam(cannon);
+        h.setBlock(pos.west(), Blocks.AIR);
+        h.setBlock(pos.west(), Blocks.REDSTONE_BLOCK);
+        ItemEntity shot = h.getLevel().getEntitiesOfClass(ItemEntity.class, h.getBounds(), e -> e.getItem().is(Items.COAL)).getFirst();
+        h.assertTrue(shot.getItem().getCount() == 40 && shot.getDeltaMovement().z > 1 && shot.getDeltaMovement().y > 1 && cannon.items.getStackInSlot(0).isEmpty(), "the whole stack flies: " + shot.getDeltaMovement());
+        shot.discard();
+        cannon.items.setStackInSlot(0, new ItemStack(ModBlocks.INDUSTRIAL_TNT.get(), 3));
+        h.assertTrue(cannon.fire(h.getLevel(), null) == null, "should fire");
+        var lit = h.getLevel().getEntitiesOfClass(PrimedTnt.class, h.getBounds());
+        lit.forEach(Entity::discard);
+        h.assertTrue(lit.size() == 1 && lit.getFirst().getDeltaMovement().z > 1 && cannon.items.getStackInSlot(0).getCount() == 2, "one, and lit");
+        h.assertTrue(cannon.fire(h.getLevel(), null) != null, "steam for only two shots");
+        steam(cannon);
+        h.setBlock(pos.offset(0, 1, 1), Blocks.STONE);
+        h.assertTrue(cannon.fire(h.getLevel(), null) != null && cannon.items.getStackInSlot(0).getCount() == 2, "not into a wall");
+        h.succeed();
+    }
+
+    /** Whoever stands on it goes first, and the cargo stays. */
+    @GameTest(template = EMPTY, batch = "steam_cannon")
+    public static void cannonShootsRiders(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 1);
+        SteamCannonBlockEntity cannon = cannon(h, pos, 3, new ItemStack(Items.COAL));
+        steam(cannon);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(Vec3.atBottomCenterOf(h.absolutePos(pos.above())));
+        h.getLevel().addFreshEntity(player);
+        Component problem = cannon.fire(h.getLevel(), null);
+        Vec3 motion = player.getDeltaMovement();
+        player.discard();
+        h.assertTrue(problem == null && motion.y > 2 && motion.z > 1 && player.isIgnoringFallDamageFromCurrentImpulse(), "should fly: " + motion);
+        h.assertTrue(cannon.items.getStackInSlot(0).getCount() == 1, "the coal stays");
+        h.succeed();
     }
 }

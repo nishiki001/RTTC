@@ -428,3 +428,4 @@
 - 2026-12-23: The gauge has no block entity: the needle is a block state, read again every 10 ticks by a scheduled tick. What it reads is in `Reading`; a block entity that knows better than its capabilities implements `Reading.Source`.
 - 2026-12-23: Radios keep what each transmitter sent last in a `SavedData` per dimension, so unloaded ones stay on the air. Receivers follow with a scheduled tick, never within the same call: a loop of radios can then only blink, not recurse.
 - 2026-12-23: The ore scanner gives numbers and heights, never places, and counts by the palettes of the chunk sections, not block by block. It groups ores by their `c:ores/...` tag, so ores of other mods work.
+- 2026-12-23: The steam cannon lights explosives through `Explosives.light`. A player it shoots takes no fall damage down to the cannon's own height, by the mechanism of vanilla's wind charge.

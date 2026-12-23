@@ -471,6 +471,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.GAUGE, 2)
                 .pattern(" P ").pattern("PGP").pattern(" R ").define('P', ModTags.BRONZE_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.STEAM_CANNON)
+                .pattern("P P").pattern("PTP").pattern("CCC").define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('C', ModItems.BRONZE_CASING)
+                .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADIO, 2)
                 .pattern("TCT").pattern("RIR").pattern("TTT").define('T', ModItems.TREATED_PLANKS).define('C', ModItems.COPPER_COIL).define('R', Tags.Items.DUSTS_REDSTONE).define('I', ModTags.IRON_PLATES)
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);

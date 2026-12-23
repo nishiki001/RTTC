@@ -162,3 +162,25 @@ Bars, `I` the Block of Iron, `D` the Steam Drill block, which stands in front of
 - Right-click it with an empty hand to see how deep it is and how many ores it has found.
 
 It digs like an iron pickaxe, so it leaves obsidian alone, and also everything with something in it, like chests.
+
+## Steam Cannon
+
+| | | |
+|---|---|---|
+| Bronze Plate | | Bronze Plate |
+| Bronze Plate | Piston | Bronze Plate |
+| Bronze Casing | Bronze Casing | Bronze Casing |
+
+Put it on top of a boiler, or lead a [fluid pipe](Pipes.md#fluid-pipes) with steam to it. A shot takes 1000 mB, and it holds enough for two. Fire it with a **redstone signal** or an **empty hand**.
+
+- **Stand on it** and it shoots you. The landing doesn't hurt, unless you come down lower than the cannon. Animals and monsters fly just as well.
+- Right-click with a stack to **load** it, or use a hopper or pipe. It shoots the whole stack in one go.
+- **Explosives** go one by one, and lit: TNT and everything from the [explosives page](Explosives.md).
+- **Sneak and right-click** to aim. How far it goes on flat ground:
+
+| Aim | Things | You |
+|---|---|---|
+| 23° | 48 blocks | 31 blocks |
+| 45° | 50 blocks | 25 blocks |
+| 68° | 30 blocks | 14 blocks |
+| 90° | straight up | straight up |

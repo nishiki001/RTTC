@@ -61,6 +61,7 @@ import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
 import io.github.nishiki001.rttc.content.steam.StampMillBlock;
 import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlock;
+import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlock;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlock;
@@ -171,6 +172,7 @@ public final class ModBlocks {
             () -> new StraightRailBlock(StraightRailBlock.FAST, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     public static final DeferredBlock<RoutingRailBlock> ROUTING_RAIL = ModRegistries.BLOCKS.register("routing_rail",
             () -> new RoutingRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
+    public static final DeferredBlock<SteamCannonBlock> STEAM_CANNON = ModRegistries.BLOCKS.register("steam_cannon", () -> new SteamCannonBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
             () -> new TripHammerBlock(steamMachine().noOcclusion()));

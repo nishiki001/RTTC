@@ -10,7 +10,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Bloomery](Bloomery.md)**: how to make iron
 - **[Water Power](Water-Power.md)**: shafts, the water wheel, saw, bellows and millstone
 - **[Wind Power](Wind-Power.md)**: the windmill and its formula
-- **[Steam](Steam.md)**: boilers, engine, steam bloomery, steam crucible, trip hammer, pump and drill
+- **[Steam](Steam.md)**: boilers, engine, steam bloomery, steam crucible, trip hammer, pump, drill and steam cannon
 - **[Pipes](Pipes.md)**: move items, water and steam
 - **[Trains](Trains.md)**: the steam locomotive and coupled carts
 - **[Tanks](Tanks.md)**: store water, lava and more

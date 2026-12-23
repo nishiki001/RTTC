@@ -323,6 +323,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
         add("block.rttc.gauge", "Gauge");
+        add("block.rttc.steam_cannon", "Steam Cannon");
+        add("message.rttc.steam_cannon.aim", "Aims %s° up");
+        add("message.rttc.steam_cannon.no_steam", "Not enough steam: put it on a boiler that is more than half full, or on a pipe, and wait a moment");
+        add("message.rttc.steam_cannon.empty", "Put something in it, or stand on it");
+        add("message.rttc.steam_cannon.blocked", "Something is in front of the muzzle");
+        add("jei.rttc.steam_cannon", "Shoots whoever stands on it, or else the stack in it; explosives one by one, and lit. Fires with redstone or an empty hand. Sneak and right-click to aim. Goes on a boiler or a fluid pipe with steam.");
         add("block.rttc.radio", "Radio");
         add("message.rttc.radio.sends", "Sends on %s, %s, %s");
         add("message.rttc.radio.receives", "Receives on %s, %s, %s");

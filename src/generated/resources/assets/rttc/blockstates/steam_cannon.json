@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "aim=1,facing=east": {
+      "model": "rttc:block/steam_cannon_1",
+      "y": 90
+    },
+    "aim=1,facing=north": {
+      "model": "rttc:block/steam_cannon_1"
+    },
+    "aim=1,facing=south": {
+      "model": "rttc:block/steam_cannon_1",
+      "y": 180
+    },
+    "aim=1,facing=west": {
+      "model": "rttc:block/steam_cannon_1",
+      "y": 270
+    },
+    "aim=2,facing=east": {
+      "model": "rttc:block/steam_cannon_2",
+      "y": 90
+    },
+    "aim=2,facing=north": {
+      "model": "rttc:block/steam_cannon_2"
+    },
+    "aim=2,facing=south": {
+      "model": "rttc:block/steam_cannon_2",
+      "y": 180
+    },
+    "aim=2,facing=west": {
+      "model": "rttc:block/steam_cannon_2",
+      "y": 270
+    },
+    "aim=3,facing=east": {
+      "model": "rttc:block/steam_cannon_3",
+      "y": 90
+    },
+    "aim=3,facing=north": {
+      "model": "rttc:block/steam_cannon_3"
+    },
+    "aim=3,facing=south": {
+      "model": "rttc:block/steam_cannon_3",
+      "y": 180
+    },
+    "aim=3,facing=west": {
+      "model": "rttc:block/steam_cannon_3",
+      "y": 270
+    },
+    "aim=4,facing=east": {
+      "model": "rttc:block/steam_cannon_4",
+      "y": 90
+    },
+    "aim=4,facing=north": {
+      "model": "rttc:block/steam_cannon_4"
+    },
+    "aim=4,facing=south": {
+      "model": "rttc:block/steam_cannon_4",
+      "y": 180
+    },
+    "aim=4,facing=west": {
+      "model": "rttc:block/steam_cannon_4",
+      "y": 270
+    }
+  }
+}

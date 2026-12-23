@@ -48,6 +48,7 @@ import io.github.nishiki001.rttc.content.steam.LargeBoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.PumpBlockEntity;
 import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamBloomeryBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamCannonBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamCrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
@@ -242,6 +243,9 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO = ModRegistries.BLOCK_ENTITY_TYPES.register("radio",
             () -> BlockEntityType.Builder.of(RadioBlockEntity::new, ModBlocks.RADIO.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamCannonBlockEntity>> STEAM_CANNON = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_cannon",
+            () -> BlockEntityType.Builder.of(SteamCannonBlockEntity::new, ModBlocks.STEAM_CANNON.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL = ModRegistries.BLOCK_ENTITY_TYPES.register("solar_panel",
             () -> BlockEntityType.Builder.of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuarryBlockEntity>> QUARRY = ModRegistries.BLOCK_ENTITY_TYPES.register("quarry",
@@ -319,6 +323,8 @@ public final class ModBlockEntities {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> cannon.items);
         for (var locomotive : List.of(ModEntities.LOCOMOTIVE, ModEntities.TUNNEL_BORE)) {
             event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, locomotive.get(), (engine, side) -> engine.fuel);
             event.registerEntity(Capabilities.FluidHandler.ENTITY, locomotive.get(), (engine, side) -> engine.water);

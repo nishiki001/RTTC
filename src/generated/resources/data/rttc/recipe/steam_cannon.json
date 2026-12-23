@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:bronze_casing"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "P P",
+    "PTP",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steam_cannon"
+  }
+}

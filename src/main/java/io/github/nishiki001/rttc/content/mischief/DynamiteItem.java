@@ -24,9 +24,11 @@ public class DynamiteItem extends Item {
     }
 
     /** Lights it and lets it fly this way. */
-    void launch(Level level, Vec3 from, Vec3 way, @Nullable LivingEntity thrower) {
-        level.addFreshEntity(new Dynamite(level, from, way.scale(SPEED), this.sticky, thrower));
+    Dynamite launch(Level level, Vec3 from, Vec3 way, @Nullable LivingEntity thrower) {
+        Dynamite dynamite = new Dynamite(level, from, way.scale(SPEED), this.sticky, thrower);
+        level.addFreshEntity(dynamite);
         level.playSound(null, from.x, from.y, from.z, SoundEvents.TNT_PRIMED, SoundSource.NEUTRAL, 0.7F, 1.3F);
+        return dynamite;
     }
 
     @Override

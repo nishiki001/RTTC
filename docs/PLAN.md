@@ -92,7 +92,7 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 42. [x] **Gauge**: a dial that shows how full or fast the machine behind it is, with a redstone signal above a mark.
 43. [x] **Radio**: wireless redstone on a frequency of three dyes.
 44. [x] **Ore scanner** that says how much ore there is around, not where: to find a place for a quarry.
-45. [ ] **Steam cannon** for items, dynamite and players.
+45. [x] **Steam cannon** for items, dynamite and players.
 46. [ ] **Hot air balloon**, small as a boat.
     Not: linked chests (they would make trains pointless) and canned food (food stacks anyway).
 

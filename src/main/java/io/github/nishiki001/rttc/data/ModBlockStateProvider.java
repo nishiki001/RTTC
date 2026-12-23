@@ -19,6 +19,7 @@ import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
@@ -168,6 +169,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         factory();
         gauge();
         radio();
+        steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));
@@ -390,7 +392,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
-    private static void box(BlockModelBuilder model, int angle, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+    private static void box(BlockModelBuilder model, float angle, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
         var element = model.element().from(x1, y1, z1).to(x2, y2, z2);
         if (angle != 0) {
             element.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(angle).end();
@@ -1005,6 +1007,30 @@ public class ModBlockStateProvider extends BlockStateProvider {
             model.element().from(x, 1, 3).to(x + 2, 3, 4).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture("#knob").tintindex(knob)).end();
         }
         return model;
+    }
+
+    /** Models turn in steps of 22.5 degrees up to 45, so the flattest barrel is one that lies, and the others stand. */
+    private void steamCannon() {
+        ModelFile[] models = new ModelFile[5];
+        for (int aim = 1; aim <= 4; aim++) {
+            BlockModelBuilder model = part("steam_cannon_" + aim, "bronze_casing").texture("dark", mcLoc("block/coal_block"));
+            box(model, "#metal", 1, 0, 1, 15, 3, 15);
+            box(model, "#metal", 2, 3, 5, 4, 11, 11);
+            box(model, "#metal", 12, 3, 5, 14, 11, 11);
+            float angle = aim == 1 ? 22.5F : 22.5F * (aim - 4);
+            if (aim == 1) {
+                box(model, angle, "#metal", 4, 4, -5, 12, 12, 13);
+                box(model, angle, "#metal", 3.5F, 3.5F, -6, 12.5F, 12.5F, -3);
+                box(model, angle, "#dark", 5.5F, 5.5F, -6.1F, 10.5F, 10.5F, -5.9F);
+            } else {
+                box(model, angle, "#metal", 4, 3, 4, 12, 21, 12);
+                box(model, angle, "#metal", 3.5F, 19, 3.5F, 12.5F, 22, 12.5F);
+                box(model, angle, "#dark", 5.5F, 21.9F, 5.5F, 10.5F, 22.1F, 10.5F);
+            }
+            models[aim] = model;
+        }
+        getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
+                .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
     }
 
     private void factory() {
