@@ -1,0 +1,26 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#drink",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        6.6,
+        3.7,
+        6.6
+      ],
+      "to": [
+        9.4,
+        3.8,
+        9.4
+      ]
+    }
+  ],
+  "textures": {
+    "drink": "minecraft:block/white_concrete",
+    "particle": "minecraft:block/white_concrete"
+  }
+}

@@ -13,6 +13,9 @@ public final class ModTriggers {
     /** Somebody was near when a fusion reactor began to burn. */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> FUSION = ModRegistries.TRIGGER_TYPES.register("fusion", PlayerTrigger::new);
 
+    /** Two players have emptied their cups together. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CHEERS = ModRegistries.TRIGGER_TYPES.register("cheers", PlayerTrigger::new);
+
     private ModTriggers() {}
 
     static void init() {}

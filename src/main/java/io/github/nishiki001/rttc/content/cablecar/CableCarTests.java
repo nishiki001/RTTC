@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -37,8 +38,17 @@ public final class CableCarTests {
         return RopeItem.tie(h.getLevel(), rope, h.getBlockEntity(to), false);
     }
 
+    /** The line is longer than the test, and a cabin stands still where nothing is loaded. It stays so: other tests may stand in the same chunks. */
+    private static void keepLoaded(GameTestHelper h) {
+        ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(START.offset(-3, 0, -3))), new ChunkPos(h.absolutePos(END.offset(3, 0, 4)))).forEach(chunk -> {
+            h.getLevel().setChunkForced(chunk.x, chunk.z, true);
+            h.getLevel().getChunk(chunk.x, chunk.z);
+        });
+    }
+
     /** Two stations with a platform below each and a pylon between them. */
     private static CableCarStationBlockEntity build(GameTestHelper h) {
+        keepLoaded(h);
         for (BlockPos station : new BlockPos[] {START, END}) {
             BlockPos.betweenClosed(station.offset(-3, -3, -3), station.offset(3, -3, 3)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
             h.setBlock(station, ModBlocks.CABLE_CAR_STATION.get());

@@ -340,7 +340,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A. **Eight chapters** instead of six: fuel has one of its own, before the rocket needs it, and so have Mars and fusion. Rocket fuel also out of ethanol, so that nobody has to find oil.
 - [x] B. **The manual ticks off** what a player has done: a short list at the start of each chapter, out of the advancements that exist.
 - [x] C. **Four odd crops**, each with one clear rule of its own (lava, night, darkness, Mars Dust). The Cultivator and the Greenhouse keep to the rules. One from Mars gives lithium.
-- [ ] D. Maybe a **keg**: a few drinks and mugs to put on a table, for fun more than for effects.
+- [x] D. A **keg**: six drinks, tables that can be laid, and something extra for drinking together.
 - Not: crop breeding (the bees do that), a theme park (loops fight the trains), a weather and time machine (bad for others on a server).
 
 ## Milestones

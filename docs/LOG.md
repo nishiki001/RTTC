@@ -94,3 +94,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** right-click one, and it says what it is waiting for. Greenhouse, sprinkler and Cultivator work with all of them.
 - **How to get it:** crimson roots, tall grass at night, tall grass in a swamp, ruins on Mars.
 - **Not tried by hand:** a large field of each with a Cultivator.
+
+### Keg and Laid Tables
+- **What:** a keg makes six drinks out of apples, wheat, honey, mangos, fire peppers or moonbells. Firewater lets you breathe fire, and moonshine makes you float.
+- **Also:** drink together with a friend and you both get extra hearts. Food and cups can be put on tables, four to a table.
+- **How to get it:** planks, an iron plate and a copper ingot.
+- **Not tried by hand:** two real players drinking together.

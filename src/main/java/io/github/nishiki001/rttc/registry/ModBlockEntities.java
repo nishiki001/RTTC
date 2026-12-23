@@ -12,6 +12,8 @@ import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
+import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
+import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
@@ -279,6 +281,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(MissionControlBlockEntity::new, ModBlocks.MISSION_CONTROL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeatherStationBlockEntity>> WEATHER_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("weather_station",
             () -> BlockEntityType.Builder.of(WeatherStationBlockEntity::new, ModBlocks.WEATHER_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KegBlockEntity>> KEG = ModRegistries.BLOCK_ENTITY_TYPES.register("keg",
+            () -> BlockEntityType.Builder.of(KegBlockEntity::new, ModBlocks.KEG.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaidTableBlockEntity>> LAID_TABLE = ModRegistries.BLOCK_ENTITY_TYPES.register("laid_table",
+            () -> BlockEntityType.Builder.of(LaidTableBlockEntity::new, ModBlocks.LAID_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShowcaseBlockEntity>> SHOWCASE = ModRegistries.BLOCK_ENTITY_TYPES.register("showcase",
             () -> BlockEntityType.Builder.of(ShowcaseBlockEntity::new, ModBlocks.SHOWCASE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPumpBlockEntity>> FUEL_PUMP = ModRegistries.BLOCK_ENTITY_TYPES.register("fuel_pump",

@@ -255,7 +255,7 @@ Any planks do for the bench. For parquet, all of vanilla's work, and [walnut, ma
 The [Woodworking Bench](#parquet) makes these out of two kinds of planks, too. The first one is the frame, the second one the seat, the legs or the doors.
 
 - **Chair** (1 of each): right-click to sit down.
-- **Table** (1 of each, the first is the top): side by side they are one large table, with legs only at its corners.
+- **Table** (1 of each, the first is the top): side by side they are one large table, with legs only at its corners. Right-click it with [food or a cup](Farming.md#keg) to lay it.
 - **Cupboard** (4 of each): holds as much as a chest, and things can stand on it. Hoppers and pipes work with it.
 
 **Table Lamp**

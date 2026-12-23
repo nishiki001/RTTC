@@ -176,6 +176,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TEA.get());
                         out.accept(ModItems.LEMON_TEA.get());
                         out.accept(ModItems.HONEY_TEA.get());
+                        out.accept(ModItems.KEG.get());
+                        ModItems.BREWS.values().forEach(out::accept);
                         ModItems.FRUIT_SAPLINGS.values().forEach(sapling -> out.accept(sapling.get()));
                         ModItems.FRUIT_LEAVES.values().forEach(leaves -> out.accept(leaves.get()));
                         out.accept(ModItems.LEMON.get());

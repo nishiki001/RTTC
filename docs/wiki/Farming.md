@@ -94,6 +94,33 @@ You keep the cup. **Another coffee before the first one is over** makes it last 
 | Lemon Tea | Tea and a Lemon | Resistance for 3 minutes |
 | Honey Tea | Tea and [Honey](Bees.md) | heals you for 15 seconds, and a few extra hearts for 3 minutes |
 
+## Keg
+
+![A keg, and a table laid for four](images/keg.png)
+
+**For an evening with friends.** Right-click the keg with **8 of a fruit**, go and do something else for **10 minutes**, and come back with cups: it fills 8.
+
+| | | |
+|---|---|---|
+| Oak Planks | Oak Planks | Oak Planks |
+| Iron Plate | | Copper Ingot |
+| Oak Planks | Oak Planks | Oak Planks |
+
+| Drink | Out of 8 | What it does |
+|---|---|---|
+| **Cider** | Apples | heals you for 15 seconds |
+| **Ale** | Wheat | fills you up like a steak |
+| **Mead** | Honey Bottles, which you get back | you hit harder for 2 minutes |
+| **Mango Punch** | [Mangos](#fruit-trees) | you jump higher for 2 minutes |
+| **Firewater** | [Fire Peppers](#odd-crops) | **you breathe fire once**, at whatever stands in front of you. No fire hurts you for a minute |
+| **Moonshine** | [Moonbells](#odd-crops) | for a minute you jump and float as if you were on the Moon, and see in the dark |
+
+- **Cheers!** Who empties a cup within 10 seconds of a friend close by gets two extra hearts for 2 minutes, and so does the friend. Coffee and tea count, too.
+- **A second one within a minute makes you dizzy.** Only drinks from the keg do that.
+- It goes on brewing while you carry the keg around, and it keeps what is inside.
+
+**Lay the table:** right-click the top of a [Table](Factory.md#furniture) with food or a cup, and it stays there, one thing in each quarter. An empty hand takes it back.
+
 ## Fruit Trees
 
 ![Apple, lemon and mango trees, and a tea bush](images/orchard.png)

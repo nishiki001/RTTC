@@ -182,6 +182,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("phonograph", "coke_oven", ModItems.PHONOGRAPH, placed(ModBlocks.PHONOGRAPH.get()), "Music While You Work", "Put up a phonograph"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
+                task("keg", "farming", ModItems.KEG, has(ModItems.BREWS.values().toArray(ItemLike[]::new)), "Last Orders", "Fill a cup from a keg"),
+                task("cheers", "keg", ModItems.CUP, ModTriggers.CHEERS.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "Cheers!", "Empty your cup together with a friend"),
                 task("tea", "coffee", ModItems.TEA, has(ModItems.TEA), "Tea Time", "Brew a cup of tea"),
                 task("pancakes", "farming", ModItems.PANCAKES, has(ModItems.PANCAKES), "Sunday Breakfast", "Tap a maple and make pancakes with its syrup"),
                 task("fruit", "farming", ModItems.MANGO, has(ModItems.LEMON, ModItems.MANGO), "Low-Hanging Fruit", "Find a lemon in birch leaves or a mango in jungle leaves"),

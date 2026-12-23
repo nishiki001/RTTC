@@ -327,6 +327,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         powerPole();
         returnCapsule();
         showcase();
+        keg();
+        laidTable();
         weatherStation();
         roadCar();
         moonRocket();
@@ -1453,6 +1455,44 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
         }).end();
         simpleBlock(ModBlocks.SHOWCASE.get(), model);
+    }
+
+    /** A barrel on its side, with a tap at the front. */
+    private void keg() {
+        BlockModelBuilder model = part("keg", "steel_beam").texture("metal", mcLoc("block/copper_block")).texture("side", mcLoc("block/barrel_side")).texture("end", mcLoc("block/barrel_top")).texture("wood", mcLoc("block/oak_planks"))
+                .texture("hoop", mcLoc("block/anvil")).texture("particle", mcLoc("block/barrel_side"));
+        staves(model, 3, 1, 13, 15);
+        staves(model, 1, 3, 15, 13);
+        for (float z : new float[] {3, 12}) {
+            box(model, "#hoop", 2.7F, 0.8F, z, 13.3F, 15, z + 1);
+            box(model, "#hoop", 0.8F, 2.8F, z, 15.2F, 13.2F, z + 1);
+            box(model, "#wood", 2, 0, z - 0.5F, 14, 2, z + 1.5F);
+        }
+        box(model, "#metal", 7.3F, 4, -1, 8.7F, 5.4F, 1);
+        box(model, "#metal", 7.5F, 2.8F, -0.9F, 8.5F, 4, 0.1F);
+        box(model, "#wood", 6.5F, 5.4F, -0.7F, 9.5F, 6.2F, 0);
+        horizontalBlock(ModBlocks.KEG.get(), model);
+    }
+
+    private static void staves(BlockModelBuilder model, float x1, float y1, float x2, float y2) {
+        model.element().from(x1, y1, 1).to(x2, y2, 15).allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.Z ? "#end" : "#side")
+                .rotation(face.getAxis() == Direction.Axis.X ? ModelBuilder.FaceRotation.CLOCKWISE_90 : ModelBuilder.FaceRotation.ZERO)).end();
+    }
+
+    /** Nothing but what the renderer puts there. */
+    private void laidTable() {
+        simpleBlock(ModBlocks.LAID_TABLE.get(), models().getBuilder("laid_table").texture("particle", mcLoc("block/oak_planks")));
+        BlockModelBuilder cup = models().withExistingParent("cup", mcLoc("block/block")).texture("cup", mcLoc("block/quartz_block_bottom")).texture("particle", mcLoc("block/quartz_block_bottom"));
+        box(cup, "#cup", 6, 0, 6, 10, 0.5F, 10);
+        box(cup, "#cup", 6, 0.5F, 6, 6.6F, 4.5F, 10);
+        box(cup, "#cup", 9.4F, 0.5F, 6, 10, 4.5F, 10);
+        box(cup, "#cup", 6.6F, 0.5F, 6, 9.4F, 4.5F, 6.6F);
+        box(cup, "#cup", 6.6F, 0.5F, 9.4F, 9.4F, 4.5F, 10);
+        box(cup, "#cup", 10, 3.2F, 7.6F, 11.4F, 3.8F, 8.4F);
+        box(cup, "#cup", 10.8F, 1.6F, 7.6F, 11.4F, 3.2F, 8.4F);
+        box(cup, "#cup", 10, 1, 7.6F, 11.4F, 1.6F, 8.4F);
+        BlockModelBuilder drink = models().getBuilder("cup_drink").texture("drink", mcLoc("block/white_concrete")).texture("particle", mcLoc("block/white_concrete"));
+        drink.element().from(6.6F, 3.7F, 6.6F).to(9.4F, 3.8F, 9.4F).face(Direction.UP).texture("#drink").tintindex(0).end().end();
     }
 
     /** The renderer turns the cups. */

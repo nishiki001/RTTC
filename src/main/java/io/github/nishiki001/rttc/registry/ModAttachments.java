@@ -79,6 +79,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> HORN_AGAIN =
             ModRegistries.ATTACHMENT_TYPES.register("horn_again", () -> AttachmentType.builder(() -> 0L).build());
 
+    /** On players, on the server: the game time of the last cup of anything, and of the last one out of a keg. 0 is never. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> LAST_CUP = ModRegistries.ATTACHMENT_TYPES.register("last_cup", () -> AttachmentType.builder(() -> 0L).build()),
+            LAST_BREW = ModRegistries.ATTACHMENT_TYPES.register("last_brew", () -> AttachmentType.builder(() -> 0L).build());
+
     private ModAttachments() {}
 
     static void init() {}

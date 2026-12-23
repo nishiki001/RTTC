@@ -14,8 +14,8 @@ public class TeaItem extends DrinkItem {
     private static final List<Holder<MobEffect>> CURES = List.of(MobEffects.CONFUSION, MobEffects.DIG_SLOWDOWN, MobEffects.MOVEMENT_SLOWDOWN, MobEffects.WEAKNESS);
     private final List<MobEffectInstance> effects;
 
-    public TeaItem(Properties properties, MobEffectInstance... effects) {
-        super(properties);
+    public TeaItem(int colour, Properties properties, MobEffectInstance... effects) {
+        super(colour, properties);
         this.effects = List.of(effects);
     }
 

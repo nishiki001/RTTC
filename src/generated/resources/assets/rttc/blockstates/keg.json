@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/keg",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/keg"
+    },
+    "facing=south": {
+      "model": "rttc:block/keg",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/keg",
+      "y": 270
+    }
+  }
+}

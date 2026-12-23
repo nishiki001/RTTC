@@ -24,6 +24,8 @@ import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.comfort.TrampolineBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
+import io.github.nishiki001.rttc.content.drinks.KegBlock;
+import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
@@ -646,6 +648,10 @@ public final class ModBlocks {
     public static final DeferredBlock<ChairBlock> CHAIR = ModRegistries.BLOCKS.register("chair", () -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion()));
     public static final DeferredBlock<TableBlock> TABLE = ModRegistries.BLOCKS.register("table", () -> new TableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion()));
     public static final DeferredBlock<CupboardBlock> CUPBOARD = ModRegistries.BLOCKS.register("cupboard", () -> new CupboardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+    public static final DeferredBlock<KegBlock> KEG = ModRegistries.BLOCKS.register("keg", () -> new KegBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).noOcclusion()));
+    /** What stands on a table. */
+    public static final DeferredBlock<LaidTableBlock> LAID_TABLE = ModRegistries.BLOCKS.register("laid_table",
+            () -> new LaidTableBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     /** Everything that the woodworking bench makes, in the order of its buttons. */
     public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
     public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)

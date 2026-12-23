@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import com.google.common.collect.Maps;
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.EmptyBalloonItem;
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
@@ -10,6 +11,8 @@ import io.github.nishiki001.rttc.content.bees.PollenItem;
 import io.github.nishiki001.rttc.content.bees.SwarmItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
+import io.github.nishiki001.rttc.content.drinks.Brew;
+import io.github.nishiki001.rttc.content.drinks.BrewItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
@@ -227,9 +230,12 @@ public final class ModItems {
     /** They are what the bush is planted from, too. */
     public static final DeferredItem<ItemNameBlockItem> TEA_LEAVES = ModRegistries.ITEMS.register("tea_leaves", () -> new ItemNameBlockItem(ModBlocks.TEA_BUSH.get(), new Item.Properties()));
     public static final DeferredItem<Item> DRIED_TEA = ModRegistries.ITEMS.registerSimpleItem("dried_tea");
-    public static final DeferredItem<TeaItem> TEA = tea("tea");
-    public static final DeferredItem<TeaItem> LEMON_TEA = tea("lemon_tea", new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 3600));
-    public static final DeferredItem<TeaItem> HONEY_TEA = tea("honey_tea", new MobEffectInstance(MobEffects.REGENERATION, 300), new MobEffectInstance(MobEffects.ABSORPTION, 3600));
+    public static final DeferredItem<TeaItem> TEA = tea("tea", 0xAC5C18);
+    public static final DeferredItem<TeaItem> LEMON_TEA = tea("lemon_tea", 0xD6942C, new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 3600));
+    public static final DeferredItem<TeaItem> HONEY_TEA = tea("honey_tea", 0xDE8A1C, new MobEffectInstance(MobEffects.REGENERATION, 300), new MobEffectInstance(MobEffects.ABSORPTION, 3600));
+    public static final DeferredItem<BlockItem> KEG = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEG);
+    public static final Map<Brew, DeferredItem<BrewItem>> BREWS = Maps.immutableEnumMap(Maps.toMap(List.of(Brew.values()), brew -> ModRegistries.ITEMS.registerItem(brew.getSerializedName(),
+            p -> new BrewItem(brew, p.stacksTo(16).food(new FoodProperties.Builder().nutrition(brew.nutrition).saturationModifier(0.4F).alwaysEdible().usingConvertsTo(CUP).build())))));
     public static final DeferredItem<Item> LEMON = ModRegistries.ITEMS.registerSimpleItem("lemon", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
     public static final DeferredItem<Item> MANGO = ModRegistries.ITEMS.registerSimpleItem("mango", new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).build()));
     public static final DeferredItem<Item> WALNUT = ModRegistries.ITEMS.registerSimpleItem("walnut", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).build()));
@@ -538,8 +544,8 @@ public final class ModItems {
         return ModRegistries.ITEMS.registerItem(name, p -> new PoweredArmorItem(tier, type, p));
     }
 
-    private static DeferredItem<TeaItem> tea(String name, MobEffectInstance... effects) {
-        return ModRegistries.ITEMS.registerItem(name, p -> new TeaItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build()), effects));
+    private static DeferredItem<TeaItem> tea(String name, int colour, MobEffectInstance... effects) {
+        return ModRegistries.ITEMS.registerItem(name, p -> new TeaItem(colour, p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build()), effects));
     }
 
     private static <B extends Block> Map<Fruit, DeferredItem<BlockItem>> perFruit(Map<Fruit, DeferredBlock<B>> blocks) {

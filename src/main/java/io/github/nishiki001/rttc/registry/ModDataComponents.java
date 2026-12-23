@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.drinks.KegContent;
 import io.github.nishiki001.rttc.content.rail.Schedule;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
@@ -54,6 +55,10 @@ public final class ModDataComponents {
     /** Where a train should go. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Schedule>> SCHEDULE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("schedule", b -> b.persistent(Schedule.CODEC).networkSynchronized(Schedule.STREAM_CODEC));
+
+    /** What is in a keg. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<KegContent>> KEG = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("keg", b -> b.persistent(KegContent.CODEC).networkSynchronized(KegContent.STREAM_CODEC));
 
     /** What a builder should build. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Blueprint>> BLUEPRINT = ModRegistries.DATA_COMPONENTS

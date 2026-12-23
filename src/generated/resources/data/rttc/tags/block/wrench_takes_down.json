@@ -173,6 +173,8 @@
     "rttc:item_pipe_in_glass",
     "rttc:cable_in_glass",
     "rttc:cupboard",
+    "rttc:keg",
+    "rttc:laid_table",
     "rttc:copper_chest",
     "rttc:iron_chest",
     "rttc:bronze_chest",

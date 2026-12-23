@@ -1,0 +1,26 @@
+{
+  "parent": "rttc:keg",
+  "criteria": {
+    "done": {
+      "trigger": "rttc:cheers"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.cheers.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:cup"
+    },
+    "title": {
+      "translate": "advancements.rttc.cheers.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

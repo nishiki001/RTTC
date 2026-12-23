@@ -608,3 +608,5 @@
 - 2026-12-25: The wiki has **eight chapters**. Rocket fuel used to need an oil well that no step had led to; now a Refinery also takes **ethanol**, two buckets for one, so that a farm is enough.
 - 2026-12-25: No quest system. The manual **ticks off a short list at the start of each chapter**, out of our advancements. In the wiki it is a comment, `<!-- goals: iron plate -->`, which nobody sees on the web.
 - 2026-12-25: **Odd crops instead of crop breeding.** `OddCropBlock` has one `Need`, checked in its random tick and for bone meal, so Greenhouse, Sprinkler and Cultivator keep to it by themselves. Bees set the age directly and don't; that is fine.
+- 2026-12-25: A **keg** after all, though a brewery was turned down: one block, no power, no pipes, nothing ticks. It stores the game time from which it is ready. What it is for is drinking together (`Cheers`).
+- 2026-12-25: Things on a table are a block of their own above it (`LaidTableBlock`), so tables stay plain blocks. Only our tables take them: on any floor, people who sneak and eat would put their food down.

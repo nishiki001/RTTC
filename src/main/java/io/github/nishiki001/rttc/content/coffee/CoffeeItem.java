@@ -8,11 +8,12 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** Makes you run and dig faster. The next cup should wait until then. */
 public class CoffeeItem extends DrinkItem {
+    private static final int COLOUR = 0x4A2A12;
     /** In ticks. */
     public static final int AWAKE = 3600, JITTERS = 300;
 
     public CoffeeItem(Properties properties) {
-        super(properties);
+        super(COLOUR, properties);
     }
 
     @Override

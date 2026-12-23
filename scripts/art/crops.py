@@ -555,3 +555,7 @@ drawn(PEPPERS, {"#": (62, 10, 8), "a": PEPPER[0], "b": PEPPER[1], "c": PEPPER[2]
 drawn(BELLS, {"#": (30, 34, 76), "a": BELL[0], "b": BELL[1], "c": BELL[2], "d": BELL[3], "f": DUSK[2]}).save(OUT / "item/moonbell.png", optimize=True)
 drawn(BULB, {"#": (22, 54, 20), "a": SLIME[1], "b": SLIME[2], "d": SLIME[3], "f": GREEN[2]}).save(OUT / "item/slime_bulb.png", optimize=True)
 recoloured("potato", RUST).save(OUT / "item/mars_potato.png", optimize=True)
+
+for name, inside in (("cider", ((224, 164, 52), (242, 190, 82))), ("ale", ((250, 240, 214), (232, 214, 170))), ("mead", ((240, 180, 60), (252, 206, 96))), ("mango_punch", ((255, 138, 42), (255, 170, 70))),
+                     ("firewater", ((200, 40, 16), (250, 110, 30))), ("moonshine", ((190, 206, 255), (232, 240, 255)))):
+    cup(inside).save(OUT / f"item/{name}.png", optimize=True)
