@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeSmokerItem;
+import io.github.nishiki001.rttc.content.bees.FrameItem;
+import io.github.nishiki001.rttc.content.bees.PollenItem;
 import io.github.nishiki001.rttc.content.bees.SwarmItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
@@ -168,8 +170,19 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LEVEL_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LEVEL_CROSSING);
     public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
-    public static final DeferredItem<BlockItem> SKEP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SKEP);
     public static final DeferredItem<BlockItem> BEEHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEEHOUSE);
+    public static final DeferredItem<BlockItem> APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.APIARY);
+    public static final DeferredItem<BlockItem> BEE_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEE_TOWER);
+    public static final DeferredItem<BlockItem> CENTRIFUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CENTRIFUGE);
+    public static final DeferredItem<FrameItem> WOODEN_FRAME = frame("wooden_frame", 50, false, 40), WAXED_FRAME = frame("waxed_frame", 50, false, 160),
+            INSULATED_FRAME = frame("insulated_frame", 0, true, 160), ROYAL_FRAME = frame("royal_frame", 100, false, 320);
+    public static final List<DeferredItem<FrameItem>> FRAMES = List.of(WOODEN_FRAME, WAXED_FRAME, INSULATED_FRAME, ROYAL_FRAME);
+    public static final DeferredItem<Item> HONEY = ModRegistries.ITEMS.registerSimpleItem("honey", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).fast().build()));
+    public static final DeferredItem<Item> BEE_GLUE = ModRegistries.ITEMS.registerSimpleItem("bee_glue");
+    public static final DeferredItem<Item> SALTPETRE = ModRegistries.ITEMS.registerSimpleItem("saltpetre");
+    public static final DeferredItem<PollenItem> POLLEN = ModRegistries.ITEMS.registerItem("pollen", PollenItem::new);
+    /** Those of meadow bees are vanilla's. */
+    public static final Map<BeeBreed, DeferredItem<Item>> COMBS = combs();
     public static final DeferredItem<BeeSmokerItem> BEE_SMOKER = ModRegistries.ITEMS.registerItem("bee_smoker", BeeSmokerItem::new, new Item.Properties().durability(64));
     public static final DeferredItem<Item> BEESWAX = ModRegistries.ITEMS.registerSimpleItem("beeswax");
     public static final DeferredItem<Item> ROYAL_JELLY = ModRegistries.ITEMS.registerSimpleItem("royal_jelly", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(1)
@@ -384,6 +397,20 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PUMP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRILL));
         return List.copyOf(items);
+    }
+
+    private static DeferredItem<FrameItem> frame(String name, int bonus, boolean insulates, int combs) {
+        return ModRegistries.ITEMS.registerItem(name, properties -> new FrameItem(bonus, insulates, properties), new Item.Properties().durability(combs));
+    }
+
+    private static Map<BeeBreed, DeferredItem<Item>> combs() {
+        Map<BeeBreed, DeferredItem<Item>> combs = new EnumMap<>(BeeBreed.class);
+        for (BeeBreed breed : BeeBreed.values()) {
+            if (breed != BeeBreed.MEADOW) {
+                combs.put(breed, ModRegistries.ITEMS.registerSimpleItem(breed.id + "_comb"));
+            }
+        }
+        return combs;
     }
 
     private static Map<BeeBreed, DeferredItem<SwarmItem>> swarms() {

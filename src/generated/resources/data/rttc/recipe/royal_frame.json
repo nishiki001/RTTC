@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "rttc:waxed_frame"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "J": {
+      "item": "rttc:royal_jelly"
+    }
+  },
+  "pattern": [
+    "GJG",
+    "JFJ",
+    "GJG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:royal_frame"
+  }
+}

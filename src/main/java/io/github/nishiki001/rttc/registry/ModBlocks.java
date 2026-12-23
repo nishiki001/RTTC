@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
+import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
+import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
@@ -253,9 +256,11 @@ public final class ModBlocks {
     public static final DeferredBlock<FeedingTroughBlock> FEEDING_TROUGH = ModRegistries.BLOCKS.register("feeding_trough", () -> new FeedingTroughBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
     public static final DeferredBlock<WildNestBlock> WILD_NEST = ModRegistries.BLOCKS.register("wild_nest",
             () -> new WildNestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.WOOD).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<HiveBlock> SKEP = ModRegistries.BLOCKS.register("skep",
-            () -> new HiveBlock(1, 30, Block.box(2, 0, 2, 14, 13, 14), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6F).sound(SoundType.GRASS).noOcclusion().ignitedByLava()));
-    public static final DeferredBlock<HiveBlock> BEEHOUSE = ModRegistries.BLOCKS.register("beehouse", () -> new HiveBlock(4, 18, Block.box(1, 0, 1, 15, 16, 15), treatedWood().noOcclusion()));
+    public static final DeferredBlock<HiveBlock> BEEHOUSE = ModRegistries.BLOCKS.register("beehouse", () -> new HiveBlock(HiveTier.BEEHOUSE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+    public static final DeferredBlock<HiveBlock> APIARY = ModRegistries.BLOCKS.register("apiary", () -> new HiveBlock(HiveTier.APIARY, treatedWood().noOcclusion()));
+    public static final DeferredBlock<BeeTowerBlock> BEE_TOWER = ModRegistries.BLOCKS.register("bee_tower", () -> new BeeTowerBlock(treatedWood().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<CentrifugeBlock> CENTRIFUGE = ModRegistries.BLOCKS.register("centrifuge",
+            () -> new CentrifugeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2.5F, 6).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ShearerBlock> SHEARER = ModRegistries.BLOCKS.register("shearer", () -> new ShearerBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<PhonographBlock> PHONOGRAPH = ModRegistries.BLOCKS.register("phonograph", () -> new PhonographBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RadarBlock> RADAR = ModRegistries.BLOCKS.register("radar", () -> new RadarBlock(electricMachine()));

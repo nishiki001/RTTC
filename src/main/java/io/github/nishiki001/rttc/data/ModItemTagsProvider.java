@@ -50,6 +50,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
+        tag(ModTags.COMBS).add(Items.HONEYCOMB);
+        ModItems.COMBS.values().forEach(comb -> tag(ModTags.COMBS).add(comb.get()));
+        tag(Tags.Items.SLIMEBALLS).add(ModItems.BEE_GLUE.get());
         tag(ModTags.HAMMERS).add(ModItems.HAMMER.get());
         tag(ModTags.IRON_PLATES).add(ModItems.IRON_PLATE.get());
         copy(Tags.Blocks.CHESTS, Tags.Items.CHESTS);

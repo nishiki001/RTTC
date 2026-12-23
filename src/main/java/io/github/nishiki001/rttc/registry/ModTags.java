@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 public final class ModTags {
     /** Blocks that may cover a charcoal pit (dirt-like, sand, gravel, clay, stone). */
     public static final TagKey<Block> CHARCOAL_PIT_COVER = TagKey.create(Registries.BLOCK, RTTC.id("charcoal_pit_cover"));
+    /** Of all bees, vanilla's Honeycomb among them. */
+    public static final TagKey<Item> COMBS = TagKey.create(Registries.ITEM, RTTC.id("combs"));
     /** Where bees fly to. */
     public static final TagKey<Block> BEE_FLOWERS = TagKey.create(Registries.BLOCK, RTTC.id("bee_flowers"));
     /** What redstone cables are drawn to, besides everything that dust connects to. */

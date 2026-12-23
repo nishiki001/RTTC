@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_skep": {
+    "has_comb": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:skep"
+            "items": "#rttc:combs"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_skep"
+      "has_comb"
     ]
   ],
   "rewards": {

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
+import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
@@ -40,6 +41,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
     private static final List<ProcessingCategory.Machine<?>> MACHINES = List.of(
             ProcessingCategory.Machine.onShaft(ModRecipes.SAWING, ModBlocks.SAW, SawBlockEntity.TICKS, SawBlockEntity.POWER, 1),
             ProcessingCategory.Machine.onShaft(ModRecipes.MILLING, ModBlocks.MILLSTONE, MillstoneBlockEntity.TICKS, MillstoneBlockEntity.POWER, 1),
+            ProcessingCategory.Machine.onShaft(ModRecipes.CENTRIFUGING, ModBlocks.CENTRIFUGE, CentrifugeBlockEntity.TICKS, CentrifugeBlockEntity.POWER, 1),
             ProcessingCategory.Machine.onShaft(ModRecipes.HAMMERING, ModBlocks.TRIP_HAMMER, TripHammerBlockEntity.TICKS, TripHammerBlockEntity.POWER,
                     SteamEngineBlockEntity.SPEED),
             ProcessingCategory.Machine.onShaft(ModRecipes.STAMPING, ModBlocks.STAMP_MILL, StampMillBlockEntity.TICKS, StampMillBlockEntity.POWER, StampMillBlockEntity.MIN_SPEED),
@@ -93,7 +95,9 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.redstone_cable"));
         registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.crate"));
         registration.addItemStackInfo(ModItems.SWARMS.values().stream().map(s -> new ItemStack(s.get())).toList(), Component.translatable("jei.rttc.swarm"));
-        registration.addItemStackInfo(List.of(ModItems.SKEP.toStack(), ModItems.BEEHOUSE.toStack()), Component.translatable("jei.rttc.hive"));
+        registration.addItemStackInfo(List.of(ModItems.BEEHOUSE.toStack(), ModItems.APIARY.toStack(), ModItems.BEE_TOWER.toStack()), Component.translatable("jei.rttc.hive"));
+        registration.addItemStackInfo(ModItems.FRAMES.stream().map(f -> new ItemStack(f.get())).toList(), Component.translatable("jei.rttc.frame"));
+        registration.addItemStackInfo(ModItems.POLLEN.toStack(), Component.translatable("jei.rttc.pollen"));
         registration.addItemStackInfo(ModItems.BEE_SMOKER.toStack(), Component.translatable("jei.rttc.bee_smoker"));
         registration.addItemStackInfo(ModItems.ROYAL_JELLY.toStack(), Component.translatable("jei.rttc.royal_jelly"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));

@@ -3,18 +3,18 @@
   "category": "misc",
   "key": {
     "C": {
-      "item": "minecraft:honeycomb"
+      "tag": "rttc:combs"
     },
     "P": {
-      "item": "rttc:treated_planks"
+      "tag": "minecraft:planks"
     },
     "S": {
-      "item": "rttc:skep"
+      "tag": "minecraft:wooden_slabs"
     }
   },
   "pattern": [
-    "PPP",
-    "CSC",
+    "SSS",
+    "PCP",
     "PPP"
   ],
   "result": {

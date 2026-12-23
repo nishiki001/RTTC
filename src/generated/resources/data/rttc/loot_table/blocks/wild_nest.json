@@ -3,6 +3,15 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "breed": "meadow"
+          }
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -49,6 +58,36 @@
           "block": "rttc:wild_nest",
           "condition": "minecraft:block_state_property",
           "properties": {
+            "breed": "forest"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 2.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "rttc:forest_comb"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
             "breed": "forest",
             "calm": "true"
           }
@@ -58,6 +97,36 @@
         {
           "type": "minecraft:item",
           "name": "rttc:forest_swarm"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "rttc:wild_nest",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "breed": "dune"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 2.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "rttc:dune_comb"
         }
       ],
       "rolls": 1.0

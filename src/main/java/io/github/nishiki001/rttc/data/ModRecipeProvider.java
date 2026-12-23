@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
@@ -20,10 +22,12 @@ import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.storage.UpgradeRecipe;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -799,7 +803,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_pump", has(ModBlocks.PUMP)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LEVEL_CROSSING, 2).pattern("TNT").pattern("WPR").pattern(" P ").define('T', Items.REDSTONE_TORCH).define('N', Items.NOTE_BLOCK)
                 .define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LAUNCH_PAD, 2).pattern("PPP").pattern("SIS").pattern("PPP").define('P', ModTags.STEEL_PLATES).define('S', Items.SLIME_BALL).define('I', Items.PISTON)
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LAUNCH_PAD, 2).pattern("PPP").pattern("SIS").pattern("PPP").define('P', ModTags.STEEL_PLATES).define('S', Tags.Items.SLIMEBALLS).define('I', Items.PISTON)
                 .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FEEDING_TROUGH).pattern("P P").pattern("PPP").pattern("S S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wheat", has(Items.WHEAT)).save(output);
@@ -914,15 +918,48 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BEE_SMOKER).pattern(" L").pattern("CK").pattern("CC")
                 .define('L', Tags.Items.LEATHERS).define('C', Tags.Items.INGOTS_COPPER).define('K', ItemTags.COALS)
                 .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SKEP).pattern(" W ").pattern("W W").pattern("WWW").define('W', Tags.Items.CROPS_WHEAT)
-                .unlockedBy("has_wheat", has(Tags.Items.CROPS_WHEAT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BEEHOUSE).pattern("PPP").pattern("CSC").pattern("PPP")
-                .define('P', ModItems.TREATED_PLANKS).define('C', Items.HONEYCOMB).define('S', ModItems.SKEP)
-                .unlockedBy("has_skep", has(ModItems.SKEP)).save(output);
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.HONEYCOMB), RecipeCategory.MISC, ModItems.BEESWAX, 0.1F, 100)
-                .unlockedBy("has_comb", has(Items.HONEYCOMB)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.HONEY_BOTTLE).requires(Items.HONEYCOMB, 2).requires(Items.GLASS_BOTTLE)
-                .unlockedBy("has_comb", has(Items.HONEYCOMB)).save(output, RTTC.id("honey_bottle"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BEEHOUSE).pattern("SSS").pattern("PCP").pattern("PPP")
+                .define('S', ItemTags.WOODEN_SLABS).define('P', ItemTags.PLANKS).define('C', ModTags.COMBS)
+                .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.APIARY).pattern("PIP").pattern("WBW").pattern("PPP")
+                .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('W', ModItems.BEESWAX).define('B', ModItems.BEEHOUSE)
+                .unlockedBy("has_beehouse", has(ModItems.BEEHOUSE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BEE_TOWER).pattern("PAP").pattern("PCP").pattern("PAP")
+                .define('P', ModTags.BRONZE_PLATES).define('A', ModItems.APIARY).define('C', ModItems.BRONZE_CASING)
+                .unlockedBy("has_apiary", has(ModItems.APIARY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WOODEN_FRAME).pattern("SSS").pattern("STS").pattern("SSS").define('S', Tags.Items.RODS_WOODEN).define('T', Tags.Items.STRINGS)
+                .unlockedBy("has_apiary", has(ModItems.APIARY)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WAXED_FRAME).requires(ModItems.WOODEN_FRAME).requires(ModItems.BEESWAX, 2)
+                .unlockedBy("has_frame", has(ModItems.WOODEN_FRAME)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INSULATED_FRAME).requires(ModItems.WOODEN_FRAME).requires(ItemTags.WOOL).requires(ItemTags.WOOL).requires(ModItems.BEE_GLUE)
+                .unlockedBy("has_frame", has(ModItems.WOODEN_FRAME)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ROYAL_FRAME).pattern("GJG").pattern("JFJ").pattern("GJG")
+                .define('G', Tags.Items.INGOTS_GOLD).define('J', ModItems.ROYAL_JELLY).define('F', ModItems.WAXED_FRAME)
+                .unlockedBy("has_jelly", has(ModItems.ROYAL_JELLY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CENTRIFUGE).pattern("C C").pattern("CBC").pattern("PSP")
+                .define('C', ModTags.COPPER_PLATES).define('B', Items.IRON_BARS).define('P', ItemTags.PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
+                .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);
+        for (BeeBreed breed : BeeBreed.values()) {
+            int count = breed == BeeBreed.GOLDEN ? 2 : 1;
+            List<ProcessingRecipe.Extra> extras = new ArrayList<>(List.of(new ProcessingRecipe.Extra(ModItems.HONEY.toStack(count), 1)));
+            switch (breed) {
+                case FOREST -> extras.add(new ProcessingRecipe.Extra(ModItems.BEE_GLUE.toStack(), 0.5F));
+                case DUNE -> extras.add(new ProcessingRecipe.Extra(ModItems.SALTPETRE.toStack(), 0.5F));
+                case ORCHARD -> extras.add(new ProcessingRecipe.Extra(ModItems.POLLEN.toStack(), 0.5F));
+                case DUSK -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.GLOWSTONE_DUST), 0.5F));
+                case ROYAL -> extras.add(new ProcessingRecipe.Extra(ModItems.ROYAL_JELLY.toStack(), 0.25F));
+                case MEADOW, GOLDEN -> {}
+            }
+            output.accept(RTTC.id("centrifuging/" + getItemName(breed.combs().getItem())), new CentrifugingRecipe(Ingredient.of(breed.combs().getItem()), ModItems.BEESWAX.toStack(count), extras), null);
+        }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.HONEY_BOTTLE).requires(ModItems.HONEY, 3).requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_honey", has(ModItems.HONEY)).save(output, RTTC.id("honey_bottle"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 3).requires(ModItems.SALTPETRE, 2).requires(ItemTags.COALS)
+                .unlockedBy("has_saltpetre", has(ModItems.SALTPETRE)).save(output, RTTC.id("gunpowder"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, Items.STICKY_PISTON).requires(Items.PISTON).requires(ModItems.BEE_GLUE)
+                .unlockedBy("has_glue", has(ModItems.BEE_GLUE)).save(output, RTTC.id("sticky_piston"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModItems.INSULATED_COPPER_CABLE, 6).requires(ModItems.COPPER_CABLE, 6).requires(ModItems.BEE_GLUE, 2)
+                .unlockedBy("has_glue", has(ModItems.BEE_GLUE)).save(output, RTTC.id("insulated_copper_cable_from_bee_glue"));
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CANDLE, 2).pattern("S").pattern("W").define('S', Tags.Items.STRINGS).define('W', ModItems.BEESWAX)
                 .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output, RTTC.id("candle"));
     }

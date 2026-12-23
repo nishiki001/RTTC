@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bees.HiveMenu;
+import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
 import io.github.nishiki001.rttc.content.door.KeypadMenu;
 import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
@@ -13,6 +15,7 @@ import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchMenu;
 import io.github.nishiki001.rttc.electric.ElectricMenu;
 import java.util.EnumMap;
+import java.util.Locale;
 import java.util.Map;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -55,6 +58,16 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<BackpackMenu>> BACKPACK =
             ModRegistries.MENU_TYPES.register("backpack", () -> IMenuTypeExtension.create(BackpackMenu::new));
     public static final Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> METAL_CHESTS = metalChests();
+
+    public static final Map<HiveTier, DeferredHolder<MenuType<?>, MenuType<HiveMenu>>> HIVES = hives();
+
+    private static Map<HiveTier, DeferredHolder<MenuType<?>, MenuType<HiveMenu>>> hives() {
+        Map<HiveTier, DeferredHolder<MenuType<?>, MenuType<HiveMenu>>> menus = new EnumMap<>(HiveTier.class);
+        for (HiveTier tier : HiveTier.values()) {
+            menus.put(tier, ModRegistries.MENU_TYPES.register(tier.name().toLowerCase(Locale.ROOT), () -> new MenuType<>((id, inventory) -> new HiveMenu(id, inventory, tier), FeatureFlags.VANILLA_SET)));
+        }
+        return menus;
+    }
 
     private static Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> metalChests() {
         Map<ChestMetal, DeferredHolder<MenuType<?>, MenuType<MetalChestMenu>>> menus = new EnumMap<>(ChestMetal.class);

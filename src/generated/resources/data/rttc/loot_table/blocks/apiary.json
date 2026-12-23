@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:skep"
+          "name": "rttc:apiary"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/skep"
+  "random_sequence": "rttc:blocks/apiary"
 }

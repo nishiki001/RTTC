@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_jelly": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:royal_jelly"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:royal_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_jelly"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:royal_frame"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
@@ -81,6 +82,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("electric_smelting", () -> RecipeType.simple(RTTC.id("electric_smelting")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectricSmeltingRecipe>> ELECTRIC_SMELTING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("electric_smelting", () -> new Serializer<>(ElectricSmeltingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CentrifugingRecipe>> CENTRIFUGING =
+            ModRegistries.RECIPE_TYPES.register("centrifuging", () -> RecipeType.simple(RTTC.id("centrifuging")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CentrifugingRecipe>> CENTRIFUGING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("centrifuging", CentrifugingRecipe.Serializer::new);
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

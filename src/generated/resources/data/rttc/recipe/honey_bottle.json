@@ -3,10 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:honeycomb"
+      "item": "rttc:honey"
     },
     {
-      "item": "minecraft:honeycomb"
+      "item": "rttc:honey"
+    },
+    {
+      "item": "rttc:honey"
     },
     {
       "item": "minecraft:glass_bottle"

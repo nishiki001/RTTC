@@ -1,33 +1,33 @@
 {
   "variants": {
     "busy=false,facing=east": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 90
     },
     "busy=false,facing=north": {
-      "model": "rttc:block/skep"
+      "model": "rttc:block/apiary"
     },
     "busy=false,facing=south": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 180
     },
     "busy=false,facing=west": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 270
     },
     "busy=true,facing=east": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 90
     },
     "busy=true,facing=north": {
-      "model": "rttc:block/skep"
+      "model": "rttc:block/apiary"
     },
     "busy=true,facing=south": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 180
     },
     "busy=true,facing=west": {
-      "model": "rttc:block/skep",
+      "model": "rttc:block/apiary",
       "y": 270
     }
   }

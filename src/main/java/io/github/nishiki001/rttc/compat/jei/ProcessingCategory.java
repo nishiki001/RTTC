@@ -50,13 +50,19 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
         }
     }
 
-    private static final int WIDTH = 130;
+    /** Of the arrow and the result, from the input; and from one result to the next. */
+    private static final int WIDTH = 130, ARROW = 28, OUTPUT = 66, EXTRA = 22;
 
     private final Machine<R> machine;
 
     private ProcessingCategory(IGuiHelper gui, Machine<R> machine) {
         super(machine.type(), machine.block.get().getName(), gui.createDrawableItemLike(machine.block.get()), WIDTH, 40);
         this.machine = machine;
+    }
+
+    /** Of the input, so that all of it is in the middle. */
+    private int left(RecipeHolder<R> recipe) {
+        return 23 - recipe.value().extras().size() * EXTRA / 2;
     }
 
     @Override
@@ -66,15 +72,23 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addInputSlot(23, 5).setStandardSlotBackground().addItemStacks(
+        int left = left(recipe);
+        builder.addInputSlot(left, 5).setStandardSlotBackground().addItemStacks(
                 Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(Math.max(1, recipe.value().inputCount()))).toList());
-        builder.addOutputSlot(89, 5).setOutputSlotBackground()
+        builder.addOutputSlot(left + OUTPUT, 5).setOutputSlotBackground()
                 .addItemStack(recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()));
+        for (int i = 0; i < recipe.value().extras().size(); i++) {
+            ProcessingRecipe.Extra extra = recipe.value().extras().get(i);
+            var slot = builder.addOutputSlot(left + OUTPUT + (i + 1) * EXTRA, 5).setStandardSlotBackground().addItemStack(extra.stack());
+            if (extra.chance() < 1) {
+                slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.rttc.chance", Math.round(extra.chance() * 100))));
+            }
+        }
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<R> recipe, IFocusGroup focuses) {
-        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(51, 5);
+        builder.addAnimatedRecipeArrowWidget(this.machine.ticks).setPosition(left(recipe) + ARROW, 5);
         builder.addText(this.machine.needs, WIDTH, 10)
                 .setPosition(0, 30).setColor(0xFF808080);
     }

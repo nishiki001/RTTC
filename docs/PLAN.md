@@ -250,7 +250,8 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 - [x] Skep (straw, early) and Beehouse (treated planks, pipes). They want flowers nearby; the more kinds, the faster.
 - [x] Breeding in the world: two different breeds close together, an empty skep or beehouse beside them, and progress that can be read.
 - [x] Combs become wax and honey. Fluid pipes = copper plates + glass + wax. No breeds that make metals or mob drops.
-- Later: pollination with the farm (R5), more breeds, Nether, tea with honey.
+- [x] Second round: Beehouse, Apiary and Bee Tower with frames and a screen, climate, a centrifuge on a shaft, extras in the combs, everything automatic.
+- Later: a multiblock for bees, more breeds with their extras (one for the cold, Nether), pollination with the farm (R5), tea with honey.
 
 **R5, the big farm** (instead of harvester and tree saw; own name, not "multi-farm"): modular and square, needs electricity, water and fertilizer. Modes: crops, fruit trees, forest. Sprinklers on top. Upgrades from
 electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea plant and brewed tea.

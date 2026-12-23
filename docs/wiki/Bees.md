@@ -1,8 +1,8 @@
 # Bees
 
-They make **combs**. Out of combs come **beeswax**, which seals every [pipe for water and steam](Pipes.md#fluid-pipes), and honey. You need a first few combs before the age of [steam](Chapter-3-Steam.md); after that the bees are there for whoever likes a garden.
+They make **combs**, and a [centrifuge](#centrifuge) spins **beeswax** and **honey** out of those. Wax seals every [pipe for water and steam](Pipes.md#fluid-pipes), so you need a few combs before the age of [steam](Chapter-3-Steam.md). After that it pays to breed: each better kind of bee has **something extra** in its combs.
 
-![Bees between flowers, two Skeps and two Beehouses](images/bee_garden.png)
+![Bees between flowers: a Beehouse, an Apiary, a Bee Tower and a Centrifuge](images/bee_garden.png)
 
 ## Catching them
 
@@ -25,64 +25,136 @@ A Bee Smoker is good for 64 nests. Charcoal does instead of coal.
 
 ## A home
 
-**Skep**
-
-| | | |
-|---|---|---|
-| | Wheat | |
-| Wheat | | Wheat |
-| Wheat | Wheat | Wheat |
+| | Swarms | Frames | Stacks of combs | A comb with 1 kind of flower | with 5 kinds |
+|---|---|---|---|---|---|
+| Beehouse | 1 | none | 3 | 4 minutes | 50 seconds |
+| Apiary | 1 | 1 | 6 | 3 minutes | 40 seconds |
+| Bee Tower | 2 | 3 | 9 | 3 minutes for each swarm | 40 seconds |
 
 **Beehouse**
 
 | | | |
 |---|---|---|
+| Oak Slab | Oak Slab | Oak Slab |
+| Oak Planks | Honeycomb | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+
+Any wood and any comb will do.
+
+**Apiary**
+
+| | | |
+|---|---|---|
+| Treated Planks | Iron Plate | Treated Planks |
+| Beeswax | Beehouse | Beeswax |
 | Treated Planks | Treated Planks | Treated Planks |
-| Honeycomb | Skep | Honeycomb |
-| Treated Planks | Treated Planks | Treated Planks |
+
+**Bee Tower**, two blocks high:
+
+| | | |
+|---|---|---|
+| Bronze Plate | Apiary | Bronze Plate |
+| Bronze Plate | Bronze Casing | Bronze Plate |
+| Bronze Plate | Apiary | Bronze Plate |
 
 1. Put it down and right-click it with a swarm.
 2. Plant **flowers within 5 blocks**, at most 2 higher or lower. Flax and coffee count, too. **Each different kind makes the bees faster, up to 5 kinds.** Ten poppies are still one kind.
-3. Right-click it with an empty hand to take the combs. When there are none, it tells you how the bees are doing.
+3. Right-click it for its screen. On the left are the swarms, then the frames, then the combs. Below that it tells you how the bees are doing.
 
-| | Room for | A comb with 1 kind of flower | with 5 kinds |
+They stop when the last slot is taken. If you break a hive, you get everything back.
+
+**By itself:** hoppers and [pipes](Pipes.md) put swarms and frames in and take combs and young swarms out, at any side and at both halves of a tower. An [extractor pipe](Pipes.md#taking-things-out) with an actuator does the taking. A comparator shows how full it is.
+
+## Climate
+
+Every place is **cold**, **mild** or **hot**, by its biome. Snow, taiga and windswept hills are cold, deserts, savannas and badlands are hot, and everything else is mild. Wild bees like the place where you find them. The tooltip of a swarm says what it likes.
+
+- In a climate that they like, bees work at full speed.
+- One step away, such as Dune Bees in a mild place, they work at **half speed**.
+- Two steps away they don't work at all.
+
+An **Insulated Frame** makes it one step less.
+
+## Frames
+
+They make the bees faster and wear out with every comb. Several add up, except that a second Insulated Frame does nothing.
+
+| Frame | What it does | Lasts for |
+|---|---|---|
+| Wooden Frame | 50% faster | 40 combs |
+| Waxed Frame | 50% faster | 160 combs |
+| Insulated Frame | One step more heat or cold | 160 combs |
+| Royal Frame | 100% faster | 320 combs |
+
+**Wooden Frame**
+
+| | | |
+|---|---|---|
+| Stick | Stick | Stick |
+| Stick | String | Stick |
+| Stick | Stick | Stick |
+
+**Waxed Frame:** Wooden Frame and 2 Beeswax, anywhere in the grid.
+
+**Insulated Frame:** Wooden Frame, 2 wool of any colour and Bee Glue, anywhere in the grid.
+
+**Royal Frame**
+
+| | | |
+|---|---|---|
+| Gold Ingot | Royal Jelly | Gold Ingot |
+| Royal Jelly | Waxed Frame | Royal Jelly |
+| Gold Ingot | Royal Jelly | Gold Ingot |
+
+## Centrifuge
+
+| | | |
+|---|---|---|
+| Copper Plate | | Copper Plate |
+| Copper Plate | Iron Bars | Copper Plate |
+| Oak Planks | Wooden Shaft | Oak Planks |
+
+It needs **200 Nm**, which is one water wheel. A comb takes 5 seconds on a water wheel, and less on anything faster. Right-click it with combs, or drop them on top or let a hopper or pipe bring them. What it makes comes out at the front.
+
+Every comb gives **1 Beeswax and 1 Honey**, and some have more in them:
+
+| Comb | From | Also in it | What that is good for |
 |---|---|---|---|
-| Skep | 8 combs | 5 minutes | 1 minute |
-| Beehouse | 4 stacks | 3 minutes | 40 seconds |
-
-**Sneak and right-click** to take the swarm out again. If you break a hive, you get everything back. [Pipes](Pipes.md) with an actuator and hoppers take combs out, and a comparator shows how full it is.
+| Honeycomb | Meadow Bees | nothing | |
+| Sticky Comb | Forest Bees | Bee Glue, every 2nd time | Instead of a slimeball in Sticky Dynamite, spring boots and launch pads; with a piston a sticky piston; 2 with 6 Copper Cables insulate them |
+| Dusty Comb | Dune Bees | Saltpetre, every 2nd time | 2 with coal or charcoal make 3 Gunpowder |
+| Pollen Comb | Orchard Bees | Pollen, every 2nd time | Bone meal for 3×3 plants at once |
+| Golden Comb | Golden Bees | a 2nd Beeswax and a 2nd Honey | |
+| Glowing Comb | Dusk Bees | Glowstone Dust, every 2nd time | |
+| Royal Comb | Royal Bees | Royal Jelly, every 4th time | Royal Frames. Eaten, it heals you for 10 seconds and gives you 2 more hearts for a minute |
 
 ## Breeds
 
 Nothing about a swarm is hidden: two of the same breed are the same.
 
-| Bees | From | What is special |
-|---|---|---|
-| Meadow | Trees in plains, savannas and swamps | They work by day, when it is dry |
-| Forest | Trees in forests, taigas and jungles | They work in the rain, too |
-| Dune | Mounds in deserts | They work at night, too |
-| Orchard | Meadow and Forest | 2 combs at a time |
-| Golden | Meadow and Dune | Twice as fast |
-| Dusk | Forest and Dune | Day and night, in any weather |
-| Royal | Orchard and Dusk | 2 combs at a time, day and night, in any weather, and **Royal Jelly** |
+| Bees | From | Climate | What is special |
+|---|---|---|---|
+| Meadow | Trees in plains, savannas and swamps | mild, hot | They work by day, when it is dry |
+| Forest | Trees in forests, taigas and jungles | cold, mild | They work in the rain, too |
+| Dune | Mounds in deserts | hot | They work at night, too |
+| Orchard | Meadow and Forest | mild | 2 combs at a time |
+| Golden | Meadow and Dune | mild, hot | Twice as fast |
+| Dusk | Forest and Dune | any | Day and night, in any weather |
+| Royal | Orchard and Dusk | mild | 2 combs at a time, day and night, in any weather |
 
 ## Breeding
 
-Put **two hives with bees and an empty one** within 5 blocks of each other, with flowers. After **5 minutes** of work young bees move into the empty hive. The parents stay.
+It takes **5 minutes** of work, and the parents stay.
 
-- **Two breeds that go together** make the new one from the table.
-- **Two of the same** make another swarm of that breed.
-- Others, such as Forest and Golden, don't have young ones.
+- **In a Bee Tower:** put two swarms in. The young one lies among the combs. The next one comes when you, a pipe or a hopper took that out. With only one swarm in it, the second parent may live in another hive within 5 blocks.
+- **In simple hives:** two hives with bees and an empty one, all within 5 blocks of each other. The young bees move into the empty one.
 
-Right-click a parent with an empty hand to see how far it is, once its combs are out. Keep other hives further away, or the wrong pair may use the empty one.
+**Two breeds that go together** make the new one from the table, and **two of the same** another swarm of that breed. Others, such as Forest and Golden, don't have young ones. The screen shows who is coming and how far it is. Keep other hives further away, or the wrong pair may use the empty one.
 
-## What it is good for
+## What else to make
 
 | You get | From |
 |---|---|
-| Beeswax | A Honeycomb in a furnace |
 | 8 [Fluid Pipes](Pipes.md#fluid-pipes) | Beeswax over a row of Copper Plate, Glass, Copper Plate |
 | 2 Candles | String over Beeswax |
-| Honey Bottle | 2 Honeycombs and a Glass Bottle |
-
-**Royal Jelly** heals you quickly for 10 seconds and gives you 2 more hearts for a minute. Royal Bees make one with every 2 combs, but **only in a Beehouse**; a Skep has no room for it.
+| Honey Bottle | 3 Honey and a Glass Bottle |

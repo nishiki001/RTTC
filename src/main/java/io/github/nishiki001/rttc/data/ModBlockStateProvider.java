@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
@@ -66,6 +67,7 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
@@ -814,25 +816,96 @@ public class ModBlockStateProvider extends BlockStateProvider {
             nests.put(breed, nest);
         }
         getVariantBuilder(ModBlocks.WILD_NEST.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(nests.get(state.getValue(WildNestBlock.BREED))).build(), WildNestBlock.CALM);
-        BlockModelBuilder skep = part("skep", "skep").texture("hole", modLoc("block/hive_hole"));
-        box(skep, "#metal", 2, 0, 2, 14, 6, 14);
-        box(skep, "#metal", 3, 6, 3, 13, 9, 13);
-        box(skep, "#metal", 4, 9, 4, 12, 11, 12);
-        box(skep, "#metal", 6, 11, 6, 10, 13, 10);
-        box(skep, "#hole", 6, 0, 1.9F, 10, 3, 2);
-        BlockModelBuilder house = part("beehouse", "beehouse").texture("hole", modLoc("block/hive_hole")).texture("wood", modLoc("block/treated_planks"));
-        for (int x : new int[] {2, 12}) {
-            for (int z : new int[] {2, 12}) {
-                box(house, "#wood", x, 0, z, x + 2, 2, z + 2);
+        ModelFile house = beehouse(), apiary = apiary();
+        horizontalBlock(ModBlocks.BEEHOUSE.get(), state -> house);
+        horizontalBlock(ModBlocks.APIARY.get(), state -> apiary);
+        BlockModelBuilder lower = hiveModel("bee_tower"), upper = hiveModel("bee_tower_top"), whole = hiveModel("bee_tower_whole");
+        towerBottom(lower);
+        towerTop(upper, 0);
+        towerBottom(whole);
+        towerTop(whole, 16);
+        whole.transforms()
+                .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, -3, 0).scale(0.42F).end()
+                .transform(ItemDisplayContext.GROUND).translation(0, 2, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.FIXED).translation(0, -4, 0).scale(0.4F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 1, 0).scale(0.28F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.3F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.3F).end();
+        horizontalBlock(ModBlocks.BEE_TOWER.get(), state -> state.getValue(BeeTowerBlock.HALF) == DoubleBlockHalf.LOWER ? lower : upper);
+        ModelFile still = centrifuge("centrifuge", ""), turning = centrifuge("centrifuge_turning", "_turning");
+        horizontalBlock(ModBlocks.CENTRIFUGE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+    }
+
+    private ModelFile centrifuge(String name, String suffix) {
+        ResourceLocation side = modLoc("block/centrifuge_side");
+        return models().cube(name, side, modLoc("block/centrifuge_top" + suffix), modLoc("block/centrifuge_front"), side, side, side).texture("particle", side);
+    }
+
+    private BlockModelBuilder hiveModel(String name) {
+        return part(name, "beehouse").texture("hole", modLoc("block/hive_hole")).texture("wood", modLoc("block/treated_planks")).texture("white", modLoc("block/hive_white"))
+                .texture("comb", modLoc("block/hive_frames")).texture("bronze", modLoc("block/bronze_casing")).texture("oak", mcLoc("block/oak_planks"));
+    }
+
+    /** A box with a gabled roof. */
+    private ModelFile beehouse() {
+        BlockModelBuilder house = hiveModel("beehouse");
+        for (int x : new int[] {1, 12}) {
+            for (int z : new int[] {1, 12}) {
+                box(house, "#oak", x, 0, z, x + 3, 2, z + 3);
             }
         }
-        box(house, "#metal", 2, 2, 2, 14, 12, 14);
-        box(house, "#wood", 1, 12, 1, 15, 14, 15);
-        box(house, "#wood", 3, 14, 1, 13, 16, 15);
-        box(house, "#wood", 4, 3, 1, 12, 4, 2); // where they land
-        box(house, "#hole", 5, 4, 1.9F, 11, 6, 2);
-        horizontalBlock(ModBlocks.SKEP.get(), state -> skep);
-        horizontalBlock(ModBlocks.BEEHOUSE.get(), state -> house);
+        box(house, "#metal", 1, 2, 1, 15, 11, 15);
+        box(house, "#oak", 0, 11, 0, 16, 13, 16);
+        box(house, "#oak", 2, 13, 0, 14, 15, 16);
+        box(house, "#oak", 5, 15, 0, 11, 16, 16);
+        box(house, "#oak", 3, 3, 0, 13, 4, 1); // where they land
+        box(house, "#hole", 4, 4, 0.9F, 12, 6, 1);
+        return house;
+    }
+
+    /** Two boxes on each other, painted white, with the ends of the frames at the back. */
+    private ModelFile apiary() {
+        BlockModelBuilder apiary = hiveModel("apiary");
+        box(apiary, "#wood", 0, 0, 0, 16, 2, 16);
+        box(apiary, "#white", 1, 2, 1, 15, 8, 15);
+        box(apiary, "#wood", 0.5F, 8, 0.5F, 15.5F, 9, 15.5F);
+        box(apiary, "#white", 1, 9, 1, 15, 14, 15);
+        box(apiary, "#wood", 0, 14, 0, 16, 16, 16);
+        box(apiary, "#hole", 3, 2, 0.9F, 13, 4, 1);
+        for (int x : new int[] {0, 15}) { // handles
+            box(apiary, "#wood", x, 11, 5, x + 1, 12, 11);
+        }
+        box(apiary, "#comb", 3, 10, 15, 13, 13, 15.1F);
+        return apiary;
+    }
+
+    private void towerBottom(BlockModelBuilder tower) {
+        box(tower, "#bronze", 0, 0, 0, 16, 2, 16);
+        box(tower, "#white", 1, 2, 1, 15, 9, 15);
+        box(tower, "#bronze", 0.5F, 9, 0.5F, 15.5F, 10, 15.5F);
+        box(tower, "#white", 1, 10, 1, 15, 16, 15);
+        box(tower, "#hole", 3, 2, 0.9F, 13, 4, 1);
+        box(tower, "#comb", 3, 11, 0.9F, 13, 15, 1);
+        towerPosts(tower, 2, 16);
+    }
+
+    private void towerTop(BlockModelBuilder tower, int up) {
+        largeBox(tower, "#bronze", 0.5F, up, 0.5F, 15.5F, up + 1, 15.5F);
+        largeBox(tower, "#white", 1, up + 1, 1, 15, up + 10, 15);
+        largeBox(tower, "#hole", 3, up + 1, 0.9F, 13, up + 3, 1);
+        largeBox(tower, "#comb", 3, up + 5, 0.9F, 13, up + 9, 1);
+        largeBox(tower, "#bronze", 0, up + 10, 0, 16, up + 12, 16);
+        largeBox(tower, "#wood", 2, up + 12, 2, 14, up + 14, 14);
+        largeBox(tower, "#wood", 5, up + 14, 5, 11, up + 16, 11);
+        towerPosts(tower, up, up + 10);
+    }
+
+    private void towerPosts(BlockModelBuilder tower, int from, int to) {
+        for (int x : new int[] {0, 14}) {
+            for (int z : new int[] {0, 14}) {
+                largeBox(tower, "#wood", x, from, z, x + 2, to, z + 2);
+            }
+        }
     }
 
     private void livestock() {

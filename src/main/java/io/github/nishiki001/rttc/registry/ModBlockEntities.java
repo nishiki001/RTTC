@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
+import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlockEntity;
@@ -197,7 +199,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",
             () -> BlockEntityType.Builder.of(FeedingTroughBlockEntity::new, ModBlocks.FEEDING_TROUGH.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HiveBlockEntity>> HIVE = ModRegistries.BLOCK_ENTITY_TYPES.register("hive",
-            () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.SKEP.get(), ModBlocks.BEEHOUSE.get()).build(null));
+            () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = ModRegistries.BLOCK_ENTITY_TYPES.register("centrifuge",
+            () -> BlockEntityType.Builder.of(CentrifugeBlockEntity::new, ModBlocks.CENTRIFUGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShearerBlockEntity>> SHEARER = ModRegistries.BLOCK_ENTITY_TYPES.register("shearer",
             () -> BlockEntityType.Builder.of(ShearerBlockEntity::new, ModBlocks.SHEARER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhonographBlockEntity>> PHONOGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("phonograph",
@@ -487,7 +491,11 @@ public final class ModBlockEntities {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLOOD_GATE.get(), (gate, side) -> side == Direction.DOWN ? null : gate.inlet);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HIVE.get(), (hive, side) -> hive.combs);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CENTRIFUGE.get(), SidedInvWrapper::new);
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> { // the upper half of a tower, too
+            HiveBlockEntity hive = ((HiveBlock) state.getBlock()).hive(level, pos, state);
+            return hive == null ? null : hive.outside;
+        }, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);

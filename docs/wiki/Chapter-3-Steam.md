@@ -52,7 +52,7 @@ There are two families, and they don't connect to each other:
 
 ## 5. Never carry water again
 
-**Fluid pipes are sealed with wax**, so go and look for [bees](Bees.md) first. Wild Nests hang under the leaves of trees. Smoke one with a **Bee Smoker** (copper, coal and a piece of leather) and break it: its 2 or 3 combs are enough for 16 pipes, and the bees come along. At home they need a **Skep** out of 6 wheat and some flowers, and you never run out of wax.
+**Fluid pipes are sealed with wax**, so go and look for [bees](Bees.md) first. Wild Nests hang under the leaves of trees. Smoke one with a **Bee Smoker** (copper, coal and a piece of leather) and break it: the bees come along with 2 or 3 combs. A [centrifuge](Bees.md#centrifuge) on a water wheel spins the wax out, enough for 16 pipes. With a **Beehouse** and some flowers you never run out.
 
 A [pump](Steam.md#pump) over a pond fills the boiler through a fluid pipe. It needs 200 Nm, so a water wheel in the same pond will do.
 

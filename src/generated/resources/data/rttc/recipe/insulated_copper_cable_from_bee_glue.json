@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:copper_cable"
+    },
+    {
+      "item": "rttc:bee_glue"
+    },
+    {
+      "item": "rttc:bee_glue"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "rttc:insulated_copper_cable"
+  }
+}

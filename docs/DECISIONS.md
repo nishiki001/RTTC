@@ -522,3 +522,7 @@
 - 2026-12-23: Every Fluid Pipe needs beeswax: copper plates, glass and wax, 8 for one. Not bronze pipes and wax, because pipes for fluids stay copper. One nest gives enough for the first lines, so nobody waits for bees.
 - 2026-12-23: Hives have no block entity ticker. A scheduled tick every 10 seconds looks at 605 blocks around, and only when there are bees in it and they are awake; an empty hive does nothing.
 - 2026-12-23: World-gen of ours goes by `c:` biome tags: the Classic biomes are in those, but not in `minecraft:is_forest` and the like.
+- 2026-12-23: Bees, second round (Anton): no skep, three homes instead: Beehouse (no frames), Apiary (1 frame) and the two blocks high Bee Tower (2 swarms, 3 frames, bronze). All are one `HiveBlock` with a `HiveTier`, one block entity, menu and screen. A multiblock may come later.
+- 2026-12-23: Combs go into a centrifuge on a shaft, not into a furnace. `RecipeMachineBlockEntity` can have several outputs for it, each extra in a slot of its own. A breed's comb has an extra that technical players want; none of them is a metal. This replaces "no mob drops": Bee Glue and Saltpetre stand in for slimeballs and gunpowder, by a detour.
+- 2026-12-23: Climate is cold, mild or hot by the biome's base temperature, without humidity. One step off means half speed, not a stop, so that all wild bees can be bred at one place.
+- 2026-12-23: A Bee Tower keeps at most one young swarm of a kind among its combs, so that it never clogs, and needs no switch for breeding.

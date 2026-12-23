@@ -2,12 +2,17 @@ package io.github.nishiki001.rttc.content.bees;
 
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.TestPower;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModRecipes;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -18,14 +23,26 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 @GameTestHolder(RTTC.MODID)
@@ -36,11 +53,14 @@ public final class BeeTests {
 
     private BeeTests() {}
 
-    private static HiveBlockEntity hive(GameTestHelper h, BlockPos pos, Block block, BeeBreed breed) {
+    private static HiveBlockEntity hive(GameTestHelper h, BlockPos pos, Block block, BeeBreed... breeds) {
         h.setBlock(pos, block);
+        if (block == ModBlocks.BEE_TOWER.get()) {
+            h.setBlock(pos.above(), block.defaultBlockState().setValue(BeeTowerBlock.HALF, DoubleBlockHalf.UPPER));
+        }
         HiveBlockEntity hive = h.getBlockEntity(pos);
-        if (breed != null) {
-            hive.settle(breed);
+        for (int i = 0; i < breeds.length; i++) {
+            hive.items.setStackInSlot(i, ModItems.SWARMS.get(breeds[i]).toStack());
         }
         return hive;
     }
@@ -56,6 +76,15 @@ public final class BeeTests {
         }
     }
 
+    /** All combs and whatever else came out. */
+    private static int count(HiveBlockEntity hive, Item item) {
+        int count = 0;
+        for (int slot = hive.tier.inputs(); slot < hive.items.getSlots(); slot++) {
+            count += hive.items.getStackInSlot(slot).is(item) ? hive.items.getStackInSlot(slot).getCount() : 0;
+        }
+        return count;
+    }
+
     private static ServerPlayer player(GameTestHelper h, String name) {
         ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name));
         player.getInventory().clearContent();
@@ -66,27 +95,34 @@ public final class BeeTests {
 
     @GameTest(template = EMPTY)
     public static void moreFlowersMoreCombs(GameTestHelper h) {
-        HiveBlockEntity skep = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW);
-        work(h, skep, 60);
-        h.assertTrue(skep.combs.getStackInSlot(0).isEmpty(), "no combs without flowers");
+        HiveBlockEntity house = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW);
+        work(h, house, 60);
+        h.assertTrue(count(house, Items.HONEYCOMB) == 0, "no combs without flowers");
         flower(h, new BlockPos(1, 2, 3), Blocks.POPPY);
         flower(h, new BlockPos(2, 2, 3), Blocks.POPPY);
-        work(h, skep, 30);
-        h.assertTrue(skep.combs.getStackInSlot(0).getCount() == 1, "two of a kind count once");
+        work(h, house, HiveTier.BEEHOUSE.effort);
+        h.assertTrue(count(house, Items.HONEYCOMB) == 1, "two of a kind count once");
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        work(h, skep, 30);
-        h.assertTrue(skep.combs.getStackInSlot(0).getCount() == 3, "two kinds are twice as fast");
-        work(h, skep, 1000);
-        h.assertTrue(skep.combs.getStackInSlot(0).getCount() == HiveBlockEntity.SKEP_COMBS && !h.getBlockState(ONE).getValue(HiveBlock.BUSY), "it should stop when full");
+        work(h, house, HiveTier.BEEHOUSE.effort);
+        h.assertTrue(count(house, Items.HONEYCOMB) == 3, "two kinds are twice as fast");
+        h.assertTrue(h.getBlockState(ONE).getValue(HiveBlock.BUSY), "bees should fly");
+        house.items.setStackInSlot(house.items.getSlots() - 1, new ItemStack(Items.HONEYCOMB));
+        work(h, house, 100);
+        h.assertTrue(count(house, Items.HONEYCOMB) == 4 && !h.getBlockState(ONE).getValue(HiveBlock.BUSY), "it should stop when full");
         h.succeed();
     }
 
     /** With the ticks that it schedules itself. */
-    @GameTest(template = EMPTY, timeoutTicks = 260)
+    @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void hiveTicksByItself(GameTestHelper h) {
-        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.DUSK);
-        h.succeedWhen(() -> h.assertTrue(h.getBlockState(ONE).getValue(HiveBlock.BUSY), "bees should fly"));
+        for (int i = 0; i < 5; i++) {
+            flower(h, new BlockPos(1 + i, 2, 3), new Block[] {Blocks.DANDELION, Blocks.POPPY, Blocks.ALLIUM, Blocks.CORNFLOWER, Blocks.AZURE_BLUET}[i]);
+        }
+        HiveBlockEntity tower = hive(h, ONE, ModBlocks.BEE_TOWER.get(), BeeBreed.GOLDEN);
+        for (int i = 0; i < 3; i++) {
+            tower.items.setStackInSlot(2 + i, ModItems.ROYAL_FRAME.toStack());
+        }
+        h.succeedWhen(() -> h.assertTrue(count(tower, ModItems.COMBS.get(BeeBreed.GOLDEN).get()) > 0, "two combs in ten seconds, with everything"));
     }
 
     @GameTest(template = EMPTY)
@@ -97,26 +133,58 @@ public final class BeeTests {
         h.assertTrue(!BeeBreed.MEADOW.isAwake(false, false) && !BeeBreed.MEADOW.isAwake(true, true) && BeeBreed.FOREST.isAwake(true, true) && !BeeBreed.FOREST.isAwake(false, false)
                 && BeeBreed.DUNE.isAwake(false, false) && !BeeBreed.DUNE.isAwake(true, true) && BeeBreed.ROYAL.isAwake(false, true), "who sleeps when");
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity skep = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW);
+        HiveBlockEntity house = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW);
         for (int i = 0; i < 60; i++) {
-            skep.work(h.getLevel(), false, false);
+            house.work(h.getLevel(), false, false);
         }
-        h.assertTrue(skep.combs.getStackInSlot(0).isEmpty(), "nothing at night");
+        h.assertTrue(count(house, Items.HONEYCOMB) == 0, "nothing at night");
+        h.succeed();
+    }
+
+    /** The tests are in a mild climate. */
+    @GameTest(template = EMPTY)
+    public static void climateSlowsThemDown(GameTestHelper h) {
+        h.assertTrue(BeeBreed.DUNE.speedIn(BeeClimate.HOT, false) == 100 && BeeBreed.DUNE.speedIn(BeeClimate.MILD, false) == 50 && BeeBreed.DUNE.speedIn(BeeClimate.COLD, false) == 0
+                && BeeBreed.DUNE.speedIn(BeeClimate.MILD, true) == 100 && BeeBreed.DUNE.speedIn(BeeClimate.COLD, true) == 50 && BeeBreed.DUSK.speedIn(BeeClimate.COLD, false) == 100, "one step is half");
+        h.assertTrue(BeeBreed.MEADOW.speedIn(BeeClimate.HOT, false) == 100 && BeeBreed.FOREST.speedIn(BeeClimate.COLD, false) == 100, "wild bees like it at home");
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        Item comb = ModItems.COMBS.get(BeeBreed.DUNE).get();
+        HiveBlockEntity plain = hive(h, ONE, ModBlocks.APIARY.get(), BeeBreed.DUNE), warm = hive(h, TWO, ModBlocks.APIARY.get(), BeeBreed.DUNE);
+        warm.items.setStackInSlot(1, ModItems.INSULATED_FRAME.toStack());
+        work(h, plain, 2 * HiveTier.APIARY.effort);
+        work(h, warm, 2 * HiveTier.APIARY.effort);
+        h.assertTrue(count(plain, comb) == 1 && count(warm, comb) == 2, "an insulated frame makes up for it");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void framesHelpAndWearOut(GameTestHelper h) {
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        HiveBlockEntity apiary = hive(h, ONE, ModBlocks.APIARY.get(), BeeBreed.MEADOW);
+        ItemStack frame = ModItems.WOODEN_FRAME.toStack();
+        frame.setDamageValue(frame.getMaxDamage() - 2);
+        apiary.items.setStackInSlot(1, frame);
+        work(h, apiary, HiveTier.APIARY.effort * 2 / 3);
+        h.assertTrue(count(apiary, Items.HONEYCOMB) == 1 && apiary.items.getStackInSlot(1).getDamageValue() == frame.getMaxDamage() - 1, "half as fast again, and it wears");
+        work(h, apiary, HiveTier.APIARY.effort * 2 / 3);
+        h.assertTrue(count(apiary, Items.HONEYCOMB) == 2 && apiary.items.getStackInSlot(1).isEmpty(), "then it breaks");
+        work(h, apiary, HiveTier.APIARY.effort);
+        h.assertTrue(count(apiary, Items.HONEYCOMB) == 3, "and the bees go on without it");
         h.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void twoBreedsMakeAThird(GameTestHelper h) {
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity one = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW);
-        hive(h, TWO, ModBlocks.SKEP.get(), BeeBreed.FOREST);
-        work(h, one, 100);
-        HiveBlockEntity home = hive(h, HOME, ModBlocks.BEEHOUSE.get(), null);
+        HiveBlockEntity one = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW);
+        hive(h, TWO, ModBlocks.BEEHOUSE.get(), BeeBreed.FOREST);
+        work(h, one, 40);
+        HiveBlockEntity home = hive(h, HOME, ModBlocks.APIARY.get());
         work(h, one, HiveBlockEntity.BROOD - 1);
-        h.assertTrue(home.breed() == null, "it takes its time, from when there is a home");
+        h.assertTrue(home.breed(0) == null, "it takes its time, from when there is a home");
         work(h, one, 1);
-        h.assertTrue(home.breed() == BeeBreed.ORCHARD, "meadow and forest make orchard, not " + home.breed());
-        h.assertTrue(one.breed() == BeeBreed.MEADOW, "the parents stay");
+        h.assertTrue(home.breed(0) == BeeBreed.ORCHARD, "meadow and forest make orchard, not " + home.breed(0));
+        h.assertTrue(one.breed(0) == BeeBreed.MEADOW, "the parents stay");
         h.succeed();
     }
 
@@ -124,70 +192,208 @@ public final class BeeTests {
     @GameTest(template = EMPTY)
     public static void notEveryPairHasYoung(GameTestHelper h) {
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity one = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.FOREST), home = hive(h, HOME, ModBlocks.SKEP.get(), null);
+        HiveBlockEntity one = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.FOREST), home = hive(h, HOME, ModBlocks.BEEHOUSE.get());
         work(h, one, 2 * HiveBlockEntity.BROOD);
-        hive(h, TWO, ModBlocks.SKEP.get(), BeeBreed.GOLDEN);
+        hive(h, TWO, ModBlocks.BEEHOUSE.get(), BeeBreed.GOLDEN);
         work(h, one, 2 * HiveBlockEntity.BROOD);
-        h.assertTrue(home.breed() == null, "no young ones");
+        h.assertTrue(home.breed(0) == null, "no young ones");
         h.assertTrue(BeeBreed.cross(BeeBreed.DUSK, BeeBreed.ORCHARD) == BeeBreed.ROYAL && BeeBreed.cross(BeeBreed.DUNE, BeeBreed.DUNE) == BeeBreed.DUNE, "others have");
         h.succeed();
     }
 
     @GameTest(template = EMPTY)
-    public static void royalJellyOnlyInABeehouse(GameTestHelper h) {
+    public static void anotherPartnerStartsFromTheBeginning(GameTestHelper h) {
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity house = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.ROYAL), skep = hive(h, HOME, ModBlocks.SKEP.get(), BeeBreed.ROYAL);
-        work(h, house, 18);
-        work(h, skep, 30);
-        h.assertTrue(house.combs.getStackInSlot(0).getCount() == 2 && house.combs.getStackInSlot(1).is(ModItems.ROYAL_JELLY), "two combs and jelly");
-        h.assertTrue(skep.combs.getStackInSlot(0).is(Items.HONEYCOMB) && skep.combs.getStackInSlot(0).getCount() == 2, "a skep has room for combs only");
-        h.assertTrue(ItemHandlerHelper.insertItem(house.combs, new ItemStack(Items.HONEYCOMB), true).getCount() == 1, "nothing goes in");
+        HiveBlockEntity one = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW), two = hive(h, TWO, ModBlocks.BEEHOUSE.get(), BeeBreed.FOREST), home = hive(h, HOME, ModBlocks.BEEHOUSE.get());
+        work(h, one, HiveBlockEntity.BROOD - 1);
+        two.items.setStackInSlot(0, ModItems.SWARMS.get(BeeBreed.DUNE).toStack());
+        work(h, one, HiveBlockEntity.BROOD - 1);
+        h.assertTrue(home.breed(0) == null, "the new pair needs its own time");
+        work(h, one, 1);
+        h.assertTrue(home.breed(0) == BeeBreed.GOLDEN, "then golden ones");
+        h.succeed();
+    }
+
+    /** One young swarm waits inside, and the next only comes when that is gone. */
+    @GameTest(template = EMPTY)
+    public static void towerBreedsInside(GameTestHelper h) {
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        HiveBlockEntity tower = hive(h, ONE, ModBlocks.BEE_TOWER.get(), BeeBreed.ORCHARD, BeeBreed.DUSK);
+        Item royal = ModItems.SWARMS.get(BeeBreed.ROYAL).get();
+        work(h, tower, HiveBlockEntity.BROOD - 1);
+        h.assertTrue(count(tower, royal) == 0, "not yet");
+        work(h, tower, 2 * HiveBlockEntity.BROOD);
+        h.assertTrue(count(tower, royal) == 1, "one and no more, not " + count(tower, royal));
+        h.assertTrue(count(tower, ModItems.COMBS.get(BeeBreed.ORCHARD).get()) > 0 && count(tower, ModItems.COMBS.get(BeeBreed.DUSK).get()) > 0, "both make combs");
         h.succeed();
     }
 
     @GameTest(template = EMPTY)
-    public static void swarmMovesInAndOut(GameTestHelper h) {
+    public static void pipesReachBothHalves(GameTestHelper h) {
+        HiveBlockEntity tower = hive(h, ONE, ModBlocks.BEE_TOWER.get());
+        IItemHandler upper = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(ONE.above()), Direction.NORTH);
+        h.assertTrue(ItemHandlerHelper.insertItem(upper, ModItems.SWARMS.get(BeeBreed.DUSK).toStack(3), false).getCount() == 1, "two swarms fit");
+        h.assertTrue(ItemHandlerHelper.insertItem(upper, ModItems.WAXED_FRAME.toStack(), false).isEmpty(), "and frames");
+        h.assertTrue(ItemHandlerHelper.insertItem(upper, new ItemStack(Items.HONEYCOMB), false).getCount() == 1, "but no combs");
+        h.assertTrue(upper.extractItem(0, 1, false).isEmpty() && upper.extractItem(2, 1, false).isEmpty(), "what lives there stays");
+        tower.items.store(new ItemStack(Items.HONEYCOMB, 4));
+        h.assertTrue(Described.of(h.getLevel(), h.absolutePos(ONE.above())) != null, "the upper half tells how it is, too");
+        h.assertTrue(upper.extractItem(HiveTier.BEE_TOWER.inputs(), 64, false).getCount() == 4, "combs come out");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void comparatorAtTheUpperHalf(GameTestHelper h) {
+        HiveBlockEntity tower = hive(h, ONE, ModBlocks.BEE_TOWER.get());
+        BlockPos beside = ONE.above().east();
+        h.setBlock(beside.below(), Blocks.STONE);
+        h.setBlock(beside, Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING, Direction.WEST));
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            h.assertBlockProperty(beside, ComparatorBlock.POWERED, false);
+            tower.items.store(new ItemStack(Items.HONEYCOMB, 64));
+        }).thenIdle(5).thenExecute(() -> h.assertBlockProperty(beside, ComparatorBlock.POWERED, true)).thenSucceed();
+    }
+
+    /** Only a different swarm starts its comb from the beginning. */
+    @GameTest(template = EMPTY)
+    public static void sameSwarmGoesOn(GameTestHelper h) {
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        HiveBlockEntity house = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW);
+        work(h, house, HiveTier.BEEHOUSE.effort - 1);
+        house.items.setStackInSlot(0, ModItems.SWARMS.get(BeeBreed.MEADOW).toStack());
+        work(h, house, 1);
+        h.assertTrue(count(house, Items.HONEYCOMB) == 1, "the comb should be done");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void towerIsOneThing(GameTestHelper h) {
+        ServerPlayer player = player(h, "tower");
+        player.setGameMode(GameType.SURVIVAL);
+        for (BlockPos broken : List.of(ONE, HOME.above())) {
+            BlockPos lower = broken.getY() == ONE.getY() ? broken : broken.below();
+            hive(h, lower, ModBlocks.BEE_TOWER.get(), BeeBreed.DUSK);
+            player.gameMode.destroyBlock(h.absolutePos(broken));
+            h.assertBlockPresent(Blocks.AIR, lower);
+            h.assertBlockPresent(Blocks.AIR, lower.above());
+            h.assertItemEntityCountIs(ModItems.BEE_TOWER.get(), lower, 1.5, 1);
+            h.assertItemEntityCountIs(ModItems.SWARMS.get(BeeBreed.DUSK).get(), lower, 1.5, 1);
+        }
+        h.succeed();
+    }
+
+    /** One of two swarms goes in, by hand. */
+    @GameTest(template = EMPTY)
+    public static void swarmMovesIn(GameTestHelper h) {
         ServerPlayer player = player(h, "beekeeper");
-        HiveBlockEntity skep = hive(h, ONE, ModBlocks.SKEP.get(), null);
+        HiveBlockEntity house = hive(h, ONE, ModBlocks.BEEHOUSE.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.SWARMS.get(BeeBreed.DUNE).toStack(2));
         h.useBlock(ONE, player);
         h.useBlock(ONE, player);
-        h.assertTrue(skep.breed() == BeeBreed.DUNE && player.getMainHandItem().getCount() == 1, "one moves in, and only one");
-        player.getInventory().clearContent();
-        h.assertTrue(skep.giveSwarm(player) && skep.breed() == null && player.getInventory().countItem(ModItems.SWARMS.get(BeeBreed.DUNE).get()) == 1 && !skep.giveSwarm(player), "and out again, once");
-        skep.settle(BeeBreed.DUNE);
+        h.assertTrue(house.breed(0) == BeeBreed.DUNE && player.getMainHandItem().getCount() == 1, "one moves in, and only one");
         h.getLevel().destroyBlock(h.absolutePos(ONE), true);
         h.assertItemEntityPresent(ModItems.SWARMS.get(BeeBreed.DUNE).get(), ONE, 2);
         h.succeed();
     }
 
     @GameTest(template = EMPTY)
-    public static void smokeCalmsANest(GameTestHelper h) {
-        ServerPlayer player = player(h, "smoker");
-        h.setBlock(ONE, ModBlocks.WILD_NEST.get().defaultBlockState().setValue(WildNestBlock.BREED, BeeBreed.FOREST));
-        h.setBlock(HOME, ModBlocks.WILD_NEST.get().defaultBlockState().setValue(WildNestBlock.BREED, BeeBreed.DUNE));
-        ItemStack smoker = ModItems.BEE_SMOKER.toStack();
-        player.setItemInHand(InteractionHand.MAIN_HAND, smoker);
-        h.useBlock(ONE, player);
-        h.assertTrue(h.getBlockState(ONE).getValue(WildNestBlock.CALM) && smoker.getDamageValue() == 1, "smoke calms them");
-        player.gameMode.destroyBlock(h.absolutePos(ONE));
-        h.assertTrue(!player.hasEffect(MobEffects.POISON), "calm bees don't sting");
-        h.assertItemEntityPresent(ModItems.SWARMS.get(BeeBreed.FOREST).get(), ONE, 2);
-        player.gameMode.destroyBlock(h.absolutePos(HOME));
-        h.assertItemEntityPresent(Items.HONEYCOMB, HOME, 1.5);
-        h.assertItemEntityNotPresent(ModItems.SWARMS.get(BeeBreed.DUNE).get(), HOME, 1.5);
+    public static void screenSortsItems(GameTestHelper h) {
+        ServerPlayer player = player(h, "reader");
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        HiveBlockEntity tower = hive(h, ONE, ModBlocks.BEE_TOWER.get(), BeeBreed.MEADOW);
+        tower.items.store(new ItemStack(Items.HONEYCOMB, 5));
+        player.getInventory().setItem(9, ModItems.ROYAL_FRAME.toStack());
+        player.getInventory().setItem(10, new ItemStack(Items.DIRT));
+        HiveMenu menu = (HiveMenu) tower.createMenu(1, player.getInventory(), player);
+        int own = HiveTier.BEE_TOWER.inputs() + HiveTier.BEE_TOWER.outputs;
+        menu.quickMoveStack(player, own);
+        menu.quickMoveStack(player, own + 1);
+        menu.quickMoveStack(player, HiveTier.BEE_TOWER.inputs());
+        h.assertTrue(tower.items.getStackInSlot(2).is(ModItems.ROYAL_FRAME) && count(tower, Items.DIRT) == 0, "frames go to the frames, dirt nowhere");
+        h.assertTrue(player.getInventory().countItem(Items.HONEYCOMB) == 5 && count(tower, Items.HONEYCOMB) == 0, "combs go to the player");
+        h.assertTrue(menu.report.state(0) != HiveReport.State.NONE && menu.report.state(1) == HiveReport.State.NONE && !menu.report.work().getString().isEmpty(), "it knows who is there");
+        tower.items.setStackInSlot(HiveTier.BEE_TOWER.inputs(), new ItemStack(Items.HONEYCOMB, 64));
+        for (int i = 0; i < 36; i++) {
+            player.getInventory().setItem(i, new ItemStack(Items.HONEYCOMB, i == 0 ? 60 : 64));
+        }
+        h.getLevel().getChunkAt(h.absolutePos(ONE)).setUnsaved(false);
+        menu.quickMoveStack(player, HiveTier.BEE_TOWER.inputs());
+        h.assertTrue(count(tower, Items.HONEYCOMB) == 60 && h.getLevel().getChunkAt(h.absolutePos(ONE)).isUnsaved(), "four fit, and that is saved");
         h.succeed();
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 700)
-    public static void smokeWearsOff(GameTestHelper h) {
-        h.setBlock(ONE, ModBlocks.WILD_NEST.get());
-        WildNestBlock.calm(h.getLevel(), h.absolutePos(ONE), h.getBlockState(ONE));
-        h.runAfterDelay(WildNestBlock.CALM_TICKS - 20, () -> h.assertTrue(h.getBlockState(ONE).getValue(WildNestBlock.CALM), "half a minute"));
-        h.runAfterDelay(WildNestBlock.CALM_TICKS + 20, () -> {
-            h.assertTrue(!h.getBlockState(ONE).getValue(WildNestBlock.CALM), "and no longer");
-            h.succeed();
-        });
+    @GameTest(template = EMPTY)
+    public static void hiveSurvivesAReload(GameTestHelper h) {
+        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        HiveBlockEntity one = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW), home = hive(h, HOME, ModBlocks.BEEHOUSE.get());
+        hive(h, TWO, ModBlocks.BEEHOUSE.get(), BeeBreed.FOREST);
+        work(h, one, HiveBlockEntity.BROOD - 1);
+        var registries = h.getLevel().registryAccess();
+        CompoundTag saved = one.saveWithFullMetadata(registries);
+        one.items.setStackInSlot(0, ItemStack.EMPTY);
+        h.setBlock(ONE, Blocks.AIR);
+        HiveBlockEntity again = hive(h, ONE, ModBlocks.BEEHOUSE.get());
+        again.loadWithComponents(saved, registries);
+        again.onLoad();
+        h.assertTrue(again.breed(0) == BeeBreed.MEADOW && h.getLevel().getBlockTicks().hasScheduledTick(h.absolutePos(ONE), ModBlocks.BEEHOUSE.get()), "the bees are still there and go on");
+        work(h, again, 1);
+        h.assertTrue(home.breed(0) == BeeBreed.ORCHARD && count(again, Items.HONEYCOMB) == 1, "so are the brood and the comb");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void hopperTakesCombs(GameTestHelper h) {
+        h.setBlock(ONE, Blocks.HOPPER);
+        hive(h, ONE.above(), ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW).items.store(new ItemStack(Items.HONEYCOMB));
+        h.succeedWhen(() -> h.assertContainerContains(ONE, Items.HONEYCOMB));
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void centrifugeSeparatesCombs(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.CENTRIFUGE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(at.north(), Blocks.CHEST);
+        TestPower.turn(h, at);
+        CentrifugeBlockEntity centrifuge = h.getBlockEntity(at);
+        h.assertTrue(!centrifuge.accepts(new ItemStack(Items.DIRT)), "combs only");
+        centrifuge.insert(ModItems.COMBS.get(BeeBreed.GOLDEN).toStack());
+        ChestBlockEntity chest = h.getBlockEntity(at.north());
+        h.succeedWhen(() -> h.assertTrue(chest.countItem(ModItems.BEESWAX.get()) == 2 && chest.countItem(ModItems.HONEY.get()) == 2, "wax and honey in the chest"));
+    }
+
+    /** Every breed's combs have wax and honey. Half of the sticky ones have glue, which must find room, too. */
+    @GameTest(template = EMPTY)
+    public static void combsHaveExtras(GameTestHelper h) {
+        for (BeeBreed breed : BeeBreed.values()) {
+            var recipe = h.getLevel().getRecipeManager().getRecipeFor(ModRecipes.CENTRIFUGING.get(), new SingleRecipeInput(breed.combs()), h.getLevel()).orElseThrow().value();
+            h.assertTrue(recipe.getResultItem(h.getLevel().registryAccess()).is(ModItems.BEESWAX) && recipe.extras().getFirst().stack().is(ModItems.HONEY)
+                    && recipe.extras().size() == (breed == BeeBreed.MEADOW || breed == BeeBreed.GOLDEN ? 1 : 2), "what is in combs of " + breed);
+        }
+        h.setBlock(ONE, ModBlocks.CENTRIFUGE.get());
+        CentrifugeBlockEntity centrifuge = h.getBlockEntity(ONE);
+        centrifuge.insert(ModItems.COMBS.get(BeeBreed.FOREST).toStack());
+        h.assertTrue(centrifuge.problem() == null, "empty");
+        centrifuge.setItem(3, ModItems.POLLEN.toStack());
+        h.assertTrue(centrifuge.problem() != null, "no room for glue where pollen lies");
+        h.assertTrue(centrifuge.canTakeItemThroughFace(3, ModItems.POLLEN.toStack(), Direction.DOWN) && !centrifuge.canTakeItemThroughFace(0, ItemStack.EMPTY, Direction.DOWN), "hoppers take all but the combs");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void pollenFeedsNinePlants(GameTestHelper h) {
+        ServerPlayer player = player(h, "farmer");
+        for (BlockPos pos : BlockPos.betweenClosed(1, 2, 1, 3, 2, 3)) {
+            h.setBlock(pos.below(), Blocks.FARMLAND);
+            h.setBlock(pos, Blocks.WHEAT);
+        }
+        ItemStack pollen = ModItems.POLLEN.toStack(2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pollen);
+        pollen.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(h.absoluteVec(new Vec3(2.5, 2.5, 2.5)), Direction.UP, h.absolutePos(new BlockPos(2, 2, 2)), false)));
+        for (BlockPos pos : BlockPos.betweenClosed(1, 2, 1, 3, 2, 3)) {
+            h.assertTrue(h.getBlockState(pos).getValue(CropBlock.AGE) > 0, "all nine should grow");
+        }
+        h.assertTrue(pollen.getCount() == 1, "for one pollen");
+        h.succeed();
     }
 
     /** In Classic worlds, too, and only where one can hang. */
@@ -213,56 +419,14 @@ public final class BeeTests {
         h.succeed();
     }
 
-    @GameTest(template = EMPTY)
-    public static void anotherPartnerStartsFromTheBeginning(GameTestHelper h) {
-        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity one = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW), two = hive(h, TWO, ModBlocks.SKEP.get(), BeeBreed.FOREST), home = hive(h, HOME, ModBlocks.SKEP.get(), null);
-        work(h, one, HiveBlockEntity.BROOD - 1);
-        two.settle(BeeBreed.DUNE);
-        work(h, one, HiveBlockEntity.BROOD - 1);
-        h.assertTrue(home.breed() == null, "the new pair needs its own time");
-        work(h, one, 1);
-        h.assertTrue(home.breed() == BeeBreed.GOLDEN, "then golden ones");
+    @GameTest(template = EMPTY, skyAccess = true)
+    public static void duneBeesLiveOnSand(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.SAND));
+        var feature = h.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, RTTC.id("wild_nest_dune")));
+        h.assertTrue(feature.place(h.getLevel(), h.getLevel().getChunkSource().getGenerator(), RandomSource.create(1), h.absolutePos(new BlockPos(3, 2, 3))), "there is sand");
+        long mounds = BlockPos.betweenClosedStream(0, 2, 0, 7, 2, 7).filter(pos -> h.getBlockState(pos).is(ModBlocks.WILD_NEST.get())).count();
+        h.assertTrue(mounds == 1, "one mound on it, not " + mounds);
         h.succeed();
-    }
-
-    /** And the comparator says so. */
-    @GameTest(template = EMPTY)
-    public static void skepNeverHoldsMoreThanFits(GameTestHelper h) {
-        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity skep = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW);
-        work(h, skep, 7 * 30);
-        skep.settle(BeeBreed.ORCHARD);
-        work(h, skep, 100);
-        h.assertTrue(skep.combs.getStackInSlot(0).getCount() == HiveBlockEntity.SKEP_COMBS, "8 and no more");
-        h.assertTrue(h.getBlockState(ONE).getAnalogOutputSignal(h.getLevel(), h.absolutePos(ONE)) == 15, "full");
-        h.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void hiveSurvivesAReload(GameTestHelper h) {
-        flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
-        HiveBlockEntity one = hive(h, ONE, ModBlocks.SKEP.get(), BeeBreed.MEADOW), home = hive(h, HOME, ModBlocks.SKEP.get(), null);
-        hive(h, TWO, ModBlocks.SKEP.get(), BeeBreed.FOREST);
-        work(h, one, HiveBlockEntity.BROOD - 1);
-        var registries = h.getLevel().registryAccess();
-        CompoundTag saved = one.saveWithFullMetadata(registries);
-        h.setBlock(ONE, Blocks.AIR);
-        HiveBlockEntity again = hive(h, ONE, ModBlocks.SKEP.get(), null);
-        again.loadWithComponents(saved, registries);
-        again.onLoad();
-        h.assertTrue(again.breed() == BeeBreed.MEADOW && h.getLevel().getBlockTicks().hasScheduledTick(h.absolutePos(ONE), ModBlocks.SKEP.get()), "the bees are still there and go on");
-        work(h, again, 1);
-        h.assertTrue(home.breed() == BeeBreed.ORCHARD && again.combs.getStackInSlot(0).getCount() == 1, "so are the brood and the comb");
-        h.succeed();
-    }
-
-    @GameTest(template = EMPTY, timeoutTicks = 100)
-    public static void hopperTakesCombs(GameTestHelper h) {
-        flower(h, new BlockPos(3, 3, 3), Blocks.DANDELION);
-        h.setBlock(ONE, Blocks.HOPPER);
-        work(h, hive(h, ONE.above(), ModBlocks.SKEP.get(), BeeBreed.MEADOW), 30);
-        h.succeedWhen(() -> h.assertContainerContains(ONE, Items.HONEYCOMB));
     }
 
     @GameTest(template = EMPTY)
@@ -282,13 +446,32 @@ public final class BeeTests {
         h.succeed();
     }
 
-    @GameTest(template = EMPTY, skyAccess = true)
-    public static void duneBeesLiveOnSand(GameTestHelper h) {
-        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.SAND));
-        var feature = h.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, RTTC.id("wild_nest_dune")));
-        h.assertTrue(feature.place(h.getLevel(), h.getLevel().getChunkSource().getGenerator(), RandomSource.create(1), h.absolutePos(new BlockPos(3, 2, 3))), "there is sand");
-        long mounds = BlockPos.betweenClosedStream(0, 2, 0, 7, 2, 7).filter(pos -> h.getBlockState(pos).is(ModBlocks.WILD_NEST.get())).count();
-        h.assertTrue(mounds == 1, "one mound on it, not " + mounds);
+    @GameTest(template = EMPTY, timeoutTicks = 700)
+    public static void smokeWearsOff(GameTestHelper h) {
+        h.setBlock(ONE, ModBlocks.WILD_NEST.get());
+        WildNestBlock.calm(h.getLevel(), h.absolutePos(ONE), h.getBlockState(ONE));
+        h.runAfterDelay(WildNestBlock.CALM_TICKS - 20, () -> h.assertTrue(h.getBlockState(ONE).getValue(WildNestBlock.CALM), "half a minute"));
+        h.runAfterDelay(WildNestBlock.CALM_TICKS + 20, () -> {
+            h.assertTrue(!h.getBlockState(ONE).getValue(WildNestBlock.CALM), "and no longer");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void smokeCalmsANest(GameTestHelper h) {
+        ServerPlayer player = player(h, "smoker");
+        h.setBlock(ONE, ModBlocks.WILD_NEST.get().defaultBlockState().setValue(WildNestBlock.BREED, BeeBreed.FOREST));
+        h.setBlock(HOME, ModBlocks.WILD_NEST.get().defaultBlockState().setValue(WildNestBlock.BREED, BeeBreed.DUNE));
+        ItemStack smoker = ModItems.BEE_SMOKER.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, smoker);
+        h.useBlock(ONE, player);
+        h.assertTrue(h.getBlockState(ONE).getValue(WildNestBlock.CALM) && smoker.getDamageValue() == 1, "smoke calms them");
+        player.gameMode.destroyBlock(h.absolutePos(ONE));
+        h.assertTrue(!player.hasEffect(MobEffects.POISON), "calm bees don't sting");
+        h.assertItemEntityPresent(ModItems.SWARMS.get(BeeBreed.FOREST).get(), ONE, 2);
+        player.gameMode.destroyBlock(h.absolutePos(HOME));
+        h.assertItemEntityPresent(ModItems.COMBS.get(BeeBreed.DUNE).get(), HOME, 1.5);
+        h.assertItemEntityNotPresent(ModItems.SWARMS.get(BeeBreed.DUNE).get(), HOME, 1.5);
         h.succeed();
     }
 }

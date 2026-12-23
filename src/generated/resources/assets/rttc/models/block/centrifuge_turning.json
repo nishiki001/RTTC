@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rttc:block/centrifuge_side",
+    "east": "rttc:block/centrifuge_side",
+    "north": "rttc:block/centrifuge_front",
+    "particle": "rttc:block/centrifuge_side",
+    "south": "rttc:block/centrifuge_side",
+    "up": "rttc:block/centrifuge_top_turning",
+    "west": "rttc:block/centrifuge_side"
+  }
+}

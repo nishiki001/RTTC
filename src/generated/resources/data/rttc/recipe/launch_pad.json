@@ -9,7 +9,7 @@
       "tag": "c:plates/steel"
     },
     "S": {
-      "item": "minecraft:slime_ball"
+      "tag": "c:slimeballs"
     }
   },
   "pattern": [

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_comb": {
+    "has_honey": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:honeycomb"
+            "items": "rttc:honey"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_comb"
+      "has_honey"
     ]
   ],
   "rewards": {

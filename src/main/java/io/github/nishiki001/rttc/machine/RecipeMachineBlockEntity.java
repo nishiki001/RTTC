@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.machine;
 
 import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,22 +28,26 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** One input, one output and the work between them, for every machine that turns one item into another. What drives it is up to the machine. */
+/** One input, one output or more, and the work between them, for every machine that turns one item into another. What drives it is up to the machine. */
 public abstract class RecipeMachineBlockEntity extends BlockEntity implements WorldlyContainer {
     public static final int INPUT = 0, OUTPUT = 1;
-    private static final int[] SLOTS = {INPUT, OUTPUT};
+    private final int[] slots;
 
-    /** What comes out, and how many items it takes. */
-    protected record Made(ItemStack result, int needed) {
+    /** What comes out, what else may come out, and how many items it takes. */
+    protected record Made(ItemStack result, int needed, List<ProcessingRecipe.Extra> extras) {
         static final Made NOTHING = new Made(ItemStack.EMPTY, 1);
 
         /** Public, so that machines in other packages can make one. */
         public Made {}
+
+        public Made(ItemStack result, int needed) {
+            this(result, needed, List.of());
+        }
     }
 
     private final double work;
     private final SoundEvent sound;
-    private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> items;
     private double progress;
     /** From the item being worked on; null if it must be looked up. */
     @Nullable
@@ -51,7 +57,14 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
 
     /** work is what one result takes, in whatever {@link #advance} counts. */
     protected RecipeMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, double work, SoundEvent sound) {
+        this(type, pos, state, work, 1, sound);
+    }
+
+    /** outputs is how many different things a recipe can give. */
+    protected RecipeMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, double work, int outputs, SoundEvent sound) {
         super(type, pos, state);
+        this.items = NonNullList.withSize(OUTPUT + outputs, ItemStack.EMPTY);
+        this.slots = IntStream.range(0, OUTPUT + outputs).toArray();
         this.work = work;
         this.sound = sound;
     }
@@ -61,7 +74,8 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
 
     protected final <R extends Recipe<SingleRecipeInput>> Optional<Made> find(RecipeManager.CachedCheck<SingleRecipeInput, R> recipes, ItemStack stack) {
         return stack.isEmpty() || this.level == null ? Optional.empty() : recipes.getRecipeFor(new SingleRecipeInput(stack), this.level)
-                .map(r -> new Made(r.value().getResultItem(this.level.registryAccess()), r.value() instanceof ProcessingRecipe p ? p.inputCount() : 1));
+                .map(r -> new Made(r.value().getResultItem(this.level.registryAccess()), r.value() instanceof ProcessingRecipe p ? p.inputCount() : 1,
+                        r.value() instanceof ProcessingRecipe p ? p.extras() : List.of()));
     }
 
     private Made made() {
@@ -92,25 +106,45 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
     }
 
     protected final boolean hasRoom() {
-        ItemStack output = this.items.get(OUTPUT);
-        if (output.isEmpty()) {
-            return true;
+        if (!fits(OUTPUT, made().result)) {
+            return false;
         }
-        ItemStack next = made().result;
-        return next.isEmpty() || (ItemStack.isSameItemSameComponents(output, next) && output.getCount() + next.getCount() <= output.getMaxStackSize());
+        List<ProcessingRecipe.Extra> extras = made().extras;
+        for (int i = 0; i < extras.size(); i++) {
+            if (!fits(OUTPUT + 1 + i, extras.get(i).stack())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean fits(int slot, ItemStack next) {
+        ItemStack there = this.items.get(slot);
+        return there.isEmpty() || next.isEmpty() || (ItemStack.isSameItemSameComponents(there, next) && there.getCount() + next.getCount() <= there.getMaxStackSize());
+    }
+
+    private void put(int slot, ItemStack made) {
+        ItemStack there = this.items.get(slot);
+        if (there.isEmpty()) {
+            this.items.set(slot, made.copy());
+        } else {
+            there.grow(made.getCount());
+        }
     }
 
     private void finish(ServerLevel level) {
-        ItemStack input = this.items.get(INPUT), output = this.items.get(OUTPUT), made = made().result.copy();
+        ItemStack input = this.items.get(INPUT);
+        Made made = made();
         Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, input.copyWithCount(1)), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
         level.playSound(null, this.worldPosition, this.sound, SoundSource.BLOCKS, 0.5F, 1.0F);
         this.progress = 0;
-        input.shrink(made().needed);
-        if (output.isEmpty()) {
-            this.items.set(OUTPUT, made);
-        } else {
-            output.grow(made.getCount());
+        input.shrink(made.needed);
+        put(OUTPUT, made.result);
+        for (int i = 0; i < made.extras.size(); i++) {
+            if (level.random.nextFloat() < made.extras.get(i).chance()) {
+                put(OUTPUT + 1 + i, made.extras.get(i).stack());
+            }
         }
         setChanged();
     }
@@ -208,7 +242,7 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
 
     @Override
     public int[] getSlotsForFace(Direction side) {
-        return SLOTS;
+        return this.slots;
     }
 
     @Override
@@ -218,7 +252,7 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return slot == OUTPUT;
+        return slot >= OUTPUT;
     }
 
     @Override

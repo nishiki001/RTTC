@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:bee_glue"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:insulated_copper_cable_from_bee_glue"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glue"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:insulated_copper_cable_from_bee_glue"
+    ]
+  }
+}

@@ -14,7 +14,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** One input, one output and the work between them, for every {@link ProcessorBlock}. A machine only adds its recipes and numbers. */
+/** One input, one output or more, and the work between them, for every {@link ProcessorBlock}. A machine only adds its recipes and numbers. */
 public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends RecipeMachineBlockEntity implements KineticMachine {
     private final int power, minSpeed;
     private final RecipeManager.CachedCheck<SingleRecipeInput, R> recipes;
@@ -31,7 +31,13 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
     /** power in Nm; ticks for one result at 1 rad/s; minSpeed in rad/s, below which it does nothing. */
     protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, int minSpeed,
             SoundEvent sound) {
-        super(type, pos, state, ticks, sound);
+        this(type, pos, state, recipes, power, ticks, minSpeed, 1, sound);
+    }
+
+    /** outputs is how many different things a recipe can give. */
+    protected ProcessorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<R> recipes, int power, int ticks, int minSpeed, int outputs,
+            SoundEvent sound) {
+        super(type, pos, state, ticks, outputs, sound);
         this.recipes = RecipeManager.createCheck(recipes);
         this.power = power;
         this.minSpeed = minSpeed;
@@ -57,12 +63,12 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
         if (this.tooSlow) {
             return Component.translatable("message.rttc.kinetic.too_slow", this.minSpeed);
         }
-        return getItem(OUTPUT).isEmpty() || hasRoom() ? null : Component.translatable("message.rttc.kinetic.blocked");
+        return hasRoom() ? null : Component.translatable("message.rttc.kinetic.blocked");
     }
 
     void serverTick() {
         this.lastTick = this.level.getGameTime();
-        if (!getItem(OUTPUT).isEmpty() && --this.ejectIn <= 0) {
+        if (hasOutput() && --this.ejectIn <= 0) {
             this.ejectIn = Ejector.INTERVAL;
             eject((ServerLevel) this.level);
         }
@@ -89,9 +95,23 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
     }
 
     private void eject(ServerLevel level) {
-        ItemStack output = getItem(OUTPUT), rest = this.ejector.eject(level, getBlockState().getValue(ProcessorBlock.FACING), output);
-        if (rest.getCount() != output.getCount()) {
-            setItem(OUTPUT, rest);
+        for (int slot = OUTPUT; slot < getContainerSize(); slot++) {
+            ItemStack output = getItem(slot);
+            if (!output.isEmpty()) {
+                ItemStack rest = this.ejector.eject(level, getBlockState().getValue(ProcessorBlock.FACING), output);
+                if (rest.getCount() != output.getCount()) {
+                    setItem(slot, rest);
+                }
+            }
         }
+    }
+
+    private boolean hasOutput() {
+        for (int slot = OUTPUT; slot < getContainerSize(); slot++) {
+            if (!getItem(slot).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 }

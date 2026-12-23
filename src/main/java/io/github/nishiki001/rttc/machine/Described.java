@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** A block entity without a screen that tells in one line how it is doing. */
 public interface Described {
@@ -49,8 +50,11 @@ public interface Described {
     /** Whatever there is to say about a block of ours, for mods that show it when somebody looks at it; null if that is nothing. */
     @Nullable
     static Component of(ServerLevel level, BlockPos pos) {
-        BlockEntity entity = level.getBlockEntity(pos);
         BlockState state = level.getBlockState(pos);
+        if (state.getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF).orElse(DoubleBlockHalf.LOWER) == DoubleBlockHalf.UPPER) {
+            pos = pos.below(); // the block entity is there
+        }
+        BlockEntity entity = level.getBlockEntity(pos);
         if (state.getBlock() instanceof MultiblockController controller) {
             Direction facing = state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
             if (controller.multiblock().status(level, pos, facing) != MultiblockPattern.Status.FORMED) {

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Bees: wild nests, skep, beehouse, swarms, smoker, wax, royal jelly and the bee that flies around. Usage: scripts/art/bees.py"""
+"""Bees: wild nests, hives and their screen, frames, swarms, combs and what comes of them, the centrifuge, the smoker and the bee that flies around. Usage: scripts/art/bees.py"""
+import json
+import math
 import random
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
-from ramps import COPPER, shade
+from ramps import COPPER, GOLD, IRON, shade
 
 ASSETS = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
-STRAW = [(110, 78, 24), (160, 122, 44), (200, 162, 70), (226, 194, 104)]
 PAPER = [(128, 104, 66), (164, 138, 94), (192, 168, 122), (214, 194, 152)]
 MOSSY = [(58, 48, 26), (88, 72, 36), (112, 94, 48), (104, 118, 52)]
 CLAY = [(158, 128, 82), (188, 158, 106), (210, 182, 130), (226, 202, 154)]
@@ -35,23 +36,12 @@ def banded(ramp, seed, wave):
     return im
 
 
-def straw():
-    im, noise = new(), random.Random(3)
-    for x in range(16):
-        for y in range(16):
-            level = (0.9, 0.6, 0.1)[y % 3]
-            if y % 3 != 2 and (x + y // 3 * 2) % 5 == 0:  # what holds the coils together
-                level -= 0.35
-            im.putpixel((x, y), (*shade(STRAW, level + noise.uniform(-0.08, 0.08)), 255))
-    return im
-
-
-def boards():
+def boards(ramp=None):
     im, noise = new(), random.Random(5)
     for x in range(16):
         for y in range(16):
             level = 0.1 if y % 5 == 4 else 0.7
-            im.putpixel((x, y), (*shade(WOOD, level + noise.uniform(-0.12, 0.12)), 255))
+            im.putpixel((x, y), (*shade(ramp or WOOD, level + noise.uniform(-0.12, 0.12)), 255))
     return im
 
 
@@ -74,7 +64,6 @@ def drawn(rows, colours):
 banded(PAPER, 1, (0, 0, 1, 1, 1, 0, 0, 2)).save(ASSETS / "block/wild_nest_meadow.png")
 banded(MOSSY, 2, (0, 1, 1, 0, 2, 2, 0, 1)).save(ASSETS / "block/wild_nest_forest.png")
 banded(CLAY, 4, None).save(ASSETS / "block/wild_nest_dune.png")
-straw().save(ASSETS / "block/skep.png")
 boards().save(ASSETS / "block/beehouse.png")
 hole = new()
 hole.paste((24, 16, 8, 255), (0, 0, 16, 16))
@@ -95,3 +84,189 @@ drawn(["................", "................", ".....kllllk.....", ".....kkkkkk.
 SMOKER = {"a": COPPER[1], "b": COPPER[3], "c": COPPER[4], "d": COPPER[0], "l": (126, 72, 38), "m": (92, 50, 26), "s": (200, 200, 200), "t": (160, 160, 160)}
 drawn(["..st............", ".s..s...........", "..aa............", "..abaa..........", "...abbaa........", "...abccba.......", "..abccbba..ll...", "..abcbbba.lmml..", "..abcbbbaalmml..", "..abcbbbaallml..", "..abcbbbaalmml..", "..abcbbba.lmml..",
        "..abbbbaa..ll...", "..ddddddd.......", "................", "................"], SMOKER).save(ASSETS / "item/bee_smoker.png")
+
+# hives and frames
+WHITE = [(176, 172, 156), (206, 202, 188), (226, 223, 210), (240, 238, 228)]
+FRAME = [(84, 56, 28), (124, 86, 44), (160, 116, 64), (192, 148, 90)]
+boards(WHITE).save(ASSETS / "block/hive_white.png")
+
+
+def cells(im, ramp, box, seed=1):
+    """A comb: rows of cells that are shifted by half, some of them full."""
+    noise, (x0, y0, x1, y1) = random.Random(seed), box
+    full = {}
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            row = (y - y0) // 3
+            at = x - x0 + (row % 2) * 2
+            wall = at % 4 == 3 or (y - y0) % 3 == 2
+            cell = full.setdefault((row, at // 4), noise.random())
+            im.putpixel((x, y), (*shade(ramp, 0.85 if wall else 0.1 if cell < 0.4 else 0.5), 255))
+
+
+def frame(ramp, inside):
+    im, noise = new(), random.Random(8)
+    for y in range(2, 14):
+        for x in range(1, 15):
+            if y in (2, 3, 12, 13) or x in (2, 3, 12, 13):
+                if y > 3 and x in (1, 14):
+                    continue
+                im.putpixel((x, y), (*shade(ramp, (0.9 if y in (2, 12) or x in (2, 12) else 0.45) + noise.uniform(-0.1, 0.1)), 255))
+    inside(im)
+    return im
+
+
+def wires(im):
+    for y in (6, 9):
+        for x in range(4, 12):
+            im.putpixel((x, y), (206, 206, 206, 255))
+
+
+def wool(im):
+    noise = random.Random(2)
+    for y in range(4, 12):
+        for x in range(4, 12):
+            v = 214 + noise.randrange(-16, 28)
+            im.putpixel((x, y), (v, v, min(255, v + 4), 255))
+
+
+ROYAL = [(92, 28, 100), (132, 48, 142), (176, 84, 184), (220, 150, 226)]
+frame(FRAME, wires).save(ASSETS / "item/wooden_frame.png")
+frame(FRAME, lambda im: cells(im, WAX, (4, 4, 12, 12))).save(ASSETS / "item/waxed_frame.png")
+frame(FRAME, wool).save(ASSETS / "item/insulated_frame.png")
+frame(GOLD, lambda im: cells(im, ROYAL, (4, 4, 12, 12))).save(ASSETS / "item/royal_frame.png")
+shelf = new()  # the ends of the frames in a dark box
+for x in range(16):
+    for y in range(16):
+        shelf.putpixel((x, y), (*(shade(WAX, 0.35 + 0.4 * ((x + y) % 3 == 0)) if x % 3 == 1 else shade(FRAME, 0.7) if x % 3 == 0 else (28, 18, 10)), 255))
+shelf.save(ASSETS / "block/hive_frames.png")
+
+# combs
+COMB = ["................", "......####......", "....########....", "...##########...", "..############..", "..#############.", ".##############.", ".##############.", ".##############.", ".#############..",
+        "..############..", "..###########...", "...#########....", "....######......", "................", "................"]
+COMBS = {
+    "forest": [(66, 52, 16), (116, 98, 30), (156, 140, 48), (196, 184, 84)], "dune": [(134, 102, 58), (184, 150, 96), (216, 186, 132), (240, 220, 176)],
+    "orchard": [(150, 56, 28), (212, 104, 52), (240, 152, 88), (252, 200, 144)], "golden": [(176, 104, 8), (236, 168, 24), (255, 216, 64), (255, 244, 160)],
+    "dusk": [(52, 44, 96), (92, 80, 156), (240, 204, 96), (255, 240, 176)], "royal": ROYAL,
+}
+for name, ramp in COMBS.items():
+    whole, im = new(), new()
+    cells(whole, ramp, (0, 0, 16, 16), 3)
+    for y, row in enumerate(COMB):
+        for x, c in enumerate(row):
+            if c == "#":
+                edge = any(not (0 <= x + dx < 16) or COMB[y + dy][x + dx] != "#" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                im.putpixel((x, y), (*shade(ramp, 0), 255) if edge else whole.getpixel((x, y)))
+    im.save(ASSETS / f"item/{name}_comb.png")
+
+# what comes of them
+HONEY = {"a": (150, 78, 8), "b": (224, 138, 20), "c": (250, 184, 48), "d": (255, 232, 150)}
+DROP = ["................", ".......a........", "......aba.......", "......aba.......", ".....abcba......", ".....abcba......", "....abccbba.....", "...abdccbbba....", "...abdcccbba....", "...abdcccbba....", "...abccccbba....", "....abcccba.....",
+        ".....aaaaa......", "................", "................", "................"]
+drawn(DROP, HONEY).save(ASSETS / "item/honey.png")
+GLUE = ["................", "................", ".....aaaa.......", "....abccbaa.....", "...abcddcbba....", "...abcdcccbba...", "..abccccccbba...", "..abccccbccba...", "..abbcccccbbaa..", "...abbccccbbba..", "...aabbbbbbbba..", "....aaabbbaaa...",
+        "......aaaa......", "................", "................", "................"]
+drawn(GLUE, {"a": (62, 34, 12), "b": (110, 64, 24), "c": (152, 98, 42), "d": (206, 160, 96)}).save(ASSETS / "item/bee_glue.png")
+for name, ramp, seed in (("saltpetre", [(150, 150, 148), (196, 196, 192), (226, 226, 222), (252, 252, 250)], 1), ("pollen", [(190, 116, 16), (232, 168, 36), (250, 208, 76), (255, 238, 150)], 2)):
+    im, noise = new(), random.Random(seed)
+    for y in range(4, 13):  # a heap
+        reach = (y - 3) * 0.75
+        for x in range(16):
+            if abs(x - 7.5) <= reach and (abs(x - 7.5) < reach - 0.8 or noise.random() < 0.6):
+                im.putpixel((x, y), (*shade(ramp, 0.75 - (y - 4) * 0.05 + (0.15 if x < 7 else -0.15) + noise.uniform(-0.25, 0.25)), 255))
+    im.save(ASSETS / f"item/{name}.png")
+
+# the centrifuge: a copper drum on planks, from above a basket with combs that turns
+def drum(front):
+    im, noise = new(), random.Random(12)
+    for y in range(16):
+        for x in range(16):
+            round_ = 0.35 + 0.5 * math.sin(math.pi * (x + 1.5) / 18) - (0.12 if x > 10 else 0)
+            c = shade(COPPER, round_ + noise.uniform(-0.05, 0.05))
+            if y in (0, 1, 7, 8, 14, 15):
+                c = shade(IRON, round_ - (0.25 if y in (1, 8, 15) else 0))
+            if y in (0, 7, 14) and x in (2, 13):
+                c = shade(IRON, 1)
+            im.putpixel((x, y), (*c, 255))
+    if front:  # the tap
+        for y, row in enumerate((".kkkkkk.", "kIIIIIik", "kIhhhhik", "kIhbbhik", ".kkbbkk.", "..kbbk..", "...bb...")):
+            for x, c in enumerate(row):
+                if c != ".":
+                    im.putpixel((4 + x, 8 + y), (*{"k": shade(IRON, 0), "I": shade(IRON, 0.8), "i": shade(IRON, 0.5), "h": (40, 24, 8), "b": HONEY["c"]}[c], 255))
+    return im
+
+
+def basket(angle):
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 7.5
+            r, a = math.hypot(dx, dy), (math.degrees(math.atan2(dy, dx)) + angle) % 90
+            if max(abs(dx), abs(dy)) > 7:
+                c = shade(IRON, 0.6 if dx + dy < 0 else 0.3)
+            elif r > 7.2:
+                c = shade(COPPER, 0.45)
+            elif r > 6.2:
+                c = shade(COPPER, 0.75 if dx + dy < 0 else 0.3)
+            elif r < 1.6:
+                c = shade(IRON, 0.85)
+            elif min(a, 90 - a) * r < 45:
+                c = shade(IRON, 0.55)
+            elif 2.6 < r < 5.4 and 18 < a < 72:
+                c = shade(WAX, 0.35 if (x + y) % 3 == 0 else 0.7)
+            else:
+                c = (44, 28, 16)
+            im.putpixel((x, y), (*c, 255))
+    return im
+
+
+drum(False).save(ASSETS / "block/centrifuge_side.png")
+drum(True).save(ASSETS / "block/centrifuge_front.png")
+basket(0).save(ASSETS / "block/centrifuge_top.png")
+FRAMES = 6
+strip = Image.new("RGBA", (16, 16 * FRAMES))
+for i in range(FRAMES):
+    strip.paste(basket(-90 * i / FRAMES), (0, 16 * i))
+strip.save(ASSETS / "block/centrifuge_top_turning.png")
+(ASSETS / "block/centrifuge_top_turning.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 1}}) + "\n")
+
+# the screen: honey-coloured boards, and at x 180 the slots that HiveScreen draws on it: plain, with a bee, with a frame, and the bar
+W, H, INVENTORY = 176, 188, 106
+PANEL = [(196, 146, 66), (214, 166, 84), (228, 184, 104), (240, 204, 132)]
+SLOT, DARK, LIGHT = (150, 104, 44), (84, 52, 18), (252, 228, 172)
+gui, noise = Image.new("RGBA", (256, 256)), random.Random(21)
+d = ImageDraw.Draw(gui)
+for y in range(H):
+    for x in range(W):
+        joint = y % 17 == 16 or (x + y // 17 * 61) % 97 == 0
+        gui.putpixel((x, y), (*shade(PANEL, 0.35 if joint else 0.72 + noise.uniform(-0.06, 0.06)), 255))
+d.rectangle((0, 0, W - 1, H - 1), outline=(40, 24, 8))
+d.line((1, 1, W - 3, 1), fill=LIGHT)
+d.line((1, 1, 1, H - 3), fill=LIGHT)
+d.line((2, H - 2, W - 2, H - 2), fill=DARK)
+d.line((W - 2, 2, W - 2, H - 2), fill=DARK)
+for p in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1)):
+    gui.putpixel(p, (0, 0, 0, 0))
+
+
+def slot(x, y):
+    d.rectangle((x, y, x + 17, y + 17), fill=SLOT)
+    d.line((x, y, x + 16, y), fill=DARK)
+    d.line((x, y, x, y + 16), fill=DARK)
+    d.line((x + 17, y + 1, x + 17, y + 17), fill=LIGHT)
+    d.line((x + 1, y + 17, x + 17, y + 17), fill=LIGHT)
+
+
+for column in range(9):
+    for y in (INVENTORY, INVENTORY + 18, INVENTORY + 36, INVENTORY + 58):
+        slot(7 + column * 18, y - 1)
+for kind in range(3):
+    slot(180, kind * 18)
+ghost = Image.new("RGBA", (16, 16))
+bee(ghost, 5, 6, (118, 78, 28), (104, 66, 22))
+gui.paste(ghost, (181, 19), ghost)
+for x, y, x1, y1 in ((3, 3, 12, 4), (3, 11, 12, 12), (3, 3, 4, 12), (11, 3, 12, 12)):
+    d.rectangle((181 + x, 37 + y, 181 + x1, 37 + y1), fill=(118, 78, 28))
+for y in range(14):
+    d.line((181, 60 + y, 184, 60 + y), fill=(*shade([HONEY["b"], HONEY["c"], HONEY["d"]], 1 - y / 13), 255))
+gui.save(ASSETS / "gui/hive.png", optimize=True)

@@ -1,11 +1,11 @@
 {
-  "parent": "rttc:farming",
+  "parent": "rttc:beehouse",
   "criteria": {
     "done": {
       "conditions": {
         "location": [
           {
-            "block": "rttc:skep",
+            "block": "rttc:bee_tower",
             "condition": "minecraft:block_state_property"
           }
         ]
@@ -15,14 +15,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.rttc.skep.description"
+      "translate": "advancements.rttc.bee_tower.description"
     },
     "icon": {
       "count": 1,
-      "id": "rttc:skep"
+      "id": "rttc:bee_tower"
     },
     "title": {
-      "translate": "advancements.rttc.skep.title"
+      "translate": "advancements.rttc.bee_tower.title"
     }
   },
   "requirements": [

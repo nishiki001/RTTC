@@ -1,0 +1,18 @@
+{
+  "type": "rttc:centrifuging",
+  "extras": [
+    {
+      "item": {
+        "count": 1,
+        "id": "rttc:honey"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:honeycomb"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:beeswax"
+  }
+}

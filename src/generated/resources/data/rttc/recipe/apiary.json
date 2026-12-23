@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:beehouse"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "rttc:treated_planks"
+    },
+    "W": {
+      "item": "rttc:beeswax"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "WBW",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:apiary"
+  }
+}

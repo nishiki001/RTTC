@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:wooden_frame"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "rttc:bee_glue"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:insulated_frame"
+  }
+}

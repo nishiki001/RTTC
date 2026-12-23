@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:farming",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:beehouse",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.beehouse.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:beehouse"
+    },
+    "title": {
+      "translate": "advancements.rttc.beehouse.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

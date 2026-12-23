@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -17,6 +18,13 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
         return this.ingredient.test(input.item());
+    }
+
+    /** Something that comes out besides the result, with a chance from 0 to 1. Each has a slot of its own. */
+    public record Extra(ItemStack stack, float chance) {}
+
+    public List<Extra> extras() {
+        return List.of();
     }
 
     /** How many of the item it takes. */

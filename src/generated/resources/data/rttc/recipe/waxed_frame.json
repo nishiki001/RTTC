@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:wooden_frame"
+    },
+    {
+      "item": "rttc:beeswax"
+    },
+    {
+      "item": "rttc:beeswax"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:waxed_frame"
+  }
+}
