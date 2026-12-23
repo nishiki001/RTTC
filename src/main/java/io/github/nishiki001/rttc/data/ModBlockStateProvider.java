@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -341,6 +342,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         coffeeMachine();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
+        raidSiren();
         ModelFile freezer = electricMachine("freezer", "freezer_front"), monsters = electricMachine("monster_machine", "monster_machine_front");
         horizontalBlock(ModBlocks.FREEZER.get(), state -> freezer);
         horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
@@ -2467,6 +2469,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** The renderer draws the gun, with its middle on the foot. The item shows both. */
+    /** Two horns on a post, with a lamp that is on during a raid. */
+    private void raidSiren() {
+        ModelFile off = raidSiren("raid_siren", "redstone_lamp"), on = raidSiren("raid_siren_on", "redstone_lamp_on");
+        horizontalBlock(ModBlocks.RAID_SIREN.get(), state -> state.getValue(RaidSirenBlock.LIT) ? on : off);
+    }
+
+    private ModelFile raidSiren(String name, String lamp) {
+        BlockModelBuilder model = part(name, "raid_siren").texture("mouth", modLoc("block/raid_siren_mouth")).texture("post", mcLoc("block/anvil")).texture("lamp", mcLoc("block/" + lamp));
+        box(model, "#post", 2, 0, 2, 14, 2, 14);
+        box(model, "#metal", 4, 2, 4, 12, 3, 12);
+        box(model, "#post", 6.5F, 3, 6.5F, 9.5F, 10, 9.5F);
+        box(model, "#metal", 5, 9, 5, 11, 14, 11);
+        box(model, "#metal", 3, 9.5F, 5.5F, 13, 13.5F, 10.5F);
+        for (float x : new float[] {0, 13}) {
+            model.element().from(x, 7.5F, 3.5F).to(x + 3, 15.5F, 12.5F).allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? 16 : 5, 16)
+                    .texture(face == (x == 0 ? Direction.WEST : Direction.EAST) ? "#mouth" : "#metal")).end();
+        }
+        box(model, "#lamp", 6.5F, 14, 6.5F, 9.5F, 16, 9.5F);
+        return model;
+    }
+
     private void sentryGun() {
         BlockModelBuilder foot = part("sentry_gun", "machine_casing"), gun = part("sentry_gun_top", "machine_casing"), item = part("sentry_gun_item", "machine_casing");
         for (BlockModelBuilder model : List.of(foot, item)) {

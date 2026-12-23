@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
+import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Horn;
 import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
@@ -124,6 +125,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Trains::onInteract);
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ForceFields::onSpawn);
+        NeoForge.EVENT_BUS.addListener(Raider::onJoin);
+        NeoForge.EVENT_BUS.addListener(Raider::onLeave);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);

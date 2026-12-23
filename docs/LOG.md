@@ -109,3 +109,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** its crafting grid fills itself again out of the chests, and JEI's + button lays a recipe out.
 - **How to get it:** 2 iron plates, a book, 2 chests, a crafting table and planks.
 - **Not tried by hand:** two players at the same store, and typing in the search.
+
+### Raid Siren
+- **What:** calls monsters in waves when you press the button. They come from one side and want to silence the siren, so wire, mines, sentry guns and Tesla coils have something to do.
+- **Also:** ten levels, a giant Husk in the last wave, spoils in the siren, a redstone signal for gates and alarms. They break no blocks.
+- **How to get it:** 2 copper plates, 3 iron plates, a note block and a lever.
+- **Not tried by hand:** a whole raid of level 10 with sentry guns, and with several players. The numbers may need tuning.

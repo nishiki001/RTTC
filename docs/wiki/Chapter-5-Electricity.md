@@ -99,6 +99,6 @@ the alternator runs. Making fuel takes 5 kW from a field, and 16 kW from a well.
 
 ## On the side
 
-A [Cultivator](Farming.md#cultivator), which does all of the farming. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
+A [Cultivator](Farming.md#cultivator), which does all of the farming. [Defence](Defence.md) against monsters (and a [siren](Defence.md#raid-siren) that calls them), a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
 
 Next: **[6. Oil, or a Field](Chapter-6-Fuel.md)**

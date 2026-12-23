@@ -192,6 +192,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.GREENHOUSE_GLASS.get());
         simpleBlockItem(ModBlocks.SHOWCASE.get());
         simpleBlockItem(ModBlocks.KEG.get());
+        simpleBlockItem(ModBlocks.RAID_SIREN.get());
         ModItems.BREWS.values().forEach(brew -> basicItem(brew.get()));
         simpleBlockItem(ModBlocks.FUEL_PUMP.get());
         simpleBlockItem(ModBlocks.WEATHER_STATION.get());

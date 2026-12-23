@@ -30,6 +30,7 @@ import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
@@ -442,6 +443,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LineTransformerBlockEntity>> LINE_TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("line_transformer",
             () -> BlockEntityType.Builder.of(LineTransformerBlockEntity::new, ModBlocks.LINE_TRANSFORMER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RaidSirenBlockEntity>> RAID_SIREN = ModRegistries.BLOCK_ENTITY_TYPES.register("raid_siren",
+            () -> BlockEntityType.Builder.of(RaidSirenBlockEntity::new, ModBlocks.RAID_SIREN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentryGunBlockEntity>> SENTRY_GUN = ModRegistries.BLOCK_ENTITY_TYPES.register("sentry_gun",
             () -> BlockEntityType.Builder.of(SentryGunBlockEntity::new, ModBlocks.SENTRY_GUN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeslaCoilBlockEntity>> TESLA_COIL = ModRegistries.BLOCK_ENTITY_TYPES.register("tesla_coil",

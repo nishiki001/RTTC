@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.electric.SolarFields;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
+import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
@@ -82,6 +83,9 @@ public final class ModAttachments {
     /** On players, on the server: the game time of the last cup of anything, and of the last one out of a keg. 0 is never. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> LAST_CUP = ModRegistries.ATTACHMENT_TYPES.register("last_cup", () -> AttachmentType.builder(() -> 0L).build()),
             LAST_BREW = ModRegistries.ATTACHMENT_TYPES.register("last_brew", () -> AttachmentType.builder(() -> 0L).build());
+
+    /** On monsters that a raid siren has called. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Raider>> RAIDER = ModRegistries.ATTACHMENT_TYPES.register("raider", () -> AttachmentType.builder(() -> Raider.NOBODY).serialize(Raider.CODEC).build());
 
     private ModAttachments() {}
 

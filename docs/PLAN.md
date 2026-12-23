@@ -346,7 +346,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R15, long evenings** (Claude with Gemini Neon, 2026-12-25; still Anton's free hand)
 - [x] A. **Nothing stands still over night**: a crate can burn what is too much.
 - [x] B. **Store Desk**: shows and hands out what is in all the chests and crates that touch, with a crafting grid that fills itself from them. Anton's own "maybe": no disks, no network, only the chests that are there.
-- [ ] C. **Raid siren**: calls monsters in waves, only when somebody asks for it, so that turrets, coils, wire and mines get something to do.
+- [x] C. **Raid siren**: calls monsters in waves, only when somebody asks for it, so that turrets, coils, wire and mines get something to do.
 - Not: submarine and deep sea (rejected twice), a project of the whole server in stages (that is the export depot), pipes that fetch things on request (slow, and nobody is keen on it).
 
 ## Milestones

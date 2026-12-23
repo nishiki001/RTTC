@@ -39,7 +39,7 @@ public final class ForceFields {
         }
     }
 
-    private static boolean covers(Level level, Vec3 place) {
+    public static boolean covers(Level level, Vec3 place) {
         for (BlockPos projector : level.getData(ModAttachments.FORCE_FIELDS)) {
             if (covers(projector, place)) {
                 return true;

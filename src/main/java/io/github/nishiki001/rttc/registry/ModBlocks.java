@@ -52,6 +52,7 @@ import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
+import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
@@ -541,6 +542,7 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(NeonTubeBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<BarbedWireBlock> BARBED_WIRE = ModRegistries.BLOCKS.register("barbed_wire",
             () -> new BarbedWireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2, 6).sound(SoundType.CHAIN).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RaidSirenBlock> RAID_SIREN = ModRegistries.BLOCKS.register("raid_siren", () -> new RaidSirenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_RED).noOcclusion().lightLevel(state -> state.getValue(RaidSirenBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SentryGunBlock> SENTRY_GUN = ModRegistries.BLOCKS.register("sentry_gun", () -> new SentryGunBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
             () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));

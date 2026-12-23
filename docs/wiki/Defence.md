@@ -89,3 +89,31 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 | Iron Ingot |
 | Gunpowder |
 | Copper Plate |
+
+## Raid Siren
+
+| | | |
+|---|---|---|
+| Copper Plate | Note Block | Copper Plate |
+| | Lever | |
+| Iron Plate | Iron Plate | Iron Plate |
+
+![They want to silence it](images/raid.png)
+
+**Calls monsters, but only when you ask for them.** Right-click it and press *Sound it*. After 10 seconds the first wave comes, from one side. The screen and the bar at the top say from which.
+
+- They go for you, and when there is nobody to fight, **for the siren. After 100 blows it falls silent and the raid is lost.** So put your wire, mines, [sentry guns](#sentry-gun) and [Tesla coils](Electricity.md#1000-volts) around it.
+- **They break no blocks**, and there are no Creepers. But don't call them to a village.
+- It gives a **redstone signal** during a raid, for [alarms](Control-Room.md), lights and [roller shutters](Factory.md#roller-shutter).
+- **Hold off all waves, and there are spoils in it**: Bullets, Bottles o' Enchanting, enchanted books and more. The next raid is a level higher, up to 10.
+- A new siren starts at level 1, and so does one that you have broken and put down again.
+
+| Level | Waves | Who comes, too | Spoils |
+|---|---|---|---|
+| 1 to 3 | 3 | Zombies; Spiders and Skeletons from 2; Husks from 3 | Golden Apples, Name Tags, Saddles, Ender Pearls |
+| 4 to 7 | 3 or 4 | Strays from 4, Cave Spiders from 5, Pillagers from 6, Vindicators from 7 | Diamonds, Emeralds, Blaze Rods, Crossbows |
+| 8 to 10 | 5 | Witches | Totems of Undying, Tridents, Enchanted Golden Apples, Wither Skeleton Skulls |
+
+From level 3 on the last wave brings **a giant Husk** with 70 health and more. More players mean more monsters.
+
+It must stand under the **open sky**, outside of a force field, and somebody has to stay within 64 blocks. A wave that isn't beaten in 5 minutes gives up, and that counts as lost. After a raid that you won it needs 10 minutes of rest, after a lost one a minute.

@@ -48,3 +48,18 @@ for left, top in ((2, 6), (10, 5), (6, 3)):  # the middle one stands in front
             colour = shade(COPPER, light) if row < 3 else shade(GOLD, light * (0.55 if row in (3, 8) else 0.85))
             bullets.putpixel((x, y), (*colour, 255))
 bullets.save(OUT.parent / "item/bullet.png", optimize=True)
+
+RED = [(58, 12, 10), (112, 26, 20), (160, 40, 30), (196, 62, 46), (226, 104, 82)]
+paint = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        level = 0.62 - (x + y - 15) / 60 + (0.07 if (x * 5 + y * 11) % 7 == 0 else 0)
+        paint.putpixel((x, y), (*shade(RED, 0.2 if y in (0, 15) or x in (0, 15) else level), 255))
+paint.save(OUT / "raid_siren.png", optimize=True)
+
+mouth = Image.new("RGBA", (16, 16))  # of a horn: a grille behind a red rim
+for y in range(16):
+    for x in range(16):
+        rim = min(x, y, 15 - x, 15 - y)
+        mouth.putpixel((x, y), (*(shade(RED, 0.85 if x + y < 15 else 0.3) if rim < 2 else shade(STEEL, 0.05 if (x // 2 + y // 2) % 2 else 0.22)), 255))
+mouth.save(OUT / "raid_siren_mouth.png", optimize=True)
