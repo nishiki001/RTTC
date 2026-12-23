@@ -74,6 +74,18 @@ let a hopper do it. A redstone signal turns it off and saves the pearls. Right-c
 
 **No explosion breaks them**: not a creeper, not TNT, and not a [reactor](Nuclear.md) that melts down. Build the reactor's room from them. You need at least an iron pickaxe to get the stone back.
 
+## Electric Clothes
+
+They only do something while they are **charged**: in an [accumulator](Electricity.md), with a [battery](#battery) or on a charging pad. They never wear out.
+
+| | Uses | |
+|---|---|---|
+| **Night Vision Goggles** | 0.1 kJ a second, of 100 kJ | You see in the dark |
+| **Electric Leggings** | 0.4 kJ for each second you sprint, of 200 kJ | You walk and run a third faster |
+| **Spring Boots** | 0.2 kJ for each jump, of 200 kJ | You jump two blocks high, walk up whole blocks and don't get hurt when you fall. Every block that would have hurt takes another 0.2 kJ |
+
+With a [jetpack](#jetpack) for the chest you have the whole set.
+
 ## Jetpack
 
 **Hold jump to fly.** A full one (200 kJ) lasts for **100 seconds** in the air. It also stops a fall, but it needs a moment for that, so don't wait too long. It doesn't work under water. What is left is shown beside the

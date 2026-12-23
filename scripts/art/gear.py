@@ -351,3 +351,87 @@ tTTTttkktTTTttt.
 .rRRkgkkgkRRRr..
 ..rrkgkkgkrrr...
 .....kggk.......""").save(OUT / "item/steamboat.png", optimize=True)
+
+
+def electric_clothes():
+    """What goggles, leggings and boots look like when worn: layer 1 is for head and feet, layer 2 for the legs."""
+    first, second = Image.new("RGBA", (64, 32)), Image.new("RGBA", (64, 32))
+    for x in range(32):  # a strap around the head, with two lenses in front
+        for y in (11, 12):
+            first.putpixel((x, y), (*shade(STEEL, 0.25 if y == 12 else 0.4), 255))
+    for left in (8, 12):
+        for x in range(left, left + 4):
+            for y in range(10, 14):
+                edge = x in (left, left + 3) or y in (10, 13)
+                first.putpixel((x, y), (*shade(STEEL, 0.6 if y == 10 else 0.15), 255) if edge else (120, 240, 110, 255) if x + y == left + 12 else (48, 170, 60, 255))
+    for x in range(16):
+        for y in range(24, 32):  # boots with a spring
+            coil = 28 <= y <= 30
+            first.putpixel((x, y), (*(shade(COPPER, 0.9 if (x + y) % 3 else 0.3) if coil else shade(STEEL, 0.8 if y == 24 else 0.5)), 255))
+        for y in range(20, 32):  # legs with a red stripe and motors at the knees
+            colour = shade(COPPER, 0.8 if y == 25 else 0.5) if 25 <= y <= 27 and x % 4 in (1, 2) else shade(STEEL, 0.65 - 0.03 * (y - 20))
+            second.putpixel((x, y), (*((168, 40, 30) if x == 1 or x == 9 else colour), 255))
+    for x in range(4, 12):
+        for y in range(16, 20):
+            first.putpixel((x, y), (*shade(STEEL, 0.2), 255))
+    for x in range(16, 40):  # the belt
+        for y in range(28, 32):
+            second.putpixel((x, y), (*shade(STEEL, 0.25 if y == 28 else 0.45), 255))
+    return first, second
+
+
+for number, layer in enumerate(electric_clothes(), 1):
+    layer.save(OUT / f"models/armor/electric_layer_{number}.png", optimize=True)
+COLOURS.update({"k": (24, 28, 34), "S": (154, 167, 181), "s": (86, 96, 110), "w": (202, 213, 224), "l": (110, 72, 42), "L": (150, 102, 62), "G": (48, 170, 60), "g": (120, 240, 110), "e": (24, 96, 36), "R": (190, 40, 28),
+                "C": (200, 112, 80), "c": (124, 60, 38)})
+draw("""
+................
+................
+................
+................
+.kkk........kkk.
+kLlk........klLk
+kLk..........kLk
+kLkkkkk..kkkkkLk
+klkwSSskkwSSsklk
+.kwggGsSSwgGGsk.
+.kSgGGeSSSGGesk.
+.kSGGeesssGeesk.
+.ksGeesk.kseesk.
+..kssskk.kksssk.
+...kkk....kkk...
+................""").save(OUT / "item/goggles.png", optimize=True)
+draw("""
+................
+..kkkkkkkkkkkk..
+..kwSSSRRSSSsk..
+..kSssssssssk...
+..kwSSRkkRSSsk..
+..kSSSRkkRSSsk..
+..kSSsRkkRSssk..
+..kCCcRkkRCCck..
+..kCccRkkRCcck..
+..kSSsRkkRSSsk..
+..kSSsk..kSSsk..
+..kSSsk..kSSsk..
+..kSssk..kSssk..
+..kssskk.kssskk.
+..kkkkk..kkkkk..
+................""").save(OUT / "item/electric_leggings.png", optimize=True)
+draw("""
+................
+................
+................
+.kkkkk...kkkkk..
+.kwSsk...kwSsk..
+.kSSsk...kSSsk..
+.kSSsk...kSSsk..
+.kSSskkk.kSSskkk
+.kwSSSSsk.wSSSsk
+.kSSSssskSSSssk.
+.kkkkkkkkkkkkkkk
+..cCcCc..cCcCc..
+...cCcC...cCcC..
+..cCcCc..cCcCc..
+.kkkkkkk.kkkkkk.
+................""").save(OUT / "item/spring_boots.png", optimize=True)

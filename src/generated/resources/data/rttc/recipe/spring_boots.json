@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "O": {
+      "tag": "c:slimeballs"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "PCP",
+    "O O"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:spring_boots"
+  }
+}

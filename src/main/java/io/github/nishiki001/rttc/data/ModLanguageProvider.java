@@ -140,6 +140,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.electric_drill", "Electric Drill");
         add("item.rttc.chainsaw", "Chainsaw");
         add("item.rttc.jetpack", "Jetpack");
+        add("item.rttc.goggles", "Night Vision Goggles");
+        add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. Charge them in an accumulator, with a battery or on a charging pad.");
+        add("item.rttc.electric_leggings", "Electric Leggings");
+        add("jei.rttc.electric_leggings", "A third faster while they are charged. They only use energy while you sprint.");
+        add("item.rttc.spring_boots", "Spring Boots");
+        add("jei.rttc.spring_boots", "Jump two blocks high, walk up whole blocks and fall as deep as you like, while they are charged. Every jump takes 0.2 kJ, and so does every block that you fall too far.");
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");

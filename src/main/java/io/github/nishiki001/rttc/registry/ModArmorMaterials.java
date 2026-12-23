@@ -18,6 +18,11 @@ public final class ModArmorMaterials {
             () -> new ArmorMaterial(Map.of(ArmorItem.Type.CHESTPLATE, 4), 0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY,
                     List.of(new ArmorMaterial.Layer(RTTC.id("jetpack"))), 0, 0));
 
+    /** Goggles, leggings and spring boots. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ELECTRIC = ModRegistries.ARMOR_MATERIALS.register("electric",
+            () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.LEGGINGS, 5, ArmorItem.Type.BOOTS, 2), 0, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY,
+                    List.of(new ArmorMaterial.Layer(RTTC.id("electric"))), 0, 0));
+
     private ModArmorMaterials() {}
 
     static void init() {}

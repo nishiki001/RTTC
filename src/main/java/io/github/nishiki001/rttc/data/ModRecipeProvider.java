@@ -636,6 +636,18 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("DGG").pattern("SCW").pattern(" BB")
                 .define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('G', ModBlocks.REINFORCED_GLASS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('W', ModBlocks.WINDING).define('B', ModItems.BATTERY).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.GOGGLES)
+                .pattern("LBL").pattern("GCG")
+                .define('L', Tags.Items.LEATHERS).define('B', ModItems.BATTERY).define('G', Items.GREEN_STAINED_GLASS).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ELECTRIC_LEGGINGS)
+                .pattern("SBS").pattern("KCK").pattern("S S")
+                .define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SPRING_BOOTS)
+                .pattern("SBS").pattern("PCP").pattern("O O")
+                .define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).define('P', Items.PISTON).define('C', ModItems.CIRCUIT).define('O', Tags.Items.SLIMEBALLS)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.JETPACK)
                 .pattern("SCS").pattern("BSB").pattern("F F")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY).define('F', ModBlocks.FAN)

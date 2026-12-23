@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "item": "minecraft:green_stained_glass"
+    },
+    "L": {
+      "tag": "c:leathers"
+    }
+  },
+  "pattern": [
+    "LBL",
+    "GCG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:goggles"
+  }
+}

@@ -78,7 +78,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.RAILS, ItemTags.RAILS);
         tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get());
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.GOGGLES.get());
         tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get());
+        tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get());
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.SPRING_BOOTS.get());
         tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }

@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:spring_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.spring_boots.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:spring_boots"
+    },
+    "title": {
+      "translate": "advancements.rttc.spring_boots.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

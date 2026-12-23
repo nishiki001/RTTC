@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
+import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.boat.SteamboatItem;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
@@ -143,6 +145,12 @@ public final class ModItems {
     public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
     public static final DeferredItem<MiningLaserItem> MINING_LASER = ModRegistries.ITEMS.registerItem("mining_laser", MiningLaserItem::new);
     public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", ChainsawItem::new);
+    public static final DeferredItem<PoweredArmorItem> GOGGLES = ModRegistries.ITEMS.registerItem("goggles",
+            p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.HELMET, ElectricGear.GOGGLES, p));
+    public static final DeferredItem<PoweredArmorItem> ELECTRIC_LEGGINGS = ModRegistries.ITEMS.registerItem("electric_leggings",
+            p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.LEGGINGS, ElectricGear.LEGGINGS, p));
+    public static final DeferredItem<PoweredArmorItem> SPRING_BOOTS = ModRegistries.ITEMS.registerItem("spring_boots",
+            p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.BOOTS, ElectricGear.BOOTS, p));
     public static final DeferredItem<JetpackItem> JETPACK = ModRegistries.ITEMS.registerItem("jetpack", p -> new JetpackItem(ModArmorMaterials.JETPACK, p.stacksTo(1)));
     public static final DeferredItem<BlockItem> COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.INSULATED_COPPER_CABLE);

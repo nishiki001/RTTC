@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
@@ -384,6 +388,43 @@ public final class GearTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDER_POUCH.get()));
         ModItems.ENDER_POUCH.get().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         h.assertTrue(player.getEnderChestInventory().stillValid(player), "the pouch doesn't care");
+        h.succeed();
+    }
+
+    /** What they do only while they are charged, and what it costs. */
+    @GameTest(template = EMPTY)
+    public static void electricClothesNeedEnergy(GameTestHelper h) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "runner"));
+        ItemStack goggles = new ItemStack(ModItems.GOGGLES.get()), leggings = new ItemStack(ModItems.ELECTRIC_LEGGINGS.get()), boots = new ItemStack(ModItems.SPRING_BOOTS.get());
+        for (ItemStack stack : List.of(leggings, boots)) {
+            int before = stack.getAttributeModifiers().modifiers().size();
+            EnergyItem.charge(stack, 1000);
+            h.assertTrue(stack.getAttributeModifiers().modifiers().size() > before, "should do more when charged: " + stack);
+        }
+        player.setItemSlot(EquipmentSlot.HEAD, goggles);
+        player.setItemSlot(EquipmentSlot.LEGS, leggings);
+        player.setItemSlot(EquipmentSlot.FEET, boots);
+        player.tickCount = 20;
+        player.setSprinting(true);
+        player.setOnGround(true);
+        ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertFalse(player.hasEffect(MobEffects.NIGHT_VISION), "empty goggles");
+        h.assertTrue(EnergyItem.energy(leggings) == 1000 - ElectricGear.RUNNING, "running costs");
+        EnergyItem.charge(goggles, ElectricGear.SEEING);
+        ElectricGear.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION) && EnergyItem.energy(goggles) == 0, "should see for its last energy");
+        ElectricGear.onChange(new LivingEquipmentChangeEvent(player, EquipmentSlot.HEAD, goggles, ItemStack.EMPTY));
+        h.assertFalse(player.hasEffect(MobEffects.NIGHT_VISION), "took them off");
+        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600));
+        ElectricGear.onChange(new LivingEquipmentChangeEvent(player, EquipmentSlot.HEAD, goggles, ItemStack.EMPTY));
+        h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION), "a potion stays");
+
+        LivingFallEvent step = new LivingFallEvent(player, 2, 1), fall = new LivingFallEvent(player, 23, 1), again = new LivingFallEvent(player, 23, 1);
+        ElectricGear.onFall(step);
+        h.assertTrue(!step.isCanceled() && EnergyItem.energy(boots) == 1000, "nothing to catch");
+        ElectricGear.onFall(fall);
+        ElectricGear.onFall(again);
+        h.assertTrue(fall.isCanceled() && !again.isCanceled() && EnergyItem.energy(boots) == 0, "should catch one fall with its last energy");
         h.succeed();
     }
 }

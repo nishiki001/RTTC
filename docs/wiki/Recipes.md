@@ -547,6 +547,29 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Steel Plate | Circuit | Copper Winding |
 | | Battery | Battery |
 
+**Night Vision Goggles**
+
+| | | |
+|---|---|---|
+| Leather | Battery | Leather |
+| Green Stained Glass | Circuit | Green Stained Glass |
+
+**Electric Leggings**
+
+| | | |
+|---|---|---|
+| Steel Plate | Battery | Steel Plate |
+| Copper Coil | Circuit | Copper Coil |
+| Steel Plate | | Steel Plate |
+
+**Spring Boots**
+
+| | | |
+|---|---|---|
+| Steel Plate | Battery | Steel Plate |
+| Piston | Circuit | Piston |
+| Slimeball | | Slimeball |
+
 **Jetpack**
 
 | | | |

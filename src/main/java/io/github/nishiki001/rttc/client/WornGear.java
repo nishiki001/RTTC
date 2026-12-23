@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
+import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -35,7 +36,7 @@ final class WornGear {
         int x = g.guiWidth() / 2 + FROM_CENTRE;
         for (ItemStack worn : minecraft.player.getInventory().armor) {
             Item item = worn.getItem();
-            if ((item instanceof JetpackItem || item instanceof DivingHelmetItem) && worn.isBarVisible()) {
+            if ((item instanceof PoweredArmorItem || item instanceof DivingHelmetItem) && worn.isBarVisible()) {
                 g.renderItem(worn, x, g.guiHeight() - BOTTOM);
                 g.renderItemDecorations(minecraft.font, worn, x, g.guiHeight() - BOTTOM);
                 x += STEP;
