@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.machine;
 
 import io.github.nishiki001.rttc.registry.ModMenus;
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -19,12 +21,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Of every {@link Panelled} machine. Places everything in the middle; the server sends what the gauges show when that changes. */
 public final class PanelMenu extends MachineMenu {
-    public static final int TOP = 17, HEIGHT = 54, GAUGE_W = 12, GAUGE_H = 50, WIDTH = 176, ARROW_W = 24;
+    public static final int TOP = 17, HEIGHT = 54, GAUGE_W = 12, GAUGE_H = 50, GRAPH_W = Panel.SAMPLES, GRAPH_PITCH = GRAPH_W + 6, WIDTH = 176, ARROW_W = 24;
     private static final int GAUGE_PITCH = 18, GAP = 8, ROWS = 3, TEXT = 30, BUTTONS = 22, PLAYER = 84;
     /** How often it looks for changes, in ticks. */
     private static final int INTERVAL = 4;
 
-    public final int gauges, buttons, gaugesX, arrowX, ownSlots, imageHeight;
+    public final int gauges, graphs, buttons, gaugesX, arrowX, ownSlots, imageHeight;
     private final BlockEntity machine;
     private final Player player;
     private final Panel panel = new Panel();
@@ -42,12 +44,13 @@ public final class PanelMenu extends MachineMenu {
         this.player = inventory.player;
         ((Panelled) machine).panel(this.panel);
         this.gauges = this.panel.gauges.size();
+        this.graphs = this.panel.graphs.size();
         this.buttons = this.panel.buttons.size();
         int in = columns(this.panel.inputs), out = columns(this.panel.outputs), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
         int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0);
-        int x = (WIDTH - this.gauges * GAUGE_PITCH - (this.gauges > 0 && slots > 0 ? GAP : 0) - slots) / 2;
+        int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0), x = (WIDTH - shown - slots) / 2;
         this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
-        x += this.gauges * GAUGE_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
+        x += shown;
         boolean client = inventory.player.level().isClientSide;
         Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size());
         addPlaces(this.panel.inputs, copies, client, true, x);
@@ -57,6 +60,11 @@ public final class PanelMenu extends MachineMenu {
         this.ownSlots = this.slots.size();
         this.imageHeight = TOP + HEIGHT + TEXT + (this.buttons > 0 ? BUTTONS : 0) + PLAYER;
         addPlayerSlots(inventory, this.panel.inputs.size(), 8, this.imageHeight - 82);
+    }
+
+    /** Where a graph begins, right of the gauges. */
+    public int graphX(int number) {
+        return this.gaugesX + this.gauges * GAUGE_PITCH + number * GRAPH_PITCH;
     }
 
     private static int columns(List<Panel.Place> places) {
@@ -93,6 +101,8 @@ public final class PanelMenu extends MachineMenu {
         Component status = Described.of((ServerLevel) this.machine.getLevel(), this.machine.getBlockPos());
         return new PanelPayload(this.containerId, status == null ? Component.translatable("gui.rttc.panel.incomplete") : status,
                 this.panel.gauges.stream().map(g -> new PanelPayload.Gauge(g.look(), g.fluid().get(), steps(g.level().getAsDouble(), GAUGE_H), g.text().get())).toList(),
+                this.panel.graphs.stream().map(Supplier::get).map(g -> new PanelPayload.Graph(g.value(), g.text(), g.mark() < 0 ? -1 : steps(g.mark(), GAUGE_H),
+                        g.lines().stream().map(l -> Arrays.stream(l).mapToObj(v -> steps(v, GAUGE_H)).toList()).toList())).toList(),
                 this.panel.progress == null ? 0 : steps(this.panel.progress.getAsDouble(), ARROW_W), this.panel.buttons.stream().map(b -> b.text().get()).toList());
     }
 

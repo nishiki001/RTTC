@@ -95,7 +95,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
 
     /** The lightning rod at the top. */
     BlockPos tip() {
-        return this.worldPosition.relative(getBlockState().getValue(LightningTowerBlock.FACING).getOpposite()).above(this.sizes.pattern().height() - 1);
+        return this.worldPosition.above(this.sizes.pattern().height() - 1);
     }
 
     /** Seconds between two strikes, on average. */

@@ -153,9 +153,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.air_compressor.running", "Running: %s mB of air a second");
         add("message.rttc.air_compressor.full", "Nobody takes the air");
         add("message.rttc.air_compressor.no_power", "Needs %2$s W with 100 V");
-        add("message.rttc.cryostat.running", "Keeps %s blocks of cable cold");
+        add("message.rttc.cryostat.running", "Superconducting. Keeps %s blocks of cable cold");
         add("message.rttc.cryostat.empty", "Not enough liquid nitrogen for %s blocks of cable");
-        add("message.rttc.cryostat.no_cable", "Needs a superconducting cable next to it");
+        add("message.rttc.cryostat.cooling", "Cooling down %s blocks of cable");
+        add("message.rttc.cryostat.too_long", "The cable is too long");
         add("message.rttc.battery_bank.running", "%s cells. %s kW");
         add("message.rttc.battery_bank.no_terminal", "Needs a Bank Terminal in place of a casing in its floor");
         add("message.rttc.battery_bank.incomplete", "Something of the battery bank is missing");
@@ -163,8 +164,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.bank_terminal.no_bank", "Belongs in the floor of a Battery Bank");
         add("tooltip.rttc.battery_bank", "Holds %s kJ");
         add("jei.rttc.air_compressor", "Presses 200 mB of air a second into the tanks and fluid pipes next to it, for a Freezer. It needs 100 V and 800 W.");
-        add("jei.rttc.cryostat", "Keeps superconducting cables cold. It takes 1 mB of liquid nitrogen a second for each block of cable.");
-        add("jei.rttc.superconducting_cable", "Carries as much power as you like and loses nothing, but only while a Cryostat keeps it cold. It connects only to Lightning Towers, Bank Terminals and Cryostats.");
+        add("jei.rttc.cryostat", "A piece of superconducting cable in liquid nitrogen: the cable goes in at one end and out at the other, and pipes connect to the other sides. It keeps the whole cable cold and takes 1 mB a second for each block of it, more while it cools down.");
+        add("jei.rttc.superconducting_cable", "Carries up to 20 MW and loses nothing, but only while a Cryostat keeps it cold. It connects only to Lightning Towers, Bank Terminals and Cryostats.");
         add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ and a Lithium Cell 4 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Bank Terminals in its floor.");
         add("jei.rttc.bank_terminal", "Goes into the floor of a Battery Bank in place of a casing. Up to 200 kW go in or out through ordinary cables, with 100 or 1000 V as you choose on its screen. Superconducting cables have no limit.");
         add("block.rttc.matter_fabricator", "Matter Fabricator");
@@ -172,7 +173,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("death.attack.rttc.shock", "%1$s touched a live wire");
         add("death.attack.rttc.shock.player", "%1$s touched a live wire while fighting %2$s");
         add("message.rttc.electric.too_long", "Too many cables: at most %s");
-        add("message.rttc.electric.warm", "Too warm to carry anything. It needs a Cryostat with liquid nitrogen");
+        add("message.rttc.electric.warm", "%s K, too warm to carry anything. It needs a Cryostat with liquid nitrogen");
         add("message.rttc.electric.dead", "Nothing makes electricity here");
         add("message.rttc.electric.running", "%s V: %s W used, %s W of that lost on the way, %s W left over");
         add("message.rttc.electric.short", "%s V: %s W used, %s W of that lost on the way, %s W too little");
@@ -791,6 +792,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.industrial_tnt", "Industrial TNT");
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
+        add("block.rttc.copper_scaffolding", "Copper Scaffolding");
         add("config.jade.plugin_rttc.status", "Status of machines");
         ModBlocks.NEON_TUBES.forEach((color, tube) -> addBlock(tube, colorName(color) + " Neon Tube"));
         add("jei.rttc.neon_tube", "Shines without electricity. Right-click with an empty hand to turn it. A redstone signal puts it out.");
@@ -990,7 +992,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
         for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},
-                {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"}, {"volts", "Cables: %s V"}, {"coils", "Its coils keep %s%% of a strike"},
+                {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"}, {"kelvin", "Temperature of the cable, from %s to %s K. From the red line at %s K on it isn't superconducting"}, {"current", "Carries %s A. Blue is how much it could: %s A"}, {"volts", "Cables: %s V"}, {"coils", "Its coils keep %s%% of a strike"},
                 {"open", "Open"}, {"seal", "Seal"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
                 {"refuse", "Refuse"}, {"store_level", "Store a level"}, {"take_level", "Take a level"}}) {
             add("gui.rttc.panel." + text[0], text[1]);

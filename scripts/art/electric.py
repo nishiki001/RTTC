@@ -205,8 +205,8 @@ for metal, ramp in (("cobalt", COBALT), ("neodymium", NEODYMIUM)):
         save(im, f"{metal}_dynamo_{part}")
 
 # a superconductor is a black ceramic in thin bands, with frost on it
-CERAMIC = [(16, 18, 34), (34, 40, 66), (52, 72, 104), (84, 132, 160), (146, 208, 222), (226, 250, 252)]
-for metal, ramp in (("copper", COPPER), ("gold", GOLD), ("superconducting", CERAMIC)):
+SUPERCONDUCTOR = [(16, 18, 34), (34, 40, 66), (52, 72, 104), (84, 132, 160), (146, 208, 222), (226, 250, 252)]
+for metal, ramp in (("copper", COPPER), ("gold", GOLD), ("superconducting", SUPERCONDUCTOR)):
     winding = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
@@ -1206,12 +1206,20 @@ def compressor(x, y):
 
 
 def cryostat(x, y):
-    """A window with something cold behind it."""
-    if not (3 <= x <= 12 and 3 <= y <= 12):
+    """The cable behind a long window, in a bath that boils. The texture stands upright, and so does the cable in it."""
+    if not 3 <= x <= 12 or y in (0, 15):
         return None
-    if x in (3, 12) or y in (3, 12):
+    if x in (3, 12):
         return (60, 74, 92)
-    return shade(ICE, 0.35 + 0.5 * ((x * 3 + y * 5) % 7) / 6) if y > 5 + (x // 3) % 2 else (24, 34, 46)
+    if x in (7, 8):
+        return shade(SUPERCONDUCTOR, (0.35, 0.65, 0.95, 0.6)[y % 4])
+    return (244, 252, 255) if (x * 5 + y * 3) % 11 == 0 else shade(ICE, 0.35 + 0.3 * ((x * 3 + y * 5) % 7) / 6)
+
+
+def cryostat_end(x, y):
+    """Where the cable goes in."""
+    ring = max(abs(x - 7.5), abs(y - 7.5))
+    return None if ring > 4 else (60, 74, 92) if ring > 3 else shade(SUPERCONDUCTOR, 0.7 if x + y < 15 else 0.4)
 
 
 def bank(x, y):
@@ -1253,6 +1261,7 @@ def electrolyzer(lit):
 
 front("air_compressor_front", compressor)
 front("cryostat", cryostat)
+front("cryostat_end", cryostat_end)
 front("battery_bank_front", bank)
 front("bank_terminal", terminal)
 front("electrolyzer_front", electrolyzer(False))
@@ -1266,10 +1275,10 @@ alloy = Image.new("RGBA", (16, 16))
 glass = Image.new("RGBA", (16, 16))
 for y in range(16):
     for x in range(16):
-        alloy.putpixel((x, y), (*shade([(48, 24, 74), (132, 84, 190), (214, 190, 250)], 0.3 + 0.5 * ((x + y) % 4) / 3), 255))
+        alloy.putpixel((x, y), (*shade(SUPERCONDUCTOR, (0.4, 0.7, 0.95, 0.6)[(x + y) % 4]), 255))
         if x in (5, 10) or y in (5, 10) or (x + y) % 11 == 3:
             glass.putpixel((x, y), (196, 226, 236, 255))
 save(alloy, "superconducting_cable")
 save(glass, "superconducting_cable_glass")
-COLOURS |= {"x": (52, 70, 84), "o": (196, 226, 236), "C": (150, 196, 214), "c": (112, 66, 168)}
+COLOURS |= {"x": (52, 70, 84), "o": (196, 226, 236), "C": (150, 196, 214), "c": SUPERCONDUCTOR[3]}
 save(draw(ROLL), "superconducting_cable", "item")

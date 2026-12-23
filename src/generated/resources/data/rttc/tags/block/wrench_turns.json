@@ -66,6 +66,7 @@
     "rttc:recycler",
     "rttc:matter_fabricator",
     "rttc:air_compressor",
+    "rttc:cryostat",
     "rttc:electrolyzer",
     "rttc:logic_plate",
     "rttc:steel_trapdoor",

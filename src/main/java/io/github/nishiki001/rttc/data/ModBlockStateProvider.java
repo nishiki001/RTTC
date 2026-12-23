@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
+import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -76,6 +77,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -244,9 +246,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (DeferredBlock<? extends Block> machine : List.of(ModBlocks.AIR_COMPRESSOR, ModBlocks.BATTERY_BANK)) {
             horizontalBlock(machine.get(), electricMachine(machine.getId().getPath(), machine.getId().getPath() + "_front"));
         }
-        for (DeferredBlock<? extends Block> block : List.of(ModBlocks.CRYOSTAT, ModBlocks.BANK_TERMINAL)) {
-            simpleBlock(block.get());
-        }
+        simpleBlock(ModBlocks.BANK_TERMINAL.get());
+        ModelFile upright = models().cubeColumn("cryostat", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
+        ModelFile lying = models().cubeColumnHorizontal("cryostat_horizontal", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
+        getVariantBuilder(ModBlocks.CRYOSTAT.get()).forAllStatesExcept(state -> {
+            Direction.Axis axis = state.getValue(CryostatBlock.AXIS);
+            return ConfiguredModel.builder().modelFile(axis.isVertical() ? upright : lying).rotationX(axis.isVertical() ? 0 : 90).rotationY(axis == Direction.Axis.X ? 90 : 0).build();
+        }, PipeBlock.PROPERTY_BY_DIRECTION.values().toArray(Property[]::new));
         for (DeferredBlock<? extends Block> cell : List.of(ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL)) {
             ResourceLocation side = blockTexture(cell.get()), top = modLoc("block/battery_cell_top");
             simpleBlock(cell.get(), models().cubeBottomTop(cell.getId().getPath(), side, top, top));
@@ -2104,6 +2110,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(beam, "#metal", 0, 0, 13, 16, 16, 16);
         box(beam, "#metal", 6, 0, 3, 10, 16, 13);
         axisBlock(ModBlocks.STEEL_BEAM.get(), beam, beam);
+        simpleBlock(ModBlocks.COPPER_SCAFFOLDING.get(), models().cubeAll("copper_scaffolding", modLoc("block/copper_scaffolding")).renderType("cutout"));
 
         BlockModelBuilder floor = part("catwalk_floor", "catwalk").renderType("cutout"), rail = part("catwalk_railing", "catwalk_railing").renderType("cutout");
         box(floor, "#metal", 0, 0, 0, 16, 2, 16);

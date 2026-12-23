@@ -14,13 +14,21 @@
 
 ![Lightning Tower](images/structures/lightning_tower.png)
 
-This block goes into the foot of a tower of [Steel Beams](Factory.md). A right-click shows what is still missing, and its pages in JEI show every layer. There are three sizes:
+**Everything above it is copper**: legs of Blocks of Copper with Copper Scaffolding between them, standing on arches. This block goes on the ground right under the tip. The coils are over it, and copper leads down to them from the rod. A right-click shows what is still missing, and its pages in JEI show every layer. There are three sizes:
 
-| | Height | Steel Beams | Coils | A strike brings, with perfect coils |
-|---|---|---|---|---|
-| Small | 12 blocks | 59 | 8 | 1.5 MJ |
-| Medium | 21 blocks | 128 | 17 | 5 MJ |
-| Large | 33 blocks | 218 | 26 | 12 MJ |
+| | Height | Ground | Blocks of Copper | Copper Scaffolding | Coils | A strike brings, with perfect coils |
+|---|---|---|---|---|---|---|
+| Small | 13 blocks | 7×7 | 34 | 88 | 9 | 1.5 MJ |
+| Medium | 22 blocks | 11×11 | 82 | 224 | 18 | 5 MJ |
+| Large | 35 blocks | 17×17 | 146 | 468 | 27 | 12 MJ |
+
+**16 Copper Scaffolding**
+
+| | | |
+|---|---|---|
+| Copper Plate | | Copper Plate |
+| | Copper Plate | |
+| Copper Plate | | Copper Plate |
 
 A **Lightning Rod** goes on the very top. The coils are the same as in an [alternator](Electricity.md#alternator), and you can mix them: Copper Windings keep 75% of a strike, Gold Windings 85%, Superconducting Windings 98%.
 
@@ -38,15 +46,15 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 
 ### Catching a strike
 
-**A strike lasts for 2 seconds. What nobody has used or stored by then goes into the ground.** It comes out of the tower's block with 1000 V.
+**A strike lasts for 2 seconds. What nobody has used or stored by then goes into the ground.** It comes out of the tower's block with 1000 V, at any side.
 
 - Ordinary cables take at most **1 MW** out of it, so 2 MJ of a strike. That is enough for all that the small tower brings, but not for the others.
-- [Superconducting Cable](#superconducting-cable) takes all of it at once. The medium and the large tower need it.
+- [Superconducting Cable](#superconducting-cable) takes all of it. The medium and the large tower need it.
 - At the other end belongs a [Battery Bank](#battery-bank). An accumulator only takes 2 kW.
 
 ## Superconducting Cable
 
-![Compressor, freezer and cryostat side by side keep the cable at the right cold](images/superconducting_cable.png)
+![The cable goes through the cryostat, with a freezer and a compressor beside it](images/superconducting_cable.png)
 
 **16 Superconducting Cables**
 
@@ -56,15 +64,26 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 | Neodymium Dust | Moon Crystal | Neodymium Dust |
 | Hardened Glass | Hardened Glass | Hardened Glass |
 
-**Carries as much power as you like and loses nothing, but only while it is cold.** It connects only to Lightning Towers, Bank Terminals and Cryostats, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
+**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, Bank Terminals and Cryostats, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
 
 It is kept cold by **liquid nitrogen**, which is made out of air:
 
 1. An **Air Compressor** (100 V, 800 W) presses 200 mB of air a second into the tanks and [fluid pipes](Pipes.md#fluid-pipes) next to it.
 2. A [Freezer](Electricity.md#freezer) (100 V, 800 W) makes as much liquid nitrogen out of it. It comes out at the **front**.
-3. A **Cryostat** that touches the cable takes the nitrogen: **1 mB a second for each block of cable**. So one compressor and one freezer are enough for 200 blocks.
+3. The **Cryostat** is a piece of the cable: **the cable goes in at one end and out at the other**. The nitrogen goes in at the other four sides. It keeps the whole cable cold and uses **1 mB a second for each block of cable**, all the time. So one compressor and one freezer are enough for 200 blocks.
 
 The three also work side by side without any pipes, as in the picture.
+
+### How cold it is
+
+![The screen of a cryostat](images/cryostat.png)
+
+The screen of the Cryostat draws the last half minute, and goes on drawing while you watch.
+
+- **At the left the temperature.** Liquid nitrogen has 77 K. From **92 K** on, the red line, the cable isn't superconducting any more. It warms by about 1 K a second, and a strike of lightning warms it by a few more, up to 5.
+- **At the right the current.** Blue is how much the cable could carry: 20,000 A at 77 K, and less the warmer it gets. Orange is how much it does carry.
+
+A new cable is as warm as the world around it. It takes about 15 seconds to cool down, and four times as much nitrogen in that time. Without any nitrogen a cold one lasts for about 15 seconds.
 
 **Air Compressor**
 
@@ -79,7 +98,7 @@ The three also work side by side without any pipes, as in the picture.
 | | | |
 |---|---|---|
 | Steel Plate | Hardened Glass | Steel Plate |
-| Hardened Glass | Fluid Hatch | Hardened Glass |
+| Superconducting Cable | Fluid Hatch | Superconducting Cable |
 | Steel Plate | Hardened Glass | Steel Plate |
 
 ## Battery Bank
@@ -115,7 +134,7 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 **Cables connect here.** It takes the place of any casing in the floor, and there can be several. Power goes in and out:
 
 - **Ordinary cables**: up to 200 kW, as much as a [line transformer](Electricity.md#line-transformer) takes. A button on its screen chooses **100 V or 1000 V**, for each terminal on its own. Look at what is connected before you choose 1000 V: it destroys machines for 100 V.
-- **Superconducting cable**: no limit.
+- **Superconducting cable**: all that the cable carries.
 
 ### Battery cells
 

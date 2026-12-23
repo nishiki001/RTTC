@@ -4,12 +4,17 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.WindingBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -18,9 +23,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class LightningTests {
-    private static final BlockPos AT = new BlockPos(4, 2, 3);
+    private static final BlockPos AT = new BlockPos(4, 2, 4);
     private static final MultiblockPattern SMALL = LightningTowerBlock.SIZES.getFirst();
-    private static final BlockPos TIP = AT.south().above(SMALL.height() - 1);
+    private static final BlockPos TIP = AT.above(SMALL.height() - 1);
 
     private LightningTests() {}
 
@@ -48,6 +53,9 @@ public final class LightningTests {
     public static void towerCatchesLightning(GameTestHelper h) {
         LightningTowerBlockEntity tower = tower(h);
         h.runAfterDelay(2, () -> { // it signs up in the tick after it was built
+            CompoundTag tag = tower.saveCustomOnly(h.getLevel().registryAccess());
+            tag.putInt("size", 2);
+            tower.loadCustomOnly(tag, h.getLevel().registryAccess()); // it finds out by itself that it is another size, even if nobody has looked at it
             strike(h, TIP.below(2).east());
             h.assertTrue(tower.energy.energy() == 0, "that one missed");
             strike(h, TIP.above());
@@ -66,10 +74,8 @@ public final class LightningTests {
     @GameTest(template = "empty")
     public static void towerNeedsItsCoilsAndBeams(GameTestHelper h) {
         LightningTowerBlockEntity tower = tower(h);
-        for (BlockPos pos : BlockPos.betweenClosed(AT.offset(-1, 0, 0), AT.offset(1, 0, 2))) {
-            if (!pos.equals(AT)) {
-                h.setBlock(pos, ModBlocks.SUPERCONDUCTING_WINDING.get());
-            }
+        for (BlockPos pos : BlockPos.betweenClosed(AT.offset(-1, 1, -1), AT.offset(1, 1, 1))) {
+            h.setBlock(pos, ModBlocks.SUPERCONDUCTING_WINDING.get());
         }
         h.runAfterDelay(2, () -> {
             strike(h, TIP.above());
@@ -92,10 +98,12 @@ public final class LightningTests {
         BlockPos high = new BlockPos(0, 100, 0), low = new BlockPos(40, 90, 40), faraway = new BlockPos(64, 90, 0), same = new BlockPos(5, 100, 5);
         h.assertTrue(LightningTowers.isHigher(high, low) && !LightningTowers.isHigher(low, high) && !LightningTowers.isHigher(high, faraway), "the lower one gets nothing if it is near");
         h.assertTrue(LightningTowers.isHigher(high, same) != LightningTowers.isHigher(same, high), "one of two equal ones works");
-        int before = 0;
-        for (MultiblockPattern size : LightningTowerBlock.SIZES) {
-            h.assertTrue(size.height() > before + 5 && size.materials().get(ModBlocks.STEEL_BEAM.get()) > 0, "each is taller than the one before");
-            before = size.height();
+        int[][] wiki = {{13, 34, 88, 9}, {22, 82, 224, 18}, {35, 146, 468, 27}};
+        for (int i = 0; i < wiki.length; i++) {
+            MultiblockPattern size = LightningTowerBlock.SIZES.get(i);
+            Map<Block, Integer> needs = size.materials();
+            h.assertTrue(List.of(size.height(), needs.get(Blocks.COPPER_BLOCK), needs.get(ModBlocks.COPPER_SCAFFOLDING.get()), needs.get(ModBlocks.WINDING.get()))
+                    .equals(Arrays.stream(wiki[i]).boxed().toList()), "the wiki has another height or other numbers for size " + i + ": " + size.height() + " " + needs);
         }
         h.succeed();
     }

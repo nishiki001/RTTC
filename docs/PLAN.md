@@ -278,6 +278,9 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
       Tiers 2 and 3 of the tower need it.
 - [x] K. Maybe an **electrolyzer** for lithium and sodium, and as a second way to neodymium.
 
+- [x] L. Second look: copper tower, cable through the cryostat, graphs of temperature and current.
+- Later: more for the **electrolyzer**, such as splitting water (oxygen and rocket fuel, R9) and separating powders.
+
 **R7, oil**: **distillation tower** instead of the refinery: every layer more gives one more product and needs more power: tar, diesel, gas, kerosene. Kerosene becomes rocket fuel in a refinery.
 
 **R8, balance**: much bigger nuke; monster machine stronger and more expensive; sentry gun with bullets and power; passenger tube with a limit, so that the lift stays worth it.

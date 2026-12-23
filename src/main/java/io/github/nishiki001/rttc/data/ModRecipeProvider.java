@@ -709,7 +709,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("GTG").pattern("SGS").define('S', ModTags.STEEL_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("XTX").pattern("SGS").define('X', ModItems.SUPERCONDUCTING_CABLE).define('S', ModTags.STEEL_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)
                 .unlockedBy("has_glass", has(ModBlocks.HARDENED_GLASS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SUPERCONDUCTING_CABLE, 16).pattern("GGG").pattern("NXN").pattern("GGG").define('G', ModBlocks.HARDENED_GLASS).define('N', ModItems.NEODYMIUM_DUST).define('X', ModItems.MOON_CRYSTAL)
                 .unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
@@ -1097,6 +1097,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.TIN_CAN, 8).pattern("T T").pattern(" T ").define('T', ModTags.TIN_INGOTS).unlockedBy("has_tin", has(ModTags.TIN_INGOTS)).save(output);
         SpecialRecipeBuilder.special(CanningRecipe::new).save(output, RTTC.id("canning"));
+        building(ModBlocks.COPPER_SCAFFOLDING, 16).pattern("P P").pattern(" P ").pattern("P P").define('P', ModTags.COPPER_PLATES).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
         building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         building(ModBlocks.SHUTTER, 6).pattern("CCC").pattern("CCC").pattern(" R ").define('C', corrugated).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_sheet", has(corrugated)).save(output);

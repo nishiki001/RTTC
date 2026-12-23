@@ -56,7 +56,7 @@ public final class PanelTests {
             found++;
             h.setBlock(AT, block);
             PanelMenu menu = open(player, h.getBlockEntity(AT));
-            h.assertTrue(menu.gauges + menu.ownSlots > 0 && menu.gaugesX >= 4 && menu.imageHeight <= HIGHEST, block + " doesn't fit: " + menu.gaugesX + ", " + menu.imageHeight);
+            h.assertTrue(menu.gauges + menu.ownSlots > 0 && menu.gaugesX >= 4 && (menu.graphs == 0 || menu.graphX(menu.graphs - 1) + PanelMenu.GRAPH_W + 4 <= PanelMenu.WIDTH) && menu.imageHeight <= HIGHEST, block + " doesn't fit: " + menu.gaugesX + ", " + menu.imageHeight);
             menu.slots.forEach(slot -> h.assertTrue(slot.x >= 4 && slot.x + 20 <= PanelMenu.WIDTH, block + " has a slot outside"));
             PanelPayload now = menu.read();
             RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess(), ConnectionType.NEOFORGE);

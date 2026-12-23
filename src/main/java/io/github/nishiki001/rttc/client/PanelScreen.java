@@ -26,6 +26,10 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     private static final ResourceLocation ENERGY = RTTC.id("electric/gauge"), HEAT = RTTC.id("electric/heat"), ARROW = RTTC.id("electric/arrow"), ARROW_FULL = RTTC.id("electric/arrow_full");
     private static final int GAUGE_Y = PanelMenu.TOP + 2, ARROW_H = 17, ARROW_Y = PanelMenu.TOP + (PanelMenu.HEIGHT - ARROW_H) / 2;
     private static final int FRAME = 0xFF39404C, EMPTY = 0xFF20242C, TITLE = 0x404040, TEXT = 0x20242C;
+    private static final int MARK = 0xFFD03028;
+    /** The first line of a graph is ice blue, the second one copper. */
+    private static final int[] LINES_OF_GRAPHS = {0xFF7FD8EC, 0xFFF09058};
+    private static final float SMALL = 0.75F;
     private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18;
 
     private final List<Button> buttons = new ArrayList<>();
@@ -60,6 +64,30 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
                 g.renderTooltip(this.font, shown.gauges().get(i).text(), mouseX, mouseY);
             }
         }
+        for (int i = 0; shown != null && i < this.menu.graphs; i++) {
+            if (isHovering(this.menu.graphX(i), GAUGE_Y, PanelMenu.GRAPH_W, PanelMenu.GAUGE_H, mouseX, mouseY)) {
+                g.renderTooltip(this.font, this.font.split(shown.graphs().get(i).text(), PanelMenu.WIDTH), mouseX, mouseY);
+            }
+        }
+    }
+
+    /** Each column of a line reaches up or down to the next one, so that it has no gaps. */
+    private void graph(GuiGraphics g, PanelPayload.Graph graph, int left, int bottom) {
+        if (graph.mark() >= 0) {
+            g.fill(left, bottom - graph.mark(), left + PanelMenu.GRAPH_W, bottom - graph.mark() + 1, MARK);
+        }
+        for (int l = 0; l < graph.lines().size(); l++) {
+            List<Integer> line = graph.lines().get(l);
+            for (int i = 0; i < line.size(); i++) {
+                int height = Math.max(1, line.get(i)), before = i == 0 ? height : Math.max(1, line.get(i - 1));
+                g.fill(left + i, bottom - Math.max(height, before), left + i + 1, bottom - Math.min(height, before) + 1, LINES_OF_GRAPHS[l]);
+            }
+        }
+        g.pose().pushPose();
+        g.pose().translate(left + 2, bottom - PanelMenu.GAUGE_H + 2, 0);
+        g.pose().scale(SMALL, SMALL, 1);
+        g.drawString(this.font, graph.value(), 0, 0, 0xFFFFFF, true);
+        g.pose().popPose();
     }
 
     private int gaugeX(int number) {
@@ -86,6 +114,14 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
                     gauge(g, gauge.look() == Panel.Look.ENERGY ? ENERGY : gauge.look() == Panel.Look.HEAT ? HEAT : SHAFT, gaugeX(i), GAUGE_Y, PanelMenu.GAUGE_W, PanelMenu.GAUGE_H,
                             (float) gauge.level() / PanelMenu.GAUGE_H);
                 }
+            }
+        }
+        for (int i = 0; i < this.menu.graphs; i++) {
+            int left = x + this.menu.graphX(i), top = y + GAUGE_Y;
+            g.fill(left - 2, top - 2, left + PanelMenu.GRAPH_W + 2, top + PanelMenu.GAUGE_H + 2, FRAME);
+            g.fill(left - 1, top - 1, left + PanelMenu.GRAPH_W + 1, top + PanelMenu.GAUGE_H + 1, EMPTY);
+            if (shown != null) {
+                graph(g, shown.graphs().get(i), left, top + PanelMenu.GAUGE_H);
             }
         }
         if (this.menu.arrowX >= 0) {

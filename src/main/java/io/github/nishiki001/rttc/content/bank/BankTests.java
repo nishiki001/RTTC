@@ -2,22 +2,19 @@ package io.github.nishiki001.rttc.content.bank;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
-import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
-import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -47,33 +44,34 @@ public final class BankTests {
         }
     }
 
-    /** A strike of the largest tower goes through a superconducting cable at once, but only a cold one. */
+    /** A strike of the largest tower goes through a cold superconducting cable while it lasts, and warms it. A warm one carries nothing. */
     @GameTest(template = "empty", timeoutTicks = 150)
     public static void coldCableCarriesAStrike(GameTestHelper h) {
         BatteryBankBlockEntity bank = bank(h);
-        BlockPos near = LEFT.west(), next = near.south(), end = next.south(), cryo = near.west();
+        BlockPos near = LEFT.west(), next = near.south(), end = next.south();
         h.setBlock(end, ModBlocks.LIGHTNING_TOWER.get());
-        h.setBlock(cryo, ModBlocks.CRYOSTAT.get());
         cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), near, next);
         LightningTowerBlockEntity tower = h.getBlockEntity(end);
-        CryostatBlockEntity cryostat = h.getBlockEntity(cryo);
         tower.energy.set(12 * MJ);
         h.runAfterDelay(25, () -> {
             h.assertTrue(bank.energy.energy() == 0, "too warm");
-            cryostat.inlet.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 5), IFluidHandler.FluidAction.EXECUTE);
+            cooling(h, next).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
         });
-        h.runAfterDelay(65, () -> {
+        h.runAfterDelay(25 + LightningTowerBlockEntity.BURST, () -> {
             h.assertTrue(Math.abs(bank.energy.energy() - 12 * MJ) < 1 && tower.energy.energy() < 1, "all of it, without a loss: " + bank.energy.energy());
-            h.assertTrue(cryostat.inlet.getFluidInTank(0).getAmount() < 5, "that takes nitrogen");
-        });
-        h.runAfterDelay(120, () -> {
-            h.assertTrue(cryostat.inlet.getFluidInTank(0).getAmount() == 1, "1 mB for each block, and the last one isn't enough for both");
+            double kelvin = cooling(h, next).kelvin(h.getLevel().getGameTime());
+            h.assertTrue(kelvin > Cooling.COLDEST + 5 && kelvin < Cooling.CRITICAL, "which warms it: " + kelvin);
+            cooling(h, next).carried(100 * MJ);
             tower.energy.set(MJ);
         });
-        h.runAfterDelay(140, () -> {
+        h.runAfterDelay(35 + LightningTowerBlockEntity.BURST, () -> {
             h.assertTrue(tower.energy.energy() == MJ, "warm again");
             h.succeed();
         });
+    }
+
+    private static Cooling cooling(GameTestHelper h, BlockPos cable) {
+        return ElectricNetworks.at(h.getLevel(), h.absolutePos(cable)).cooling();
     }
 
     /** Two terminals on the same cables sell nothing twice, and ordinary cables get no more than they can take. */

@@ -44,17 +44,21 @@ public abstract class PipeShapeBlock extends PipeBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = defaultBlockState();
+        return connected(context, defaultBlockState());
+    }
+
+    /** The same with arms to everything around it that it connects to. */
+    protected final BlockState connected(BlockPlaceContext context, BlockState state) {
         for (Direction side : Direction.values()) {
             BlockPos next = context.getClickedPos().relative(side);
-            state = state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(context.getLevel(), context.getLevel().getBlockState(next), next, side));
+            state = state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(context.getLevel(), state, context.getLevel().getBlockState(next), next, side));
         }
         return state;
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState nextState, LevelAccessor accessor, BlockPos pos, BlockPos next) {
-        return accessor instanceof Level level ? state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(level, nextState, next, side)) : state;
+        return accessor instanceof Level level ? state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(level, state, nextState, next, side)) : state;
     }
 
     /** Whether it is a pipe for the same things. */
@@ -65,8 +69,13 @@ public abstract class PipeShapeBlock extends PipeBlock {
         return true;
     }
 
-    private boolean connects(Level level, BlockState nextState, BlockPos next, Direction side) {
-        return isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) : reaches(level, nextState, next, side);
+    /** Whether anything can be connected at that side. */
+    protected boolean hasEnd(BlockState state, Direction side) {
+        return true;
+    }
+
+    private boolean connects(Level level, BlockState state, BlockState nextState, BlockPos next, Direction side) {
+        return hasEnd(state, side) && (isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) && ((PipeShapeBlock) nextState.getBlock()).hasEnd(nextState, side.getOpposite()) : reaches(level, nextState, next, side));
     }
 
     /** Whether it connects to a block that isn't a pipe. */

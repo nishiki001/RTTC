@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "rttc:block/cryostat"
+    "end": "rttc:block/cryostat_end",
+    "side": "rttc:block/cryostat"
   }
 }

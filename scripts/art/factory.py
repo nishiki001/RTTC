@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, IRON, STEEL, shade
+from ramps import BRONZE, COPPER, IRON, STEEL, shade
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
 RUST = [(48, 28, 18), (82, 48, 30), (116, 70, 44), (142, 92, 62), (164, 114, 82)]
@@ -79,7 +79,19 @@ def rusty(x, y):
     return (RUST if around > 0.4 else IRON), RIDGE[x % 4]
 
 
+
+
+def scaffolding(x, y):
+    """A frame with a cross in it."""
+    if x in (0, 15) or y in (0, 15):
+        return COPPER, 0.8 if x == 0 or y == 0 else 0.45
+    if abs(x - y) <= 1 and (x, y) != (0, 0):
+        return COPPER, 0.75 if x > y else 0.5
+    return (COPPER, 0.7 if x + y < 15 else 0.45) if abs(x + y - 15) <= 1 else None
+
+
 draw("steel_beam", beam)
+draw("copper_scaffolding", scaffolding)
 draw("catwalk", catwalk)
 draw("catwalk_railing", railing)
 draw("chain_link_fence", chain_link)

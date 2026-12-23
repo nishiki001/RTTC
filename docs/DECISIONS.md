@@ -554,3 +554,6 @@
   Cryostat pays 1 mB of nitrogen a block for each second. Air and nitrogen are fluids that only exist in tanks and pipes, like steam. Gemini wanted to drop the compressor; Anton had asked for it, so it stayed as one simple block.
 - 2026-12-23: **Battery bank**: the controller only counts cells, its terminals are the ports. Each terminal offers its share of the charge, or two on the same cables would sell it twice. Sodium comes from dried kelp and lithium from
   clay (electrolyzer), so no new ore. No electrolyzer recipe for neodymium: nothing it could come from is easier to get than uranium ore.
+- 2026-12-23: After Anton's look at it: the **lightning tower** is copper (blocks and a scaffolding of our own) on arches, with its controller under the tip. The **cryostat** is a part of the cable (`CableBlock` with an axis) instead of a
+  block beside it, and its cable has a temperature (`Cooling`): worked out only when somebody asks, so it costs no ticks. The limit falls with the square of the temperature, as a real critical current does; 20 MW lets the largest strike through.
+  The panel system got **graphs** for its screen. The coils in machines need no nitrogen (casual); the electrolyzer stays and can split water later.

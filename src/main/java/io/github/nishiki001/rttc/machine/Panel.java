@@ -29,11 +29,21 @@ public final class Panel {
 
     record Gauge(Look look, DoubleSupplier level, Supplier<? extends Fluid> fluid, Supplier<Component> text) {}
 
+    /**
+     * What a graph shows now: a few characters in its corner, a tooltip, a height for a red line or -1, and its lines, each with {@link #SAMPLES} heights from
+     * the oldest to the newest. Heights go from 0 to 1.
+     */
+    public record Lines(Component value, Component text, double mark, List<double[]> lines) {}
+
     record Place(IItemHandlerModifiable items, int slot) {}
 
     record Button(Supplier<Component> text, Consumer<ServerPlayer> press) {}
 
+    /** How many a graph shows, one in each column of pixels. */
+    public static final int SAMPLES = 64;
+
     final List<Gauge> gauges = new ArrayList<>();
+    final List<Supplier<Lines>> graphs = new ArrayList<>();
     final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
     final List<Button> buttons = new ArrayList<>();
     @Nullable
@@ -55,6 +65,11 @@ public final class Panel {
         return fluid(() -> tank.getFluid().getFluid(), () -> tank.getFluidAmount() / (double) tank.getCapacity(),
                 () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
                         String.format(Locale.ROOT, "%.1f", tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), tank.getCapacity() / FluidType.BUCKET_VOLUME));
+    }
+
+    public Panel graph(Supplier<Lines> graph) {
+        this.graphs.add(graph);
+        return this;
     }
 
     public Panel energy(EnergyStore store) {

@@ -491,6 +491,8 @@ public final class ModBlocks {
     public static final DeferredBlock<RadioBlock> RADIO = ModRegistries.BLOCKS.register("radio",
             () -> new RadioBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion()));
     // for the looks of a factory
+    public static final DeferredBlock<TransparentBlock> COPPER_SCAFFOLDING = ModRegistries.BLOCKS.register("copper_scaffolding",
+            () -> new TransparentBlock(sheetMetal().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).noOcclusion().isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)));
     public static final DeferredBlock<SteelBeamBlock> STEEL_BEAM = ModRegistries.BLOCKS.register("steel_beam", () -> new SteelBeamBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<ShutterBlock> SHUTTER = ModRegistries.BLOCKS.register("roller_shutter",

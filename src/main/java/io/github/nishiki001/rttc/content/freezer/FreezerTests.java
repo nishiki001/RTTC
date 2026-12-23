@@ -1,12 +1,16 @@
 package io.github.nishiki001.rttc.content.freezer;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.electric.Cooling;
+import io.github.nishiki001.rttc.electric.ElectricNetwork;
+import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.material.Fluid;
@@ -77,5 +81,33 @@ public final class FreezerTests {
         h.assertTrue(freezer.made().isEmpty() && freezer.energy.energy() == 2 * FreezerBlockEntity.WATTS, "and the freezer waits");
         h.assertTrue(compressor.energy.energy() == 2 * AirCompressorBlockEntity.WATTS && freezer.inlet.getFluidInTank(0).getAmount() == 8000, "and so does the compressor");
         h.succeed();
+    }
+
+    /** The cable goes through it, not past it. It cools down within half a minute, stays cold, and gets warm without nitrogen. */
+    @GameTest(template = "empty", timeoutTicks = 450)
+    public static void cryostatCoolsItsCable(GameTestHelper h) {
+        BlockPos beside = PLACE.south(), left = PLACE.west(), right = PLACE.east();
+        h.setBlock(PLACE, ModBlocks.CRYOSTAT.get());
+        for (BlockPos pos : new BlockPos[] {beside, left, right}) {
+            h.setBlock(pos, Block.updateFromNeighbourShapes(ModBlocks.SUPERCONDUCTING_CABLE.get().defaultBlockState(), h.getLevel(), h.absolutePos(pos)));
+        }
+        ElectricNetwork cable = ElectricNetworks.at(h.getLevel(), h.absolutePos(left));
+        h.assertTrue(cable.size() == 3 && ElectricNetworks.at(h.getLevel(), h.absolutePos(right)) == cable, "through it: " + cable.size());
+        h.assertTrue(ElectricNetworks.at(h.getLevel(), h.absolutePos(beside)) != cable, "but not at its side");
+        CryostatBlockEntity cryostat = h.getBlockEntity(PLACE);
+        h.assertTrue(CryostatBlockEntity.cost(100, Cooling.COLDEST + 1.12) == 100 && CryostatBlockEntity.cost(100, Cooling.ROOM) == 400, "1 mB for each block, four while it is warm");
+        cryostat.inlet.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.runAfterDelay(400, () -> {
+            h.assertTrue(cryostat.kelvin() < Cooling.COLDEST + 2, "should be cold, is " + cryostat.kelvin());
+            h.setBlock(right, Blocks.AIR);
+        });
+        h.runAfterDelay(425, () -> {
+            h.assertTrue(cryostat.kelvin() < Cooling.COLDEST + 3, "stays cold when somebody changes the cable");
+            h.succeed();
+        });
+        Cooling alone = new Cooling();
+        alone.remember(0, Cooling.COLDEST);
+        h.assertTrue(Math.abs(alone.limit(0) - Cooling.MOST) < 1 && alone.kelvin(20) > Cooling.COLDEST + 1 && alone.limit(100) < Cooling.MOST, "gets warmer and carries less");
+        h.assertTrue(alone.kelvin(400) > Cooling.CRITICAL && alone.limit(400) == 0 && alone.kelvin(1_000_000) <= Cooling.ROOM, "until it carries nothing");
     }
 }

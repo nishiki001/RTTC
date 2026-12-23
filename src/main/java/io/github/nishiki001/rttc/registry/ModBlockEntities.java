@@ -477,7 +477,6 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LIGHTNING_TOWER.get(), (tower, side) -> tower.superPort);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BANK_TERMINAL.get(), (terminal, side) -> terminal.port());
         event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, BANK_TERMINAL.get(), (terminal, side) -> terminal.superPort);
-        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, CRYOSTAT.get(), (cryostat, side) -> cryostat.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CRYOSTAT.get(), (cryostat, side) -> cryostat.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.outlet);

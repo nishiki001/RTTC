@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "rttc:block/cryostat_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "rttc:block/cryostat"
+    },
+    "axis=z": {
+      "model": "rttc:block/cryostat_horizontal",
+      "x": 90
     }
   }
 }

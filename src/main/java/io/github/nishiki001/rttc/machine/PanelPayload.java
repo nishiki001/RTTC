@@ -14,16 +14,33 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** What a {@link PanelMenu} shows at the moment. Levels are in pixels. */
-public record PanelPayload(int containerId, Component status, List<Gauge> gauges, int progress, List<Component> buttons) implements CustomPacketPayload {
+public record PanelPayload(int containerId, Component status, List<Gauge> gauges, List<Graph> graphs, int progress, List<Component> buttons) implements CustomPacketPayload {
     public record Gauge(Panel.Look look, Fluid fluid, int level, Component text) {
         private static final StreamCodec<RegistryFriendlyByteBuf, Gauge> CODEC = StreamCodec.composite(NeoForgeStreamCodecs.enumCodec(Panel.Look.class), Gauge::look,
                 ByteBufCodecs.registry(Registries.FLUID), Gauge::fluid, ByteBufCodecs.VAR_INT, Gauge::level, ComponentSerialization.TRUSTED_STREAM_CODEC, Gauge::text, Gauge::new);
     }
 
+    /** mark is -1 without a red line. */
+    public record Graph(Component value, Component text, int mark, List<List<Integer>> lines) {
+        private static final StreamCodec<RegistryFriendlyByteBuf, Graph> CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, Graph::value,
+                ComponentSerialization.TRUSTED_STREAM_CODEC, Graph::text, ByteBufCodecs.INT, Graph::mark,
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).apply(ByteBufCodecs.list()).cast(), Graph::lines, Graph::new);
+    }
+
     public static final Type<PanelPayload> TYPE = new Type<>(RTTC.id("panel"));
-    static final StreamCodec<RegistryFriendlyByteBuf, PanelPayload> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, PanelPayload::containerId,
-            ComponentSerialization.TRUSTED_STREAM_CODEC, PanelPayload::status, Gauge.CODEC.apply(ByteBufCodecs.list()), PanelPayload::gauges, ByteBufCodecs.VAR_INT, PanelPayload::progress,
-            ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list()), PanelPayload::buttons, PanelPayload::new);
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<Gauge>> GAUGES = Gauge.CODEC.apply(ByteBufCodecs.list());
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<Graph>> GRAPHS = Graph.CODEC.apply(ByteBufCodecs.list());
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<Component>> TEXTS = ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list());
+    /** By hand, because composite only takes six parts. */
+    static final StreamCodec<RegistryFriendlyByteBuf, PanelPayload> CODEC = StreamCodec.of((buffer, panel) -> {
+        buffer.writeVarInt(panel.containerId);
+        ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buffer, panel.status);
+        GAUGES.encode(buffer, panel.gauges);
+        GRAPHS.encode(buffer, panel.graphs);
+        buffer.writeVarInt(panel.progress);
+        TEXTS.encode(buffer, panel.buttons);
+    }, buffer -> new PanelPayload(buffer.readVarInt(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buffer), GAUGES.decode(buffer), GRAPHS.decode(buffer), buffer.readVarInt(),
+            TEXTS.decode(buffer)));
 
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(TYPE, CODEC, (payload, context) -> {

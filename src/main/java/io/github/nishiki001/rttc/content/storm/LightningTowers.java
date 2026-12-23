@@ -47,6 +47,7 @@ public final class LightningTowers {
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof LightningBolt bolt) {
             BlockPos rod = BlockPos.containing(bolt.getX(), bolt.getY() - 1e-6, bolt.getZ()); // as LightningBolt does
             for (LightningTowerBlockEntity tower : of(level).towers) {
+                tower.look(); // which is also how it learns its size
                 if (tower.tip().equals(rod)) {
                     tower.strike(level);
                     return;

@@ -10,11 +10,14 @@
     },
     "T": {
       "item": "rttc:fluid_hatch"
+    },
+    "X": {
+      "item": "rttc:superconducting_cable"
     }
   },
   "pattern": [
     "SGS",
-    "GTG",
+    "XTX",
     "SGS"
   ],
   "result": {
