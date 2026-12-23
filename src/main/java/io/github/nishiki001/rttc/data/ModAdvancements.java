@@ -172,6 +172,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
                 task("tea", "coffee", ModItems.TEA, has(ModItems.TEA), "Tea Time", "Brew a cup of tea"),
+                task("pancakes", "farming", ModItems.PANCAKES, has(ModItems.PANCAKES), "Sunday Breakfast", "Tap a maple and make pancakes with its syrup"),
                 task("fruit", "farming", ModItems.MANGO, has(ModItems.LEMON, ModItems.MANGO), "Low-Hanging Fruit", "Find a lemon in birch leaves or a mango in jungle leaves"),
                 task("passenger_tube", "bronze", ModItems.PASSENGER_TUBE, placed(ModBlocks.PASSENGER_TUBE.get()), "Good News, Everyone", "Build a tube for people"),
                 task("freezer", "accumulator", ModItems.FREEZER, placed(ModBlocks.FREEZER.get()), "Ice, Ice", "Put up a freezer"),

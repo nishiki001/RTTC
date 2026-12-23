@@ -1,0 +1,16 @@
+{
+  "values": {
+    "rttc:maple_log": {
+      "stripped_block": "rttc:stripped_maple_log"
+    },
+    "rttc:maple_wood": {
+      "stripped_block": "rttc:stripped_maple_wood"
+    },
+    "rttc:walnut_log": {
+      "stripped_block": "rttc:stripped_walnut_log"
+    },
+    "rttc:walnut_wood": {
+      "stripped_block": "rttc:stripped_walnut_wood"
+    }
+  }
+}

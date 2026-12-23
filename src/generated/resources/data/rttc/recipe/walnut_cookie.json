@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:flour"
+    },
+    {
+      "item": "rttc:flour"
+    },
+    {
+      "item": "rttc:walnut"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:walnut_cookie"
+  }
+}

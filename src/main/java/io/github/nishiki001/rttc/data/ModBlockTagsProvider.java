@@ -96,6 +96,25 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.COFFEE_PLANT.get(), ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            tag(timber.logs).add(parts.log().get(), parts.wood().get(), parts.strippedLog().get(), parts.strippedWood().get());
+            tag(BlockTags.LOGS_THAT_BURN).addTag(timber.logs);
+            tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(parts.log().get());
+            tag(BlockTags.PLANKS).add(parts.planks().get());
+            tag(BlockTags.WOODEN_STAIRS).add(parts.stairs().get());
+            tag(BlockTags.WOODEN_SLABS).add(parts.slab().get());
+            tag(BlockTags.WOODEN_FENCES).add(parts.fence().get());
+            tag(BlockTags.FENCE_GATES).add(parts.gate().get());
+            tag(BlockTags.WOODEN_DOORS).add(parts.door().get());
+            tag(BlockTags.WOODEN_TRAPDOORS).add(parts.trapdoor().get());
+            tag(BlockTags.WOODEN_PRESSURE_PLATES).add(parts.plate().get());
+            tag(BlockTags.WOODEN_BUTTONS).add(parts.button().get());
+            tag(Tags.Blocks.FENCES_WOODEN).add(parts.fence().get());
+            tag(Tags.Blocks.FENCE_GATES_WOODEN).add(parts.gate().get());
+        });
+        tag(BlockTags.LEAVES).add(ModBlocks.MAPLE_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.MAPLE_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(ModBlocks.MAPLE_SAPLING.get());
         for (Fruit fruit : Fruit.values()) {
             tag(BlockTags.LEAVES).add(ModBlocks.FRUIT_LEAVES.get(fruit).get());
             tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FRUIT_LEAVES.get(fruit).get());
@@ -149,6 +168,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.WRENCH_TAKES_DOWN).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.HOPPER);
         for (var entry : ModRegistries.BLOCKS.getEntries()) {
             Block block = entry.get();
+            if (ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
+                continue; // nor are vanilla's doors and gates
+            }
             if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
                     || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block.defaultBlockState().hasProperty(TwoHigh.HALF))) {
                 tag(ModTags.WRENCH_TURNS).add(block);

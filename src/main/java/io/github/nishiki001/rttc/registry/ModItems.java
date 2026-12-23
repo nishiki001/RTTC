@@ -89,6 +89,7 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -222,6 +223,16 @@ public final class ModItems {
     public static final DeferredItem<TeaItem> HONEY_TEA = tea("honey_tea", new MobEffectInstance(MobEffects.REGENERATION, 300), new MobEffectInstance(MobEffects.ABSORPTION, 3600));
     public static final DeferredItem<Item> LEMON = ModRegistries.ITEMS.registerSimpleItem("lemon", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
     public static final DeferredItem<Item> MANGO = ModRegistries.ITEMS.registerSimpleItem("mango", new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).build()));
+    public static final DeferredItem<Item> WALNUT = ModRegistries.ITEMS.registerSimpleItem("walnut", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> WALNUT_COOKIE = ModRegistries.ITEMS.registerSimpleItem("walnut_cookie", new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build()));
+    public static final DeferredItem<Item> MAPLE_SYRUP = ModRegistries.ITEMS.registerSimpleItem("maple_syrup", new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).usingConvertsTo(Items.GLASS_BOTTLE).build()));
+    public static final DeferredItem<Item> PANCAKES = ModRegistries.ITEMS.registerSimpleItem("pancakes", new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
+    /** Everything of our own wood. */
+    public static final List<DeferredItem<BlockItem>> TIMBER = ModBlocks.TIMBER.values().stream().flatMap(parts -> parts.all().stream())
+            .map(block -> ModRegistries.ITEMS.register(block.getId().getPath(), () -> block.get() instanceof DoorBlock ? new DoubleHighBlockItem(block.get(), new Item.Properties()) : new BlockItem(block.get(), new Item.Properties()))).toList();
+    public static final DeferredItem<BlockItem> MAPLE_LEAVES = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAPLE_LEAVES);
+    public static final DeferredItem<BlockItem> MAPLE_SAPLING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAPLE_SAPLING);
+    public static final DeferredItem<BlockItem> TREE_TAP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREE_TAP);
     public static final DeferredItem<Item> FRUIT_SALAD = ModRegistries.ITEMS.registerSimpleItem("fruit_salad", new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build()));
     public static final Map<Fruit, DeferredItem<BlockItem>> FRUIT_LEAVES = perFruit(ModBlocks.FRUIT_LEAVES), FRUIT_SAPLINGS = perFruit(ModBlocks.FRUIT_SAPLINGS);
     /** Also works by hand, as bone meal. */

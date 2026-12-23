@@ -159,6 +159,14 @@ public final class ModCreativeTabs {
                         ModItems.FRUIT_LEAVES.values().forEach(leaves -> out.accept(leaves.get()));
                         out.accept(ModItems.LEMON.get());
                         out.accept(ModItems.MANGO.get());
+                        out.accept(ModItems.WALNUT.get());
+                        out.accept(ModItems.WALNUT_COOKIE.get());
+                        out.accept(ModItems.MAPLE_SAPLING.get());
+                        out.accept(ModItems.MAPLE_LEAVES.get());
+                        out.accept(ModItems.TREE_TAP.get());
+                        out.accept(ModItems.MAPLE_SYRUP.get());
+                        out.accept(ModItems.PANCAKES.get());
+                        ModItems.TIMBER.forEach(out::accept);
                         out.accept(ModItems.FRUIT_SALAD.get());
                         out.accept(ModItems.FERTILIZER.get());
                         out.accept(ModItems.RADAR.get());

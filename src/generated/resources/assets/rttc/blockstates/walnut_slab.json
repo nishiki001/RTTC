@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/walnut_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/walnut_planks"
+    },
+    "type=top": {
+      "model": "rttc:block/walnut_slab_top"
+    }
+  }
+}

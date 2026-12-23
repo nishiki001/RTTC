@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
 
 /** NeoForge's data maps: what our crops are worth in the composter, as much as vanilla's, and how long things burn. */
 public class ModDataMapProvider extends DataMapProvider {
@@ -22,7 +24,14 @@ public class ModDataMapProvider extends DataMapProvider {
 
     @Override
     protected void gather(HolderLookup.Provider provider) {
+        ModBlocks.TIMBER.values().forEach(parts -> builder(NeoForgeDataMaps.STRIPPABLES)
+                .add(parts.log(), new Strippable(parts.strippedLog().get()), false)
+                .add(parts.wood(), new Strippable(parts.strippedWood().get()), false));
         builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(ModItems.WALNUT, new Compostable(0.65F), false)
+                .add(ModItems.MAPLE_LEAVES, new Compostable(0.3F), false)
+                .add(ModItems.MAPLE_SAPLING, new Compostable(0.3F), false)
+                .add(ModItems.WALNUT_COOKIE, new Compostable(0.85F), false)
                 .add(ModItems.COFFEE_BEANS, new Compostable(0.3F), false)
                 .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
                 .add(ModItems.TEA_LEAVES, new Compostable(0.3F), false)

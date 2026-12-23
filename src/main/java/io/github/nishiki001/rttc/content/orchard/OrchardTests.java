@@ -5,19 +5,30 @@ import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -40,7 +51,7 @@ public final class OrchardTests {
             h.setBlock(AT, sapling);
             h.assertTrue(fruit.grower.growTree(h.getLevel(), h.getLevel().getChunkSource().getGenerator(), pos, sapling, h.getLevel().random), fruit + " should grow");
             for (int y = 0; y < 3; y++) {
-                h.assertBlockPresent(fruit.log, AT.above(y));
+                h.assertBlockPresent(fruit.log.get(), AT.above(y));
             }
             int leaves = 0, bearing = 0;
             for (BlockPos leaf : BlockPos.betweenClosed(AT.offset(-2, 0, -2), AT.offset(2, 4, 2))) {
@@ -148,5 +159,58 @@ public final class OrchardTests {
 
     private static Stream<ItemStack> drops(GameTestHelper h, Block block) {
         return Block.getDrops(block.defaultBlockState(), h.getLevel(), h.absolutePos(AT), null).stream();
+    }
+
+    /** Only a maple that has grown there gives syrup, and a bottle takes it. */
+    @GameTest(template = EMPTY, skyAccess = true)
+    public static void mapleGivesSyrup(GameTestHelper h) {
+        BlockPos tap = AT.north();
+        BlockState sapling = ModBlocks.MAPLE_SAPLING.get().defaultBlockState(), log = ModBlocks.TIMBER.get(Timber.MAPLE).log().get().defaultBlockState();
+        BlockState hung = ModBlocks.TREE_TAP.get().defaultBlockState().setValue(TreeTapBlock.FACING, Direction.NORTH);
+        h.setBlock(AT.below(), Blocks.DIRT);
+        h.setBlock(AT, log);
+        h.setBlock(AT.above(), ModBlocks.MAPLE_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+        h.setBlock(tap, hung);
+        TreeTapBlock.drip(h.getBlockState(tap), h.getLevel(), h.absolutePos(tap));
+        h.assertBlockProperty(tap, TreeTapBlock.SYRUP, 0); // built, not grown
+        h.setBlock(AT.above(), Blocks.AIR);
+        h.setBlock(AT, sapling);
+        h.assertBlockPresent(ModBlocks.TREE_TAP.get(), tap);
+        h.setBlock(tap, Blocks.AIR);
+        ModBlocks.MAPLE_SAPLING.get().advanceTree(h.getLevel(), h.absolutePos(AT), sapling.setValue(SaplingBlock.STAGE, 1), h.getLevel().random);
+        h.assertBlockPresent(log.getBlock(), AT);
+        h.setBlock(tap, hung);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+        for (int i = 0; i < TreeTapBlock.FULL; i++) {
+            h.useBlock(tap, player);
+            h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "not full yet");
+            TreeTapBlock.drip(h.getBlockState(tap), h.getLevel(), h.absolutePos(tap));
+        }
+        h.useBlock(tap, player);
+        h.assertTrue(player.getMainHandItem().is(ModItems.MAPLE_SYRUP), "a bottle of syrup");
+        h.assertBlockProperty(tap, TreeTapBlock.SYRUP, 0);
+        h.setBlock(AT, Blocks.AIR);
+        h.assertItemEntityPresent(ModItems.TREE_TAP.get(), tap, 4); // it fell off the trunk
+        BlockPos.betweenClosed(new BlockPos(0, 2, 0), new BlockPos(7, 11, 7)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        h.killAllEntities();
+        h.succeed();
+    }
+
+    /** What vanilla's wood can do. */
+    @GameTest(template = EMPTY)
+    public static void ourWoodIsWood(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            h.setBlock(AT, parts.log().get());
+            player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(h.absolutePos(AT).getCenter(), Direction.UP, h.absolutePos(AT), false)));
+            h.assertBlockPresent(parts.strippedLog().get(), AT);
+            h.assertTrue(parts.log().get().defaultBlockState().is(BlockTags.LOGS) && parts.planks().toStack().is(ItemTags.PLANKS) && parts.log().toStack().getBurnTime(null) > 0, timber + " should burn and be wood");
+            h.assertTrue(parts.planks().get().defaultBlockState().isFlammable(h.getLevel(), h.absolutePos(AT), Direction.UP), timber + " should catch fire");
+            var crafted = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(1, 1, List.of(parts.log().toStack())), h.getLevel()).orElseThrow();
+            h.assertTrue(crafted.value().getResultItem(h.getLevel().registryAccess()).is(parts.planks().asItem()), "planks from the log");
+        });
+        h.succeed();
     }
 }

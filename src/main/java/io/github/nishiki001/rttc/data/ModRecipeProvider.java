@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.rail.TankCart;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
@@ -51,6 +52,7 @@ import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -1000,6 +1002,16 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.LEMON_TEA).requires(ModItems.TEA).requires(ModItems.LEMON).unlockedBy("has_tea", has(ModItems.TEA)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_TEA).requires(ModItems.TEA).requires(ModItems.HONEY).unlockedBy("has_tea", has(ModItems.TEA)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FRUIT_SALAD).requires(Items.APPLE).requires(ModItems.LEMON).requires(ModItems.MANGO).requires(Items.BOWL).unlockedBy("has_mango", has(ModItems.MANGO)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WALNUT_COOKIE, 8).requires(ModItems.FLOUR, 2).requires(ModItems.WALNUT).unlockedBy("has_walnut", has(ModItems.WALNUT)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PANCAKES, 2).requires(ModItems.FLOUR).requires(Tags.Items.EGGS).requires(ModItems.MAPLE_SYRUP).unlockedBy("has_syrup", has(ModItems.MAPLE_SYRUP)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TREE_TAP).pattern("II").pattern(" B").define('I', Tags.Items.INGOTS_IRON).define('B', Items.BUCKET).unlockedBy("has_maple", has(Timber.MAPLE.logItems)).save(output);
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            planksFromLogs(output, parts.planks(), timber.logItems, 4);
+            sawing(output, timber.logItems, parts.planks().asItem(), 6);
+            woodFromLogs(output, parts.wood(), parts.log());
+            woodFromLogs(output, parts.strippedWood(), parts.strippedLog());
+            generateRecipes(output, parts.family(), FeatureFlags.VANILLA_SET);
+        });
         for (Fruit fruit : Fruit.values()) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FRUIT_SAPLINGS.get(fruit)).requires(Items.OAK_SAPLING).requires(fruit.item()).unlockedBy("has_fruit", has(fruit.item())).save(output);
         }

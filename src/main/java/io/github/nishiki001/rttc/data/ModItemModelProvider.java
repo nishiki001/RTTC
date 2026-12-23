@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import java.util.stream.Stream;
 import net.minecraft.world.item.BlockItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -187,6 +188,20 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (var item : List.of(ModItems.TEA_LEAVES, ModItems.DRIED_TEA, ModItems.TEA, ModItems.LEMON_TEA, ModItems.HONEY_TEA, ModItems.LEMON, ModItems.MANGO, ModItems.FRUIT_SALAD, ModItems.FERTILIZER)) {
             basicItem(item.get());
         }
+        for (var item : List.of(ModItems.WALNUT, ModItems.WALNUT_COOKIE, ModItems.MAPLE_SYRUP, ModItems.PANCAKES)) {
+            basicItem(item.get());
+        }
+        simpleBlockItem(ModBlocks.MAPLE_LEAVES.get());
+        withExistingParent("maple_sapling", mcLoc("item/generated")).texture("layer0", modLoc("block/maple_sapling"));
+        simpleBlockItem(ModBlocks.TREE_TAP.get());
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            ResourceLocation planks = modLoc("block/" + timber.id + "_planks");
+            Stream.of(parts.log(), parts.wood(), parts.strippedLog(), parts.strippedWood(), parts.planks(), parts.stairs(), parts.slab(), parts.gate(), parts.plate()).forEach(block -> simpleBlockItem(block.get()));
+            fenceInventory(timber.id + "_fence", planks);
+            buttonInventory(timber.id + "_button", planks);
+            withExistingParent(timber.id + "_trapdoor", modLoc("block/" + timber.id + "_trapdoor_bottom"));
+            basicItem(parts.door().get().asItem());
+        });
         for (Fruit fruit : Fruit.values()) {
             simpleBlockItem(ModBlocks.FRUIT_LEAVES.get(fruit).get());
             withExistingParent(fruit.id + "_sapling", mcLoc("item/generated")).texture("layer0", modLoc("block/" + fruit.id + "_sapling"));

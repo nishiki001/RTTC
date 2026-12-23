@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import java.util.List;
 import com.google.common.collect.Iterables;
@@ -135,6 +136,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FREEZER.get());
         dropSelf(ModBlocks.PASSENGER_TUBE.get());
         dropSelf(ModBlocks.COFFEE_MACHINE.get());
+        for (Timber.Parts parts : ModBlocks.TIMBER.values()) {
+            parts.all().stream().filter(block -> block != parts.slab() && block != parts.door()).forEach(block -> dropSelf(block.get()));
+            add(parts.slab().get(), this::createSlabItemTable);
+            add(parts.door().get(), this::createDoorTable);
+        }
+        dropSelf(ModBlocks.MAPLE_SAPLING.get());
+        dropSelf(ModBlocks.TREE_TAP.get());
+        add(ModBlocks.MAPLE_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.MAPLE_SAPLING.get(), 0.05F));
         ModBlocks.FRUIT_SAPLINGS.values().forEach(sapling -> dropSelf(sapling.get()));
         ModBlocks.FRUIT_LEAVES.forEach((fruit, leaves) -> add(leaves.get(), block -> createLeavesDrops(block, ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), 0.05F)
                 .withPool(LootPool.lootPool().add(LootItem.lootTableItem(fruit.item())).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)

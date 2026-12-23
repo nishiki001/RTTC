@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:farming",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:pancakes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.pancakes.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:pancakes"
+    },
+    "title": {
+      "translate": "advancements.rttc.pancakes.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

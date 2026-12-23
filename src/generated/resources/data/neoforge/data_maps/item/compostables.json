@@ -12,6 +12,12 @@
     "rttc:mango": {
       "chance": 0.65
     },
+    "rttc:maple_leaves": {
+      "chance": 0.3
+    },
+    "rttc:maple_sapling": {
+      "chance": 0.3
+    },
     "rttc:rice": {
       "chance": 0.3
     },
@@ -20,6 +26,12 @@
     },
     "rttc:tea_leaves": {
       "chance": 0.3
+    },
+    "rttc:walnut": {
+      "chance": 0.65
+    },
+    "rttc:walnut_cookie": {
+      "chance": 0.85
     }
   }
 }

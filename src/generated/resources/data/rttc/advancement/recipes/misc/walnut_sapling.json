@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:walnut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:walnut_sapling"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fruit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:walnut_sapling"
+    ]
+  }
+}

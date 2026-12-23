@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc;
 
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
 import io.github.nishiki001.rttc.content.gear.NightVision;
+import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.rail.Horn;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
@@ -61,6 +62,7 @@ public final class RTTC {
         modBus.addListener(Explosives::onSetup);
         modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener(ConfettiItem::onSetup);
+        modBus.addListener(Timber::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
         modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, ParcelOrder.MAP).forEach(event::register));

@@ -93,6 +93,30 @@ You keep the cup. **Another coffee before the first one is over** makes it last 
 The leaves drop new saplings, like others. Leaves that you put down yourself never bear fruit. The blossoms count as [flowers for bees](Bees.md).
 A Mango fills 2.5 of the food symbols, a Lemon 1. An Apple, a Lemon, a Mango and a Bowl make a **Fruit Salad**, which fills 5.
 
+## Walnut and Maple
+
+![A walnut tree and maples with taps](images/maple.png)
+
+Two trees with a **wood of their own**: walnut is dark, maple is light, like honey. Small groups of them grow in forests, and maples in the taiga too; you see their red leaves from far away. Both woods make everything that oak does, but signs and boats. An axe strips the logs.
+
+**Walnuts** grow like [fruit](#fruit-trees): pick the ripe ones, or put a Walnut together with an Oak Sapling for a new tree. For **maple syrup** you need a Tree Tap:
+
+| | |
+|---|---|
+| Iron Ingot | Iron Ingot |
+| | Bucket |
+
+1. Hang it on the **trunk of a maple** that has grown there. One tree can have several.
+2. Syrup drips into the pail. It is full after about ten minutes.
+3. Right-click it with a **Glass Bottle**. Then it begins again. A comparator sees how full it is.
+
+| Makes | From | Food |
+|---|---|---|
+| 2 Pancakes | [Flour](Water-Power.md), an Egg, Maple Syrup | 8, like a Steak |
+| 8 Walnut Cookies | 2 Flour, a Walnut | 3 each |
+
+You get the bottle back. Walnuts and syrup can be eaten just so, too. The [Cultivator](Electricity.md) picks walnuts, and cuts maples for their wood.
+
 ## Fertilizer
 
 Works by hand like bone meal, but there is more of it:

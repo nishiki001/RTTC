@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:flour"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "rttc:maple_syrup"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:pancakes"
+  }
+}

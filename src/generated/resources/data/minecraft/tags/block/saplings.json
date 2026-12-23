@@ -1,7 +1,9 @@
 {
   "values": [
+    "rttc:maple_sapling",
     "rttc:apple_sapling",
     "rttc:lemon_sapling",
-    "rttc:mango_sapling"
+    "rttc:mango_sapling",
+    "rttc:walnut_sapling"
   ]
 }

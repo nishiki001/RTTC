@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rttc:has_maples",
+  "features": "rttc:maple_grove",
+  "step": "vegetal_decoration"
+}

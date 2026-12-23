@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=down,syrup=0": {
+      "model": "rttc:block/tree_tap",
+      "x": 90
+    },
+    "facing=down,syrup=1": {
+      "model": "rttc:block/tree_tap_1",
+      "x": 90
+    },
+    "facing=down,syrup=2": {
+      "model": "rttc:block/tree_tap_2",
+      "x": 90
+    },
+    "facing=down,syrup=3": {
+      "model": "rttc:block/tree_tap_3",
+      "x": 90
+    },
+    "facing=east,syrup=0": {
+      "model": "rttc:block/tree_tap",
+      "y": 90
+    },
+    "facing=east,syrup=1": {
+      "model": "rttc:block/tree_tap_1",
+      "y": 90
+    },
+    "facing=east,syrup=2": {
+      "model": "rttc:block/tree_tap_2",
+      "y": 90
+    },
+    "facing=east,syrup=3": {
+      "model": "rttc:block/tree_tap_3",
+      "y": 90
+    },
+    "facing=north,syrup=0": {
+      "model": "rttc:block/tree_tap"
+    },
+    "facing=north,syrup=1": {
+      "model": "rttc:block/tree_tap_1"
+    },
+    "facing=north,syrup=2": {
+      "model": "rttc:block/tree_tap_2"
+    },
+    "facing=north,syrup=3": {
+      "model": "rttc:block/tree_tap_3"
+    },
+    "facing=south,syrup=0": {
+      "model": "rttc:block/tree_tap",
+      "y": 180
+    },
+    "facing=south,syrup=1": {
+      "model": "rttc:block/tree_tap_1",
+      "y": 180
+    },
+    "facing=south,syrup=2": {
+      "model": "rttc:block/tree_tap_2",
+      "y": 180
+    },
+    "facing=south,syrup=3": {
+      "model": "rttc:block/tree_tap_3",
+      "y": 180
+    },
+    "facing=up,syrup=0": {
+      "model": "rttc:block/tree_tap",
+      "x": 270
+    },
+    "facing=up,syrup=1": {
+      "model": "rttc:block/tree_tap_1",
+      "x": 270
+    },
+    "facing=up,syrup=2": {
+      "model": "rttc:block/tree_tap_2",
+      "x": 270
+    },
+    "facing=up,syrup=3": {
+      "model": "rttc:block/tree_tap_3",
+      "x": 270
+    },
+    "facing=west,syrup=0": {
+      "model": "rttc:block/tree_tap",
+      "y": 270
+    },
+    "facing=west,syrup=1": {
+      "model": "rttc:block/tree_tap_1",
+      "y": 270
+    },
+    "facing=west,syrup=2": {
+      "model": "rttc:block/tree_tap_2",
+      "y": 270
+    },
+    "facing=west,syrup=3": {
+      "model": "rttc:block/tree_tap_3",
+      "y": 270
+    }
+  }
+}

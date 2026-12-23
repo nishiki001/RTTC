@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMachineBlock;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
@@ -20,11 +22,17 @@ import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import io.github.nishiki001.rttc.content.orchard.Timber;
+import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import java.util.Optional;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
@@ -189,6 +197,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -561,6 +570,11 @@ public final class ModBlocks {
 
     public static final DeferredBlock<CoffeeBlock> COFFEE_PLANT = ModRegistries.BLOCKS.register("coffee_plant", () -> new CoffeeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final DeferredBlock<TeaBushBlock> TEA_BUSH = ModRegistries.BLOCKS.register("tea_bush", () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+    public static final Map<Timber, Timber.Parts> TIMBER = Maps.immutableEnumMap(Maps.toMap(List.of(Timber.values()), Timber::register));
+    public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES = ModRegistries.BLOCKS.register("maple_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));
+    private static final TreeGrower MAPLE = new TreeGrower(RTTC.MODID + "_maple", Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, RTTC.id("maple_tree"))), Optional.empty());
+    public static final DeferredBlock<SaplingBlock> MAPLE_SAPLING = ModRegistries.BLOCKS.register("maple_sapling", () -> new SaplingBlock(MAPLE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    public static final DeferredBlock<TreeTapBlock> TREE_TAP = ModRegistries.BLOCKS.register("tree_tap", () -> new TreeTapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.5F).sound(SoundType.LANTERN).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY)));
     public static final Map<Fruit, DeferredBlock<FruitLeavesBlock>> FRUIT_LEAVES = perFruit("leaves", fruit -> new FruitLeavesBlock(fruit, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
     public static final Map<Fruit, DeferredBlock<SaplingBlock>> FRUIT_SAPLINGS = perFruit("sapling", fruit -> new SaplingBlock(fruit.grower, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
 

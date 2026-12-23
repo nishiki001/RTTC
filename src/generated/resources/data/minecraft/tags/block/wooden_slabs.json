@@ -1,5 +1,7 @@
 {
   "values": [
-    "rttc:treated_slab"
+    "rttc:treated_slab",
+    "rttc:walnut_slab",
+    "rttc:maple_slab"
   ]
 }

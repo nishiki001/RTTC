@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
+import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
@@ -114,6 +115,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             String stage = "tea_bush_stage" + state.getValue(TeaBushBlock.AGE);
             return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
         });
+        timber();
         for (Fruit fruit : Fruit.values()) {
             String leaves = fruit.id + "_leaves", sapling = fruit.id + "_sapling";
             getVariantBuilder(ModBlocks.FRUIT_LEAVES.get(fruit).get()).forAllStatesExcept(state -> {
@@ -1319,6 +1321,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
         model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face == Direction.NORTH ? "#front" : "#metal").cullface(face)).end();
         model.element().from(0, 0, 0).to(16, 16, 16).face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#lens").tintindex(0).cullface(Direction.NORTH).end().end();
         directional(ModBlocks.LASER_PROJECTOR.get(), state -> model, LaserProjectorBlock.COLOUR, LaserProjectorBlock.POWERED);
+    }
+
+    private void timber() {
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            ResourceLocation planks = modLoc("block/" + timber.id + "_planks"), bark = modLoc("block/" + timber.id + "_log"), stripped = modLoc("block/stripped_" + timber.id + "_log"), door = modLoc("block/" + timber.id + "_door");
+            logBlock(parts.log().get());
+            logBlock(parts.strippedLog().get());
+            axisBlock(parts.wood().get(), bark, bark);
+            axisBlock(parts.strippedWood().get(), stripped, stripped);
+            simpleBlock(parts.planks().get());
+            stairsBlock(parts.stairs().get(), planks);
+            slabBlock(parts.slab().get(), planks, planks);
+            fenceBlock(parts.fence().get(), planks);
+            fenceGateBlock(parts.gate().get(), planks);
+            doorBlockWithRenderType(parts.door().get(), door.withSuffix("_bottom"), door.withSuffix("_top"), "cutout");
+            trapdoorBlockWithRenderType(parts.trapdoor().get(), modLoc("block/" + timber.id + "_trapdoor"), true, "cutout");
+            pressurePlateBlock(parts.plate().get(), planks);
+            buttonBlock(parts.button().get(), planks);
+        });
+        simpleBlock(ModBlocks.MAPLE_LEAVES.get(), models().cubeAll("maple_leaves", modLoc("block/maple_leaves")).renderType("cutout_mipped"));
+        simpleBlock(ModBlocks.MAPLE_SAPLING.get(), models().cross("maple_sapling", modLoc("block/maple_sapling")).renderType("cutout"));
+        BlockModelBuilder[] taps = new BlockModelBuilder[TreeTapBlock.FULL + 1];
+        for (int syrup = 0; syrup < taps.length; syrup++) { // a pail under a spout
+            BlockModelBuilder tap = models().withExistingParent("tree_tap" + (syrup == 0 ? "" : "_" + syrup), mcLoc("block/block")).texture("particle", "#metal").texture("metal", modLoc("block/tree_tap")).texture("syrup", modLoc("block/maple_syrup"));
+            box(tap, "#metal", 7, 11, 11, 9, 13, 16);
+            box(tap, "#metal", 5, 2, 9, 11, 3, 15);
+            box(tap, "#metal", 5, 3, 9, 11, 9, 10);
+            box(tap, "#metal", 5, 3, 14, 11, 9, 15);
+            box(tap, "#metal", 5, 3, 10, 6, 9, 14);
+            box(tap, "#metal", 10, 3, 10, 11, 9, 14);
+            if (syrup > 0) {
+                box(tap, "#syrup", 6, 3, 10, 10, 2 + 2 * syrup, 14);
+            }
+            taps[syrup] = tap;
+        }
+        directional(ModBlocks.TREE_TAP.get(), state -> taps[state.getValue(TreeTapBlock.SYRUP)]);
     }
 
     private void discoFloor() {

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/maple_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/maple_planks"
+    },
+    "type=top": {
+      "model": "rttc:block/maple_slab_top"
+    }
+  }
+}

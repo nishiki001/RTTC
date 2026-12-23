@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#rttc:has_walnuts",
+  "features": "rttc:walnut_grove",
+  "step": "vegetal_decoration"
+}

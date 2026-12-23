@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import org.apache.commons.lang3.StringUtils;
 import net.minecraft.world.item.DyeColor;
@@ -723,6 +724,35 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.lemon", "Lemon");
         add("item.rttc.mango", "Mango");
         add("item.rttc.fruit_salad", "Fruit Salad");
+        add("item.rttc.walnut", "Walnut");
+        add("item.rttc.walnut_cookie", "Walnut Cookie");
+        add("item.rttc.maple_syrup", "Maple Syrup");
+        add("item.rttc.pancakes", "Pancakes");
+        add("block.rttc.walnut_leaves", "Walnut Leaves");
+        add("block.rttc.walnut_sapling", "Walnut Sapling");
+        add("block.rttc.maple_leaves", "Maple Leaves");
+        add("block.rttc.maple_sapling", "Maple Sapling");
+        add("block.rttc.tree_tap", "Tree Tap");
+        add("message.rttc.tree_tap.full", "It is full. Take the syrup with a Glass Bottle");
+        add("message.rttc.tree_tap.drips", "Syrup drips into it");
+        add("message.rttc.tree_tap.dry", "Nothing drips. It must hang on the trunk of a maple with leaves");
+        add("jei.rttc.tree_tap", "Hang it on the trunk of a maple that has grown there. Syrup drips into the pail, and when it is full, take it with a Glass Bottle.");
+        ModBlocks.TIMBER.forEach((timber, parts) -> {
+            String name = timber == Timber.WALNUT ? "Walnut" : "Maple";
+            add(parts.log().get(), name + " Log");
+            add(parts.wood().get(), name + " Wood");
+            add(parts.strippedLog().get(), "Stripped " + name + " Log");
+            add(parts.strippedWood().get(), "Stripped " + name + " Wood");
+            add(parts.planks().get(), name + " Planks");
+            add(parts.stairs().get(), name + " Stairs");
+            add(parts.slab().get(), name + " Slab");
+            add(parts.fence().get(), name + " Fence");
+            add(parts.gate().get(), name + " Fence Gate");
+            add(parts.door().get(), name + " Door");
+            add(parts.trapdoor().get(), name + " Trapdoor");
+            add(parts.plate().get(), name + " Pressure Plate");
+            add(parts.button().get(), name + " Button");
+        });
         add("item.rttc.fertilizer", "Fertilizer");
         add("block.rttc.apple_leaves", "Apple Leaves");
         add("block.rttc.apple_sapling", "Apple Sapling");
