@@ -161,8 +161,8 @@ blocks to each side: a bucket a second at 1 rad/s.
 Finds ores for you. It drills a hole down to bedrock and takes out **every ore up to 7 blocks to each side** of it, so a square of 15 x 15 blocks. The
 ground around the ores stays as it is. When it is done, take it down and build it somewhere else.
 
-You need **12 Bronze Casings, 12 Iron Bars, 1 Block of Iron and 1 Steam Drill block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `B` Iron
-Bars, `I` the Block of Iron, `D` the Steam Drill block, which stands in front of the tower. `.` stays empty; a blank doesn't matter. From above:
+You need **12 Bronze Casings, 12 Bronze Casing Walls, 1 Block of Iron and 1 Steam Drill block** ([recipes](Recipes.md#shafts-and-machines)). 6 Bronze Casings make 6 walls, like stone ones. `C` is Bronze Casing, `B` a Bronze
+Casing Wall, `I` the Block of Iron, `D` the Steam Drill block, which stands in front of the tower. `.` stays empty; a blank doesn't matter. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
 |---|---|---|

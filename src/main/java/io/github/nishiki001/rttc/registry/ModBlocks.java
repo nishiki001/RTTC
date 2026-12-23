@@ -440,7 +440,8 @@ public final class ModBlocks {
     public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();
 
     /** Stairs, slabs and walls of our stones, as strong as those are. */
-    public static final List<Masonry> MASONRY = Stream.of(ADOBE_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry).toList();
+    public static final Masonry BRONZE_CASINGS = masonry(BRONZE_CASING);
+    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
 
     public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
 

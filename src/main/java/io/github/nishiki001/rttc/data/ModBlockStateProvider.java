@@ -244,6 +244,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SOLAR_PANEL.get(), models().withExistingParent("solar_panel", "block/template_daylight_detector").texture("top", modLoc("block/solar_panel_top")).texture("side", modLoc("block/solar_panel_side")));
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
+        box(part("quarry_beam_begin", "quarry_frame"), "#metal", 6, 6, 10, 10, 10, 16); // from a post to the next block
+        box(part("quarry_beam_end", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 6);
+        box(part("quarry_post_top", "quarry_frame"), "#metal", 6, 6, 6, 10, 10, 16); // upright, it ends as high as the beams
         box(part("quarry_head", "machine_casing"), "#metal", 3, 4, 3, 13, 12, 13);
         glowingTop(ModBlocks.TELEPORTER.get(), "teleporter");
         glowingTop(ModBlocks.PROJECTOR.get(), "force_field_projector");
@@ -561,12 +564,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }).end();
     }
 
-    /** Nearly round: three boxes in each other. */
+    /** A solid rim with eight sides, four spokes and a hub. Every second side is a bit thinner, so that no two faces lie in each other. */
     private static void flywheel(BlockModelBuilder model) {
         model.texture("wheel", RTTC.id("block/flywheel"));
-        box(model, "#wheel", 4, 1, 3, 12, 15, 5);
-        box(model, "#wheel", 1, 4, 3.1F, 15, 12, 4.9F);
-        box(model, "#wheel", 2.5F, 2.5F, 3.2F, 13.5F, 13.5F, 4.8F);
+        for (int turned = 0; turned < 2; turned++) {
+            float z1 = 2.5F + 0.05F * turned, z2 = 5.5F - 0.05F * turned, angle = 45 * turned;
+            wheelBox(model, angle, 5, 13, z1, 11, 15, z2);
+            wheelBox(model, angle, 5, 1, z1, 11, 3, z2);
+            wheelBox(model, angle, 13, 5, z1, 15, 11, z2);
+            wheelBox(model, angle, 1, 5, z1, 3, 11, z2);
+        }
+        wheelBox(model, 0, 7, 2, 3.5F, 9, 14, 4.5F);
+        wheelBox(model, 0, 2, 7, 3.55F, 14, 9, 4.45F);
+        wheelBox(model, 0, 6, 6, 2.7F, 10, 10, 5.3F);
+    }
+
+    private static void wheelBox(BlockModelBuilder model, float angle, float x1, float y1, float z1, float x2, float y2, float z2) {
+        var element = model.element().from(x1, y1, z1).to(x2, y2, z2);
+        if (angle != 0) {
+            element.rotation().origin(8, 8, 4).axis(Direction.Axis.Z).angle(angle).end();
+        }
+        element.allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? z2 - z1 : x2 - x1, face.getAxis() == Direction.Axis.Y ? z2 - z1 : y2 - y1).texture("#wheel")).end();
     }
 
     /** Facing north. The faster ones only have a faster texture. */
@@ -660,6 +678,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder end = pipeModel(name + "_end", texture), item = pipeModel(name + "_item", texture);
         pane(end, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
         pipeSides(item, 0, 16);
+        pipeSides(pipeModel(name + "_sleeve", texture), 14, 16); // the renderer puts it into the gap in front of a chest
         MultiPartBlockStateBuilder pipe = getMultipartBuilder(block);
         for (Direction side : Direction.values()) {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
@@ -1383,10 +1402,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 ConfiguredModel.builder().modelFile(state.getValue(AgitatedVatBlock.SEALED) ? sealed : open).build());
         propeller(models().withExistingParent("agitated_vat_propeller", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#iron"));
         propeller(vatModel("agitated_vat_item").end());
-        BlockModelBuilder crank = models().withExistingParent("agitated_vat_crank", mcLoc("block/block")).texture("iron", mcLoc("block/iron_block")).texture("particle", "#iron");
-        box(crank, "#iron", 7, 15, 7, 9, 18, 9);
-        box(crank, "#iron", 3, 16, 7, 13, 17, 9);
-        box(crank, "#iron", 7, 16, 3, 9, 17, 13);
     }
 
     private static void propeller(BlockModelBuilder model) {

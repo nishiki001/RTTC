@@ -187,7 +187,7 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 - **8 Rusty Corrugated Iron**: a Water Bucket with 8 Corrugated Iron around it. You get the bucket back.
 - **8 Hazard Blocks**: an Iron Plate, Yellow Dye and Black Dye.
 - Corrugated iron, rusty or not, and checker plates also come as **stairs and slabs**.
-- Adobe Bricks, Fire Bricks, Moon Stone, Moon Bricks and Reinforced Stone come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
+- Adobe Bricks, Fire Bricks, Moon Stone, Moon Bricks, Reinforced Stone and Bronze Casings come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
 
 ## Disco Floor
 

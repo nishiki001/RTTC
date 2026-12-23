@@ -23,11 +23,9 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** What is in an open vat: the propeller, the water, and the hides or leather floating on it. The lid hides all of it, but has a crank that turns. */
+/** What is in an open vat: the propeller, the water, and the hides or leather floating on it. The lid hides all of it. */
 public final class AgitatedVatRenderer implements BlockEntityRenderer<AgitatedVatBlockEntity> {
     static final ModelResourceLocation PROPELLER = ModelResourceLocation.standalone(RTTC.id("block/agitated_vat_propeller"));
-    /** The same axle, where it comes out of the lid. */
-    static final ModelResourceLocation CRANK = ModelResourceLocation.standalone(RTTC.id("block/agitated_vat_crank"));
     private static final ResourceLocation WATER = ResourceLocation.withDefaultNamespace("block/water_still");
     private static final float WALL = 2 / 16F, BOTTOM = 2 / 16F, DEPTH = 12 / 16F;
     private static final int TANNED = 0xFF6B4423;
@@ -42,16 +40,16 @@ public final class AgitatedVatRenderer implements BlockEntityRenderer<AgitatedVa
 
     @Override
     public void render(AgitatedVatBlockEntity vat, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (vat.isSealed()) {
+            return;
+        }
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-vat.angle(partialTick)));
         pose.translate(-0.5, 0, -0.5);
         this.blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null,
-                Minecraft.getInstance().getModelManager().getModel(vat.isSealed() ? CRANK : PROPELLER), 1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.cutout());
+                Minecraft.getInstance().getModelManager().getModel(PROPELLER), 1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
-        if (vat.isSealed()) {
-            return;
-        }
 
         float surface = BOTTOM + DEPTH * vat.tank.getFluidAmount() / vat.tank.getCapacity();
         ItemStack floating = vat.items.getStackInSlot(vat.items.getStackInSlot(AgitatedVatBlockEntity.RESULT).isEmpty()

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/bronze_casing_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/bronze_casing"
+    },
+    "type=top": {
+      "model": "rttc:block/bronze_casing_slab_top"
+    }
+  }
+}

@@ -1,19 +1,40 @@
 package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeItem;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.block.AbstractChestBlock;
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
-/** The items on their way through a pipe. */
+/** The items on their way through a pipe, and the last bit of its arm to a chest, which is smaller than a block. */
 public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlockEntity> {
     private static final float SCALE = 0.5F;
     private final ItemRenderer items;
+
+    static ModelResourceLocation sleeve(String pipe) {
+        return ModelResourceLocation.standalone(RTTC.id("block/" + pipe + "_sleeve"));
+    }
+
+    /** Two pixels, already inside of the block that the chest is in. */
+    private static void sleeve(BlockState pipe, Direction side, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        pose.pushPose();
+        pose.translate(0.5F + side.getStepX(), 0.5F + side.getStepY(), 0.5F + side.getStepZ());
+        pose.mulPose(side.getRotation()); // up to where it goes
+        pose.mulPose(Axis.XP.rotationDegrees(90)); // north to up
+        MovingPartRenderer.draw(sleeve(BuiltInRegistries.BLOCK.getKey(pipe.getBlock()).getPath()), pose, buffers, light, overlay);
+        pose.popPose();
+    }
 
     public ItemPipeRenderer(BlockEntityRendererProvider.Context context) {
         this.items = context.getItemRenderer();
@@ -21,6 +42,12 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
 
     @Override
     public void render(ItemPipeBlockEntity pipe, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        for (Direction side : Direction.values()) {
+            BlockState state = pipe.getBlockState();
+            if (state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side)) && pipe.getLevel().getBlockState(pipe.getBlockPos().relative(side)).getBlock() instanceof AbstractChestBlock) {
+                sleeve(state, side, pose, buffers, light, overlay);
+            }
+        }
         int speed = pipe.speed();
         for (PipeItem item : pipe.items()) {
             Direction side = item.side();

@@ -213,6 +213,50 @@ M24, for builders and travellers (talked over with Gemini):
 120. [x] **Smoke machine**, in 16 colours.
     Not: mailbox, electric fence, headlights (moving light leaves ghost blocks), ender bucket.
 
+## Anton's review of the tour (2026-12-23), step by step
+Liked as it is: chests, tanks, flood gate, lift, crates, teleporter, force field, oil, factory blocks, control room, paintings, disco, showcase, pizza, car, moon, stairs, gear.
+Where this differs from older notes, this counts. Big steps (from R3 on) get their own design, talked over with Gemini, before they are built.
+
+**R1, quick fixes**
+- [x] Vat: no spinning thing on the lid. The rest stays.
+- [x] Steam engine: the wheel's rim looks full of holes; make it solid. Beam engine has the same wheel.
+- [x] Pipes don't visibly reach the chest or machine they connect to.
+- [x] Conveyor belt: belt and housing have nearly the same colour.
+- [x] Fan: it is made of treated planks, so it stays.
+- [x] Quarry: the frame's upper corners have artifacts.
+- [x] Steam drill: walls of bronze casing at the corners instead of iron bars. Drills that stand already need theirs changed.
+- [x] Manual: overlapping title (done in 665dc57).
+
+**R2, extraction and looks**
+- [ ] **Extractor pipe** as BuildCraft's wooden pipe: it sits at the chest, and the mechanical actuator is the engine at its side that drives it.
+- [ ] New models: stamp mill (nobody sees what it is), beam engine (more solid, less janky), locomotives (one closed cart, shaped like a minecart, bronze, short chimney in front), tunnel bore (big, as in Railcraft), shearer,
+      steamboat, balloon, diesel generator.
+- [ ] Clear multiblock glass: from glass in a furnace, only a rim, connected.
+- [ ] Crates for every main material.
+
+**R3, bricks and boilers**
+- [ ] Fire bricks for the blast furnace only after the Nether: brick in the millstone -> brick dust; with clay and blaze powder -> fire clay -> furnace. The coke oven gets a brick of its own, before the Nether.
+- [ ] Large boiler 3x3x4, and in tiers: bronze, steel, one more later. Slow to heat up.
+
+**R4, manual**: explains the whole mod by itself: chapters for each age after iron, every multiblock drawn in it, many pictures, much deeper texts.
+
+**R5, the big farm** (instead of harvester and tree saw; own name, not "multi-farm"): modular and square, needs electricity, water and fertilizer. Modes: crops, fruit trees, forest. Sprinklers on top. Upgrades from
+electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea plant and brewed tea.
+
+**R6, power**
+- [ ] Generators in 3 tiers by their magnets: iron, cobalt or nickel, neodymium. Alternator with coils to choose; turbine with blades to choose; both change efficiency.
+- [ ] Machines turn fuel into motion first, a generator makes electricity from that: diesel generator -> **diesel engine**.
+- [ ] Inverter for solar panels: without one they give nothing.
+- [ ] Power lines at a voltage of their own with a transformer at each end; losses, but for very long ways.
+- [ ] Lightning: a tower that can be built taller, with layouts that matter.
+- [ ] Reactor in several sizes.
+
+**R7, oil**: **distillation tower** instead of the refinery: every layer more gives one more product and needs more power: tar, diesel, gas, kerosene. Kerosene becomes rocket fuel in a refinery.
+
+**R8, balance**: much bigger nuke; monster machine stronger and more expensive; sentry gun with bullets and power; passenger tube with a limit, so that the lift stays worth it.
+
+**R9, space**: launch pad in the style of Advanced Rocketry (to think about); sealed rooms with oxygen as in Galacticraft; a Moon material (titanium?) for better engines; Mars.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

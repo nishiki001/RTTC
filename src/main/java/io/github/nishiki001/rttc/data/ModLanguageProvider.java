@@ -704,7 +704,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
-        for (String stone : new String[] {"Adobe Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone"}) {
+        for (String stone : new String[] {"Adobe Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone", "Bronze Casing"}) {
             for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
                 add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
             }

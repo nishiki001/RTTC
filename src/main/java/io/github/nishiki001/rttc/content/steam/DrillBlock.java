@@ -21,7 +21,7 @@ public class DrillBlock extends GathererBlock implements MultiblockController {
             .layer("L L", " . ", "L L", "   ")
             .layer("L L", " . ", "L L", "   ")
             .layer("LBL", "BIB", "LBL", "   ")
-            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('L', () -> Blocks.IRON_BARS).block('I', () -> Blocks.IRON_BLOCK).clear('.')
+            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('L', () -> ModBlocks.BRONZE_CASINGS.wall().get()).block('I', () -> Blocks.IRON_BLOCK).clear('.')
             .build();
 
     public DrillBlock(Properties properties) {

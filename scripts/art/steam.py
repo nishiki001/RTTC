@@ -56,15 +56,8 @@ def top():
 
 
 def flywheel():
-    """A heavy rim, a hub and four spokes, dark in between."""
-    im = tinted(vanilla("iron_block"), IRON, 0.35, 0.6)
-    for y in range(16):
-        for x in range(16):
-            r = math.hypot(x - 7.5, y - 7.5)
-            if 2.6 < r < 5.2 and 7 > x or 2.6 < r < 5.2 and x > 8:
-                if y not in (7, 8):
-                    im.putpixel((x, y), (*shade(IRON, 0.05), 255))
-    return im
+    """Plain cast iron: the model has the rim and the spokes."""
+    return tinted(vanilla("iron_block"), IRON, 0.35, 0.6)
 
 
 def with_opening(colour, x0, y0, x1, y1):

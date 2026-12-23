@@ -11,7 +11,7 @@ from PIL import Image
 from ramps import COPPER, IRON, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/block"
-LEATHER = [(38, 24, 16), (66, 42, 28), (92, 60, 40), (112, 76, 52), (134, 94, 66)]
+LEATHER = [(84, 46, 24), (134, 78, 44), (170, 104, 62), (194, 124, 78), (218, 152, 104)]  # much lighter than the planks around it
 art = zipfile.ZipFile(sys.argv[1])
 wood = Image.open(OUT / "treated_planks.png").convert("RGBA")
 hide = tinted(Image.open(art.open("assets/minecraft/textures/block/terracotta.png")), LEATHER, 0.35, 0.75)

@@ -19,6 +19,9 @@ import net.minecraft.world.phys.Vec3;
 /** The frame around the hole, the two beams that carry the head, and the rods down to the bit. */
 final class QuarryRenderer extends MovingPartRenderer<QuarryBlockEntity> {
     static final ModelResourceLocation BEAM = ModelResourceLocation.standalone(RTTC.id("block/quarry_beam"));
+    /** At the corners, where beams meet a post or another beam. */
+    static final ModelResourceLocation BEAM_BEGIN = ModelResourceLocation.standalone(RTTC.id("block/quarry_beam_begin")), BEAM_END = ModelResourceLocation.standalone(RTTC.id("block/quarry_beam_end")),
+            POST_TOP = ModelResourceLocation.standalone(RTTC.id("block/quarry_post_top"));
     static final ModelResourceLocation HEAD = ModelResourceLocation.standalone(RTTC.id("block/quarry_head"));
     private static final int SEEN = 48, DISTANCE = 128;
 
@@ -35,29 +38,22 @@ final class QuarryRenderer extends MovingPartRenderer<QuarryBlockEntity> {
         int minX = area.minX() - 1, maxX = area.maxX() + 1, minZ = area.minZ() - 1, maxZ = area.maxZ() + 1;
         for (int x : new int[] {minX, maxX}) {
             for (int z : new int[] {minZ, maxZ}) {
-                for (int y = bottom; y <= top; y++) {
-                    beam(quarry, Direction.Axis.Y, x + 0.5, y + 0.5, z + 0.5, pose, buffers, overlay);
+                for (int y = bottom; y < top; y++) {
+                    beam(BEAM, quarry, Direction.Axis.Y, x + 0.5, y + 0.5, z + 0.5, pose, buffers, overlay);
                 }
+                beam(POST_TOP, quarry, Direction.Axis.Y, x + 0.5, top + 0.5, z + 0.5, pose, buffers, overlay);
             }
         }
-        for (int x = minX + 1; x < maxX; x++) {
-            beam(quarry, Direction.Axis.X, x + 0.5, top + 0.5, minZ + 0.5, pose, buffers, overlay);
-            beam(quarry, Direction.Axis.X, x + 0.5, top + 0.5, maxZ + 0.5, pose, buffers, overlay);
-        }
-        for (int z = minZ + 1; z < maxZ; z++) {
-            beam(quarry, Direction.Axis.Z, minX + 0.5, top + 0.5, z + 0.5, pose, buffers, overlay);
-            beam(quarry, Direction.Axis.Z, maxX + 0.5, top + 0.5, z + 0.5, pose, buffers, overlay);
-        }
+        alongX(quarry, minX, maxX, top, minZ + 0.5, pose, buffers, overlay);
+        alongX(quarry, minX, maxX, top, maxZ + 0.5, pose, buffers, overlay);
+        alongZ(quarry, minX + 0.5, top, minZ, maxZ, pose, buffers, overlay);
+        alongZ(quarry, maxX + 0.5, top, minZ, maxZ, pose, buffers, overlay);
         Vec3 head = quarry.head(partialTick);
         if (head == null || quarry.isDone()) {
             return;
         }
-        for (int x = minX + 1; x < maxX; x++) {
-            beam(quarry, Direction.Axis.X, x + 0.5, top + 0.5, head.z, pose, buffers, overlay);
-        }
-        for (int z = minZ + 1; z < maxZ; z++) {
-            beam(quarry, Direction.Axis.Z, head.x, top + 0.5, z + 0.5, pose, buffers, overlay);
-        }
+        alongX(quarry, minX, maxX, top, head.z, pose, buffers, overlay);
+        alongZ(quarry, head.x, top, minZ, maxZ, pose, buffers, overlay);
         part(HEAD, quarry, head.x, top + 0.5, head.z, pose, buffers, overlay);
         double eyes = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().y; // only the part of a deep hole one can see
         double end = Math.max(head.y + 1, eyes - SEEN);
@@ -67,13 +63,25 @@ final class QuarryRenderer extends MovingPartRenderer<QuarryBlockEntity> {
         part(DrillRenderer.BIT, quarry, head.x, head.y + 0.8, head.z, pose, buffers, overlay);
     }
 
-    private static void beam(QuarryBlockEntity quarry, Direction.Axis axis, double x, double y, double z, PoseStack pose, MultiBufferSource buffers, int overlay) {
+    private static void alongX(QuarryBlockEntity quarry, int minX, int maxX, int top, double z, PoseStack pose, MultiBufferSource buffers, int overlay) {
+        for (int x = minX; x <= maxX; x++) {
+            beam(x == minX ? BEAM_BEGIN : x == maxX ? BEAM_END : BEAM, quarry, Direction.Axis.X, x + 0.5, top + 0.5, z, pose, buffers, overlay);
+        }
+    }
+
+    private static void alongZ(QuarryBlockEntity quarry, double x, int top, int minZ, int maxZ, PoseStack pose, MultiBufferSource buffers, int overlay) {
+        for (int z = minZ; z <= maxZ; z++) {
+            beam(z == minZ ? BEAM_BEGIN : z == maxZ ? BEAM_END : BEAM, quarry, Direction.Axis.Z, x, top + 0.5, z + 0.5, pose, buffers, overlay);
+        }
+    }
+
+    private static void beam(ModelResourceLocation model, QuarryBlockEntity quarry, Direction.Axis axis, double x, double y, double z, PoseStack pose, MultiBufferSource buffers, int overlay) {
         pose.pushPose();
         move(quarry, x, y, z, pose);
         if (axis != Direction.Axis.Z) {
             pose.mulPose((axis == Direction.Axis.X ? Axis.YP : Axis.XP).rotationDegrees(90));
         }
-        draw(BEAM, pose, buffers, light(quarry, x, y, z), overlay);
+        draw(model, pose, buffers, light(quarry, x, y, z), overlay);
         pose.popPose();
     }
 
