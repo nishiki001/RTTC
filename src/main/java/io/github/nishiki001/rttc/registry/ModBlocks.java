@@ -78,6 +78,7 @@ import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.factory.SteelBeamBlock;
+import io.github.nishiki001.rttc.content.electric.WindingBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
@@ -373,8 +374,9 @@ public final class ModBlocks {
             () -> new CableBlock(true, cable().sound(SoundType.WOOL)));
     /** What electric machines are built into. */
     public static final DeferredBlock<Block> MACHINE_CASING = ModRegistries.BLOCKS.register("machine_casing", () -> new Block(electricMachine()));
-    /** Copper wire on an iron core, a part of multiblocks. */
-    public static final DeferredBlock<Block> WINDING = ModRegistries.BLOCKS.register("copper_winding", () -> new Block(electricMachine().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)));
+    public static final DeferredBlock<WindingBlock> WINDING = ModRegistries.BLOCKS.register("copper_winding", () -> new WindingBlock(WindingBlock.COPPER, electricMachine().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)));
+    public static final DeferredBlock<WindingBlock> GOLD_WINDING = ModRegistries.BLOCKS.register("gold_winding", () -> new WindingBlock(WindingBlock.GOLD, electricMachine().mapColor(MapColor.GOLD).sound(SoundType.COPPER)));
+    public static final DeferredBlock<WindingBlock> SUPERCONDUCTING_WINDING = ModRegistries.BLOCKS.register("superconducting_winding", () -> new WindingBlock(WindingBlock.SUPERCONDUCTING, electricMachine().mapColor(MapColor.COLOR_CYAN).sound(SoundType.COPPER)));
     public static final DeferredBlock<PowerTerminalBlock> POWER_TERMINAL = ModRegistries.BLOCKS.register("power_terminal", () -> new PowerTerminalBlock(electricMachine()));
     public static final DeferredBlock<AlternatorBlock> ALTERNATOR = ModRegistries.BLOCKS.register("alternator", () -> new AlternatorBlock(electricMachine()));
     public static final DeferredBlock<TransformerBlock> TRANSFORMER = ModRegistries.BLOCKS.register("transformer", () -> new TransformerBlock(electricMachine()));

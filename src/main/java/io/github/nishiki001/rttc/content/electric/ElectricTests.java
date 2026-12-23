@@ -446,6 +446,35 @@ public final class ElectricTests {
         });
     }
 
+    /** Each coil counts for itself, also when it is replaced while the machine stands; something else there is no coil. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void alternatorAddsUpItsCoils(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), first = at.south().east(), second = at.south().west();
+        build(h, at, ModBlocks.ALTERNATOR.get());
+        AlternatorBlockEntity alternator = h.getBlockEntity(at);
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(alternator.store() != null && alternator.watts() == AlternatorBlockEntity.WATTS && AlternatorBlockEntity.WATTS == 12_000, "copper makes 12 kW for each rad/s");
+            h.setBlock(first, ModBlocks.GOLD_WINDING.get());
+            h.setBlock(second, ModBlocks.SUPERCONDUCTING_WINDING.get());
+            h.runAfterDelay(25, () -> {
+                h.assertTrue(alternator.store() != null && alternator.watts() == 3 * WindingBlock.COPPER + WindingBlock.GOLD + WindingBlock.SUPERCONDUCTING, "mixed ones, makes " + alternator.watts());
+                AlternatorBlock.PATTERN.forEach(at, Direction.NORTH, (pos, part) -> {
+                    if (h.getBlockState(pos).getBlock() instanceof WindingBlock) {
+                        h.setBlock(pos, ModBlocks.SUPERCONDUCTING_WINDING.get());
+                    }
+                });
+                h.runAfterDelay(25, () -> {
+                    h.assertTrue(alternator.watts() == AlternatorBlockEntity.POWER, "the best ones lose nothing, and never make more than goes in");
+                    h.setBlock(first, Blocks.GOLD_BLOCK);
+                    h.runAfterDelay(25, () -> {
+                        h.assertTrue(alternator.store() == null, "that is no coil");
+                        h.succeed();
+                    });
+                });
+            });
+        });
+    }
+
     /** By hand, by redstone, and back. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void switchCutsTheCable(GameTestHelper h) {

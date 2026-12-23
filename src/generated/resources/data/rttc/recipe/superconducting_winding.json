@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:copper_coil"
+    },
+    "N": {
+      "item": "rttc:neodymium_dust"
+    },
+    "W": {
+      "item": "rttc:gold_winding"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    " N ",
+    "CWC",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:superconducting_winding"
+  }
+}

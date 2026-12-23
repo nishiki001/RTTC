@@ -12,15 +12,26 @@ import net.minecraft.world.level.Level;
 public final class MultiblockWatch {
     private static final int INTERVAL = 20;
     private final MultiblockPattern pattern;
+    private final Runnable formed;
     private MultiblockPattern.Status last; // null until the first look, for example after loading
 
     public MultiblockWatch(MultiblockPattern pattern) {
+        this(pattern, () -> {});
+    }
+
+    /** formed runs after each look that found all of it: for machines that count what is in their walls. */
+    public MultiblockWatch(MultiblockPattern pattern, Runnable formed) {
         this.pattern = pattern;
+        this.formed = formed;
     }
 
     /** Looks right now: before opening or starting a machine. */
     public MultiblockPattern.Status now(Level level, BlockPos pos, Direction facing) {
-        return this.last = this.pattern.status(level, pos, facing);
+        this.last = this.pattern.status(level, pos, facing);
+        if (this.last == MultiblockPattern.Status.FORMED) {
+            this.formed.run();
+        }
+        return this.last;
     }
 
     /** Call every tick while the machine runs. Up to a second old. */

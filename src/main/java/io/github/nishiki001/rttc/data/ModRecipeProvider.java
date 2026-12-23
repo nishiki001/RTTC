@@ -434,6 +434,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SIS").pattern("I I").pattern("SIS")
                 .define('S', ModTags.STEEL_PLATES).define('I', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GOLD_WINDING)
+                .pattern(" G ").pattern("GWG").pattern(" G ").define('G', Tags.Items.INGOTS_GOLD).define('W', ModBlocks.WINDING)
+                .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SUPERCONDUCTING_WINDING)
+                .pattern(" N ").pattern("CWC").pattern(" X ").define('N', ModItems.NEODYMIUM_DUST).define('C', ModItems.COPPER_COIL).define('W', ModBlocks.GOLD_WINDING).define('X', ModItems.MOON_CRYSTAL)
+                .unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WINDING)
                 .pattern("KK").pattern("KK").define('K', ModItems.COPPER_COIL)
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);

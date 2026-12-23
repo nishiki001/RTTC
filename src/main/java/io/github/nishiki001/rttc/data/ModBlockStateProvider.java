@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.door.KeypadBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoBlock;
+import io.github.nishiki001.rttc.content.electric.WindingBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.SwitchBlock;
@@ -260,7 +261,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         levelCrossing();
         launchPad();
         powerSwitch();
-        simpleBlock(ModBlocks.WINDING.get(), models().cubeColumn("copper_winding", modLoc("block/copper_winding"), modLoc("block/copper_winding_top")));
+        for (DeferredBlock<WindingBlock> winding : List.of(ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING)) {
+            String name = winding.getId().getPath();
+            simpleBlock(winding.get(), models().cubeColumn(name, modLoc("block/" + name), modLoc("block/" + name + "_top")));
+        }
         simpleBlock(ModBlocks.POWER_TERMINAL.get());
         simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
         ModelFile motor = models().cube("electric_motor", modLoc("block/electric_motor"), modLoc("block/electric_motor"), modLoc("block/dynamo_front"), modLoc("block/machine_casing"),

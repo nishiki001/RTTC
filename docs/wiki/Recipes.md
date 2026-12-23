@@ -611,6 +611,16 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 **Copper Winding**: 4 Copper Coils in a square
 
+**Gold Winding**: a Copper Winding with a Gold Ingot on each of its four sides
+
+**Superconducting Winding**
+
+| | | |
+|---|---|---|
+| | Neodymium Dust | |
+| Copper Coil | Gold Winding | Copper Coil |
+| | Moon Crystal | |
+
 **Power Terminal**: Machine Casing, Copper Coil, 2 Bricks (the item)
 
 **Alternator**

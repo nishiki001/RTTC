@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -16,10 +17,11 @@ import org.jetbrains.annotations.Nullable;
 /** A dynamo for a whole beam engine, which makes 1000 V. The shaft goes in at the front, and the cable leaves from the terminal at the back. */
 public class AlternatorBlock extends FacingMachineBlock implements MultiblockController {
     static final int TERMINAL = 2; // blocks behind the controller
+    static final int COILS = 5;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MTM", "WSW", "MCM")
             .layer("MMM", "WWW", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('W', ModBlocks.WINDING).block('S', ModBlocks.STEEL_BLOCK).block('T', ModBlocks.POWER_TERMINAL)
+            .controller('C').block('M', ModBlocks.MACHINE_CASING).wall('W', ModBlocks.WINDING, List.of(ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING)).block('S', ModBlocks.STEEL_BLOCK).block('T', ModBlocks.POWER_TERMINAL)
             .build();
 
     public AlternatorBlock(Properties properties) {

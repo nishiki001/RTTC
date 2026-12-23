@@ -27,6 +27,11 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
         this.watts = watts;
     }
 
+    /** In W for each rad/s. */
+    int watts() {
+        return this.watts;
+    }
+
     /** Big enough for 2 seconds at the highest speed. */
     static EnergyStore store(int watts) {
         return new EnergyStore(watts * TOP_SPEED * 2, watts * TOP_SPEED / 20.0);
@@ -49,7 +54,7 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
     public Component details() {
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
         return network == null || network.speed() == 0 ? null
-                : this.charging ? Component.translatable("message.rttc.dynamo.running", this.watts * network.speed()) : Component.translatable("message.rttc.dynamo.idle");
+                : this.charging ? Component.translatable("message.rttc.dynamo.running", watts() * network.speed()) : Component.translatable("message.rttc.dynamo.idle");
     }
 
     void serverTick() {
@@ -63,7 +68,7 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
             KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
             int speed = network == null ? 0 : network.speed();
             if (speed > 0) {
-                store.add(this.watts * speed / 20.0);
+                store.add(watts() * speed / 20.0);
                 level.blockEntityChanged(storePos());
             }
         }

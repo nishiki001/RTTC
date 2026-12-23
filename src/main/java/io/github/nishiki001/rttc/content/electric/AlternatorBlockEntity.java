@@ -8,15 +8,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** Fills the store of its terminal. */
+/** Fills the store of its terminal. How much it makes depends on its coils. */
 public class AlternatorBlockEntity extends GeneratorBlockEntity {
-    /** In Nm, and what that makes in W for each rad/s. */
-    public static final int POWER = 16_000, WATTS = 12_000;
+    /** In Nm. */
+    public static final int POWER = 16_000;
+    /** With copper coils, in W for each rad/s. */
+    public static final int WATTS = AlternatorBlock.COILS * WindingBlock.COPPER;
 
-    private final MultiblockWatch watch = new MultiblockWatch(AlternatorBlock.PATTERN);
+    private final MultiblockWatch watch = new MultiblockWatch(AlternatorBlock.PATTERN, this::countCoils);
+    private int coils = WATTS;
 
     public AlternatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ALTERNATOR.get(), pos, state, POWER, WATTS);
+    }
+
+    private void countCoils() {
+        this.coils = 0;
+        AlternatorBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(FacingMachineBlock.FACING),
+                (pos, part) -> this.coils += this.level.getBlockState(pos).getBlock() instanceof WindingBlock coil ? coil.watts : 0);
+    }
+
+    @Override
+    int watts() {
+        return this.coils;
     }
 
     @Nullable

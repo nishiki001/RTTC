@@ -80,6 +80,8 @@
     "rttc:steel_block",
     "rttc:machine_casing",
     "rttc:copper_winding",
+    "rttc:gold_winding",
+    "rttc:superconducting_winding",
     "rttc:power_terminal",
     "rttc:alternator",
     "rttc:transformer",

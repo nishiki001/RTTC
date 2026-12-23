@@ -198,13 +198,23 @@ casing is left. A bare cable with 1000 V hurts six times as much, too.
 
 ![Alternator](images/structures/alternator.png)
 
-Turns the 16000 Nm of a whole [beam engine](Steam.md#beam-engine) into **48 kW** with 1000 V, as much as 40 dynamos. The steel shaft goes in at the front of the controller, and the cable connects to the Power Terminal at
+Turns the 16000 Nm of a whole [beam engine](Steam.md#beam-engine) or [diesel engine](Oil.md#diesel-engine) into **48 kW** with 1000 V, as much as 40 dynamos. The steel shaft goes in at the front of the controller, and the cable connects to the Power Terminal at
 the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1 Power Terminal:
 
 | Layer | Back | Middle | Front |
 |---|---|---|---|
 | Bottom | Casing, **Terminal**, Casing | Winding, Block of Steel, Winding | Casing, **Alternator**, Casing |
 | Top | 3 Casings | 3 Windings | 3 Casings |
+
+**Better coils** make more out of the same shaft. They go in the places of the Copper Windings, and each one counts for itself, so you can replace them one by one:
+
+| All five | Makes | Of the power it keeps |
+|---|---|---|
+| **Copper Winding** | 48 kW | 75% |
+| **Gold Winding** | 54.4 kW | 85% |
+| **Superconducting Winding** | 64 kW | all of it |
+
+You make each from the one before: gold with 4 Gold Ingots, the superconducting one with a [Moon Crystal](Moon.md#what-it-brings), [Neodymium Dust](#better-dynamos) and 2 Copper Coils ([recipes](Recipes.md#electricity)).
 
 ### Transformer
 

@@ -190,19 +190,22 @@ for metal, ramp in (("cobalt", COBALT), ("neodymium", NEODYMIUM)):
                     im.putpixel((x, y), (*shade(ramp, (r + g + b) / 600), 255))
         save(im, f"{metal}_dynamo_{part}")
 
-winding = Image.new("RGBA", (16, 16))
-for y in range(16):
-    for x in range(16):
-        level = (0.3, 0.6, 0.9, 0.55)[y % 4] - (0.2 if x in (0, 15) else 0) + 0.06 * ((x * 5 + y // 4 * 3) % 4 == 0)
-        winding.putpixel((x, y), (*shade(COPPER, max(0, level)), 255))
-save(winding, "copper_winding")
-top = Image.new("RGBA", (16, 16))
-for y in range(16):
-    for x in range(16):
-        ring = int(max(abs(x - 7.5), abs(y - 7.5)))
-        colour = shade(IRON, 0.75 if x + y < 14 else 0.45) if ring < 3 else shade(COPPER, (0.3, 0.85, 0.5)[ring % 3] - (0.15 if x + y > 16 else 0))
-        top.putpixel((x, y), (*colour, 255))
-save(top, "copper_winding_top")
+# a superconductor is a black ceramic in thin bands, with frost on it
+CERAMIC = [(16, 18, 34), (34, 40, 66), (52, 72, 104), (84, 132, 160), (146, 208, 222), (226, 250, 252)]
+for metal, ramp in (("copper", COPPER), ("gold", GOLD), ("superconducting", CERAMIC)):
+    winding = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            level = (0.3, 0.6, 0.9, 0.55)[y % 4] - (0.2 if x in (0, 15) else 0) + 0.06 * ((x * 5 + y // 4 * 3) % 4 == 0)
+            winding.putpixel((x, y), (*shade(ramp, max(0, level)), 255))
+    save(winding, f"{metal}_winding")
+    top = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            ring = int(max(abs(x - 7.5), abs(y - 7.5)))
+            colour = shade(IRON, 0.75 if x + y < 14 else 0.45) if ring < 3 else shade(ramp, (0.3, 0.85, 0.5)[ring % 3] - (0.15 if x + y > 16 else 0))
+            top.putpixel((x, y), (*colour, 255))
+    save(top, f"{metal}_winding_top")
 KNOB = """
 ................
 ................

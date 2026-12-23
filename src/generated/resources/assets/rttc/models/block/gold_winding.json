@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rttc:block/gold_winding_top",
+    "side": "rttc:block/gold_winding"
+  }
+}
