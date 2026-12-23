@@ -213,7 +213,8 @@ public final class RTTCClient {
             e.register(NuclearRenderers.FUEL_ROD);
             e.register(NuclearRenderers.CHANNEL);
             e.register(NuclearRenderers.REFLECTOR);
-            e.register(NuclearRenderers.BLADES);
+            e.register(NuclearRenderers.BRONZE_BLADES);
+            e.register(NuclearRenderers.STEEL_BLADES);
             e.register(QuarryRenderer.HEAD);
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));

@@ -10,8 +10,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -23,12 +26,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** Steam in at the top, 1000 V out of the terminal at the back, and no shaft in between. */
+/** Steam in at the top, 1000 V out of the terminal at the back, and no shaft in between. The player puts a rotor into the controller. */
 public class SteamTurbineBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    public static final EnumProperty<TurbineRotor> ROTOR = EnumProperty.create("rotor", TurbineRotor.class);
     static final int TERMINAL = 3; // blocks behind the controller
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MMM", "MMM", "MMM", "MMM")
@@ -39,7 +44,7 @@ public class SteamTurbineBlock extends FacingElectricBlock implements Multiblock
 
     public SteamTurbineBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(LIT, false));
+        registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(ROTOR, TurbineRotor.NONE));
     }
 
     @Override
@@ -50,7 +55,7 @@ public class SteamTurbineBlock extends FacingElectricBlock implements Multiblock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(LIT);
+        builder.add(LIT, ROTOR);
     }
 
     @Override
@@ -71,6 +76,32 @@ public class SteamTurbineBlock extends FacingElectricBlock implements Multiblock
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? (l, pos, s, be) -> ((SteamTurbineBlockEntity) be).spin.tick(s.getValue(LIT)) : super.getTicker(level, state, type);
+    }
+
+    /** Puts a rotor in, and gives back the one that was there. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        TurbineRotor rotor = TurbineRotor.of(stack), before = state.getValue(ROTOR);
+        if (rotor == TurbineRotor.NONE || rotor == before) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (!level.isClientSide) {
+            stack.consume(1, player);
+            level.setBlockAndUpdate(pos, state.setValue(ROTOR, rotor));
+            if (before != TurbineRotor.NONE) {
+                player.getInventory().placeItemBackInInventory(new ItemStack(before.item()));
+            }
+            level.playSound(null, pos, SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.BLOCKS, 1, 0.7F);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && state.getValue(ROTOR) != TurbineRotor.NONE) {
+            popResource(level, pos, new ItemStack(state.getValue(ROTOR).item()));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

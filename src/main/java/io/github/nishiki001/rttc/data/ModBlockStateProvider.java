@@ -322,10 +322,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
             box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);
         }
-        BlockModelBuilder blades = part("turbine_blades", "steel_block").texture("iron", mcLoc("block/iron_block"));
-        box(blades, "#metal", 6, 6, 4, 10, 10, 12);
-        box(blades, "#iron", 0.5F, 6.5F, 7, 15.5F, 9.5F, 9);
-        box(blades, "#iron", 6.5F, 0.5F, 7.1F, 9.5F, 15.5F, 8.9F);
+        for (String metal : new String[] {"bronze", "steel"}) {
+            BlockModelBuilder blades = part(metal + "_turbine_blades", metal.equals("bronze") ? "bronze_casing" : "steel_block").texture("hub", mcLoc("block/iron_block"));
+            box(blades, "#hub", 6, 6, 4, 10, 10, 12);
+            box(blades, "#metal", 0.5F, 6.5F, 7, 15.5F, 9.5F, 9);
+            box(blades, "#metal", 6.5F, 0.5F, 7.1F, 9.5F, 15.5F, 8.9F);
+        }
         ModelFile alternator = electricMachine("alternator", "alternator_front");
         horizontalBlock(ModBlocks.ALTERNATOR.get(), state -> alternator);
         ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),

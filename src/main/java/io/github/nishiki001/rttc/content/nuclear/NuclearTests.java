@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.nuclear;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -11,9 +12,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -155,12 +162,13 @@ public final class NuclearTests {
     public static void turbineFillsItsTerminal(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 3, 1);
         ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
+        h.setBlock(at, h.getBlockState(at).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
         PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL));
         IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south().above()), Direction.UP);
         int[] used = {0};
         h.onEachTick(() -> used[0] += hatch.fill(new FluidStack(ModFluids.STEAM, 10_000), IFluidHandler.FluidAction.EXECUTE));
         h.runAfterDelay(20, () -> {
-            h.assertTrue(terminal.energy.energy() > 10 * SteamTurbineBlockEntity.WATTS / 20.0, "should make 96 kW, has " + terminal.energy.energy());
+            h.assertTrue(terminal.energy.energy() > 10 * TurbineRotor.BRONZE.watts / 20.0, "should make 96 kW, has " + terminal.energy.energy());
             h.assertTrue(h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "and turn");
             terminal.energy.set(terminal.energy.capacity);
             h.runAfterDelay(5, () -> {
@@ -177,6 +185,88 @@ public final class NuclearTests {
                         });
                     });
                 });
+            });
+        });
+    }
+
+    /** Without a rotor it takes no steam. A steel one makes more of the same steam, the old one comes back, and breaking the block drops the one inside. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void turbineNeedsARotor(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 1);
+        ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL));
+        IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south().above()), Direction.UP);
+        fill(hatch);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        double[] made = new double[2];
+        int[] steam = new int[2];
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(terminal.energy.energy() == 0 && !h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "nothing turns without a rotor");
+            useRotor(h, at, player, new ItemStack(ModItems.BRONZE_ROTOR.get()));
+            h.assertTrue(player.getMainHandItem().isEmpty() && player.getInventory().countItem(ModItems.BRONZE_ROTOR.get()) == 0, "it is in the turbine now");
+        });
+        measure(h, terminal, hatch, 30, made, steam, 0);
+        h.runAfterDelay(55, () -> {
+            useRotor(h, at, player, new ItemStack(ModItems.STEEL_ROTOR.get()));
+            h.assertTrue(player.getInventory().countItem(ModItems.BRONZE_ROTOR.get()) == 1 && player.getInventory().countItem(ModItems.STEEL_ROTOR.get()) == 0, "one goes in, the other comes out");
+            useRotor(h, at, player, new ItemStack(ModItems.STEEL_ROTOR.get()));
+            h.assertTrue(player.getInventory().countItem(ModItems.STEEL_ROTOR.get()) == 1, "the same again is not used up");
+        });
+        measure(h, terminal, hatch, 60, made, steam, 1);
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(Math.abs(made[0] - TurbineRotor.BRONZE.watts) < 1 && Math.abs(made[1] - TurbineRotor.STEEL.watts) < 1, "makes " + made[0] + " and " + made[1]);
+            h.assertTrue(steam[0] == 20 * SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB && steam[0] == steam[1], "should use the same steam, is " + steam[0] + " and " + steam[1]);
+            h.setBlock(at, Blocks.AIR);
+            h.assertItemEntityCountIs(ModItems.STEEL_ROTOR.get(), at, 2, 1);
+            h.succeed();
+        });
+    }
+
+    private static void useRotor(GameTestHelper h, BlockPos at, Player player, ItemStack rotor) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, rotor);
+        BlockPos pos = h.absolutePos(at);
+        h.getBlockState(at).useItemOn(rotor, h.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+    }
+
+    /** Up to the top. Returns how much that took. */
+    private static int fill(IFluidHandler hatch) {
+        return hatch.fill(new FluidStack(ModFluids.STEAM, 10_000), IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    /** What it makes in a second, in W, and the steam for it: what it takes to fill it up again. */
+    private static void measure(GameTestHelper h, PowerTerminalBlockEntity terminal, IFluidHandler hatch, int from, double[] made, int[] steam, int number) {
+        h.runAfterDelay(from, () -> {
+            terminal.energy.set(0);
+            fill(hatch);
+        });
+        h.runAfterDelay(from + 20, () -> {
+            made[number] = terminal.energy.energy();
+            steam[number] = fill(hatch);
+        });
+    }
+
+    /** One from before there were rotors gets a bronze one, but only once. */
+    @GameTest(template = EMPTY)
+    public static void oldTurbinesGetARotor(GameTestHelper h) {
+        BlockPos old = new BlockPos(2, 2, 2), young = new BlockPos(5, 2, 2);
+        for (BlockPos pos : new BlockPos[] {old, young}) {
+            h.setBlock(pos, ModBlocks.STEAM_TURBINE.get());
+            SteamTurbineBlockEntity turbine = h.getBlockEntity(pos);
+            CompoundTag saved = turbine.saveWithoutMetadata(h.getLevel().registryAccess());
+            if (pos == old) {
+                saved.remove("has_rotors");
+            }
+            turbine.loadWithComponents(saved, h.getLevel().registryAccess());
+        }
+        h.runAfterDelay(3, () -> {
+            h.assertBlockProperty(old, SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE);
+            h.assertBlockProperty(young, SteamTurbineBlock.ROTOR, TurbineRotor.NONE);
+            h.setBlock(old, h.getBlockState(old).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.NONE));
+            SteamTurbineBlockEntity turbine = h.getBlockEntity(old);
+            turbine.loadWithComponents(turbine.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.runAfterDelay(3, () -> {
+                h.assertBlockProperty(old, SteamTurbineBlock.ROTOR, TurbineRotor.NONE);
+                h.succeed();
             });
         });
     }

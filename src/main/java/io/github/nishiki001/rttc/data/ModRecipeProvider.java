@@ -570,6 +570,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_TURBINE)
                 .pattern("SFS").pattern("CMC").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('F', ModBlocks.FAN).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        rotor(output, ModTags.BRONZE_PLATES, ModItems.BRONZE_ROTOR);
+        rotor(output, ModTags.STEEL_PLATES, ModItems.STEEL_ROTOR);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TELEPORTER)
                 .pattern("CEC").pattern("SMS").pattern("SWS").define('C', ModItems.CIRCUIT).define('E', Items.ENDER_EYE).define('S', ModTags.STEEL_PLATES)
                 .define('M', ModItems.MACHINE_CASING).define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
@@ -708,6 +710,11 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static void macerating(RecipeOutput output, TagKey<Item> raw, ItemLike crushed, ProcessingRecipe.Extra... extras) {
         output.accept(RTTC.id("macerating/" + getItemName(crushed)), new MaceratingRecipe(Ingredient.of(raw), new ItemStack(crushed, 2), List.of(extras)), null);
+    }
+
+    private static void rotor(RecipeOutput output, TagKey<Item> plates, ItemLike rotor) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, rotor).pattern("PPP").pattern("PSP").pattern("PPP").define('P', plates).define('S', ModBlocks.SHAFTS.get(KineticMaterial.STEEL))
+                .unlockedBy("has_turbine", has(ModBlocks.STEAM_TURBINE)).save(output);
     }
 
     private static void magnet(RecipeOutput output, ItemLike dust, ItemLike magnet) {

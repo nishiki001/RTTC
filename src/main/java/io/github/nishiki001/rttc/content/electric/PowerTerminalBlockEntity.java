@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class PowerTerminalBlockEntity extends ElectricBlockEntity {
-    /** What it can give: as much as a steam turbine makes. */
-    public static final int WATTS = 96_000;
+    /** What it can give: more than any machine makes. */
+    public static final int WATTS = 128_000;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.HIGH, this.energy, true);
     private final Outlets outlets = new Outlets(this);

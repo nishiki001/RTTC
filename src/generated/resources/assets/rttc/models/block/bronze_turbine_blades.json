@@ -4,22 +4,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#metal"
+          "texture": "#hub"
         },
         "east": {
-          "texture": "#metal"
+          "texture": "#hub"
         },
         "north": {
-          "texture": "#metal"
+          "texture": "#hub"
         },
         "south": {
-          "texture": "#metal"
+          "texture": "#hub"
         },
         "up": {
-          "texture": "#metal"
+          "texture": "#hub"
         },
         "west": {
-          "texture": "#metal"
+          "texture": "#hub"
         }
       },
       "from": [
@@ -36,22 +36,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#iron"
+          "texture": "#metal"
         }
       },
       "from": [
@@ -68,22 +68,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#iron"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#iron"
+          "texture": "#metal"
         }
       },
       "from": [
@@ -99,8 +99,8 @@
     }
   ],
   "textures": {
-    "iron": "minecraft:block/iron_block",
-    "metal": "rttc:block/steel_block",
+    "hub": "minecraft:block/iron_block",
+    "metal": "rttc:block/bronze_casing",
     "particle": "#metal"
   }
 }

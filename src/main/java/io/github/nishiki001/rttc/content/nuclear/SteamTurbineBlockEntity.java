@@ -23,13 +23,15 @@ import org.jetbrains.annotations.Nullable;
 public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking, Described {
     /** As much steam as this many steam engines: two large boilers full. */
     public static final int USERS = 16;
-    public static final int WATTS = PowerTerminalBlockEntity.WATTS;
+    private static final String HAS_ROTORS = "has_rotors";
 
     private final MultiblockWatch watch = new MultiblockWatch(SteamTurbineBlock.PATTERN);
     private final SteamSupply steam = new SteamSupply(this, USERS);
     /** On the client. */
     public final Spin spin = new Spin(24);
     private boolean charging = true;
+    /** Saved before there were rotors: it gets one, or it would stand still. */
+    private boolean old;
 
     public SteamTurbineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.STEAM_TURBINE.get(), pos, state);
@@ -38,15 +40,20 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
     @Override
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
+        if (this.old) {
+            this.old = false;
+            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
+        }
+        TurbineRotor rotor = getBlockState().getValue(SteamTurbineBlock.ROTOR);
         Direction facing = getBlockState().getValue(SteamTurbineBlock.FACING);
         this.steam.look(level, this.worldPosition);
-        PowerTerminalBlockEntity terminal = !this.steam.isRunning() ? null
+        PowerTerminalBlockEntity terminal = rotor == TurbineRotor.NONE || !this.steam.isRunning() ? null
                 : PowerTerminalBlockEntity.of(level, this.watch, this.worldPosition, facing, this.worldPosition.relative(facing.getOpposite(), SteamTurbineBlock.TERMINAL));
         boolean lit = false;
         if (terminal != null) {
             this.charging = terminal.energy.needsMore(this.charging);
             if (this.charging && this.steam.use(USERS)) {
-                terminal.energy.add(WATTS / 20.0);
+                terminal.energy.add(rotor.watts / 20.0);
                 level.blockEntityChanged(terminal.getBlockPos());
                 lit = true;
             }
@@ -58,8 +65,12 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
 
     @Override
     public Component describe() {
+        TurbineRotor rotor = getBlockState().getValue(SteamTurbineBlock.ROTOR);
+        if (rotor == TurbineRotor.NONE) {
+            return Component.translatable("message.rttc.steam_turbine.no_rotor");
+        }
         Component problem = this.steam.problem();
-        return problem != null ? problem : this.charging ? Component.translatable("message.rttc.dynamo.running", WATTS) : Component.translatable("message.rttc.dynamo.idle");
+        return problem != null ? problem : this.charging ? Component.translatable("message.rttc.dynamo.running", rotor.watts) : Component.translatable("message.rttc.dynamo.idle");
     }
 
     @Nullable
@@ -72,11 +83,13 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         this.steam.save(tag, registries);
+        tag.putBoolean(HAS_ROTORS, !this.old);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.steam.load(tag, registries);
+        this.old = !tag.getBoolean(HAS_ROTORS);
     }
 }

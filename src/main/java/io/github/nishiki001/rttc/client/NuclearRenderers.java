@@ -6,7 +6,9 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.ReactorCore;
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,7 +20,8 @@ import net.minecraft.world.phys.AABB;
 
 /** What one sees through the glass of a reactor and a steam turbine. */
 final class NuclearRenderers {
-    static final ModelResourceLocation FUEL_ROD = model("reactor_fuel_rod"), CHANNEL = model("reactor_channel"), REFLECTOR = model("reactor_reflector"), BLADES = model("turbine_blades");
+    static final ModelResourceLocation FUEL_ROD = model("reactor_fuel_rod"), CHANNEL = model("reactor_channel"), REFLECTOR = model("reactor_reflector"), BRONZE_BLADES = model("bronze_turbine_blades"),
+            STEEL_BLADES = model("steel_turbine_blades");
 
     private NuclearRenderers() {}
 
@@ -68,6 +71,11 @@ final class NuclearRenderers {
 
         @Override
         public void render(SteamTurbineBlockEntity turbine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+            TurbineRotor rotor = turbine.getBlockState().getValue(SteamTurbineBlock.ROTOR);
+            if (rotor == TurbineRotor.NONE) {
+                return;
+            }
+            ModelResourceLocation blades = rotor == TurbineRotor.BRONZE ? BRONZE_BLADES : STEEL_BLADES;
             Direction facing = facing(turbine.getBlockState());
             int inside = LevelRenderer.getLightColor(turbine.getLevel(), turbine.getBlockPos().relative(facing.getOpposite()));
             pose.pushPose();
@@ -77,9 +85,9 @@ final class NuclearRenderers {
                 pose.pushPose();
                 pose.translate(0, 0, 1 + i * 0.5F);
                 pose.mulPose(Axis.ZP.rotationDegrees(i * 22.5F));
-                draw(BLADES, pose, buffers, inside, overlay);
+                draw(blades, pose, buffers, inside, overlay);
                 pose.mulPose(Axis.ZP.rotationDegrees(45));
-                draw(BLADES, pose, buffers, inside, overlay);
+                draw(blades, pose, buffers, inside, overlay);
                 pose.popPose();
             }
             pose.popPose();

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import COBALT, COPPER, GOLD, IRON, NEODYMIUM, STEEL, TIN, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, NEODYMIUM, STEEL, TIN, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -160,6 +160,20 @@ save(draw("""
 ................""".replace("....kdk", "ddddkdk").replace("....ksk", "ddddksk"), CASING), "dynamo_front")
 coil = draw("\n".join(["................"] * 3 + ["." + "cCoCc"[i % 5] * 14 + "." for i in range(10)] + ["................"] * 3), CASING)
 save(coil, "dynamo_side")
+# turbine rotors: eight bent blades around a hub
+for metal, ramp in (("bronze", BRONZE), ("steel", STEEL)):
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            far = math.hypot(x - 7.5, y - 7.5)
+            turn = (math.atan2(y - 7.5, x - 7.5) / math.tau * 8 + far * 0.12) % 1
+            if far < 1.5:
+                im.putpixel((x, y), (*COLOURS["k"], 255))
+            elif far < 3.2:
+                im.putpixel((x, y), (*shade(IRON, 0.8 if x + y < 15 else 0.45), 255))
+            elif far < 8 and turn < 0.72:
+                im.putpixel((x, y), (*shade(ramp, 0.12 if far > 7.2 else 0.95 - turn), 255))
+    save(im, f"{metal}_rotor", "item")
 # better dynamos have a ring and two bands in the colour of their magnets
 MAGNET = """
 ................

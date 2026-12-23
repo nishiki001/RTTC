@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.builder;
 
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
+import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Rotation;
@@ -184,6 +186,16 @@ public final class BuilderTests {
             h.assertFalse(builder.isDone(), "can't do anything");
             h.succeed();
         });
+    }
+
+    /** A turbine is copied without its rotor, or one would get that for nothing. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void builderGivesNoRotorsAway(GameTestHelper h) {
+        site(h);
+        h.setBlock(new BlockPos(2, 2, 2), ModBlocks.STEAM_TURBINE.get().defaultBlockState().setValue(SteamTurbineBlock.ROTOR, TurbineRotor.STEEL));
+        builder(h, copy(h));
+        chest(h).setItem(0, new ItemStack(ModBlocks.STEAM_TURBINE));
+        h.succeedWhen(() -> h.assertBlockProperty(new BlockPos(5, 2, 5), SteamTurbineBlock.ROTOR, TurbineRotor.NONE));
     }
 
     /** Settings are copied and clocks run. Vines aren't copied. One slab is no double one, but still a slab. A loaded builder begins again. */

@@ -359,7 +359,9 @@ public final class ModItems {
             Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.SHUTTER, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
             ModBlocks.SHEETS.stream().flatMap(sheet -> Stream.of(sheet.block(), sheet.stairs(), sheet.slab()))).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
-    public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR);
+    public static final DeferredItem<Item> BRONZE_ROTOR = ModRegistries.ITEMS.registerSimpleItem("bronze_rotor", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> STEEL_ROTOR = ModRegistries.ITEMS.registerSimpleItem("steel_rotor", new Item.Properties().stacksTo(1));
+    public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR, BRONZE_ROTOR, STEEL_ROTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
     public static final DeferredItem<CartItem> DIESEL_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("diesel_locomotive", p -> new CartItem(ModEntities.DIESEL_LOCOMOTIVE, p));

@@ -820,6 +820,22 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Copper Winding | Steel Plate |
 
+**Bronze Turbine Rotor**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Bronze Plate | Bronze Plate |
+| Bronze Plate | Steel Shaft | Bronze Plate |
+| Bronze Plate | Bronze Plate | Bronze Plate |
+
+**Steel Turbine Rotor**
+
+| | | |
+|---|---|---|
+| Steel Plate | Steel Plate | Steel Plate |
+| Steel Plate | Steel Shaft | Steel Plate |
+| Steel Plate | Steel Plate | Steel Plate |
+
 ## Oil
 
 **Refinery**

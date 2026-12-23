@@ -224,7 +224,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.reactor.stopped", "Stopped by redstone");
         add("gui.rttc.reactor.incomplete", "Something is missing");
         add("jei.rttc.nuclear_reactor", "Boils water into steam for up to two Steam Turbines or more. Water goes in at the back, steam comes out of the top. Every Fuel Rod makes 4 heat, and 4 more for each rod or reflector beside it. A Coolant Channel takes 6 heat from each rod beside it, and that becomes steam. Rods on red get too hot.\n\nAt 100% heat it melts down! It sounds an alarm from 70%. Redstone stops it, and a comparator reads the heat.");
-        add("jei.rttc.steam_turbine", "Makes 96 kW with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
+        add("item.rttc.bronze_rotor", "Bronze Turbine Rotor");
+        add("item.rttc.steel_rotor", "Steel Turbine Rotor");
+        add("jei.rttc.bronze_rotor", "Right-click the front block of a Steam Turbine with it. The turbine makes 96 kW with it.");
+        add("jei.rttc.steel_rotor", "Right-click the front block of a Steam Turbine with it. The turbine makes 110 kW with it, from the same steam as with a bronze one.");
+        add("message.rttc.steam_turbine.no_rotor", "Needs a rotor: right-click this block with one");
+        add("jei.rttc.steam_turbine", "Needs a rotor, which you put into its front block with a right-click. With one of bronze it makes 96 kW, with one of steel 110 kW, with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");

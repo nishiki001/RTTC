@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:steel_rotor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_turbine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:steam_turbine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_turbine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:steel_rotor"
+    ]
+  }
+}
