@@ -212,7 +212,7 @@ the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1
 |---|---|---|
 | **Copper Winding** | 48 kW | 75% |
 | **Gold Winding** | 54.4 kW | 85% |
-| **Superconducting Winding** | 64 kW | all of it |
+| **Superconducting Winding** | 62.7 kW | 98%, the bearings lose the rest |
 
 You make each from the one before: gold with 4 Gold Ingots, the superconducting one with a [Moon Crystal](Moon.md#what-it-brings), [Neodymium Dust](#better-dynamos) and 2 Copper Coils ([recipes](Recipes.md#electricity)).
 

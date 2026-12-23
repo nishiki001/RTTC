@@ -464,7 +464,7 @@ public final class ElectricTests {
                     }
                 });
                 h.runAfterDelay(25, () -> {
-                    h.assertTrue(alternator.watts() == AlternatorBlockEntity.POWER, "the best ones lose nothing, and never make more than goes in");
+                    h.assertTrue(alternator.watts() == AlternatorBlockEntity.POWER * 98 / 100, "the best ones lose only 2%, makes " + alternator.watts());
                     h.setBlock(first, Blocks.GOLD_BLOCK);
                     h.runAfterDelay(25, () -> {
                         h.assertTrue(alternator.store() == null, "that is no coil");

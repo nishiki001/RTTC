@@ -172,7 +172,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.gold_winding", "Gold Winding");
         add("block.rttc.superconducting_winding", "Superconducting Winding");
         add("jei.rttc.gold_winding", "A better coil for an Alternator, in the place of a Copper Winding. With five of them it makes 54.4 kW instead of 48 kW. Each one counts for itself.");
-        add("jei.rttc.superconducting_winding", "The best coil for an Alternator, in the place of a Copper Winding. It loses nothing: with five of them it makes 64 kW, all that the shaft gives. Each one counts for itself.");
+        add("jei.rttc.superconducting_winding", "The best coil for an Alternator, in the place of a Copper Winding. With five of them it makes 62.7 kW, 98% of what the shaft gives: only the bearings still lose some. Each one counts for itself.");
         add("block.rttc.power_terminal", "Power Terminal");
         add("block.rttc.alternator", "Alternator");
         add("block.rttc.transformer", "Transformer");
@@ -188,7 +188,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.tesla_coil.off", "Turned off by redstone");
         add("message.rttc.tesla_coil.empty", "Not charged. It needs 1000 V");
         add("message.rttc.tesla_coil.ready", "Ready to strike");
-        add("jei.rttc.alternator", "Makes 48 kW with 1000 V from a beam engine or a diesel engine: it needs 16000 Nm at its front. Better coils make more of it, up to 64 kW. The cable connects to the Power Terminal at the back. Machines for 100 V blow up with 1000 V, so put a Transformer in between.");
+        add("jei.rttc.alternator", "Makes 48 kW with 1000 V from a beam engine or a diesel engine: it needs 16000 Nm at its front. Better coils make more of it, up to 62.7 kW. The cable connects to the Power Terminal at the back. Machines for 100 V blow up with 1000 V, so put a Transformer in between.");
         add("jei.rttc.power_terminal", "The place on an Alternator where the cable connects. It gives 1000 V.");
         add("jei.rttc.transformer", "Changes 1000 V at the marked side into 100 V at all others, up to 10 kW. With a redstone signal it makes 1000 V from 100 V. Cables lose only a tenth as much with 1000 V.");
         add("jei.rttc.power_switch", "Right-click it to cut the cable or connect it again. A redstone signal cuts it, too.");
