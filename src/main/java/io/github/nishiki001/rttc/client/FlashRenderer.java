@@ -27,6 +27,10 @@ final class FlashRenderer {
     private FlashRenderer() {}
 
     static void add(FlashPayload flash) {
+        if (flash.look() == FlashPayload.Look.CONFETTI) {
+            ConfettiParticle.burst(flash);
+            return;
+        }
         RandomSource random = RandomSource.create();
         int bends = flash.look() != FlashPayload.Look.LIGHTNING ? 1 : Math.max(3, Math.round(flash.from().distance(flash.to()) * 1.5F));
         Vector3f[] points = new Vector3f[bends + 1];
@@ -74,7 +78,7 @@ final class FlashRenderer {
     }
 
     /** Two flat strips across each other, seen from both sides. */
-    private static void beam(VertexConsumer buffer, Matrix4f matrix, Vector3f a, Vector3f b, float radius, float red, float green, float blue, float alpha) {
+    static void beam(VertexConsumer buffer, Matrix4f matrix, Vector3f a, Vector3f b, float radius, float red, float green, float blue, float alpha) {
         Vector3f along = new Vector3f(b).sub(a);
         Vector3f side = (Math.abs(along.y) > Math.abs(along.x) + Math.abs(along.z) ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).cross(along).normalize(radius);
         for (int i = 0; i < 2; i++) {

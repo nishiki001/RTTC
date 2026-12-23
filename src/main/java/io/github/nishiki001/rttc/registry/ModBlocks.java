@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
+import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -325,6 +326,7 @@ public final class ModBlocks {
     public static final DeferredBlock<LavaGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new LavaGeneratorBlock(electricMachine().lightLevel(state -> state.getValue(LavaGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
+    public static final DeferredBlock<LaserProjectorBlock> LASER_PROJECTOR = ModRegistries.BLOCKS.register("laser_projector", () -> new LaserProjectorBlock(electricMachine().lightLevel(state -> state.getValue(LaserProjectorBlock.POWERED) ? 7 : 0)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",

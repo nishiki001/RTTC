@@ -12,6 +12,8 @@ public final class ModParticles {
     /** Around hives and wild nests. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BEE = ModRegistries.PARTICLE_TYPES.register("bee", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> CONFETTI = ModRegistries.PARTICLE_TYPES.register("confetti", () -> new SimpleParticleType(false));
+
     private ModParticles() {}
 
     static void init() {}

@@ -9,11 +9,18 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -63,5 +70,51 @@ public final class PartyTests {
         h.setBlock(at.below(), Blocks.STONE);
         h.assertBlockProperty(at, GarlandHookBlock.POWERED, false);
         h.succeed();
+    }
+
+    /** Placed under a ceiling it points down, and its beams end at what is in the way. */
+    @GameTest(template = EMPTY)
+    public static void lasersPointAwayAndStopAtWalls(GameTestHelper h) {
+        BlockPos ceiling = new BlockPos(3, 5, 3), at = ceiling.below();
+        h.setBlock(ceiling, Blocks.STONE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.LASER_PROJECTOR.toStack());
+        BlockPos clicked = h.absolutePos(ceiling);
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atBottomCenterOf(clicked), Direction.DOWN, clicked, false)));
+        h.assertBlockProperty(at, LaserProjectorBlock.FACING, Direction.DOWN);
+        h.assertBlockProperty(at, LaserProjectorBlock.POWERED, false);
+        h.setBlock(ceiling, Blocks.REDSTONE_BLOCK);
+        h.assertBlockProperty(at, LaserProjectorBlock.POWERED, true);
+        for (int x = 0; x < 8; x++) {
+            for (int z = 0; z < 8; z++) {
+                h.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+        }
+        LaserProjectorBlockEntity projector = h.getBlockEntity(at);
+        for (int i = 0; i < LaserProjectorBlockEntity.BEAMS; i++) {
+            Vec3 way = projector.direction(i, h.getLevel().getGameTime());
+            h.assertTrue(way.y < -0.4 && Math.abs(way.length() - 1) < 1e-3, "beam " + i + " points down");
+            double down = -way.y * projector.length(i);
+            h.assertTrue(down > 0.9 && down < 1.1 || projector.length(i) > 2, "beam " + i + " ends at the floor, not after " + down);
+        }
+        h.succeed();
+    }
+
+    /** Thrown by hand and shot by a dispenser, one at a time. */
+    @GameTest(template = EMPTY)
+    public static void confettiIsUsedUp(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CONFETTI.get(), 2));
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.getMainHandItem().getCount() == 1 && player.getCooldowns().isOnCooldown(ModItems.CONFETTI.get()), "one is thrown");
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, Blocks.DISPENSER);
+        DispenserBlockEntity dispenser = h.getBlockEntity(at);
+        dispenser.setItem(0, new ItemStack(ModItems.CONFETTI.get(), 2));
+        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
+        h.succeedWhen(() -> {
+            h.assertTrue(dispenser.getItem(0).getCount() == 1, "one is shot");
+            h.assertItemEntityNotPresent(ModItems.CONFETTI.get(), at, 4);
+        });
     }
 }

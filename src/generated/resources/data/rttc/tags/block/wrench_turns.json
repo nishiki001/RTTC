@@ -43,6 +43,7 @@
     "rttc:road_line",
     "rttc:oxygen_vent",
     "rttc:lava_generator",
+    "rttc:laser_projector",
     "rttc:treated_stairs",
     "rttc:block_breaker",
     "rttc:block_placer",

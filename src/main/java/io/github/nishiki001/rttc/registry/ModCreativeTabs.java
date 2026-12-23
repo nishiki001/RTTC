@@ -99,6 +99,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BUILDERS_WAND.get());
                         out.accept(ModItems.POCKET_WORKBENCH.get());
                         out.accept(ModItems.SMOKE_MACHINE.get());
+                        out.accept(ModItems.LASER_PROJECTOR.get());
+                        out.accept(ModItems.CONFETTI.get());
                         out.accept(ModItems.HANG_GLIDER.get());
                         out.accept(ModItems.RAW_PIZZA.get());
                         out.accept(ModItems.CHEESE.get());

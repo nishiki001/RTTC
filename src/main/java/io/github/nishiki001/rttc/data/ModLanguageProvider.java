@@ -917,6 +917,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.power_line.blocked", "Something is in the way of the power line");
         add("message.rttc.power_line.full", "No more power lines fit on this insulator");
         add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. Power lines have 10000 V and lose next to nothing. Insulators don't connect to cables: at each end goes a Line Transformer.");
+        add("block.rttc.laser_projector", "Laser Projector");
+        add("item.rttc.confetti", "Confetti");
+        add("jei.rttc.laser_projector", "Its beams dance while it has a redstone signal. Several of them dance together. Dye changes their colour, and with white they have all colours.");
+        add("jei.rttc.confetti", "Right-click to throw it. A dispenser shoots it much further.");
         add("block.rttc.garland_hook", "Garland Hook");
         add("item.rttc.string_lights", "String Lights");
         add("item.rttc.bunting", "Bunting");

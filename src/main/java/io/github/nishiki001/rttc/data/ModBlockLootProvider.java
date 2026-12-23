@@ -101,6 +101,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.ENDER_CRATE.get());
         dyed(ModBlocks.ENDER_TANK.get());
         dyed(ModBlocks.SMOKE_MACHINE.get());
+        dyed(ModBlocks.LASER_PROJECTOR.get());
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());

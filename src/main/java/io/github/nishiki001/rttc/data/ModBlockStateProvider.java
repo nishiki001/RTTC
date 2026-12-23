@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
+import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -192,6 +193,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.ENDER_CRATE, "ender_crate_side", "ender_crate");
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
+        laserProjector();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
         pizza();
@@ -1294,6 +1296,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         glider.element().from(3, -5, 7.5F).to(13, -4, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 10, 1).texture("#wood")).end();
     }
 
+    private void laserProjector() {
+        BlockModelBuilder model = part("laser_projector", "machine_casing").renderType("cutout").texture("front", modLoc("block/laser_projector")).texture("lens", modLoc("block/laser_projector_lens"));
+        model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face == Direction.NORTH ? "#front" : "#metal").cullface(face)).end();
+        model.element().from(0, 0, 0).to(16, 16, 16).face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#lens").tintindex(0).cullface(Direction.NORTH).end().end();
+        directional(ModBlocks.LASER_PROJECTOR.get(), state -> model, LaserProjectorBlock.COLOUR, LaserProjectorBlock.POWERED);
+    }
+
     private void discoFloor() {
         ConfiguredModel[] tiles = IntStream.range(0, 4).mapToObj(i -> new ConfiguredModel(models().cubeAll("disco_floor_" + i, modLoc("block/disco_floor_" + i)))).toArray(ConfiguredModel[]::new);
         ModelFile dark = models().cubeAll("disco_floor", modLoc("block/disco_floor"));
@@ -1646,12 +1655,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directional(block, state -> model);
     }
 
-    private void directional(Block block, Function<BlockState, ModelFile> models) {
-        getVariantBuilder(block).forAllStates(state -> {
+    private void directional(Block block, Function<BlockState, ModelFile> models, Property<?>... same) {
+        getVariantBuilder(block).forAllStatesExcept(state -> {
             Direction facing = state.getValue(DirectionalMachineBlock.FACING);
             return ConfiguredModel.builder().modelFile(models.apply(state)).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0)
                     .rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
-        });
+        }, same);
     }
 
     /** Facing north: the mouth, and behind it the box with the crank. */
@@ -1905,10 +1914,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(hook, "#iron", 6, 6, 15, 10, 10, 16);
         box(hook, "#iron", 7.5F, 7.5F, 8, 8.5F, 8.5F, 15);
         box(hook, "#iron", 7.5F, 8.5F, 7.5F, 8.5F, 9.5F, 8.5F);
-        getVariantBuilder(ModBlocks.GARLAND_HOOK.get()).forAllStatesExcept(state -> {
-            Direction facing = state.getValue(GarlandHookBlock.FACING);
-            return ConfiguredModel.builder().modelFile(hook).rotationX(facing == Direction.UP ? 270 : facing == Direction.DOWN ? 90 : 0).rotationY(facing.getAxis().isVertical() ? 0 : ((int) facing.toYRot() + 180) % 360).build();
-        }, GarlandHookBlock.LIT, GarlandHookBlock.POWERED);
+        directional(ModBlocks.GARLAND_HOOK.get(), state -> hook, GarlandHookBlock.LIT, GarlandHookBlock.POWERED);
         box(models().withExistingParent("garland_string", mcLoc("block/block")).texture("particle", "#dark").texture("dark", mcLoc("block/black_wool")), "#dark", 7.6F, 0, 7.6F, 8.4F, 16, 8.4F);
         BlockModelBuilder bulb = models().withExistingParent("garland_bulb", mcLoc("block/block")).texture("particle", "#white").texture("white", mcLoc("block/white_concrete"));
         box(bulb, "#white", 6, 3, 6, 10, 7, 10);

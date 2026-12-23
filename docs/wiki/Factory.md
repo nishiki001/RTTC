@@ -251,3 +251,24 @@ Makes 8. It shines and changes its colours all the time, each tile in its own or
 | Iron Plate | Iron Plate | Iron Plate |
 
 **Fog in your colour, while it has a redstone signal.** Right-click it with a dye to change the colour. Put two next to the [disco floor](#disco-floor).
+
+## Laser Projector
+
+![Two laser projectors over a disco floor](images/lasers.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Glass | Iron Plate |
+| Redstone Dust | Redstone Lamp | Redstone Dust |
+| Iron Plate | Iron Plate | Iron Plate |
+
+**Eight beams that dance while it has a redstone signal.** It points away from the block that you put it on, so it can hang under a ceiling. They go up to 32 blocks far, until something is in the way.
+
+- A white one shines in **all colours**. Right-click it with a dye for a single one.
+- All projectors change their figures at the same time.
+
+## Confetti
+
+**8 Confetti**: Paper, Gunpowder, Red Dye, Yellow Dye and Blue Dye.
+
+**Right-click** to throw it over your friends. A **dispenser** is a confetti cannon: it shoots it much further. It does no harm and leaves nothing behind.

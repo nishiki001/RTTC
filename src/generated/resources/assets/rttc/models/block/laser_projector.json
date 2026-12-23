@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#metal"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#metal"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#metal"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#metal"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#lens",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "front": "rttc:block/laser_projector",
+    "lens": "rttc:block/laser_projector_lens",
+    "metal": "rttc:block/machine_casing",
+    "particle": "#metal"
+  }
+}

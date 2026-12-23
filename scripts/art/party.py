@@ -42,3 +42,55 @@ for name in ("string_lights", "bunting"):
             for dx, dy, light in ((-1, 1, 255), (0, 1, 240), (1, 1, 215), (2, 1, 185), (0, 2, 245), (1, 2, 205), (0, 3, 230), (1, 3, 185), (0, 4, 190)):
                 im.putpixel((x + dx, y + dy), (light, light, light, 255))
         save(im, f"item/{name}_{number}")
+
+# the laser projector's front: a dark plate with a lens, and in the middle of it the light, which the game colours
+STEEL = [(66, 68, 74), (104, 108, 114), (142, 146, 152), (178, 182, 188), (212, 216, 220)]
+front, lens = Image.new("RGBA", (16, 16)), Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        rim, far = min(x, y, 15 - x, 15 - y), ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        colour = STEEL[3 if min(x, y) == 0 else 1 if max(x, y) == 15 or rim == 2 else 2] if rim < 3 else (30, 32, 38) if (x + y) % 3 else (40, 42, 50)
+        if far < 4.6:
+            colour = STEEL[3 if x + y < 14 else 1]
+        if far < 3.6:
+            colour = (18, 18, 24)
+            light = 255 if far < 1.2 else 214 if x + y < 15 else 168
+            if far < 2.6:
+                lens.putpixel((x, y), (light, light, light, 255))
+        front.putpixel((x, y), (*colour, 255))
+save(front, "block/laser_projector")
+save(lens, "block/laser_projector_lens")
+
+# a bit of paper in white, and a handful of them as the item
+paper = Image.new("RGBA", (4, 4))
+for y in range(4):
+    for x in range(4):
+        if (x, y) not in ((0, 0), (3, 3)):
+            light = 255 if x + y < 4 else 214
+            paper.putpixel((x, y), (light, light, light, 255))
+save(paper, "particle/confetti")
+COLOURS = {"r": (222, 58, 52), "y": (242, 200, 56), "g": (88, 188, 66), "b": (62, 134, 226), "p": (220, 92, 190), "o": (240, 132, 52), "w": (240, 240, 236)}
+HANDFUL = """
+................
+....r.....b.....
+....rr...bb..y..
+..g.....y....yy.
+..gg..p.yy......
+......pp...r....
+...b.......rr.g.
+...bb.oo.w...gg.
+.y.....o.ww.....
+.yy.r.....bb.p..
+....rr.gg..b.pp.
+..p.....g.y.....
+..pp.ww..yy.rr..
+......w.oo...r..
+....bb...o......
+................"""
+handful = Image.new("RGBA", (16, 16))
+for y, row in enumerate(HANDFUL.split()):
+    for x, c in enumerate(row):
+        if c != ".":
+            shade = 0.8 if x and row[x - 1] == c else 1
+            handful.putpixel((x, y), tuple(int(v * shade) for v in COLOURS[c]) + (255,))
+save(handful, "item/confetti")
