@@ -10,10 +10,20 @@ The strongest source of electricity, and the only one that can take your base al
 
 ![Nuclear Reactor](images/structures/nuclear_reactor.png)
 
-A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): walls of **Reactor Casing**, windows of [Hardened Glass](Factory.md#hardened-glass), and two **Fluid Hatches**.
+A multiblock out of **Reactor Casing**, with windows of [Hardened Glass](Factory.md#hardened-glass) and two **Fluid Hatches**. It comes in three sizes, and its pages in JEI show every layer:
+
+| Size | Places in the core | The best cores make steam for |
+|---|---|---|
+| 3 wide, 3 deep, 3 high | 3×3 | more than half a [turbine](#steam-turbine) |
+| 5 wide, 5 deep, 4 high | 5×5 | more than two |
+| 7 wide, 7 deep, 5 high | 7×7 | nearly five |
+
+![The three sizes](images/reactors.png)
+
+You can build a larger one around the same controller later: the core stays in the middle.
 
 - **Water** goes in at the hatch at the back, **steam** comes out of the hatch at the top, into pipes.
-- Right-click the controller for the core: 5×5 places for three kinds of parts.
+- Right-click the controller for the core. Three kinds of parts go into it.
 
 | Part | What it does |
 |---|---|
@@ -24,18 +34,18 @@ A multiblock 5 wide, 5 deep and 4 high (its page in JEI shows every layer): wall
 "Beside" means left, right, above and below, not across corners. Rods on **green** are cooled, rods on **red** are too hot. The screen also says how many turbines the steam is enough for, already while you are planning.
 
 A rod burns for an hour whether it works hard or not. So rods close together give much more for the same uranium, but only as many as the channels can cool. A square of four rods with channels around it is
-a good start: 48 heat, nearly enough for a turbine. The best cores drive more than two.
+a good start in the middle size: 48 heat, nearly enough for a turbine. In the small one, two or three rods in a row with channels beside them do.
 
 ### Heat
 
 ![Red rods are too hot, green ones are cooled](images/core.png)
 
-Heat that no channel takes away stays in the reactor. **At 100 % it melts down**: a big explosion, and lava where it stood.
+Heat that no channel takes away stays in the reactor. **At 100 % it melts down**: a big explosion, and lava where it stood. The larger the reactor, the larger the crater.
 
 - From 70 % it sounds an **alarm**.
 - A **redstone signal** at the controller stops it, and it cools down by itself.
 - A **comparator** at the controller reads the heat. The alarm begins at 10. Together they make a reactor that switches itself off.
-- **Without water nothing is cooled.** A full tank lasts nearly two minutes even for the biggest cores.
+- **Without water nothing is cooled.** A full tank lasts two minutes in the middle size, and only one for the best cores in the large one.
 - Steam that nobody uses blows off at the top. That is a waste, but not dangerous.
 
 ### Changing the rods

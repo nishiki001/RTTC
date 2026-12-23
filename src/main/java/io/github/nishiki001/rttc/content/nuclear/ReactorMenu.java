@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.nuclear;
 
 import io.github.nishiki001.rttc.machine.MachineMenu;
 import io.github.nishiki001.rttc.registry.ModMenus;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,30 +12,39 @@ import net.minecraft.world.inventory.SimpleContainerData;
 
 /** Shift-clicking only fills the slot for fresh rods: where a part belongs in the core is up to the player. */
 public class ReactorMenu extends MachineMenu {
-    public static final int CORE_X = 33, CORE_Y = 18;
-    public static final int HEIGHT = 224;
+    /** Of the places in the core on the screen; all other places on it depend on how wide the core is. */
+    public static final int CORE_Y = 17;
+    public final int width, coreX, slotsX, imageWidth, imageHeight;
     private final Container reactor;
     private final ContainerData data;
 
-    public ReactorMenu(int containerId, Inventory inventory) {
-        this(containerId, inventory, new SimpleContainer(ReactorBlockEntity.SLOTS), new SimpleContainerData(ReactorBlockEntity.DATA_SIZE));
+    public ReactorMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf buffer) {
+        this(containerId, inventory, new SimpleContainer(ReactorBlockEntity.SLOTS), new SimpleContainerData(ReactorBlockEntity.DATA_SIZE), buffer.readByte());
     }
 
-    ReactorMenu(int containerId, Inventory inventory, Container reactor, ContainerData data) {
+    ReactorMenu(int containerId, Inventory inventory, Container reactor, ContainerData data, int width) {
         super(ModMenus.REACTOR.get(), containerId);
         this.reactor = reactor;
         this.data = data;
-        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.FRESH, 130, 27, 64, s -> s.getItem() instanceof FuelRodItem));
-        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.EMPTIED, 130, 81, 64, s -> false));
-        for (int i = 0; i < ReactorCore.SIZE; i++) {
-            addSlot(new LimitedSlot(reactor, ReactorBlockEntity.CORE + i, CORE_X + i % ReactorCore.WIDTH * 18, CORE_Y + i / ReactorCore.WIDTH * 18, 1, ReactorCore::fits));
+        this.width = width;
+        this.imageWidth = Math.max(176, 18 * width + 86);
+        this.imageHeight = 18 * width + 122;
+        this.coreX = (this.imageWidth - 20 - 18 * width) / 2;
+        this.slotsX = this.imageWidth - 46;
+        int middle = CORE_Y + 9 * width - 9, apart = Math.min(27, 9 * width - 9);
+        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.FRESH, this.slotsX, middle - apart, 64, s -> s.getItem() instanceof FuelRodItem));
+        addSlot(new LimitedSlot(reactor, ReactorBlockEntity.EMPTIED, this.slotsX, middle + apart, 64, s -> false));
+        for (int row = 0; row < width; row++) {
+            for (int column = 0; column < width; column++) {
+                addSlot(new LimitedSlot(reactor, ReactorBlockEntity.CORE + ReactorCore.place(width, row, column), this.coreX + column * 18, CORE_Y + row * 18, 1, ReactorCore::fits));
+            }
         }
-        addPlayerSlots(inventory, 1, 8, HEIGHT - 82);
+        addPlayerSlots(inventory, 1, 8 + (this.imageWidth - 176) / 2, this.imageHeight - 82);
         addDataSlots(data);
     }
 
     public ReactorCore core() {
-        return new ReactorCore(i -> this.slots.get(ReactorBlockEntity.CORE + i).getItem());
+        return new ReactorCore(i -> this.reactor.getItem(ReactorBlockEntity.CORE + i));
     }
 
     public int heat() {
@@ -52,6 +62,6 @@ public class ReactorMenu extends MachineMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.reactor.stillValid(player);
+        return this.reactor.stillValid(player) && !(this.reactor instanceof ReactorBlockEntity entity && entity.width() != this.width); // it was rebuilt
     }
 }

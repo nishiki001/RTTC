@@ -31,14 +31,14 @@ final class NuclearRenderers {
 
     /** The parts stand in the core as they are on the screen, and the rods glow while it runs. */
     static final class Reactor extends MovingPartRenderer<ReactorBlockEntity> {
-        private static final float DISTANCE = 0.56F;
-
         Reactor(BlockEntityRendererProvider.Context context) {}
 
         @Override
         public void render(ReactorBlockEntity reactor, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             Direction facing = facing(reactor.getBlockState());
-            BlockPos middle = reactor.getBlockPos().relative(facing.getOpposite(), 2);
+            int width = reactor.width(), half = ReactorCore.WIDTH / 2;
+            float distance = (width - 2.2F) / width, thick = Math.min(1, distance * 2.4F); // so that they fit between the walls
+            BlockPos middle = ReactorBlock.middle(reactor.getBlockState(), reactor.getBlockPos(), width);
             int inside = LevelRenderer.getLightColor(reactor.getLevel(), middle);
             boolean lit = reactor.getBlockState().getValue(ReactorBlock.LIT);
             pose.pushPose();
@@ -51,10 +51,12 @@ final class NuclearRenderers {
                 ModelResourceLocation model = part == ReactorCore.Part.FUEL_ROD ? FUEL_ROD : part == ReactorCore.Part.CHANNEL ? CHANNEL : REFLECTOR;
                 int brightness = lit && part == ReactorCore.Part.FUEL_ROD ? LightTexture.FULL_BRIGHT : inside;
                 pose.pushPose();
-                pose.translate(DISTANCE * (2 - i % ReactorCore.WIDTH), 0, 2 + DISTANCE * (2 - i / ReactorCore.WIDTH));
-                draw(model, pose, buffers, brightness, overlay);
-                pose.translate(0, 1, 0);
-                draw(model, pose, buffers, brightness, overlay);
+                pose.translate(distance * (half - i % ReactorCore.WIDTH), 0, width / 2 + distance * (half - i / ReactorCore.WIDTH));
+                pose.scale(thick, 1, thick);
+                for (int y = 0; y < width / 2; y++) {
+                    draw(model, pose, buffers, brightness, overlay);
+                    pose.translate(0, 1, 0);
+                }
                 pose.popPose();
             }
             pose.popPose();
@@ -62,7 +64,7 @@ final class NuclearRenderers {
 
         @Override
         public AABB getRenderBoundingBox(ReactorBlockEntity reactor) {
-            return new AABB(reactor.getBlockPos().relative(facing(reactor.getBlockState()).getOpposite(), 2)).inflate(2);
+            return new AABB(ReactorBlock.middle(reactor.getBlockState(), reactor.getBlockPos(), reactor.width())).inflate(reactor.width() / 2);
         }
     }
 

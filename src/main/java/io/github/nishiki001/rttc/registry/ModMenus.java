@@ -55,7 +55,7 @@ public final class ModMenus {
             ModRegistries.MENU_TYPES.register("cultivator", () -> new MenuType<>(CultivatorMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ReactorMenu>> REACTOR =
-            ModRegistries.MENU_TYPES.register("nuclear_reactor", () -> new MenuType<>(ReactorMenu::new, FeatureFlags.VANILLA_SET));
+            ModRegistries.MENU_TYPES.register("nuclear_reactor", () -> IMenuTypeExtension.create(ReactorMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<SortingPipeMenu>> SORTING_PIPE =
             ModRegistries.MENU_TYPES.register("sorting_pipe", () -> new MenuType<>(SortingPipeMenu::new, FeatureFlags.VANILLA_SET));

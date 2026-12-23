@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -28,13 +29,24 @@ import net.minecraft.world.phys.BlockHitResult;
 /** The controller: water in at the back, steam out of the top. A redstone signal shuts it down, and a comparator reads the heat. */
 public class ReactorBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("RRRRR", "RRRRR", "RRRRR", "RRRRR", "RRRRR")
-            .layer("RGHGR", "G...G", "G...G", "G...G", "RGCGR")
-            .layer("RGGGR", "G...G", "G...G", "G...G", "RGGGR")
-            .layer("RRRRR", "RRRRR", "RRHRR", "RRRRR", "RRRRR")
-            .controller('C').block('R', ModBlocks.REACTOR_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.')
-            .build();
+    /** How wide they are, and how many places a row of their core has. */
+    static final int[] WIDTHS = {3, 5, 7};
+    private static final List<MultiblockPattern> SIZES = List.of(
+            pattern(MultiblockPattern.builder()
+                    .layer("RRR", "RRR", "RRR")
+                    .layer("RHR", "G.G", "RCR")
+                    .layer("RRR", "RHR", "RRR")),
+            pattern(MultiblockPattern.builder()
+                    .layer("RRRRR", "RRRRR", "RRRRR", "RRRRR", "RRRRR")
+                    .layer("RGHGR", "G...G", "G...G", "G...G", "RGCGR")
+                    .layer("RGGGR", "G...G", "G...G", "G...G", "RGGGR")
+                    .layer("RRRRR", "RRRRR", "RRHRR", "RRRRR", "RRRRR")),
+            pattern(MultiblockPattern.builder()
+                    .layer("RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR")
+                    .layer("RGGHGGR", "G.....G", "G.....G", "G.....G", "G.....G", "G.....G", "RGGCGGR")
+                    .layer("RGGGGGR", "G.....G", "G.....G", "G.....G", "G.....G", "G.....G", "RGGGGGR")
+                    .layer("RGGGGGR", "G.....G", "G.....G", "G.....G", "G.....G", "G.....G", "RGGGGGR")
+                    .layer("RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRHRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR")));
 
     public ReactorBlock(Properties properties) {
         super(properties);
@@ -54,20 +66,33 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
 
     @Override
     public MultiblockPattern multiblock() {
-        return PATTERN;
+        return SIZES.getFirst();
     }
 
-    static BlockPos waterHatch(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(FACING).getOpposite(), 4);
+    @Override
+    public List<MultiblockPattern> sizes() {
+        return SIZES;
     }
 
-    static BlockPos steamHatch(BlockState state, BlockPos pos) {
-        return middle(state, pos).above(2);
+    private static MultiblockPattern pattern(MultiblockPattern.Builder layers) {
+        return layers.controller('C').block('R', ModBlocks.REACTOR_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.').build();
     }
 
-    /** In the lower half of the core. */
-    static BlockPos middle(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(FACING).getOpposite(), 2);
+    static MultiblockPattern size(int width) {
+        return SIZES.get(width / 2 - 1);
+    }
+
+    static BlockPos waterHatch(BlockState state, BlockPos pos, int width) {
+        return pos.relative(state.getValue(FACING).getOpposite(), width - 1);
+    }
+
+    static BlockPos steamHatch(BlockState state, BlockPos pos, int width) {
+        return middle(state, pos, width).above(width / 2);
+    }
+
+    /** At the bottom of the core. */
+    public static BlockPos middle(BlockState state, BlockPos pos, int width) {
+        return pos.relative(state.getValue(FACING).getOpposite(), width / 2);
     }
 
     @Override
@@ -79,7 +104,8 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && MultiblockFeedback.check(server, player, this, pos, state.getValue(FACING))
                 && level.getBlockEntity(pos) instanceof ReactorBlockEntity reactor) {
-            player.openMenu(reactor);
+            reactor.measure();
+            player.openMenu(reactor, buffer -> buffer.writeByte(reactor.width()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -92,8 +118,8 @@ public class ReactorBlock extends FacingElectricBlock implements MultiblockContr
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(LIT) && random.nextInt(8) == 0) {
-            level.playLocalSound(middle(state, pos), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1, 0.6F, false);
+        if (state.getValue(LIT) && random.nextInt(8) == 0 && level.getBlockEntity(pos) instanceof ReactorBlockEntity reactor) {
+            level.playLocalSound(middle(state, pos, reactor.width()), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1, 0.6F, false);
         }
     }
 

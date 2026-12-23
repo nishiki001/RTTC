@@ -269,7 +269,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Turbine rotors** to choose: bronze 96 kW, steel 110 kW from the same steam. The best one (about 122 kW) comes with the Moon metal in R9.
 - [x] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.
 - [x] F. **Power lines** with 10,000 V and a line transformer (200 kW) at each end, a multiblock whose coils decide what gets lost. Insulators don't connect to ordinary cables. Very long, little loss.
-- [ ] G. **Reactor sizes**: a small one with 3x3 places and a large one with 7x7; the one there is stays as it is, with its fuel.
+- [x] G. **Reactor sizes**: 3x3, 5x5 and 7x7 places, as wide as the reactor.
 - [ ] H. **Lightning tower**: the taller the mast, the more strikes; coils around its foot keep more of each. Looked at when something changes, not every tick.
 
 **R7, oil**: **distillation tower** instead of the refinery: every layer more gives one more product and needs more power: tar, diesel, gas, kerosene. Kerosene becomes rocket fuel in a refinery.

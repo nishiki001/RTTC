@@ -4,16 +4,19 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -34,6 +37,9 @@ public final class NuclearTests {
     /** Four rods in the middle, channels around them: every rod has two of each. */
     private static final String SQUARE = "..C.. .CRC. CRRC. .CC.. .....";
 
+    /** The best ones for the other sizes. */
+    private static final String SMALL = "RCC CRR CRC", LARGE = "RCRC#RC CRRCRCR #RCRRCR RCRRCRC CRRCR#R RRCCRRC CCRRCCR";
+
     private NuclearTests() {}
 
     private static ItemStack part(char symbol) {
@@ -45,17 +51,43 @@ public final class NuclearTests {
         };
     }
 
+    /** Where the parts go that are drawn as rows with spaces between them. */
+    private static ItemStack[] places(String drawing) {
+        String[] rows = drawing.split(" ");
+        ItemStack[] places = new ItemStack[ReactorCore.SIZE];
+        Arrays.fill(places, ItemStack.EMPTY);
+        for (int row = 0; row < rows.length; row++) {
+            for (int column = 0; column < rows.length; column++) {
+                places[ReactorCore.place(rows.length, row, column)] = part(rows[row].charAt(column));
+            }
+        }
+        return places;
+    }
+
     private static ReactorCore core(String rows) {
-        String places = rows.replace(" ", "");
-        return new ReactorCore(i -> part(places.charAt(i)));
+        ItemStack[] places = places(rows);
+        return new ReactorCore(i -> places[i]);
+    }
+
+    private static void shell(GameTestHelper h, BlockPos at, int width) {
+        ReactorBlock.size(width).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+    }
+
+    /** Where the controller of a reactor of this width stands. The largest one just fits. */
+    private static BlockPos place(int width) {
+        return width == ReactorCore.WIDTH ? REACTOR.north() : REACTOR;
     }
 
     private static ReactorBlockEntity reactor(GameTestHelper h, String rows) {
-        ElectricTests.build(h, REACTOR, ModBlocks.REACTOR.get());
-        ReactorBlockEntity reactor = h.getBlockEntity(REACTOR);
-        String places = rows.replace(" ", "");
+        int width = rows.indexOf(' ');
+        BlockPos at = place(width);
+        shell(h, at, width);
+        h.setBlock(at, ModBlocks.REACTOR.get());
+        ReactorBlockEntity reactor = h.getBlockEntity(at);
+        reactor.measure();
+        ItemStack[] places = places(rows);
         for (int i = 0; i < ReactorCore.SIZE; i++) {
-            reactor.setItem(ReactorBlockEntity.CORE + i, part(places.charAt(i)));
+            reactor.setItem(ReactorBlockEntity.CORE + i, places[i]);
         }
         return reactor;
     }
@@ -78,6 +110,9 @@ public final class NuclearTests {
         h.assertTrue(edge.heat() == 8, "the end of a row doesn't touch the start of the next");
         ReactorCore full = core("RRRRR RRRRR RRRRR RRRRR RRRRR");
         h.assertTrue(full.heat() == 25 * 4 + 80 * 4 && full.excess() == full.heat(), "all rods: " + full.heat());
+        ReactorCore small = core(SMALL), large = core(LARGE);
+        h.assertTrue(small.heat() == 32 && small.excess() == 0, "small: " + small.heat() + ", " + small.excess());
+        h.assertTrue(large.heat() == 256 && large.excess() == 0, "large: " + large.heat() + ", " + large.excess());
         h.succeed();
     }
 
@@ -93,7 +128,7 @@ public final class NuclearTests {
             int used = 1000 - reactor.water.getFluidAmount();
             h.assertTrue(reactor.state() == ReactorBlockEntity.State.RUNNING && used >= 4 * 48 && used % 48 == 0, "should boil 48 mB in a second, used " + used);
             h.assertTrue(reactor.heat() == 0, "and stay cool");
-            int burnt = reactor.getItem(ReactorBlockEntity.CORE + 6).getOrDefault(ModDataComponents.BURNT, 0);
+            int burnt = reactor.getItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 1, 1)).getOrDefault(ModDataComponents.BURNT, 0);
             h.assertTrue(burnt == used / 48, "the rods should have burnt as long: " + burnt);
             FluidStack made = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(steam.above()), Direction.DOWN).getFluidInTank(0);
             h.assertTrue(made.is(ModFluids.STEAM) && made.getAmount() + reactor.steam.getFluidAmount() == used * ReactorBlockEntity.STEAM, "the steam should be in the tank above");
@@ -107,6 +142,55 @@ public final class NuclearTests {
                 });
             });
         });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void smallReactorWorks(GameTestHelper h) {
+        works(h, SMALL, 32);
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void largeReactorWorks(GameTestHelper h) {
+        works(h, LARGE, 256);
+    }
+
+    /** Its hatches are where they belong, and it boils as much as its core says. */
+    private static void works(GameTestHelper h, String rows, int heat) {
+        ReactorBlockEntity reactor = reactor(h, rows);
+        int width = rows.indexOf(' ');
+        BlockPos at = place(width), steam = at.south(width / 2).above(width / 2);
+        IFluidHandler inlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south(width - 1)), Direction.SOUTH);
+        IFluidHandler outlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(steam), Direction.UP);
+        h.assertTrue(reactor.width() == width && inlet.fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE) == 8000, "should take water at the back");
+        h.runAfterDelay(50, () -> {
+            int used = 8000 - reactor.water.getFluidAmount();
+            h.assertTrue(reactor.state() == ReactorBlockEntity.State.RUNNING && used >= 2 * heat && used % heat == 0 && reactor.heat() == 0, "should boil " + heat + " mB in a second and stay cool, used " + used);
+            h.assertTrue(outlet.getFluidInTank(0).getAmount() == Math.min(ReactorBlockEntity.CAPACITY, used * ReactorBlockEntity.STEAM), "and steam comes out of the top");
+            h.succeed();
+        });
+    }
+
+    /** A core stays in the middle when its reactor grows. In a smaller one the outer parts have no place and fall out, and an open screen closes. */
+    @GameTest(template = EMPTY)
+    public static void reactorsChangeTheirSize(GameTestHelper h) {
+        ReactorBlockEntity reactor = reactor(h, SMALL);
+        BlockPos at = place(3);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(Vec3.atCenterOf(reactor.getBlockPos().north()));
+        ReactorMenu menu = new ReactorMenu(1, player.getInventory(), reactor, new SimpleContainerData(ReactorBlockEntity.DATA_SIZE), 3);
+        h.assertTrue(menu.stillValid(player) && menu.slots.size() == 2 + 9 + 36, "nine places");
+        h.assertFalse(reactor.canPlaceItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 0, 0), ModItems.FUEL_ROD.toStack()), "no place for this yet");
+        h.setBlock(at.south().above(), Blocks.AIR);
+        h.assertTrue(reactor.measure() == MultiblockPattern.Status.INCOMPLETE && reactor.width() == 3, "remembers what it was");
+        shell(h, at, 5);
+        h.assertTrue(reactor.measure() == MultiblockPattern.Status.FORMED && reactor.width() == 5 && !menu.stillValid(player), "is larger now");
+        h.assertTrue(reactor.getItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 1, 1)).is(ModItems.FUEL_ROD), "the old corner is one further in");
+        reactor.setItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 0, 0), ModItems.NEUTRON_REFLECTOR.toStack());
+        shell(h, at, 3);
+        h.assertTrue(reactor.measure() == MultiblockPattern.Status.FORMED && reactor.width() == 3, "small again");
+        h.assertItemEntityCountIs(ModItems.NEUTRON_REFLECTOR.get(), at, 3, 1);
+        h.assertTrue(reactor.getItem(ReactorBlockEntity.CORE + ReactorCore.place(3, 0, 0)).is(ModItems.FUEL_ROD), "the middle stays");
+        h.succeed();
     }
 
     /** Without water nothing is cooled. Redstone still saves it, and it cools down by itself. */
@@ -131,12 +215,12 @@ public final class NuclearTests {
         ReactorBlockEntity reactor = reactor(h, SQUARE);
         ItemStack old = ModItems.FUEL_ROD.toStack();
         old.set(ModDataComponents.BURNT, FuelRodItem.LIFE - 1);
-        reactor.setItem(ReactorBlockEntity.CORE + 7, old);
+        reactor.setItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 1, 2), old);
         var pipe = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(REACTOR), Direction.NORTH);
         h.assertTrue(pipe.getSlots() == 2 && pipe.insertItem(0, ModItems.FUEL_ROD.toStack(3), false).isEmpty(), "should take fresh rods");
         h.assertTrue(pipe.insertItem(0, ModItems.COOLANT_CHANNEL.toStack(), true).getCount() == 1 && pipe.extractItem(0, 1, true).isEmpty(), "and nothing else, and keep them");
         h.runAfterDelay(65, () -> {
-            h.assertTrue(reactor.getItem(ReactorBlockEntity.CORE + 7).is(ModItems.FUEL_ROD) && reactor.getItem(ReactorBlockEntity.FRESH).getCount() == 2, "should put in a fresh rod");
+            h.assertTrue(reactor.getItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 1, 2)).is(ModItems.FUEL_ROD) && reactor.getItem(ReactorBlockEntity.FRESH).getCount() == 2, "should put in a fresh rod");
             h.assertTrue(pipe.extractItem(1, 1, false).is(ModItems.EMPTY_FUEL_ROD), "and give the empty one back");
             h.succeed();
         });

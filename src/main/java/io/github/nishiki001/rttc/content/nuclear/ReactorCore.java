@@ -11,8 +11,8 @@ import net.minecraft.world.item.ItemStack;
 public final class ReactorCore {
     public enum Part { NONE, FUEL_ROD, CHANNEL, REFLECTOR }
 
-    /** Places in a row, and rows. */
-    public static final int WIDTH = 5, SIZE = WIDTH * WIDTH;
+    /** Places in a row, and rows, of the largest reactor. Smaller ones use the middle of it, so a core stays where it is when its reactor grows. */
+    public static final int WIDTH = 7, SIZE = WIDTH * WIDTH;
     /** Heat of a rod by itself, and as much again for each neighbour. */
     public static final int ROD_HEAT = 4;
     /** What a channel takes from each rod beside it. */
@@ -42,6 +42,17 @@ public final class ReactorCore {
                 this.totalExcess += this.excess[i];
             }
         }
+    }
+
+    /** Where a place in the core of a reactor of this width is in the largest one. */
+    public static int place(int width, int row, int column) {
+        int edge = (WIDTH - width) / 2;
+        return (row + edge) * WIDTH + column + edge;
+    }
+
+    /** Whether a reactor of this width has this place. */
+    public static boolean has(int width, int place) {
+        return Math.abs(place % WIDTH - WIDTH / 2) <= width / 2 && Math.abs(place / WIDTH - WIDTH / 2) <= width / 2;
     }
 
     private static Part part(ItemStack stack) {

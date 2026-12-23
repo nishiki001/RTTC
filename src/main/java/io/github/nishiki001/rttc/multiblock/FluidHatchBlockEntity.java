@@ -14,8 +14,8 @@ import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 
 /** Looks for its controller only when somebody moves a fluid. */
 public class FluidHatchBlockEntity extends HatchBlockEntity<IFluidHandler> {
-    /** From a hatch to its controller, which is never higher: enough for the reactor. A large boiler pushes its steam out of the hatch on top by itself. */
-    private static final int RANGE = 4, DOWN = 2;
+    /** From a hatch to its controller, which is never higher: enough for the largest reactor. A large boiler pushes its steam out of the hatch on top by itself. */
+    private static final int RANGE = 6, DOWN = 3;
     private static final int SEARCH_INTERVAL = 20;
 
     /** What pipes and actuators see; what they may do with it is up to the machine. */

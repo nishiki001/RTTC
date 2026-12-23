@@ -771,9 +771,9 @@ def screen(height):
         gui.putpixel(p, (0, 0, 0, 0))
     for row in range(3):
         for column in range(9):
-            slot(7 + column * 18, height - 83 + row * 18)
+            slot((W - 162) // 2 + column * 18, height - 83 + row * 18)
     for column in range(9):
-        slot(7 + column * 18, height - 25)
+        slot((W - 162) // 2 + column * 18, height - 25)
     return gui
 
 
@@ -818,18 +818,23 @@ for name, back in (("clear", (150, 120, 74)), ("clear_highlighted", (196, 164, 1
             im.putpixel((x, i + (1 if i < 8 else 0)), (150, 24, 16, 255))
     im.save(OUT / f"gui/sprites/workbench/{name}.png", optimize=True)
 
-gui = screen(224)
-for i in range(25):
-    slot(32 + i % 5 * 18, 17 + i // 5 * 18)
-slot(129, 26)
-slot(129, 80)
-for x in (11, 153):
-    d.rectangle((x - 1, 18, x + 12, 107), fill=darker)
-    d.rectangle((x - 2, 17, x + 13, 108), outline=dark)
-for y in range(52, 72):  # from the fresh rods to the empty ones
-    half = 1 if y < 64 else 71 - y if y < 71 else 0
-    d.line((137 - half, y, 138 + half, y), fill=dark)
-gui.save(OUT / "gui/reactor.png", optimize=True)
+for n in (3, 5, 7):  # the same sums as in ReactorMenu
+    W = max(176, 18 * n + 86)
+    gui = screen(18 * n + 122)
+    for i in range(n * n):
+        slot((W - 20 - 18 * n) // 2 - 1 + i % n * 18, 16 + i // n * 18)
+    middle_y, apart = 17 + 9 * n, min(27, 9 * n - 9)
+    slot(W - 47, middle_y - apart - 10)
+    slot(W - 47, middle_y + apart - 10)
+    for x in (11, W - 23):
+        d.rectangle((x - 1, 17, x + 12, 16 + 18 * n), fill=darker)
+        d.rectangle((x - 2, 16, x + 13, 17 + 18 * n), outline=dark)
+    long = min(10, apart - 11)
+    for y in range(middle_y - long, middle_y + long):  # from the fresh rods to the empty ones
+        half = min(7, middle_y + long - 1 - y) if y >= middle_y + long - 8 else 1
+        d.line((W - 39 - half, y, W - 38 + half, y), fill=dark)
+    gui.save(OUT / f"gui/reactor_{n}.png", optimize=True)
+W = 176
 
 SPRITES = OUT / "gui/sprites/electric"
 SPRITES.mkdir(parents=True, exist_ok=True)

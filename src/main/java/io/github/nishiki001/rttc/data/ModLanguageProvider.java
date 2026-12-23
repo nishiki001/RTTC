@@ -227,7 +227,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.reactor.no_water", "No water!");
         add("gui.rttc.reactor.stopped", "Stopped by redstone");
         add("gui.rttc.reactor.incomplete", "Something is missing");
-        add("jei.rttc.nuclear_reactor", "Boils water into steam for up to two Steam Turbines or more. Water goes in at the back, steam comes out of the top. Every Fuel Rod makes 4 heat, and 4 more for each rod or reflector beside it. A Coolant Channel takes 6 heat from each rod beside it, and that becomes steam. Rods on red get too hot.\n\nAt 100% heat it melts down! It sounds an alarm from 70%. Redstone stops it, and a comparator reads the heat.");
+        add("jei.rttc.nuclear_reactor", "Boils water into steam for Steam Turbines. There are three sizes, 3, 5 and 7 blocks wide, with as many places in each row of the core. Water goes in at the back, steam comes out of the top. Every Fuel Rod makes 4 heat, and 4 more for each rod or reflector beside it. A Coolant Channel takes 6 heat from each rod beside it, and that becomes steam. Rods on red get too hot.\n\nAt 100% heat it melts down! It sounds an alarm from 70%. Redstone stops it, and a comparator reads the heat.");
         add("item.rttc.bronze_rotor", "Bronze Turbine Rotor");
         add("item.rttc.steel_rotor", "Steel Turbine Rotor");
         add("jei.rttc.bronze_rotor", "Right-click the front block of a Steam Turbine with it. The turbine makes 96 kW with it.");

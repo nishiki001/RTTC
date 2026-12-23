@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -59,8 +60,10 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     public static final int WATER = 1, STEAM = 30;
     static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
     private static final int SECOND = 20, PUSH_INTERVAL = 10;
-    private static final float BLAST = 9;
-    private static final int LAVA = 8;
+    /** For each block that it is wide. */
+    private static final float BLAST = 1.8F;
+    /** So many places of lava for each place that a row of the core has. */
+    private static final int LAVA = 2;
     static final int DATA_HEAT = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_SIZE = 3;
     /** Heat is sent in these, because menus send 16 bits. */
     static final int DATA_UNIT = 10;
@@ -76,6 +79,8 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     private ReactorCore core = new ReactorCore(i -> ItemStack.EMPTY);
     private State state = State.EMPTY;
     private int heat;
+    /** Of the reactor that stood here last. */
+    private int width = ReactorBlock.WIDTHS[0];
     private boolean coreChanged = true;
 
     private final ContainerData data = new ContainerData() {
@@ -128,7 +133,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
             setState(level, State.EMPTY);
             return;
         }
-        MultiblockPattern.Status status = ReactorBlock.PATTERN.status(level, this.worldPosition, getBlockState().getValue(ReactorBlock.FACING));
+        MultiblockPattern.Status status = measure();
         if (status == MultiblockPattern.Status.UNLOADED) {
             return;
         }
@@ -162,6 +167,26 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         if (signal() != before) {
             level.updateNeighbourForOutputSignal(this.worldPosition, getBlockState().getBlock());
         }
+    }
+
+    /** Whether it is whole, and which size. What has no place in a smaller one falls out. */
+    MultiblockPattern.Status measure() {
+        Direction facing = getBlockState().getValue(ReactorBlock.FACING);
+        MultiblockPattern.Status status = ReactorBlock.size(this.width).status(this.level, this.worldPosition, facing);
+        for (int i = 0; i < ReactorBlock.WIDTHS.length && status == MultiblockPattern.Status.INCOMPLETE; i++) {
+            int other = ReactorBlock.WIDTHS[i];
+            if (other != this.width && ReactorBlock.size(other).status(this.level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED) {
+                status = MultiblockPattern.Status.FORMED;
+                this.width = other;
+                for (int place = 0; place < ReactorCore.SIZE; place++) {
+                    if (!ReactorCore.has(other, place)) {
+                        Block.popResourceFromFace(this.level, this.worldPosition, facing, removeItemNoUpdate(CORE + place));
+                    }
+                }
+                setChanged();
+            }
+        }
+        return status;
     }
 
     private ReactorCore readCore() {
@@ -203,13 +228,13 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         this.water.drain(this.core.cooled() * WATER, IFluidHandler.FluidAction.EXECUTE);
         int made = this.core.cooled() * STEAM;
         if (this.steam.fill(new FluidStack(ModFluids.STEAM, made), IFluidHandler.FluidAction.EXECUTE) < made) {
-            Vec3 hatch = Vec3.atCenterOf(ReactorBlock.steamHatch(getBlockState(), this.worldPosition));
+            Vec3 hatch = Vec3.atCenterOf(ReactorBlock.steamHatch(getBlockState(), this.worldPosition, this.width));
             level.sendParticles(ParticleTypes.CLOUD, hatch.x, hatch.y + 0.8, hatch.z, 12, 0.3, 0.2, 0.3, 0.05);
         }
     }
 
     private void push(ServerLevel level) {
-        BlockPos outlet = ReactorBlock.steamHatch(getBlockState(), this.worldPosition).above();
+        BlockPos outlet = ReactorBlock.steamHatch(getBlockState(), this.worldPosition, this.width).above();
         if (this.above == null || !this.above.pos().equals(outlet)) {
             this.above = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, outlet, Direction.DOWN, () -> !isRemoved(), () -> {});
         }
@@ -219,21 +244,28 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         }
     }
 
-    /** Nothing of it is left, and some of the core runs down into the crater. */
+    /** Nothing of it is left, the larger it was the less of what stood around it, and some of the core runs down into the crater. */
     private void meltDown(ServerLevel level) {
-        BlockPos middle = ReactorBlock.middle(getBlockState(), this.worldPosition);
+        BlockPos middle = ReactorBlock.middle(getBlockState(), this.worldPosition, this.width);
+        float blast = BLAST * this.width;
+        int around = this.width / 2 + 1;
         clearContent();
         level.removeBlock(this.worldPosition, false);
-        level.explode(null, middle.getX() + 0.5, middle.getY() + 0.5, middle.getZ() + 0.5, BLAST, true, Level.ExplosionInteraction.BLOCK);
-        for (int i = 0; i < LAVA; i++) {
-            BlockPos.MutableBlockPos pos = middle.offset(level.random.nextIntBetweenInclusive(-3, 3), 0, level.random.nextIntBetweenInclusive(-3, 3)).mutable();
-            while (level.isEmptyBlock(pos.below()) && pos.getY() > middle.getY() - BLAST * 2 && !level.isOutsideBuildHeight(pos.below())) {
+        level.explode(null, middle.getX() + 0.5, middle.getY() + 0.5, middle.getZ() + 0.5, blast, true, Level.ExplosionInteraction.BLOCK);
+        for (int i = 0; i < LAVA * this.width; i++) {
+            BlockPos.MutableBlockPos pos = middle.offset(level.random.nextIntBetweenInclusive(-around, around), 0, level.random.nextIntBetweenInclusive(-around, around)).mutable();
+            while (level.isEmptyBlock(pos.below()) && pos.getY() > middle.getY() - blast * 2 && !level.isOutsideBuildHeight(pos.below())) {
                 pos.move(Direction.DOWN);
             }
             if (level.isEmptyBlock(pos)) {
                 Digging.place(level, pos, Blocks.LAVA.defaultBlockState());
             }
         }
+    }
+
+    /** How many places a row of its core has, and how many blocks wide it is. */
+    public int width() {
+        return this.width;
     }
 
     int heat() {
@@ -262,8 +294,8 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
-        return hatch.equals(ReactorBlock.waterHatch(getBlockState(), this.worldPosition)) ? this.inlet
-                : hatch.equals(ReactorBlock.steamHatch(getBlockState(), this.worldPosition)) ? this.outlet : null;
+        return hatch.equals(ReactorBlock.waterHatch(getBlockState(), this.worldPosition, this.width)) ? this.inlet
+                : hatch.equals(ReactorBlock.steamHatch(getBlockState(), this.worldPosition, this.width)) ? this.outlet : null;
     }
 
     @Override
@@ -290,7 +322,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-        return new ReactorMenu(containerId, inventory, this, this.data);
+        return new ReactorMenu(containerId, inventory, this, this.data, this.width);
     }
 
     @Override
@@ -300,7 +332,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot == FRESH ? stack.is(ModItems.FUEL_ROD) : slot != EMPTIED && ReactorCore.fits(stack);
+        return slot == FRESH ? stack.is(ModItems.FUEL_ROD) : slot != EMPTIED && ReactorCore.has(this.width, slot - CORE) && ReactorCore.fits(stack);
     }
 
     @Override
@@ -325,6 +357,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         tag.put("water", this.water.writeToNBT(registries, new CompoundTag()));
         tag.put("steam", this.steam.writeToNBT(registries, new CompoundTag()));
         tag.putInt("heat", this.heat);
+        tag.putInt("width", this.width);
     }
 
     @Override
@@ -335,6 +368,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         this.water.readFromNBT(registries, tag.getCompound("water"));
         this.steam.readFromNBT(registries, tag.getCompound("steam"));
         this.heat = tag.getInt("heat");
+        this.width = Mth.clamp(tag.getInt("width") | 1, ReactorBlock.WIDTHS[0], ReactorCore.WIDTH);
         this.core = readCore();
         this.coreChanged = true;
     }
@@ -343,6 +377,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         ContainerHelper.saveAllItems(tag, this.items, registries);
+        tag.putInt("width", this.width);
         return tag;
     }
 

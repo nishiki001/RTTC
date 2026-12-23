@@ -12,13 +12,13 @@ A reactor is a boiler without coal. **Fuel rods** make heat, **coolant channels*
 
 ![Nuclear Reactor](images/structures/nuclear_reactor.png)
 
-Find **uranium** first: small veins between the bottom of the world and height 16. Then walls of Reactor Casing, windows of Hardened Glass, water in at the back, steam out at the top.
+Find **uranium** first: small veins between the bottom of the world and height 16. Then walls of Reactor Casing, windows of Hardened Glass, water in at the back, steam out at the top. The [smallest](Nuclear.md#the-reactor) is only 3 blocks wide and good for a bit more than half a turbine; this page builds the one with 5.
 
 ## 2. The core
 
 ![The screen of a reactor. Red rods are too hot, green ones are cooled](images/core.png)
 
-Right-click the controller. There are 5×5 places. Three rules are enough:
+Right-click the controller. There are 5×5 places, as many in a row as the reactor is wide. Three rules are enough:
 
 - A **fuel rod** makes 4 heat, and 4 more for each other rod that touches it. So rods together make far more out of the same uranium.
 - A **coolant channel** takes 6 heat from each rod it touches.
