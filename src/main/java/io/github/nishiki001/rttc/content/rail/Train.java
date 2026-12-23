@@ -13,7 +13,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
@@ -344,6 +347,9 @@ final class Train {
         if (this.mayLeave || pilot != null && !pilot.nextStop().station().equals(Stations.of(level).name(pos))) {
             return false;
         }
+        if (this.here == 0 && Stations.of(level).name(pos) != null) {
+            announce(Component.translatable("message.rttc.station.name", Stations.of(level).name(pos)));
+        }
         if (this.here++ % LOOK_INTERVAL == 0) {
             Timetable.of(level).waits(pos, level.getGameTime());
         }
@@ -363,9 +369,20 @@ final class Train {
             } else {
                 pilot.goOn();
                 this.autopilot.forget();
+                announce(Component.translatable("message.rttc.schedule.next", pilot.nextStop().station()));
             }
         }
         return !this.mayLeave;
+    }
+
+    /** To everybody on board. */
+    private void announce(Component text) {
+        for (AbstractMinecart cart : this.carts) {
+            if (cart.getFirstPassenger() instanceof Player player) {
+                player.displayClientMessage(text, true);
+                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.5F, 1.2F);
+            }
+        }
     }
 
     private boolean isDone(Schedule.Leave leave) {

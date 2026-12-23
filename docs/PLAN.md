@@ -313,6 +313,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)
 - [x] Schedules like in Create: a list of named stations with a condition for leaving each (time, loaded, empty, redstone), given to a locomotive, which then finds its own way over switches. Own design, no code or textures of Create.
 - [x] Trains go through portals to other dimensions, whole, with their couplings and cargo.
+- [x] A chime and the name of the station for everybody on board.
 - [x] Decided: running locomotives keep their chunks loaded and really drive, and signal rails keep trains apart. Was: what a train does in unloaded chunks (keep them loaded, or move it on paper like the Moon rocket), and how two trains on one track don't crash.
 
 ## Milestones

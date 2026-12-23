@@ -79,6 +79,7 @@ A redstone signal at the station rail always sends it on. All other stations it 
 - A junction is a **normal, level rail with rails on three or four sides**. Put at least one other rail between two junctions. Nothing else is needed, no levers and no redstone.
 - **Platforms:** give several station rails the same name, and the train takes the nearest one that is free.
 - It takes the shortest way, and turns round at the start if that is better.
+- Everybody on board hears a chime and reads the name of the station when the train stops, and the next stop when it leaves.
 - When there is no way, it waits, tells you so when you right-click it, and looks again every 10 seconds.
 - Several trains still need [Signal Rails](#signal-rail), also in front of junctions.
 - To take the schedule out, right-click the locomotive with a **Wrench**.

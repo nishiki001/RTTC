@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -787,5 +788,25 @@ public final class MoonTests {
             clearPad(h);
             h.succeed();
         });
+    }
+
+    /** The screen of a pad that has just been rebuilt in the other size: the client gets the new size first, or its buttons would be others than the server's. */
+    @GameTest(template = "empty")
+    public static void rebuiltPadHasItsButtons(GameTestHelper h) {
+        clearPad(h);
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.SMALL);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (Rocket size : new Rocket[] {Rocket.LARGE, Rocket.SMALL}) {
+            rebuildPad(h, LARGE_AT, size);
+            control.onOpen(player);
+            h.assertTrue(control.rocket() == size, "should see at once that it is " + size);
+            MissionControlBlockEntity client = new MissionControlBlockEntity(control.getBlockPos(), control.getBlockState());
+            client.setLevel(h.getLevel());
+            client.loadWithComponents(control.getUpdatePacket().getTag(), h.getLevel().registryAccess());
+            PanelMenu here = new PanelMenu(1, player.getInventory(), control), there = new PanelMenu(1, player.getInventory(), client);
+            h.assertTrue(here.buttons == there.buttons && here.gauges == there.gauges, size + ": " + here.buttons + " buttons, but the client has " + there.buttons);
+        }
+        clearPad(h);
+        h.succeed();
     }
 }
