@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:bee_tower",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:grand_apiary"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.grand_apiary.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:grand_apiary"
+    },
+    "title": {
+      "translate": "advancements.rttc.grand_apiary.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

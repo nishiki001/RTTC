@@ -19,7 +19,17 @@ public enum BeeBreed implements StringRepresentable {
     ORCHARD(MEADOW, FOREST, BeeClimate.MILD, BeeClimate.MILD),
     GOLDEN(MEADOW, DUNE, BeeClimate.MILD, BeeClimate.HOT),
     DUSK(FOREST, DUNE, BeeClimate.COLD, BeeClimate.HOT),
-    ROYAL(ORCHARD, DUSK, BeeClimate.MILD, BeeClimate.MILD);
+    ROYAL(ORCHARD, DUSK, BeeClimate.MILD, BeeClimate.MILD),
+    // these are bred and live only in a grand apiary, and their combs have raw materials in them
+    SMOKY(FOREST, GOLDEN, BeeClimate.MILD, BeeClimate.HOT),
+    RUSTY(DUNE, SMOKY, BeeClimate.HOT, BeeClimate.HOT),
+    VERDIGRIS(ORCHARD, RUSTY, BeeClimate.MILD, BeeClimate.MILD),
+    FROST(FOREST, ROYAL, BeeClimate.COLD, BeeClimate.COLD),
+    EMBER(DUSK, RUSTY, BeeClimate.HOT, BeeClimate.HOT),
+    GILDED(ROYAL, RUSTY, BeeClimate.MILD, BeeClimate.HOT),
+    CRYSTAL(FROST, EMBER, BeeClimate.MILD, BeeClimate.MILD),
+    FALLOUT(EMBER, GILDED, BeeClimate.HOT, BeeClimate.HOT),
+    VOID(DUSK, CRYSTAL, BeeClimate.COLD, BeeClimate.COLD);
 
     public static final List<BeeBreed> WILD = List.of(MEADOW, FOREST, DUNE);
     private static final int FULL_SPEED = 100, HALF_SPEED = 50;
@@ -54,6 +64,11 @@ public enum BeeBreed implements StringRepresentable {
     @Nullable
     public static BeeBreed of(ItemStack stack) {
         return stack.getItem() instanceof SwarmItem swarm ? swarm.breed : null;
+    }
+
+    /** Whether only a grand apiary is good enough for them. */
+    public boolean isPicky() {
+        return ordinal() > ROYAL.ordinal();
     }
 
     public boolean isAwake(boolean day, boolean rain) {

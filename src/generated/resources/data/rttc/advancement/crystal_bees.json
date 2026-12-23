@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:grand_apiary",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:crystal_swarm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.crystal_bees.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:crystal_swarm"
+    },
+    "title": {
+      "translate": "advancements.rttc.crystal_bees.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

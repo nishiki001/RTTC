@@ -6,6 +6,15 @@
     "rttc:orchard_comb",
     "rttc:golden_comb",
     "rttc:dusk_comb",
-    "rttc:royal_comb"
+    "rttc:royal_comb",
+    "rttc:smoky_comb",
+    "rttc:rusty_comb",
+    "rttc:verdigris_comb",
+    "rttc:frost_comb",
+    "rttc:ember_comb",
+    "rttc:gilded_comb",
+    "rttc:crystal_comb",
+    "rttc:fallout_comb",
+    "rttc:void_comb"
   ]
 }

@@ -5,13 +5,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.ContainerData;
 
 /** What a hive tells about itself, in numbers that a screen can sync, and in words. */
-public record HiveReport(ContainerData data) {
-    static final int FLOWERS = 0, CLIMATE = 1, YOUNG = 2, BROOD = 3, STATE = 4, PROGRESS = 6, BREED = 8, SIZE = 10;
-    private static final int MOST_SWARMS = 2;
+public record HiveReport(ContainerData data, HiveTier tier) {
+    static final int FLOWERS = 0, CLIMATE = 1, YOUNG = 2, BROOD = 3, SETTING = 4, STORED = 5, STATE = 6;
+    static final int MOST_SWARMS = 4, PROGRESS = STATE + MOST_SWARMS, BREED = PROGRESS + MOST_SWARMS, SIZE = BREED + MOST_SWARMS;
 
     /** What a swarm is doing. */
     public enum State {
-        NONE, WORKING, SLOW, ASLEEP, NO_FLOWERS, BAD_CLIMATE, FULL;
+        NONE, WORKING, SLOW, ASLEEP, NO_FLOWERS, BAD_CLIMATE, FULL, PICKY, BROKEN;
 
         boolean works() {
             return this == WORKING || this == SLOW;
@@ -53,8 +53,10 @@ public record HiveReport(ContainerData data) {
             case WORKING -> Component.translatable("bees.rttc.state.working", this.data.get(FLOWERS), HiveBlockEntity.MOST_FLOWERS);
             case SLOW -> Component.translatable("bees.rttc.state.slow", climate, name);
             case ASLEEP -> Component.translatable("bees.rttc.state.asleep", name);
-            case NO_FLOWERS -> Component.translatable("bees.rttc.state.no_flowers", HiveBlockEntity.RANGE);
+            case NO_FLOWERS -> Component.translatable("bees.rttc.state.no_flowers", this.tier.range);
             case BAD_CLIMATE -> Component.translatable("bees.rttc.state.bad_climate", climate, name);
+            case PICKY -> Component.translatable("bees.rttc.state.picky", name);
+            case BROKEN -> Component.translatable("bees.rttc.state.broken");
             case FULL, NONE -> Component.translatable("bees.rttc.state.full");
         };
     }
@@ -65,5 +67,17 @@ public record HiveReport(ContainerData data) {
         BeeBreed young = breed(YOUNG);
         return young == null ? null : this.data.get(BROOD) < 0 ? Component.translatable("bees.rttc.young.no_home", young.title())
                 : Component.translatable("bees.rttc.young.brood", young.title(), this.data.get(BROOD));
+    }
+
+    /** What the climate is set to, or null while it is as outside. */
+    @Nullable
+    public BeeClimate setting() {
+        int setting = this.data.get(SETTING);
+        return setting == 0 ? null : BeeClimate.values()[setting - 1];
+    }
+
+    /** How much energy there is for that, in percent. */
+    public int stored() {
+        return this.data.get(STORED);
     }
 }

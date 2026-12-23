@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
+import io.github.nishiki001.rttc.content.bees.GrandApiaryBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlockEntity;
@@ -217,6 +218,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",
             () -> BlockEntityType.Builder.of(FeedingTroughBlockEntity::new, ModBlocks.FEEDING_TROUGH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrandApiaryBlockEntity>> GRAND_APIARY = ModRegistries.BLOCK_ENTITY_TYPES.register("grand_apiary",
+            () -> BlockEntityType.Builder.of(GrandApiaryBlockEntity::new, ModBlocks.GRAND_APIARY.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HiveBlockEntity>> HIVE = ModRegistries.BLOCK_ENTITY_TYPES.register("hive",
             () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = ModRegistries.BLOCK_ENTITY_TYPES.register("centrifuge",
@@ -592,7 +596,7 @@ public final class ModBlockEntities {
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> { // the upper half of a tower, too
             HiveBlockEntity hive = ((HiveBlock) state.getBlock()).hive(level, pos, state);
             return hive == null ? null : hive.outside;
-        }, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get());
+        }, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.GRAND_APIARY.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);

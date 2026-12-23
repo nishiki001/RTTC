@@ -1167,6 +1167,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BEE_TOWER).pattern("PAP").pattern("PCP").pattern("PAP")
                 .define('P', ModTags.BRONZE_PLATES).define('A', ModItems.APIARY).define('C', ModItems.BRONZE_CASING)
                 .unlockedBy("has_apiary", has(ModItems.APIARY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRAND_APIARY).pattern("PTP").pattern("CMC").pattern("PTP")
+                .define('P', ModTags.STEEL_PLATES).define('T', ModItems.BEE_TOWER).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_bee_tower", has(ModItems.BEE_TOWER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WOODEN_FRAME).pattern("SSS").pattern("STS").pattern("SSS").define('S', Tags.Items.RODS_WOODEN).define('T', Tags.Items.STRINGS)
                 .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WAXED_FRAME).requires(ModItems.WOODEN_FRAME).requires(ModItems.BEESWAX, 2)
@@ -1188,6 +1191,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 case ORCHARD -> extras.add(new ProcessingRecipe.Extra(ModItems.POLLEN.toStack(), 0.5F));
                 case DUSK -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.GLOWSTONE_DUST), 0.5F));
                 case ROYAL -> extras.add(new ProcessingRecipe.Extra(ModItems.ROYAL_JELLY.toStack(), 0.25F));
+                case SMOKY -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.COAL), 0.5F));
+                case RUSTY -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.RAW_IRON), 0.35F));
+                case VERDIGRIS -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.RAW_COPPER), 0.5F));
+                case FROST -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.QUARTZ), 0.4F));
+                case EMBER -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.REDSTONE), 0.75F));
+                case GILDED -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.RAW_GOLD), 0.2F));
+                case CRYSTAL -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.DIAMOND), 0.04F));
+                case FALLOUT -> extras.add(new ProcessingRecipe.Extra(ModItems.RAW_URANIUM.toStack(), 0.1F));
+                case VOID -> extras.add(new ProcessingRecipe.Extra(new ItemStack(Items.ENDER_PEARL), 0.1F));
                 case MEADOW, GOLDEN -> {}
             }
             output.accept(RTTC.id("centrifuging/" + getItemName(breed.combs().getItem())), new CentrifugingRecipe(Ingredient.of(breed.combs().getItem()), ModItems.BEESWAX.toStack(count), extras), null);

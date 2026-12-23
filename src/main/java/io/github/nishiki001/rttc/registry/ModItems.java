@@ -191,6 +191,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
     public static final DeferredItem<BlockItem> BEEHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEEHOUSE);
     public static final DeferredItem<BlockItem> APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.APIARY);
+    public static final DeferredItem<BlockItem> GRAND_APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GRAND_APIARY);
     public static final DeferredItem<BlockItem> BEE_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEE_TOWER);
     public static final DeferredItem<BlockItem> CENTRIFUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CENTRIFUGE);
     public static final DeferredItem<FrameItem> WOODEN_FRAME = frame("wooden_frame", 50, false, 40), WAXED_FRAME = frame("waxed_frame", 50, false, 160),

@@ -193,6 +193,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BEEHOUSE.get());
                         out.accept(ModItems.APIARY.get());
                         out.accept(ModItems.BEE_TOWER.get());
+                        out.accept(ModItems.GRAND_APIARY.get());
                         ModItems.FRAMES.forEach(frame -> out.accept(frame.get()));
                         ModItems.SWARMS.values().forEach(swarm -> out.accept(swarm.get()));
                         out.accept(ModItems.BEESWAX.get());

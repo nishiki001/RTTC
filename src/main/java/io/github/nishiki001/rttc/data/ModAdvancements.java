@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.moon.Rocket;
@@ -172,6 +173,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("beehouse", "farming", ModItems.BEEHOUSE, placed(ModBlocks.BEEHOUSE.get()), "Full House", "Build a beehouse for a swarm of bees"),
                 task("centrifuge", "beehouse", ModItems.CENTRIFUGE, placed(ModBlocks.CENTRIFUGE.get()), "In a Spin", "Set up a centrifuge for wax and honey"),
                 task("bee_tower", "beehouse", ModItems.BEE_TOWER, placed(ModBlocks.BEE_TOWER.get()), "High Society", "Build a bee tower for two swarms"),
+                goal("grand_apiary", "bee_tower", ModBlocks.GRAND_APIARY, MultiblockTrigger.finished(ModBlocks.GRAND_APIARY.get()), "Bee Our Guest", "Build a Grand Apiary with its own climate"),
+                task("crystal_bees", "grand_apiary", ModItems.SWARMS.get(BeeBreed.CRYSTAL), has(ModItems.SWARMS.get(BeeBreed.CRYSTAL)), "Diamonds from Dandelions", "Breed Crystal Bees out of a frosty and a fiery parent"),
                 task("royal_jelly", "bee_tower", ModItems.ROYAL_JELLY, has(ModItems.ROYAL_JELLY), "Your Majesty", "Breed Royal Bees and taste what they make"),
                 task("paint_sprayer", "iron", ModItems.PAINT_SPRAYER, has(ModItems.PAINT_SPRAYER), "Fresh Coat", "Make a paint sprayer"),
                 task("phonograph", "coke_oven", ModItems.PHONOGRAPH, placed(ModBlocks.PHONOGRAPH.get()), "Music While You Work", "Put up a phonograph"),

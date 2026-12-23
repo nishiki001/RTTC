@@ -37,3 +37,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** chairs to sit on, tables that join into large ones, and cupboards (a chest that opens to the front), all in two woods of your choice from the Woodworking Bench. Table lamps and curtains in 16 colours: curtains that hang together open together, by hand or with redstone.
 - **How to get it:** planks and wool.
 - **Not tried by hand:** hanging a large curtain block by block.
+
+### Grand Apiary
+- **What:** a glass building around one large comb, for 4 swarms and 6 frames. A button makes it cold, mild or hot with 400 W, and then the bees work day and night.
+- **Also:** nine new kinds of bees that live only there. Their combs have coal, raw iron, raw copper, quartz, redstone, raw gold, diamonds, raw uranium or ender pearls in them.
+- **How to get it:** two Bee Towers, steel and circuits; 58 Treated Planks, glass, honeycomb blocks and bronze casings for the building.
+- **Not tried by hand:** breeding the whole family tree from wild bees to Void Bees.

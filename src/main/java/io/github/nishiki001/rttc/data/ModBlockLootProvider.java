@@ -254,6 +254,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GREENHOUSE.get());
         dropSelf(ModBlocks.FUSION_REACTOR.get());
         dropSelf(ModBlocks.LOADING_STATION.get());
+        dropSelf(ModBlocks.GRAND_APIARY.get());
         dropSelf(ModBlocks.WOODWORKING_BENCH.get());
         ModBlocks.WOODWORK.forEach(work -> add(work.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(TwoWoodsBlock.FIRST).copy(TwoWoodsBlock.SECOND)))))));

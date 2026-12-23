@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryCellBlock;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
+import io.github.nishiki001.rttc.content.bees.GrandApiaryBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
@@ -313,6 +314,7 @@ public final class ModBlocks {
     public static final DeferredBlock<HiveBlock> BEEHOUSE = ModRegistries.BLOCKS.register("beehouse", () -> new HiveBlock(HiveTier.BEEHOUSE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
     public static final DeferredBlock<HiveBlock> APIARY = ModRegistries.BLOCKS.register("apiary", () -> new HiveBlock(HiveTier.APIARY, treatedWood().noOcclusion()));
     public static final DeferredBlock<BeeTowerBlock> BEE_TOWER = ModRegistries.BLOCKS.register("bee_tower", () -> new BeeTowerBlock(treatedWood().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<GrandApiaryBlock> GRAND_APIARY = ModRegistries.BLOCKS.register("grand_apiary", () -> new GrandApiaryBlock(treatedWood()));
     public static final DeferredBlock<CentrifugeBlock> CENTRIFUGE = ModRegistries.BLOCKS.register("centrifuge",
             () -> new CentrifugeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ShearerBlock> SHEARER = ModRegistries.BLOCKS.register("shearer", () -> new ShearerBlock(treatedWood().noOcclusion()));

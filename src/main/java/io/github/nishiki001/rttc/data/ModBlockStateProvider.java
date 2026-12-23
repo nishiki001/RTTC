@@ -1106,6 +1106,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile house = beehouse(), apiary = apiary();
         horizontalBlock(ModBlocks.BEEHOUSE.get(), state -> house);
         horizontalBlock(ModBlocks.APIARY.get(), state -> apiary);
+        ModelFile grand = models().orientable("grand_apiary", modLoc("block/treated_planks"), modLoc("block/grand_apiary_front"), modLoc("block/treated_planks"));
+        horizontalBlock(ModBlocks.GRAND_APIARY.get(), state -> grand);
         BlockModelBuilder lower = hiveModel("bee_tower"), upper = hiveModel("bee_tower_top"), whole = hiveModel("bee_tower_whole");
         towerBottom(lower);
         towerTop(upper, 0);

@@ -4,16 +4,20 @@ import java.util.Arrays;
 
 /** Homes for bees: how many swarms and frames go in, how many stacks of combs, and how many flowers' visits a comb takes. */
 public enum HiveTier {
-    BEEHOUSE(1, 0, 24, 1, 2), APIARY(1, 1, 18, 2, 3), BEE_TOWER(2, 3, 18, 2, 3, 2);
+    BEEHOUSE(1, 0, 24, 5, 2, 1, 2), APIARY(1, 1, 18, 5, 2, 2, 3), BEE_TOWER(2, 3, 18, 5, 2, 2, 3, 2), GRAND_APIARY(4, 6, 18, 8, 4, 3, 4, 3);
 
     public final int swarms, frames, outputs, effort;
+    /** How far bees fly to flowers and to other hives. */
+    public final int range, upAndDown;
     /** How many slots for combs are in each row on the screen, where they look like a comb themselves. */
     final int[] rows;
 
-    HiveTier(int swarms, int frames, int effort, int... rows) {
+    HiveTier(int swarms, int frames, int effort, int range, int upAndDown, int... rows) {
         this.swarms = swarms;
         this.frames = frames;
         this.effort = effort;
+        this.range = range;
+        this.upAndDown = upAndDown;
         this.rows = rows;
         this.outputs = Arrays.stream(rows).sum();
     }

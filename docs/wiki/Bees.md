@@ -30,6 +30,7 @@ A Bee Smoker is good for 64 nests. Charcoal does instead of coal.
 | Beehouse | 1 | none | 3 | 4 minutes | 50 seconds |
 | Apiary | 1 | 1 | 5 | 3 minutes | 40 seconds |
 | Bee Tower | 2 | 3 | 7 | 3 minutes for each swarm | 40 seconds |
+| [Grand Apiary](#grand-apiary) | 4 | 6 | 10 | 3 minutes for each swarm | 40 seconds |
 
 **Beehouse**
 
@@ -150,6 +151,44 @@ It takes **5 minutes** of work, and the parents stay.
 - **In simple hives:** two hives with bees and an empty one, all within 5 blocks of each other. The young bees move into the empty one.
 
 **Two breeds that go together** make the new one from the table, and **two of the same** another swarm of that breed. Others, such as Forest and Golden, don't have young ones. The screen shows who is coming and how far it is. Keep other hives further away, or the wrong pair may use the empty one.
+
+## Grand Apiary
+
+![Grand Apiary](images/structures/grand_apiary.png)
+
+A building for **4 swarms** and **6 frames**. Its bees fly **8 blocks** far and 4 high to their flowers. All frames count for everybody, but each comb wears out **only one** of them, in turn.
+
+| | | |
+|---|---|---|
+| Steel Plate | Bee Tower | Steel Plate |
+| Circuit | Machine Casing | Circuit |
+| Steel Plate | Bee Tower | Steel Plate |
+
+It takes 58 Treated Planks, 24 Hardened Glass or Glass, 18 Honeycomb Blocks and 8 Bronze Casings. The Grand Apiary itself is in the middle of the lowest layer, with its front outside. Right-click it, and it shows what is missing. JEI has the plan.
+
+![The screen: swarms, frames and combs, and the button for the climate](images/grand_apiary_screen.png)
+
+**Climate:** the button at the top goes from *As outside* to *Cold*, *Mild* and *Hot*. Anything but the first takes **400 W** through an **Energy Hatch** in the lowest layer, and there are lamps in it, too: **the bees work day and night, in any weather**. Without enough power it is as outside again.
+
+An **Item Hatch** in the lowest layer lets pipes put swarms and frames in and take combs and young swarms out.
+
+### Bees that dig
+
+These are bred **and work only in a Grand Apiary**. Everything else is as in a Bee Tower: two swarms that go together have young ones after 5 minutes. If there are several pairs, they take turns, as long as you take the young ones out.
+
+| Bees | From | Climate | A comb also gives |
+|---|---|---|---|
+| Smoky | Forest and Golden | mild, hot | Coal, every 2nd time |
+| Rusty | Dune and Smoky | hot | Raw Iron, 35 of 100 |
+| Verdigris | Orchard and Rusty | mild | Raw Copper, every 2nd time |
+| Frost | Forest and Royal | cold | Nether Quartz, 40 of 100 |
+| Ember | Dusk and Rusty | hot | Redstone, 3 of 4 times |
+| Gilded | Royal and Rusty | mild, hot | Raw Gold, 20 of 100 |
+| Crystal | Frost and Ember | mild | Diamond, 4 of 100 |
+| Fallout | Ember and Gilded | hot | Raw Uranium, 10 of 100 |
+| Void | Dusk and Crystal | cold | Ender Pearl, 10 of 100 |
+
+**Frost and Ember Bees** like opposite climates. Set it to *Mild*, and both work at half speed; with an **Insulated Frame** both work at full speed.
 
 ## What else to make
 

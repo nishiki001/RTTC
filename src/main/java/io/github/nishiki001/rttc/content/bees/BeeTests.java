@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.bees;
 
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.machine.Described;
@@ -295,6 +297,83 @@ public final class BeeTests {
         h.assertTrue(house.breed(0) == BeeBreed.DUNE && player.getMainHandItem().getCount() == 1, "one moves in, and only one");
         h.getLevel().destroyBlock(h.absolutePos(ONE), true);
         h.assertItemEntityPresent(ModItems.SWARMS.get(BeeBreed.DUNE).get(), ONE, 2);
+        h.succeed();
+    }
+
+    private static GrandApiaryBlockEntity grand(GameTestHelper h, BeeBreed... breeds) {
+        BlockPos at = new BlockPos(2, 1, 1);
+        ElectricTests.build(h, at, ModBlocks.GRAND_APIARY.get());
+        flower(h, new BlockPos(6, 2, 1), Blocks.DANDELION);
+        GrandApiaryBlockEntity apiary = h.getBlockEntity(at);
+        for (int i = 0; i < breeds.length; i++) {
+            apiary.items.setStackInSlot(i, ModItems.SWARMS.get(breeds[i]).toStack());
+        }
+        return apiary;
+    }
+
+    /** Hot bees in a mild place: only with power, and that comes through a hatch. Then they work at night, too. */
+    @GameTest(template = EMPTY)
+    public static void grandApiaryMakesItsClimate(GameTestHelper h) {
+        GrandApiaryBlockEntity apiary = grand(h, BeeBreed.RUSTY);
+        Item comb = ModItems.COMBS.get(BeeBreed.RUSTY).get();
+        work(h, apiary, HiveTier.GRAND_APIARY.effort);
+        h.assertTrue(count(apiary, comb) == 0, "half as fast in a mild climate");
+        work(h, apiary, HiveTier.GRAND_APIARY.effort);
+        h.assertTrue(count(apiary, comb) == 1, "but not slower than that");
+        for (int i = 0; i < 3; i++) {
+            apiary.nextClimate(); // hot
+        }
+        apiary.work(h.getLevel(), false, true);
+        h.assertTrue(!apiary.isLit(), "nothing without power");
+        BlockPos hatch = new BlockPos(1, 1, 1);
+        h.setBlock(hatch, ModBlocks.ENERGY_HATCH.get());
+        EnergyHatchBlockEntity power = h.getBlockEntity(hatch);
+        for (int i = 0; i < HiveTier.GRAND_APIARY.effort; i++) {
+            power.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+            apiary.work(h.getLevel(), false, true);
+        }
+        h.assertTrue(count(apiary, comb) == 2 && power.energy.energy() == 0, "at full speed on a rainy night");
+        h.succeed();
+    }
+
+    /** One pair after the other, and picky ones nowhere else. */
+    @GameTest(template = EMPTY)
+    public static void grandApiaryBreedsPickyBees(GameTestHelper h) {
+        GrandApiaryBlockEntity apiary = grand(h, BeeBreed.FOREST, BeeBreed.GOLDEN, BeeBreed.DUNE);
+        work(h, apiary, 2 * HiveBlockEntity.BROOD);
+        h.assertTrue(count(apiary, ModItems.SWARMS.get(BeeBreed.SMOKY).get()) == 1 && count(apiary, ModItems.SWARMS.get(BeeBreed.DUSK).get()) == 1, "both that these three can have");
+        apiary.items.setStackInSlot(0, ItemStack.EMPTY);
+        apiary.items.setStackInSlot(1, ItemStack.EMPTY);
+        apiary.items.setStackInSlot(2, ItemStack.EMPTY);
+        HiveBlockEntity tower = hive(h, new BlockPos(6, 4, 6), ModBlocks.BEE_TOWER.get(), BeeBreed.FOREST, BeeBreed.GOLDEN);
+        flower(h, new BlockPos(6, 5, 1), Blocks.DANDELION);
+        work(h, tower, HiveBlockEntity.BROOD);
+        h.assertTrue(count(tower, ModItems.SWARMS.get(BeeBreed.SMOKY).get()) == 0, "not in a tower");
+        tower.items.setStackInSlot(0, ModItems.SWARMS.get(BeeBreed.SMOKY).toStack());
+        h.assertTrue(new HiveReport(((HiveMenu) tower.createMenu(1, player(h, "keeper").getInventory(), player(h, "keeper"))).report.data(), tower.tier).state(0) == HiveReport.State.PICKY, "and they don't work there");
+        h.succeed();
+    }
+
+    /** Frames take turns, hatches carry items, and with a hole in the wall everybody stops. */
+    @GameTest(template = EMPTY)
+    public static void grandApiaryNeedsItsWalls(GameTestHelper h) {
+        GrandApiaryBlockEntity apiary = grand(h, BeeBreed.MEADOW);
+        BlockPos hatch = new BlockPos(3, 1, 1);
+        h.setBlock(hatch, ModBlocks.ITEM_HATCH.get());
+        IItemHandler outside = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(hatch), Direction.NORTH);
+        for (int i = 0; i < 2; i++) {
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(outside, ModItems.WAXED_FRAME.toStack(), false).isEmpty(), "frames go in through a hatch");
+        }
+        work(h, apiary, HiveTier.GRAND_APIARY.effort);
+        int slot = HiveTier.GRAND_APIARY.swarms;
+        h.assertTrue(count(apiary, Items.HONEYCOMB) == 2 && apiary.items.getStackInSlot(slot).getDamageValue() == 1 && apiary.items.getStackInSlot(slot + 1).getDamageValue() == 1, "each frame wore once for two combs");
+        h.setBlock(new BlockPos(2, 5, 3), Blocks.AIR);
+        work(h, apiary, HiveTier.GRAND_APIARY.effort);
+        h.assertTrue(count(apiary, Items.HONEYCOMB) == 2, "nobody works in a ruin");
+        CompoundTag saved = apiary.saveWithoutMetadata(h.getLevel().registryAccess());
+        apiary.nextClimate();
+        apiary.loadWithComponents(saved, h.getLevel().registryAccess());
+        h.assertTrue(apiary.climateControl(HiveReport.SETTING) == 0 && count(apiary, Items.HONEYCOMB) == 2, "it remembers");
         h.succeed();
     }
 

@@ -1,0 +1,25 @@
+{
+  "type": "rttc:centrifuging",
+  "extras": [
+    {
+      "item": {
+        "count": 1,
+        "id": "rttc:honey"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "minecraft:coal"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "rttc:smoky_comb"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:beeswax"
+  }
+}

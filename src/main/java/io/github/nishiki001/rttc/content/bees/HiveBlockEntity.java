@@ -28,14 +28,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /** Swarms, frames and combs, and how far it is with the next comb and the next young swarm. */
 public class HiveBlockEntity extends BlockEntity implements Described, MenuProvider {
-    /** How far bees fly to flowers and to other hives, and how many kinds of flowers make them faster. */
-    public static final int RANGE = 5, UP_AND_DOWN = 2, MOST_FLOWERS = 5;
+    /** How many kinds of flowers make bees faster. */
+    public static final int MOST_FLOWERS = 5;
     /** Steps with a pair and room for the young swarm until that is there: five minutes. */
     static final int BROOD = 30;
     private static final int EVENING = 13000, PERCENT = 100;
@@ -69,8 +70,9 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
                 case HiveReport.CLIMATE -> HiveBlockEntity.this.around.climate.ordinal();
                 case HiveReport.YOUNG -> HiveReport.number(HiveBlockEntity.this.young);
                 case HiveReport.BROOD -> HiveBlockEntity.this.hasHome ? HiveBlockEntity.this.brood * PERCENT / BROOD : -1;
+                case HiveReport.SETTING, HiveReport.STORED -> climateControl(index);
                 default -> {
-                    int swarm = index % 2;
+                    int swarm = (index - HiveReport.STATE) % HiveReport.MOST_SWARMS;
                     if (swarm >= HiveBlockEntity.this.tier.swarms) {
                         yield 0;
                     }
@@ -90,7 +92,11 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
     };
 
     public HiveBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.HIVE.get(), pos, state);
+        this(ModBlockEntities.HIVE.get(), pos, state);
+    }
+
+    protected HiveBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
         this.tier = ((HiveBlock) state.getBlock()).tier;
         this.progress = new int[this.tier.swarms];
         this.states = new HiveReport.State[this.tier.swarms];
@@ -162,6 +168,25 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         }
     }
 
+    /** Whether all of it is there. */
+    protected boolean isWhole(ServerLevel level) {
+        return true;
+    }
+
+    protected BeeClimate climate(ServerLevel level) {
+        return BeeClimate.at(level, this.worldPosition);
+    }
+
+    /** Then they work day and night, in any weather. */
+    protected boolean isLit() {
+        return false;
+    }
+
+    /** For the screen: {@link HiveReport#SETTING} and {@link HiveReport#STORED}. */
+    protected int climateControl(int index) {
+        return 0;
+    }
+
     void work(ServerLevel level, boolean day, boolean rain) {
         refresh(level, day, rain);
         this.working = true;
@@ -193,15 +218,38 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         this.progress[swarm] += breed.speed(this.around.flowers) * bonus * breed.speedIn(this.around.climate, isInsulated()) / PERCENT;
         while (this.progress[swarm] >= whole && hasRoom() && this.items.store(breed.combs())) {
             this.progress[swarm] -= whole;
-            for (int slot = this.tier.swarms; slot < this.tier.inputs(); slot++) {
-                ItemStack frame = this.items.getStackInSlot(slot).copy();
-                if (!frame.isEmpty()) {
-                    frame.hurtAndBreak(1, level, null, item -> {});
-                    this.items.setStackInSlot(slot, frame);
-                }
-            }
+            wearFrames(level);
         }
         this.progress[swarm] = Math.min(this.progress[swarm], whole);
+    }
+
+    /** All of them, but those of a grand apiary take turns. */
+    private void wearFrames(ServerLevel level) {
+        int freshest = -1;
+        for (int slot = this.tier.swarms; slot < this.tier.inputs(); slot++) {
+            ItemStack frame = this.items.getStackInSlot(slot);
+            if (frame.isEmpty()) {
+                continue;
+            }
+            if (this.tier != HiveTier.GRAND_APIARY) {
+                wear(level, slot);
+            } else if (freshest < 0 || left(frame) > left(this.items.getStackInSlot(freshest))) {
+                freshest = slot;
+            }
+        }
+        if (freshest >= 0) {
+            wear(level, freshest);
+        }
+    }
+
+    private static int left(ItemStack frame) {
+        return frame.getMaxDamage() - frame.getDamageValue();
+    }
+
+    private void wear(ServerLevel level, int slot) {
+        ItemStack frame = this.items.getStackInSlot(slot).copy();
+        frame.hurtAndBreak(1, level, null, item -> {});
+        this.items.setStackInSlot(slot, frame);
     }
 
     private boolean isInsulated() {
@@ -214,17 +262,18 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
     }
 
     /** Looks around and finds out what everybody does; without doing any work. */
-    private void refresh(ServerLevel level, boolean day, boolean rain) {
+    protected final void refresh(ServerLevel level, boolean day, boolean rain) {
         this.looked = true;
-        boolean awake = false, busy = false, room = hasRoom();
+        boolean awake = false, busy = false, room = hasRoom(), whole = isWhole(level), lit = isLit();
         for (int i = 0; i < this.tier.swarms; i++) {
-            awake |= breed(i) != null && breed(i).isAwake(day, rain);
+            awake |= whole && breed(i) != null && (lit || breed(i).isAwake(day, rain));
         }
         this.around = awake ? look(level) : NOTHING;
         for (int i = 0; i < this.tier.swarms; i++) {
             BeeBreed breed = breed(i);
             int speed = breed == null ? 0 : breed.speedIn(this.around.climate, isInsulated());
-            this.states[i] = breed == null ? HiveReport.State.NONE : !breed.isAwake(day, rain) ? HiveReport.State.ASLEEP : speed == 0 ? HiveReport.State.BAD_CLIMATE
+            this.states[i] = breed == null ? HiveReport.State.NONE : !whole ? HiveReport.State.BROKEN : breed.isPicky() && this.tier != HiveTier.GRAND_APIARY ? HiveReport.State.PICKY
+                    : !lit && !breed.isAwake(day, rain) ? HiveReport.State.ASLEEP : speed == 0 ? HiveReport.State.BAD_CLIMATE
                     : this.around.flowers == 0 ? HiveReport.State.NO_FLOWERS : !room ? HiveReport.State.FULL : speed < PERCENT ? HiveReport.State.SLOW : HiveReport.State.WORKING;
             busy |= this.states[i].works();
         }
@@ -238,27 +287,46 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
                 this.brood = 0;
             }
         }
-        this.hasHome = this.young != null && (this.tier.swarms > 1 ? !isWaiting(this.young) && hasRoom() : this.around.empty != null);
+        this.hasHome = whole && this.young != null && (this.tier.swarms > 1 ? !isWaiting(this.young) && hasRoom() : this.around.empty != null);
     }
 
-    /** From the two that live here, or else from one of them and a neighbour; rather a new breed than one of the same. */
+    /** From two that live here, or else from one of them and a neighbour; rather a new breed than one of the same, and rather one that isn't waiting already. */
     @Nullable
     private BeeBreed nextYoung() {
-        BeeBreed one = breed(0), two = this.tier.swarms > 1 ? breed(1) : null;
-        BeeBreed inside = one == null || two == null ? null : BeeBreed.cross(one, two);
-        if (inside != null) {
-            return inside;
-        }
+        Set<BeeBreed> fresh = EnumSet.noneOf(BeeBreed.class);
         BeeBreed same = null;
         for (int i = 0; i < this.tier.swarms; i++) {
-            for (BeeBreed neighbour : this.around.neighbours) {
-                BeeBreed young = breed(i) == null ? null : BeeBreed.cross(breed(i), neighbour);
-                if (young != null && young != breed(i)) {
-                    return young;
-                }
-                same = young == null ? same : young;
+            for (int j = i + 1; j < this.tier.swarms; j++) {
+                same = cross(breed(i), breed(j), fresh, same);
             }
         }
+        if (fresh.isEmpty() && same == null) {
+            for (int i = 0; i < this.tier.swarms; i++) {
+                for (BeeBreed neighbour : this.around.neighbours) {
+                    same = cross(breed(i), neighbour, fresh, same);
+                }
+            }
+        }
+        if (fresh.isEmpty()) {
+            return same;
+        }
+        if (fresh.contains(this.young) && !isWaiting(this.young)) {
+            return this.young; // it goes on with what it has begun
+        }
+        return fresh.stream().filter(breed -> !isWaiting(breed)).findFirst().orElse(fresh.iterator().next());
+    }
+
+    /** Adds what comes out of them if that is a new breed, and returns the first of those that are the same as their parents. */
+    @Nullable
+    private BeeBreed cross(@Nullable BeeBreed one, @Nullable BeeBreed other, Set<BeeBreed> fresh, @Nullable BeeBreed same) {
+        BeeBreed young = one == null || other == null ? null : BeeBreed.cross(one, other);
+        if (young == null || young.isPicky() && this.tier != HiveTier.GRAND_APIARY) {
+            return same;
+        }
+        if (young == one && young == other) {
+            return same == null ? young : same;
+        }
+        fresh.add(young);
         return same;
     }
 
@@ -272,11 +340,12 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         return false;
     }
 
-    private Surroundings look(Level level) {
+    private Surroundings look(ServerLevel level) {
         Set<Block> flowers = new HashSet<>();
         Set<BeeBreed> neighbours = EnumSet.noneOf(BeeBreed.class);
         HiveBlockEntity empty = null;
-        for (BlockPos pos : BlockPos.betweenClosed(this.worldPosition.offset(-RANGE, -UP_AND_DOWN, -RANGE), this.worldPosition.offset(RANGE, UP_AND_DOWN, RANGE))) {
+        int range = this.tier.range, height = this.tier.upAndDown;
+        for (BlockPos pos : BlockPos.betweenClosed(this.worldPosition.offset(-range, -height, -range), this.worldPosition.offset(range, height, range))) {
             if (!level.isLoaded(pos)) {
                 continue;
             }
@@ -294,11 +363,11 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
                 }
             }
         }
-        return new Surroundings(flowers.size(), BeeClimate.at(level, this.worldPosition), neighbours, empty);
+        return new Surroundings(flowers.size(), climate(level), neighbours, empty);
     }
 
     /** By the clock, because a thunderstorm at noon counts as night for {@link Level#isDay}. */
-    static boolean isDay(Level level) {
+    protected static boolean isDay(Level level) {
         return Math.floorMod(level.getDayTime(), Level.TICKS_PER_DAY) < EVENING;
     }
 
@@ -324,7 +393,7 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         if (!this.looked && this.level instanceof ServerLevel server) {
             refresh(server, isDay(server), server.isRaining());
         }
-        HiveReport report = new HiveReport(this.data);
+        HiveReport report = new HiveReport(this.data, this.tier);
         Component young = report.young();
         return young == null ? report.work() : Component.empty().append(report.work()).append(". ").append(young);
     }
