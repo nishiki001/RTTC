@@ -232,7 +232,7 @@ public final class MoonTests {
         h.assertTrue(diver.canBreathe(), "or with a helmet");
         AirSupplies air = new AirSupplies();
         air.supply(BlockPos.ZERO, 100);
-        h.assertTrue(air.reach(new Vec3(0, AreaMachineBlockEntity.RADIUS - 1, 0), 120) && !air.reach(new Vec3(0, AreaMachineBlockEntity.RADIUS + 2, 0), 120) && !air.reach(Vec3.ZERO, 200), "near it, and only while it runs");
+        h.assertTrue(air.reach(new Vec3(0, AuraBlockEntity.RADIUS - 1, 0), 120) && !air.reach(new Vec3(0, AuraBlockEntity.RADIUS + 2, 0), 120) && !air.reach(Vec3.ZERO, 200), "near it, and only while it runs");
         h.succeed();
     }
 
@@ -242,12 +242,12 @@ public final class MoonTests {
         LifeSupportBlockEntity support = h.getBlockEntity(AT);
         Vec3 near = Vec3.atCenterOf(h.absolutePos(AT.above(2)));
         support.second(h.getLevel(), true);
-        h.assertTrue(!h.getBlockState(AT).getValue(AreaMachineBlock.LIT) && !AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "nothing without power");
+        h.assertTrue(!h.getBlockState(AT).getValue(AuraBlock.LIT) && !AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "nothing without power");
         support.energy.set(1000);
         support.second(h.getLevel(), false);
         h.assertTrue(support.energy.energy() == 1000, "nobody there: costs nothing");
         support.second(h.getLevel(), true);
-        h.assertTrue(support.energy.energy() == 1000 - LifeSupportBlockEntity.WATTS && h.getBlockState(AT).getValue(AreaMachineBlock.LIT) && AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "air");
+        h.assertTrue(support.energy.energy() == 1000 - LifeSupportBlockEntity.WATTS && h.getBlockState(AT).getValue(AuraBlock.LIT) && AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "air");
         h.succeed();
     }
 

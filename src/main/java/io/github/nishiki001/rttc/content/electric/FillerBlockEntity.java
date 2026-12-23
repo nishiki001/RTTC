@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.core.component.DataComponents;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.Output;
 import io.github.nishiki001.rttc.network.BlockNetworks;
@@ -166,7 +168,7 @@ public class FillerBlockEntity extends AreaMachineBlockEntity {
         if (!(stack.getItem() instanceof BlockItem item) || item.getBlock() instanceof EntityBlock) {
             return null;
         }
-        BlockState state = item.getBlock().defaultBlockState();
+        BlockState state = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).apply(item.getBlock().defaultBlockState());
         if (state.hasProperty(LeavesBlock.PERSISTENT)) {
             state = state.setValue(LeavesBlock.PERSISTENT, true); // as if a player had put them there
         }

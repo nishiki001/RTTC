@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:beetroot"
+    },
+    "C": {
+      "tag": "c:foods/cheese"
+    },
+    "F": {
+      "item": "rttc:flour"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:raw_pizza"
+  }
+}

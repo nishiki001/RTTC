@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:steam_engine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:hang_glider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.hang_glider.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:hang_glider"
+    },
+    "title": {
+      "translate": "advancements.rttc.hang_glider.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

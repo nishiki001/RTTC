@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.core.SectionPos;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -30,9 +32,9 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Not under a ruin. */
     private static boolean isClear(WorldGenLevel level, BlockPos middle, int reach) {
-        for (int x = -reach; x <= reach; x += 2 * reach) {
-            for (int z = -reach; z <= reach; z += 2 * reach) {
-                if (level.getChunk(middle.offset(x, 0, z)).hasAnyStructureReferences()) {
+        for (int x = SectionPos.blockToSectionCoord(middle.getX() - reach); x <= SectionPos.blockToSectionCoord(middle.getX() + reach); x++) {
+            for (int z = SectionPos.blockToSectionCoord(middle.getZ() - reach); z <= SectionPos.blockToSectionCoord(middle.getZ() + reach); z++) {
+                if (level.getChunk(x, z, ChunkStatus.EMPTY).hasAnyStructureReferences()) {
                     return false;
                 }
             }

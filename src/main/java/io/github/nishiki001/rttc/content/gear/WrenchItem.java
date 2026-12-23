@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -26,14 +28,14 @@ public class WrenchItem extends Item {
         super(properties.stacksTo(1));
     }
 
-    /** Before the block opens its screen. */
+    /** Before the block opens its screen. Not from the other hand: what a block drops is up to the tool in the main one. */
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
         Player player = context.getPlayer();
-        if (player == null || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) {
+        if (player == null || context.getHand() != InteractionHand.MAIN_HAND || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) {
             return InteractionResult.PASS;
         }
         if (player.isSecondaryUseActive()) {
@@ -65,6 +67,12 @@ public class WrenchItem extends Item {
         }
         level.setBlockAndUpdate(pos, turned);
         level.invalidateCapabilities(pos); // its sides are others now
+        if (state.isSignalSource()) { // it gets its signal from elsewhere, and gives it elsewhere, also through a block
+            level.neighborChanged(pos, turned.getBlock(), pos);
+            for (Direction side : Direction.values()) {
+                level.updateNeighborsAt(pos.relative(side), turned.getBlock());
+            }
+        }
         return true;
     }
 

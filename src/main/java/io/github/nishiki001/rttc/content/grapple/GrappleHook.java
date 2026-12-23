@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.grapple;
 
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import javax.annotation.Nullable;
@@ -56,7 +59,7 @@ public class GrappleHook extends Entity {
         super.tick();
         Player owner = owner();
         if (!level().isClientSide && (owner == null || !holds(owner) || this.tickCount > MOST || this.hopped > CLIMB)) {
-            discard();
+            letGo();
         } else if (owner != null) {
             if (this.onwards == null) {
                 this.onwards = position().subtract(owner.position()).multiply(1, 0, 1).normalize();
@@ -70,6 +73,21 @@ public class GrappleHook extends Entity {
                 pull(owner);
             }
         }
+    }
+
+    /** The hook wears out now and not when it is thrown, or the last throw would let them fall. */
+    void letGo() {
+        Player owner = owner();
+        if (owner != null) {
+            for (InteractionHand hand : InteractionHand.values()) {
+                ItemStack stack = owner.getItemInHand(hand);
+                if (stack.is(ModItems.GRAPPLING_HOOK)) {
+                    stack.hurtAndBreak(1, owner, LivingEntity.getSlotForHand(hand));
+                    break;
+                }
+            }
+        }
+        discard();
     }
 
     /** The rope is only there until they arrive. */
@@ -89,7 +107,7 @@ public class GrappleHook extends Entity {
             this.nearest = left;
             this.sinceNearer = 0;
         }
-        return way.horizontalDistance() < BESIDE && way.y < BELOW || ++this.sinceNearer > STUCK;
+        return way.horizontalDistance() < BESIDE && way.y < BELOW || ++this.sinceNearer > (level().isClientSide ? STUCK : 2 * STUCK); // the server hears of it later
     }
 
     /** Feet first to the hook, then up and onwards, so that they stand on the edge if it is in the topmost block. */

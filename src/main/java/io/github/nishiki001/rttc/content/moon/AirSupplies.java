@@ -25,7 +25,7 @@ public final class AirSupplies {
 
     boolean reach(Vec3 eyes, long now) {
         for (Map.Entry<BlockPos, Long> supply : this.supplies.entrySet()) {
-            if (supply.getValue() >= now && supply.getKey().distToCenterSqr(eyes) <= AreaMachineBlockEntity.RADIUS * AreaMachineBlockEntity.RADIUS) {
+            if (supply.getValue() >= now && supply.getKey().distToCenterSqr(eyes) <= AuraBlockEntity.RADIUS * AuraBlockEntity.RADIUS) {
                 return true;
             }
         }

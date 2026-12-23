@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.rope.RopeItem;
 import io.github.nishiki001.rttc.RTTC;
@@ -798,5 +800,21 @@ public final class ElectricTests {
         h.assertTrue(second.others().isEmpty() && network(h, to).size() == 1, "should let go");
         h.assertItemEntityCountIs(ModItems.POWER_LINE.get(), from, 2, 1);
         h.succeed();
+    }
+
+    /** Turned with a wrench before it has dug anything, it digs behind its new back. */
+    @GameTest(template = "empty")
+    public static void turnedQuarryMeasuresAgain(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.QUARRY.get());
+        QuarryBlockEntity quarry = h.getBlockEntity(at);
+        h.runAfterDelay(2, () -> {
+            BoundingBox before = quarry.area();
+            h.setBlock(at, WrenchItem.turned(h.getBlockState(at)));
+            h.runAfterDelay(2, () -> {
+                h.assertTrue(quarry == h.getBlockEntity(at) && before != null && quarry.area() != null && !before.equals(quarry.area()), "should have another area than " + before);
+                h.succeed();
+            });
+        });
     }
 }

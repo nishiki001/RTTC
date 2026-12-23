@@ -106,6 +106,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));
         withExistingParent("road_line", "item/generated").texture("layer0", modLoc("block/road_line"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        basicItem(ModItems.PIZZA.get());
+        basicItem(ModItems.HANG_GLIDER.get());
+        basicItem(ModItems.RAW_PIZZA.get());
+        basicItem(ModItems.CHEESE.get());
+        simpleBlockItem(ModBlocks.LAVA_GENERATOR.get());
+        simpleBlockItem(ModBlocks.LIGHTNING_COLLECTOR.get());
         withExistingParent("disco_floor", modLoc("block/disco_floor_0"));
         simpleBlockItem(ModBlocks.ENDER_TANK.get());
         simpleBlockItem(ModBlocks.ENDER_CRATE.get());

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.network.chat.Component;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModMobEffects;
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Everybody around it is as light as on the moon. With a redstone signal it is off. */
-public class MoonFieldBlockEntity extends AreaMachineBlockEntity {
+public class MoonFieldBlockEntity extends AuraBlockEntity {
     public static final int WATTS = 500;
     /** In ticks: long enough to land again after a jump out of the field. */
     private static final int LASTS = 100;
@@ -29,6 +30,11 @@ public class MoonFieldBlockEntity extends AreaMachineBlockEntity {
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.worldPosition).inflate(RADIUS))) {
             entity.addEffect(new MobEffectInstance(ModMobEffects.MOON_GRAVITY, LASTS, 0, true, false, true));
         }
+    }
+
+    @Override
+    public Component describe() {
+        return Moon.isMoon(this.level) ? Component.translatable("message.rttc.moon_field.moon") : this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.moon_field.stopped") : super.describe();
     }
 
     @Override

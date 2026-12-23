@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
@@ -200,6 +201,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ENDER_CRATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_CRATE, EnderBlock.item());
     public static final DeferredItem<BlockItem> DISCO_FLOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DISCO_FLOOR);
     public static final DeferredItem<GrapplingHookItem> GRAPPLING_HOOK = ModRegistries.ITEMS.registerItem("grappling_hook", GrapplingHookItem::new, new Item.Properties().durability(256));
+    public static final DeferredItem<BlockItem> LIGHTNING_COLLECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHTNING_COLLECTOR);
+    public static final DeferredItem<BlockItem> LAVA_GENERATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_GENERATOR);
+    public static final DeferredItem<BlockItem> PIZZA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PIZZA);
+    public static final DeferredItem<Item> CHEESE = ModRegistries.ITEMS.registerSimpleItem("cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
+    public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

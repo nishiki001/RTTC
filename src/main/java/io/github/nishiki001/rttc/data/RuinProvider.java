@@ -167,7 +167,7 @@ final class RuinProvider implements DataProvider {
 
     /** One by four by nine. It has always been here. */
     private static Drawing monolith() {
-        Drawing drawing = new Drawing().with('_', Blocks.AIR).with('d', ModBlocks.MOON_DUST.get()).with('b', Blocks.BLACK_CONCRETE).with('C', Blocks.CHEST.defaultBlockState(), loot(Ruins.MOON_LOOT)).layer("dddddd", "dbCbbd", "dddddd");
+        Drawing drawing = new Drawing().with('_', Blocks.AIR).with('d', ModBlocks.MOON_DUST.get()).with('b', Blocks.BLACK_CONCRETE).with('C', Blocks.BARREL.defaultBlockState(), loot(Ruins.MOON_LOOT)).layer("dddddd", "dbCbbd", "dddddd");
         for (int i = 0; i < 9; i++) {
             drawing.layer("______", "_bbbb_", "______");
         }

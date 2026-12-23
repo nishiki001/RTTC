@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
@@ -144,7 +145,13 @@ public final class RTTCClient {
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new));
         modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> e.register(RTTC.id("moon"), new MoonSky()));
+        modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
+            if (e.getSkin(skin) instanceof PlayerRenderer renderer) {
+                renderer.addLayer(new HangGliderLayer(renderer));
+            }
+        }));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
+            e.register(HangGliderLayer.WING);
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(RotorRenderer.Windmill.HUB);
             e.register(RotorRenderer.Windmill.SAIL);

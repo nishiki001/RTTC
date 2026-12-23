@@ -71,8 +71,9 @@ public final class GrappleTests {
     public static void hookGivesUpWhenStuck(GameTestHelper h) {
         Player player = player(h);
         GrappleHook hook = shoot(h, player, Vec3.atCenterOf(h.absolutePos(new BlockPos(6, 4, 3))));
-        h.runAfterDelay(40, () -> {
+        h.runAfterDelay(50, () -> {
             h.assertTrue(hook.isRemoved(), "they didn't get any nearer");
+            h.assertTrue(player.getMainHandItem().getDamageValue() == 1, "and it wears out once");
             player.discard();
             h.succeed();
         });

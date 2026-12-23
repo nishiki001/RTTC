@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            1.0,
+            8.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        8,
+        2,
+        8
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "rttc:block/pizza_inside",
+    "metal": "rttc:block/pizza_side",
+    "particle": "#metal",
+    "side": "rttc:block/pizza_side",
+    "top": "rttc:block/pizza_top"
+  }
+}

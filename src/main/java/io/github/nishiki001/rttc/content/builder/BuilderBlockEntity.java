@@ -56,10 +56,24 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
         ItemStack before = this.blueprint;
         this.blueprint = stack;
         this.plan = null;
+        beginAgain();
+        return before;
+    }
+
+    private void beginAgain() {
         this.missing.clear();
         this.taken = 0;
         restart();
-        return before;
+    }
+
+    /** Turned with a wrench, it builds somewhere else. */
+    @Override
+    public void setBlockState(BlockState state) {
+        boolean turned = state.getValue(BuilderBlock.FACING) != getBlockState().getValue(BuilderBlock.FACING);
+        super.setBlockState(state);
+        if (turned) {
+            beginAgain();
+        }
     }
 
     private Direction ahead() {

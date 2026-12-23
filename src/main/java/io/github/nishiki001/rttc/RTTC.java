@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc;
 
+import net.neoforged.bus.api.EventPriority;
+import io.github.nishiki001.rttc.content.storm.LightningCollectorBlock;
+import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.content.village.Engineer;
@@ -68,6 +71,10 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(DivingHelmetItem::onBreathe);
         NeoForge.EVENT_BUS.addListener(Moon::onJoin);
         NeoForge.EVENT_BUS.addListener(Moon::onCropGrow);
+        NeoForge.EVENT_BUS.addListener(Moon::onTreeGrow);
+        NeoForge.EVENT_BUS.addListener(Moon::onBonemeal);
+        NeoForge.EVENT_BUS.addListener(HangGliderItem::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LightningCollectorBlock::onLightning); // only if nobody cancelled it
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onPlayerTick);

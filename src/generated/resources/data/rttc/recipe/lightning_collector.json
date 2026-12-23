@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:accumulator"
+    },
+    "C": {
+      "item": "rttc:machine_casing"
+    },
+    "O": {
+      "item": "rttc:copper_coil"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SOS",
+    "OAO",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:lightning_collector"
+  }
+}

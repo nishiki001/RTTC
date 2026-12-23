@@ -38,6 +38,7 @@
     "rttc:road_crossing",
     "rttc:road_arrow",
     "rttc:road_line",
+    "rttc:lava_generator",
     "rttc:treated_stairs",
     "rttc:block_breaker",
     "rttc:block_placer",

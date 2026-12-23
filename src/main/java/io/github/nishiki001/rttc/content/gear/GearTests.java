@@ -504,4 +504,81 @@ public final class GearTests {
                 && !ModBlocks.RETURN_CAPSULE.get().defaultBlockState().is(ModTags.WRENCH_TAKES_DOWN), "takes machines down, no ore and no capsule");
         h.succeed();
     }
+
+    /** It turns a fall into gliding within a moment, forwards and never upwards. */
+    @GameTest(template = "empty")
+    public static void hangGliderCarries(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.OFF_HAND, ModItems.HANG_GLIDER.toStack());
+        player.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(3, 5, 3))));
+        player.setOnGround(false);
+        player.yo = player.getY() - 1;
+        h.assertFalse(HangGliderItem.glides(player), "not on the way up");
+        player.yo = player.getY() + 1;
+        h.assertTrue(HangGliderItem.glides(player), "should glide");
+        player.setYRot(0);
+        player.setDeltaMovement(0, -3, 0);
+        for (int i = 0; i < 40; i++) {
+            player.setDeltaMovement(player.getDeltaMovement().multiply(0.91, 0.98, 0.91).add(0, -player.getGravity(), 0)); // the air, and what pulls down
+            HangGliderItem.steer(player);
+        }
+        Vec3 motion = player.getDeltaMovement();
+        h.assertTrue(motion.z > 0.35 && motion.z < 0.55 && Math.abs(motion.x) < 0.01 && Math.abs(motion.y + HangGliderItem.SINK) < 1e-6, "should go forwards and slowly down, not " + motion);
+        player.fallDistance = 30;
+        HangGliderItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(player.fallDistance == 30, "still falls too fast");
+        player.yo = player.getY() + 0.1;
+        HangGliderItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(player.fallDistance == 0, "should be safe");
+        player.setOnGround(true);
+        h.assertFalse(HangGliderItem.glides(player), "not on the ground");
+        player.setOnGround(false);
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        h.assertFalse(HangGliderItem.glides(player), "not without it");
+        h.succeed();
+    }
+
+    /** Only from the main hand: the block's drops depend on the tool there. */
+    @GameTest(template = "empty")
+    public static void wrenchTakesDown(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "wrench"));
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(Vec3.atBottomCenterOf(h.absolutePos(at.south(2))));
+        player.setShiftKeyDown(true);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(h.absolutePos(at)), Direction.UP, h.absolutePos(at), false);
+        h.setBlock(at, Blocks.DISPENSER);
+        ItemStack wrench = ModItems.WRENCH.toStack();
+        player.setItemInHand(InteractionHand.OFF_HAND, wrench);
+        h.assertTrue(wrench.onItemUseFirst(new UseOnContext(player, InteractionHand.OFF_HAND, hit)) == InteractionResult.PASS, "not from the other hand");
+        h.assertBlockPresent(Blocks.DISPENSER, at);
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
+        wrench.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.assertItemEntityPresent(Items.DISPENSER, at, 2);
+        h.killAllEntities();
+        h.succeed();
+    }
+
+    /** A repeater that is turned away from its signal goes off, and so does the lamp behind the block it powered. */
+    @GameTest(template = "empty")
+    public static void turnedRepeaterGoesOff(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(at.south(), Blocks.STONE);
+        h.setBlock(at.south(2), Blocks.REDSTONE_LAMP);
+        h.setBlock(at, Blocks.REPEATER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        h.getLevel().neighborChanged(h.absolutePos(at), Blocks.STONE, h.absolutePos(at));
+        h.runAfterDelay(6, () -> {
+            h.assertBlockProperty(at.south(2), BlockStateProperties.LIT, true);
+            WrenchItem.turn(h.getLevel(), h.absolutePos(at), h.getBlockState(at));
+            h.runAfterDelay(10, () -> {
+                h.assertBlockProperty(at, BlockStateProperties.POWERED, false);
+                h.assertBlockProperty(at.south(2), BlockStateProperties.LIT, false);
+                h.succeed();
+            });
+        });
+    }
 }

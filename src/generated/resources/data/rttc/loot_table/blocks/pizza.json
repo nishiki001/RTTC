@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "rttc:pizza",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "slices": "4"
+              }
+            }
+          ],
+          "name": "rttc:pizza"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:blocks/pizza"
+}

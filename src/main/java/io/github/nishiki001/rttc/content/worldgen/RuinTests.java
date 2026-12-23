@@ -103,7 +103,7 @@ public final class RuinTests {
         h.assertTrue(ruin.biomes().size() == 1 && ruin.biomes().stream().allMatch(biome -> biome.is(RTTC.id("moon"))), "only on the moon");
         for (String name : new String[] {"lander", "outpost", "monolith"}) {
             var template = level.getStructureManager().get(RTTC.id("moon_ruins/" + name)).orElseThrow();
-            var chests = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), name.equals("outpost") ? Blocks.BARREL : Blocks.CHEST);
+            var chests = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), name.equals("lander") ? Blocks.CHEST : Blocks.BARREL);
             h.assertTrue(chests.size() == 1 && Ruins.MOON_LOOT.location().toString().equals(chests.getFirst().nbt().getString("LootTable")), name + " should have its chest");
         }
         h.assertTrue(level.getServer().reloadableRegistries().getLootTable(Ruins.MOON_LOOT) != LootTable.EMPTY, "with loot");

@@ -1,7 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
-import io.github.nishiki001.rttc.content.moon.AreaMachineBlock;
+import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -154,8 +155,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         enderBlock(ModBlocks.ENDER_CRATE, "ender_crate_side");
         enderBlock(ModBlocks.ENDER_TANK, "ender_tank");
         discoFloor();
-        areaMachine(ModBlocks.LIFE_SUPPORT);
-        areaMachine(ModBlocks.MOON_FIELD);
+        simpleBlock(ModBlocks.LIGHTNING_COLLECTOR.get(), models().cubeBottomTop("lightning_collector", modLoc("block/lightning_collector"), modLoc("block/machine_casing"), modLoc("block/lightning_collector_top")));
+        pizza();
+        hangGlider();
+        auraBlock(ModBlocks.LIFE_SUPPORT);
+        auraBlock(ModBlocks.MOON_FIELD);
         simpleBlock(ModBlocks.MOON_BRICKS.get());
         simpleBlock(ModBlocks.COLLECTOR.get(), models().cubeBottomTop("collector", modLoc("block/collector_side"), modLoc("block/machine_casing"), modLoc("block/collector_top")));
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
@@ -165,7 +169,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModFluids.DIESEL.block.get(), models().getBuilder("diesel").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.LAVA_GENERATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -952,6 +956,47 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
     }
 
+    /** One box for each slice, in the order of the shapes in PizzaBlock. */
+    private void pizza() {
+        int[][] corners = {{1, 1}, {8, 1}, {8, 8}, {1, 8}};
+        getVariantBuilder(ModBlocks.PIZZA.get()).forAllStates(state -> {
+            int slices = state.getValue(PizzaBlock.SLICES);
+            BlockModelBuilder model = part("pizza_" + slices, "pizza_side").texture("top", modLoc("block/pizza_top")).texture("side", modLoc("block/pizza_side")).texture("inside", modLoc("block/pizza_inside"));
+            for (int i = 0; i < slices; i++) {
+                int x = corners[i][0], z = corners[i][1];
+                model.element().from(x, 0, z).to(x + 7, 2, z + 7).allFaces((face, builder) -> {
+                    if (face.getAxis().isVertical()) {
+                        builder.uvs(x, z, x + 7, z + 7).texture(face == Direction.UP ? "#top" : "#side");
+                    } else {
+                        boolean cut = switch (face) {
+                            case WEST -> x == 8;
+                            case EAST -> x == 1;
+                            case NORTH -> z == 8;
+                            default -> z == 1;
+                        };
+                        builder.uvs(0, 14, 7, 16).texture(cut ? "#inside" : "#side");
+                    }
+                }).end();
+            }
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+    }
+
+    /** Two halves of cloth on a frame; its middle hangs above the player. */
+    private void hangGlider() {
+        BlockModelBuilder glider = part("hang_glider", "hang_glider").texture("cloth", modLoc("block/hang_glider")).texture("wood", mcLoc("block/oak_planks"));
+        for (int side = -1; side <= 1; side += 2) {
+            int from = side < 0 ? -14 : 8;
+            glider.element().from(from, 8, 0).to(from + 22, 8.5F, 16).rotation().angle(side < 0 ? 22.5F : -22.5F).axis(Direction.Axis.Z).origin(8, 8, 8).end()
+                    .allFaces((face, builder) -> builder.uvs(0, 0, 16, face.getAxis().isVertical() ? 16 : 1).texture("#cloth")).end();
+        }
+        glider.element().from(7.5F, 7.5F, -1).to(8.5F, 8.5F, 17).allFaces((face, builder) -> builder.uvs(0, 0, 1, 16).texture("#wood")).end();
+        for (int x = 4; x <= 11; x += 7) {
+            glider.element().from(x, -4, 7.5F).to(x + 1, 7, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 1, 11).texture("#wood")).end();
+        }
+        glider.element().from(3, -5, 7.5F).to(13, -4, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 10, 1).texture("#wood")).end();
+    }
+
     private void discoFloor() {
         ConfiguredModel[] tiles = IntStream.range(0, 4).mapToObj(i -> new ConfiguredModel(models().cubeAll("disco_floor_" + i, modLoc("block/disco_floor_" + i)))).toArray(ConfiguredModel[]::new);
         ModelFile dark = models().cubeAll("disco_floor", modLoc("block/disco_floor"));
@@ -968,11 +1013,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(block.get(), model);
     }
 
-    private void areaMachine(DeferredBlock<AreaMachineBlock> machine) {
+    private void auraBlock(DeferredBlock<AuraBlock> machine) {
         String name = machine.getId().getPath();
         ModelFile off = models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
         ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/" + name + "_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
-        getVariantBuilder(machine.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(AreaMachineBlock.LIT) ? on : off).build());
+        getVariantBuilder(machine.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(AuraBlock.LIT) ? on : off).build());
     }
 
     private void returnCapsule() {

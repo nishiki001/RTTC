@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Runs only while somebody is near. What it does lasts until the next second. */
-public abstract class AreaMachineBlockEntity extends ElectricBlockEntity implements Described {
+public abstract class AuraBlockEntity extends ElectricBlockEntity implements Described {
     /** In blocks. */
     public static final int RADIUS = 8;
     /** Seconds for which it stores power. */
@@ -23,7 +23,7 @@ public abstract class AreaMachineBlockEntity extends ElectricBlockEntity impleme
     private final int watts;
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
 
-    protected AreaMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts) {
+    protected AuraBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts) {
         super(type, pos, state, new EnergyStore(watts * STORE, watts / 10.0)); // twice what it uses
         this.watts = watts;
     }
@@ -49,13 +49,13 @@ public abstract class AreaMachineBlockEntity extends ElectricBlockEntity impleme
             this.energy.use(this.watts);
             work(level);
         }
-        if (getBlockState().getValue(AreaMachineBlock.LIT) != works) {
-            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(AreaMachineBlock.LIT, works));
+        if (getBlockState().getValue(AuraBlock.LIT) != works) {
+            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(AuraBlock.LIT, works));
         }
     }
 
     @Override
     public Component describe() {
-        return this.energy.energy() < this.watts ? Component.translatable("message.rttc.area_machine.no_power") : Component.translatable(running(), RADIUS, (int) this.energy.energy() / this.watts);
+        return this.energy.energy() < this.watts ? Component.translatable("message.rttc.aura.no_power") : Component.translatable(running(), RADIUS, (int) this.energy.energy() / this.watts);
     }
 }

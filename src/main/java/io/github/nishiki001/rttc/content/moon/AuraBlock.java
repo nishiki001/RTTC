@@ -21,12 +21,12 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Does something for everybody around it. */
-public class AreaMachineBlock extends ElectricBlock {
-    private final BiFunction<BlockPos, BlockState, ? extends AreaMachineBlockEntity> blockEntity;
+public class AuraBlock extends ElectricBlock {
+    private final BiFunction<BlockPos, BlockState, ? extends AuraBlockEntity> blockEntity;
     private final Supplier<? extends ParticleOptions> particle;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public AreaMachineBlock(BiFunction<BlockPos, BlockState, ? extends AreaMachineBlockEntity> blockEntity, Supplier<? extends ParticleOptions> particle, Properties properties) {
+    public AuraBlock(BiFunction<BlockPos, BlockState, ? extends AuraBlockEntity> blockEntity, Supplier<? extends ParticleOptions> particle, Properties properties) {
         super(properties);
         this.blockEntity = blockEntity;
         this.particle = particle;
@@ -35,7 +35,7 @@ public class AreaMachineBlock extends ElectricBlock {
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(p -> new AreaMachineBlock(this.blockEntity, this.particle, p));
+        return simpleCodec(p -> new AuraBlock(this.blockEntity, this.particle, p));
     }
 
     @Override

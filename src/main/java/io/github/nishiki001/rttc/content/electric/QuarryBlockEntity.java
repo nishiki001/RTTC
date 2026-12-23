@@ -143,6 +143,16 @@ public class QuarryBlockEntity extends ElectricBlockEntity implements Described 
         setChanged();
     }
 
+    /** Turned with a wrench before it began, it digs on the other side. */
+    @Override
+    public void setBlockState(BlockState state) {
+        if (this.dug == 0 && !this.done && state.getValue(QuarryBlock.FACING) != getBlockState().getValue(QuarryBlock.FACING)) {
+            this.area = null;
+            this.next = 0;
+        }
+        super.setBlockState(state);
+    }
+
     /** Looks for landmarks again, as long as it hasn't begun. */
     void lookAgain(ServerLevel level) {
         if (this.dug == 0 && !this.done) {

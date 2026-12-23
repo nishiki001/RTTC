@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import net.minecraft.world.level.LevelAccessor;
+import net.neoforged.neoforge.event.entity.player.BonemealEvent;
+import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -75,9 +78,25 @@ public final class Moon {
 
     /** Plants need air, too. */
     public static void onCropGrow(CropGrowEvent.Pre event) {
-        if (event.getLevel() instanceof ServerLevel level && isMoon(level) && !AirSupplies.of(level).reach(Vec3.atCenterOf(event.getPos()), level.getGameTime())) {
+        if (isAirless(event.getLevel(), event.getPos())) {
             event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
         }
+    }
+
+    public static void onTreeGrow(BlockGrowFeatureEvent event) {
+        if (isAirless(event.getLevel(), event.getPos())) {
+            event.setCanceled(true);
+        }
+    }
+
+    public static void onBonemeal(BonemealEvent event) {
+        if (isAirless(event.getLevel(), event.getPos())) {
+            event.setCanceled(true);
+        }
+    }
+
+    private static boolean isAirless(LevelAccessor in, BlockPos pos) {
+        return in instanceof ServerLevel level && isMoon(level) && !AirSupplies.of(level).reach(Vec3.atCenterOf(pos), level.getGameTime());
     }
 
     /** Also after a change of dimension and when somebody comes back to life. */

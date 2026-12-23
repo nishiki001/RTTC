@@ -88,6 +88,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(ModItems.SPRING_BOOTS.get(), ModItems.MOON_BOOTS.get());
         tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get());
+        tag(ModTags.CHEESE).add(ModItems.CHEESE.get(), ModItems.MOON_CHEESE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }
 }

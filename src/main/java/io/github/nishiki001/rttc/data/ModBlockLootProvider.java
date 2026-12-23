@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
@@ -71,6 +72,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        add(ModBlocks.PIZZA.get(), pizza -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(pizza).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pizza)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PizzaBlock.SLICES, PizzaBlock.WHOLE))))));
+        dropSelf(ModBlocks.LAVA_GENERATOR.get());
+        dropSelf(ModBlocks.LIGHTNING_COLLECTOR.get());
         dropSelf(ModBlocks.DISCO_FLOOR.get());
         ender(ModBlocks.ENDER_CRATE.get());
         ender(ModBlocks.ENDER_TANK.get());

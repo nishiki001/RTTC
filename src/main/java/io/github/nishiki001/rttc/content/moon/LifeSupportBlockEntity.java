@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Air for everybody around it, on the moon and under water. */
-public class LifeSupportBlockEntity extends AreaMachineBlockEntity {
+public class LifeSupportBlockEntity extends AuraBlockEntity {
     public static final int WATTS = 300;
 
     public LifeSupportBlockEntity(BlockPos pos, BlockState state) {

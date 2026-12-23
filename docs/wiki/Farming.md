@@ -120,3 +120,14 @@ Place it with the blade against a trunk or a sapling. It fells the **whole tree*
 - Big trees that need four saplings are felled too, but it plants only one, and that won't grow for dark oak.
 
 Both are made of Treated Planks and Bronze Plates ([recipes](Recipes.md#shafts-and-machines)).
+
+## Cheese and Pizza
+
+A Milk Bucket and a Brown Mushroom make **3 Cheese**; you get the bucket back.
+
+| | | |
+|---|---|---|
+| Cheese | Beetroot | Cheese |
+| Flour | Flour | Flour |
+
+Moon Cheese works as well. Bake the Raw Pizza in a furnace or smoker, put the **Pizza** down and eat it slice by slice. There are 4, and each fills 2.5 of the food symbols. A whole one can be taken away again, a bitten one can't. A comparator counts the slices.

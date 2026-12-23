@@ -80,6 +80,12 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.HANG_GLIDER.get());
+                        out.accept(ModItems.RAW_PIZZA.get());
+                        out.accept(ModItems.CHEESE.get());
+                        out.accept(ModItems.PIZZA.get());
+                        out.accept(ModItems.LAVA_GENERATOR.get());
+                        out.accept(ModItems.LIGHTNING_COLLECTOR.get());
                         out.accept(ModItems.GRAPPLING_HOOK.get());
                         out.accept(ModItems.DISCO_FLOOR.get());
                         out.accept(ModItems.ENDER_CRATE.get());

@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,9 +36,7 @@ public class GrapplingHookItem extends Item {
         }
         if (level instanceof ServerLevel server) {
             player.getCooldowns().addCooldown(this, PAUSE);
-            if (shoot(server, player)) {
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-            } else {
+            if (!shoot(server, player)) {
                 player.displayClientMessage(Component.translatable("message.rttc.grappling_hook.nothing", REACH), true);
             }
         }
@@ -48,7 +45,7 @@ public class GrapplingHookItem extends Item {
 
     /** Lets go of the one before. False if there is nothing to hold on to. */
     static boolean shoot(ServerLevel level, Player player) {
-        level.getEntitiesOfClass(GrappleHook.class, player.getBoundingBox().inflate(2 * REACH), hook -> hook.owner() == player).forEach(GrappleHook::discard);
+        level.getEntitiesOfClass(GrappleHook.class, player.getBoundingBox().inflate(2 * REACH), hook -> hook.owner() == player).forEach(GrappleHook::letGo);
         Vec3 eyes = player.getEyePosition();
         BlockHitResult hit = level.clip(new ClipContext(eyes, eyes.add(player.getLookAngle().scale(REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
         if (hit.getType() != HitResult.Type.BLOCK) {

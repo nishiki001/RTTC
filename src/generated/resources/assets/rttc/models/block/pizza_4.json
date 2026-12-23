@@ -1,0 +1,260 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            1.0,
+            8.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        8,
+        2,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            8.0,
+            1.0,
+            15.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            8.0,
+            8.0,
+            15.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            8.0,
+            8.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#inside",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            14.0,
+            7.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        2,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "rttc:block/pizza_inside",
+    "metal": "rttc:block/pizza_side",
+    "particle": "#metal",
+    "side": "rttc:block/pizza_side",
+    "top": "rttc:block/pizza_top"
+  }
+}

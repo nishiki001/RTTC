@@ -847,6 +847,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DISCO_FLOOR, 8).pattern("GRG").pattern("YLB").pattern("GPG").define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DYES_RED).define('Y', Tags.Items.DYES_YELLOW)
                 .define('B', Tags.Items.DYES_BLUE).define('P', Tags.Items.DYES_PINK).define('L', Items.REDSTONE_LAMP).unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HANG_GLIDER).pattern("LLL").pattern("LIL").pattern("S S").define('L', Tags.Items.LEATHERS).define('I', ModTags.IRON_PLATES).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_COLLECTOR).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_accumulator", has(ModItems.ACCUMULATOR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LAVA_GENERATOR).pattern("SGS").pattern("OTO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('G', Tags.Items.GLASS_BLOCKS).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('C', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_copper_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHEESE, 3).requires(Items.MILK_BUCKET).requires(Items.BROWN_MUSHROOM).unlockedBy("has_milk", has(Items.MILK_BUCKET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_PIZZA).pattern("CBC").pattern("FFF").define('C', ModTags.CHEESE).define('B', Items.BEETROOT).define('F', ModItems.FLOUR).unlockedBy("has_cheese", has(ModTags.CHEESE)).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_PIZZA), RecipeCategory.FOOD, ModItems.PIZZA, 0.35F, 200).unlockedBy("has_raw_pizza", has(ModItems.RAW_PIZZA)).save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_PIZZA), RecipeCategory.FOOD, ModItems.PIZZA, 0.35F, 100).unlockedBy("has_raw_pizza", has(ModItems.RAW_PIZZA)).save(output, RTTC.id("pizza_from_smoking"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

@@ -198,6 +198,13 @@ M22, odds and ends (talked over with Gemini):
 111. [x] **Moon greenhouse**: crops need air up there.
     Not: speed upgrades, trash can (the recycler), ticket gate.
 
+M23, a last small batch (talked over with Gemini):
+112. [x] **Hang glider**.
+113. [x] **Lightning collector** under a lightning rod.
+114. [x] **Lava generator**.
+115. [x] **Cheese and pizza**.
+    Not: tape measure (F3 and the blueprint), scaffold (vanilla has one).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -230,5 +237,6 @@ M22, odds and ends (talked over with Gemini):
 - [x] M20 (97-101 above) Something for the road
 - [x] M21 (102-107 above) The Moon itself
 - [x] M22 (108-111 above) Odds and ends
+- [x] M23 (112-115 above) Hang glider, lightning, lava, pizza
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

@@ -28,6 +28,16 @@ It doesn't turn the fronts of big machines that are built out of blocks, doors, 
 
 **Right-click a block up to 24 blocks away, and it pulls you there**, with a little hop at the end. **Aim at the topmost block of a wall** and you land on top of it. Sneak to let go. While it pulls, you don't fall. Good for 256 throws.
 
+## Hang Glider
+
+| | | |
+|---|---|---|
+| Leather | Leather | Leather |
+| Leather | Iron Plate | Leather |
+| Stick | | Stick |
+
+**Hold it in either hand while you fall**: it stops the fall within a few blocks and carries you where you look, 9 blocks a second, while you sink slowly. From a height of 10 blocks you get about 50 blocks far. Jump off a cliff, a [balloon](Balloon.md) or a [launch pad](Factory.md#launch-pad), or let the [steam cannon](Steam.md#steam-cannon) shoot you. It never lifts you, and it doesn't work in water or [on the Moon](Moon.md), where there is no air.
+
 ## Diving Helmet
 
 Holds air for **5 minutes** under water. It fills up in 10 seconds once your head is above water. The bar on it shows how much is left. As armour it is as good as an iron helmet.

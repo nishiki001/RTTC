@@ -23,6 +23,8 @@
     "rttc:block_placer",
     "rttc:whistle",
     "rttc:calliope",
+    "rttc:lava_generator",
+    "rttc:lightning_collector",
     "rttc:ender_crate",
     "rttc:ender_tank",
     "rttc:moon_field",
