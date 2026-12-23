@@ -12,5 +12,8 @@ public final class Ruins {
     /** Of the bunker, which is a structure of its own: rarer, and underground. */
     public static final ResourceKey<LootTable> BUNKER_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/bunker"));
 
+    /** Of what stands on the moon. */
+    public static final ResourceKey<LootTable> MOON_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/moon_ruin"));
+
     private Ruins() {}
 }

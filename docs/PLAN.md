@@ -189,6 +189,7 @@ M21, the Moon itself (talked over with Gemini, which said yes to the smallest wh
 104. [x] **Life support and recall device**.
 105. [x] **Wrench**: turns machines, takes them down when sneaking.
 106. [x] **Moon field and moon lamp**: what else crystals are good for. The road car is fast on moon dust, too.
+107. [x] **Moon ruins**: a lander, an outpost and a monolith, each with a chest.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

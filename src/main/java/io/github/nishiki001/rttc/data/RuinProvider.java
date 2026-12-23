@@ -68,7 +68,7 @@ final class RuinProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()),
-                save(output, "bunker", bunker()));
+                save(output, "bunker", bunker()), save(output, "moon_ruins/lander", lander()), save(output, "moon_ruins/outpost", outpost()), save(output, "moon_ruins/monolith", monolith()));
     }
 
     /** Of a miller whose shaft still leads to the stone. */
@@ -135,6 +135,43 @@ final class RuinProvider implements DataProvider {
             drawing.layer(shaft("BBB", "BlB"));
         }
         return drawing.layer(shaft("HBH", "BTB")).layer(shaft("_v_", "___"));
+    }
+
+    /** The half of a rocket that stays behind. */
+    private static Drawing lander() {
+        return new Drawing().with('_', Blocks.AIR).with('d', ModBlocks.MOON_DUST.get()).with('i', Blocks.IRON_BARS).with('M', ModBlocks.MACHINE_CASING.get()).with('q', Blocks.SMOOTH_QUARTZ).with('g', Blocks.LIGHT_BLUE_STAINED_GLASS)
+                .with('o', Blocks.ORANGE_TERRACOTTA).with('f', Blocks.OAK_FENCE).with('r', Blocks.RED_WOOL).with('w', Blocks.WHITE_WOOL)
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot(Ruins.MOON_LOOT))
+                .layer(".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........")
+                .layer("_________", "_d_____d_", "_________", "___MMM___", "___MMM___", "___MMM___", "_________", "_d_____d_", "f________")
+                .layer("_________", "_iMMMMMi_", "__ooooo__", "__ooooo__", "__ooooo__", "__ooooo__", "__MMMMM__", "_i_____i_", "f________")
+                .layer("_________", "_________", "__qqqqq__", "__q_C_q__", "__q___q__", "__qq_qq__", "_________", "_________", "f________")
+                .layer("_________", "_________", "__qgqgq__", "__g___g__", "__q___q__", "__qq_qq__", "_________", "_________", "frw______")
+                .layer("_________", "_________", "__qqqqq__", "__qMMMq__", "__qMMMq__", "__qqqqq__", "_________", "_________", "fwr______")
+                .layer("_________", "_________", "_________", "___q_q___", "____i____", "_________", "_________", "_________", "_________")
+                .layer("_________", "_________", "_________", "_________", "____i____", "_________", "_________", "_________", "_________");
+    }
+
+    /** Somebody wanted to stay. Then a stone fell through the roof. */
+    private static Drawing outpost() {
+        return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MOON_BRICKS.get()).with('g', Blocks.GLASS).with('L', ModBlocks.LIFE_SUPPORT.get()).with('A', ModBlocks.ACCUMULATOR.get()).with('l', ModBlocks.MOON_LAMP.get())
+                .with('p', ModBlocks.SOLAR_PANEL.get()).with('s', ModBlocks.MOON_STONE.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT))
+                .with('P', Blocks.POTTED_DEAD_BUSH).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.MOON_LOOT))
+                .layer("...........", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bblbbbbbb.", ".bbbbbbsbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".....b.....")
+                .layer("___________", "_bbbbbbbbb_", "_bn_kkt_Rb_", "_bu_____Pb_", "_b____sssb_", "_b_____s_b_", "_bLA_____b_", "_bbbb_bbbb_")
+                .layer("___________", "_bbgggggbb_", "_b_______b_", "_g_______g_", "_g____s__g_", "_g_______b_", "_b________s", "_bbbb_bbbb_")
+                .layer("___________", "_bbbbbbbbb_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_bbbbbbbbb_")
+                .layer("___________", "_bbbbbbbbb_", "_bbbbbbbbb_", "_bbbbb__bb_", "_bbbb____b_", "_bbbbb__bb_", "_bbbbbbbbb_", "_bbbbbbbbb_")
+                .layer("___________", "___________", "__pp_______", "__pp_______", "___________", "___________", "___________", "___________");
+    }
+
+    /** One by four by nine. It has always been here. */
+    private static Drawing monolith() {
+        Drawing drawing = new Drawing().with('_', Blocks.AIR).with('d', ModBlocks.MOON_DUST.get()).with('b', Blocks.BLACK_CONCRETE).with('C', Blocks.CHEST.defaultBlockState(), loot(Ruins.MOON_LOOT)).layer("dddddd", "dbCbbd", "dddddd");
+        for (int i = 0; i < 9; i++) {
+            drawing.layer("______", "_bbbb_", "______");
+        }
+        return drawing;
     }
 
     /** One layer of the way down: its first and last row, and the one in the middle. */

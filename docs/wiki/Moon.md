@@ -73,6 +73,16 @@ If Mission Control is gone, the capsule brings you to your bed.
 | Moon Cheese Ore | height 16 to 80, common | Moon Cheese |
 | Moon Crystal Ore | height 6 to 48, rare, needs an iron pickaxe | Moon Crystal |
 
+### Ruins
+
+You aren't the first. About one every 250 blocks stands what others have left:
+
+- **A lander**, with a flag beside it. The chest is in the cabin.
+- **An outpost** out of moon bricks, with a hole in its roof. The life support, the accumulator and four solar panels are still good.
+- **A black monolith**, very rarely. Look below it.
+
+There is canned food, coffee, circuits, steel plates and batteries, and always one better thing: moon crystals, diamonds, a [diving helmet](Gear.md#diving-helmet), moon boots, a [magnet](Gear.md#magnet) or a record.
+
 ### Life Support
 
 | | | |

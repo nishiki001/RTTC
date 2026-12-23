@@ -92,4 +92,21 @@ public final class RuinTests {
         h.assertTrue(level.getServer().reloadableRegistries().getLootTable(Ruins.BUNKER_LOOT) != LootTable.EMPTY, "with loot");
         h.succeed();
     }
+
+    /** The test world has no moon, but knows what would be there. */
+    @GameTest(template = EMPTY)
+    public static void moonRuinsHaveLoot(GameTestHelper h) {
+        var level = h.getLevel();
+        var registries = level.registryAccess();
+        var ruin = registries.registryOrThrow(Registries.STRUCTURE).get(RTTC.id("moon_ruin"));
+        h.assertTrue(ruin != null && registries.registryOrThrow(Registries.STRUCTURE_SET).containsKey(RTTC.id("moon_ruins")), "should be there");
+        h.assertTrue(ruin.biomes().size() == 1 && ruin.biomes().stream().allMatch(biome -> biome.is(RTTC.id("moon"))), "only on the moon");
+        for (String name : new String[] {"lander", "outpost", "monolith"}) {
+            var template = level.getStructureManager().get(RTTC.id("moon_ruins/" + name)).orElseThrow();
+            var chests = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), name.equals("outpost") ? Blocks.BARREL : Blocks.CHEST);
+            h.assertTrue(chests.size() == 1 && Ruins.MOON_LOOT.location().toString().equals(chests.getFirst().nbt().getString("LootTable")), name + " should have its chest");
+        }
+        h.assertTrue(level.getServer().reloadableRegistries().getLootTable(Ruins.MOON_LOOT) != LootTable.EMPTY, "with loot");
+        h.succeed();
+    }
 }

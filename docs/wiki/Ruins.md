@@ -15,3 +15,7 @@ They only appear in newly explored parts of a world, and not next to villages.
 Much rarer, about one every 800 blocks: a **hatch with a lever** in the grass, between yellow and black blocks. A ladder leads down to five rooms, where somebody with steel waited for something. They had beds, a workshop, a [radio](Radio.md) and a store behind a fence.
 
 Its chest has steel, coils, cables, circuits, dynamite and one better thing: a battery, a [weather rocket](Weather-Rockets.md), industrial TNT, diamonds or even a [magnet](Gear.md#magnet). It is dark down there, so bring torches and a sword.
+
+## On the Moon
+
+There are [ruins on the Moon](Moon.md#ruins), too.

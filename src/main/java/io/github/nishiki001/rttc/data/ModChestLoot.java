@@ -32,6 +32,13 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                         .add(EmptyLootItem.emptyItem().setWeight(4)).add(some(ModItems.DYNAMITE, 3, 1, 3)).add(some(ModItems.BRONZE_INGOT, 3, 1, 4)).add(some(ModItems.GAUGE, 2, 1, 1))
                         .add(some(ModBlocks.SHAFTS.get(KineticMaterial.IRON), 2, 1, 3)).add(some(Items.DIAMOND, 1, 1, 1))));
         output.accept(ScrapBoxItem.LOOT, scrapBox());
+        output.accept(Ruins.MOON_LOOT, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
+                        .add(some(ModItems.CANNED_FOOD, 8, 2, 6)).add(some(ModItems.COFFEE, 4, 1, 2)).add(some(ModItems.MOON_CHEESE, 6, 2, 6)).add(some(ModItems.CIRCUIT, 6, 2, 5)).add(some(ModItems.STEEL_PLATE, 6, 3, 8))
+                        .add(some(ModItems.BATTERY, 4, 1, 2)).add(some(ModItems.URANIUM_INGOT, 2, 1, 2)))
+                .withPool(LootPool.lootPool()
+                        .add(some(ModItems.MOON_CRYSTAL, 10, 1, 3)).add(some(Items.DIAMOND, 4, 2, 5)).add(some(ModItems.DIVING_HELMET, 3, 1, 1)).add(some(ModItems.MOON_BOOTS, 2, 1, 1)).add(some(ModItems.MAGNET, 2, 1, 1))
+                        .add(some(Items.MUSIC_DISC_FAR, 1, 1, 1))));
         output.accept(Ruins.BUNKER_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
                         .add(some(ModItems.STEEL_INGOT, 8, 2, 6)).add(some(ModItems.STEEL_PLATE, 6, 1, 4)).add(some(ModItems.COPPER_COIL, 6, 1, 3)).add(some(ModItems.INSULATED_COPPER_CABLE, 6, 4, 12))

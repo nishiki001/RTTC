@@ -24,7 +24,20 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         RandomSource random = context.random();
-        return dig(context.level(), context.origin(), random.nextInt(BIG_ONE_IN) == 0 ? Mth.nextInt(random, 7, 12) : Mth.nextInt(random, 3, 6));
+        int radius = random.nextInt(BIG_ONE_IN) == 0 ? Mth.nextInt(random, 7, 12) : Mth.nextInt(random, 3, 6);
+        return isClear(context.level(), context.origin(), radius + RIM) && dig(context.level(), context.origin(), radius);
+    }
+
+    /** Not under a ruin. */
+    private static boolean isClear(WorldGenLevel level, BlockPos middle, int reach) {
+        for (int x = -reach; x <= reach; x += 2 * reach) {
+            for (int z = -reach; z <= reach; z += 2 * reach) {
+                if (level.getChunk(middle.offset(x, 0, z)).hasAnyStructureReferences()) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     static boolean dig(WorldGenLevel level, BlockPos middle, int radius) {
