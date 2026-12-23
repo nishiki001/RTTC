@@ -18,7 +18,7 @@ import net.minecraft.world.phys.AABB;
 
 /** Shows the four quarters of the field while one holds a wrench. */
 final class CultivatorRenderer implements BlockEntityRenderer<CultivatorBlockEntity> {
-    private static final int WIDEST = Field.radius(3) + 4; // from the controller
+    private static final int WIDEST = Field.width(3) / 2 + 3; // from the controller
 
     CultivatorRenderer(BlockEntityRendererProvider.Context context) {}
 

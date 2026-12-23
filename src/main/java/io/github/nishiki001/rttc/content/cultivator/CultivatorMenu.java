@@ -145,7 +145,7 @@ public class CultivatorMenu extends MachineMenu {
 
     /** In blocks, from one side to the other. */
     public int width() {
-        return 2 * this.data.get(CultivatorBlockEntity.DATA_RADIUS) + 1;
+        return this.data.get(CultivatorBlockEntity.DATA_WIDTH);
     }
 
     public CultivatorBlockEntity.State state() {

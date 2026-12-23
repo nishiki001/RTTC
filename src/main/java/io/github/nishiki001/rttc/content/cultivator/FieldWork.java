@@ -261,17 +261,13 @@ final class FieldWork {
     }
 
     private void plantWide(BlockPos first) {
-        for (BlockPos pos : BlockPos.betweenClosed(first, first.offset(inside(first.getX() - this.field.middle().getX()), 0, inside(first.getZ() - this.field.middle().getZ())))) {
+        int x = this.field.contains(first.east()) ? 1 : -1, z = this.field.contains(first.south()) ? 1 : -1;
+        for (BlockPos pos : BlockPos.betweenClosed(first, first.offset(x, 0, z))) {
             BlockState state = state(pos);
             if (state != null && state.canBeReplaced() && state.getFluidState().isEmpty()) {
                 put(pos.immutable(), this.seed.getBlock().defaultBlockState());
             }
         }
-    }
-
-    /** To which side there is still field. */
-    private int inside(int fromMiddle) {
-        return fromMiddle < this.field.radius() ? 1 : -1;
     }
 
     /** What was fertilizer and water becomes random ticks. */

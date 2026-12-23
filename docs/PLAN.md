@@ -258,6 +258,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Step A, plants: fruit trees (apple, lemon, mango), tea with lemon and honey, fertilizer
 - [x] Step B, the **Cultivator**: a tower in the middle of a square field, four quarters with a plan each. Harvester and Tree Saw are gone
 - [x] Step C, the tower as the user wants it: waxed adobe bricks, three sizes, hatches and modules in its walls, a ring of Diffusers
+- Later (the user's idea, to talk over first): a **greenhouse**, a glass house around the field in which everything grows faster, together with the Cultivator.
 
 **R6, power**
 - [ ] Generators in 3 tiers by their magnets: iron, cobalt or nickel, neodymium. Alternator with coils to choose; turbine with blades to choose; both change efficiency.

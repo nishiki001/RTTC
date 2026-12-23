@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The screens of the bloomery and crucible, their steam versions and the blast furnace: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
+"""The screens of the bloomery and crucible, their steam versions, the blast furnace and the cultivator: textures/gui/<name>.png and their moving parts in textures/gui/sprites/hearth/.
 
 A panel of the adobe block's own bricks, softened so that slots and text stay readable. On it an adobe chamber of charcoal that glows while lit, and a channel in which molten iron runs to the ingot. The positions
 match HearthMenu, HearthScreen and CrucibleScreen. Deterministic. Run adobe.py and steam.py first. Usage: scripts/art/hearth_gui.py
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from adobe_colours import FIRED
+from adobe_colours import FIRED, WAXED
 
 GUI = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/gui"
 W, H = 200, 208
@@ -89,17 +89,23 @@ def thermometer(rng):
     return im
 
 
-def background(rng, inputs, heat=False, block=BLOCK, strength=0.55):
+def panel(w, h, block, strength, colour=PANEL):
     im = Image.new("RGBA", (256, 256))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, W - 1, H - 1), 3, fill=(0, 0, 0))
-    d.rounded_rectangle((1, 1, W - 2, H - 2), 2, fill=WHITE)
-    d.rounded_rectangle((3, 3, W - 2, H - 2), 2, fill=SHADE)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 3, fill=(0, 0, 0))
+    d.rounded_rectangle((1, 1, w - 2, h - 2), 2, fill=WHITE)
+    d.rounded_rectangle((3, 3, w - 2, h - 2), 2, fill=SHADE)
     bricks = Image.open(block).convert("RGB")
-    for y in range(3, H - 3):
-        for x in range(3, W - 3):
+    for y in range(3, h - 3):
+        for x in range(3, w - 3):
             brick = bricks.getpixel(((x - 4) % 16, (y - 1) % 16))
-            im.putpixel((x, y), (*(round(p + (b - p) * strength) for p, b in zip(PANEL, brick)), 255))
+            im.putpixel((x, y), (*(round(p + (b - p) * strength) for p, b in zip(colour, brick)), 255))
+    return im
+
+
+def background(rng, inputs, heat=False, block=BLOCK, strength=0.55):
+    im = panel(W, H, block, strength)
+    d = ImageDraw.Draw(im)
     slots = inputs + [(24, 90)] + [(20 + c * 18, y) for y in (126, 144, 162, 184) for c in range(9)]
     for x, y in slots:
         box(d, x - 1, y - 1, 18, 18, SLOT, DARK, WHITE)
@@ -109,6 +115,45 @@ def background(rng, inputs, heat=False, block=BLOCK, strength=0.55):
     if heat:
         chamber(im, rng, HEAT, 4, {round(HEAT[3] * (1 - MELTS))})
     return im
+
+
+def cultivator():
+    """Matches CultivatorMenu and CultivatorScreen. The slot at the right goes over the field, which the screen draws."""
+    im = panel(176, 226, BLOCK.with_name("waxed_adobe_bricks.png"), 0.6, WAXED[4])
+    d = ImageDraw.Draw(im)
+    slot, light, dark = (166, 134, 84), WAXED[5], WAXED[0]
+    for x in (11, 28):
+        d.rectangle((x - 2, 17, x + 13, 108), fill=WAXED[1], outline=dark)
+        d.rectangle((x, 19, x + 11, 106), fill=(38, 32, 24))
+        for y in range(19 + 11, 106, 11):  # marks, which the filled part has, too
+            d.line((x + (6 if (y - 19) % 22 else 4), y, x + 11, y), fill=(92, 78, 56))
+    d.rectangle((44, 17, 135, 108), fill=WAXED[1], outline=dark)
+    for x, y in [(147, 55), (176 + 1, 1)] + [(8 + i * 18, y) for y in (112, 144, 162, 180, 202) for i in range(9)]:
+        box(d, x - 1, y - 1, 18, 18, slot, dark, light)
+    d.rectangle((146, 74, 163, 78), fill=(38, 32, 24), outline=dark)
+    return im
+
+
+def cylinder(colour):
+    """12 wide and 88 tall, full, with a mark at every eighth. colour takes how far round it is, 0 to 11, and how far up, 0 to 1."""
+    im = Image.new("RGBA", (12, 88))
+    for y in range(88):
+        for x in range(12):
+            mark = y and y % 11 == 0 and x >= (6 if y % 22 else 4)
+            im.putpixel((x, y), (*(round(c * (0.62 if mark else 1)) for c in colour(x, 1 - y / 87)), 255))
+    return im
+
+
+def water(x, up):
+    ramp = [(30, 58, 150), (40, 84, 196), (56, 112, 224), (92, 150, 244), (150, 196, 255), (92, 150, 244), (56, 112, 224), (50, 102, 214), (44, 92, 204), (40, 84, 196), (34, 70, 172), (30, 58, 150)]
+    return [c * (0.78 + 0.22 * up) for c in ramp[x]]
+
+
+def charge(x, up):
+    """Red when nearly empty, then yellow, green when full."""
+    low, high, part = ((214, 60, 36), (240, 184, 52), up * 2) if up < 0.5 else ((240, 184, 52), (92, 196, 84), up * 2 - 1)
+    light = (0.55, 0.72, 0.88, 1.05, 1.25, 1.05, 0.92, 0.85, 0.78, 0.7, 0.62, 0.52)[x]
+    return [min(255, (a + (b - a) * part) * light) for a, b in zip(low, high)]
 
 
 def channel(rng, shape=ARROW):
@@ -234,3 +279,6 @@ save("sprites/hearth/progress", molten(random.Random(3)), 8, 3, ARROW[3])
 save("sprites/hearth/flame_cold", flame_button(((112, 112, 112), (128, 128, 128), (150, 150, 150)), SLOT, False))
 save("sprites/hearth/flame_ready", flame_button(((128, 74, 40), (178, 108, 52), (222, 166, 100)), CLAY[2], True))
 save("sprites/hearth/flame_lit", flame_button(hot, (64, 36, 26), False, 2), 2, 6, FLAME[3])
+save("cultivator", cultivator())
+save("sprites/electric/water", cylinder(water))
+save("sprites/electric/tall_energy", cylinder(charge))

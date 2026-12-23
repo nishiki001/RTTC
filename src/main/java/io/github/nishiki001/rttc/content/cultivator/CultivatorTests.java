@@ -71,7 +71,7 @@ public final class CultivatorTests {
     }
 
     private static int place(int out) {
-        return ALONG * Field.radius(1) + out - 1;
+        return ALONG * (Field.width(1) / 2) + out - 1;
     }
 
     private static void plan(CultivatorBlockEntity machine, ItemLike item, int count) {
@@ -98,17 +98,27 @@ public final class CultivatorTests {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             for (int size = 1; size <= 3; size++) {
                 Field field = Field.of(BlockPos.ZERO, facing, size);
-                int radius = field.radius();
-                Set<BlockPos> places = new HashSet<>();
+                Set<BlockPos> places = new HashSet<>(), tower = new HashSet<>(), trees = new HashSet<>();
+                CultivatorBlock.SIZES.get(size - 1).forEach(BlockPos.ZERO, facing, (pos, part) -> tower.add(pos.atY(0)));
                 for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
                     for (int i = 0; i < field.places(); i++) {
                         BlockPos pos = field.place(quarter, i);
-                        int away = Math.max(Math.abs(pos.getX() - field.middle().getX()), Math.abs(pos.getZ() - field.middle().getZ()));
-                        h.assertTrue(field.isInTower(i) == away <= size && !(field.isForTree(i) && away <= size + 1), "no work in the tower, no tree at its wall");
-                        h.assertTrue(places.add(pos) && away <= radius, "every place once, not outside");
+                        h.assertTrue(places.add(pos) && field.contains(pos), "every place once, not outside");
+                        h.assertTrue(field.isInTower(i) == tower.contains(pos), "the tower stands where it should: " + pos + " of size " + size);
+                        if (field.isForTree(i)) {
+                            h.assertTrue(BlockPos.betweenClosedStream(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)).noneMatch(tower::contains), "a tree at the wall");
+                            h.assertTrue(trees.stream().allMatch(other -> other.distSqr(pos) >= 16) && trees.add(pos), "trees too close: " + pos + " of size " + size);
+                        }
                     }
                 }
-                h.assertTrue(places.size() == (2 * radius + 1) * (2 * radius + 1) - 1, "all but the middle");
+                int middle = Field.width(size) % 2;
+                h.assertTrue(places.size() == Field.width(size) * Field.width(size) - middle, "all but the middle, if it has one");
+                h.assertTrue(trees.size() == 4 * (2 + 2 * size), "more trees in a larger one, not " + trees.size());
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    int from = tower.stream().mapToInt(pos -> pos.get(side.getAxis()) * side.getAxisDirection().getStep()).max().orElseThrow();
+                    int to = places.stream().mapToInt(pos -> pos.get(side.getAxis()) * side.getAxisDirection().getStep()).max().orElseThrow();
+                    h.assertTrue(to - from == 5 + size, "as much field on every side");
+                }
             }
         }
         h.succeed();
@@ -186,7 +196,7 @@ public final class CultivatorTests {
         h.setBlock(AT.below(), ModBlocks.CULTIVATOR_MOTOR.get());
         h.setBlock(AT.south().below(), ModBlocks.CULTIVATOR_MOTOR.get());
         Tower tower = Tower.read(h.getLevel(), h.absolutePos(AT), Direction.NORTH, 1);
-        h.assertTrue(tower.hygrometer() && tower.aciditySensor() && tower.motors() == 1 && tower.hatches().isEmpty(), "all of it, but a small one uses one motor: " + tower);
+        h.assertTrue(tower.hygrometer() && tower.aciditySensor() && tower.motors() == Tower.mostMotors(1) && tower.hatches().isEmpty(), "all of it, but a small one uses one motor: " + tower);
         machine.look(h.getLevel());
         int before = machine.water.getFluidAmount();
         machine.feed();
@@ -215,7 +225,7 @@ public final class CultivatorTests {
             CultivatorBlockEntity machine = h.getBlockEntity(at);
             machine.look(h.getLevel());
             var player = h.makeMockPlayer(GameType.SURVIVAL);
-            h.assertTrue(((CultivatorMenu) machine.createMenu(1, player.getInventory(), player)).width() == 9 + 6 * size, "a larger field");
+            h.assertTrue(((CultivatorMenu) machine.createMenu(1, player.getInventory(), player)).width() == 12 + 3 * size, "a larger field");
             pattern.forEach(at, Direction.NORTH, (pos, part) -> {
                 if (pos.getY() == at.getY() + 3) {
                     h.setBlock(pos, Blocks.AIR);

@@ -145,11 +145,11 @@ The sheep need grass to grow their wool again.
 
 **The big farm.** A hollow tower in the middle of a square field. It tills, plants, waters, harvests and plants again, fells trees and picks fruit. The larger the tower, the larger the field:
 
-| Tower | Field | Waxed Adobe Bricks and hatches | Diffusers | Motors it can use |
+| Tower | Field | Waxed Adobe Bricks and hatches | Diffusers | Places it looks at |
 |---|---|---|---|---|
-| 3×3 | **15×15** | 33 | 8 | 1 |
-| 5×5 | **21×21** | 81 | 16 | 2 |
-| 7×7 | **27×27** | 145 | 24 | 3 |
+| 3×3 | **15×15** | 33 | 8 | 5 a second |
+| 4×4 | **18×18** | 55 | 12 | 7.5 a second |
+| 5×5 | **21×21** | 81 | 16 | 10 a second |
 
 ![The three sizes](images/cultivator_sizes.png)
 
@@ -157,7 +157,7 @@ The sheep need grass to grow their wool again.
 
 1. Build the tower out of [Waxed Adobe Bricks](Recipes.md#electricity). It is always **5 blocks tall**:
    - The **bottom layer is in the ground**, level with the dirt of the field, and full.
-   - The **second layer** is a ring, with the [Cultivator](Recipes.md#electricity) in the middle of one side. The third is a ring, too.
+   - The **second layer** is a ring, with the [Cultivator](Recipes.md#electricity) in the middle of one side. In a 4×4 tower it is just left of the middle. The third is a ring, too.
    - The **fourth layer** is a ring of **Diffusers** and nothing else.
    - The top is full.
 2. Put hatches in place of any bricks, in every layer but the fourth. An **Energy Hatch** takes **100 V**, a **Fluid Hatch** takes water, and an **Item Hatch** is for pipes and hoppers.
@@ -169,7 +169,7 @@ The sheep need grass to grow their wool again.
 | Melon Seeds, Pumpkin Seeds | stems, with every second row free for the melons |
 | Tea Leaves, Sweet Berries | bushes, which are picked |
 | Sugar Cane | cane, where water is next to it |
-| Any sapling (dark oak needs four each time) but no Mangrove Propagule | a **forest** that is felled |
+| Any other sapling (dark oak needs four each time) but no Mangrove Propagule | a **forest** that is felled |
 | Apple, Lemon or Mango Sapling | an **orchard** that is picked |
 
 ![A forest, an orchard, wheat and carrots](images/cultivator_screen.png)
@@ -191,9 +191,9 @@ The sheep need grass to grow their wool again.
 |---|---|
 | Hygrometer | half the water |
 | Acidity Sensor | every fertilizer lasts twice as long |
-| Cultivator Motor | the first makes it twice as fast, the second three times, the third four times. Each takes as much more power |
+| Cultivator Motor | 5 more places a second. A 3×3 tower can use one, larger ones two |
 
-A larger field takes longer: without motors, the machine looks at 5 places a second. **Hold a Wrench** to see where the quarters are. Without motors it takes about 500 W while things grow, and up to 3 kW while it harvests and plants a lot.
+**Hold a Wrench** to see where the quarters are. A faster tower needs more power and water: while things grow it takes about 500 W for every 5 places a second, and up to six times as much while it harvests and plants a lot.
 
 ## Cheese and Pizza
 

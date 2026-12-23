@@ -366,13 +366,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.cultivator.no_water", "Works, but plants grow no faster than usual without water in a Fluid Hatch");
         add("gui.rttc.cultivator.state.running", "Working on %s×%s blocks");
         add("message.rttc.cultivator.running", "It is working");
-        add("jei.rttc.cultivator", "Goes into the wall of a tower, which looks after the field around it. Towers of 3×3, 5×5 and 7×7 have fields of 15×15, 21×21 and 27×27. Put a seed or a sapling into each quarter: it tills, plants, harvests, plants again, fells trees and picks fruit. It needs an Energy Hatch with 100 V. Water in a Fluid Hatch makes things grow faster, and fertilizer helps even more. Hold a Wrench to see the field.");
+        add("jei.rttc.cultivator", "Goes into the wall of a tower, which looks after the field around it. Towers of 3×3, 4×4 and 5×5 have fields of 15×15, 18×18 and 21×21, and larger ones work faster. Put a seed or a sapling into each quarter: it tills, plants, harvests, plants again, fells trees and picks fruit. It needs an Energy Hatch with 100 V. Water in a Fluid Hatch makes things grow faster, and fertilizer helps even more. Hold a Wrench to see the field.");
         add("jei.rttc.diffuser", "The fourth layer of a Cultivator: a ring of these, and nothing else. Water comes out of them.");
         add("jei.rttc.energy_hatch", "Goes into the wall of a Cultivator, in place of a brick. Cables with 100 V connect here. More volts destroy the hatch, but not the tower.");
         add("jei.rttc.item_hatch", "Goes into the wall of a Cultivator, in place of a brick. Pipes and hoppers bring seeds and fertilizer in and take the harvest out here.");
         add("jei.rttc.hygrometer", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. Then it needs half the water.");
         add("jei.rttc.acidity_sensor", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. Then every fertilizer lasts twice as long.");
-        add("jei.rttc.cultivator_motor", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. Each adds the speed of one more, and takes as much more power. A 3×3 tower uses one of them, 5×5 two and 7×7 three.");
+        add("jei.rttc.cultivator_motor", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. It adds as much speed as a 3×3 tower has without one, and takes more power and water. A 3×3 tower uses one of them, larger ones two.");
         add("block.rttc.sprinkler", "Sprinkler");
         add("message.rttc.sprinkler.running", "It is running");
         add("message.rttc.sprinkler.empty", "It needs water from a pipe, below or above it");

@@ -8,8 +8,20 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** What is in the walls of a complete tower. {@code size} is how far its walls are from its middle; motors beyond that number do nothing. */
+/** What is in the walls of a complete tower. {@code size} is from 1 to 3. */
 record Tower(int size, int motors, boolean hygrometer, boolean aciditySensor, List<BlockPos> hatches) {
+    /** Visits of the field in this many ticks: a larger one is faster by itself, and so are motors. Never more than one in a tick. */
+    static final int INTERVAL = 8;
+
+    int speed() {
+        return 1 + this.size + 2 * this.motors;
+    }
+
+    /** More do nothing. */
+    static int mostMotors(int size) {
+        return size == 1 ? 1 : 2;
+    }
+
     /** Only for a complete one, all of which is loaded. */
     static Tower read(Level level, BlockPos controller, Direction facing, int size) {
         int[] found = new int[3];
@@ -28,6 +40,6 @@ record Tower(int size, int motors, boolean hygrometer, boolean aciditySensor, Li
                 }
             }
         });
-        return new Tower(size, Math.min(size, found[0]), found[1] > 0, found[2] > 0, List.copyOf(hatches));
+        return new Tower(size, Math.min(mostMotors(size), found[0]), found[1] > 0, found[2] > 0, List.copyOf(hatches));
     }
 }

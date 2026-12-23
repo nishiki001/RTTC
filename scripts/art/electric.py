@@ -759,13 +759,12 @@ gui.save(OUT / "gui/reactor.png", optimize=True)
 
 SPRITES = OUT / "gui/sprites/electric"
 SPRITES.mkdir(parents=True, exist_ok=True)
-for name, height, colours in (("heat", 88, ((232, 40, 24), (244, 150, 32), (250, 220, 90))), ("water", 88, ((56, 84, 216), (72, 108, 236), (98, 134, 250)))):
-    im = Image.new("RGBA", (12, height))
-    for y in range(height):
-        for x in range(12):
-            c = colours[min(2, 3 * y // height)] if name == "heat" else colours[(x // 3 + y // 4) % 3]
-            im.putpixel((x, y), (*(tuple(round(v * 0.7) for v in c) if y % 4 == 3 or x == 11 else c), 255))
-    im.save(SPRITES / f"{name}.png", optimize=True)
+im = Image.new("RGBA", (12, 88))
+for y in range(88):
+    for x in range(12):
+        c = ((232, 40, 24), (244, 150, 32), (250, 220, 90))[min(2, 3 * y // 88)]
+        im.putpixel((x, y), (*(tuple(round(v * 0.7) for v in c) if y % 4 == 3 or x == 11 else c), 255))
+im.save(SPRITES / "heat.png", optimize=True)
 gauge = Image.new("RGBA", (12, 48))
 for y in range(48):
     for x in range(12):
@@ -773,11 +772,6 @@ for y in range(48):
         colour = (232, 72, 32) if level < 0.25 else (244, 196, 48) if level < 0.6 else (88, 208, 88)
         gauge.putpixel((x, y), (*(tuple(round(c * 0.6) for c in colour) if y % 4 == 3 or x == 11 else colour), 255))
 gauge.save(SPRITES / "gauge.png", optimize=True)
-tall = Image.new("RGBA", (12, 88))  # the same for a taller gauge
-for y in range(88):
-    for x in range(12):
-        tall.putpixel((x, y), gauge.getpixel((x, y * 48 // 88))[:3] + (255,) if y % 4 == 3 or x == 11 else gauge.getpixel((0, min(47, y * 48 // 88 // 4 * 4))))
-tall.save(SPRITES / "tall_energy.png", optimize=True)
 charge = Image.new("RGBA", (24, 48))
 for y in range(48):
     for x in range(24):
@@ -1091,20 +1085,3 @@ def funnel(x, y):
 
 
 front("item_hatch", funnel)
-
-gui = screen(226)
-for x in (11, 28):
-    d.rectangle((x - 1, 18, x + 12, 107), fill=darker)
-    d.rectangle((x - 2, 17, x + 13, 108), outline=dark)
-d.rectangle((44, 17, 135, 108), outline=dark)
-d.rectangle((45, 18, 134, 107), fill=darker)
-slot(146, 54)
-d.rectangle((146, 74, 163, 78), fill=darker)
-for i in range(9):
-    slot(7 + i * 18, 111)
-d.rectangle((176, 0, 193, 17), fill=middle)  # over the field, drawn by the screen
-d.line((176, 0, 192, 0), fill=darker)
-d.line((176, 0, 176, 16), fill=darker)
-d.line((193, 1, 193, 17), fill=light)
-d.line((177, 17, 193, 17), fill=light)
-gui.save(OUT / "gui/cultivator.png", optimize=True)

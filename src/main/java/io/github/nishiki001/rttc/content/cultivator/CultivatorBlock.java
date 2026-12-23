@@ -29,7 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class CultivatorBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    /** 3, 5 and 7 blocks wide. */
+    /** 3, 4 and 5 blocks wide. */
     static final List<MultiblockPattern> SIZES = List.of(tower(1), tower(2), tower(3));
     /** Above the controller. */
     static final int DIFFUSERS = 2;
@@ -51,7 +51,7 @@ public class CultivatorBlock extends FacingElectricBlock implements MultiblockCo
     }
 
     private static MultiblockPattern tower(int size) {
-        int width = 2 * size + 1;
+        int width = Field.towerWidth(size), left = (width - 1) / 2;
         String[] full = new String[width], walls = new String[width], diffusers = new String[width];
         Arrays.fill(full, "W".repeat(width));
         Arrays.fill(walls, "W" + ".".repeat(width - 2) + "W");
@@ -59,7 +59,7 @@ public class CultivatorBlock extends FacingElectricBlock implements MultiblockCo
         walls[0] = walls[width - 1] = full[0];
         diffusers[0] = diffusers[width - 1] = "D".repeat(width);
         String[] front = walls.clone();
-        front[width - 1] = "W".repeat(size) + "C" + "W".repeat(size);
+        front[width - 1] = "W".repeat(left) + "C" + "W".repeat(width - left - 1);
         return MultiblockPattern.builder().layer(full).layer(front).layer(walls).layer(diffusers).layer(full)
                 .controller('C').block('D', ModBlocks.DIFFUSER).clear('.')
                 .wall('W', ModBlocks.WAXED_ADOBE_BRICKS, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR,

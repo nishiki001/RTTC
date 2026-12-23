@@ -23,7 +23,7 @@ public class CultivatorScreen extends MachineScreen<CultivatorMenu> {
     private static final ResourceLocation ENERGY = RTTC.id("electric/tall_energy"), WATER = RTTC.id("electric/water");
     private static final int GAUGE_Y = 19, GAUGE_W = 12, GAUGE_H = 88, ENERGY_X = 11, WATER_X = 28;
     private static final int TILE = 11, TILES = 4, QUARTER = TILE * TILES, TOWER = CultivatorMenu.FIELD_SIZE / 2 - TILE;
-    private static final int TEXT_Y = 132, TEXT = 0x20242C, BAD = 0xA01010, PROBLEM = 0xFFE02020, FADED = 0x90606468;
+    private static final int TEXT_Y = 132, TEXT = 0x3A2A10, BAD = 0xA01010, PROBLEM = 0xFFE02020, FADED = 0x90606468;
     private static final int FED_X = 147, FED_Y = 75, FED_W = 16;
 
     public CultivatorScreen(CultivatorMenu menu, Inventory inventory, Component title) {

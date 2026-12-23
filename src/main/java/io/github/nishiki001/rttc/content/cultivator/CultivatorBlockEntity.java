@@ -40,6 +40,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -57,8 +58,6 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     private static final int LOG = 500, LEAF = 50;
     /** As much as one visit can take. */
     private static final int NEEDED = 10 * ACTION;
-    /** Ticks between two visits. Every motor adds as many visits again. */
-    private static final int INTERVAL = 4;
     private static final int SECOND = 20;
     private static final int DROPS = 5; // out of each diffuser, every second
     /** In mB, for helping a place to grow. */
@@ -70,7 +69,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     static final int FED = 100;
     private static final int LEAVES = 4; // at once
     private static final int BEES = 6000; // ticks for which they help after they were seen
-    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_RADIUS = 4, DATA_PROBLEMS = 5, DATA_PLANS = 6, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
+    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_PLANS = 6, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
     static final int PERCENT = 100;
 
     public final CultivatorInventory items = new CultivatorInventory(this::setChanged);
@@ -101,7 +100,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
                 case DATA_WATER -> PERCENT * water.getFluidAmount() / CAPACITY;
                 case DATA_STATE -> state.ordinal();
                 case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
-                case DATA_RADIUS -> Field.radius(Math.max(1, size));
+                case DATA_WIDTH -> Field.width(Math.max(1, size));
                 case DATA_PROBLEMS -> problems();
                 default -> BuiltInRegistries.ITEM.getId(items.plan(index - DATA_PLANS));
             };
@@ -132,11 +131,13 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     @Override
     public void serverTick() {
         long time = this.level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
-        int speed = this.tower == null ? 1 : 1 + this.tower.motors();
-        if (time * speed % INTERVAL >= speed) {
+        boolean look = time % SECOND == 0 || !this.looked; // at once after loading
+        int speed = this.tower == null ? 1 : this.tower.speed();
+        boolean visit = time * speed % Tower.INTERVAL < speed;
+        if (!look && !visit) {
             return;
         }
-        this.state = step((ServerLevel) this.level, time % SECOND == 0);
+        this.state = step((ServerLevel) this.level, look, visit);
         if (getBlockState().getValue(CultivatorBlock.LIT) != this.state.works()) {
             this.level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(CultivatorBlock.LIT, this.state.works()));
         }
@@ -151,11 +152,11 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         return false;
     }
 
-    private State step(ServerLevel level, boolean look) {
+    private State step(ServerLevel level, boolean look, boolean visit) {
         for (int i = 0; look && i < Field.QUARTERS; i++) {
             hasRoom(i); // or tries again
         }
-        if (look || !this.looked) { // at once after loading
+        if (look) {
             look(level);
         }
         if (!hasPlan()) {
@@ -171,13 +172,15 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         if (this.energy.energy() < NEEDED) {
             return State.NO_POWER;
         }
-        for (int i = 0; i < Field.QUARTERS; i++) {
+        for (int i = 0; visit && i < Field.QUARTERS; i++) {
             if (isFelling(i) && hasRoom(i)) {
                 cutTree(level, i);
                 break;
             }
         }
-        visitNext(level);
+        if (visit) {
+            visitNext(level);
+        }
         int problems = problems();
         return (problems & 0b10101010) != 0 ? State.FULL : (problems & 0b01010101) != 0 ? State.NO_SEEDS : this.dry ? State.NO_WATER : State.RUNNING;
     }
@@ -201,7 +204,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         takePower(level);
         if (this.sprayed) {
             this.sprayed = false;
-            spray(level, this.worldPosition.relative(facing.getOpposite(), size).above(CultivatorBlock.DIFFUSERS));
+            spray(level, facing);
         }
     }
 
@@ -218,11 +221,16 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     }
 
     /** Drops out of the grates all around. */
-    private void spray(ServerLevel level, BlockPos middle) {
-        double wall = this.size + 0.6, along = this.size * 0.5;
+    private void spray(ServerLevel level, Direction facing) {
+        int width = Field.towerWidth(this.size);
+        double wall = width / 2.0 + 0.1;
+        Vec3 middle = Vec3.atCenterOf(Field.of(this.worldPosition, facing, this.size).middle()).add(0, CultivatorBlock.DIFFUSERS, 0);
+        if (width % 2 == 0) { // the middle is at its corner
+            middle = middle.subtract(Vec3.atLowerCornerOf(facing.getOpposite().getNormal().offset(facing.getOpposite().getClockWise().getNormal())).scale(0.5));
+        }
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            level.sendParticles(ParticleTypes.FALLING_WATER, middle.getX() + 0.5 + side.getStepX() * wall, middle.getY() + 0.5, middle.getZ() + 0.5 + side.getStepZ() * wall, DROPS * (2 * this.size + 1),
-                    side.getStepX() == 0 ? along : 0, 0.15, side.getStepZ() == 0 ? along : 0, 0);
+            level.sendParticles(ParticleTypes.FALLING_WATER, middle.x + side.getStepX() * wall, middle.y, middle.z + side.getStepZ() * wall, DROPS * width,
+                    side.getStepX() == 0 ? width / 4.0 : 0, 0.15, side.getStepZ() == 0 ? width / 4.0 : 0, 0);
         }
     }
 
