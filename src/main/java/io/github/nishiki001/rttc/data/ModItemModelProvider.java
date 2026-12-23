@@ -85,6 +85,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ENDER_POUCH.get());
         basicItem(ModItems.CIRCUIT.get());
         handheldItem(ModItems.LINKING_TOOL.get());
+        handheldItem(ModItems.BUILDERS_WAND.get());
         handheldItem(ModItems.GRAPPLING_HOOK.get());
         handheldItem(ModItems.WRENCH.get());
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));
@@ -106,6 +107,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));
         withExistingParent("road_line", "item/generated").texture("layer0", modLoc("block/road_line"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        basicItem(ModItems.POCKET_WORKBENCH.get());
+        simpleBlockItem(ModBlocks.SMOKE_MACHINE.get());
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
         basicItem(ModItems.RAW_PIZZA.get());
@@ -183,6 +186,11 @@ public class ModItemModelProvider extends ItemModelProvider {
                 simpleBlockItem(block);
             }
         }
+        ModBlocks.MASONRY.forEach(stone -> {
+            simpleBlockItem(stone.stairs().get());
+            simpleBlockItem(stone.slab().get());
+            wallInventory(stone.wall().getId().getPath(), modLoc("block/" + stone.block().getId().getPath()));
+        });
         ModItems.REINFORCED.forEach(item -> simpleBlockItem(item.get().getBlock()));
         ModItems.ELECTRIC.stream().filter(item -> item.get().getBlock() != ModBlocks.LANDMARK.get()).forEach(item -> simpleBlockItem(item.get().getBlock()));
         withExistingParent("landmark", "item/generated").texture("layer0", modLoc("block/landmark"));

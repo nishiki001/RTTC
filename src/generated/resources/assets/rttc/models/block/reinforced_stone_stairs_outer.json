@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rttc:block/reinforced_stone",
+    "side": "rttc:block/reinforced_stone",
+    "top": "rttc:block/reinforced_stone"
+  }
+}

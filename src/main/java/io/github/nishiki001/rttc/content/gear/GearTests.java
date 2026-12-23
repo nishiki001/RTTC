@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.MenuProvider;
+import java.util.OptionalInt;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
@@ -580,5 +585,35 @@ public final class GearTests {
                 h.succeed();
             });
         });
+    }
+
+    /** Vanilla's menu would close at once, because there is no crafting table. */
+    @GameTest(template = "empty")
+    public static void pocketWorkbenchStaysOpen(GameTestHelper h) {
+        AbstractContainerMenu[] opened = new AbstractContainerMenu[1];
+        Player mock = new Player(h.getLevel(), BlockPos.ZERO, 0, new GameProfile(UUID.randomUUID(), "crafter")) {
+            @Override
+            public boolean isSpectator() {
+                return false;
+            }
+
+            @Override
+            public boolean isCreative() {
+                return false;
+            }
+
+            @Override
+            public OptionalInt openMenu(@Nullable MenuProvider provider) {
+                opened[0] = provider.createMenu(1, getInventory(), this);
+                return OptionalInt.of(1);
+            }
+        };
+        ItemStack workbench = ModItems.POCKET_WORKBENCH.toStack();
+        mock.setItemInHand(InteractionHand.MAIN_HAND, workbench);
+        workbench.use(h.getLevel(), mock, InteractionHand.MAIN_HAND);
+        h.assertTrue(opened[0] instanceof CraftingMenu && opened[0].stillValid(mock), "should be open and stay so");
+        mock.getInventory().clearContent();
+        h.assertFalse(opened[0].stillValid(mock), "not without it");
+        h.succeed();
     }
 }

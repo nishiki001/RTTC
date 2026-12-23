@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:moon_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_stone_stairs"
+  }
+}

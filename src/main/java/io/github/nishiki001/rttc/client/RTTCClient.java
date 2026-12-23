@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.client;
 
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import java.util.stream.Stream;
@@ -213,8 +213,8 @@ public final class RTTCClient {
             int color = state.getValue(RoutingRailBlock.COLOR);
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(EnderBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> EnderBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof RadioBlockEntity radio ? radio.colour(knob).getTextureDiffuseColor() : -1, ModBlocks.RADIO.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));
@@ -230,7 +230,11 @@ public final class RTTCClient {
         };
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ClassicWorld.setActive(false));
         ManualItem.open = ManualScreen::open;
-        modBus.addListener(RegisterKeyMappingsEvent.class, e -> e.register(ManualScreen.KEY));
+        modBus.addListener(RegisterKeyMappingsEvent.class, e -> {
+            e.register(ManualScreen.KEY);
+            e.register(HornKey.KEY);
+        });
+        NeoForge.EVENT_BUS.addListener(HornKey::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots

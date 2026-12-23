@@ -187,6 +187,7 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 - **8 Rusty Corrugated Iron**: a Water Bucket with 8 Corrugated Iron around it. You get the bucket back.
 - **8 Hazard Blocks**: an Iron Plate, Yellow Dye and Black Dye.
 - Corrugated iron, rusty or not, and checker plates also come as **stairs and slabs**.
+- Adobe Bricks, Fire Bricks, Moon Stone, Moon Bricks and Reinforced Stone come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
 
 ## Disco Floor
 
@@ -197,3 +198,13 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 | Glass | Pink Dye | Glass |
 
 Makes 8. It shines and changes its colours all the time, each tile in its own order. A redstone signal switches it off. Goes well with a [phonograph](#phonograph).
+
+## Smoke Machine
+
+| | | |
+|---|---|---|
+| Iron Plate | Iron Bars | Iron Plate |
+| Redstone Dust | Campfire | Redstone Dust |
+| Iron Plate | Iron Plate | Iron Plate |
+
+**Fog in your colour, while it has a redstone signal.** Right-click it with a dye to change the colour. Put two next to the [disco floor](#disco-floor).

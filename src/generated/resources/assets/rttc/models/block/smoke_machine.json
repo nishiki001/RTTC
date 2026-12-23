@@ -1,0 +1,84 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#metal"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#metal"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "texture": "#band",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#band",
+          "tintindex": 0
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#band",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#band",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "band": "rttc:block/smoke_machine_band",
+    "metal": "rttc:block/smoke_machine_top",
+    "particle": "#metal",
+    "side": "rttc:block/machine_casing"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rttc:block/adobe_bricks",
+    "side": "rttc:block/adobe_bricks",
+    "top": "rttc:block/adobe_bricks"
+  }
+}

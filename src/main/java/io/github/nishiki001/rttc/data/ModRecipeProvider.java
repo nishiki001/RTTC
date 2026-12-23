@@ -857,6 +857,11 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_PIZZA).pattern("CBC").pattern("FFF").define('C', ModTags.CHEESE).define('B', Items.BEETROOT).define('F', ModItems.FLOUR).unlockedBy("has_cheese", has(ModTags.CHEESE)).save(output);
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_PIZZA), RecipeCategory.FOOD, ModItems.PIZZA, 0.35F, 200).unlockedBy("has_raw_pizza", has(ModItems.RAW_PIZZA)).save(output);
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_PIZZA), RecipeCategory.FOOD, ModItems.PIZZA, 0.35F, 100).unlockedBy("has_raw_pizza", has(ModItems.RAW_PIZZA)).save(output, RTTC.id("pizza_from_smoking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.POCKET_WORKBENCH).requires(Items.CRAFTING_TABLE).requires(Tags.Items.LEATHERS).requires(Tags.Items.STRINGS).unlockedBy("has_leather", has(Tags.Items.LEATHERS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BUILDERS_WAND).pattern(" PD").pattern(" SP").pattern("S  ").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_steel_plate", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SMOKE_MACHINE).pattern("PBP").pattern("RCR").pattern("PPP").define('P', ModTags.IRON_PLATES).define('B', Items.IRON_BARS).define('R', Tags.Items.DUSTS_REDSTONE).define('C', Items.CAMPFIRE)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)
@@ -940,6 +945,14 @@ public class ModRecipeProvider extends RecipeProvider {
         building(rusty, 8).pattern("CCC").pattern("CWC").pattern("CCC").define('C', corrugated).define('W', Items.WATER_BUCKET).unlockedBy("has_sheet", has(corrugated)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HAZARD_BLOCK, 8).requires(ModTags.IRON_PLATES).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLACK)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        for (ModBlocks.Masonry stone : ModBlocks.MASONRY) {
+            stairBuilder(stone.stairs(), Ingredient.of(stone.block())).unlockedBy("has_stone", has(stone.block())).save(output);
+            slab(output, RecipeCategory.BUILDING_BLOCKS, stone.slab(), stone.block());
+            wall(output, RecipeCategory.BUILDING_BLOCKS, stone.wall(), stone.block());
+            cut(output, stone.block(), stone.stairs(), 1);
+            cut(output, stone.block(), stone.slab(), 2);
+            cut(output, stone.block(), stone.wall(), 1);
+        }
         for (ModBlocks.Cut sheet : ModBlocks.SHEETS) {
             stairBuilder(sheet.stairs(), Ingredient.of(sheet.block())).unlockedBy("has_sheet", has(sheet.block())).save(output);
             slab(output, RecipeCategory.BUILDING_BLOCKS, sheet.slab(), sheet.block());

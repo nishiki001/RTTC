@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/fire_brick_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/fire_bricks"
+    },
+    "type=top": {
+      "model": "rttc:block/fire_brick_slab_top"
+    }
+  }
+}

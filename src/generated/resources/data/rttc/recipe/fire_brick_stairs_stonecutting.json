@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:fire_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:fire_brick_stairs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:moon_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_brick_wall"
+  }
+}

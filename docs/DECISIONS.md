@@ -492,3 +492,5 @@
 - 2026-12-23: The **lightning collector** listens for the lightning itself (as it joins the level), not for the rod, which any redstone trick could switch. 500 kJ for a strike: in a storm that is about as much as a diesel generator, and nothing without one.
 - 2026-12-23: The **lava generator** makes 100 kJ of a bucket, a tenth of diesel: lava is free in the Nether and from dripstone.
 - 2026-12-23: The **wrench** only works from the main hand: vanilla asks the main hand's tool what a block drops, so from the other hand machines vanished. After turning something that gives a signal it updates what is around, and Quarry (before it began) and Builder start over on their new side.
+- 2026-12-23: The **builder's wand** uses the block's item once for each place, as the player would by hand: so claims, events, sounds and rules for placing all work without code of ours. Not for blocks with a block entity.
+- 2026-12-23: The **horn** is a packet without content; the server looks what the player rides. The smoke machine's fog is only on the clients (`animateTick`), so it costs the server nothing.

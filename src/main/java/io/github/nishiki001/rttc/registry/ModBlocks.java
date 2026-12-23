@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import net.minecraft.world.level.block.WallBlock;
+import io.github.nishiki001.rttc.content.factory.SmokeMachineBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlock;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlock;
@@ -277,6 +279,7 @@ public final class ModBlocks {
     public static final DeferredBlock<LightningCollectorBlock> LIGHTNING_COLLECTOR = ModRegistries.BLOCKS.register("lightning_collector", () -> new LightningCollectorBlock(electricMachine()));
     public static final DeferredBlock<LavaGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new LavaGeneratorBlock(electricMachine().lightLevel(state -> state.getValue(LavaGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<TripHammerBlock> TRIP_HAMMER = ModRegistries.BLOCKS.register("trip_hammer",
@@ -435,6 +438,18 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> HAZARD_BLOCK = ModRegistries.BLOCKS.register("hazard_block", () -> new Block(sheetMetal().mapColor(MapColor.COLOR_YELLOW)));
     /** A block, its stairs and its slab. */
     public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();
+
+    /** Stairs, slabs and walls of our stones, as strong as those are. */
+    public static final List<Masonry> MASONRY = Stream.of(ADOBE_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry).toList();
+
+    public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
+
+    private static Masonry masonry(DeferredBlock<Block> block) {
+        String path = block.getId().getPath(), name = path.endsWith("bricks") ? path.substring(0, path.length() - 1) : path;
+        return new Masonry(block, ModRegistries.BLOCKS.register(name + "_stairs", () -> new StairBlock(block.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(block.get()))),
+                ModRegistries.BLOCKS.register(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(block.get()))),
+                ModRegistries.BLOCKS.register(name + "_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(block.get()).forceSolidOn())));
+    }
 
     public record Cut(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab) {}
 

@@ -1,8 +1,9 @@
 package io.github.nishiki001.rttc.data;
 
+import com.google.common.collect.Iterables;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
-import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -77,8 +78,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAVA_GENERATOR.get());
         dropSelf(ModBlocks.LIGHTNING_COLLECTOR.get());
         dropSelf(ModBlocks.DISCO_FLOOR.get());
-        ender(ModBlocks.ENDER_CRATE.get());
-        ender(ModBlocks.ENDER_TANK.get());
+        dyed(ModBlocks.ENDER_CRATE.get());
+        dyed(ModBlocks.ENDER_TANK.get());
+        dyed(ModBlocks.SMOKE_MACHINE.get());
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());
@@ -149,7 +151,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAND_MINE.get());
         ModBlocks.REDSTONE_CABLES.values().forEach(cable -> dropSelf(cable.get()));
         dropSelf(ModBlocks.STEAM_CANNON.get());
-        for (var item : ModItems.FACTORY) {
+        for (var item : Iterables.concat(ModItems.FACTORY, ModItems.MASONRY)) {
             Block block = item.get().getBlock();
             add(block, block instanceof SlabBlock ? createSlabItemTable(block) : createSingleItemTable(block));
         }
@@ -200,7 +202,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     }
 
     /** Remembers its colour. */
-    private void ender(Block block) {
-        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(EnderBlock.COLOUR))))));
+    private void dyed(Block block) {
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(DyedBlock.COLOUR))))));
     }
 }

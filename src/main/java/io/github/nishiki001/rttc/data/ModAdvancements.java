@@ -172,6 +172,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("lightning_collector", "weather_station", ModItems.LIGHTNING_COLLECTOR, has(ModItems.LIGHTNING_COLLECTOR), "1.21 Gigawatts", "Make a lightning collector"),
                 task("hang_glider", "steam_engine", ModItems.HANG_GLIDER, has(ModItems.HANG_GLIDER), "Falling With Style", "Make a hang glider"),
                 task("pizza", "steam_engine", ModItems.PIZZA, has(ModItems.PIZZA), "Delivery", "Bake a pizza"),
+                task("builders_wand", "plate", ModItems.BUILDERS_WAND, has(ModItems.BUILDERS_WAND), "Swish and Flick", "Make a builder's wand"),
                 task("sprinkler", "steam_engine", ModItems.SPRINKLER, placed(ModBlocks.SPRINKLER.get()), "Scattered Showers", "Put down a sprinkler"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),

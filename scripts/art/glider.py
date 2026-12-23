@@ -138,3 +138,53 @@ RRRR...sd...RRRR
 ....sssssddd....
 ................
 ................""")
+
+
+def fog_top(x, y):
+    if casing(x, y):
+        return casing(x, y)
+    return (24, 26, 32) if (x + y) % 3 == 0 else shade(STEEL, 0.35)
+
+
+def fog_band(x, y):
+    """In grey, for the colour of its fog."""
+    return (255, 255, 255) if y == 6 else (208, 208, 208) if y in (7, 8) else (140, 140, 140) if y == 9 else None
+
+
+save("block/smoke_machine_top", fog_top)
+save("block/smoke_machine_band", fog_band)
+WOOD = {"d": (66, 44, 22), "b": (104, 72, 38), "l": (150, 110, 64), "w": (190, 148, 94)}
+rows("item/builders_wand", {**WOOD, "S": shade(STEEL, 0.1), "s": shade(STEEL, 0.6), "h": shade(STEEL, 0.95), "g": (70, 200, 190), "G": (170, 250, 240)}, """
+...........SSS..
+..........ShsgS.
+.........ShsgGgS
+.........SsgGgsS
+..........SgssS.
+.........lbSSS..
+........lbd.....
+.......lbd......
+......lbd.......
+.....lbd........
+....lbd.........
+...lbd..........
+..lbd...........
+.lbd............
+.bd.............
+................""")
+rows("item/pocket_workbench", {**WOOD, "s": shade(STEEL, 0.6), "r": (170, 50, 40)}, """
+................
+......dddd......
+.....d....d.....
+..dddddddddddd..
+..dwwlwwlwwlwd..
+..dwllwllwllbd..
+..dlllllllllbd..
+..dddddddddddd..
+..dlldwlldwlbd..
+..dlldsssdwlbd..
+..dlldrlldwlbd..
+..dlldrlldslbd..
+..dlldrlldslbd..
+..dbbdrbbdbbbd..
+..dddddddddddd..
+................""")

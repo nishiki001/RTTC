@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "rttc:block/moon_stone",
+    "side": "rttc:block/moon_stone",
+    "top": "rttc:block/moon_stone"
+  }
+}

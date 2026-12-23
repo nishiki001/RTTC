@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:plate",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:builders_wand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.builders_wand.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:builders_wand"
+    },
+    "title": {
+      "translate": "advancements.rttc.builders_wand.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

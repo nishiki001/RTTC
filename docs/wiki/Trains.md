@@ -30,6 +30,10 @@ Or get in: **forward** drives the way you look, **back** stops. Get out and it g
 Works like the steam locomotive, but takes only [diesel](Oil.md#refinery): 16 buckets, and each lasts for 2400 blocks. It drives **12 blocks per second**, and 19 on steel rails. Build it from 2 Pistons, 2 Steel Plates, a Copper Tank
 and a Minecart ([recipe](Recipes.md#oil)). Put it in front: when a normal cart is the first one, the train goes only as fast as that.
 
+## Horn
+
+**Press G in any cart of a train with a locomotive**, and its horn sounds. The [road car](Roads.md) has one as well. The key can be changed in the controls.
+
 ## Stations
 
 A **Station Rail** makes a train wait when its first cart drives onto it. It leaves

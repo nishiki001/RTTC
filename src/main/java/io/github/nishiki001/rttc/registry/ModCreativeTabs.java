@@ -80,6 +80,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.BUILDERS_WAND.get());
+                        out.accept(ModItems.POCKET_WORKBENCH.get());
+                        out.accept(ModItems.SMOKE_MACHINE.get());
                         out.accept(ModItems.HANG_GLIDER.get());
                         out.accept(ModItems.RAW_PIZZA.get());
                         out.accept(ModItems.CHEESE.get());
@@ -184,6 +187,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.RADIO.get());
                         out.accept(ModItems.CATWALK.get());
                         ModItems.FACTORY.forEach(out::accept);
+                        ModItems.MASONRY.forEach(out::accept);
                         out.accept(ModItems.TREATED_PLANKS.get());
                         out.accept(ModItems.TREATED_STAIRS.get());
                         out.accept(ModItems.TREATED_SLAB.get());

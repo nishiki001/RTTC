@@ -1,5 +1,8 @@
 {
   "values": [
+    "rttc:reinforced_stone_stairs",
+    "rttc:reinforced_stone_slab",
+    "rttc:reinforced_stone_wall",
     "rttc:reinforced_stone",
     "rttc:world_anchor",
     "#c:ores/uranium",

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:adobe_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:adobe_brick_wall"
+  }
+}

@@ -18,6 +18,20 @@ Right-click it to open: room for **18 stacks**, which stay in it wherever it goe
 
 It doesn't turn the fronts of big machines that are built out of blocks, doors, chests, or what hangs on a wall. Take them down and place them again.
 
+## Pocket Workbench
+
+A Crafting Table, a Leather and a String. **Right-click with it, and a crafting table opens**, wherever you are.
+
+## Builder's Wand
+
+| | | |
+|---|---|---|
+| | Steel Plate | Diamond |
+| | Stick | Steel Plate |
+| Stick | | |
+
+**Right-click a wall or floor, and it gets another layer** out of the same blocks from your inventory: up to 16 at once, beginning where you clicked and only over blocks of the same kind that touch each other. It never wears out. It doesn't do machines and chests.
+
 ## Grappling Hook
 
 | | | |

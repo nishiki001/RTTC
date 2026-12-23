@@ -1,8 +1,10 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
+import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
-import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import net.minecraft.world.level.ClipContext;
@@ -197,8 +199,8 @@ public final class ModItems {
     public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> MOON_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_LAMP);
     public static final DeferredItem<BlockItem> MOON_FIELD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_FIELD);
-    public static final DeferredItem<BlockItem> ENDER_TANK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_TANK, EnderBlock.item());
-    public static final DeferredItem<BlockItem> ENDER_CRATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_CRATE, EnderBlock.item());
+    public static final DeferredItem<BlockItem> ENDER_TANK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_TANK, DyedBlock.item());
+    public static final DeferredItem<BlockItem> ENDER_CRATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_CRATE, DyedBlock.item());
     public static final DeferredItem<BlockItem> DISCO_FLOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DISCO_FLOOR);
     public static final DeferredItem<GrapplingHookItem> GRAPPLING_HOOK = ModRegistries.ITEMS.registerItem("grappling_hook", GrapplingHookItem::new, new Item.Properties().durability(256));
     public static final DeferredItem<BlockItem> LIGHTNING_COLLECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHTNING_COLLECTOR);
@@ -207,6 +209,9 @@ public final class ModItems {
     public static final DeferredItem<Item> CHEESE = ModRegistries.ITEMS.registerSimpleItem("cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build()));
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
     public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BlockItem> SMOKE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKE_MACHINE, DyedBlock.item());
+    public static final DeferredItem<PocketWorkbenchItem> POCKET_WORKBENCH = ModRegistries.ITEMS.registerItem("pocket_workbench", PocketWorkbenchItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BuildersWandItem> BUILDERS_WAND = ModRegistries.ITEMS.registerItem("builders_wand", BuildersWandItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
@@ -292,6 +297,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
+    public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** The other factory blocks. */
     public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(
             Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.SHUTTER, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),

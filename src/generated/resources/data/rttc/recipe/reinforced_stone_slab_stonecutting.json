@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:reinforced_stone"
+  },
+  "result": {
+    "count": 2,
+    "id": "rttc:reinforced_stone_slab"
+  }
+}

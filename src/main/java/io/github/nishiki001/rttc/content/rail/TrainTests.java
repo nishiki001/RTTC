@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
@@ -660,6 +662,23 @@ public final class TrainTests {
         h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("HERE"), "waits");
         times.leaves(station);
         h.assertTrue(Timetable.read(h.getLevel(), station).big().equals("0:05"), "every 4 seconds, one just now, not " + Timetable.read(h.getLevel(), station).big());
+        h.succeed();
+    }
+
+    /** From any cart of a train with a locomotive, but not all the time. */
+    @GameTest(template = "empty")
+    public static void hornSounds(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.assertFalse(Horn.sound(player), "rides nothing");
+        AbstractMinecart alone = cart(h, EntityType.MINECART, 2, 3);
+        player.startRiding(alone, true);
+        h.assertFalse(Horn.sound(player), "a cart alone has none");
+        player.stopRiding();
+        player.startRiding(locomotive(h, 5, 3), true);
+        h.assertTrue(Horn.sound(player), "a locomotive has");
+        h.assertFalse(Horn.sound(player), "but not at once again");
+        player.stopRiding();
+        h.killAllEntities();
         h.succeed();
     }
 }

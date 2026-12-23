@@ -152,8 +152,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.MOON_CHEESE_ORE.get());
         simpleBlock(ModBlocks.MOON_CRYSTAL_ORE.get());
         simpleBlock(ModBlocks.MOON_LAMP.get());
-        enderBlock(ModBlocks.ENDER_CRATE, "ender_crate_side");
-        enderBlock(ModBlocks.ENDER_TANK, "ender_tank");
+        dyedBlock(ModBlocks.ENDER_CRATE, "ender_crate_side", "ender_crate");
+        dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
+        dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         discoFloor();
         simpleBlock(ModBlocks.LIGHTNING_COLLECTOR.get(), models().cubeBottomTop("lightning_collector", modLoc("block/lightning_collector"), modLoc("block/machine_casing"), modLoc("block/lightning_collector_top")));
         pizza();
@@ -1004,9 +1005,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** With a band in its colour around it. */
-    private void enderBlock(DeferredBlock<? extends Block> block, String side) {
+    private void dyedBlock(DeferredBlock<? extends Block> block, String side, String top) {
         String name = block.getId().getPath();
-        BlockModelBuilder model = part(name, name).renderType("cutout").texture("side", modLoc("block/" + side)).texture("band", modLoc("block/" + name + "_band"));
+        BlockModelBuilder model = part(name, top).renderType("cutout").texture("side", modLoc("block/" + side)).texture("band", modLoc("block/" + name + "_band"));
         model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face.getAxis().isVertical() ? "#metal" : "#side").cullface(face)).end();
         ModelBuilder<BlockModelBuilder>.ElementBuilder band = model.element().from(0, 0, 0).to(16, 16, 16);
         Direction.Plane.HORIZONTAL.forEach(face -> band.face(face).uvs(0, 0, 16, 16).texture("#band").tintindex(0).cullface(face).end());
@@ -1734,6 +1735,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
             simpleBlock(sheet.block().get());
             stairsBlock(sheet.stairs().get(), texture);
             slabBlock(sheet.slab().get(), texture, texture);
+        }
+        for (ModBlocks.Masonry stone : ModBlocks.MASONRY) {
+            ResourceLocation texture = blockTexture(stone.block().get());
+            stairsBlock(stone.stairs().get(), texture);
+            slabBlock(stone.slab().get(), texture, texture);
+            wallBlock(stone.wall().get(), texture);
         }
         BlockModelBuilder beam = part("steel_beam", "steel_beam");
         box(beam, "#metal", 0, 0, 0, 16, 16, 3);

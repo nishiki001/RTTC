@@ -366,6 +366,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("key.rttc.horn", "Sound the horn of a train or car");
+        add("item.rttc.pocket_workbench", "Pocket Workbench");
+        add("item.rttc.builders_wand", "Builder's Wand");
+        add("block.rttc.smoke_machine", "Smoke Machine");
+        add("tooltip.rttc.builders_wand", "Adds a layer of up to %s blocks");
+        add("jei.rttc.pocket_workbench", "Right-click with it to open a crafting table anywhere.");
+        add("jei.rttc.builders_wand", "Right-click a wall or floor, and up to 16 of the same blocks from your inventory go on top of it.");
+        add("jei.rttc.smoke_machine", "Makes fog while it has a redstone signal. Dye changes its colour.");
         add("message.rttc.moon_field.moon", "No use: everything is light here already");
         add("message.rttc.moon_field.stopped", "Stopped by redstone");
         add("block.rttc.lightning_collector", "Lightning Collector");
@@ -696,6 +704,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
+        for (String stone : new String[] {"Adobe Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone"}) {
+            for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
+                add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
+            }
+        }
         for (String sheet : new String[] {"Checker Plate", "Corrugated Iron", "Rusty Corrugated Iron"}) {
             String key = "block.rttc." + sheet.toLowerCase(Locale.ROOT).replace(' ', '_');
             add(key, sheet);

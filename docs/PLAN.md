@@ -205,6 +205,14 @@ M23, a last small batch (talked over with Gemini):
 115. [x] **Cheese and pizza**.
     Not: tape measure (F3 and the blueprint), scaffold (vanilla has one).
 
+M24, for builders and travellers (talked over with Gemini):
+116. [x] **Pocket workbench**.
+117. [x] **Horn** for trains and cars (G).
+118. [x] **Builder's wand**.
+119. [x] **Stairs, slabs and walls** of adobe, fire and moon bricks, moon stone and reinforced stone.
+120. [x] **Smoke machine**, in 16 colours.
+    Not: mailbox, electric fence, headlights (moving light leaves ghost blocks), ender bucket.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -238,5 +246,6 @@ M23, a last small batch (talked over with Gemini):
 - [x] M21 (102-107 above) The Moon itself
 - [x] M22 (108-111 above) Odds and ends
 - [x] M23 (112-115 above) Hang glider, lightning, lava, pizza
+- [x] M24 (116-120 above) For builders and travellers
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

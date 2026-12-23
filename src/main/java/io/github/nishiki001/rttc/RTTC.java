@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.content.rail.Horn;
 import net.neoforged.bus.api.EventPriority;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -58,6 +59,7 @@ public final class RTTC {
         modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, ParcelOrder.MAP).forEach(event::register));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
+        modBus.addListener(Horn::register);
         modBus.addListener(FlashPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);

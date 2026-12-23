@@ -64,6 +64,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> JETS_ON =
             ModRegistries.ATTACHMENT_TYPES.register("jets_on", () -> AttachmentType.builder(() -> false).build());
 
+    /** On players, on the server: the game time from which they may sound a horn again. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> HORN_AGAIN =
+            ModRegistries.ATTACHMENT_TYPES.register("horn_again", () -> AttachmentType.builder(() -> 0L).build());
+
     private ModAttachments() {}
 
     static void init() {}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rttc:block/moon_stone_slab"
+    },
+    "type=double": {
+      "model": "rttc:block/moon_stone"
+    },
+    "type=top": {
+      "model": "rttc:block/moon_stone_slab_top"
+    }
+  }
+}
