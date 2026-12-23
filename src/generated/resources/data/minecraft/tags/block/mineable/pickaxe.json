@@ -85,6 +85,7 @@
     "rttc:power_terminal",
     "rttc:alternator",
     "rttc:transformer",
+    "rttc:line_transformer",
     "rttc:tesla_coil",
     "rttc:sentry_gun",
     "rttc:electric_motor",

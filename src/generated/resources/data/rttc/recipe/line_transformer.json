@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "rttc:power_pole"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:transformer"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    " I ",
+    "WTW",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:line_transformer"
+  }
+}

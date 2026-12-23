@@ -449,6 +449,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" K ").pattern("CMC").pattern(" A ")
                 .define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('A', ModBlocks.SHAFTS.get(KineticMaterial.STEEL))
                 .unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LINE_TRANSFORMER)
+                .pattern(" I ").pattern("WTW").pattern("SSS").define('I', ModItems.POWER_POLE).define('W', ModBlocks.WINDING).define('T', ModBlocks.TRANSFORMER).define('S', ModTags.STEEL_PLATES)
+                .unlockedBy("has_transformer", has(ModBlocks.TRANSFORMER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TRANSFORMER)
                 .pattern("KIK").pattern("KMK").pattern("BIB")
                 .define('K', ModItems.COPPER_COIL).define('I', ModTags.IRON_PLATES).define('M', ModItems.MACHINE_CASING).define('B', Items.BRICK)

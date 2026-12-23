@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.registry.ModRecipes;
@@ -918,25 +920,35 @@ public final class ElectricTests {
         h.succeed();
     }
 
-    /** 4 blocks of wire lose as much as 1 of cable. A shorter way is found even if it has more parts, and nothing goes through a wire that has gone. */
+    /** From cable to cable with 10,000 V in between, nearly without loss. Nothing goes through a wire that has gone. */
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void powerLineCarries(GameTestHelper h) {
-        BlockPos from = new BlockPos(1, 3, 3), to = new BlockPos(5, 3, 3), at = new BlockPos(6, 3, 3);
-        AccumulatorBlockEntity accumulator = accumulator(h, new BlockPos(0, 3, 3), 100_000);
+        BlockPos up = new BlockPos(1, 2, 3), down = new BlockPos(6, 2, 3), from = up.above(), to = down.above(), terminal = up.south(2);
+        BlockState transformer = ModBlocks.LINE_TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, Direction.UP);
+        h.setBlock(terminal, ModBlocks.POWER_TERMINAL.get());
+        PowerTerminalBlockEntity source = h.getBlockEntity(terminal);
+        h.setBlock(up.below(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(up, transformer.setValue(TransformerBlock.POWERED, true));
+        h.setBlock(down, transformer);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), up.south(), 1);
+        cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), down.south(), 1);
         place(h, from, ModBlocks.POWER_POLE.get());
         place(h, to, ModBlocks.POWER_POLE.get());
-        place(h, at, ModBlocks.MACERATOR.get());
-        slots(h, at).setItem(INPUT, new ItemStack(Items.RAW_IRON, 64));
+        BlockPos coil = down.south(2);
+        h.setBlock(coil, ModBlocks.PROJECTOR.get());
+        ProjectorBlockEntity projector = h.getBlockEntity(coil);
         ItemStack wire = ModItems.POWER_LINE.toStack(2);
         PowerPoleBlockEntity first = h.getBlockEntity(from), second = h.getBlockEntity(to);
+        h.onEachTick(() -> source.energy.set(source.energy.capacity));
         h.runAfterDelay(20, () -> {
-            h.assertTrue(accumulator.energy.energy() == 100_000 && network(h, from).size() == 1, "not connected yet");
+            h.assertTrue(network(h, from).size() == 1 && projector.energy.energy() == 0, "not connected yet");
             h.assertTrue(RopeItem.tie(h.getLevel(), wire, first, false).equals("first") && RopeItem.tie(h.getLevel(), wire, second, false).equals("tied") && wire.getCount() == 1, "should connect them");
             h.assertTrue(network(h, from) == network(h, to) && network(h, from).size() == 2, "one network");
-            accumulator.energy.set(100_000);
         });
-        h.runAfterDelay(120, () -> {
-            near(h, 100_000 - accumulator.energy.energy(), 100 * MaceratorBlockEntity.WATTS / 20.0 / 0.98, "energy used");
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(network(h, from).voltage() == Voltage.LINE && network(h, up.south()).voltage() == Voltage.HIGH && network(h, down.south()).voltage() == Voltage.HIGH, "voltages");
+            h.assertTrue(projector.energy.energy() > 0, "power should arrive");
+            h.assertBlockPresent(ModBlocks.PROJECTOR.get(), coil);
             h.getLevel().removeBlockEntity(h.absolutePos(to)); // as if it had gone while the first wasn't loaded
             h.getLevel().getData(ModAttachments.ELECTRIC_NETWORKS).changed(h.absolutePos(to));
             h.assertTrue(network(h, from).size() == 1, "only one end knows the wire");
@@ -944,6 +956,49 @@ public final class ElectricTests {
             h.assertItemEntityCountIs(ModItems.POWER_LINE.get(), from, 2, 1);
             h.succeed();
         });
+    }
+
+    /** A whole turbine goes through, and 5 blocks of wire lose 0.05%. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void lineTransformerIsStrongEnough(GameTestHelper h) {
+        BlockPos from = new BlockPos(1, 3, 3), to = from.east(5);
+        BlockState transformer = ModBlocks.LINE_TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, Direction.UP);
+        h.setBlock(from.below(2), Blocks.REDSTONE_BLOCK);
+        h.setBlock(from.below(), transformer.setValue(TransformerBlock.POWERED, true));
+        h.setBlock(to.below(), transformer);
+        place(h, from, ModBlocks.POWER_POLE.get());
+        place(h, to, ModBlocks.POWER_POLE.get());
+        h.<PowerPoleBlockEntity>getBlockEntity(from).tie(h.getBlockEntity(to));
+        TransformerBlockEntity sends = h.getBlockEntity(from.below()), gets = h.getBlockEntity(to.below());
+        sends.energy.set(sends.energy.capacity);
+        double each = TransformerBlockEntity.LINE_WATTS / 20.0;
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(each * 20 > TurbineRotor.STEEL.watts, "a turbine has to fit");
+            near(h, gets.energy.energy(), 2 * each * (1 - 5 * Voltage.LINE.loss), "arrived");
+            h.succeed();
+        });
+    }
+
+    /** Insulators and cables have nothing to do with each other, and a cable doesn't connect to the side for the line. */
+    @GameTest(template = EMPTY)
+    public static void insulatorsAreNoCables(GameTestHelper h) {
+        BlockPos pole = new BlockPos(3, 3, 3), transformer = pole.below();
+        h.setBlock(pole.west(), ModBlocks.ACCUMULATOR.get());
+        place(h, pole, ModBlocks.POWER_POLE.get());
+        place(h, pole.east(), ModBlocks.COPPER_CABLE.get());
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(pole), Direction.EAST) || PipeShapeBlock.isConnected(h.getBlockState(pole.east()), Direction.WEST), "no cable");
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(pole), Direction.WEST), "no machine");
+        h.assertTrue(network(h, pole) != network(h, pole.east()), "two networks");
+        BlockState up = ModBlocks.LINE_TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, Direction.UP);
+        h.setBlock(transformer, up);
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(pole), Direction.DOWN), "a line transformer");
+        place(h, transformer.east(), ModBlocks.COPPER_CABLE.get());
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(transformer.east()), Direction.WEST), "cables at its sides");
+        h.setBlock(transformer, up.setValue(TransformerBlock.FACING, Direction.EAST));
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(pole), Direction.DOWN) || PipeShapeBlock.isConnected(h.getBlockState(transformer.east()), Direction.WEST), "turned, neither fits");
+        h.setBlock(transformer, ModBlocks.TRANSFORMER.get().defaultBlockState().setValue(TransformerBlock.FACING, Direction.UP));
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(pole), Direction.DOWN), "not to the small transformer");
+        h.succeed();
     }
 
     @GameTest(template = EMPTY)

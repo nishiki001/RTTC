@@ -29,9 +29,6 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
  * depends on the voltage and on how far it is, by cable, from the sources that send it.
  */
 public final class ElectricNetwork extends BlockNetwork {
-    /** Of a wire in the air, compared with a cable of the same length. */
-    private static final double WIRE_LOSS = 0.25;
-
     private record End(int part, BlockCapabilityCache<ElectricPort, Direction> port) {}
 
     private final List<End> ends = new ArrayList<>();
@@ -96,7 +93,7 @@ public final class ElectricNetwork extends BlockNetwork {
 
     @Override
     protected void foundEnd(BlockPos pos, BlockState part, Direction side) {
-        this.ends.add(new End(this.found - 1, BlockCapabilityCache.create(ElectricPort.CAPABILITY, this.level, pos.relative(side), side.getOpposite(),
+        this.ends.add(new End(this.found - 1, BlockCapabilityCache.create(((CableBlock) part.getBlock()).ports, this.level, pos.relative(side), side.getOpposite(),
                 this::isCurrent, () -> this.resolved = false)));
     }
 
@@ -147,7 +144,7 @@ public final class ElectricNetwork extends BlockNetwork {
                 int part = index.get(other.asLong());
                 if (part >= 0) {
                     parts.add(part);
-                    steps.add(Math.max(1, Math.sqrt(other.distSqr(pos)) * WIRE_LOSS));
+                    steps.add(Math.sqrt(other.distSqr(pos)));
                 }
             }
             next[i] = new Next(parts.toIntArray(), steps.toDoubleArray());

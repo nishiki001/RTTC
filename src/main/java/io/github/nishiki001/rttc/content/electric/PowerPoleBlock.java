@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.electric;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.CableBlock;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,13 +19,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** An insulator: a piece of cable from which wires go through the air to others, see {@link io.github.nishiki001.rttc.rope.RopeItem}. */
+/** An insulator: a piece of cable from which wires go through the air to others. It only connects to line transformers and other insulators. See {@link io.github.nishiki001.rttc.rope.RopeItem}. */
 public class PowerPoleBlock extends CableBlock implements EntityBlock {
     private static final VoxelShape INSULATOR = box(4, 5, 4, 12, 16, 12);
     private final Map<BlockState, VoxelShape> shapes;
 
     public PowerPoleBlock(Properties properties) {
-        super(true, properties);
+        super(true, ElectricPort.LINE, properties);
         this.shapes = getShapeForEachState(state -> Shapes.or(super.getShape(state, null, null, null), INSULATOR));
     }
 

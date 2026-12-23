@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -18,16 +19,25 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.BlockCapability;
+import org.jetbrains.annotations.Nullable;
 
 /** Carries electricity, see {@link ElectricNetwork}. Without insulation it hurts to touch while it does. */
 public class CableBlock extends PipeShapeBlock {
     public static final ResourceKey<DamageType> SHOCK = ResourceKey.create(Registries.DAMAGE_TYPE, RTTC.id("shock"));
 
     private final boolean insulated;
+    /** What it connects to, apart from cables that connect to the same. */
+    final BlockCapability<ElectricPort, @Nullable Direction> ports;
 
     public CableBlock(boolean insulated, Properties properties) {
-        super(insulated ? 3 : 2, ElectricPort.CAPABILITY, properties);
+        this(insulated, ElectricPort.CAPABILITY, properties);
+    }
+
+    protected CableBlock(boolean insulated, BlockCapability<ElectricPort, @Nullable Direction> ports, Properties properties) {
+        super(insulated ? 3 : 2, ports, properties);
         this.insulated = insulated;
+        this.ports = ports;
     }
 
     @Override
@@ -42,7 +52,7 @@ public class CableBlock extends PipeShapeBlock {
 
     @Override
     protected boolean isPipe(Block block) {
-        return block instanceof CableBlock;
+        return block instanceof CableBlock cable && cable.ports == this.ports;
     }
 
     /** Also when it only connects differently. */

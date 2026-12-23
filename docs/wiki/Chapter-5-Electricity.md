@@ -72,9 +72,11 @@ A windmill or two is enough for a workshop. A quarry needs up to 16 kW. This is 
 
 ## 4. Over long ways
 
-With 1000 V a cable loses only a tenth of what it does with 100 V, and [power lines](Electricity.md#power-lines) lose even less. So: **a transformer at the start, a line, a transformer at the end.** With a redstone signal a transformer works the other way round and makes 1000 V out of 100 V, so you can do that without an alternator, too.
+With 1000 V a cable loses only a tenth of what it does with 100 V. If you have no alternator, a [transformer](Electricity.md#transformer) with a redstone signal makes 1000 V out of 100 V, and one without a signal makes 100 V again at the other end.
 
-![A power line, and below it a zip line](images/power_line.png)
+For really long ways there are [power lines](Electricity.md#power-lines) with **10,000 V**: 100 blocks lose only 1%. So: **a line transformer with a lever at the start, insulators and wires, a line transformer at the end**, and cables with 1000 V before and behind it.
+
+![A power line: a line transformer at each end, insulators on steel beams in between](images/long_power_line.png)
 
 ## 5. Dig everything
 

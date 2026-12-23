@@ -34,6 +34,7 @@
     "rttc:land_mine",
     "rttc:steam_cannon",
     "rttc:transformer",
+    "rttc:line_transformer",
     "rttc:tesla_coil",
     "rttc:force_field_projector",
     "rttc:filler",

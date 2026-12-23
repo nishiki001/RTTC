@@ -16,14 +16,22 @@ import org.jetbrains.annotations.Nullable;
 
 /** A small store that is a machine for one voltage and a source for the other. */
 public class TransformerBlockEntity extends ElectricBlockEntity implements Described {
-    public static final int WATTS = 10_000;
+    /** Of the one between 100 V and 1000 V, and of the one for power lines: more than a turbine makes. */
+    public static final int WATTS = 10_000, LINE_WATTS = 200_000;
 
-    private final StorePort highIn = port(ElectricPort.Role.MACHINE, Voltage.HIGH), lowOut = port(ElectricPort.Role.SOURCE, Voltage.LOW);
-    private final StorePort lowIn = port(ElectricPort.Role.MACHINE, Voltage.LOW), highOut = port(ElectricPort.Role.SOURCE, Voltage.HIGH);
+    private final StorePort highIn, lowOut, lowIn, highOut;
     private final Outlets outlets = new Outlets(this);
 
     public TransformerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TRANSFORMER.get(), pos, state, new EnergyStore(WATTS / 10.0, WATTS / 20.0));
+        this(pos, state, (TransformerBlock) state.getBlock());
+    }
+
+    private TransformerBlockEntity(BlockPos pos, BlockState state, TransformerBlock block) {
+        super(ModBlockEntities.TRANSFORMER.get(), pos, state, new EnergyStore(block.watts / 10.0, block.watts / 20.0));
+        this.highIn = port(ElectricPort.Role.MACHINE, block.high);
+        this.lowOut = port(ElectricPort.Role.SOURCE, block.low);
+        this.lowIn = port(ElectricPort.Role.MACHINE, block.low);
+        this.highOut = port(ElectricPort.Role.SOURCE, block.high);
     }
 
     private StorePort port(ElectricPort.Role role, Voltage voltage) {
@@ -34,8 +42,15 @@ public class TransformerBlockEntity extends ElectricBlockEntity implements Descr
         return getBlockState().getValue(TransformerBlock.POWERED);
     }
 
+    /** For cables, or for power lines: the port at this side if it is one for them. */
     @Nullable
-    public ElectricPort port(@Nullable Direction side) {
+    public ElectricPort port(@Nullable Direction side, boolean line) {
+        ElectricPort port = port(side);
+        return port != null && line == (port.voltage() == Voltage.LINE) ? port : null;
+    }
+
+    @Nullable
+    private ElectricPort port(@Nullable Direction side) {
         if (side == null) {
             return null;
         }
@@ -50,6 +65,7 @@ public class TransformerBlockEntity extends ElectricBlockEntity implements Descr
 
     @Override
     public Component describe() {
-        return Component.translatable(stepsUp() ? "message.rttc.transformer.up" : "message.rttc.transformer.down", (stepsUp() ? this.lowIn : this.highIn).received());
+        return Component.translatable(stepsUp() ? "message.rttc.transformer.up" : "message.rttc.transformer.down", (stepsUp() ? this.lowIn : this.highIn).received(),
+                this.lowIn.voltage().volts, this.highIn.voltage().volts);
     }
 }

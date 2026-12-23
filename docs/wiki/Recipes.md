@@ -631,6 +631,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Circuit | Machine Casing | Circuit |
 | | Steel Shaft | |
 
+**Line Transformer**
+
+| | | |
+|---|---|---|
+| | Power Line Insulator | |
+| Copper Winding | Transformer | Copper Winding |
+| Steel Plate | Steel Plate | Steel Plate |
+
 **Transformer**
 
 | | | |

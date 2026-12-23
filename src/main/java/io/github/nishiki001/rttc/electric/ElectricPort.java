@@ -9,6 +9,9 @@ import org.jetbrains.annotations.Nullable;
 public interface ElectricPort {
     BlockCapability<ElectricPort, @Nullable Direction> CAPABILITY = BlockCapability.createSided(RTTC.id("electric_port"), ElectricPort.class);
 
+    /** The same for the insulators of power lines. They and the cables have nothing in common, so 10,000 V never get into a cable. */
+    BlockCapability<ElectricPort, @Nullable Direction> LINE = BlockCapability.createSided(RTTC.id("line_port"), ElectricPort.class);
+
     enum Role {
         SOURCE, MACHINE,
         /** Helps out when the sources can't keep up, and takes what they have left. */

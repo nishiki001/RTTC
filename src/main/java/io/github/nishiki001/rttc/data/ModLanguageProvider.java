@@ -176,6 +176,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.power_terminal", "Power Terminal");
         add("block.rttc.alternator", "Alternator");
         add("block.rttc.transformer", "Transformer");
+        add("block.rttc.line_transformer", "Line Transformer");
+        add("jei.rttc.line_transformer", "One goes at each end of a power line. Put an insulator at the side with the ceramic rings: there it has 10000 V, and cables with 1000 V connect to all other sides. The one that sends needs a redstone signal, the one at the other end none. 200 kW get through.");
         add("block.rttc.power_switch", "Power Switch");
         add("block.rttc.sentry_gun", "Sentry Gun");
         add("message.rttc.sentry_gun.no_arrows", "It needs Arrows");
@@ -183,8 +185,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.sentry_gun.ready", "Ready, with %s Arrows");
         add("jei.rttc.sentry_gun", "Shoots Arrows at monsters within 16 blocks, but not if somebody else is in the way. Right-click it with Arrows of any kind, or let a hopper or pipe bring them. Every shot takes 0.5 kJ. 100 V. A redstone signal turns it off.");
         add("block.rttc.tesla_coil", "Tesla Coil");
-        add("message.rttc.transformer.down", "Makes 100 V from the 1000 V at its front: %s W");
-        add("message.rttc.transformer.up", "Makes 1000 V at its front from 100 V: %s W");
+        add("message.rttc.transformer.down", "Makes %2$s V from the %3$s V at its front: %1$s W");
+        add("message.rttc.transformer.up", "Makes %3$s V at its front from %2$s V: %1$s W");
         add("message.rttc.tesla_coil.off", "Turned off by redstone");
         add("message.rttc.tesla_coil.empty", "Not charged. It needs 1000 V");
         add("message.rttc.tesla_coil.ready", "Ready to strike");
@@ -808,7 +810,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.power_line.too_long", "Too far: a power line is %s blocks long");
         add("message.rttc.power_line.blocked", "Something is in the way of the power line");
         add("message.rttc.power_line.full", "No more power lines fit on this insulator");
-        add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. It loses only a quarter of what a cable of the same length would.");
+        add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. Power lines have 10000 V and lose next to nothing. Insulators don't connect to cables: at each end goes a Line Transformer.");
         add("block.rttc.zip_post", "Zip Line Post");
         add("item.rttc.zip_rope", "Zip Line Rope");
         add("entity.rttc.zip_seat", "Zip Line");

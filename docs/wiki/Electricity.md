@@ -42,7 +42,7 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 
 ## Power lines
 
-![A power line, and below it a zip line](images/power_line.png)
+![A power line: a line transformer at each end, insulators on steel beams in between](images/long_power_line.png)
 
 **4 Power Line Insulators**
 
@@ -60,10 +60,14 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 | Copper Cable | Steel Plate | Copper Cable |
 | Copper Cable | Copper Cable | Copper Cable |
 
-**Wires through the air**, for long ways. Put the insulators on fences, walls or [steel beams](Factory.md#steel-beam), click one with a Power Line, then another one up to **48 blocks** away. Cables and machines connect to an insulator
-like to a cable, and up to 6 wires fit on it.
+**Wires through the air**, for very long ways, with **10,000 V**. For short ones cables are enough.
 
-- A wire loses only **a quarter** of what a cable of the same length would: 48 blocks cost 12% with 100 V, and 1.2% with [1000 V](#1000-volts).
+1. Put a [Line Transformer](#line-transformer) at each end, with its ceramic rings up, and an insulator on top of it. Cables with 1000 V go to its other sides.
+2. In between, put insulators on fences, walls or [steel beams](Factory.md#steel-beam). Click one with a Power Line, then the next one, up to **48 blocks** away. Up to 6 wires fit on each.
+3. Give the transformer that **sends** a redstone signal, such as a lever. The one at the other end gets none.
+
+- 100 blocks of wire lose only **1%**. A cable with 1000 V loses 10% on the same way.
+- **Insulators don't connect to cables or machines**, only to each other and to line transformers.
 - Nothing may be in the way of the wire. It is safe to touch, however much flows through it.
 - Break an insulator and its wires drop. If the other end is too far away to be loaded, the wire waits there until you click or break that one.
 - Power gets only through those that are loaded, like with everything here. For a line across the world you need a [World Anchor](Gear.md#world-anchor) now and then.
@@ -167,7 +171,7 @@ Makes up to **200 W** out of nothing but sunlight, so about 10 of them for a sma
 
 ### Inverter
 
-![A field of solar and moon panels, the inverter and a cable](images/inverter.png)
+![A field of solar and moon panels with two inverters, and a cable at the copper contact](images/inverter.png)
 
 Goes **between solar panels and cables**. Put it beside or under any panel of a field, and it collects what the whole field makes. The cable goes to the side with the **copper contact**, which faces you when you put it down, and gets **100 V**; a [wrench](Gear.md#wrench) turns it. One lets 10 kW through, as much as 50 solar panels make; two at
 one field share it. A field can have up to 512 panels, solar and [moon panels](#moon-panel) mixed. A right-click says how much it gets and from how many panels.
@@ -228,6 +232,13 @@ You make each from the one before: gold with 4 Gold Ingots, the superconducting 
 
 The front, with the yellow stripes, is for 1000 V, all other sides are for 100 V. It makes 100 V out of 1000 V, up to 10 kW. **With a redstone signal** it does the opposite and makes 1000 V, so you can also send the
 power of some dynamos a long way without an alternator.
+
+### Line Transformer
+
+![The end that sends, with a lever, and an insulator on top](images/line_transformer.png)
+
+The same for [power lines](#power-lines): the side with the ceramic rings has **10,000 V** and takes an insulator, all others have 1000 V. It lets **200 kW** through, more than a [steam turbine](Nuclear.md#steam-turbine) makes. Without a signal it takes power
+from the line, **with a redstone signal** it sends power into it.
 
 ### Tesla Coil
 

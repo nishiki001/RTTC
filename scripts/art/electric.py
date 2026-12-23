@@ -256,6 +256,22 @@ save(draw("""
 .....yyyyyy.....
 ................
 ................""", CASING), "transformer_front")
+CERAMIC = [(40, 22, 14), (70, 40, 26), (100, 60, 38), (132, 84, 54), (166, 112, 74)]
+line = CASING.copy()  # rings of ceramic around the contact
+for y in range(16):
+    for x in range(16):
+        far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        if far < 6.1:
+            line.putpixel((x, y), (*(COLOURS["o"] if far < 1.5 else COLOURS["c"] if far < 2.2 else CERAMIC[max(0, (0, 4, 2, 0, 3)[int(far) % 5] - (1 if x + y > 16 else 0))]), 255))
+save(line, "line_transformer_front")
+for name, up in (("line_transformer", False), ("line_transformer_up", True)):
+    im = CASING.copy()  # three thick coils, and the light above them
+    for y in range(4, 14):
+        for x in range(1, 14):
+            im.putpixel((x, y), (*(COLOURS["k"] if x % 4 == 1 or y in (4, 13) else shade(COPPER, (0.35, 0.8)[y % 2] - (0.2 if x % 4 == 0 else 0))), 255))
+    for x in (7, 8):
+        im.putpixel((x, 2), (*(COLOURS["R"] if up else COLOURS["G"]), 255))
+    save(im, name)
 for name, up in (("transformer", False), ("transformer_up", True)):
     im = CASING.copy()
     for y in range(3, 13):
