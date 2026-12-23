@@ -37,6 +37,33 @@ Put **any food** into a crafting grid together with Tin Cans: **one can for ever
 - A can gives 2 drumsticks, you eat it **twice as fast** as other food, and all cans stack, whatever is in them. You get the empty can back.
 - What comes in a bowl or a bottle can't go into a can, and neither can food with an effect, like Rotten Flesh or a Golden Apple.
 
+## Feeding Trough
+
+Any planks will do:
+
+| | | |
+|---|---|---|
+| Oak Planks | | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+| Stick | | Stick |
+
+**Animals come here to eat, and breed by themselves.** Right-click it with what they like, or let a hopper or a [pipe](Pipes.md) fill it.
+
+- Two animals of a kind that are ready walk to it from up to **8 blocks** away, eat one each and have a young one, like when you feed them.
+- It stops when there are **16 of a kind** around, so your cows don't take over the world. Take some away and it goes on.
+- One kind of feed at a time. Wheat is for cows and sheep, seeds for chickens, carrots for pigs.
+- Wild wolves, cats and horses only eat from your hand.
+
+## Shearer
+
+| | | |
+|---|---|---|
+| Treated Planks | Iron Shaft | Treated Planks |
+| Bronze Plate | Shears | Bronze Plate |
+
+Stands among the sheep and **shears all within 4 blocks**, one after the other. The wool comes out at its front, into a chest, a pipe or on a belt. It needs **200 Nm** and takes 3 seconds for a sheep with a water wheel.
+The sheep need grass to grow their wool again.
+
 ## Sprinkler
 
 **Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it.

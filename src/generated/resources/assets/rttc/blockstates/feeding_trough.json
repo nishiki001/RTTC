@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "rttc:block/feeding_trough"
+    },
+    "filled=true": {
+      "model": "rttc:block/feeding_trough_filled"
+    }
+  }
+}

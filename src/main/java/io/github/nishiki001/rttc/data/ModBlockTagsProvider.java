@@ -60,7 +60,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS);
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.HARVESTER.get(), ModBlocks.TREE_SAW.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.HARVESTER.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.TREE_SAW.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());

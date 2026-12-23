@@ -79,6 +79,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.SHEARER.get());
+                        out.accept(ModItems.FEEDING_TROUGH.get());
                         out.accept(ModItems.FLOOD_GATE.get());
                         out.accept(ModItems.STEAM_CANNON.get());
                         out.accept(ModItems.LOCOMOTIVE.get());

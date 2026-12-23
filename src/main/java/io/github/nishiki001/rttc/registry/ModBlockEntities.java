@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
+import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
@@ -166,6 +168,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FloodGateBlockEntity::new, ModBlocks.FLOOD_GATE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LevelCrossingBlockEntity>> LEVEL_CROSSING = ModRegistries.BLOCK_ENTITY_TYPES.register("level_crossing",
             () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",
+            () -> BlockEntityType.Builder.of(FeedingTroughBlockEntity::new, ModBlocks.FEEDING_TROUGH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShearerBlockEntity>> SHEARER = ModRegistries.BLOCK_ENTITY_TYPES.register("shearer",
+            () -> BlockEntityType.Builder.of(ShearerBlockEntity::new, ModBlocks.SHEARER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -383,10 +389,11 @@ public final class ModBlockEntities {
                 ModBlocks.FLUID_PIPE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
-        for (var gatherer : List.of(DRILL, HARVESTER, TREE_SAW)) { // they hold nothing for others, but pipes connect to their opening
+        for (var gatherer : List.of(DRILL, HARVESTER, SHEARER, TREE_SAW)) { // they hold nothing for others, but pipes connect to their opening
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, gatherer.get(), (machine, side) -> side == machine.outlet() ? EmptyItemHandler.INSTANCE : null);
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLOOD_GATE.get(), (gate, side) -> side == Direction.DOWN ? null : gate.inlet);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);

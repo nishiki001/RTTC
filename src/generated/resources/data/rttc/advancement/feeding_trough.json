@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:farming",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:feeding_trough",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.feeding_trough.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:feeding_trough"
+    },
+    "title": {
+      "translate": "advancements.rttc.feeding_trough.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -366,6 +366,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.feeding_trough", "Feeding Trough");
+        add("block.rttc.shearer", "Shearer");
+        add("message.rttc.feeding_trough.empty", "Empty. Put in what your animals eat");
+        add("message.rttc.feeding_trough.filled", "%s × %s");
+        add("message.rttc.feeding_trough.crowded", "%s × %s. There are %3$s of a kind around, which is enough");
+        add("jei.rttc.feeding_trough", "Animals within 8 blocks come here to eat and have young ones, two at a time, until there are 16 of a kind. Hoppers and pipes can fill it.");
+        add("jei.rttc.shearer", "Shears all sheep within 4 blocks, one after the other, and puts the wool out at its front. Needs 200 Nm.");
         add("block.rttc.flood_gate", "Flood Gate");
         add("block.rttc.level_crossing", "Level Crossing");
         add("block.rttc.launch_pad", "Launch Pad");

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.RTTC;
@@ -171,6 +172,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        livestock();
         simpleBlock(ModBlocks.FLOOD_GATE.get(), models().cubeBottomTop("flood_gate", modLoc("block/flood_gate_side"), modLoc("block/flood_gate_bottom"), modLoc("block/boiler_top")));
         levelCrossing();
         launchPad();
@@ -685,6 +687,38 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .element().from(0, 0, 0).to(16, 4, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#top" : "#side")).end();
         getVariantBuilder(ModBlocks.LAUNCH_PAD.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(pad)
                 .rotationY(((int) state.getValue(LaunchPadBlock.FACING).toYRot() + 180) % 360).build(), LaunchPadBlock.STRENGTH);
+    }
+
+    private void livestock() {
+        ModelFile[] troughs = new ModelFile[2];
+        for (int filled = 0; filled < 2; filled++) {
+            BlockModelBuilder trough = models().withExistingParent(filled == 1 ? "feeding_trough_filled" : "feeding_trough", mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"));
+            box(trough, "#wood", 0, 2, 0, 16, 4, 16);
+            box(trough, "#wood", 0, 4, 0, 16, 10, 2);
+            box(trough, "#wood", 0, 4, 14, 16, 10, 16);
+            box(trough, "#wood", 0, 4, 2, 2, 10, 14);
+            box(trough, "#wood", 14, 4, 2, 16, 10, 14);
+            for (int x : new int[] {1, 12}) {
+                for (int z : new int[] {1, 12}) {
+                    box(trough, "#log", x, 0, z, x + 3, 2, z + 3);
+                }
+            }
+            if (filled == 1) {
+                box(trough.texture("feed", mcLoc("block/hay_block_side")), "#feed", 2, 4, 2, 14, 8, 14);
+            }
+            troughs[filled] = trough;
+        }
+        getVariantBuilder(ModBlocks.FEEDING_TROUGH.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(troughs[state.getValue(FeedingTroughBlock.FILLED) ? 1 : 0]).build());
+        BlockModelBuilder shearer = part("shearer", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        box(shearer, "#metal", 0, 0, 1, 16, 10, 16);
+        box(shearer, "#iron", 4, 2, 0, 12, 9, 1);
+        box(shearer, "#dark", 5, 3, -0.1F, 11, 8, 0);
+        box(shearer, "#iron", 6, 10, 6, 10, 12, 10);
+        for (float angle : new float[] {-22.5F, 22.5F}) { // a big pair of shears
+            float z = angle < 0 ? 7.4F : 8.1F;
+            shearer.element().from(7, 11, z).to(9, 16, z + 0.5F).rotation().origin(8, 11, 8).axis(Direction.Axis.Z).angle(angle).end().allFaces((face, builder) -> builder.texture("#iron")).end();
+        }
+        horizontalBlock(ModBlocks.SHEARER.get(), state -> shearer);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */
