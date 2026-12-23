@@ -636,7 +636,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | | |
 |---|---|---|
 | | Power Line Insulator | |
-| Copper Winding | Transformer | Copper Winding |
+| Copper Coil | Transformer | Copper Coil |
 | Steel Plate | Steel Plate | Steel Plate |
 
 **Transformer**

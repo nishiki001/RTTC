@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
+import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlockEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -358,7 +359,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(AlternatorBlockEntity::new, ModBlocks.ALTERNATOR.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransformerBlockEntity>> TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("transformer",
-            () -> BlockEntityType.Builder.of(TransformerBlockEntity::new, ModBlocks.TRANSFORMER.get(), ModBlocks.LINE_TRANSFORMER.get()).build(null));
+            () -> BlockEntityType.Builder.of(TransformerBlockEntity::new, ModBlocks.TRANSFORMER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LineTransformerBlockEntity>> LINE_TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("line_transformer",
+            () -> BlockEntityType.Builder.of(LineTransformerBlockEntity::new, ModBlocks.LINE_TRANSFORMER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentryGunBlockEntity>> SENTRY_GUN = ModRegistries.BLOCK_ENTITY_TYPES.register("sentry_gun",
             () -> BlockEntityType.Builder.of(SentryGunBlockEntity::new, ModBlocks.SENTRY_GUN.get()).build(null));
@@ -433,8 +436,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, INVERTER.get(), (inverter, side) -> side == inverter.getBlockState().getValue(InverterBlock.FACING) ? inverter.port : null);
         event.registerBlockEntity(ElectricPort.CAPABILITY, QUARRY.get(), (quarry, side) -> quarry.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), (transformer, side) -> transformer.port(side, false));
-        event.registerBlockEntity(ElectricPort.LINE, TRANSFORMER.get(), (transformer, side) -> transformer.port(side, true));
+        event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, false));
+        event.registerBlockEntity(ElectricPort.LINE, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, true));
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.STEAMBOAT.get(), (boat, context) -> new InvWrapper(boat)); // as for vanilla's boat with a chest
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.STEAMBOAT.get(), (boat, side) -> new InvWrapper(boat));
         event.registerBlockEntity(ElectricPort.CAPABILITY, TESLA_COIL.get(), (coil, side) -> coil.port);

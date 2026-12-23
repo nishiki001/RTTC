@@ -5,19 +5,19 @@
     "I": {
       "item": "rttc:power_pole"
     },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
     "S": {
       "tag": "c:plates/steel"
     },
     "T": {
       "item": "rttc:transformer"
-    },
-    "W": {
-      "item": "rttc:copper_winding"
     }
   },
   "pattern": [
     " I ",
-    "WTW",
+    "KTK",
     "SSS"
   ],
   "result": {

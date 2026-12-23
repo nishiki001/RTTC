@@ -62,11 +62,11 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 
 **Wires through the air**, for very long ways, with **10,000 V**. For short ones cables are enough.
 
-1. Put a [Line Transformer](#line-transformer) at each end, with its ceramic rings up, and an insulator on top of it. Cables with 1000 V go to its other sides.
+1. Build a [Line Transformer](#line-transformer) at each end, and put an insulator on top of it. Cables with 1000 V go to its front or back.
 2. In between, put insulators on fences, walls or [steel beams](Factory.md#steel-beam). Click one with a Power Line, then the next one, up to **48 blocks** away. Up to 6 wires fit on each.
 3. Give the transformer that **sends** a redstone signal, such as a lever. The one at the other end gets none.
 
-- 100 blocks of wire lose only **1%**. A cable with 1000 V loses 10% on the same way.
+- 100 blocks of wire lose only **1%**, a cable with 1000 V 10%. The two transformers lose some, too, so with copper coils a line is worth it **from about 100 blocks on**.
 - **Insulators don't connect to cables or machines**, only to each other and to line transformers.
 - Nothing may be in the way of the wire. It is safe to touch, however much flows through it.
 - Break an insulator and its wires drop. If the other end is too far away to be loaded, the wire waits there until you click or break that one.
@@ -235,10 +235,20 @@ power of some dynamos a long way without an alternator.
 
 ### Line Transformer
 
-![The end that sends, with a lever, and an insulator on top](images/line_transformer.png)
+![Line Transformer](images/structures/line_transformer.png)
 
-The same for [power lines](#power-lines): the side with the ceramic rings has **10,000 V** and takes an insulator, all others have 1000 V. It lets **200 kW** through, more than a [steam turbine](Nuclear.md#steam-turbine) makes. Without a signal it takes power
-from the line, **with a redstone signal** it sends power into it.
+The end of a [power line](#power-lines): **10,000 V** at the top, where an insulator stands, and 1000 V at the front and back, where the cables go. It lets **200 kW** through, more than a [steam turbine](Nuclear.md#steam-turbine) makes. Without a signal it
+takes power from the line, **with a redstone signal** it sends power into it.
+
+A core of 5 Blocks of Iron holds **three coils**, the same as in an [alternator](#alternator), and they decide how much gets lost. Each one counts for itself.
+
+| All three | Loses | A line with two of these |
+|---|---|---|
+| **Copper Winding** | 5% | 10% |
+| **Gold Winding** | 3% | 6% |
+| **Superconducting Winding** | 0.5% | 1% |
+
+![The end that sends, with a lever, and an insulator on top](images/line_transformer.png)
 
 ### Tesla Coil
 

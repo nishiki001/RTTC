@@ -268,7 +268,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Alternator coils** to choose: copper, gold, superconducting (copper, neodymium and Moon Crystal). Mixed ones count one by one, so they can be replaced one at a time.
 - [x] D. **Turbine rotors** to choose: bronze 96 kW, steel 110 kW from the same steam. The best one (about 122 kW) comes with the Moon metal in R9.
 - [x] E. **Inverter**: solar and moon panels connect only to each other and to an inverter, never to cables. Decided where they connect, not by a voltage: a network joins first and looks at volts later.
-- [x] F. **Power lines** with 10,000 V and a line transformer (200 kW) at each end. Insulators don't connect to ordinary cables. Very long, little loss.
+- [x] F. **Power lines** with 10,000 V and a line transformer (200 kW) at each end, a multiblock whose coils decide what gets lost. Insulators don't connect to ordinary cables. Very long, little loss.
 - [ ] G. **Reactor sizes**: a small one with 3x3 places and a large one with 7x7; the one there is stays as it is, with its fuel.
 - [ ] H. **Lightning tower**: the taller the mast, the more strikes; coils around its foot keep more of each. Looked at when something changes, not every tick.
 

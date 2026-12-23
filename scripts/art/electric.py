@@ -263,7 +263,7 @@ for y in range(16):
         far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
         if far < 6.1:
             line.putpixel((x, y), (*(COLOURS["o"] if far < 1.5 else COLOURS["c"] if far < 2.2 else CERAMIC[max(0, (0, 4, 2, 0, 3)[int(far) % 5] - (1 if x + y > 16 else 0))]), 255))
-save(line, "line_transformer_front")
+save(line, "line_transformer_top")
 for name, up in (("line_transformer", False), ("line_transformer_up", True)):
     im = CASING.copy()  # three thick coils, and the light above them
     for y in range(4, 14):

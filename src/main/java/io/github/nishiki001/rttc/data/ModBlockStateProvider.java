@@ -332,12 +332,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         ModelFile alternator = electricMachine("alternator", "alternator_front");
         horizontalBlock(ModBlocks.ALTERNATOR.get(), state -> alternator);
-        for (DeferredBlock<TransformerBlock> transformer : List.of(ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER)) {
-            String name = transformer.getId().getPath();
-            ModelFile[] models = Stream.of(name, name + "_up").map(side -> models().cube(side, modLoc("block/" + side), modLoc("block/" + side), modLoc("block/" + name + "_front"),
-                    modLoc("block/machine_casing"), modLoc("block/" + side), modLoc("block/" + side)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
-            directional(transformer.get(), state -> models[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
-        }
+        ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),
+                modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/" + name)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
+        directional(ModBlocks.TRANSFORMER.get(), state -> transformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
+        ModelFile[] lineTransformer = Stream.of("line_transformer", "line_transformer_up").map(name -> models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"),
+                modLoc("block/line_transformer_top"))).toArray(ModelFile[]::new);
+        horizontalBlock(ModBlocks.LINE_TRANSFORMER.get(), state -> lineTransformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
         simpleBlock(ModBlocks.MACHINE_CASING.get());
         for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR)) {
             String name = machine.getId().getPath();

@@ -74,7 +74,7 @@ A windmill or two is enough for a workshop. A quarry needs up to 16 kW. This is 
 
 With 1000 V a cable loses only a tenth of what it does with 100 V. If you have no alternator, a [transformer](Electricity.md#transformer) with a redstone signal makes 1000 V out of 100 V, and one without a signal makes 100 V again at the other end.
 
-For really long ways there are [power lines](Electricity.md#power-lines) with **10,000 V**: 100 blocks lose only 1%. So: **a line transformer with a lever at the start, insulators and wires, a line transformer at the end**, and cables with 1000 V before and behind it.
+For really long ways there are [power lines](Electricity.md#power-lines) with **10,000 V**: 100 blocks of wire lose only 1%, and the transformers a little, depending on their coils. So: **a line transformer with a lever at the start, insulators and wires, a line transformer at the end**, and cables with 1000 V before and behind it.
 
 ![A power line: a line transformer at each end, insulators on steel beams in between](images/long_power_line.png)
 
