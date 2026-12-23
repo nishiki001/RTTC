@@ -304,7 +304,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R11, for the fun of it** (Anton, 2026-12-24: like old Tekkit worlds, long play with friends, not a race to fusion; free choice of extras):
 - [x] A. **String lights** and **bunting** between two hooks, in all colours.
 - [x] B. **Laser projector** and **confetti** (thrown, or shot by a dispenser) for the disco.
-- [ ] C. **Arcade machine**: little games of our own on a screen in the game, with a list of the best scores that everybody on the server sees.
+- [x] C. **Arcade machine**: little games of our own on a screen in the game, with a list of the best scores that everybody on the server sees.
 - [ ] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
 - [ ] E. **Walnut and maple** (see the farm): wood, nuts, syrup and pancakes.
 - [ ] F. **Trampoline** and other small things for a base.

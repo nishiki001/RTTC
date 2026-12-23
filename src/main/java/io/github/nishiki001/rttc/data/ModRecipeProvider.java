@@ -575,6 +575,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.LASER_PROJECTOR).pattern("PGP").pattern("RLR").pattern("PPP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE).define('L', Items.REDSTONE_LAMP)
                 .unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ARCADE_MACHINE).pattern("PLP").pattern("PGP").pattern("BCB").define('P', ModTags.IRON_PLATES).define('L', Items.REDSTONE_LAMP).define('G', Tags.Items.GLASS_BLOCKS)
+                .define('B', Items.STONE_BUTTON).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CONFETTI, 8).requires(Items.PAPER).requires(Tags.Items.GUNPOWDERS).requires(Tags.Items.DYES_RED).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLUE)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GARLAND_HOOK, 8).pattern("II").pattern("I ").define('I', Tags.Items.INGOTS_IRON)

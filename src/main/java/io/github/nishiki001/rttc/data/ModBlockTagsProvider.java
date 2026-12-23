@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.machine.TwoHigh;
 import net.minecraft.world.level.block.PipeBlock;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Block;
 import io.github.nishiki001.rttc.registry.ModRegistries;
@@ -10,7 +10,6 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.machine.HangingBlock;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
-import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
@@ -50,7 +49,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.WORKBENCH.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
-                ModBlocks.TRIP_HAMMER.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LAVA_GENERATOR.get(), ModBlocks.LIGHTNING_TOWER.get(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.LIFE_SUPPORT.get(), ModBlocks.OXYGEN_VENT.get(), ModBlocks.FUEL_PUMP.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MOON_PANEL.get(), ModBlocks.MOON_BRICKS.get(), ModBlocks.MOON_STONE.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.EXPERIENCE_DRAIN.get(), ModBlocks.MONSTER_MACHINE.get(), ModBlocks.FREEZER.get(), ModBlocks.PASSENGER_TUBE.get(), ModBlocks.COFFEE_MACHINE.get(), ModBlocks.RADAR.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
+                ModBlocks.TRIP_HAMMER.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.ARCADE_MACHINE.get(), ModBlocks.LAVA_GENERATOR.get(), ModBlocks.LIGHTNING_TOWER.get(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.LIFE_SUPPORT.get(), ModBlocks.OXYGEN_VENT.get(), ModBlocks.FUEL_PUMP.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MOON_PANEL.get(), ModBlocks.MOON_BRICKS.get(), ModBlocks.MOON_STONE.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.EXPERIENCE_DRAIN.get(), ModBlocks.MONSTER_MACHINE.get(), ModBlocks.FREEZER.get(), ModBlocks.PASSENGER_TUBE.get(), ModBlocks.COFFEE_MACHINE.get(), ModBlocks.RADAR.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
@@ -151,7 +150,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         for (var entry : ModRegistries.BLOCKS.getEntries()) {
             Block block = entry.get();
             if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
-                    || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block instanceof DoorBlock || block instanceof BeeTowerBlock)) {
+                    || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block.defaultBlockState().hasProperty(TwoHigh.HALF))) {
                 tag(ModTags.WRENCH_TURNS).add(block);
             }
             if (block != ModBlocks.RETURN_CAPSULE.get() && (block instanceof EntityBlock || block instanceof KineticPart || block instanceof PipeBlock)) {

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.arcade.ArcadeMenu;
 import io.github.nishiki001.rttc.content.bees.HiveMenu;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bronze.CrucibleMenu;
@@ -51,6 +52,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<WorkbenchMenu>> WORKBENCH =
             ModRegistries.MENU_TYPES.register("automatic_workbench", () -> new MenuType<>(WorkbenchMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ArcadeMenu>> ARCADE =
+            ModRegistries.MENU_TYPES.register("arcade_machine", () -> new MenuType<>(ArcadeMenu::new, FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<KeypadMenu>> KEYPAD =
             ModRegistries.MENU_TYPES.register("keypad", () -> new MenuType<>(KeypadMenu::new, FeatureFlags.VANILLA_SET));

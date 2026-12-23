@@ -1,0 +1,165 @@
+package io.github.nishiki001.rttc.content.arcade;
+
+import com.mojang.authlib.GameProfile;
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.machine.TwoHigh;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
+import java.util.UUID;
+import java.util.function.IntUnaryOperator;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class ArcadeTests {
+    private static final String EMPTY = "empty";
+
+    private ArcadeTests() {}
+
+    private static ServerPlayer player(GameTestHelper h, String name) {
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name));
+        player.getInventory().clearContent();
+        return player;
+    }
+
+    private static int play(ArcadeGame game, int most, IntUnaryOperator keys) {
+        for (int i = 0; i < most && !game.isOver(); i++) {
+            game.tick(keys.applyAsInt(i));
+        }
+        game.draw((x, y, width, height, colour) -> {});
+        return game.score();
+    }
+
+    /** The server must come to the same score as the player's computer. */
+    @GameTest(template = EMPTY)
+    public static void gamesGoTheSameWayAgain(GameTestHelper h) {
+        for (ArcadeGame.Title title : ArcadeGame.Title.values()) {
+            for (long seed = 0; seed < 20; seed++) {
+                long mix = seed * 31 + 7;
+                IntUnaryOperator keys = i -> (int) (i / 9 * mix * 2654435761L >>> 13 & 31);
+                ArcadeGame one = title.start(seed), other = title.start(seed);
+                h.assertTrue(play(one, 2000, keys) == play(other, 2000, keys) && one.isOver() == other.isOver(), title + " differs with seed " + seed);
+            }
+        }
+        h.succeed();
+    }
+
+    /** Left alone each ends, or waits; played well each gives points. */
+    @GameTest(template = EMPTY)
+    public static void gamesCanBePlayed(GameTestHelper h) {
+        ArcadeGame worm = ArcadeGame.Title.WORM.start(1);
+        play(worm, 400, i -> 0);
+        h.assertTrue(worm.isOver() && worm.score() <= 10, "the worm runs into the edge");
+        ArcadeGame circle = ArcadeGame.Title.WORM.start(1);
+        play(circle, 400, i -> new int[] {ArcadeGame.DOWN, ArcadeGame.LEFT, ArcadeGame.UP, ArcadeGame.RIGHT}[i / 8 % 4]);
+        h.assertFalse(circle.isOver(), "a short worm can go round in circles");
+        ArcadeGame bricks = ArcadeGame.Title.BRICKS.start(1);
+        play(bricks, 4000, i -> i % 2 == 0 ? ArcadeGame.FIRE : 0);
+        h.assertTrue(bricks.score() >= 30, "each ball breaks something, got " + bricks.score());
+        ArcadeGame buggy = ArcadeGame.Title.MOON_BUGGY.start(1);
+        play(buggy, 4000, i -> 0);
+        h.assertTrue(buggy.isOver() && buggy.score() > 5 && buggy.score() < 80, "the buggy crashes at the first thing, got " + buggy.score());
+        h.succeed();
+    }
+
+    /** Whatever comes, somebody who always jumps at the right time gets over it: looks ahead by trying both. */
+    @GameTest(template = EMPTY)
+    public static void buggyCanAlwaysJump(GameTestHelper h) {
+        for (long seed = 0; seed < 6; seed++) {
+            byte[] keys = new byte[1200];
+            for (int tick = 0; tick < keys.length - 45; tick += 5) {
+                if (!survives(seed, keys, tick + 45)) {
+                    boolean found = false;
+                    for (int jump = Math.max(0, tick - 5); jump < tick + 45 && !found; jump++) {
+                        keys[jump] = ArcadeGame.UP;
+                        found = survives(seed, keys, jump + 40);
+                        if (!found) {
+                            keys[jump] = 0;
+                        }
+                    }
+                    h.assertTrue(found, "no way past tick " + tick + " with seed " + seed);
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    private static boolean survives(long seed, byte[] keys, int until) {
+        ArcadeGame game = ArcadeGame.Title.MOON_BUGGY.start(seed);
+        play(game, until, i -> i < keys.length ? keys[i] : 0);
+        return !game.isOver();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void bestScoresAreKept(GameTestHelper h) {
+        ArcadeScores scores = ArcadeScores.load(new CompoundTag(), h.getLevel().registryAccess());
+        ArcadeGame.Title title = ArcadeGame.Title.BRICKS;
+        h.assertFalse(scores.add(title, player(h, "nobody"), 0), "nothing for no points");
+        for (int i = 1; i <= ArcadeScores.PLACES; i++) {
+            h.assertTrue(scores.add(title, player(h, "arcade" + i), i * 10), "there is room");
+        }
+        h.assertFalse(scores.add(title, player(h, "late"), 10), "not better than the last");
+        h.assertTrue(scores.add(title, player(h, "arcade1"), 500) && !scores.add(title, player(h, "arcade1"), 400), "only the best of each player counts");
+        h.assertTrue(scores.add(title, player(h, "late"), 25), "the full list has a place for somebody better");
+        ArcadeScores loaded = ArcadeScores.load(scores.save(new CompoundTag(), h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        List<ArcadeScores.Entry> best = loaded.best(title);
+        h.assertTrue(best.equals(scores.best(title)) && best.size() == ArcadeScores.PLACES && best.getFirst().name().equals("arcade1") && best.getLast().name().equals("late") && loaded.best(ArcadeGame.Title.WORM).isEmpty(), "got " + best);
+        h.succeed();
+    }
+
+    /** Only what the server has played itself counts, and only as fast as time goes by. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void serverPlaysAgain(GameTestHelper h) {
+        ServerPlayer honest = player(h, "arcade honest"), cheat = player(h, "arcade cheat");
+        ArcadeMenu menu = new ArcadeMenu(1, honest.getInventory(), ContainerLevelAccess.NULL), fast = new ArcadeMenu(2, cheat.getInventory(), ContainerLevelAccess.NULL);
+        int button = ArcadeGame.Title.MOON_BUGGY.ordinal();
+        h.assertFalse(menu.clickMenuButton(honest, 9), "there is no such game");
+        menu.play(new byte[20]); // before it begins: nothing happens
+        h.assertTrue(menu.clickMenuButton(honest, button) && fast.clickMenuButton(cheat, button), "they begin");
+        for (int i = 0; i < 20; i++) {
+            fast.play(new byte[ArcadePayloads.MOST_KEYS]);
+        }
+        h.assertTrue(fast.game() == null, "too fast");
+        fast.removed(cheat);
+        menu.play(new byte[40]);
+        menu.removed(honest);
+        List<ArcadeScores.Entry> best = ArcadeScores.of(h.getLevel()).best(ArcadeGame.Title.MOON_BUGGY);
+        h.assertTrue(best.stream().anyMatch(entry -> entry.player().equals(honest.getUUID()) && entry.score() == 10), "leaving early counts: " + best);
+        h.assertTrue(best.stream().noneMatch(entry -> entry.player().equals(cheat.getUUID())), "cheating doesn't");
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void machineHasTwoHalves(GameTestHelper h) {
+        BlockPos floor = new BlockPos(3, 1, 3), at = floor.above();
+        h.setBlock(floor, Blocks.STONE);
+        ServerPlayer player = player(h, "arcade builder");
+        for (boolean room : new boolean[] {false, true}) {
+            h.setBlock(at.above(), room ? Blocks.AIR : Blocks.STONE);
+            player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.ARCADE_MACHINE.toStack());
+            BlockPos clicked = h.absolutePos(floor);
+            player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atBottomCenterOf(clicked.above()), Direction.UP, clicked, false)));
+            h.assertTrue(h.getBlockState(at).is(ModBlocks.ARCADE_MACHINE) == room, "needs room above");
+        }
+        h.assertTrue(TwoHigh.isUpper(h.getBlockState(at.above())), "with its upper half");
+        h.getLevel().destroyBlock(h.absolutePos(at.above()), true);
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.assertItemEntityCountIs(ModItems.ARCADE_MACHINE.get(), at, 2, 1);
+        h.succeed();
+    }
+}

@@ -1,4 +1,6 @@
 """Garlands and other things for a party."""
+import json
+import random
 from pathlib import Path
 
 from PIL import Image
@@ -94,3 +96,85 @@ for y, row in enumerate(HANDFUL.split()):
             shade = 0.8 if x and row[x - 1] == c else 1
             handful.putpixel((x, y), tuple(int(v * shade) for v in COLOURS[c]) + (255,))
 save(handful, "item/confetti")
+
+# the arcade machine: a dark blue cabinet with a stripe
+noise = random.Random(11)
+BLUE = [(26, 28, 66), (32, 36, 84), (40, 46, 102)]
+
+
+def cabinet():
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            im.putpixel((x, y), (*noise.choice(BLUE), 255))
+    return im
+
+
+side = cabinet()
+for y in range(16):
+    for colour, x in (((226, 70, 140), 5), ((240, 190, 60), 7), ((70, 200, 220), 9)):
+        side.putpixel(((x + y // 2) % 16, y), (*colour, 255))
+save(side, "block/arcade_side")
+front = cabinet()
+for y in range(5, 14):
+    for x in range(4, 12):
+        rim = x in (4, 11) or y in (5, 13)
+        front.putpixel((x, y), (*(STEEL[1] if rim else (24, 24, 30)), 255))
+for x in (6, 9):
+    front.putpixel((x, 7), (240, 190, 60, 255))
+    front.putpixel((x, 8), (240, 190, 60, 255))
+    front.putpixel((x, 10), (*STEEL[3], 255))
+save(front, "block/arcade_front")
+deck = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        deck.putpixel((x, y), (*((34, 34, 42) if noise.random() < 0.7 else (44, 44, 54)), 255))
+for x, colour in ((9, (240, 190, 60)), (11, (88, 200, 90)), (13, (70, 160, 230))):
+    deck.putpixel((x, 1), (*colour, 255))
+save(deck, "block/arcade_deck")
+sign = Image.new("RGBA", (16, 16), (150, 24, 60, 255))
+for x in range(16):
+    sign.putpixel((x, 0), (244, 200, 70, 255))
+    sign.putpixel((x, 3), (244, 200, 70, 255))
+    if x % 3 == 1:
+        sign.putpixel((x, 1), (255, 244, 200, 255))
+        sign.putpixel((x, 2), (250, 150, 180, 255))
+save(sign, "block/arcade_sign")
+# on the screen a buggy jumps over a rock, 8 pictures
+FRAMES = 8
+screen = Image.new("RGBA", (16, 16 * FRAMES))
+for frame in range(FRAMES):
+    top, up = 16 * frame, (0, 0, 2, 4, 5, 4, 2, 0)[frame]
+    for y in range(16):
+        for x in range(16):
+            rim = min(x, y, 15 - x, 15 - y) == 0
+            screen.putpixel((x, top + y), (*((20, 20, 26) if rim else (180, 180, 188) if y >= 12 else (14, 14, 34)), 255))
+    for x, y in ((3, 3), (8, 2), (12, 5), (6, 6)):
+        screen.putpixel((x, top + y), (220, 220, 240, 255))
+    rock = 13 - frame * 2
+    for x in (rock, rock + 1):
+        if 1 <= x <= 14:
+            screen.putpixel((x, top + 11), (110, 110, 120, 255))
+    for x in range(3, 7):
+        screen.putpixel((x, top + 10 - up), (232, 200, 70, 255))
+    screen.putpixel((5, top + 9 - up), (100, 210, 230, 255))
+    for x in (3, 6):
+        screen.putpixel((x, top + 11 - up), (230, 70, 70, 255))
+save(screen, "block/arcade_screen")
+(OUT / "block/arcade_screen.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 4}}) + "\n")
+item = Image.new("RGBA", (16, 16))
+for y in range(1, 16):
+    for x in range(4, 12):
+        colour = BLUE[(x + y) % 3] if x < 11 else BLUE[0]
+        if y in (1, 2):
+            colour = (244, 200, 70) if (x + y) % 2 else (190, 40, 80)
+        elif 3 <= y <= 7 and 5 <= x <= 10:
+            colour = (180, 180, 188) if y == 7 else (232, 200, 70) if (x, y) in ((6, 6), (7, 6)) else (14, 14, 34)
+        elif y == 11 and 6 <= x <= 9:
+            colour = (240, 190, 60)
+        item.putpixel((x, y), (*colour, 255))
+for x in range(3, 12):
+    item.putpixel((x, 8), (*STEEL[1], 255))
+    item.putpixel((x, 9), (34, 34, 42, 255))
+item.putpixel((5, 8), (226, 60, 50, 255))
+save(item, "item/arcade_machine")

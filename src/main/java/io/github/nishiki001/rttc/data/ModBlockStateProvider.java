@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
-import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
@@ -58,6 +57,7 @@ import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
+import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -194,6 +194,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         laserProjector();
+        arcadeMachine();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
         pizza();
@@ -905,7 +906,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 1, 0).scale(0.28F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.3F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.3F).end();
-        horizontalBlock(ModBlocks.BEE_TOWER.get(), state -> state.getValue(BeeTowerBlock.HALF) == DoubleBlockHalf.LOWER ? lower : upper);
+        horizontalBlock(ModBlocks.BEE_TOWER.get(), state -> state.getValue(TwoHigh.HALF) == DoubleBlockHalf.LOWER ? lower : upper);
         BlockModelBuilder centrifuge = centrifuge("centrifuge");
         horizontalBlock(ModBlocks.CENTRIFUGE.get(), state -> centrifuge);
         centrifugeFrame(part("centrifuge_frame", "beehouse"), 8);
@@ -1294,6 +1295,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
             glider.element().from(x, -4, 7.5F).to(x + 1, 7, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 1, 11).texture("#wood")).end();
         }
         glider.element().from(3, -5, 7.5F).to(13, -4, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 10, 1).texture("#wood")).end();
+    }
+
+    /** Facing north. The screen is in between two side walls and shines. */
+    private void arcadeMachine() {
+        BlockModelBuilder lower = part("arcade_machine", "arcade_side").texture("front", modLoc("block/arcade_front")).texture("deck", modLoc("block/arcade_deck")).texture("red", mcLoc("block/redstone_block")).texture("dark", mcLoc("block/coal_block"));
+        lower.element().from(0, 0, 3).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face == Direction.NORTH ? "#front" : "#metal")).end();
+        lower.element().from(0, 11, 0).to(16, 14, 3).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#deck" : "#metal")).end();
+        box(lower, "#dark", 4, 14, 1, 5, 16, 2);
+        box(lower, "#red", 3.5F, 16, 0.5F, 5.5F, 18, 2.5F);
+        BlockModelBuilder upper = part("arcade_machine_upper", "arcade_side").texture("screen", modLoc("block/arcade_screen")).texture("sign", modLoc("block/arcade_sign"));
+        box(upper, "#metal", 0, 0, 7, 16, 16, 16);
+        box(upper, "#metal", 0, 0, 3, 1, 16, 7);
+        box(upper, "#metal", 15, 0, 3, 16, 16, 7);
+        upper.element().from(1, 0, 6.9F).to(15, 12, 7).shade(false).face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#screen").emissivity(15, 15).end().end();
+        upper.element().from(0, 12, 2).to(16, 16, 7).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#sign" : "#metal")).end();
+        upper.element().from(0, 12, 1.9F).to(16, 16, 2).shade(false).face(Direction.NORTH).uvs(0, 0, 16, 4).texture("#sign").emissivity(15, 15).end().end();
+        horizontalBlock(ModBlocks.ARCADE_MACHINE.get(), state -> TwoHigh.isUpper(state) ? upper : lower);
     }
 
     private void laserProjector() {

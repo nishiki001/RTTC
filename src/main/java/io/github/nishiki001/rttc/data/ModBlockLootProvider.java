@@ -1,9 +1,9 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.machine.TwoHigh;
 import java.util.List;
 import com.google.common.collect.Iterables;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
-import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
@@ -102,6 +102,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.ENDER_TANK.get());
         dyed(ModBlocks.SMOKE_MACHINE.get());
         dyed(ModBlocks.LASER_PROJECTOR.get());
+        add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());
@@ -144,7 +145,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
         dropSelf(ModBlocks.CENTRIFUGE.get());
         dropSelf(ModBlocks.APIARY.get());
-        add(ModBlocks.BEE_TOWER.get(), block -> createSinglePropConditionTable(block, BeeTowerBlock.HALF, DoubleBlockHalf.LOWER));
+        add(ModBlocks.BEE_TOWER.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.BEEHOUSE.get());
         add(ModBlocks.WILD_NEST.get(), this::wildNest);
         dropSelf(ModBlocks.FLOOD_GATE.get());

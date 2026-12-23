@@ -136,6 +136,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SMOKE_MACHINE.get());
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         basicItem(ModItems.CONFETTI.get());
+        basicItem(ModItems.ARCADE_MACHINE.get());
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
         basicItem(ModItems.RAW_PIZZA.get());

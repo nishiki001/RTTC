@@ -377,6 +377,7 @@ public final class ModItems {
     public static final DeferredItem<WeatherRocketItem> STORM_ROCKET = ModRegistries.ITEMS.registerItem("storm_rocket", p -> new WeatherRocketItem(p, true));
     public static final DeferredItem<BlockItem> GARLAND_HOOK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GARLAND_HOOK);
     public static final DeferredItem<BlockItem> LASER_PROJECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LASER_PROJECTOR, DyedBlock.item());
+    public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);
     public static final DeferredItem<GarlandItem> STRING_LIGHTS = ModRegistries.ITEMS.registerItem("string_lights", p -> new GarlandItem(true, p));
     public static final DeferredItem<GarlandItem> BUNTING = ModRegistries.ITEMS.registerItem("bunting", p -> new GarlandItem(false, p));

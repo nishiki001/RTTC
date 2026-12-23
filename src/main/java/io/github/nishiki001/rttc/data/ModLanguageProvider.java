@@ -918,6 +918,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.power_line.full", "No more power lines fit on this insulator");
         add("jei.rttc.power_line", "Click one Power Line Insulator, then another one up to 48 blocks away. Power lines have 10000 V and lose next to nothing. Insulators don't connect to cables: at each end goes a Line Transformer.");
         add("block.rttc.laser_projector", "Laser Projector");
+        add("block.rttc.arcade_machine", "Arcade Machine");
+        add("gui.rttc.arcade.worm", "Worm");
+        add("gui.rttc.arcade.bricks", "Bricks");
+        add("gui.rttc.arcade.moon_buggy", "Moon Buggy");
+        add("gui.rttc.arcade.choose", "Choose a game");
+        add("gui.rttc.arcade.keys", "Arrows or WASD, Space");
+        add("gui.rttc.arcade.over", "Game over: %s");
+        add("gui.rttc.arcade.again", "Space to play again");
+        add("jei.rttc.arcade_machine", "Three games, and a list of the best for each. Everybody on the server is on the same lists, whichever machine they play on.");
         add("item.rttc.confetti", "Confetti");
         add("jei.rttc.laser_projector", "Its beams dance while it has a redstone signal. Several of them dance together. Dye changes their colour, and with white they have all colours.");
         add("jei.rttc.confetti", "Right-click to throw it. A dispenser shoots it much further.");

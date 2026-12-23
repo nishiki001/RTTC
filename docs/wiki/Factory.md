@@ -272,3 +272,21 @@ Makes 8. It shines and changes its colours all the time, each tile in its own or
 **8 Confetti**: Paper, Gunpowder, Red Dye, Yellow Dye and Blue Dye.
 
 **Right-click** to throw it over your friends. A **dispenser** is a confetti cannon: it shoots it much further. It does no harm and leaves nothing behind.
+
+## Arcade Machine
+
+![Playing Moon Buggy on an arcade machine](images/arcade.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Redstone Lamp | Iron Plate |
+| Iron Plate | Glass | Iron Plate |
+| Stone Button | Circuit | Stone Button |
+
+**Three little games, and a list of the best eight for each.** The lists are the same on every machine, so everybody on the server plays against each other. Several players can use one machine at once.
+
+- **Worm**: eat apples. Don't bite yourself or the edge.
+- **Bricks**: keep the ball in play and break the wall. You have three balls, and each new wall is worth more.
+- **Moon Buggy**: jump over craters and rocks. It gets faster and faster.
+
+Play with the **arrow keys or WASD**, and **Space** to shoot the ball, jump and play again. When you walk away in the middle of a game, your points count.

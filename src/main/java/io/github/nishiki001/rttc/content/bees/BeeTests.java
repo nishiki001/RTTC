@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
@@ -56,7 +57,7 @@ public final class BeeTests {
     private static HiveBlockEntity hive(GameTestHelper h, BlockPos pos, Block block, BeeBreed... breeds) {
         h.setBlock(pos, block);
         if (block == ModBlocks.BEE_TOWER.get()) {
-            h.setBlock(pos.above(), block.defaultBlockState().setValue(BeeTowerBlock.HALF, DoubleBlockHalf.UPPER));
+            h.setBlock(pos.above(), block.defaultBlockState().setValue(TwoHigh.HALF, DoubleBlockHalf.UPPER));
         }
         HiveBlockEntity hive = h.getBlockEntity(pos);
         for (int i = 0; i < breeds.length; i++) {

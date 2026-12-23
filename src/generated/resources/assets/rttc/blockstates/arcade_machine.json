@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,half=lower": {
+      "model": "rttc:block/arcade_machine",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "rttc:block/arcade_machine_upper",
+      "y": 90
+    },
+    "facing=north,half=lower": {
+      "model": "rttc:block/arcade_machine"
+    },
+    "facing=north,half=upper": {
+      "model": "rttc:block/arcade_machine_upper"
+    },
+    "facing=south,half=lower": {
+      "model": "rttc:block/arcade_machine",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "rttc:block/arcade_machine_upper",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "rttc:block/arcade_machine",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "rttc:block/arcade_machine_upper",
+      "y": 270
+    }
+  }
+}
