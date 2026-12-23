@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cloth"
+        },
+        "east": {
+          "texture": "#cloth"
+        },
+        "north": {
+          "texture": "#cloth"
+        },
+        "south": {
+          "texture": "#cloth"
+        },
+        "up": {
+          "texture": "#cloth"
+        },
+        "west": {
+          "texture": "#cloth"
+        }
+      },
+      "from": [
+        0,
+        14.5,
+        13
+      ],
+      "to": [
+        16,
+        15.5,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "cloth": "minecraft:block/spruce_planks",
+    "particle": "#cloth"
+  }
+}

@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** Holds somebody on a {@link SofaBlock} until they get up or it is gone. */
+/** Holds somebody on a {@link Seat} until they get up or it is gone. */
 public class SofaSeat extends Carrier {
     /** The feet of somebody who sits are drawn this much above where they really are. */
     private static final double LOWER = 0.3;
@@ -29,7 +29,7 @@ public class SofaSeat extends Carrier {
 
     @Override
     protected void carry(ServerLevel level, LivingEntity rider) {
-        if (!(level.getBlockState(blockPosition()).getBlock() instanceof SofaBlock)) {
+        if (!(level.getBlockState(blockPosition()).getBlock() instanceof Seat)) {
             letGo(rider);
         }
     }
@@ -49,8 +49,8 @@ public class SofaSeat extends Carrier {
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         BlockPos sofa = blockPosition();
         BlockState state = level().getBlockState(sofa);
-        if (state.getBlock() instanceof SofaBlock) {
-            Vec3 front = DismountHelper.findSafeDismountLocation(passenger.getType(), level(), sofa.relative(state.getValue(SofaBlock.FACING)), false);
+        if (state.getBlock() instanceof Seat seat) {
+            Vec3 front = DismountHelper.findSafeDismountLocation(passenger.getType(), level(), sofa.relative(seat.front(state)), false);
             if (front != null) {
                 return front;
             }

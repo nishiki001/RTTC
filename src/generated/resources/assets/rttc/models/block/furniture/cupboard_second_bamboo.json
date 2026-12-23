@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/cupboard_second",
+  "textures": {
+    "wood": "minecraft:block/bamboo_planks"
+  }
+}

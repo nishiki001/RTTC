@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/table_leg",
+  "textures": {
+    "wood": "minecraft:block/acacia_planks"
+  }
+}

@@ -1,0 +1,1096 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_oak"
+      },
+      "when": {
+        "facing": "north",
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_oak",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_oak",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_oak",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_spruce"
+      },
+      "when": {
+        "facing": "north",
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_spruce",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_spruce",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_spruce",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_birch"
+      },
+      "when": {
+        "facing": "north",
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_birch",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_birch",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_birch",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_jungle"
+      },
+      "when": {
+        "facing": "north",
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_jungle",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_jungle",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_jungle",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_acacia"
+      },
+      "when": {
+        "facing": "north",
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_acacia",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_acacia",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_acacia",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_dark_oak"
+      },
+      "when": {
+        "facing": "north",
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_dark_oak",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_dark_oak",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_dark_oak",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_mangrove"
+      },
+      "when": {
+        "facing": "north",
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_mangrove",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_mangrove",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_mangrove",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_cherry"
+      },
+      "when": {
+        "facing": "north",
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_cherry",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_cherry",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_cherry",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_bamboo"
+      },
+      "when": {
+        "facing": "north",
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_bamboo",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_bamboo",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_bamboo",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_crimson"
+      },
+      "when": {
+        "facing": "north",
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_crimson",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_crimson",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_crimson",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_warped"
+      },
+      "when": {
+        "facing": "north",
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_warped",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_warped",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_warped",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_walnut"
+      },
+      "when": {
+        "facing": "north",
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_walnut",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_walnut",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_walnut",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_maple"
+      },
+      "when": {
+        "facing": "north",
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_maple",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_maple",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_maple",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_treated"
+      },
+      "when": {
+        "facing": "north",
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_treated",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_treated",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_first_treated",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_oak"
+      },
+      "when": {
+        "facing": "north",
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_oak",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_oak",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_oak",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_spruce"
+      },
+      "when": {
+        "facing": "north",
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_spruce",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_spruce",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_spruce",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_birch"
+      },
+      "when": {
+        "facing": "north",
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_birch",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_birch",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_birch",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_jungle"
+      },
+      "when": {
+        "facing": "north",
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_jungle",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_jungle",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_jungle",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_acacia"
+      },
+      "when": {
+        "facing": "north",
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_acacia",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_acacia",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_acacia",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_dark_oak"
+      },
+      "when": {
+        "facing": "north",
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_dark_oak",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_dark_oak",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_dark_oak",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_mangrove"
+      },
+      "when": {
+        "facing": "north",
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_mangrove",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_mangrove",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_mangrove",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_cherry"
+      },
+      "when": {
+        "facing": "north",
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_cherry",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_cherry",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_cherry",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_bamboo"
+      },
+      "when": {
+        "facing": "north",
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_bamboo",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_bamboo",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_bamboo",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_crimson"
+      },
+      "when": {
+        "facing": "north",
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_crimson",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_crimson",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_crimson",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_warped"
+      },
+      "when": {
+        "facing": "north",
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_warped",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_warped",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_warped",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_walnut"
+      },
+      "when": {
+        "facing": "north",
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_walnut",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_walnut",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_walnut",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_maple"
+      },
+      "when": {
+        "facing": "north",
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_maple",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_maple",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_maple",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_treated"
+      },
+      "when": {
+        "facing": "north",
+        "second": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_treated",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "second": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_treated",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "second": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/chair_second_treated",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "second": "treated"
+      }
+    }
+  ]
+}

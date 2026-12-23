@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/table_top",
+  "textures": {
+    "wood": "minecraft:block/birch_planks"
+  }
+}

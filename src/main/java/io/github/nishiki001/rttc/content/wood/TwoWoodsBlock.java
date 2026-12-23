@@ -14,12 +14,17 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.HitResult;
 
-/** Two kinds of planks in a {@link ParquetPattern}. Both are in the block state, so it is an ordinary block without a block entity. */
-public class ParquetBlock extends Block {
+/** Made of two kinds of planks at the {@link WoodworkingBenchBlock}: parquet and furniture. Both kinds are in the block state, so it needs no block entity. */
+public class TwoWoodsBlock extends Block {
     public static final EnumProperty<Wood> FIRST = EnumProperty.create("first", Wood.class), SECOND = EnumProperty.create("second", Wood.class);
 
-    public ParquetBlock(Properties properties) {
+    /** How many planks of each kind it takes, and how many blocks that makes. */
+    public final int planks, makes;
+
+    public TwoWoodsBlock(Properties properties, int planks, int makes) {
         super(properties);
+        this.planks = planks;
+        this.makes = makes;
         registerDefaultState(defaultBlockState().setValue(FIRST, Wood.OAK).setValue(SECOND, Wood.SPRUCE));
     }
 

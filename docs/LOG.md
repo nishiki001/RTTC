@@ -32,3 +32,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a bench that mixes two kinds of planks in one of 12 patterns (herringbone, pinwheel, framed, diamond, ...). All vanilla woods, walnut, maple and Treated Planks: over 2000 different blocks.
 - **How to get it:** right after the first iron: an iron ingot, a crafting table and 5 planks. One plank of each kind makes two blocks.
 - **Not tried by hand:** nothing special; it is a plain building block.
+
+### Furniture
+- **What:** chairs to sit on, tables that join into large ones, and cupboards (a chest that opens to the front), all in two woods of your choice from the Woodworking Bench. Table lamps and curtains in 16 colours: curtains that hang together open together, by hand or with redstone.
+- **How to get it:** planks and wool.
+- **Not tried by hand:** hanging a large curtain block by block.

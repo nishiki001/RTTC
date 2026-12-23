@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-/** Every kind of planks that {@link ParquetBlock parquet} can be made of. */
+/** Every kind of planks that {@link TwoWoodsBlock parquet} can be made of. */
 public enum Wood implements StringRepresentable {
     OAK(() -> Blocks.OAK_PLANKS), SPRUCE(() -> Blocks.SPRUCE_PLANKS), BIRCH(() -> Blocks.BIRCH_PLANKS), JUNGLE(() -> Blocks.JUNGLE_PLANKS), ACACIA(() -> Blocks.ACACIA_PLANKS),
     DARK_OAK(() -> Blocks.DARK_OAK_PLANKS), MANGROVE(() -> Blocks.MANGROVE_PLANKS), CHERRY(() -> Blocks.CHERRY_PLANKS), BAMBOO(() -> Blocks.BAMBOO_PLANKS),

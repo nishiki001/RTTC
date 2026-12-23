@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/chair_second",
+  "textures": {
+    "wood": "rttc:block/treated_planks"
+  }
+}

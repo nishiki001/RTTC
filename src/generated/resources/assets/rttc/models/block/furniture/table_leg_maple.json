@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/table_leg",
+  "textures": {
+    "wood": "rttc:block/maple_planks"
+  }
+}

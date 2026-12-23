@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.server.level.ServerLevel;
@@ -236,6 +237,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ElectrolyzerBlockEntity::new, ModBlocks.ELECTROLYZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BatteryBankBlockEntity>> BATTERY_BANK = ModRegistries.BLOCK_ENTITY_TYPES.register("battery_bank",
             () -> BlockEntityType.Builder.of(BatteryBankBlockEntity::new, ModBlocks.BATTERY_BANK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CupboardBlockEntity>> CUPBOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("cupboard",
+            () -> BlockEntityType.Builder.of(CupboardBlockEntity::new, ModBlocks.CUPBOARD.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> LOADING_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("loading_station",
             () -> BlockEntityType.Builder.of(LoadingStationBlockEntity::new, ModBlocks.LOADING_STATION.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -500,6 +504,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SEED_PRESS.get(), (press, side) -> press.outlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORTER.get(), (teleporter, side) -> teleporter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CUPBOARD.get(), (cupboard, side) -> new InvWrapper(cupboard));
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOTOR.get(), MotorBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, FILLER.get(), (filler, side) -> filler.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BUILDER.get(), (builder, side) -> builder.port);

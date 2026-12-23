@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
+import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
@@ -13,6 +15,7 @@ import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
@@ -50,7 +53,8 @@ import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
-import io.github.nishiki001.rttc.content.wood.ParquetBlock;
+import io.github.nishiki001.rttc.content.wood.TableBlock;
+import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.Wood;
 import io.github.nishiki001.rttc.electric.CableBlock;
@@ -71,6 +75,7 @@ import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -280,6 +285,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BANK_TERMINAL.get());
         simpleBlock(ModBlocks.TITANIUM_SHELL.get());
         ModBlocks.PARQUET.forEach(this::parquet);
+        furniture();
+        tableLamp();
+        curtain();
         simpleBlock(ModBlocks.WOODWORKING_BENCH.get(), models().cubeBottomTop("woodworking_bench", modLoc("block/woodworking_bench_side"), mcLoc("block/spruce_planks"), modLoc("block/woodworking_bench_top")));
         ModelFile loading = models().orientable("loading_station", modLoc("block/bronze_casing"), modLoc("block/loading_station_front"), modLoc("block/bronze_casing"));
         horizontalBlock(ModBlocks.LOADING_STATION.get(), state -> loading);
@@ -875,10 +883,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** One model for the pieces of each kind of planks, and both together are the block. */
-    private void parquet(ParquetPattern pattern, DeferredBlock<ParquetBlock> block) {
+    private void parquet(ParquetPattern pattern, DeferredBlock<TwoWoodsBlock> block) {
         MultiPartBlockStateBuilder parts = getMultipartBuilder(block.get());
-        for (EnumProperty<Wood> which : List.of(ParquetBlock.FIRST, ParquetBlock.SECOND)) {
-            boolean first = which == ParquetBlock.FIRST;
+        for (EnumProperty<Wood> which : List.of(TwoWoodsBlock.FIRST, TwoWoodsBlock.SECOND)) {
+            boolean first = which == TwoWoodsBlock.FIRST;
             String name = "block/parquet/" + pattern.id() + "_" + which.getName();
             BlockModelBuilder pieces = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#wood");
             for (ParquetPattern.Rectangle r : pattern.parts(first)) {
@@ -886,10 +894,110 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     piece(pieces, side, r, !first && pattern.across);
                 }
             }
-            for (Wood wood : Wood.values()) {
-                ModelFile model = models().withExistingParent(name + "_" + wood.getSerializedName(), modLoc(name)).texture("wood", wood.texture());
-                parts.part().modelFile(model).addModel().condition(which, wood).end();
+            inEveryWood(name, (wood, model) -> parts.part().modelFile(model).addModel().condition(which, wood).end());
+        }
+    }
+
+    /** The model with this name has a texture "wood". */
+    private void inEveryWood(String name, BiConsumer<Wood, ModelFile> use) {
+        for (Wood wood : Wood.values()) {
+            use.accept(wood, models().withExistingParent(name + "_" + wood.getSerializedName(), modLoc(name)).texture("wood", wood.texture()));
+        }
+    }
+
+    private BlockModelBuilder wooden(String name) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#wood");
+    }
+
+    /** Out of two kinds of planks each, all with their front to the north. */
+    private void furniture() {
+        BlockModelBuilder frame = wooden("block/furniture/chair_first"), seat = wooden("block/furniture/chair_second");
+        for (int x : new int[] {2, 12}) {
+            box(frame, "#wood", x, 0, 2, x + 2, 7, 4);
+            largeBox(frame, "#wood", x, 0, 12, x + 2, 20, 14); // higher than its texture
+        }
+        box(seat, "#wood", 2, 7, 2, 14, 9, 14);
+        box(seat, "#wood", 4, 12, 12.5F, 12, 14, 13.5F);
+        largeBox(seat, "#wood", 4, 16, 12.5F, 12, 19, 13.5F);
+        turned(ModBlocks.CHAIR.get(), "block/furniture/chair");
+
+        BlockModelBuilder body = wooden("block/furniture/cupboard_first"), doors = wooden("block/furniture/cupboard_second");
+        box(body, "#wood", 0, 0, 1, 16, 16, 16);
+        largeBox(body, "#wood", 6, 7, -0.5F, 7, 9, 0);
+        largeBox(body, "#wood", 9, 7, -0.5F, 10, 9, 0);
+        box(doors, "#wood", 1, 1, 0, 7.75F, 15, 1);
+        box(doors, "#wood", 8.25F, 1, 0, 15, 15, 1);
+        turned(ModBlocks.CUPBOARD.get(), "block/furniture/cupboard");
+
+        MultiPartBlockStateBuilder table = getMultipartBuilder(ModBlocks.TABLE.get());
+        box(wooden("block/furniture/table_top"), "#wood", 0, 13, 0, 16, 16, 16);
+        box(wooden("block/furniture/table_leg"), "#wood", 1, 0, 1, 3, 13, 3); // in the north-west
+        inEveryWood("block/furniture/table_top", (wood, top) -> table.part().modelFile(top).addModel().condition(TwoWoodsBlock.FIRST, wood).end());
+        inEveryWood("block/furniture/table_leg", (wood, leg) -> {
+            for (Direction side : Direction.Plane.HORIZONTAL) { // it and the next one against the clock
+                table.part().modelFile(leg).rotationY(((int) side.toYRot() + 180) % 360).uvLock(true).addModel().condition(TwoWoodsBlock.SECOND, wood)
+                        .condition(TableBlock.SIDES.get(side), false).condition(TableBlock.SIDES.get(side.getCounterClockWise()), false).end();
             }
+        });
+    }
+
+    /** name_first and name_second, each in every wood and every direction. */
+    private void turned(TwoWoodsBlock block, String name) {
+        MultiPartBlockStateBuilder parts = getMultipartBuilder(block);
+        for (EnumProperty<Wood> which : List.of(TwoWoodsBlock.FIRST, TwoWoodsBlock.SECOND)) {
+            inEveryWood(name + "_" + which.getName(), (wood, model) -> {
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    parts.part().modelFile(model).rotationY(((int) facing.toYRot() + 180) % 360).addModel().condition(which, wood).condition(BlockStateProperties.HORIZONTAL_FACING, facing).end();
+                }
+            });
+        }
+    }
+
+    private void tableLamp() {
+        ModelFile[] lamps = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder lamp = cloth(lit == 0 ? "table_lamp" : "table_lamp_on", "minecraft:block/white_wool");
+            box(lamp, "#cloth", 3, 6, 3, 13, 7, 13);
+            box(lamp, "#cloth", 4, 7, 4, 12, 14, 12);
+            tint(lamp);
+            for (int i = 0; lit == 1 && i < lamp.getElementCount(); i++) {
+                lamp.element(i).emissivity(15, 15).shade(false);
+            }
+            lamp.texture("wood", mcLoc("block/spruce_planks"));
+            box(lamp, "#wood", 5, 0, 5, 11, 1, 11);
+            box(lamp, "#wood", 7, 1, 7, 9, 6, 9);
+            lamps[lit] = lamp;
+        }
+        getVariantBuilder(ModBlocks.TABLE_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
+    }
+
+    /** Folds of cloth at a rod. North is into the room, so the end on the left is in the east. */
+    private void curtain() {
+        BlockModelBuilder closed = cloth("curtain_closed", "minecraft:block/white_wool"), left = cloth("curtain_left", "minecraft:block/white_wool"), right = cloth("curtain_right", "minecraft:block/white_wool");
+        BlockModelBuilder rod = cloth("curtain_rod", "minecraft:block/spruce_planks"), item = cloth("curtain", "minecraft:block/white_wool");
+        for (BlockModelBuilder model : List.of(closed, item)) {
+            for (int x = 0; x < 16; x += 4) {
+                box(model, "#cloth", x, 0, 14, x + 2, 16, 15);
+                box(model, "#cloth", x + 2, 0, 14.5F, x + 4, 16, 15.5F);
+            }
+        }
+        for (int x = 0; x < 4; x += 2) {
+            box(left, "#cloth", 15 - x, 0, 13.5F, 16 - x, 16, 15.5F);
+            box(left, "#cloth", 14 - x, 0, 14, 15 - x, 16, 15);
+            box(right, "#cloth", x, 0, 13.5F, x + 1, 16, 15.5F);
+            box(right, "#cloth", x + 1, 0, 14, x + 2, 16, 15);
+        }
+        Stream.of(closed, left, right, item).forEach(ModBlockStateProvider::tint);
+        box(rod, "#cloth", 0, 14.5F, 13, 16, 15.5F, 14);
+        item.texture("rod", mcLoc("block/spruce_planks"));
+        box(item, "#rod", 0, 14.5F, 13, 16, 15.5F, 14);
+        MultiPartBlockStateBuilder curtain = getMultipartBuilder(ModBlocks.CURTAIN.get());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            int turn = ((int) facing.toYRot() + 180) % 360;
+            curtain.part().modelFile(closed).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.OPEN, false).end();
+            curtain.part().modelFile(left).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.OPEN, true).condition(CurtainBlock.LEFT, true).end();
+            curtain.part().modelFile(right).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.OPEN, true).condition(CurtainBlock.RIGHT, true).end();
+            curtain.part().modelFile(rod).rotationY(turn).addModel().condition(CurtainBlock.FACING, facing).condition(CurtainBlock.TOP, true).end();
         }
     }
 

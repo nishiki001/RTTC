@@ -46,6 +46,11 @@ public abstract class DyedBlock extends Block {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return dye(stack, state, level, pos, player, hit);
+    }
+
+    /** For useItemOn, also of blocks that can't extend this one but have its {@link #COLOUR}. */
+    public static ItemInteractionResult dye(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(stack.getItem() instanceof DyeItem dye) || dye.getDyeColor() == state.getValue(COLOUR) || !player.mayUseItemAt(pos, hit.getDirection(), stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -59,7 +64,12 @@ public abstract class DyedBlock extends Block {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        ItemStack stack = new ItemStack(this);
+        return stackOf(state);
+    }
+
+    /** With the colour of this one. */
+    public static ItemStack stackOf(BlockState state) {
+        ItemStack stack = new ItemStack(state.getBlock());
         stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(COLOUR, state));
         return stack;
     }

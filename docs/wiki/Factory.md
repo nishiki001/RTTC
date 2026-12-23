@@ -248,6 +248,38 @@ Any planks do for the bench. For parquet, all of vanilla's work, and [walnut, ma
 
 ![Birch and dark oak on the walls, herringbone on the floor](images/parquet_room.png)
 
+## Furniture
+
+![A table for six, cupboards, lamps and curtains](images/furniture.png)
+
+The [Woodworking Bench](#parquet) makes these out of two kinds of planks, too. The first one is the frame, the second one the seat, the legs or the doors.
+
+- **Chair** (1 of each): right-click to sit down.
+- **Table** (1 of each, the first is the top): side by side they are one large table, with legs only at its corners.
+- **Cupboard** (4 of each): holds as much as a chest, and things can stand on it. Hoppers and pipes work with it.
+
+**Table Lamp**
+
+| | | |
+|---|---|---|
+| | White Wool | |
+| | Torch | |
+| | Oak Planks | |
+
+Right-click it to switch it, or use redstone.
+
+**Curtain** (makes 6)
+
+| | | |
+|---|---|---|
+| Stick | Stick | Stick |
+| White Wool | | White Wool |
+| White Wool | | White Wool |
+
+Click at a wall or window to hang one there, and at another curtain to hang one beside or under it. A right-click draws all that hang together, and so does a redstone signal at any of them.
+
+Any wool does for both. Right-click a lamp or a curtain with a dye to give it another colour.
+
 ## Disco Floor
 
 ![A disco floor, smoke, neon and a phonograph](images/party.png)

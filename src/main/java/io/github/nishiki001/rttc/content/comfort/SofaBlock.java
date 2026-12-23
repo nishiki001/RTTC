@@ -4,8 +4,6 @@ import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,13 +18,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** To sit on. Several side by side are one long one, with arms only at its ends. */
-public class SofaBlock extends DyedBlock {
+public class SofaBlock extends DyedBlock implements Seat {
     /** Where somebody on it looks. */
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** Arms, as seen by somebody on it. */
@@ -85,15 +82,11 @@ public class SofaBlock extends DyedBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isSecondaryUseActive() || player.isPassenger()) {
-            return InteractionResult.PASS;
-        }
-        if (level instanceof ServerLevel server && player instanceof ServerPlayer sitter && level.getEntitiesOfClass(SofaSeat.class, new AABB(pos)).isEmpty()) {
-            sitter.connection.teleport(sitter.getX(), sitter.getY(), sitter.getZ(), state.getValue(FACING).toYRot(), 0); // or they would look at the back of it
-            SofaSeat seat = new SofaSeat(server, pos);
-            level.addFreshEntity(seat);
-            sitter.startRiding(seat);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Seat.sit(state, level, pos, player);
+    }
+
+    @Override
+    public Direction front(BlockState state) {
+        return state.getValue(FACING);
     }
 }

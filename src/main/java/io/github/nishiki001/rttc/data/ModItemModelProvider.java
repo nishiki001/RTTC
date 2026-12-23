@@ -48,7 +48,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (Liquid liquid : List.of(ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL)) {
             basicItem(liquid.bucket.get());
         }
-        ModBlocks.PARQUET.values().forEach(parquet -> withExistingParent(parquet.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // ParquetItemModel shows the rest
+        ModBlocks.WOODWORK.forEach(work -> withExistingParent(work.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // TwoWoodsItemModel shows the rest
         for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
@@ -150,6 +150,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SMOKE_MACHINE.get());
         withExistingParent("trampoline", modLoc("block/trampoline"));
         withExistingParent("sofa", modLoc("block/sofa"));
+        withExistingParent("table_lamp", modLoc("block/table_lamp_on"));
+        withExistingParent("curtain", modLoc("block/curtain"));
         basicItem(ModItems.SLEEPING_BAG.get());
         basicItem(ModItems.TRAIN_SCHEDULE.get());
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());

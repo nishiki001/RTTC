@@ -1,0 +1,774 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_oak"
+      },
+      "when": {
+        "first": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_spruce"
+      },
+      "when": {
+        "first": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_birch"
+      },
+      "when": {
+        "first": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_jungle"
+      },
+      "when": {
+        "first": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_acacia"
+      },
+      "when": {
+        "first": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_dark_oak"
+      },
+      "when": {
+        "first": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_mangrove"
+      },
+      "when": {
+        "first": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_cherry"
+      },
+      "when": {
+        "first": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_bamboo"
+      },
+      "when": {
+        "first": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_crimson"
+      },
+      "when": {
+        "first": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_warped"
+      },
+      "when": {
+        "first": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_walnut"
+      },
+      "when": {
+        "first": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_maple"
+      },
+      "when": {
+        "first": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_top_treated"
+      },
+      "when": {
+        "first": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_oak",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "oak",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_oak",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_oak",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "oak",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_oak",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "oak",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_spruce",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "spruce",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_spruce",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_spruce",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "spruce",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_spruce",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "spruce",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_birch",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "birch",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_birch",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_birch",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "birch",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_birch",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "birch",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_jungle",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "jungle",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_jungle",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_jungle",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "jungle",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_jungle",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "jungle",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_acacia",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "acacia",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_acacia",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_acacia",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "acacia",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_acacia",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "acacia",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_dark_oak",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "dark_oak",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_dark_oak",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_dark_oak",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "dark_oak",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_dark_oak",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "dark_oak",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_mangrove",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "mangrove",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_mangrove",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_mangrove",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "mangrove",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_mangrove",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "mangrove",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_cherry",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "cherry",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_cherry",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_cherry",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "cherry",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_cherry",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "cherry",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_bamboo",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "bamboo",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_bamboo",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "bamboo"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_bamboo",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "bamboo",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_bamboo",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "bamboo",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_crimson",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "crimson",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_crimson",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "crimson"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_crimson",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "crimson",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_crimson",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "crimson",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_warped",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "warped",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_warped",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "warped"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_warped",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "warped",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_warped",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "warped",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_walnut",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "walnut",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_walnut",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "walnut"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_walnut",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "walnut",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_walnut",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "walnut",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_maple",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "maple",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_maple",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_maple",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "maple",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_maple",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "maple",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_treated",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false",
+        "second": "treated",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_treated",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "second": "treated"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_treated",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "second": "treated",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/furniture/table_leg_treated",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "second": "treated",
+        "south": "false",
+        "west": "false"
+      }
+    }
+  ]
+}

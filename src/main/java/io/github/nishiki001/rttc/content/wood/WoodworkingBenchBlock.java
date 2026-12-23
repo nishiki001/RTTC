@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Makes {@link ParquetBlock parquet}, by hand like a stonecutter. */
+/** Makes {@link TwoWoodsBlock parquet}, by hand like a stonecutter. */
 public class WoodworkingBenchBlock extends Block {
     public WoodworkingBenchBlock(Properties properties) {
         super(properties);

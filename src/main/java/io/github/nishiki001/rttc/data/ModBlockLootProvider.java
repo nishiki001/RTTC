@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.orchard.Timber;
-import io.github.nishiki001.rttc.content.wood.ParquetBlock;
+import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import java.util.List;
 import com.google.common.collect.Iterables;
@@ -112,6 +112,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.SMOKE_MACHINE.get());
         dyed(ModBlocks.TRAMPOLINE.get());
         dyed(ModBlocks.SOFA.get());
+        dyed(ModBlocks.TABLE_LAMP.get());
+        dyed(ModBlocks.CURTAIN.get());
         add(ModBlocks.SLEEPING_BAG.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
         dyed(ModBlocks.LASER_PROJECTOR.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
@@ -253,8 +255,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FUSION_REACTOR.get());
         dropSelf(ModBlocks.LOADING_STATION.get());
         dropSelf(ModBlocks.WOODWORKING_BENCH.get());
-        ModBlocks.PARQUET.values().forEach(parquet -> add(parquet.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(ParquetBlock.FIRST).copy(ParquetBlock.SECOND)))))));
+        ModBlocks.WOODWORK.forEach(work -> add(work.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block).apply(CopyBlockState.copyState(block).copy(TwoWoodsBlock.FIRST).copy(TwoWoodsBlock.SECOND)))))));
         dropSelf(ModBlocks.TITANIUM_SHELL.get());
         dropSelf(ModBlocks.FUSION_COIL.get());
         dropWhenSilkTouch(ModBlocks.GREENHOUSE_GLASS.get());

@@ -16,13 +16,13 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Two kinds of planks in, and a pattern to choose. One of each makes two blocks. Works like vanilla's stonecutter. */
+/** Two kinds of planks in, and one of {@link ModBlocks#WOODWORK} to choose. Works like vanilla's stonecutter. */
 public class WoodworkingMenu extends AbstractContainerMenu {
     public static final int INPUT_X = 20, FIRST_Y = 23, SECOND_Y = 43;
-    private static final int RESULT = 2, OWN = 3, MAIN = 27, ALL = 36, MAKES = 2;
+    private static final int RESULT = 2, OWN = 3, MAIN = 27, ALL = 36;
 
     private final ContainerLevelAccess access;
-    private final DataSlot pattern = DataSlot.standalone();
+    private final DataSlot chosen = DataSlot.standalone();
     private final Container planks = new SimpleContainer(2) {
         @Override
         public void setChanged() {
@@ -51,8 +51,9 @@ public class WoodworkingMenu extends AbstractContainerMenu {
             @Override
             public void onTake(Player player, ItemStack stack) {
                 stack.onCraftedBy(player.level(), player, stack.getCount());
-                WoodworkingMenu.this.planks.removeItem(0, 1);
-                WoodworkingMenu.this.planks.removeItem(1, 1);
+                int each = ModBlocks.WOODWORK.get(WoodworkingMenu.this.chosen.get()).get().planks;
+                WoodworkingMenu.this.planks.removeItem(0, each);
+                WoodworkingMenu.this.planks.removeItem(1, each);
                 access.execute((level, pos) -> {
                     if (WoodworkingMenu.this.lastSound != level.getGameTime()) {
                         level.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1, 0.8F);
@@ -70,17 +71,19 @@ public class WoodworkingMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(inventory, column, 8 + column * 18, 142));
         }
-        addDataSlot(this.pattern);
+        addDataSlot(this.chosen);
     }
 
-    public int pattern() {
-        return this.pattern.get();
+    public int chosen() {
+        return this.chosen.get();
     }
 
-    /** What this pattern would give, or nothing while a kind of planks is missing. */
-    public ItemStack preview(ParquetPattern pattern) {
+    /** What it would give, or nothing while there aren't enough planks of both kinds. */
+    public ItemStack preview(int product) {
         Wood first = wood(0), second = wood(1);
-        return first == null || second == null ? ItemStack.EMPTY : ModBlocks.PARQUET.get(pattern).get().stack(first, second, MAKES);
+        TwoWoodsBlock block = ModBlocks.WOODWORK.get(product).get();
+        boolean enough = this.planks.getItem(0).getCount() >= block.planks && this.planks.getItem(1).getCount() >= block.planks;
+        return first == null || second == null || !enough ? ItemStack.EMPTY : block.stack(first, second, block.makes);
     }
 
     @Nullable
@@ -90,17 +93,17 @@ public class WoodworkingMenu extends AbstractContainerMenu {
 
     @Override
     public void slotsChanged(Container container) {
-        this.result.setItem(0, preview(ParquetPattern.values()[this.pattern.get()]));
+        this.result.setItem(0, preview(this.chosen.get()));
         broadcastChanges();
     }
 
-    /** The buttons, one for each pattern. */
+    /** The buttons, one for each product. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (id < 0 || id >= ParquetPattern.values().length) {
+        if (id < 0 || id >= ModBlocks.WOODWORK.size()) {
             return false;
         }
-        this.pattern.set(id);
+        this.chosen.set(id);
         slotsChanged(this.planks);
         return true;
     }

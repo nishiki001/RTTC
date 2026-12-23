@@ -14,7 +14,9 @@ import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlock;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
+import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
+import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.comfort.TrampolineBlock;
@@ -33,6 +35,7 @@ import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
@@ -40,7 +43,10 @@ import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
-import io.github.nishiki001.rttc.content.wood.ParquetBlock;
+import io.github.nishiki001.rttc.content.wood.ChairBlock;
+import io.github.nishiki001.rttc.content.wood.CupboardBlock;
+import io.github.nishiki001.rttc.content.wood.TableBlock;
+import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.WoodworkingBenchBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -610,8 +616,17 @@ public final class ModBlocks {
     public static final DeferredBlock<CoffeeBlock> COFFEE_PLANT = ModRegistries.BLOCKS.register("coffee_plant", () -> new CoffeeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final DeferredBlock<TeaBushBlock> TEA_BUSH = ModRegistries.BLOCKS.register("tea_bush", () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final Map<Timber, Timber.Parts> TIMBER = Maps.immutableEnumMap(Maps.toMap(List.of(Timber.values()), Timber::register));
-    public static final Map<ParquetPattern, DeferredBlock<ParquetBlock>> PARQUET = Maps.immutableEnumMap(Maps.toMap(List.of(ParquetPattern.values()),
-            pattern -> ModRegistries.BLOCKS.register(pattern.id(), () -> new ParquetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)))));
+    public static final Map<ParquetPattern, DeferredBlock<TwoWoodsBlock>> PARQUET = Maps.immutableEnumMap(Maps.toMap(List.of(ParquetPattern.values()),
+            pattern -> ModRegistries.BLOCKS.register(pattern.id(), () -> new TwoWoodsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), 1, 2))));
+    public static final DeferredBlock<ChairBlock> CHAIR = ModRegistries.BLOCKS.register("chair", () -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion()));
+    public static final DeferredBlock<TableBlock> TABLE = ModRegistries.BLOCKS.register("table", () -> new TableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion()));
+    public static final DeferredBlock<CupboardBlock> CUPBOARD = ModRegistries.BLOCKS.register("cupboard", () -> new CupboardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+    /** Everything that the woodworking bench makes, in the order of its buttons. */
+    public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
+    public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)
+            .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 14 : 0).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<CurtainBlock> CURTAIN = ModRegistries.BLOCKS.register("curtain", () -> new CurtainBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.4F).sound(SoundType.WOOL)
+            .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WoodworkingBenchBlock> WOODWORKING_BENCH = ModRegistries.BLOCKS.register("woodworking_bench",
             () -> new WoodworkingBenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES = ModRegistries.BLOCKS.register("maple_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));

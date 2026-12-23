@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.nishiki001.rttc.content.wood.ParquetBlock;
+import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.HashMap;
 import java.util.List;
@@ -24,11 +24,11 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Shows parquet in the hand as the block that it becomes. The item's own model only says how to hold a block. */
-final class ParquetItemModel extends BakedModelWrapper<BakedModel> {
+/** Shows what is made of two woods in the hand as the block that it becomes. The item's own model only says how to hold a block. */
+final class TwoWoodsItemModel extends BakedModelWrapper<BakedModel> {
     private final ItemOverrides overrides;
 
-    private ParquetItemModel(BakedModel holding, ParquetBlock block) {
+    private TwoWoodsItemModel(BakedModel holding, TwoWoodsBlock block) {
         super(holding);
         Map<BlockState, BakedModel> known = new HashMap<>();
         this.overrides = new ItemOverrides() {
@@ -40,8 +40,8 @@ final class ParquetItemModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrapModels(ModelEvent.ModifyBakingResult event) {
-        ModBlocks.PARQUET.values().forEach(block ->
-                event.getModels().computeIfPresent(ModelResourceLocation.inventory(block.getId()), (id, model) -> new ParquetItemModel(model, block.get())));
+        ModBlocks.WOODWORK.forEach(block ->
+                event.getModels().computeIfPresent(ModelResourceLocation.inventory(block.getId()), (id, model) -> new TwoWoodsItemModel(model, block.get())));
     }
 
     @Override

@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/furniture/cupboard_second",
+  "textures": {
+    "wood": "minecraft:block/warped_planks"
+  }
+}
