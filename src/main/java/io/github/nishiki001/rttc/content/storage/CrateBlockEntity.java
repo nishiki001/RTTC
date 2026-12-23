@@ -43,6 +43,9 @@ public class CrateBlockEntity extends BlockEntity implements Reading.Source {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             int taken = insert(stack, simulate);
+            if (content.mode() == CrateContent.Mode.BURNS && content.takes(stack)) {
+                return ItemStack.EMPTY;
+            }
             return taken == 0 ? stack : stack.copyWithCount(stack.getCount() - taken);
         }
 
@@ -95,8 +98,8 @@ public class CrateBlockEntity extends BlockEntity implements Reading.Source {
         return stack;
     }
 
-    void toggleLock() {
-        set(this.content.withLock(!this.content.locked()));
+    void nextMode() {
+        set(this.content.with(this.content.mode().next()));
     }
 
     private void set(CrateContent content) {

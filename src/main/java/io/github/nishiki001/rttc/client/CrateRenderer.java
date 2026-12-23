@@ -8,9 +8,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-/** What is in a crate, flat on its front, and how many. The number is golden if the crate is locked. */
+/** What is in a crate, flat on its front, and how many. The number is golden if the crate is locked, and red if it burns what is too much. */
 public final class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity> {
-    private static final int WHITE = 0xFFFFFFFF, GOLD = 0xFFFFD23E;
+    private static final int WHITE = 0xFFFFFFFF, GOLD = 0xFFFFD23E, RED = 0xFFFF5B3A;
     private final ItemLabel label;
 
     public CrateRenderer(BlockEntityRendererProvider.Context context) {
@@ -26,7 +26,11 @@ public final class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity
     public void render(CrateBlockEntity crate, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         CrateContent content = crate.content();
         if (!content.isEmpty() && crate.getBlockState().getBlock() instanceof CrateBlock) {
-            this.label.draw(crate, crate.getBlockState().getValue(CrateBlock.FACING), content.kind(), Integer.toString(content.count()), content.locked() ? GOLD : WHITE, pose, buffers);
+            this.label.draw(crate, crate.getBlockState().getValue(CrateBlock.FACING), content.kind(), Integer.toString(content.count()), switch (content.mode()) {
+                case CONTENT -> WHITE;
+                case LOCKED -> GOLD;
+                case BURNS -> RED;
+            }, pose, buffers);
         }
     }
 }

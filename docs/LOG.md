@@ -100,3 +100,6 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** drink together with a friend and you both get extra hearts. Food and cups can be put on tables, four to a table.
 - **How to get it:** planks, an iron plate and a copper ingot.
 - **Not tried by hand:** two real players drinking together.
+
+### Crates that Burn What Is Too Much
+- **What:** sneak and right-click a crate twice, and its number turns red. When it is full, it burns what pipes and machines bring, so cobblestone never stops a quarry.

@@ -19,7 +19,7 @@ public class CrateItem extends BlockItem {
 
     static Component describe(CrateContent content, CrateMaterial material) {
         return content.isEmpty() ? Component.translatable("message.rttc.crate.empty", material.stacks)
-                : Component.translatable("message.rttc.crate." + (content.locked() ? "locked" : "content"), content.count(), material.stacks * content.kind().getMaxStackSize(), content.kind().getHoverName());
+                : Component.translatable("message.rttc.crate." + content.mode().getSerializedName(), content.count(), material.stacks * content.kind().getMaxStackSize(), content.kind().getHoverName());
     }
 
     @Override

@@ -63,7 +63,7 @@ public class CrateBlock extends TurnableBlock implements EntityBlock {
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** With an empty hand everything of its kind goes in, or, when sneaking, it is locked. */
+    /** With an empty hand everything of its kind goes in, or, when sneaking, it is locked, or also burns what is too much. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty() || hit.getDirection() != state.getValue(FACING) || !(level.getBlockEntity(pos) instanceof CrateBlockEntity crate)) {
@@ -71,7 +71,7 @@ public class CrateBlock extends TurnableBlock implements EntityBlock {
         }
         if (!level.isClientSide) {
             if (!crate.content().isEmpty() && player.isSecondaryUseActive()) {
-                crate.toggleLock();
+                crate.nextMode();
             } else if (!crate.content().isEmpty()) {
                 int taken = 0;
                 for (ItemStack stack : player.getInventory().items) {

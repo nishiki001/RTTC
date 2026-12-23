@@ -1478,8 +1478,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.crate.empty", "Empty, holds %s stacks of one kind of item");
         add("message.rttc.crate.content", "%s / %s %s");
         add("message.rttc.crate.locked", "%s / %s %s, locked");
+        add("message.rttc.crate.burns", "%s / %s %s, locked. When it is full, it burns what machines bring");
         add("message.rttc.gauge.crate", "%s%% full: %s / %s items");
-        add("jei.rttc.crate", "Holds a lot of one kind of item. On the front: right-click puts in what you hold, or with an empty hand everything of its kind. Left-click takes a stack out, sneak and left-click one item. Sneak and right-click with an empty hand to lock it to its kind. Break it from another side: it keeps what is inside.");
+        add("jei.rttc.crate", "Holds a lot of one kind of item. On the front: right-click puts in what you hold, or with an empty hand everything of its kind. Left-click takes a stack out, sneak and left-click one item. Sneak and right-click with an empty hand to lock it to its kind, and once more to also burn what machines bring when it is full. Break it from another side: it keeps what is inside.");
         add("message.rttc.tank.empty", "Empty, holds %s buckets");
         add("message.rttc.tank.fluid", "%s / %s buckets of %s");
         for (ChestMetal metal : ChestMetal.values()) {

@@ -62,14 +62,34 @@ public final class CrateTests {
     public static void lockedCrateKeepsItsKind(GameTestHelper h) {
         CrateBlockEntity crate = crate(h, CrateMaterial.WOOD);
         crate.insert(new ItemStack(Items.IRON_INGOT, 3), false);
-        crate.toggleLock();
+        crate.nextMode();
         crate.extract(64, false);
         h.assertTrue(crate.insert(new ItemStack(Items.DIRT), true) == 0 && crate.insert(new ItemStack(Items.IRON_INGOT), true) == 1, "only iron");
         var copy = new CrateBlockEntity(crate.getBlockPos(), crate.getBlockState());
         copy.loadWithComponents(crate.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
-        h.assertTrue(copy.content().equals(crate.content()) && copy.content().locked(), "should be saved");
-        crate.toggleLock();
+        h.assertTrue(copy.content().equals(crate.content()) && copy.content().mode() == CrateContent.Mode.LOCKED, "should be saved");
+        crate.nextMode();
+        crate.nextMode();
         h.assertTrue(crate.content().isEmpty(), "forgets it when unlocked");
+        h.succeed();
+    }
+
+    /** Only what machines bring, only its own kind, and only when it is full. */
+    @GameTest(template = EMPTY)
+    public static void crateBurnsWhatIsTooMuch(GameTestHelper h) {
+        CrateBlockEntity crate = crate(h, CrateMaterial.WOOD);
+        crate.insert(new ItemStack(Items.COBBLESTONE, 40), false);
+        crate.nextMode();
+        crate.nextMode();
+        for (int i = 0; i < CrateMaterial.WOOD.stacks; i++) {
+            h.assertTrue(crate.items.insertItem(0, new ItemStack(Items.COBBLESTONE, 64), false).isEmpty(), "should take everything");
+        }
+        h.assertTrue(crate.content().count() == crate.capacity() && crate.items.insertItem(0, new ItemStack(Items.COBBLESTONE), false).isEmpty(), "should be full, and take more");
+        h.assertTrue(crate.insert(new ItemStack(Items.COBBLESTONE), false) == 0, "but nothing from a player");
+        h.assertTrue(crate.items.insertItem(0, new ItemStack(Items.DIRT), false).getCount() == 1, "nor anything else");
+        crate.items.extractItem(0, 10, false);
+        crate.items.insertItem(0, new ItemStack(Items.COBBLESTONE, 4), false);
+        h.assertTrue(crate.content().count() == crate.capacity() - 6, "keeps what has room");
         h.succeed();
     }
 

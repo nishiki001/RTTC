@@ -25,7 +25,8 @@ The bigger one keeps what was in the smaller one, so you can upgrade a full crat
 
 - **Right-click** puts in what you hold. With an **empty hand** it puts in everything of that kind that you carry.
 - **Left-click** takes out a stack, **sneak and left-click** a single item.
-- **Sneak and right-click with an empty hand** locks the crate: it stays with its kind also when it is empty, and the number turns golden. Good for sorting. The same again unlocks it.
+- **Sneak and right-click with an empty hand** locks the crate: it stays with its kind also when it is empty, and the number turns golden. Good for sorting.
+- **The same once more, and it burns what is too much**: the number turns red, and when the crate is full, whatever pipes and machines bring of its kind goes up in smoke. So cobblestone never holds up a quarry over night. What you put in by hand is safe. A third time unlocks it.
 
 To break a full crate, hit it from **another side**. It keeps everything inside, and you can carry it away.
 
