@@ -92,7 +92,7 @@ coil.save(OUT.parent / "item" / "zip_rope.png", optimize=True)
 tinted_coil(coil).save(OUT.parent / "item" / "power_line.png", optimize=True)
 
 # records: black, with grooves and a paper label
-for name, label in (("waltz", (222, 130, 40)), ("night_shift", (60, 84, 190)), ("assembly_line", (190, 44, 38))):
+for name, label in (("waltz", (222, 130, 40)), ("night_shift", (60, 84, 190)), ("assembly_line", (190, 44, 38)), ("moonlight", (222, 218, 190))):
     disc = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):

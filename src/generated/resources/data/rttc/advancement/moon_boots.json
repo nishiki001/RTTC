@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:moon",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:moon_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.moon_boots.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:moon_boots"
+    },
+    "title": {
+      "translate": "advancements.rttc.moon_boots.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

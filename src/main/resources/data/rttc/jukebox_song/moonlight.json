@@ -1,0 +1,8 @@
+{
+  "sound_event": "rttc:record.moonlight",
+  "description": {
+    "translate": "jukebox_song.rttc.moonlight"
+  },
+  "length_in_seconds": 61.0,
+  "comparator_output": 4
+}

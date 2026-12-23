@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
 import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlockEntity;
 import io.github.nishiki001.rttc.content.storage.CollectorBlockEntity;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
@@ -199,6 +200,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(CollectorBlockEntity::new, ModBlocks.COLLECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParcelOfficeBlockEntity>> PARCEL_OFFICE = ModRegistries.BLOCK_ENTITY_TYPES.register("parcel_office",
             () -> BlockEntityType.Builder.of(ParcelOfficeBlockEntity::new, ModBlocks.PARCEL_OFFICE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MissionControlBlockEntity>> MISSION_CONTROL = ModRegistries.BLOCK_ENTITY_TYPES.register("mission_control",
+            () -> BlockEntityType.Builder.of(MissionControlBlockEntity::new, ModBlocks.MISSION_CONTROL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -387,6 +390,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.arrows);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);

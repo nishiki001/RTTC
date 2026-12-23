@@ -100,6 +100,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        basicItem(ModItems.MOON_CHEESE.get());
+        basicItem(ModItems.MOON_BOOTS.get());
+        basicItem(ModItems.MOON_ROCK.get());
+        simpleBlockItem(ModBlocks.MOON_BRICKS.get());
+        simpleBlockItem(ModBlocks.MOON_STONE.get());
+        simpleBlockItem(ModBlocks.MISSION_CONTROL.get());
         simpleBlockItem(ModBlocks.DRAFTING_TABLE.get());
         simpleBlockItem(ModBlocks.PARCEL_OFFICE.get());
         simpleBlockItem(ModBlocks.COLLECTOR.get());

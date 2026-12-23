@@ -2,6 +2,7 @@
   "values": [
     "rttc:record_waltz",
     "rttc:record_night_shift",
-    "rttc:record_assembly_line"
+    "rttc:record_assembly_line",
+    "rttc:record_moonlight"
   ]
 }

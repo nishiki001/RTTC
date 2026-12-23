@@ -132,6 +132,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModFluids.CREOSOTE.block.get(), models().getBuilder("creosote").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModFluids.EXPERIENCE.block.get(), models().getBuilder("liquid_experience").texture("particle", mcLoc("block/water_still")));
         simpleBlock(ModBlocks.EXPERIENCE_DRAIN.get(), models().cubeBottomTop("experience_drain", modLoc("block/experience_drain_side"), modLoc("block/bronze_casing"), modLoc("block/experience_drain_top")));
+        ModelFile control = models().orientable("mission_control", modLoc("block/machine_casing"), modLoc("block/mission_control_front"), modLoc("block/machine_casing"));
+        horizontalBlock(ModBlocks.MISSION_CONTROL.get(), state -> control);
+        simpleBlock(ModBlocks.MOON_STONE.get());
+        simpleBlock(ModBlocks.MOON_BRICKS.get());
         simpleBlock(ModBlocks.COLLECTOR.get(), models().cubeBottomTop("collector", modLoc("block/collector_side"), modLoc("block/machine_casing"), modLoc("block/collector_top")));
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
@@ -180,6 +184,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        moonRocket();
         draftingTable();
         neonSign();
         passengerTube();
@@ -823,6 +828,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
         model.element().from(1, 13, 1).to(15, 13.5F, 15).allFaces((side, face) -> face.texture("#paper").uvs(1, side == Direction.UP ? 1 : 0, 15, side == Direction.UP ? 15 : 0.5F)).end();
         box(model, "#metal", 0, 13, 14, 16, 14, 16);
         horizontalBlock(ModBlocks.DRAFTING_TABLE.get(), state -> model);
+    }
+
+    /** Each part is a block high; the renderer puts them on top of each other. */
+    private void moonRocket() {
+        BlockModelBuilder engine = rocketPart("engine");
+        largeBox(engine, "#dark", 1, 0, 1, 15, 5, 15);
+        largeBox(engine, "#dark", 3, 5, 3, 13, 8, 13);
+        largeBox(engine, "#hull", -3, 8, -3, 19, 16, 19);
+        for (int side = -1; side <= 1; side += 2) { // four fins that it stands on
+            for (int step = 0; step < 3; step++) {
+                float near = 11 + 3 * step, from = 8 + side * near, to = from + side * 3, low = Math.min(from, to), high = Math.max(from, to), top = 16 - 4 * step;
+                largeBox(engine, "#red", low, 0, 7, high, top, 9);
+                largeBox(engine, "#red", 7, 0, low, 9, top, high);
+            }
+        }
+        largeBox(rocketPart("hull"), "#hull", -3, 0, -3, 19, 16, 19);
+        BlockModelBuilder window = rocketPart("window");
+        largeBox(window, "#red", -3, 0, -3, 19, 2, 19);
+        largeBox(window, "#hull", -3, 2, -3, 19, 16, 19);
+        largeBox(window, "#dark", 3, 4, -3.5F, 13, 14, -3);
+        largeBox(window, "#glass", 4, 5, -3.75F, 12, 13, -3.5F);
+        BlockModelBuilder nose = rocketPart("nose");
+        largeBox(nose, "#red", -2, 0, -2, 18, 4, 18);
+        largeBox(nose, "#red", 0, 4, 0, 16, 8, 16);
+        largeBox(nose, "#red", 3, 8, 3, 13, 12, 13);
+        largeBox(nose, "#red", 6, 12, 6, 10, 16, 10);
+        largeBox(nose, "#dark", 7.5F, 16, 7.5F, 8.5F, 24, 8.5F);
+    }
+
+    private BlockModelBuilder rocketPart(String name) {
+        return part("moon_rocket_" + name, "rocket_hull").texture("hull", modLoc("block/rocket_hull")).texture("red", modLoc("block/rocket_red")).texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

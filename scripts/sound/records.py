@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plays the tunes of our records, which we wrote ourselves: notes in, .ogg out. Usage: scripts/sound/records.py [waltz|night_shift|assembly_line]. Needs ffmpeg."""
+"""Plays the tunes of our records, which we wrote ourselves: notes in, .ogg out. Usage: scripts/sound/records.py [waltz|night_shift|assembly_line|moonlight]. Needs ffmpeg."""
 import math
 import random
 import sys
@@ -58,7 +58,7 @@ def parse(bars):
     return [(None if note == "-" else note, float(beats)) for note, beats in (part.split() for part in bars.replace("|", ",").split(","))]
 
 
-PIPE, REED, PIANO, BASS, SQUARE = (1, 0.35, 0.2, 0, 0.08), (1, 0.6, 0.3), (1, 0.25, 0.05, 0.12), (1, 0.4, 0.15), (1, 0, 0.33, 0, 0.2, 0, 0.12)
+PIPE, REED, PIANO, BASS, SQUARE, GLASS = (1, 0.35, 0.2, 0, 0.08), (1, 0.6, 0.3), (1, 0.25, 0.05, 0.12), (1, 0.4, 0.15), (1, 0, 0.33, 0, 0.2, 0, 0.12), (1, 0, 0, 0.18)
 
 
 def waltz():
@@ -125,7 +125,25 @@ def assembly_line():
     return tune
 
 
-TUNES = {"waltz": waltz, "night_shift": night_shift, "assembly_line": assembly_line}
+def moonlight():
+    """Slow and far away: long notes, each with two echoes."""
+    tune = Tune(66, 66)
+    chords = ("C3 G3 E4 B4", "A2 E3 C4 G4", "F2 C3 A3 E4", "G2 D3 B3 A4")
+    melody = "G5 3, E5 1 | B5 2, A5 2 | C6 3, B5 0.5, A5 0.5 | G5 4 | E5 3, G5 1 | A5 2, C6 1, B5 1 | E5 3, D5 1 | D5 4"
+    for bar in range(16):
+        for i, note in enumerate(chords[bar % 4].split()):
+            tune.note(4 * bar, 4.4, note, 0.13, GLASS, attack=1.2, shiver=0.3)
+            for eighth in range(i, 8, 4):
+                tune.note(4 * bar + eighth / 2, 1, note, 0.07, PIANO, fade=3)
+    for start in (16, 32):
+        for delay, loud in ((0, 0.3), (0.75, 0.12), (1.5, 0.05)):
+            tune.line(start + delay, parse(melody if start == 16 else melody.replace("D5 4", "C5 4"))[:None if delay == 0 else -1], loud, GLASS, attack=0.05, fade=0.5, shiver=0.25)
+    for note in ("C3", "G3", "E4", "C5"):
+        tune.note(64, 2, note, 0.18, GLASS, attack=0.1, fade=1, shiver=0.2)
+    return tune
+
+
+TUNES = {"waltz": waltz, "night_shift": night_shift, "assembly_line": assembly_line, "moonlight": moonlight}
 for name in sys.argv[1:] or TUNES:
     samples = TUNES[name]().samples
     save(f"record/{name}", samples, RATE)

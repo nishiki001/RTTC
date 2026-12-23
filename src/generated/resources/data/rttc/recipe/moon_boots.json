@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:leather_boots"
+    },
+    "R": {
+      "item": "rttc:moon_rock"
+    }
+  },
+  "pattern": [
+    "RBR",
+    "R R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_boots"
+  }
+}

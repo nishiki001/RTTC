@@ -1,5 +1,11 @@
 package io.github.nishiki001.rttc.registry;
 
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.registries.Registries;
@@ -146,7 +152,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SHEARER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHEARER);
     public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
-    public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
+    public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line", "moonlight").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
     public static final DeferredItem<BlockItem> COFFEE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COFFEE_MACHINE);
@@ -162,6 +168,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> COLLECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COLLECTOR);
     public static final DeferredItem<BlockItem> PARCEL_OFFICE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PARCEL_OFFICE);
     public static final DeferredItem<BlockItem> DRAFTING_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRAFTING_TABLE);
+    public static final DeferredItem<BlockItem> MISSION_CONTROL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MISSION_CONTROL);
+    public static final DeferredItem<BlockItem> MOON_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_STONE);
+    public static final DeferredItem<BlockItem> MOON_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_BRICKS);
+    public static final DeferredItem<Item> MOON_ROCK = ModRegistries.ITEMS.registerSimpleItem("moon_rock");
+    public static final DeferredItem<Item> MOON_CHEESE = ModRegistries.ITEMS.registerSimpleItem("moon_cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).alwaysEdible().effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 600), 1).build()));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 
@@ -184,6 +195,12 @@ public final class ModItems {
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.LEGGINGS, ElectricGear.LEGGINGS, p));
     public static final DeferredItem<PoweredArmorItem> SPRING_BOOTS = ModRegistries.ITEMS.registerItem("spring_boots",
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.BOOTS, ElectricGear.BOOTS, p));
+    /** On the moon everybody is light: jumps twice as high, falls slowly. */
+    public static final DeferredItem<ArmorItem> MOON_BOOTS = ModRegistries.ITEMS.registerItem("moon_boots", p -> new ArmorItem(ModArmorMaterials.MOON, ArmorItem.Type.BOOTS, p),
+            new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(30)).rarity(Rarity.RARE).attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ARMOR, new AttributeModifier(RTTC.id("moon_boots"), 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET)
+                    .add(Attributes.GRAVITY, new AttributeModifier(RTTC.id("moon_boots"), -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)
+                    .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(RTTC.id("moon_boots"), 6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET).build()));
     public static final DeferredItem<JetpackItem> JETPACK = ModRegistries.ITEMS.registerItem("jetpack", p -> new JetpackItem(ModArmorMaterials.JETPACK, p.stacksTo(1)));
     public static final DeferredItem<BlockItem> COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COPPER_CABLE);
     public static final DeferredItem<BlockItem> INSULATED_COPPER_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.INSULATED_COPPER_CABLE);

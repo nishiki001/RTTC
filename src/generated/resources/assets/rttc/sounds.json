@@ -52,6 +52,14 @@
       }
     ]
   },
+  "record.moonlight": {
+    "sounds": [
+      {
+        "name": "rttc:record/moonlight",
+        "stream": true
+      }
+    ]
+  },
   "record.night_shift": {
     "sounds": [
       {

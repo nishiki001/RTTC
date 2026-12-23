@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:accumulator"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "R": {
+      "item": "rttc:radar"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "GRG",
+    "CMC",
+    "SAS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mission_control"
+  }
+}

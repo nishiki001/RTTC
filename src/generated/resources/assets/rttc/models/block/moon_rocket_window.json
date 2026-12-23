@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#red",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        -3,
+        0,
+        -3
+      ],
+      "to": [
+        19,
+        2,
+        19
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#hull",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14.0
+          ]
+        }
+      },
+      "from": [
+        -3,
+        2,
+        -3
+      ],
+      "to": [
+        19,
+        16,
+        19
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        4,
+        -3.5
+      ],
+      "to": [
+        13,
+        14,
+        -3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            0.25
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            0.25,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            0.25
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0.0,
+            0.0,
+            0.25,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        5,
+        -3.75
+      ],
+      "to": [
+        12,
+        13,
+        -3.5
+      ]
+    }
+  ],
+  "textures": {
+    "dark": "rttc:block/machine_casing",
+    "glass": "minecraft:block/light_blue_concrete",
+    "hull": "rttc:block/rocket_hull",
+    "metal": "rttc:block/rocket_hull",
+    "particle": "#metal",
+    "red": "rttc:block/rocket_red"
+  }
+}

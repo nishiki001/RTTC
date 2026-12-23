@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:radar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:mission_control"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.mission_control.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:mission_control"
+    },
+    "title": {
+      "translate": "advancements.rttc.mission_control.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -80,6 +80,12 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.MOON_CHEESE.get());
+                        out.accept(ModItems.MOON_BOOTS.get());
+                        out.accept(ModItems.MOON_ROCK.get());
+                        out.accept(ModItems.MOON_BRICKS.get());
+                        out.accept(ModItems.MOON_STONE.get());
+                        out.accept(ModItems.MISSION_CONTROL.get());
                         out.accept(ModItems.DRAFTING_TABLE.get());
                         out.accept(ModItems.PARCEL_OFFICE.get());
                         out.accept(ModItems.COLLECTOR.get());

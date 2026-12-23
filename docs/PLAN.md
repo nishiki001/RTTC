@@ -172,7 +172,7 @@ M19, a reason to build it all (talked over with Gemini):
 93. [x] **Parcel office**: somebody far away wants so many of something, and pays in emeralds. Works with pipes.
 94. [x] **Engineer**: a villager who works at a drafting table, buys what we make and sells parts.
 95. [x] **Departure board**: a display board on a station rail says when the next train is due.
-96. [ ] **Moon rocket**: the end goal. A big multiblock that needs every branch of the mod; it takes off, and there is something to bring home.
+96. [x] **Moon rocket**: the end goal. A big multiblock that needs every branch of the mod; it takes off, and there is something to bring home.
     Not: vending block, ferry, concrete machine (the flood gate wets powder).
 
 ## Milestones

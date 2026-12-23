@@ -812,6 +812,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DRAFTING_TABLE).pattern("PIP").pattern("TTT").pattern("T T").define('P', Items.PAPER).define('I', ModTags.IRON_PLATES).define('T', ModBlocks.TREATED_PLANKS)
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MISSION_CONTROL).pattern("GRG").pattern("CMC").pattern("SAS").define('G', Tags.Items.GLASS_PANES).define('R', ModItems.RADAR).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('A', ModBlocks.ACCUMULATOR).unlockedBy("has_radar", has(ModItems.RADAR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_STONE, 4).pattern("RR").pattern("RR").define('R', ModItems.MOON_ROCK).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_BRICKS, 4).pattern("SS").pattern("SS").define('S', ModItems.MOON_STONE).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOON_BOOTS).pattern("RBR").pattern("R R").define('R', ModItems.MOON_ROCK).define('B', Items.LEATHER_BOOTS).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

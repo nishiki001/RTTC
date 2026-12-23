@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/mission_control",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/mission_control"
+    },
+    "facing=south": {
+      "model": "rttc:block/mission_control",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/mission_control",
+      "y": 270
+    }
+  }
+}
