@@ -53,9 +53,12 @@ public final class ElectricGear {
             return;
         }
         if (use(player, EquipmentSlot.HEAD, ModItems.GOGGLES.get(), SEEING)) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION, 0, true, false, false));
+            MobEffectInstance potion = player.getEffect(MobEffects.NIGHT_VISION);
+            if (potion == null || potion.endsWithin(NIGHT_VISION)) { // or a potion would lose its icon
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION, 0, true, false, false));
+            }
         }
-        if (player.isSprinting() && player.onGround()) {
+        if (player.isSprinting() && !player.isSwimming() && !player.getAbilities().flying && !player.isFallFlying() && !player.isPassenger()) { // also between jumps
             use(player, EquipmentSlot.LEGS, ModItems.ELECTRIC_LEGGINGS.get(), RUNNING);
         }
     }
@@ -74,7 +77,7 @@ public final class ElectricGear {
 
     /** They catch every fall while there is anything in them. */
     public static void onFall(LivingFallEvent event) {
-        double deep = event.getDistance() - event.getEntity().getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
+        double deep = (event.getDistance() - event.getEntity().getAttributeValue(Attributes.SAFE_FALL_DISTANCE)) * event.getDamageMultiplier(); // none on slime
         if (deep > 0 && event.getEntity() instanceof ServerPlayer player && use(player, EquipmentSlot.FEET, ModItems.SPRING_BOOTS.get(), (int) (deep * FALL))) {
             event.setCanceled(true);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_BLOCK_FALL, SoundSource.PLAYERS, 1, 1.3F);

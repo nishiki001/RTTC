@@ -460,3 +460,4 @@
   Food is canned in a crafting grid, not in a machine, so the Automatic Workbench does it too. The nine clocks of a big one know their place from a block state; nothing ticks.
 - 2026-12-23: Power lines are part of the cable network: `BlockNetwork.farParts` gives parts that don't touch. A wire counts only if both ends know it, so one whose other end went while it wasn't loaded carries nothing.
   Losses go by the shortest way with weights, no longer by the number of parts. Ropes and wires share `rope/` (`RopeEnd`, `RopeItem`, `RopeLine`, `client/RopeRenderer`).
+- 2026-12-23: From the review of M15: several sprinklers over one field add up, each for its own water. At point-blank range the sentry does an arrow's plain damage, without the effect of a tipped one.

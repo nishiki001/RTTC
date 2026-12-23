@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -29,7 +30,7 @@ public class CanningRecipe extends CustomRecipe {
                 cans++;
             } else if (!stack.isEmpty()) {
                 FoodProperties food = stack.get(DataComponents.FOOD);
-                if (food == null || food.usingConvertsTo().isPresent() || !food.effects().isEmpty() || stack.hasCraftingRemainingItem()) {
+                if (food == null || food.usingConvertsTo().isPresent() || !food.effects().isEmpty() || stack.hasCraftingRemainingItem() || stack.getUseAnimation() != UseAnim.EAT) {
                     return 0;
                 }
                 nutrition += food.nutrition();

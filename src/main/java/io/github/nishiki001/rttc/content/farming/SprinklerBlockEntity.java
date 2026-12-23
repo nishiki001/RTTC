@@ -26,7 +26,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 /** Once a second it wets a few places around it, chosen by chance, so that it costs little however big the field is. */
 public class SprinklerBlockEntity extends BlockEntity implements Described {
     /** In blocks to each side, and how far down. */
-    public static final int RANGE = 4, DOWN = 3;
+    public static final int RANGE = 4, DOWN = 2;
     /** In mB a second. */
     public static final int WATER = 10;
     private static final int SECOND = 20, PLACES = 8;
@@ -57,7 +57,7 @@ public class SprinklerBlockEntity extends BlockEntity implements Described {
         if (running) {
             this.tank.drain(WATER, IFluidHandler.FluidAction.EXECUTE);
             for (int i = 0; i < PLACES; i++) {
-                water(level, this.worldPosition.offset(level.random.nextInt(2 * RANGE + 1) - RANGE, 1, level.random.nextInt(2 * RANGE + 1) - RANGE));
+                water(level, this.worldPosition.offset(level.random.nextInt(2 * RANGE + 1) - RANGE, 0, level.random.nextInt(2 * RANGE + 1) - RANGE));
             }
         }
     }
@@ -80,6 +80,8 @@ public class SprinklerBlockEntity extends BlockEntity implements Described {
                     crop.randomTick(level, pos.above(), level.random);
                 }
                 return;
+            } else if (!state.getCollisionShape(level, pos).isEmpty()) {
+                return; // under a roof
             }
         }
     }

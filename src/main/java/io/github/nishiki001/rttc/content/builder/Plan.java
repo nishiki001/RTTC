@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.builder;
 
+import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -119,7 +120,7 @@ final class Plan extends SavedData {
         // the item of a full cauldron is an empty one
         BlockState plain = (item instanceof StandingAndWallBlockItem ? state.getBlock() : item.getBlock()).defaultBlockState();
         for (Property<?> property : state.getProperties()) {
-            if (KEPT.contains(property.getName())) {
+            if (KEPT.contains(property.getName()) && property != StationClockBlock.PART) { // clocks find each other
                 plain = copy(state, plain, property);
             }
         }

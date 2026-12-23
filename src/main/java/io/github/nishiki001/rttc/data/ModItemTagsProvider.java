@@ -45,6 +45,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.COKE).add(ModItems.COKE.get());
         tag(ModTags.BOILER_FUEL).addTag(ModTags.COKE);
         copy(BlockTags.PLANKS, ItemTags.PLANKS);
+        copy(BlockTags.DOORS, ItemTags.DOORS);
+        copy(BlockTags.TRAPDOORS, ItemTags.TRAPDOORS);
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);

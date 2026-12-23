@@ -1,8 +1,9 @@
 package io.github.nishiki001.rttc.content.zipline;
 
-import io.github.nishiki001.rttc.rope.RopeLine;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModEntities;
+import io.github.nishiki001.rttc.rope.RopeLine;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -88,14 +89,18 @@ public class ZipSeat extends Entity {
         }
     }
 
-    /** Before the player is saved: when they come back there is no seat any more, so they arrive now, unless something is in the way. */
+    /** Before the player is saved: when they come back there is no seat any more, so they arrive now, or are back at the start if something is in the way. */
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity().getVehicle() instanceof ZipSeat seat) {
             Player rider = event.getEntity();
             seat.letGo(rider);
-            Vec3 end = Vec3.atBottomCenterOf(seat.to.above());
-            if (RopeLine.between(seat.from, seat.to).isFree(rider.level()) && rider.level().noCollision(rider, rider.getDimensions(Pose.STANDING).makeBoundingBox(end))) {
-                rider.moveTo(end);
+            boolean free = RopeLine.between(seat.from, seat.to).isFree(rider.level());
+            for (BlockPos post : free ? List.of(seat.to, seat.from) : List.of(seat.from)) {
+                Vec3 top = Vec3.atBottomCenterOf(post.above());
+                if (rider.level().noCollision(rider, rider.getDimensions(Pose.STANDING).makeBoundingBox(top))) {
+                    rider.moveTo(top);
+                    return;
+                }
             }
         }
     }

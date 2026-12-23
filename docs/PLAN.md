@@ -138,7 +138,7 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 73. [x] **Steam calliope**: pipes that play notes with redstone.
 74. [x] **Steel door and trapdoor, keypad** with a code that only the server knows.
 75. [x] **Station clock**: 1x1, or 3x3 out of the same block.
-76. [x] **Tin cans**: small bites that stack, packed by a machine.
+76. [x] **Tin cans**: small bites that stack, packed in a crafting grid.
     Not: parachute, loading crane, brewery, floodlight (invisible light blocks would be left behind in unloaded chunks).
 
 **M16**, talked over with Gemini (topic `m16`): far away and up in the air.

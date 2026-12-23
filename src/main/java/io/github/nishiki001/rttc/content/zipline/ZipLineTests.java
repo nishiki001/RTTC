@@ -158,13 +158,12 @@ public final class ZipLineTests {
             if (wall) {
                 BlockPos.betweenClosed(0, 1, 4, 7, 6, 4).forEach(pos -> h.setBlock(pos, Blocks.STONE));
             }
-            player.moveTo(h.absoluteVec(Vec3.atBottomCenterOf(HIGH.above())));
             ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(HIGH), h.absolutePos(LOW));
             h.getLevel().addFreshEntity(seat);
             player.startRiding(seat, true);
             ZipSeat.onLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
             h.assertTrue(seat.isRemoved() && !player.isPassenger(), "the ride is over");
-            h.assertTrue(player.blockPosition().equals(h.absolutePos(LOW.above())) != wall, "wall " + wall + ", is at " + h.relativePos(player.blockPosition()));
+            h.assertTrue(player.blockPosition().equals(h.absolutePos((wall ? HIGH : LOW).above())), "wall " + wall + ", is at " + h.relativePos(player.blockPosition()));
         }
         h.succeed();
     }

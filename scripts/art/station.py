@@ -101,7 +101,7 @@ def can(label):
     def pixel(x, y):
         if not 4 <= x <= 11 or not 3 <= y <= 13 or (y in (3, 13) and x in (4, 11)):
             return None
-        light = 0.95 - abs(x - 6) * 0.13
+        light = 0.65 if x == 4 else 0.9 if x <= 7 else 0.7 if x <= 9 else 0.45
         if y in (3, 4):
             return TIN, 0.95 if y == 3 else 0.35
         if y in (12, 13):

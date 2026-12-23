@@ -420,6 +420,9 @@ public final class GearTests {
         ElectricGear.onChange(new LivingEquipmentChangeEvent(player, EquipmentSlot.HEAD, goggles, ItemStack.EMPTY));
         h.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION), "a potion stays");
 
+        LivingFallEvent slime = new LivingFallEvent(player, 23, 0);
+        ElectricGear.onFall(slime);
+        h.assertTrue(!slime.isCanceled() && EnergyItem.energy(boots) == 1000, "slime catches it already");
         LivingFallEvent step = new LivingFallEvent(player, 2, 1), fall = new LivingFallEvent(player, 23, 1), again = new LivingFallEvent(player, 23, 1);
         ElectricGear.onFall(step);
         h.assertTrue(!step.isCanceled() && EnergyItem.energy(boots) == 1000, "nothing to catch");

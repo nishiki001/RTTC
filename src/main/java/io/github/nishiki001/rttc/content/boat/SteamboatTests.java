@@ -67,9 +67,12 @@ public final class SteamboatTests {
         BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
         Steamboat boat = Steamboat.at(h.getLevel(), h.absoluteVec(new Vec3(4, 6, 4)), 0);
         h.getLevel().addFreshEntity(boat);
-        boat.fallDistance = 10;
         h.runAfterDelay(30, () -> {
-            h.assertTrue(boat.onGround() && boat.isAlive(), "should be on the ground");
+            h.assertTrue(boat.onGround(), "should be on the ground");
+            boat.fallDistance = 10; // now that it knows it is on land; vanilla looks at that first
+        });
+        h.runAfterDelay(35, () -> {
+            h.assertTrue(boat.isAlive() && boat.fallDistance == 0, "should have landed");
             CompoundTag tag = boat.saveWithoutId(new CompoundTag());
             tag.putInt("burning", 77);
             boat.load(tag);

@@ -177,7 +177,8 @@ public final class FarmingTests {
         h.assertTrue(canned(h, beef, can) == 0 && canned(h, beef, can, can, can) == 0, "neither fewer nor more");
         h.assertTrue(canned(h, carrot, carrot, can) == 1 && canned(h, carrot, can) == 0, "6 points are 1 can, 3 are none");
         h.assertTrue(canned(h, new ItemStack(Items.MUSHROOM_STEW), can) == 0 && canned(h, new ItemStack(Items.ROTTEN_FLESH), can) == 0
-                && canned(h, new ItemStack(Items.GOLDEN_APPLE), can) == 0 && canned(h, new ItemStack(Items.STICK), can) == 0, "not everything");
+                && canned(h, new ItemStack(Items.GOLDEN_APPLE), can) == 0 && canned(h, new ItemStack(Items.STICK), can) == 0
+                && canned(h, new ItemStack(Items.OMINOUS_BOTTLE), beef, can, can) == 0, "not everything");
         h.assertTrue(canned(h, ModItems.CANNED_FOOD.toStack(), can) == 0, "only once");
         var player = h.makeMockPlayer(GameType.SURVIVAL);
         player.getFoodData().setFoodLevel(10);
