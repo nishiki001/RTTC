@@ -123,6 +123,11 @@ public final class BankTests {
         h.setBlock(cell, ModBlocks.LITHIUM_CELL.get());
         bank.look();
         h.assertTrue(bank.energy.capacity() == 21 * MJ && terminal.superPort.wanted() == 3 * MJ / 2.0, "lithium holds four times as much");
+        h.setBlock(cell, ModBlocks.NIOBIUM_CELL.get());
+        bank.look();
+        h.assertTrue(bank.energy.capacity() == 33 * MJ && bank.energy.energy() == 18 * MJ, "niobium four times as much again");
+        h.setBlock(cell, ModBlocks.LITHIUM_CELL.get());
+        bank.look();
         h.assertTrue(bank.collectComponents().getOrDefault(ModDataComponents.ENERGY.get(), 0) == 18 * MJ, "goes along in the item");
         var tag = bank.saveWithoutMetadata(h.getLevel().registryAccess());
         bank.energy.set(0);

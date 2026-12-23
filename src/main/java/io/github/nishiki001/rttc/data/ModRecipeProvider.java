@@ -376,13 +376,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ore", has(from)).save(output, RTTC.id(name + "_from_blasting_" + getItemName(from)));
     }
 
-    /** 3 crushed ores from {@link StampingRecipe#INPUTS} raw ones. */
     private static void nova(RecipeOutput output, ItemLike result, ItemLike eclipse, ItemLike gear, String... pattern) {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result).pattern(pattern[0]).pattern(pattern[1]).pattern(pattern[2])
                 .define('N', ModTags.NIOBIUM_PLATES).define('M', ModItems.MOON_CRYSTAL).define('E', eclipse).define('G', gear)
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
     }
 
+    /** 3 crushed ores from {@link StampingRecipe#INPUTS} raw ones. */
     private static void stamping(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
         new SingleItemRecipeBuilder(RecipeCategory.MISC, StampingRecipe::new, Ingredient.of(raw), crushed, 3)
                 .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("stamping/" + getItemName(crushed)));
@@ -763,6 +763,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(upgrading);
         nova(upgrading, ModItems.NOVA_HELMET, ModItems.ECLIPSE_HELMET, ModItems.GOGGLES, "NMN", "NEN", " G ");
         nova(upgrading, ModItems.NOVA_CHESTPLATE, ModItems.ECLIPSE_CHESTPLATE, ModBlocks.LITHIUM_CELL, "NMN", "NEN", "NGN");
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ZERO_G_CHESTPLATE).pattern("NMN").pattern("LEL").pattern("NJN")
+                .define('N', ModTags.NIOBIUM_PLATES).define('M', ModItems.MOON_FIELD).define('L', ModBlocks.LITHIUM_CELL).define('E', ModItems.NOVA_CHESTPLATE).define('J', ModItems.JETPACK)
+                .unlockedBy("has_nova", has(ModItems.NOVA_CHESTPLATE)).save(upgrading);
         nova(upgrading, ModItems.NOVA_LEGGINGS, ModItems.ECLIPSE_LEGGINGS, ModItems.ELECTRIC_LEGGINGS, "NMN", "NEN", "NGN");
         nova(upgrading, ModItems.NOVA_BOOTS, ModItems.ECLIPSE_BOOTS, ModItems.SPRING_BOOTS, "NMN", "NEN", " G ");
         macerating(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON, new ProcessingRecipe.Extra(ModItems.COBALT_DUST.toStack(), COBALT_CHANCE));
@@ -783,6 +786,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LITHIUM_CELL).pattern(" L ").pattern("LBL").pattern(" L ").define('L', ModItems.LITHIUM).define('B', ModBlocks.SODIUM_CELL)
                 .unlockedBy("has_lithium", has(ModItems.LITHIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.NIOBIUM_CELL).pattern(" N ").pattern("TLT").pattern(" N ").define('N', ModTags.NIOBIUM_PLATES).define('T', ModTags.TITANIUM_PLATES).define('L', ModBlocks.LITHIUM_CELL)
+                .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BATTERY_BANK).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('A', ModItems.ACCUMULATOR).define('M', ModItems.MACHINE_CASING)
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)

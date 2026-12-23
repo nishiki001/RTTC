@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, TITANIUM, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, LITHIUM, NIOBIUM, NEODYMIUM, SODIUM, STEEL, TIN, TITANIUM, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -1329,7 +1329,7 @@ def mixing_tank(lit):
 
 front("mixing_tank_front", mixing_tank(False))
 front("mixing_tank_front_on", mixing_tank(True))
-for name, ramp in (("sodium", SODIUM), ("lithium", LITHIUM)):
+for name, ramp in (("sodium", SODIUM), ("lithium", LITHIUM), ("niobium", NIOBIUM)):
     front(f"{name}_cell", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y in (1, 14)
           else shade(ramp, 0.85 - 0.18 * (x % 5)) if y > 3 else (150, 154, 162))
 front("battery_cell_top", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y % 5 == 0

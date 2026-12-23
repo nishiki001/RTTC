@@ -1,0 +1,30 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "rttc:nova_chestplate"
+    },
+    "J": {
+      "item": "rttc:jetpack"
+    },
+    "L": {
+      "item": "rttc:lithium_cell"
+    },
+    "M": {
+      "item": "rttc:moon_field"
+    },
+    "N": {
+      "tag": "c:plates/niobium"
+    }
+  },
+  "pattern": [
+    "NMN",
+    "LEL",
+    "NJN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:zero_g_chestplate"
+  }
+}

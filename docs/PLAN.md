@@ -296,10 +296,10 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **Volt Suit** (before the Moon: steel, circuits, batteries): about as good as diamond while charged.
 - [x] F. **Eclipse Suit** (Moon: titanium): better than netherite, and with its own oxygen, so it is the space suit.
 - [x] G. **Nova Suit** (Mars: niobium): takes nearly every hit, and has what goggles, electric leggings and spring boots do.
-- [ ] H. **Zero-G Suit** (made out of the Nova Suit, a jetpack and a Moon Field): real flight like in creative mode while it is charged.
+- [x] H. **Zero-G Suit** (made out of the Nova Suit, a jetpack and a Moon Field): real flight like in creative mode while it is charged.
 
 **R9c, fusion reactor**: the absolute last thing in the mod. Needs Mars: titanium shell, niobium-tin coils, nitrogen cooling, a jolt from a lightning tower or battery bank to start.
-- [ ] **Niobium cell** for the battery bank, the third after sodium and lithium: titanium and niobium (real batteries use the two together). Big enough to hold what fusion makes. Mars is enough for it, so that a bank of them can start the reactor.
+- [x] **Niobium cell** for the battery bank, the third after sodium and lithium: titanium and niobium (real batteries use the two together). Big enough to hold what fusion makes. Mars is enough for it, so that a bank of them can start the reactor.
 
 **R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)
 - [ ] Schedules like in Create: a list of named stations with a condition for leaving each (time, loaded, empty, redstone), given to a locomotive, which then finds its own way over switches. Own design, no code or textures of Create.

@@ -790,3 +790,14 @@ for piece in ("helmet", "chestplate", "leggings", "boots"):
                 corner = x in (6, 9) and y in (6, 9)
                 im.putpixel((x, y), (*(NOVA_LIGHT["L" if middle else "G" if ray else "g"] if ray or corner else (44, 50, 92)), 255))
     im.save(OUT / f"item/nova_{piece}.png", optimize=True)
+
+# the Zero-G Chestplate: the Nova Chestplate in white, to stand out from the rest of the suit
+WHITE = [(104, 110, 138), (158, 164, 190), (206, 210, 226), (234, 236, 244), (252, 252, 255)]
+powered_suit(WHITE, (44, 46, 72, 255), (*NOVA_LIGHT["G"], 255), (*NOVA_LIGHT["g"], 255), (*NOVA_LIGHT["L"], 255), "nova")[0].save(OUT / "models/armor/zero_g_layer_1.png", optimize=True)
+im = Image.open(OUT / "item/nova_chestplate.png").convert("RGBA")
+TO_WHITE = {(14, 14, 32): (44, 46, 72), (44, 50, 92): (118, 124, 152), (80, 92, 146): (178, 184, 206), (124, 142, 196): (232, 236, 246)}
+for x in range(16):
+    for y in range(16):
+        *colour, a = im.getpixel((x, y))
+        im.putpixel((x, y), (*TO_WHITE.get(tuple(colour), colour), a))
+im.save(OUT / "item/zero_g_chestplate.png", optimize=True)

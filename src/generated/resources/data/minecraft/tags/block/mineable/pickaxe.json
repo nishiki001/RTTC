@@ -130,6 +130,7 @@
     "rttc:bank_terminal",
     "rttc:sodium_cell",
     "rttc:lithium_cell",
+    "rttc:niobium_cell",
     "rttc:recycler",
     "rttc:charging_pad",
     "rttc:matter_fabricator",

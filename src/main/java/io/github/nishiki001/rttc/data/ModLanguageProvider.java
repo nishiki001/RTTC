@@ -157,6 +157,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.bank_terminal", "Bank Terminal");
         add("block.rttc.sodium_cell", "Sodium Cell");
         add("block.rttc.lithium_cell", "Lithium Cell");
+        add("block.rttc.niobium_cell", "Niobium Cell");
         add("item.rttc.sodium", "Sodium");
         add("item.rttc.lithium", "Lithium");
         add("message.rttc.air_compressor.running", "Running: %s mB of air a second");
@@ -175,7 +176,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.air_compressor", "Presses 200 mB of air a second into the tanks and fluid pipes next to it, for a Freezer. It needs 100 V and 800 W.");
         add("jei.rttc.cryostat", "A piece of superconducting cable in liquid nitrogen: the cable goes in at one end and out at the other, and pipes connect to the other sides. It keeps the whole cable cold and takes 1 mB a second for each block of it, more while it cools down.");
         add("jei.rttc.superconducting_cable", "Carries up to 20 MW and loses nothing, but only while a Cryostat keeps it cold. It connects only to Lightning Towers, Bank Terminals and Cryostats.");
-        add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ and a Lithium Cell 4 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Bank Terminals in its floor.");
+        add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ, a Lithium Cell 4 MJ and a Niobium Cell 16 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Bank Terminals in its floor.");
         add("jei.rttc.bank_terminal", "Goes into the floor of a Battery Bank in place of a casing. Up to 200 kW go in or out through ordinary cables, with 100 or 1000 V as you choose on its screen. Superconducting cables have no limit.");
         add("block.rttc.matter_fabricator", "Matter Fabricator");
         add("jei.rttc.matter_fabricator", "Makes copies of what you put in, out of nothing but 80 kW with 1000 V. The original isn't used up. It knows ores, gems and other things from the ground, but nothing that burns.");
@@ -215,6 +216,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.nova_chestplate", "Nova Chestplate");
         add("item.rttc.nova_leggings", "Nova Leggings");
         add("item.rttc.nova_boots", "Nova Boots");
+        add("item.rttc.zero_g_chestplate", "Zero-G Chestplate");
+        add("tooltip.rttc.zero_g", "Flies like in creative mode: press jump twice");
+        add("message.rttc.zero_g.low", "Zero-G: %s seconds of flight left");
+        add("message.rttc.zero_g.empty", "Zero-G is out of power");
+        add("jei.rttc.zero_g_chestplate", "A Nova Chestplate that flies. Press jump twice while it has charge, and fly like in creative mode for up to 33 minutes. It warns before it is empty, and then lets you sink down slowly. Protects and gives air like the Nova Chestplate, so wear it with the other three pieces.");
         add("tooltip.rttc.suit_gear.helmet", "Sees in the dark");
         add("tooltip.rttc.suit_gear.leggings", "Runs a third faster");
         add("tooltip.rttc.suit_gear.boots", "Jumps two blocks high and catches falls");

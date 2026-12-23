@@ -117,11 +117,11 @@ A new cable is as warm as the world around it. It takes about 15 seconds to cool
 
 **Stores the power of a whole thunderstorm.** It is a rack of battery cells, 3×3 blocks wide, with a floor and a roof of Machine Casings. This block goes into the middle of the front of the floor.
 
-| | Height | Cells | With sodium | With lithium |
-|---|---|---|---|---|
-| Small | 4 blocks | 18 | 18 MJ | 72 MJ |
-| Medium | 6 blocks | 36 | 36 MJ | 144 MJ |
-| Large | 8 blocks | 54 | 54 MJ | 216 MJ |
+| | Height | Cells | With sodium | With lithium | With niobium |
+|---|---|---|---|---|---|
+| Small | 4 blocks | 18 | 18 MJ | 72 MJ | 288 MJ |
+| Medium | 6 blocks | 36 | 36 MJ | 144 MJ | 576 MJ |
+| Large | 8 blocks | 54 | 54 MJ | 216 MJ | 864 MJ |
 
 You can mix the cells, and replace them one at a time. While one is missing, nothing goes in or out, but nothing is lost. When the bank is whole again it keeps only what its cells can hold. If you break the Battery Bank block, it takes the power along.
 
@@ -156,7 +156,15 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | Lithium | Sodium Cell | Lithium |
 | | Lithium | |
 
-Both metals come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full.
+**Niobium Cell** (needs [Mars](Mars.md#niobium))
+
+| | | |
+|---|---|---|
+| | Niobium Plate | |
+| Titanium Plate | Lithium Cell | Titanium Plate |
+| | Niobium Plate | |
+
+Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full.
 
 **Electrolyzer**
 

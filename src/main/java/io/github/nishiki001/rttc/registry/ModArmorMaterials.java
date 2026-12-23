@@ -27,6 +27,7 @@ public final class ModArmorMaterials {
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VOLT = suit("volt");
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ECLIPSE = suit("eclipse");
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> NOVA = suit("nova");
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ZERO_G = suit("zero_g");
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MOON = ModRegistries.ARMOR_MATERIALS.register("moon",
             () -> new ArmorMaterial(Map.of(ArmorItem.Type.BOOTS, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ModItems.MOON_ROCK),

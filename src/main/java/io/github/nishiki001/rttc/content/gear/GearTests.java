@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.DeferredItem;
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
@@ -336,6 +337,36 @@ public final class GearTests {
         sneaking.setShiftKeyDown(true);
         sneaking.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 4, 3)));
         h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 5, 3));
+        h.succeed();
+    }
+
+    /** Only a charged one flies, only being in the air costs energy, and an empty one lets its wearer down gently. */
+    @GameTest(template = EMPTY)
+    public static void zeroGFliesWhileCharged(GameTestHelper h) {
+        ItemStack chest = ModItems.ZERO_G_CHESTPLATE.toStack();
+        h.assertTrue(attribute(chest, NeoForgeMod.CREATIVE_FLIGHT) == 0, "an empty one doesn't fly");
+        EnergyItem.charge(chest, 2 * ZeroGItem.FLYING - 1);
+        h.assertTrue(attribute(chest, NeoForgeMod.CREATIVE_FLIGHT) == 1 && attribute(chest, Attributes.ARMOR) == 8, "a charged one flies and protects like the Nova Chestplate");
+        h.assertTrue(PoweredSuit.fillOxygen(chest, 9999) == PoweredSuit.Tier.NOVA.oxygen && chest.getCapability(Capabilities.FluidHandler.ITEM) != null, "it has the same oxygen tank");
+
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "floating"));
+        player.setGameMode(GameType.SURVIVAL);
+        player.setItemSlot(EquipmentSlot.CHEST, chest);
+        player.tickCount = 20;
+        ZeroGItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(chest) == 2 * ZeroGItem.FLYING - 1, "standing costs nothing");
+        player.getAbilities().flying = true;
+        player.tickCount = 21;
+        ZeroGItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(chest) == 2 * ZeroGItem.FLYING - 1, "once a second");
+        player.tickCount = 40;
+        ZeroGItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(chest) == ZeroGItem.FLYING - 1 && !player.hasEffect(MobEffects.SLOW_FALLING), "a second in the air costs 2 kJ");
+        player.tickCount = 60;
+        ZeroGItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertTrue(EnergyItem.energy(chest) == 0 && player.hasEffect(MobEffects.SLOW_FALLING) && attribute(chest, NeoForgeMod.CREATIVE_FLIGHT) == 0, "the rest is used up and it sinks slowly");
+        player.getAbilities().flying = false;
+        player.removeAllEffects();
         h.succeed();
     }
 

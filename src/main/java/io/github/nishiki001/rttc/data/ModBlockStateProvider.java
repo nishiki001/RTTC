@@ -260,7 +260,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             Direction.Axis axis = state.getValue(CryostatBlock.AXIS);
             return ConfiguredModel.builder().modelFile(axis.isVertical() ? upright : lying).rotationX(axis.isVertical() ? 0 : 90).rotationY(axis == Direction.Axis.X ? 90 : 0).build();
         }, PipeBlock.PROPERTY_BY_DIRECTION.values().toArray(Property[]::new));
-        for (DeferredBlock<? extends Block> cell : List.of(ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL)) {
+        for (DeferredBlock<? extends Block> cell : List.of(ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.NIOBIUM_CELL)) {
             ResourceLocation side = blockTexture(cell.get()), top = modLoc("block/battery_cell_top");
             simpleBlock(cell.get(), models().cubeBottomTop(cell.getId().getPath(), side, top, top));
         }

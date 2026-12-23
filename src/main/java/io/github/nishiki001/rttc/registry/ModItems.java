@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
+import io.github.nishiki001.rttc.content.gear.ZeroGItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import java.util.EnumMap;
 import java.util.Map;
@@ -315,6 +316,7 @@ public final class ModItems {
     public static final DeferredItem<PoweredArmorItem> NOVA_LEGGINGS = suit("nova_leggings", PoweredSuit.Tier.NOVA, ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<PoweredArmorItem> NOVA_BOOTS = suit("nova_boots", PoweredSuit.Tier.NOVA, ArmorItem.Type.BOOTS);
     public static final List<DeferredItem<PoweredArmorItem>> NOVA_SUIT = List.of(NOVA_HELMET, NOVA_CHESTPLATE, NOVA_LEGGINGS, NOVA_BOOTS);
+    public static final DeferredItem<ZeroGItem> ZERO_G_CHESTPLATE = ModRegistries.ITEMS.registerItem("zero_g_chestplate", p -> new ZeroGItem(ModArmorMaterials.ZERO_G, p));
     /** On the moon everybody is light: jumps twice as high, falls slowly. */
     public static final DeferredItem<ArmorItem> MOON_BOOTS = ModRegistries.ITEMS.registerItem("moon_boots", p -> new ArmorItem(ModArmorMaterials.MOON, ArmorItem.Type.BOOTS, p),
             new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(30)).rarity(Rarity.RARE).attributes(ItemAttributeModifiers.builder()
@@ -332,7 +334,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */
-    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
+    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.NIOBIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)

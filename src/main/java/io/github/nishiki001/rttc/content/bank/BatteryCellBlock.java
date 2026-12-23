@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.Block;
 /** One place in a {@link BatteryBankBlock battery bank}. It holds nothing itself. */
 public class BatteryCellBlock extends Block {
     /** In J. */
-    public static final int SODIUM = 1_000_000, LITHIUM = 4_000_000;
+    public static final int SODIUM = 1_000_000, LITHIUM = 4_000_000, NIOBIUM = 16_000_000;
 
     public final int joules;
 

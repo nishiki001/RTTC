@@ -485,6 +485,7 @@ public final class ModBlocks {
     public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> SODIUM_CELL = ModRegistries.BLOCKS.register("sodium_cell", () -> new BatteryCellBlock(BatteryCellBlock.SODIUM, electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> LITHIUM_CELL = ModRegistries.BLOCKS.register("lithium_cell", () -> new BatteryCellBlock(BatteryCellBlock.LITHIUM, electricMachine()));
+    public static final DeferredBlock<BatteryCellBlock> NIOBIUM_CELL = ModRegistries.BLOCKS.register("niobium_cell", () -> new BatteryCellBlock(BatteryCellBlock.NIOBIUM, electricMachine()));
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE = ModRegistries.BLOCKS.register("power_pole", () -> new PowerPoleBlock(cable().strength(1.5F).sound(SoundType.STONE)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",

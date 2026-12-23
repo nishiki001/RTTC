@@ -36,7 +36,7 @@ public class BatteryBankBlock extends FacingElectricBlock implements MultiblockC
             pattern.layer("BBB", "BBB", "BBB");
         }
         return pattern.layer("MMM", "MMM", "MMM").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('T', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL))
-                .wall('B', ModBlocks.SODIUM_CELL, List.of(ModBlocks.LITHIUM_CELL)).build();
+                .wall('B', ModBlocks.SODIUM_CELL, List.of(ModBlocks.LITHIUM_CELL, ModBlocks.NIOBIUM_CELL)).build();
     }
 
     @Override

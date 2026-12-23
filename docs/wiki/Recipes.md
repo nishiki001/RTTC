@@ -689,6 +689,14 @@ Each **Nova Suit** piece upgrades the Eclipse piece in the middle and keeps its 
 | Niobium Plate | Eclipse Chestplate | Niobium Plate |
 | Niobium Plate | Lithium Cell | Niobium Plate |
 
+**Zero-G Chestplate** (keeps the charge and the oxygen of the Nova Chestplate)
+
+| | | |
+|---|---|---|
+| Niobium Plate | Moon Field | Niobium Plate |
+| Lithium Cell | Nova Chestplate | Lithium Cell |
+| Niobium Plate | Jetpack | Niobium Plate |
+
 **Nova Leggings**
 
 | | | |

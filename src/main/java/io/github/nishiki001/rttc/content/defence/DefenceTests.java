@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.defence;
 
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.Direction;
 import java.util.stream.IntStream;
@@ -74,6 +75,11 @@ public final class DefenceTests {
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void sentryGunShootsMonsters(GameTestHelper h) {
         BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        for (int i = 0; i < 8; i++) { // walls, or it shoots at the monsters of other tests
+            for (BlockPos foot : List.of(new BlockPos(i, 2, 0), new BlockPos(i, 2, 7), new BlockPos(0, 2, i), new BlockPos(7, 2, i))) {
+                BlockPos.betweenClosed(foot, foot.above(2)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+            }
+        }
         BlockPos at = new BlockPos(1, 2, 3);
         h.setBlock(at, ModBlocks.SENTRY_GUN.get());
         SentryGunBlockEntity gun = h.getBlockEntity(at);
@@ -89,7 +95,7 @@ public final class DefenceTests {
         });
         h.runAfterDelay(90, () -> {
             h.assertTrue(gun.bullets.getStackInSlot(0).getCount() == 10, "it is turned off");
-            h.setBlock(at.west(), Blocks.AIR);
+            h.setBlock(at.west(), Blocks.STONE);
         });
         h.runAfterDelay(91, () -> h.succeedWhen(() -> {
             h.assertTrue(!husk.isAlive(), "should kill it");

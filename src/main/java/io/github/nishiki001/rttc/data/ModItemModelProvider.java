@@ -95,6 +95,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.VOLT_SUIT.forEach(piece -> basicItem(piece.get()));
         ModItems.ECLIPSE_SUIT.forEach(piece -> basicItem(piece.get()));
         ModItems.NOVA_SUIT.forEach(piece -> basicItem(piece.get()));
+        basicItem(ModItems.ZERO_G_CHESTPLATE.get());
         handheldItem(ModItems.ELECTRIC_DRILL.get());
         handheldItem(ModItems.CHAINSAW.get());
         handheldItem(ModItems.MINING_LASER.get());

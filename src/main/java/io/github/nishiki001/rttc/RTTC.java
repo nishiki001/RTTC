@@ -22,6 +22,7 @@ import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
+import io.github.nishiki001.rttc.content.gear.ZeroGItem;
 import io.github.nishiki001.rttc.content.lift.LiftCage;
 import io.github.nishiki001.rttc.content.mischief.Explosives;
 import io.github.nishiki001.rttc.content.rail.Locomotive;
@@ -85,6 +86,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(PoweredSuit::onAttributes);
+        NeoForge.EVENT_BUS.addListener(ZeroGItem::onAttributes);
+        NeoForge.EVENT_BUS.addListener(ZeroGItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PoweredSuit::onDamage);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onJump);

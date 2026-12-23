@@ -36,6 +36,11 @@ public class PoweredArmorItem extends ArmorItem implements EnergyItem {
         this(tier.material, type, tier.capacity, tier, properties);
     }
 
+    /** A piece of a suit that looks different from the others. */
+    protected PoweredArmorItem(PoweredSuit.Tier tier, Holder<ArmorMaterial> material, Type type, Properties properties) {
+        this(material, type, tier.capacity, tier, properties);
+    }
+
     private PoweredArmorItem(Holder<ArmorMaterial> material, Type type, int capacity, @Nullable PoweredSuit.Tier tier, Properties properties) {
         super(material, type, properties.stacksTo(1));
         this.capacity = capacity;

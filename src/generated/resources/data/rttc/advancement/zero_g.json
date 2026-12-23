@@ -1,0 +1,51 @@
+{
+  "parent": "rttc:nova_suit",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "chest": {
+                  "items": "rttc:zero_g_chestplate"
+                },
+                "feet": {
+                  "items": "rttc:nova_boots"
+                },
+                "head": {
+                  "items": "rttc:nova_helmet"
+                },
+                "legs": {
+                  "items": "rttc:nova_leggings"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.zero_g.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:zero_g_chestplate"
+    },
+    "title": {
+      "translate": "advancements.rttc.zero_g.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

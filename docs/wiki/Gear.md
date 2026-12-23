@@ -213,3 +213,14 @@ The best armour there is, upgraded from an Eclipse Suit with [Niobium Plates](Ma
 - It breathes like the Eclipse Suit, for twice as long.
 
 **A suit that is almost empty** only takes off as much of a hit as it can still pay for. That is so for all three.
+
+## Zero-G Chestplate
+
+A Nova Chestplate with a [jetpack](#jetpack) and a [Moon Field](Moon.md#moon-field) built in ([recipe](Recipes.md#electricity)). It protects, breathes and counts exactly like the Nova Chestplate, so wear it with the other three Nova pieces.
+
+![Flying with the Zero-G Chestplate](images/zero_g.png)
+
+- **Press jump twice to fly** like in creative mode: jump to rise, sneak to sink, sprint to go faster. It works on every world.
+- A second in the air costs **2 kJ**, so a full chestplate flies for **33 minutes**. Standing and walking cost nothing.
+- It tells you when there is **one minute** left, and counts the last ten seconds. When it is empty you sink slowly for a minute instead of falling.
+- While it has charge you take no damage from falling.

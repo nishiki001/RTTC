@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "rttc:lithium_cell"
+    },
+    "N": {
+      "tag": "c:plates/niobium"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "pattern": [
+    " N ",
+    "TLT",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:niobium_cell"
+  }
+}
