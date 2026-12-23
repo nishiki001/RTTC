@@ -12,8 +12,8 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** The same for every {@link HiveTier}, with more or fewer slots. */
 public class HiveMenu extends MachineMenu {
-    public static final int SWARM_X = 26, FRAME_X = 62, OUTPUT_X = 98, MIDDLE_Y = 36, INVENTORY_Y = 106;
-    private static final int SLOT = 18;
+    public static final int SWARM_X = 26, FRAME_X = 62, OUTPUT_X = 98, MIDDLE_Y = 38, INVENTORY_Y = 110;
+    private static final int SLOT = 18, OUTPUTS_WIDE = 3;
 
     public final HiveTier tier;
     public final HiveReport report;
@@ -36,8 +36,12 @@ public class HiveMenu extends MachineMenu {
         for (int i = 0; i < tier.frames; i++) {
             addSlot(new HiveSlot(items, tier.swarms + i, FRAME_X, top(tier.frames) + i * SLOT));
         }
-        for (int i = 0; i < tier.outputs; i++) {
-            addSlot(new HiveSlot(items, tier.inputs() + i, OUTPUT_X + i % 3 * SLOT, top(tier.outputs / 3) + i / 3 * SLOT));
+        int output = tier.inputs();
+        for (int row = 0; row < tier.rows.length; row++) {
+            int count = tier.rows[row];
+            for (int i = 0; i < count; i++) {
+                addSlot(new HiveSlot(items, output++, OUTPUT_X + (OUTPUTS_WIDE - count) * SLOT / 2 + i * SLOT, top(tier.rows.length) + row * SLOT));
+            }
         }
         addPlayerSlots(inventory, tier.inputs(), 8, INVENTORY_Y);
         addDataSlots(data);

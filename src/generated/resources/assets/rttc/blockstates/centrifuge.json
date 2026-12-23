@@ -5,21 +5,21 @@
       "y": 90
     },
     "facing=east,turning=true": {
-      "model": "rttc:block/centrifuge_turning",
+      "model": "rttc:block/centrifuge",
       "y": 90
     },
     "facing=north,turning=false": {
       "model": "rttc:block/centrifuge"
     },
     "facing=north,turning=true": {
-      "model": "rttc:block/centrifuge_turning"
+      "model": "rttc:block/centrifuge"
     },
     "facing=south,turning=false": {
       "model": "rttc:block/centrifuge",
       "y": 180
     },
     "facing=south,turning=true": {
-      "model": "rttc:block/centrifuge_turning",
+      "model": "rttc:block/centrifuge",
       "y": 180
     },
     "facing=west,turning=false": {
@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=west,turning=true": {
-      "model": "rttc:block/centrifuge_turning",
+      "model": "rttc:block/centrifuge",
       "y": 270
     }
   }

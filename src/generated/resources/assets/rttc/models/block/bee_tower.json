@@ -4,22 +4,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#bronze"
+          "texture": "#wood"
         },
         "east": {
-          "texture": "#bronze"
+          "texture": "#wood"
         },
         "north": {
-          "texture": "#bronze"
+          "texture": "#wood"
         },
         "south": {
-          "texture": "#bronze"
+          "texture": "#wood"
         },
         "up": {
-          "texture": "#bronze"
+          "texture": "#wood"
         },
         "west": {
-          "texture": "#bronze"
+          "texture": "#wood"
         }
       },
       "from": [
@@ -68,22 +68,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#bronze"
+          "texture": "#oak"
         },
         "east": {
-          "texture": "#bronze"
+          "texture": "#oak"
         },
         "north": {
-          "texture": "#bronze"
+          "texture": "#oak"
         },
         "south": {
-          "texture": "#bronze"
+          "texture": "#oak"
         },
         "up": {
-          "texture": "#bronze"
+          "texture": "#oak"
         },
         "west": {
-          "texture": "#bronze"
+          "texture": "#oak"
         }
       },
       "from": [
@@ -407,7 +407,6 @@
     }
   ],
   "textures": {
-    "bronze": "rttc:block/bronze_casing",
     "comb": "rttc:block/hive_frames",
     "hole": "rttc:block/hive_hole",
     "metal": "rttc:block/beehouse",

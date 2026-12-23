@@ -1,16 +1,21 @@
 package io.github.nishiki001.rttc.content.bees;
 
+import java.util.Arrays;
+
 /** Homes for bees: how many swarms and frames go in, how many stacks of combs, and how many flowers' visits a comb takes. */
 public enum HiveTier {
-    BEEHOUSE(1, 0, 3, 24), APIARY(1, 1, 6, 18), BEE_TOWER(2, 3, 9, 18);
+    BEEHOUSE(1, 0, 24, 1, 2), APIARY(1, 1, 18, 2, 3), BEE_TOWER(2, 3, 18, 2, 3, 2);
 
     public final int swarms, frames, outputs, effort;
+    /** How many slots for combs are in each row on the screen, where they look like a comb themselves. */
+    final int[] rows;
 
-    HiveTier(int swarms, int frames, int outputs, int effort) {
+    HiveTier(int swarms, int frames, int effort, int... rows) {
         this.swarms = swarms;
         this.frames = frames;
-        this.outputs = outputs;
         this.effort = effort;
+        this.rows = rows;
+        this.outputs = Arrays.stream(rows).sum();
     }
 
     /** Of what goes in; the combs come after that. */

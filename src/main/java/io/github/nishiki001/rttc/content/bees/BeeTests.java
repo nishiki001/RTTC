@@ -379,6 +379,24 @@ public final class BeeTests {
         h.succeed();
     }
 
+    /** Clients only learn what is in the frames. */
+    @GameTest(template = EMPTY)
+    public static void framesShowTheCombs(GameTestHelper h) {
+        h.setBlock(ONE, ModBlocks.CENTRIFUGE.get());
+        CentrifugeBlockEntity centrifuge = h.getBlockEntity(ONE);
+        centrifuge.insert(ModItems.COMBS.get(BeeBreed.ROYAL).toStack(2));
+        h.assertTrue(centrifuge.shown().getCount() == 2, "one comb in each frame");
+        centrifuge.insert(ModItems.COMBS.get(BeeBreed.ROYAL).toStack(20));
+        h.assertTrue(centrifuge.shown().getCount() == CentrifugeBlockEntity.FRAMES, "and no more than there are frames");
+        var registries = h.getLevel().registryAccess();
+        CentrifugeBlockEntity client = new CentrifugeBlockEntity(centrifuge.getBlockPos(), centrifuge.getBlockState());
+        client.loadWithComponents(centrifuge.getUpdateTag(registries), registries);
+        h.assertTrue(ItemStack.matches(client.shown(), centrifuge.shown()) && client.isEmpty(), "the client sees the same");
+        centrifuge.removeItem(0, 64);
+        h.assertTrue(centrifuge.shown().isEmpty(), "empty again");
+        h.succeed();
+    }
+
     @GameTest(template = EMPTY)
     public static void pollenFeedsNinePlants(GameTestHelper h) {
         ServerPlayer player = player(h, "farmer");

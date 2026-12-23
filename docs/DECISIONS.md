@@ -526,3 +526,4 @@
 - 2026-12-23: Combs go into a centrifuge on a shaft, not into a furnace. `RecipeMachineBlockEntity` can have several outputs for it, each extra in a slot of its own. A breed's comb has an extra that technical players want; none of them is a metal. This replaces "no mob drops": Bee Glue and Saltpetre stand in for slimeballs and gunpowder, by a detour.
 - 2026-12-23: Climate is cold, mild or hot by the biome's base temperature, without humidity. One step off means half speed, not a stop, so that all wild bees can be bred at one place.
 - 2026-12-23: A Bee Tower keeps at most one young swarm of a kind among its combs, so that it never clogs, and needs no switch for breeding.
+- 2026-12-23: Hives are of wood, also the expensive one (Anton: metal belongs in its recipe, not in its looks). The slots for combs form a comb themselves: 3, 5 and 7. The centrifuge is a wooden box with glass, and a renderer turns six frames in it with the picture of whatever comb is inside.

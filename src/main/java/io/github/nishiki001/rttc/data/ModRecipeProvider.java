@@ -928,7 +928,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModTags.BRONZE_PLATES).define('A', ModItems.APIARY).define('C', ModItems.BRONZE_CASING)
                 .unlockedBy("has_apiary", has(ModItems.APIARY)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WOODEN_FRAME).pattern("SSS").pattern("STS").pattern("SSS").define('S', Tags.Items.RODS_WOODEN).define('T', Tags.Items.STRINGS)
-                .unlockedBy("has_apiary", has(ModItems.APIARY)).save(output);
+                .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WAXED_FRAME).requires(ModItems.WOODEN_FRAME).requires(ModItems.BEESWAX, 2)
                 .unlockedBy("has_frame", has(ModItems.WOODEN_FRAME)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INSULATED_FRAME).requires(ModItems.WOODEN_FRAME).requires(ItemTags.WOOL).requires(ItemTags.WOOL).requires(ModItems.BEE_GLUE)
@@ -936,8 +936,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ROYAL_FRAME).pattern("GJG").pattern("JFJ").pattern("GJG")
                 .define('G', Tags.Items.INGOTS_GOLD).define('J', ModItems.ROYAL_JELLY).define('F', ModItems.WAXED_FRAME)
                 .unlockedBy("has_jelly", has(ModItems.ROYAL_JELLY)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CENTRIFUGE).pattern("C C").pattern("CBC").pattern("PSP")
-                .define('C', ModTags.COPPER_PLATES).define('B', Items.IRON_BARS).define('P', ItemTags.PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CENTRIFUGE).pattern("PGP").pattern("GFG").pattern("PSP")
+                .define('P', ItemTags.PLANKS).define('G', Tags.Items.GLASS_BLOCKS).define('F', ModItems.WOODEN_FRAME).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
                 .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);
         for (BeeBreed breed : BeeBreed.values()) {
             int count = breed == BeeBreed.GOLDEN ? 2 : 1;

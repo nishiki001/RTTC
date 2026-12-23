@@ -155,7 +155,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.APIARY.get());
-        simpleBlockItem(ModBlocks.CENTRIFUGE.get());
+        withExistingParent("centrifuge", modLoc("block/centrifuge_with_frames"));
         withExistingParent("bee_tower", modLoc("block/bee_tower_whole"));
         ModItems.FRAMES.forEach(frame -> basicItem(frame.get()));
         ModItems.COMBS.values().forEach(comb -> basicItem(comb.get()));

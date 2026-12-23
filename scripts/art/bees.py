@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Bees: wild nests, hives and their screen, frames, swarms, combs and what comes of them, the centrifuge, the smoker and the bee that flies around. Usage: scripts/art/bees.py"""
-import json
-import math
 import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import COPPER, GOLD, IRON, shade
+from ramps import COPPER, GOLD, shade
 
 ASSETS = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 PAPER = [(128, 104, 66), (164, 138, 94), (192, 168, 122), (214, 194, 152)]
@@ -176,62 +174,16 @@ for name, ramp, seed in (("saltpetre", [(150, 150, 148), (196, 196, 192), (226, 
                 im.putpixel((x, y), (*shade(ramp, 0.75 - (y - 4) * 0.05 + (0.15 if x < 7 else -0.15) + noise.uniform(-0.25, 0.25)), 255))
     im.save(ASSETS / f"item/{name}.png")
 
-# the centrifuge: a copper drum on planks, from above a basket with combs that turns
-def drum(front):
-    im, noise = new(), random.Random(12)
-    for y in range(16):
-        for x in range(16):
-            round_ = 0.35 + 0.5 * math.sin(math.pi * (x + 1.5) / 18) - (0.12 if x > 10 else 0)
-            c = shade(COPPER, round_ + noise.uniform(-0.05, 0.05))
-            if y in (0, 1, 7, 8, 14, 15):
-                c = shade(IRON, round_ - (0.25 if y in (1, 8, 15) else 0))
-            if y in (0, 7, 14) and x in (2, 13):
-                c = shade(IRON, 1)
-            im.putpixel((x, y), (*c, 255))
-    if front:  # the tap
-        for y, row in enumerate((".kkkkkk.", "kIIIIIik", "kIhhhhik", "kIhbbhik", ".kkbbkk.", "..kbbk..", "...bb...")):
-            for x, c in enumerate(row):
-                if c != ".":
-                    im.putpixel((4 + x, 8 + y), (*{"k": shade(IRON, 0), "I": shade(IRON, 0.8), "i": shade(IRON, 0.5), "h": (40, 24, 8), "b": HONEY["c"]}[c], 255))
-    return im
+# the wooden tap of the centrifuge, in the corner
+tap = new()
+for y, row in enumerate(("kwwwwk", "wkkkkw", ".khhk.", "..hb..")):
+    for x, c in enumerate(row):
+        if c != ".":
+            tap.putpixel((x, y), (*{"k": (52, 32, 14), "w": (124, 86, 44), "h": HONEY["c"], "b": HONEY["b"]}[c], 255))
+tap.save(ASSETS / "block/centrifuge_tap.png")
 
-
-def basket(angle):
-    im = new()
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - 7.5, y - 7.5
-            r, a = math.hypot(dx, dy), (math.degrees(math.atan2(dy, dx)) + angle) % 90
-            if max(abs(dx), abs(dy)) > 7:
-                c = shade(IRON, 0.6 if dx + dy < 0 else 0.3)
-            elif r > 7.2:
-                c = shade(COPPER, 0.45)
-            elif r > 6.2:
-                c = shade(COPPER, 0.75 if dx + dy < 0 else 0.3)
-            elif r < 1.6:
-                c = shade(IRON, 0.85)
-            elif min(a, 90 - a) * r < 45:
-                c = shade(IRON, 0.55)
-            elif 2.6 < r < 5.4 and 18 < a < 72:
-                c = shade(WAX, 0.35 if (x + y) % 3 == 0 else 0.7)
-            else:
-                c = (44, 28, 16)
-            im.putpixel((x, y), (*c, 255))
-    return im
-
-
-drum(False).save(ASSETS / "block/centrifuge_side.png")
-drum(True).save(ASSETS / "block/centrifuge_front.png")
-basket(0).save(ASSETS / "block/centrifuge_top.png")
-FRAMES = 6
-strip = Image.new("RGBA", (16, 16 * FRAMES))
-for i in range(FRAMES):
-    strip.paste(basket(-90 * i / FRAMES), (0, 16 * i))
-strip.save(ASSETS / "block/centrifuge_top_turning.png")
-(ASSETS / "block/centrifuge_top_turning.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 1}}) + "\n")
-
-# the screen: honey-coloured boards, and at x 180 the slots that HiveScreen draws on it: plain, with a bee, with a frame, and the bar
-W, H, INVENTORY = 176, 188, 106
+# the screen: honey-coloured boards, and at x 180 the slots that HiveScreen draws on it: plain, with a bee, with a frame, and the bar; at 200 a cell of a comb
+W, H, INVENTORY = 176, 192, 110
 PANEL = [(196, 146, 66), (214, 166, 84), (228, 184, 104), (240, 204, 132)]
 SLOT, DARK, LIGHT = (150, 104, 44), (84, 52, 18), (252, 228, 172)
 gui, noise = Image.new("RGBA", (256, 256)), random.Random(21)
@@ -269,4 +221,10 @@ for x, y, x1, y1 in ((3, 3, 12, 4), (3, 11, 12, 12), (3, 3, 4, 12), (11, 3, 12, 
     d.rectangle((181 + x, 37 + y, 181 + x1, 37 + y1), fill=(118, 78, 28))
 for y in range(14):
     d.line((181, 60 + y, 184, 60 + y), fill=(*shade([HONEY["b"], HONEY["c"], HONEY["d"]], 1 - y / 13), 255))
+for x in range(18):  # 6 high slopes at the top and the bottom, so that rows 18 apart fit into each other
+    slope = round(abs(x - 8.5) * 6 / 9)
+    for y in range(slope, 24 - slope):
+        edge = y == slope or x == 0 and y < 12
+        far = y == 23 - slope or x == 17
+        gui.putpixel((200 + x, y), (*(DARK if edge else LIGHT if far else SLOT), 255))
 gui.save(ASSETS / "gui/hive.png", optimize=True)

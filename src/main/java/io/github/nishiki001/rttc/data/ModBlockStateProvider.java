@@ -832,18 +832,49 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.3F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.3F).end();
         horizontalBlock(ModBlocks.BEE_TOWER.get(), state -> state.getValue(BeeTowerBlock.HALF) == DoubleBlockHalf.LOWER ? lower : upper);
-        ModelFile still = centrifuge("centrifuge", ""), turning = centrifuge("centrifuge_turning", "_turning");
-        horizontalBlock(ModBlocks.CENTRIFUGE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+        BlockModelBuilder centrifuge = centrifuge("centrifuge");
+        horizontalBlock(ModBlocks.CENTRIFUGE.get(), state -> centrifuge);
+        centrifugeFrame(part("centrifuge_frame", "beehouse"), 8);
+        BlockModelBuilder inHand = centrifuge("centrifuge_with_frames"); // an item has no renderer
+        centrifugeFrame(inHand, 8);
+        centrifugeFrame(inHand, 2);
     }
 
-    private ModelFile centrifuge(String name, String suffix) {
-        ResourceLocation side = modLoc("block/centrifuge_side");
-        return models().cube(name, side, modLoc("block/centrifuge_top" + suffix), modLoc("block/centrifuge_front"), side, side, side).texture("particle", side);
+    /** Wood and glass, with a tap at the front. The renderer draws the frames in it. */
+    private BlockModelBuilder centrifuge(String name) {
+        BlockModelBuilder centrifuge = hiveModel(name).texture("glass", mcLoc("block/glass")).texture("tap", modLoc("block/centrifuge_tap")).texture("log", mcLoc("block/oak_log")).renderType("cutout");
+        box(centrifuge, "#oak", 0, 0, 0, 16, 4, 16);
+        for (int x : new int[] {0, 14}) {
+            for (int z : new int[] {0, 14}) {
+                box(centrifuge, "#wood", x, 4, z, x + 2, 14, z + 2);
+            }
+        }
+        for (int i : new int[] {0, 14}) { // the rim
+            box(centrifuge, "#oak", 0, 14, i, 16, 16, i + 2);
+            box(centrifuge, "#oak", i, 14, 2, i + 2, 16, 14);
+        }
+        centrifuge.element().from(1, 4, 1).to(15, 15, 15).allFaces((face, builder) -> {
+            if (face != Direction.DOWN) {
+                builder.texture("#glass");
+            }
+        }).end();
+        box(centrifuge, "#log", 7.5F, 4, 7.5F, 8.5F, 14.5F, 8.5F);
+        centrifuge.element().from(5, 0, -0.1F).to(11, 4, 0).face(Direction.NORTH).uvs(0, 0, 6, 4).texture("#tap").end().end();
+        return centrifuge;
+    }
+
+    /** One of the frames, to the side of the axle that x is on: 8 to the right, 2 to the left. */
+    private void centrifugeFrame(BlockModelBuilder model, float x) {
+        String wood = "#metal";
+        box(model, wood, x + 0.75F, 4, 7.6F, x + 5.5F, 5, 8.4F);
+        box(model, wood, x + 0.75F, 13, 7.6F, x + 5.5F, 14, 8.4F);
+        box(model, wood, x + 0.75F, 5, 7.6F, x + 1.5F, 13, 8.4F);
+        box(model, wood, x + 4.75F, 5, 7.6F, x + 5.5F, 13, 8.4F);
     }
 
     private BlockModelBuilder hiveModel(String name) {
         return part(name, "beehouse").texture("hole", modLoc("block/hive_hole")).texture("wood", modLoc("block/treated_planks")).texture("white", modLoc("block/hive_white"))
-                .texture("comb", modLoc("block/hive_frames")).texture("bronze", modLoc("block/bronze_casing")).texture("oak", mcLoc("block/oak_planks"));
+                .texture("comb", modLoc("block/hive_frames")).texture("oak", mcLoc("block/oak_planks"));
     }
 
     /** A box with a gabled roof. */
@@ -855,34 +886,39 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
         }
         box(house, "#metal", 1, 2, 1, 15, 11, 15);
-        box(house, "#oak", 0, 11, 0, 16, 13, 16);
-        box(house, "#oak", 2, 13, 0, 14, 15, 16);
-        box(house, "#oak", 5, 15, 0, 11, 16, 16);
+        gable(house, "#oak", 11);
         box(house, "#oak", 3, 3, 0, 13, 4, 1); // where they land
         box(house, "#hole", 4, 4, 0.9F, 12, 6, 1);
         return house;
+    }
+
+    /** The roof of all of them, 5 high. */
+    private void gable(BlockModelBuilder hive, String wood, int y) {
+        largeBox(hive, wood, 0, y, 0, 16, y + 2, 16);
+        largeBox(hive, wood, 2, y + 2, 0, 14, y + 4, 16);
+        largeBox(hive, wood, 5, y + 4, 0, 11, y + 5, 16);
     }
 
     /** Two boxes on each other, painted white, with the ends of the frames at the back. */
     private ModelFile apiary() {
         BlockModelBuilder apiary = hiveModel("apiary");
         box(apiary, "#wood", 0, 0, 0, 16, 2, 16);
-        box(apiary, "#white", 1, 2, 1, 15, 8, 15);
-        box(apiary, "#wood", 0.5F, 8, 0.5F, 15.5F, 9, 15.5F);
-        box(apiary, "#white", 1, 9, 1, 15, 14, 15);
-        box(apiary, "#wood", 0, 14, 0, 16, 16, 16);
+        box(apiary, "#white", 1, 2, 1, 15, 6, 15);
+        box(apiary, "#wood", 0.5F, 6, 0.5F, 15.5F, 7, 15.5F);
+        box(apiary, "#white", 1, 7, 1, 15, 11, 15);
+        gable(apiary, "#wood", 11);
         box(apiary, "#hole", 3, 2, 0.9F, 13, 4, 1);
         for (int x : new int[] {0, 15}) { // handles
-            box(apiary, "#wood", x, 11, 5, x + 1, 12, 11);
+            box(apiary, "#wood", x, 9, 5, x + 1, 10, 11);
         }
-        box(apiary, "#comb", 3, 10, 15, 13, 13, 15.1F);
+        box(apiary, "#comb", 3, 7, 15, 13, 10, 15.1F);
         return apiary;
     }
 
     private void towerBottom(BlockModelBuilder tower) {
-        box(tower, "#bronze", 0, 0, 0, 16, 2, 16);
+        box(tower, "#wood", 0, 0, 0, 16, 2, 16);
         box(tower, "#white", 1, 2, 1, 15, 9, 15);
-        box(tower, "#bronze", 0.5F, 9, 0.5F, 15.5F, 10, 15.5F);
+        box(tower, "#oak", 0.5F, 9, 0.5F, 15.5F, 10, 15.5F);
         box(tower, "#white", 1, 10, 1, 15, 16, 15);
         box(tower, "#hole", 3, 2, 0.9F, 13, 4, 1);
         box(tower, "#comb", 3, 11, 0.9F, 13, 15, 1);
@@ -890,14 +926,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void towerTop(BlockModelBuilder tower, int up) {
-        largeBox(tower, "#bronze", 0.5F, up, 0.5F, 15.5F, up + 1, 15.5F);
-        largeBox(tower, "#white", 1, up + 1, 1, 15, up + 10, 15);
+        largeBox(tower, "#oak", 0.5F, up, 0.5F, 15.5F, up + 1, 15.5F);
+        largeBox(tower, "#white", 1, up + 1, 1, 15, up + 11, 15);
         largeBox(tower, "#hole", 3, up + 1, 0.9F, 13, up + 3, 1);
         largeBox(tower, "#comb", 3, up + 5, 0.9F, 13, up + 9, 1);
-        largeBox(tower, "#bronze", 0, up + 10, 0, 16, up + 12, 16);
-        largeBox(tower, "#wood", 2, up + 12, 2, 14, up + 14, 14);
-        largeBox(tower, "#wood", 5, up + 14, 5, 11, up + 16, 11);
-        towerPosts(tower, up, up + 10);
+        gable(tower, "#wood", up + 11);
+        towerPosts(tower, up, up + 11);
     }
 
     private void towerPosts(BlockModelBuilder tower, int from, int to) {

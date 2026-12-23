@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
+    "F": {
+      "item": "rttc:wooden_frame"
     },
-    "C": {
-      "tag": "c:plates/copper"
+    "G": {
+      "tag": "c:glass_blocks"
     },
     "P": {
       "tag": "minecraft:planks"
@@ -16,8 +16,8 @@
     }
   },
   "pattern": [
-    "C C",
-    "CBC",
+    "PGP",
+    "GFG",
     "PSP"
   ],
   "result": {

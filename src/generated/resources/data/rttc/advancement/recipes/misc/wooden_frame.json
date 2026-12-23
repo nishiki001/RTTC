@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_apiary": {
+    "has_comb": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:apiary"
+            "items": "#rttc:combs"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_apiary"
+      "has_comb"
     ]
   ],
   "rewards": {

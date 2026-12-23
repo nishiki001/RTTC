@@ -260,7 +260,7 @@ public final class ModBlocks {
     public static final DeferredBlock<HiveBlock> APIARY = ModRegistries.BLOCKS.register("apiary", () -> new HiveBlock(HiveTier.APIARY, treatedWood().noOcclusion()));
     public static final DeferredBlock<BeeTowerBlock> BEE_TOWER = ModRegistries.BLOCKS.register("bee_tower", () -> new BeeTowerBlock(treatedWood().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<CentrifugeBlock> CENTRIFUGE = ModRegistries.BLOCKS.register("centrifuge",
-            () -> new CentrifugeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2.5F, 6).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
+            () -> new CentrifugeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ShearerBlock> SHEARER = ModRegistries.BLOCKS.register("shearer", () -> new ShearerBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<PhonographBlock> PHONOGRAPH = ModRegistries.BLOCKS.register("phonograph", () -> new PhonographBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RadarBlock> RADAR = ModRegistries.BLOCKS.register("radar", () -> new RadarBlock(electricMachine()));

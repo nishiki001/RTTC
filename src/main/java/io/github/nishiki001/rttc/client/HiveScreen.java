@@ -13,7 +13,9 @@ import net.minecraft.world.inventory.Slot;
 /** One texture for all hives; the slots that a hive has are drawn on it. By scripts/art/bees.py. */
 public class HiveScreen extends MachineScreen<HiveMenu> {
     private static final ResourceLocation TEXTURE = RTTC.id("textures/gui/hive.png");
-    private static final int HEIGHT = 188, TEXT = 0xFF4A3010, TEXT_X = 10, WORK_Y = 71, YOUNG_Y = 82, SPRITES_X = 180, SLOT = 18;
+    private static final int HEIGHT = 192, TEXT = 0xFF4A3010, TEXT_X = 10, WORK_Y = 77, YOUNG_Y = 88, SPRITES_X = 180, SLOT = 18;
+    /** A cell of a comb, higher than its slot, so that the rows reach into each other. */
+    private static final int CELL_U = 200, CELL_H = 24, CELL_ABOVE = 4;
     /** Next to each swarm, and filled from below. */
     private static final int BAR_X = 19, BAR_W = 4, BAR_H = 14, BAR_U = SPRITES_X + 1, BAR_V = 60;
 
@@ -28,7 +30,11 @@ public class HiveScreen extends MachineScreen<HiveMenu> {
         super.renderBg(g, partialTick, mouseX, mouseY);
         for (int i = 0; i < this.menu.tier.inputs() + this.menu.tier.outputs; i++) {
             Slot slot = this.menu.slots.get(i);
-            int kind = i < this.menu.tier.swarms ? 1 : i < this.menu.tier.inputs() ? 2 : 0; // with a bee or a frame in it, to show what goes there
+            if (i >= this.menu.tier.inputs()) {
+                g.blit(TEXTURE, this.leftPos + slot.x - 1, this.topPos + slot.y - CELL_ABOVE, CELL_U, 0, SLOT, CELL_H);
+                continue;
+            }
+            int kind = i < this.menu.tier.swarms ? 1 : 2; // with a bee or a frame in it, to show what goes there
             g.blit(TEXTURE, this.leftPos + slot.x - 1, this.topPos + slot.y - 1, SPRITES_X, slot.hasItem() ? 0 : kind * SLOT, SLOT, SLOT);
         }
         for (int i = 0; i < this.menu.tier.swarms; i++) {

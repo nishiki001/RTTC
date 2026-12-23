@@ -28,8 +28,8 @@ A Bee Smoker is good for 64 nests. Charcoal does instead of coal.
 | | Swarms | Frames | Stacks of combs | A comb with 1 kind of flower | with 5 kinds |
 |---|---|---|---|---|---|
 | Beehouse | 1 | none | 3 | 4 minutes | 50 seconds |
-| Apiary | 1 | 1 | 6 | 3 minutes | 40 seconds |
-| Bee Tower | 2 | 3 | 9 | 3 minutes for each swarm | 40 seconds |
+| Apiary | 1 | 1 | 5 | 3 minutes | 40 seconds |
+| Bee Tower | 2 | 3 | 7 | 3 minutes for each swarm | 40 seconds |
 
 **Beehouse**
 
@@ -110,11 +110,11 @@ They make the bees faster and wear out with every comb. Several add up, except t
 
 | | | |
 |---|---|---|
-| Copper Plate | | Copper Plate |
-| Copper Plate | Iron Bars | Copper Plate |
+| Oak Planks | Glass | Oak Planks |
+| Glass | Wooden Frame | Glass |
 | Oak Planks | Wooden Shaft | Oak Planks |
 
-It needs **200 Nm**, which is one water wheel. A comb takes 5 seconds on a water wheel, and less on anything faster. Right-click it with combs, or drop them on top or let a hopper or pipe bring them. What it makes comes out at the front.
+It needs **200 Nm**, which is one water wheel. A comb takes 5 seconds on a water wheel, and less on anything faster. Right-click it with combs, or drop them on top or let a hopper or pipe bring them. What it makes comes out at the front, where the tap is. Behind the glass you see six frames turn, and which combs are in them.
 
 Every comb gives **1 Beeswax and 1 Honey**, and some have more in them:
 
