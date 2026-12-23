@@ -436,3 +436,5 @@
 - 2026-12-23: The logic plate extends vanilla's `DiodeBlock` and keeps everything in its state, also whether there was a signal before; every change goes through a scheduled tick. No counter: it would need a second input for the reset, and a number to show.
 - 2026-12-23: The matter fabricator copies an item that stays in it, instead of making a "matter" item with crafting patterns: one block, one recipe type (`rttc:copying`), and JEI shows it all. Every round costs the same 4 MJ, the recipe
   says how many copies that gives. Fuels, uranium and netherite are left out. Watts go to the screen in two halves, because menu data only has 16 bits.
+- 2026-12-23: Ruins are one vanilla jigsaw structure with a single piece from a pool. `RuinProvider` draws the structure files from text at datagen, a processor list ages them. `size` must be 1: with 0, vanilla places nothing at all, and `/locate`
+  searches forever. The loot helps with the first machines, but no step of the progression can be skipped with it.

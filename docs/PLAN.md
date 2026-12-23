@@ -102,7 +102,7 @@ M12, more to play with (talked over with Gemini, `consult-m12`):
 49. [x] **Block breaker and placer** on a shaft.
 50. [x] **Logic plate**: one flat block for all redstone gates.
 51. [x] **Matter fabricator**: what to do with a reactor's power in the end.
-52. [ ] **Ruins** of old sheds and derailed trains in the world.
+52. [x] **Ruins** of old sheds and derailed trains in the world.
 53. [ ] **Jade**: what machines do, by looking at them.
     Not: a car (much work, and jetpack, trains and balloon do the same).
 

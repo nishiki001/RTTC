@@ -17,6 +17,7 @@
 - [Hot Air Balloon](Balloon.md)
 - [Storage Crates](Crates.md)
 - [Logic Plate](Logic.md)
+- [Ruins](Ruins.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)
 - [Oil](Oil.md)

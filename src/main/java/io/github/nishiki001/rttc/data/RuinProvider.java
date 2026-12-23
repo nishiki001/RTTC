@@ -1,0 +1,226 @@
+package io.github.nishiki001.rttc.data;
+
+import com.google.common.hash.Hashing;
+import com.google.common.hash.HashingOutputStream;
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.worldgen.Ruins;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.Util;
+import net.minecraft.core.Direction;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.DoubleTag;
+import net.minecraft.nbt.FloatTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.RailBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.RailShape;
+
+/** Draws the {@link Ruins} as structure files. In a layer, rows go south and letters east; the lowest layer replaces the ground. The game makes them older when it places them. */
+final class RuinProvider implements DataProvider {
+    /** Leaves what is there. */
+    private static final char NOTHING = '.';
+
+    private final PackOutput.PathProvider paths;
+
+    RuinProvider(PackOutput output) {
+        this.paths = output.createPathProvider(PackOutput.Target.DATA_PACK, "structure");
+    }
+
+    @Override
+    public String getName() {
+        return "Ruins";
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput output) {
+        return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()));
+    }
+
+    /** Of a miller whose shaft still leads to the stone. */
+    private static Drawing shed() {
+        return new Drawing().with('_', Blocks.AIR).with('c', Blocks.COBBLESTONE).with('g', Blocks.GRAVEL).with('p', Blocks.OAK_PLANKS).with('l', Blocks.OAK_LOG).with('w', Blocks.COBWEB)
+                .with('r', ModBlocks.SHEETS.get(2).block().get()).with('m', ModBlocks.MILLSTONE.get()).with('f', Blocks.OAK_FENCE)
+                .with('s', ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X))
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot())
+                .layer(".........", ".ccccccc.", ".cppgppc.", ".cpppppc.", ".cgpppgc.", ".cpppppc.", ".cccpccc.", "....g....")
+                .layer("_________", "_lcccccl_", "_c_C__wc_", "ssssm__c_", "_c_____c_", "_c__r__c_", "_lc___cl_", "_________")
+                .layer("_________", "_lpp_ppl_", "_p_____p_", "_______p_", "_p_______", "_p_____p_", "_lp___pl_", "_________")
+                .layer("_________", "_lpppppl_", "_p____wp_", "_p_____p_", "_________", "_p_____p_", "_l_____l_", "_________")
+                .layer("_________", "_rrrrrrr_", "_rrr__rr_", "_rr____r_", "_r_______", "_rr___rr_", "_r____rr_", "_________");
+    }
+
+    /** It never got to its station: rails that end, a cart beside them with its load and another one empty. */
+    private static Drawing train() {
+        return new Drawing().with('_', Blocks.AIR).with('g', Blocks.GRAVEL).with('d', Blocks.COARSE_DIRT).with('t', Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z))
+                .with('-', Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST)).with('k', Blocks.COAL_BLOCK).with('f', Blocks.SPRUCE_FENCE).with('L', Blocks.LANTERN)
+                .with('B', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot())
+                .layer("...............", "...............", "gtgtgtggtgdddt.", "gtgtgtdgtgdddt.", "......ddd......", "...............")
+                .layer("_______________", "f_____________f", "----_-________-", "_______________", "_________B_kk__", "_______________")
+                .layer("_______________", "f______________", "_______________", "_______________", "___________k___", "_______________")
+                .layer("_______________", "L______________", "_______________", "_______________", "_______________", "_______________")
+                .entity("minecraft:chest_minecart", 7.5, 1, 4.4, 35).entity("minecraft:minecart", 5.5, 1, 4.3, 110);
+    }
+
+    /** Somebody fired adobe here, under a chimney that has lost its top. */
+    private static Drawing brickworks() {
+        return new Drawing().with('_', Blocks.AIR).with('b', Blocks.BRICKS).with('a', ModBlocks.ADOBE_BRICKS.get()).with('c', Blocks.COBBLESTONE).with('g', Blocks.GRAVEL).with('w', Blocks.COBWEB)
+                .with('y', Blocks.CLAY).with('F', Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false)).with('v', Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST))
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST), loot())
+                .layer("bbbb......", "bbbbcccccc", "bbbbcgcccc", "bbbbccccgc", "...ccgcccc", "...cccccyy", "......c.yy")
+                .layer("bbbb______", "b__bbbbbbb", "bF_______b", "bbbb____Cb", "___b_aa__b", "_____aa_yb", "________y_")
+                .layer("bbbb______", "b__bbb__bb", "b__b_____b", "bbbb_____b", "_____a___b", "__________", "__________")
+                .layer("bbbb______", "b__bb____b", "b__b_____b", "bbbb______", "__________", "__________", "__________")
+                .layer("bbbb______", "b__b______", "bw_b______", "bbbb______", "__________", "__________", "__________")
+                .layer("bbbb______", "b__b______", "b__b______", "bbbb______", "__________", "__________", "__________")
+                .layer("bbbb______", "b__b______", "b__b______", "bbbv______", "__________", "__________", "__________")
+                .layer("bbv_______", "b_________", "b_________", "bbb_______", "__________", "__________", "__________")
+                .layer("bv________", "b_________", "__________", "__________", "__________", "__________", "__________");
+    }
+
+    private static CompoundTag loot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putString("LootTable", Ruins.LOOT.location().toString());
+        return tag;
+    }
+
+    /** Written like {@code DataProvider.saveStable} does it, only not as JSON. */
+    private CompletableFuture<?> save(CachedOutput output, String name, Drawing drawing) {
+        return CompletableFuture.runAsync(() -> {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            HashingOutputStream hash = new HashingOutputStream(Hashing.sha256(), bytes);
+            try {
+                NbtIo.writeCompressed(drawing.save(), hash);
+                output.writeIfNeeded(this.paths.file(RTTC.id(name), "nbt"), bytes.toByteArray(), hash.hash());
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }, Util.backgroundExecutor());
+    }
+
+    private static final class Drawing {
+        private record Entry(BlockState state, CompoundTag data) {}
+
+        private final Map<Character, Entry> entries = new HashMap<>();
+        private final List<String[]> layers = new ArrayList<>();
+        private final ListTag entities = new ListTag();
+
+        Drawing with(char letter, Block block) {
+            return with(letter, block.defaultBlockState());
+        }
+
+        Drawing with(char letter, BlockState state) {
+            return with(letter, state, null);
+        }
+
+        Drawing with(char letter, BlockState state, CompoundTag data) {
+            this.entries.put(letter, new Entry(state, data));
+            return this;
+        }
+
+        Drawing layer(String... rows) {
+            this.layers.add(rows);
+            return this;
+        }
+
+        Drawing entity(String id, double x, double y, double z, float turned) {
+            CompoundTag entity = new CompoundTag(), data = id.contains("chest") ? loot() : new CompoundTag();
+            data.putString("id", id);
+            data.put("Rotation", floats(turned, 0));
+            entity.put("nbt", data);
+            entity.put("pos", list(DoubleTag.valueOf(x), DoubleTag.valueOf(y), DoubleTag.valueOf(z)));
+            entity.put("blockPos", ints((int) x, (int) y, (int) z));
+            this.entities.add(entity);
+            return this;
+        }
+
+        private static ListTag floats(float... values) {
+            ListTag list = new ListTag();
+            for (float value : values) {
+                list.add(FloatTag.valueOf(value));
+            }
+            return list;
+        }
+
+        private static ListTag ints(int... values) {
+            ListTag list = new ListTag();
+            for (int value : values) {
+                list.add(IntTag.valueOf(value));
+            }
+            return list;
+        }
+
+        private static ListTag list(Tag... tags) {
+            ListTag list = new ListTag();
+            list.addAll(List.of(tags));
+            return list;
+        }
+
+        /** As a {@code StructureTemplate} loads it. */
+        CompoundTag save() {
+            ListTag blocks = new ListTag(), palette = new ListTag();
+            List<BlockState> states = new ArrayList<>();
+            int width = this.layers.getFirst()[0].length(), length = this.layers.getFirst().length;
+            for (int y = 0; y < this.layers.size(); y++) {
+                String[] rows = this.layers.get(y);
+                check(rows.length == length, "layer " + y + " has " + rows.length + " rows");
+                for (int z = 0; z < length; z++) {
+                    check(rows[z].length() == width, "layer " + y + ", row " + z + " is " + rows[z].length() + " long");
+                    for (int x = 0; x < width; x++) {
+                        char letter = rows[z].charAt(x);
+                        if (letter == NOTHING) {
+                            continue;
+                        }
+                        Entry entry = this.entries.get(letter);
+                        check(entry != null, "what is " + letter + "?");
+                        if (!states.contains(entry.state)) {
+                            states.add(entry.state);
+                            palette.add(NbtUtils.writeBlockState(entry.state));
+                        }
+                        CompoundTag block = new CompoundTag();
+                        block.put("pos", ints(x, y, z));
+                        block.putInt("state", states.indexOf(entry.state));
+                        if (entry.data != null) {
+                            block.put("nbt", entry.data);
+                        }
+                        blocks.add(block);
+                    }
+                }
+            }
+            CompoundTag tag = new CompoundTag();
+            tag.put("size", ints(width, this.layers.size(), length));
+            tag.put("blocks", blocks);
+            tag.put("palette", palette);
+            tag.put("entities", this.entities);
+            return NbtUtils.addCurrentDataVersion(tag);
+        }
+
+        private static void check(boolean fine, String problem) {
+            if (!fine) {
+                throw new IllegalStateException(problem);
+            }
+        }
+    }
+}

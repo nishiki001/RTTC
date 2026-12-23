@@ -1,0 +1,38 @@
+package io.github.nishiki001.rttc.data;
+
+import io.github.nishiki001.rttc.content.worldgen.Ruins;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.function.BiConsumer;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
+/** Helps with the first machines, and gives a taste of later ones. No step can be skipped with it. */
+record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubProvider {
+    @Override
+    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+        output.accept(Ruins.LOOT, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 6))
+                        .add(some(Items.COAL, 10, 2, 8)).add(some(Items.IRON_INGOT, 8, 1, 5)).add(some(Items.COPPER_INGOT, 8, 2, 8)).add(some(ModItems.TIN_INGOT, 6, 1, 5))
+                        .add(some(Items.BREAD, 8, 1, 3)).add(some(ModBlocks.SHAFTS.get(KineticMaterial.WOOD), 8, 2, 6)).add(some(ModBlocks.GEARBOXES.get(KineticMaterial.WOOD), 4, 1, 2))
+                        .add(some(Items.RAIL, 6, 4, 12)).add(some(ModItems.ADOBE_BRICKS, 5, 4, 12)))
+                .withPool(LootPool.lootPool()
+                        .add(EmptyLootItem.emptyItem().setWeight(4)).add(some(ModItems.DYNAMITE, 3, 1, 3)).add(some(ModItems.BRONZE_INGOT, 3, 1, 4)).add(some(ModItems.GAUGE, 2, 1, 1))
+                        .add(some(ModBlocks.SHAFTS.get(KineticMaterial.IRON), 2, 1, 3)).add(some(Items.DIAMOND, 1, 1, 1))));
+    }
+
+    private static LootPoolEntryContainer.Builder<?> some(ItemLike item, int weight, int min, int max) {
+        return LootItem.lootTableItem(item).setWeight(weight).apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
+    }
+}

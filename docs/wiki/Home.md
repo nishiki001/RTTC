@@ -24,6 +24,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Oil](Oil.md)**: black fountains, how to pump them dry, and what to do with diesel and tar
 - **[Gauge](Gauge.md)**: shows how full or busy a machine is, also to redstone
 - **[Radio](Radio.md)**: redstone through the air
+- **[Ruins](Ruins.md)**: old sheds, a derailed train and a brickworks to find
 - **[Logic Plate](Logic.md)**: all redstone gates in one block
 - **[Storage Crates](Crates.md)**: thousands of one item in one block
 - **[Hot Air Balloon](Balloon.md)**: the slow way to travel

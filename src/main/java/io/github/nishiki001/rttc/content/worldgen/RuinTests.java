@@ -1,0 +1,70 @@
+package io.github.nishiki001.rttc.content.worldgen;
+
+import io.github.nishiki001.rttc.RTTC;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class RuinTests {
+    private static final String EMPTY = "empty";
+
+    private RuinTests() {}
+
+    /** Each of them has a chest with something in it. Far above, where there is room. */
+    @GameTest(template = EMPTY)
+    public static void ruinsHaveLoot(GameTestHelper h) {
+        BlockPos at = h.absolutePos(new BlockPos(0, 100, 0));
+        for (String name : new String[] {"shed", "train", "brickworks"}) {
+            var ruin = h.getLevel().getStructureManager().get(RTTC.id("ruins/" + name)).orElseThrow();
+            StructurePlaceSettings settings = new StructurePlaceSettings();
+            h.assertTrue(ruin.placeInWorld(h.getLevel(), at, at, settings, h.getLevel().random, Block.UPDATE_CLIENTS), "should place " + name);
+            var box = ruin.getBoundingBox(settings, at);
+            int full = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                if (h.getLevel().getBlockEntity(pos) instanceof RandomizableContainerBlockEntity chest) {
+                    h.assertTrue(Ruins.LOOT.equals(chest.getLootTable()), "should have its loot table");
+                    chest.unpackLootTable(null);
+                    full += chest.isEmpty() ? 0 : 1;
+                    chest.clearContent();
+                }
+            }
+            h.assertTrue(full == 1, name + " has " + full + " chests with something in them");
+            var carts = h.getLevel().getEntities(EntityType.CHEST_MINECART, AABB.of(box), cart -> Ruins.LOOT.equals(cart.getLootTable()));
+            h.assertTrue(carts.size() == (name.equals("train") ? 1 : 0), name + " has " + carts.size() + " carts");
+            h.getLevel().getEntities((Entity) null, AABB.of(box), e -> true).forEach(Entity::discard);
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                h.getLevel().setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+        h.succeed();
+    }
+
+    /** They can appear in the biomes of the Classic world, too. */
+    @GameTest(template = EMPTY)
+    public static void ruinsHaveBiomes(GameTestHelper h) {
+        var registries = h.getLevel().registryAccess();
+        var ruins = registries.registryOrThrow(Registries.STRUCTURE).get(RTTC.id("ruin"));
+        h.assertTrue(ruins != null && registries.registryOrThrow(Registries.STRUCTURE_SET).containsKey(RTTC.id("ruins")), "should be there");
+        var source = h.getLevel().getChunkSource();
+        var start = ruins.generate(registries, source.getGenerator(), source.getGenerator().getBiomeSource(), source.randomState(), h.getLevel().getStructureManager(), 1, new ChunkPos(1000, 1000), 0, h.getLevel(), biome -> true);
+        h.assertTrue(start.isValid() && start.getPieces().size() == 1, "should have one piece");
+        for (String biome : new String[] {"minecraft:plains", "minecraft:forest", "minecraft:taiga", "rttc:plains", "rttc:forest", "rttc:snowy_plains"}) {
+            h.assertTrue(ruins.biomes().stream().anyMatch(holder -> holder.is(ResourceLocation.parse(biome))), "should be in " + biome);
+        }
+        h.succeed();
+    }
+}
