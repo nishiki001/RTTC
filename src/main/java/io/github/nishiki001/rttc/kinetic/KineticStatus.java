@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import io.github.nishiki001.rttc.machine.Panelled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -8,12 +9,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Right-click any part with an empty hand to see how its network is doing. */
+/** Right-click any part with an empty hand to see how its network is doing; machines show it on their screen. */
 public final class KineticStatus {
     private KineticStatus() {}
 
     /** For useWithoutItem. That is also called with an item in hand, and must then let the player place blocks. */
     public static InteractionResult use(Level level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof Panelled) {
+            return Panelled.open(level, pos, player);
+        }
         if (!player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }

@@ -1,0 +1,136 @@
+package io.github.nishiki001.rttc.machine;
+
+import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.kinetic.KineticNetwork;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.DoubleSupplier;
+import java.util.function.Supplier;
+import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+
+/** What is on the screen of a {@link Panelled} machine: gauges, then what goes in, an arrow, what comes out, one line of text, and buttons. */
+public final class Panel {
+    public enum Look { ENERGY, HEAT, SHAFT, FLUID }
+
+    record Gauge(Look look, DoubleSupplier level, Supplier<? extends Fluid> fluid, Supplier<Component> text) {}
+
+    record Place(IItemHandlerModifiable items, int slot) {}
+
+    record Button(Supplier<Component> text, Consumer<ServerPlayer> press) {}
+
+    final List<Gauge> gauges = new ArrayList<>();
+    final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
+    final List<Button> buttons = new ArrayList<>();
+    @Nullable
+    DoubleSupplier progress;
+    BooleanSupplier locked = () -> false;
+
+    /** level goes from 0 to 1; text is for the tooltip. */
+    public Panel gauge(Look look, DoubleSupplier level, Supplier<Component> text) {
+        this.gauges.add(new Gauge(look, level, () -> Fluids.EMPTY, text));
+        return this;
+    }
+
+    public Panel fluid(Supplier<? extends Fluid> fluid, DoubleSupplier level, Supplier<Component> text) {
+        this.gauges.add(new Gauge(Look.FLUID, level, fluid, text));
+        return this;
+    }
+
+    public Panel tank(FluidTank tank) {
+        return fluid(() -> tank.getFluid().getFluid(), () -> tank.getFluidAmount() / (double) tank.getCapacity(),
+                () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
+                        String.format(Locale.ROOT, "%.1f", tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), tank.getCapacity() / FluidType.BUCKET_VOLUME));
+    }
+
+    public Panel energy(EnergyStore store) {
+        return energy(() -> store);
+    }
+
+    /** For one that may be missing. */
+    public Panel energy(Supplier<EnergyStore> store) {
+        return gauge(Look.ENERGY, () -> store.get() == null ? 0 : store.get().energy() / store.get().capacity,
+                () -> store.get() == null ? Component.translatable("gui.rttc.panel.empty")
+                        : Component.translatable("gui.rttc.panel.energy", kilojoules(store.get().energy()), kilojoules(store.get().capacity)));
+    }
+
+    private static String kilojoules(double joules) {
+        return String.format(Locale.ROOT, joules < 100_000 ? "%.1f" : "%.0f", joules / 1000);
+    }
+
+    /** How much of the power on its shafts is used. */
+    public Panel shaft(BlockEntity machine) {
+        return gauge(Look.SHAFT, () -> {
+            KineticNetwork shafts = shafts(machine);
+            return shafts == null || shafts.supply() == 0 ? 0 : (double) shafts.demand() / shafts.supply();
+        }, () -> {
+            KineticNetwork shafts = shafts(machine);
+            return shafts == null || shafts.supply() == 0 ? Component.translatable("gui.rttc.panel.no_shaft")
+                    : Component.translatable("gui.rttc.panel.shaft", shafts.demand(), shafts.supply(), shafts.speed());
+        });
+    }
+
+    @Nullable
+    private static KineticNetwork shafts(BlockEntity machine) {
+        KineticNetwork network = KineticNetworks.at((ServerLevel) machine.getLevel(), machine.getBlockPos());
+        if (network != null) {
+            network.update();
+        }
+        return network;
+    }
+
+    public Panel in(IItemHandlerModifiable items, int slot) {
+        this.inputs.add(new Place(items, slot));
+        return this;
+    }
+
+    public Panel out(IItemHandlerModifiable items, int slot) {
+        this.outputs.add(new Place(items, slot));
+        return this;
+    }
+
+    /** The first slot is what goes in, all others are what comes out. */
+    public Panel machine(Container machine, DoubleSupplier progress) {
+        InvWrapper items = new InvWrapper(machine);
+        in(items, 0);
+        for (int slot = 1; slot < machine.getContainerSize(); slot++) {
+            out(items, slot);
+        }
+        return progress(progress);
+    }
+
+    /** From 0 to 1. */
+    public Panel progress(DoubleSupplier progress) {
+        this.progress = progress;
+        return this;
+    }
+
+    /** While it is, nobody can move anything in its slots. */
+    public Panel lockedWhile(BooleanSupplier locked) {
+        this.locked = locked;
+        return this;
+    }
+
+    public Panel button(Supplier<Component> text, Consumer<ServerPlayer> press) {
+        this.buttons.add(new Button(text, press));
+        return this;
+    }
+
+    public Panel button(String key, Consumer<ServerPlayer> press) {
+        return button(() -> Component.translatable(key), press);
+    }
+}

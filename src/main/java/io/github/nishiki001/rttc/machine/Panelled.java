@@ -1,0 +1,38 @@
+package io.github.nishiki001.rttc.machine;
+
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/** A block entity with the screen that all simple machines share. {@link Described#use} and the shafts open it. */
+public interface Panelled {
+    /** Says what is on it, in the same order on both sides. What the parts show is only asked on the server, and only while somebody looks. */
+    void panel(Panel panel);
+
+    /** For useWithoutItem, whatever is in the hand, as with a furnace. A multiblock first tells what is missing. */
+    static InteractionResult open(Level level, BlockPos pos, Player player) {
+        if (level instanceof ServerLevel server) {
+            BlockState state = level.getBlockState(pos);
+            if (state.getBlock() instanceof MultiblockController controller
+                    && !check(server, player, state.getBlock(), controller, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH))) {
+                return InteractionResult.CONSUME;
+            }
+            player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PanelMenu(id, inventory, level.getBlockEntity(pos)), state.getBlock().getName()), pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <B extends Block & MultiblockController> boolean check(ServerLevel level, Player player, Block block, MultiblockController controller, BlockPos pos, Direction facing) {
+        return MultiblockFeedback.check(level, player, (B) block, pos, facing);
+    }
+}

@@ -8,7 +8,6 @@ import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -18,19 +17,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** A block entity without a screen that tells in one line how it is doing. */
+/** A block entity that tells in one line how it is doing: in the middle of its screen if it is {@link Panelled}, or else above the hotbar. */
 public interface Described {
     /** Only asked on the server. Must not change anything: it may be asked again and again. */
     Component describe();
 
     /** For useWithoutItem. That is also called with an item in hand, and must then let the player place blocks. */
     static InteractionResult use(Level level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof Panelled) {
+            return Panelled.open(level, pos, player);
+        }
         if (!player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
@@ -38,14 +39,6 @@ public interface Described {
             player.displayClientMessage(machine.describe(), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    /** The same for the controller of a multiblock, which first tells what is missing. */
-    static <B extends Block & MultiblockController> InteractionResult use(Level level, BlockPos pos, Player player, B controller, Direction facing) {
-        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && !MultiblockFeedback.check(server, player, controller, pos, facing)) {
-            return InteractionResult.CONSUME;
-        }
-        return use(level, pos, player);
     }
 
     /** Whatever there is to say about a block of ours, for mods that show it when somebody looks at it; null if that is nothing. */

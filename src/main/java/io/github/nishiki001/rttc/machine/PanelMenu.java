@@ -1,0 +1,187 @@
+package io.github.nishiki001.rttc.machine;
+
+import io.github.nishiki001.rttc.registry.ModMenus;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Of every {@link Panelled} machine. Places everything in the middle; the server sends what the gauges show when that changes. */
+public final class PanelMenu extends MachineMenu {
+    public static final int TOP = 17, HEIGHT = 54, GAUGE_W = 12, GAUGE_H = 50, WIDTH = 176, ARROW_W = 24;
+    private static final int GAUGE_PITCH = 18, GAP = 8, ROWS = 3, TEXT = 30, BUTTONS = 22, PLAYER = 84;
+    /** How often it looks for changes, in ticks. */
+    private static final int INTERVAL = 4;
+
+    public final int gauges, buttons, gaugesX, arrowX, ownSlots, imageHeight;
+    private final BlockEntity machine;
+    private final Player player;
+    private final Panel panel = new Panel();
+    /** Null on the server until it was sent, and on the client until it has arrived. */
+    private PanelPayload shown;
+    private int wait;
+
+    public PanelMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf buffer) {
+        this(containerId, inventory, inventory.player.level().getBlockEntity(buffer.readBlockPos()));
+    }
+
+    public PanelMenu(int containerId, Inventory inventory, BlockEntity machine) {
+        super(ModMenus.PANEL.get(), containerId);
+        this.machine = machine;
+        this.player = inventory.player;
+        ((Panelled) machine).panel(this.panel);
+        this.gauges = this.panel.gauges.size();
+        this.buttons = this.panel.buttons.size();
+        int in = columns(this.panel.inputs), out = columns(this.panel.outputs), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
+        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0);
+        int x = (WIDTH - this.gauges * GAUGE_PITCH - (this.gauges > 0 && slots > 0 ? GAP : 0) - slots) / 2;
+        this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
+        x += this.gauges * GAUGE_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
+        boolean client = inventory.player.level().isClientSide;
+        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size());
+        addPlaces(this.panel.inputs, copies, client, true, x);
+        x += 18 * in + (in > 0 ? GAP : 0);
+        this.arrowX = this.panel.progress == null ? -1 : x;
+        addPlaces(this.panel.outputs, copies, client, false, x + arrow);
+        this.ownSlots = this.slots.size();
+        this.imageHeight = TOP + HEIGHT + TEXT + (this.buttons > 0 ? BUTTONS : 0) + PLAYER;
+        addPlayerSlots(inventory, this.panel.inputs.size(), 8, this.imageHeight - 82);
+    }
+
+    private static int columns(List<Panel.Place> places) {
+        return Mth.positiveCeilDiv(places.size(), ROWS);
+    }
+
+    private void addPlaces(List<Panel.Place> places, Container copies, boolean client, boolean input, int x) {
+        int rows = Math.min(ROWS, places.size()), top = TOP + (HEIGHT - 18 * rows) / 2 + 1;
+        for (int i = 0; i < places.size(); i++) {
+            int left = x + 1 + i / ROWS * 18, y = top + i % ROWS * 18;
+            addSlot(client ? new CopySlot(places.get(i), copies, this.slots.size(), left, y, input) : new PlaceSlot(places.get(i), copies, this.slots.size(), left, y, input));
+        }
+    }
+
+    /** Where the text begins, below everything else but the buttons. */
+    public static int textY() {
+        return TOP + HEIGHT + 3;
+    }
+
+    public int buttonsY() {
+        return this.imageHeight - PLAYER - BUTTONS;
+    }
+
+    public PanelPayload shown() {
+        return this.shown;
+    }
+
+    /** On the client. */
+    public void show(PanelPayload payload) {
+        this.shown = payload;
+    }
+
+    PanelPayload read() {
+        Component status = Described.of((ServerLevel) this.machine.getLevel(), this.machine.getBlockPos());
+        return new PanelPayload(this.containerId, status == null ? Component.translatable("gui.rttc.panel.incomplete") : status,
+                this.panel.gauges.stream().map(g -> new PanelPayload.Gauge(g.look(), g.fluid().get(), steps(g.level().getAsDouble(), GAUGE_H), g.text().get())).toList(),
+                this.panel.progress == null ? 0 : steps(this.panel.progress.getAsDouble(), ARROW_W), this.panel.buttons.stream().map(b -> b.text().get()).toList());
+    }
+
+    /** In pixels, so that it isn't sent for a change that nobody can see. */
+    private static int steps(double level, int steps) {
+        return Mth.clamp(Mth.ceil(level * steps), 0, steps);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        if (this.player instanceof ServerPlayer player && !this.machine.isRemoved() && --this.wait <= 0) {
+            this.wait = INTERVAL;
+            PanelPayload now = read();
+            if (!now.equals(this.shown)) {
+                this.shown = now;
+                PacketDistributor.sendToPlayer(player, now);
+            }
+        }
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int button) {
+        if (button < 0 || button >= this.buttons || !(player instanceof ServerPlayer user) || !stillValid(player)) {
+            return false;
+        }
+        this.panel.buttons.get(button).press().accept(user);
+        this.wait = 0;
+        return true;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this.machine, player);
+    }
+
+    /** What the client knows of a slot; it only asks the machine what fits. */
+    private class CopySlot extends Slot {
+        final Panel.Place place;
+        private final boolean input;
+
+        CopySlot(Panel.Place place, Container copies, int index, int x, int y, boolean input) {
+            super(copies, index, x, y);
+            this.place = place;
+            this.input = input;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return this.input && !PanelMenu.this.panel.locked.getAsBoolean() && this.place.items().isItemValid(this.place.slot(), stack);
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            return !PanelMenu.this.panel.locked.getAsBoolean();
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return this.place.items().getSlotLimit(this.place.slot());
+        }
+    }
+
+    /** The slot itself. Unlike pipes, players may also take out what they have put in. */
+    private final class PlaceSlot extends CopySlot {
+        PlaceSlot(Panel.Place place, Container copies, int index, int x, int y, boolean input) {
+            super(place, copies, index, x, y, input);
+        }
+
+        @Override
+        public ItemStack getItem() {
+            return this.place.items().getStackInSlot(this.place.slot());
+        }
+
+        @Override
+        public void set(ItemStack stack) {
+            this.place.items().setStackInSlot(this.place.slot(), stack);
+        }
+
+        @Override
+        public ItemStack remove(int amount) {
+            ItemStack left = getItem().copy(), taken = left.split(amount);
+            set(left);
+            return taken;
+        }
+
+        @Override
+        public void setChanged() { // the stack itself was changed
+            set(getItem());
+        }
+    }
+}

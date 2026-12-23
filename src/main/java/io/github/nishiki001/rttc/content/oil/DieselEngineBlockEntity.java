@@ -7,6 +7,8 @@ import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -26,7 +28,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 /** As strong as a beam engine, but it starts at once. Burns only as much diesel as the machines on its shaft need, and stops with redstone. */
-public class DieselEngineBlockEntity extends BlockEntity implements KineticMachine, HatchedMultiblock {
+public class DieselEngineBlockEntity extends BlockEntity implements Panelled, KineticMachine, HatchedMultiblock {
     public static final int POWER = 16_000, SPEED = 4;
     /** Diesel at full power, in mB a second. */
     public static final int BURNS = 48;
@@ -109,5 +111,10 @@ public class DieselEngineBlockEntity extends BlockEntity implements KineticMachi
         super.loadAdditional(tag, registries);
         this.diesel.readFromNBT(registries, tag.getCompound("diesel"));
         this.fuelled = tag.getBoolean("fuelled");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this).tank(this.diesel);
     }
 }

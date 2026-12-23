@@ -10,8 +10,8 @@
 | Lapis Lazuli | Glass Bottle | Lapis Lazuli |
 | Bronze Plate | Bronze Plate | Bronze Plate |
 
-- **Right-click** with an empty hand: one level goes in. Hold the button for more.
-- **Sneak and right-click**: one level comes back.
+- Right-click it for its screen. **Store a level**: one level goes in.
+- **Take a level**: one level comes back.
 - **Experience orbs** that fall on it go in by themselves. Put it under a furnace room or where you fight.
 - **Right-click with a Glass Bottle**: it becomes a Bottle o' Enchanting for 8 points. One gives 7 on average when you throw it.
 

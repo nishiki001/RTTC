@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +25,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Starts when the boiler has pressure and runs until it has none. It only uses steam while a machine needs its power. */
-public class SteamEngineBlockEntity extends BlockEntity implements KineticMachine {
+public class SteamEngineBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 2000;
     public static final int SPEED = 4;
 
@@ -117,5 +119,11 @@ public class SteamEngineBlockEntity extends BlockEntity implements KineticMachin
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.steam.load(tag, registries);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this);
+        this.steam.panel(panel);
     }
 }

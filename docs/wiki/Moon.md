@@ -45,11 +45,11 @@ It comes back in one piece, so that is needed only **once**. Each flight takes:
 
 ## Launch
 
-1. Right-click with an empty hand: it says what is missing, or **All systems go**.
-2. **Sneak and right-click** with an empty hand, or give it a redstone signal. With a signal that stays on, it launches as soon as it can.
+1. Right-click: its screen says what is missing, or **All systems go**.
+2. Press **Launch**, or give it a redstone signal. With a signal that stays on, it launches as soon as it can.
 3. Ten seconds to go. **Get off the pad!** The fire hurts.
 4. It is back **after about 5 minutes**. It lands by itself, even if nobody is near when it is due.
-5. Right-click with an empty hand to unload it. Hoppers and [actuators](Pipes.md#mechanical-actuator) can do that, too.
+5. Press **Unload**. Hoppers and [actuators](Pipes.md#mechanical-actuator) can do that, too.
 
 If the pad is damaged during the countdown, the launch is called off and nothing is used up. If you break Mission Control, you get all parts of the rocket back, but not the diesel and the power.
 
@@ -57,7 +57,7 @@ A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows ho
 
 ## Fly Along
 
-There is a seat for one. Launch, and then **right-click Mission Control again with an empty hand while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) or a life support, blocks and a pickaxe.
+There is a seat for one. Launch, and then **press Climb in while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) or a life support, blocks and a pickaxe.
 
 After the climb you stand on the Moon, next to your **Return Capsule**. It stays there for good, and nobody can break it. **Right-click it to go home**, whenever you like; you come out next to Mission Control. The rocket doesn't wait for you: it lands by itself and brings its cargo as always. If you climb out on the way up, or the launch is called off, you are back on the ground.
 

@@ -106,7 +106,7 @@ public class SteamTurbineBlock extends FacingElectricBlock implements Multiblock
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return Described.use(level, pos, player, this, state.getValue(FACING));
+        return Described.use(level, pos, player);
     }
 
     @Override

@@ -48,6 +48,8 @@ The mod must be fast, free of bugs and uniform.
 - `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Tower` what is in its walls.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe. A picture in `images/structures/`
   is named after a multiblock's controller, and the game draws it in 3D instead.
+- Every machine but the crudest has a screen. Implement `machine/Panelled` and list its slots, gauges and buttons in `panel(Panel)`; menu, sync and screen are shared. Write a screen of your own only for
+  something that a panel can't show (the reactor's core).
 - `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).
   What a gauge measures is `content/gauge/Reading`; crafting that keeps what is inside is `content/storage/UpgradeRecipe`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.

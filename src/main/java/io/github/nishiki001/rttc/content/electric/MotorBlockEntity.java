@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -62,5 +63,11 @@ public class MotorBlockEntity extends ElectricBlockEntity implements KineticMach
             this.energy.use(WATTS / 20.0 * network.demand() / network.supply()); // its part of the work
             level.blockEntityChanged(this.worldPosition);
         }
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.shaft(this);
     }
 }

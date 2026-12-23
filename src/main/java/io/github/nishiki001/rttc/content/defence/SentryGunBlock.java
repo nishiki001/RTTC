@@ -51,12 +51,6 @@ public class SentryGunBlock extends ElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof SentryGunBlockEntity gun) {
-            if (!level.isClientSide) {
-                player.setItemInHand(InteractionHand.MAIN_HAND, gun.arrows.extractItem(0, Integer.MAX_VALUE, false));
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         return Described.use(level, pos, player);
     }
 

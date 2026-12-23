@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.machine.Panel;
 import net.minecraft.world.level.Level;
 import net.minecraft.nbt.NbtUtils;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
@@ -478,5 +479,16 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.tank(this.tank).gauge(Panel.Look.SHAFT, this::built, () -> Component.translatable("gui.rttc.panel.built", Math.round(100 * built())));
+        panel.button("gui.rttc.panel.unload", this::unload).button("gui.rttc.panel.launch", player -> launch(player.serverLevel())).button("gui.rttc.panel.board", player -> {
+            if (board(player.serverLevel(), player)) {
+                player.closeContainer();
+            }
+        });
     }
 }

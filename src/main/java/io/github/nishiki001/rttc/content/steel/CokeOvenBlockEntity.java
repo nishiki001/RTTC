@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.steel;
 
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -29,7 +31,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Bakes one item at a time, see {@link CokingRecipe}. It needs no fuel: the gas out of the coal burns. Creosote it has no room for burns too. */
-public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultiblock, Described {
+public class CokeOvenBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, Described {
     public static final int INPUT = 0, OUTPUT = 1;
     public static final int TICKS = 600; // 30 s
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
@@ -127,5 +129,10 @@ public class CokeOvenBlockEntity extends BlockEntity implements HatchedMultibloc
         this.items.deserializeNBT(registries, tag.getCompound("items"));
         this.tank.readFromNBT(registries, tag);
         this.progress = tag.getInt("progress");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.in(this.items, INPUT).progress(() -> (double) this.progress / TICKS).out(this.items, OUTPUT).tank(this.tank);
     }
 }

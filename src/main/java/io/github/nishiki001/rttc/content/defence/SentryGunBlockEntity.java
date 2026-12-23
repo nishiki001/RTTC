@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -166,5 +167,11 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.arrows.deserializeNBT(registries, tag.getCompound("arrows"));
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.in(this.arrows, 0);
     }
 }

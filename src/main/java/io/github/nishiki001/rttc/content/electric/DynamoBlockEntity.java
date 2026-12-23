@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.electric.Outlets;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class DynamoBlockEntity extends GeneratorBlockEntity {
+public class DynamoBlockEntity extends GeneratorBlockEntity implements Panelled {
     private final EnergyStore energy;
     private final StorePort port;
     private final Outlets outlets = new Outlets(this);
@@ -60,5 +62,10 @@ public class DynamoBlockEntity extends GeneratorBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.energy.load(tag);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this).energy(this.energy);
     }
 }

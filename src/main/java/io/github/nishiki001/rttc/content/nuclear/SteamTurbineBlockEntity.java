@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamSupply;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -20,7 +22,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Fills the store of its terminal, and uses no steam while that is full. */
-public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMultiblock, ElectricBlock.Ticking, Described {
+public class SteamTurbineBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, ElectricBlock.Ticking, Described {
     /** As much steam as this many steam engines: two large boilers full. */
     public static final int USERS = 16;
 
@@ -82,5 +84,12 @@ public class SteamTurbineBlockEntity extends BlockEntity implements HatchedMulti
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.steam.load(tag, registries);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        this.steam.panel(panel);
+        panel.energy(() -> this.level.getBlockEntity(this.worldPosition.relative(getBlockState().getValue(SteamTurbineBlock.FACING).getOpposite(), SteamTurbineBlock.TERMINAL))
+                instanceof PowerTerminalBlockEntity terminal ? terminal.energy : null);
     }
 }

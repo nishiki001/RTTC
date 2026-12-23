@@ -40,7 +40,7 @@ public class QuarryBlock extends FacingElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof QuarryBlockEntity quarry) {
+        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof QuarryBlockEntity quarry) {
             quarry.lookAgain(server);
         }
         return Described.use(level, pos, player);

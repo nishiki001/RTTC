@@ -60,6 +60,7 @@ public final class RTTCClient {
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
             e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
+            e.register(ModMenus.PANEL.get(), PanelScreen::new);
             ModMenus.HIVES.values().forEach(menu -> e.register(menu.get(), HiveScreen::new));
             e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
             e.register(ModMenus.CULTIVATOR.get(), CultivatorScreen::new);

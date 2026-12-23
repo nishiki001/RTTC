@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -39,7 +41,7 @@ import org.jetbrains.annotations.Nullable;
  * Lowers a hose through the air below it, and looks twice a second whether there is a liquid at its end and room for it. Water isn't used up, so one source
  * block is enough. Of everything else it takes block after block, the highest first, so that the hose can follow down to the last one.
  */
-public class PumpBlockEntity extends BlockEntity implements KineticMachine {
+public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 200;
     private static final int INTERVAL = 10;
     /** So many blocks that somebody, like spawn protection, doesn't let it take it skips in one go. */
@@ -75,6 +77,15 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     @Override
     public Component problem() {
         return isForbidden() ? Component.translatable("message.rttc.pump.forbidden") : !this.liquid ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+    }
+
+    /** How much it pumps. */
+    @Nullable
+    @Override
+    public Component details() {
+        KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
+        int speed = network == null ? 0 : network.speed();
+        return speed == 0 ? null : Component.translatable("message.rttc.pump.running", STROKE * speed * 20 / INTERVAL, this.hose);
     }
 
     private boolean isForbidden() {
@@ -246,5 +257,10 @@ public class PumpBlockEntity extends BlockEntity implements KineticMachine {
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this);
     }
 }

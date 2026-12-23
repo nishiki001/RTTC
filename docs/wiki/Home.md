@@ -11,7 +11,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **New here?** Read [1. Stone Age](Chapter-1-Stone-Age.md). Each chapter ends where the next one begins.
 - **Know your way?** [Progression](Progression.md) is the whole mod on one page.
 - **Looking for something?** Use the search at the top, or point at an item and press **H**. [Recipes](Recipes.md) has all recipes, also the vanilla ones that changed.
-- **Something stands still?** Right-click it with an **empty hand**. Nearly everything in this mod tells you what it is missing.
+- **Something stands still?** **Right-click it.** Machines have a screen with their slots and gauges, and it says what is missing. Shafts, cables and crude things like a fan tell you above the hotbar, with an empty hand. To place a pipe or cable against a machine, sneak.
 
 ## The six chapters
 

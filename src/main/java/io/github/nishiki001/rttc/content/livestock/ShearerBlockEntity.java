@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -15,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** One sheep after the other. */
-public class ShearerBlockEntity extends GathererBlockEntity {
+public class ShearerBlockEntity extends GathererBlockEntity implements Panelled {
     public static final int POWER = 200, RANGE = 4;
     /** Ticks for one sheep at 1 rad/s. */
     private static final int SHEEP_WORK = 60;
@@ -48,5 +50,10 @@ public class ShearerBlockEntity extends GathererBlockEntity {
             Sheep next = sheep.get(level.random.nextInt(sheep.size()));
             put(level, next.onSheared(null, ItemStack.EMPTY, level, next.blockPosition()));
         }
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this);
     }
 }

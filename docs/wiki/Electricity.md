@@ -120,7 +120,7 @@ them from every side.
 
 ![A filler fills up a hole](images/filler.png)
 
-**Changes a whole piece of land**, block by block. Put **three Landmarks in an L** on the ground, up to 34 blocks apart, and the Filler right beside the middle one. A yellow box shows where it is going to work. **Sneak and right-click** it to choose:
+**Changes a whole piece of land**, block by block. Put **three Landmarks in an L** on the ground, up to 34 blocks apart, and the Filler right beside the middle one. A yellow box shows where it is going to work. Choose with the **button on its screen**:
 
 | Mode | What it does | How high without a fourth landmark |
 |---|---|---|
@@ -147,7 +147,7 @@ them from every side.
 - If something is missing, it builds the rest first, and then waits. Right-click it to see what it needs.
 - What is already there **stays**. Clear the ground with a [Filler](#filler) first.
 - What is inside of chests and machines isn't copied. Neither are water, vines, plants in pots and paintings. Crops begin as seeds.
-- A redstone signal stops it. **Sneak and right-click** it with an empty hand to take the Blueprint out.
+- A redstone signal stops it. Right-click to see what it still needs, and to take the Blueprint out.
 
 ### Recycler and Scrap Boxes
 

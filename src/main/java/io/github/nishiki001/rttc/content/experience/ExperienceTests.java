@@ -41,13 +41,12 @@ public final class ExperienceTests {
         h.assertTrue(player.experienceLevel == 33 && Experience.points(player) == 1758, "level " + player.experienceLevel + ", points " + Experience.points(player));
         player.giveExperiencePoints(20);
         for (int i = 0; i < 40; i++) {
-            h.useBlock(PLACE, player);
+            drain.take(player);
             h.assertTrue(Experience.points(player) + drain.tank.getFluidAmount() / Experience.POINT == 1778, "lost some at level " + player.experienceLevel);
         }
         h.assertTrue(player.experienceLevel == 0 && Experience.points(player) == 0, "all of it");
-        player.setShiftKeyDown(true);
         for (int i = 0; i < 40; i++) {
-            h.useBlock(PLACE, player);
+            drain.give(player);
             h.assertTrue(Experience.points(player) + drain.tank.getFluidAmount() / Experience.POINT == 1778, "lost some on the way back, at level " + player.experienceLevel);
         }
         h.assertTrue(player.experienceLevel == 33 && drain.tank.isEmpty(), "all of it is back");

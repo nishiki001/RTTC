@@ -36,9 +36,7 @@ public final class ParcelTests {
             h.assertTrue(office.items.insertItem(0, new ItemStack(Items.APPLE), false).getCount() == 1 && office.items.extractItem(1, 64, false).isEmpty(), "nothing else, and no pay yet");
             h.assertTrue(office.items.insertItem(0, new ItemStack(Items.BREAD, 8), true).getCount() == 2 && office.missing() == 6, "only asks");
             h.assertTrue(office.items.insertItem(0, new ItemStack(Items.BREAD, 8), false).getCount() == 2 && office.wanted() == null, "full");
-            h.useBlock(PLACE, player);
-            h.useBlock(PLACE, player);
-            h.assertTrue(player.getInventory().countItem(Items.EMERALD) == 3, "3 emeralds, not " + player.getInventory().countItem(Items.EMERALD));
+            h.assertTrue(office.takePay(64, false).getCount() == 3 && office.takePay(64, false).isEmpty(), "3 emeralds, once");
             h.assertTrue(h.getLevel().getBlockTicks().hasScheduledTick(h.absolutePos(PLACE), ModBlocks.PARCEL_OFFICE.get()), "the next one is on its way");
             h.succeed();
         });

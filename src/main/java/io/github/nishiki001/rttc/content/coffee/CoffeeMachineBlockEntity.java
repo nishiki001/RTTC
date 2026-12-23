@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Does nothing until somebody brings a cup. */
-public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
+public class CoffeeMachineBlockEntity extends BlockEntity implements Panelled, Described {
     /** In mB, for a cup: as much as a blow of the whistle. */
     public static final int STEAM = WhistleBlockEntity.BLOW;
     private static final int CUPS = 4;
@@ -62,5 +64,10 @@ public class CoffeeMachineBlockEntity extends BlockEntity implements Described {
         super.loadAdditional(tag, registries);
         this.tank.readFromNBT(registries, tag);
         this.beans.deserializeNBT(registries, tag.getCompound("beans"));
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.tank(this.tank).in(this.beans, 0);
     }
 }

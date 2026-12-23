@@ -836,6 +836,30 @@ for n in (3, 5, 7):  # the same sums as in ReactorMenu
     gui.save(OUT / f"gui/reactor_{n}.png", optimize=True)
 W = 176
 
+PANEL = OUT / "gui/sprites/panel"  # the parts of the screen that all simple machines share
+PANEL.mkdir(parents=True, exist_ok=True)
+back = Image.new("RGBA", (32, 32))
+for y in range(32):
+    for x in range(32):
+        back.putpixel((x, y), plate.getpixel(((x - 8) % 16, (y - 8) % 16)))
+pen = ImageDraw.Draw(back)
+pen.rectangle((0, 0, 31, 31), outline=darker)
+pen.rectangle((1, 1, 30, 30), outline=dark)
+pen.line((1, 1, 29, 1), fill=light)
+pen.line((1, 1, 1, 29), fill=light)
+for x, y in ((4, 4), (26, 4), (4, 26), (26, 26)):
+    pen.rectangle((x, y, x + 1, y + 1), fill=light)
+    pen.line((x, y + 2, x + 1, y + 2), fill=darker)
+for p in ((0, 0), (31, 0), (0, 31), (31, 31)):
+    back.putpixel(p, (0, 0, 0, 0))
+back.save(PANEL / "background.png", optimize=True)
+(PANEL / "background.png.mcmeta").write_text('{"gui": {"scaling": {"type": "nine_slice", "width": 32, "height": 32, "border": 8}}}\n')
+im = Image.new("RGBA", (12, 50))
+for y in range(50):
+    for x in range(12):
+        im.putpixel((x, y), (*shade(COPPER, 0.35 if y % 4 == 3 or x == 11 else 0.9 if x == 1 else 0.7), 255))
+im.save(PANEL / "shaft.png", optimize=True)
+
 SPRITES = OUT / "gui/sprites/electric"
 SPRITES.mkdir(parents=True, exist_ok=True)
 im = Image.new("RGBA", (12, 88))

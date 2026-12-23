@@ -49,12 +49,6 @@ public class BuilderBlock extends AreaMachineBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof BuilderBlockEntity builder) {
-            if (!level.isClientSide) {
-                player.setItemInHand(InteractionHand.MAIN_HAND, builder.insert(ItemStack.EMPTY));
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         return Described.use(level, pos, player);
     }
 

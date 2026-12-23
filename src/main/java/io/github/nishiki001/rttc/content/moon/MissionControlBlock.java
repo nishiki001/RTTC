@@ -9,7 +9,6 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -73,15 +72,7 @@ public class MissionControlBlock extends FacingElectricBlock implements Multiblo
     /** With an empty hand: what came back, a seat in the rocket, or how it is doing. Sneaking: the button. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server && player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof MissionControlBlockEntity control) {
-            if (control.unload(player) || control.board(server, player)) {
-                return InteractionResult.CONSUME;
-            }
-            if (player.isSecondaryUseActive()) {
-                control.launch(server);
-            }
-        }
-        return Described.use(level, pos, player, this, state.getValue(FACING));
+        return Described.use(level, pos, player);
     }
 
     @Override

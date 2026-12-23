@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.builder;
 
 import io.github.nishiki001.rttc.content.electric.AreaMachineBlockEntity;
 import io.github.nishiki001.rttc.kinetic.Digging;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -248,5 +249,11 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
         this.blueprint = ItemStack.parseOptional(registries, tag.getCompound("blueprint"));
         this.plan = null;
         this.next = 0;
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.button("gui.rttc.panel.take_blueprint", player -> player.getInventory().placeItemBackInInventory(insert(ItemStack.EMPTY)));
     }
 }

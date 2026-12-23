@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.parcel;
 
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -24,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** One order at a time. Whoever delivers often is paid better. */
-public class ParcelOfficeBlockEntity extends BlockEntity implements Described, Reading.Source {
+public class ParcelOfficeBlockEntity extends BlockEntity implements Panelled, Described, Reading.Source {
     /** Ticks until the next order. */
     public static final int WAIT = 1200;
     /** After so many parcels the pay has doubled, and stays there. */
@@ -206,5 +208,11 @@ public class ParcelOfficeBlockEntity extends BlockEntity implements Described, R
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.gauge(Panel.Look.ENERGY, () -> this.count == 0 ? 0 : (double) this.delivered / this.count, this::describe);
+        panel.button("gui.rttc.panel.pay", player -> player.getInventory().placeItemBackInInventory(takePay(Integer.MAX_VALUE, false))).button("gui.rttc.panel.refuse", player -> refuse());
     }
 }

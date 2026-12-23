@@ -43,12 +43,6 @@ public class MonsterMachineBlock extends FacingElectricBlock {
     /** Sneaking takes the bait out again. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof MonsterMachineBlockEntity machine) {
-            if (!level.isClientSide) {
-                player.getInventory().placeItemBackInInventory(machine.bait.takeAll());
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         return Described.use(level, pos, player);
     }
 

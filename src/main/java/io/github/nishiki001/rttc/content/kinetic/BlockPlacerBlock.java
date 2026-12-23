@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.content.kinetic;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -41,17 +40,6 @@ public class BlockPlacerBlock extends ArmBlock {
     }
 
     /** With sneaking and an empty hand it gives back what is in it. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof BlockPlacerBlockEntity placer)) {
-            return super.useWithoutItem(state, level, pos, player, hit);
-        }
-        if (!level.isClientSide) {
-            player.getInventory().placeItemBackInInventory(placer.items.extractItem(0, Integer.MAX_VALUE, false));
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof BlockPlacerBlockEntity placer) {

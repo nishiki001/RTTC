@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -63,6 +64,12 @@ public final class SteamSupply {
     @Nullable
     public Component problem() {
         return this.running ? null : Component.translatable(this.users > 1 ? "message.rttc.steam.no_pipe" : this.boiler == null ? "message.rttc.steam.no_boiler" : "message.rttc.steam.no_steam");
+    }
+
+    /** What is in the pipes' buffer, or in the boiler that it stands on. */
+    public void panel(Panel panel) {
+        panel.fluid(ModFluids.STEAM, () -> this.boiler != null ? this.boiler.reading().part() : (double) this.buffer.getFluidAmount() / this.buffer.getCapacity(),
+                () -> this.boiler != null ? this.boiler.describe() : Component.translatable("gui.rttc.panel.steam", 100 * this.buffer.getFluidAmount() / this.buffer.getCapacity()));
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

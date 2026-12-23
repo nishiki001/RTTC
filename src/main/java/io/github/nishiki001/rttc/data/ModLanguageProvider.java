@@ -76,7 +76,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.agitated_vat", "Agitated Vat");
         add("item.rttc.tanning_agent", "Tanning Agent");
         add("message.rttc.agitated_vat.open", "%s / %s buckets of water, %s tanning agent, %s rotten flesh");
-        add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Sneak and right-click with empty hands to seal it");
+        add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Ready to be sealed");
         add("message.rttc.agitated_vat.working", "%s%% done, about %s min left. It must keep turning");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
@@ -112,7 +112,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.block_placer.holds", "Holds %s %s");
         add("message.rttc.block_placer.empty", "It has no blocks");
         add("jei.rttc.block_breaker", "Breaks the block in front of it like an iron pickaxe and puts it out at the back, into an inventory if there is one. Needs 200 Nm. A redstone signal stops it.");
-        add("jei.rttc.block_placer", "Places the blocks it holds in front of it whenever there is room. Fill it by hand, or from hoppers and pipes; sneak and right-click with an empty hand to take them out. Needs 200 Nm. A redstone signal stops it.");
+        add("jei.rttc.block_placer", "Places the blocks it holds in front of it whenever there is room. Fill it by hand, or from hoppers and pipes. Needs 200 Nm. A redstone signal stops it.");
         add("block.rttc.station_rail", "Station Rail");
         add("block.rttc.steel_rail", "Steel Rail");
         add("block.rttc.routing_rail", "Routing Rail");
@@ -270,7 +270,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.builder.needs", "it still needs %s, from a chest next to it");
         add("message.rttc.builder.needs_more", "it still needs %s and %s other kinds, from a chest next to it");
         add("message.rttc.builder.taken", "%s (something else is in %s places)");
-        add("jei.rttc.builder", "Right-click it with a Blueprint and it builds that behind it, with blocks from chests next to it. The yellow box shows where. Sneak and right-click with an empty hand to take the Blueprint out. Every block takes 0.5 kJ. 100 V.");
+        add("jei.rttc.builder", "Right-click it with a Blueprint and it builds that behind it, with blocks from chests next to it. The yellow box shows where. Right-click to see what it needs, and to take the Blueprint out. Every block takes 0.5 kJ. 100 V.");
         add("jei.rttc.blueprint", "Put three Landmarks in an L around a building, and use this on the middle one. It copies up to 33×33 blocks, 16 high, or as high as a fourth Landmark says. What is inside of chests and machines isn't copied. A Builder builds it again.");
         add("block.rttc.filler", "Filler");
         add("message.rttc.filler.flatten", "Flatten");
@@ -285,7 +285,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.filler.no_space", "somebody is standing in the way");
         add("message.rttc.filler.working", "%s%%");
         add("message.rttc.filler.no_power", "it needs power with 100 V");
-        add("jei.rttc.filler", "Works between three Landmarks in an L, right beside the middle one. Sneak and right-click to choose: Flatten, Clear, Fill or Walls. It takes blocks from chests next to it, and what it digs comes out at its front. Every block takes 0.5 kJ. A redstone signal stops it.");
+        add("jei.rttc.filler", "Works between three Landmarks in an L, right beside the middle one. Choose on its screen: Flatten, Clear, Fill or Walls. It takes blocks from chests next to it, and what it digs comes out at its front. Every block takes 0.5 kJ. A redstone signal stops it.");
         add("block.rttc.solar_panel", "Solar Panel");
         add("message.rttc.solar_panel.running", "Makes %s W");
         add("message.rttc.solar_panel.dark", "No light");
@@ -545,9 +545,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.diesel", "%s buckets of diesel");
         add("message.rttc.moon.power", "power at 1000 V (%s %% charged)");
         add("message.rttc.moon.cargo", "Unload the rocket first");
-        add("message.rttc.moon.ready", "All systems go. Sneak and right-click to launch");
+        add("message.rttc.moon.ready", "All systems go");
         add("message.rttc.moon.no_sky", "Something is above the pad");
-        add("message.rttc.moon.countdown", "Launch in %s. Right-click with an empty hand to climb in");
+        add("message.rttc.moon.countdown", "Launch in %s. There is a seat for one");
         add("message.rttc.moon.aborted", "Launch aborted: the pad is damaged");
         add("message.rttc.moon.rising", "Lift-off!");
         add("message.rttc.moon.away", "On its way to the moon and back. Lands in %s:%s");
@@ -558,7 +558,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.collector.stopped", "Stopped by redstone");
         add("message.rttc.collector.no_power", "Needs 100 V");
         add("block.rttc.parcel_office", "Parcel Office");
-        add("jei.rttc.parcel_office", "Its front shows what somebody wants, and how much. Right-click with it or send it through a pipe, and take the emeralds with an empty hand. Sneak and right-click to refuse. The more parcels, the better the pay.");
+        add("jei.rttc.parcel_office", "Its front shows what somebody wants, and how much. Right-click with it or send it through a pipe, and take the emeralds or refuse on its screen. The more parcels, the better the pay.");
         add("message.rttc.parcel_office.waiting", "The next order comes soon. Parcels sent: %s");
         add("message.rttc.parcel_office.wanted", "%s of %s %s, for %s emeralds");
         add("message.rttc.gauge.parcel", "Parcel: %2$s / %3$s");
@@ -573,7 +573,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.liquid_experience", "Liquid Experience");
         add("item.rttc.liquid_experience_bucket", "Bucket of Liquid Experience");
         add("message.rttc.experience_drain", "%s of %s points");
-        add("jei.rttc.experience_drain", "Right-click with an empty hand to put a level in, sneak and right-click to take one out. It also takes orbs that fall on it, and fills Glass Bottles. A bucket holds 50 points.");
+        add("jei.rttc.experience_drain", "Stores your levels: right-click to put them in and take them out. It also takes orbs that fall on it, and fills Glass Bottles. A bucket holds 50 points.");
         add("block.rttc.neon_sign", "Neon Sign");
         add("message.rttc.neon_sign", "Use a named Name Tag to write, and a dye to change the colour");
         add("jei.rttc.neon_sign", "Hang it on a wall. A Name Tag that was named in an anvil writes on it, a dye changes the colour, and you keep the tag. Redstone puts it out.");
@@ -955,6 +955,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates come out at its front. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
         add("block.rttc.drill", "Steam Drill");
+        add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
+        for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},
+                {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"},
+                {"open", "Open"}, {"seal", "Seal"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
+                {"refuse", "Refuse"}, {"store_level", "Store a level"}, {"take_level", "Take a level"}}) {
+            add("gui.rttc.panel." + text[0], text[1]);
+        }
         add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
         add("message.rttc.pump.forbidden", "It isn't allowed to take blocks away here");
         add("message.rttc.pump.no_room", "Nothing next to it has room for more");

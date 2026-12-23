@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -32,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
  * ground stays as it is. Leaves alone what can't be broken, what has an inventory, and what a protection mod forbids. It digs like an iron
  * pickaxe, and also leaves alone what that gets nothing from.
  */
-public class DrillBlockEntity extends GathererBlockEntity {
+public class DrillBlockEntity extends GathererBlockEntity implements Panelled {
     public static final int POWER = 1000;
     /** How far from the hole it reaches ores, in blocks to each side. */
     public static final int RADIUS = 7;
@@ -206,5 +208,10 @@ public class DrillBlockEntity extends GathererBlockEntity {
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this);
     }
 }

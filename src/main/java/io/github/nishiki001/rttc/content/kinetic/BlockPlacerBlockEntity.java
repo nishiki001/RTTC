@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,7 +23,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Holds one stack of blocks. A redstone signal stops it. */
-public class BlockPlacerBlockEntity extends BlockEntity implements KineticMachine {
+public class BlockPlacerBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 200;
     /** In ticks at 1 rad/s, and after it couldn't. */
     private static final int WORK = 20, REST = 40, CHECK = 4;
@@ -109,5 +111,10 @@ public class BlockPlacerBlockEntity extends BlockEntity implements KineticMachin
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.items.deserializeNBT(registries, tag.getCompound("items"));
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this).in(this.items, 0);
     }
 }

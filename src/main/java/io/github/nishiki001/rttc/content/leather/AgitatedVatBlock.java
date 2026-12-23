@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -96,25 +95,6 @@ public class AgitatedVatBlock extends KineticBlock implements EntityBlock {
     }
 
     /** Sneaking puts the lid on or takes it off; otherwise takes out what is done, or tells how it is going. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof AgitatedVatBlockEntity vat) {
-            if (player.isSecondaryUseActive() && (state.getValue(SEALED) || vat.canSeal())) {
-                if (!level.isClientSide) {
-                    vat.setSealed(!state.getValue(SEALED));
-                }
-                return InteractionResult.sidedSuccess(level.isClientSide);
-            }
-            if (vat.hasResult()) {
-                if (!level.isClientSide) {
-                    player.getInventory().placeItemBackInInventory(vat.takeResult());
-                }
-                return InteractionResult.sidedSuccess(level.isClientSide);
-            }
-        }
-        return super.useWithoutItem(state, level, pos, player, hit);
-    }
-
     /** Things can be thrown in. */
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {

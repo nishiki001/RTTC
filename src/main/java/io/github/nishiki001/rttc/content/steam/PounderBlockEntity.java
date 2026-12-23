@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public abstract class PounderBlockEntity<R extends ProcessingRecipe> extends ProcessorBlockEntity<R> {
+public abstract class PounderBlockEntity<R extends ProcessingRecipe> extends ProcessorBlockEntity<R> implements Panelled {
     private final Spin cam;
     private final MultiblockWatch watch;
 

@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -19,7 +21,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
 /** Digs like an iron pickaxe, and leaves alone what that gets nothing from. A redstone signal stops it. */
-public class BlockBreakerBlockEntity extends GathererBlockEntity {
+public class BlockBreakerBlockEntity extends GathererBlockEntity implements Panelled {
     public static final int POWER = 200;
     private static final ItemStack TOOL = new ItemStack(Items.IRON_PICKAXE);
     /** In ticks at 1 rad/s: 1.5 s for stone, never more than 10 s. */
@@ -106,5 +108,10 @@ public class BlockBreakerBlockEntity extends GathererBlockEntity {
             showCracks(server, -1);
         }
         super.setRemoved();
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this);
     }
 }

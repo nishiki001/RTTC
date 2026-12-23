@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.experience;
 
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.minecraft.core.component.DataComponentMap;
@@ -20,7 +22,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Holds liquid experience. Pipes and actuators may fill and empty it. */
-public class ExperienceDrainBlockEntity extends BlockEntity implements Described {
+public class ExperienceDrainBlockEntity extends BlockEntity implements Panelled, Described {
     /** Enough for level 40. */
     static final int CAPACITY = 64 * FluidType.BUCKET_VOLUME;
     /** In points. A bottle gives 3 to 11, so 7 on average. */
@@ -125,5 +127,10 @@ public class ExperienceDrainBlockEntity extends BlockEntity implements Described
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.tank.readFromNBT(registries, tag);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.tank(this.tank).button("gui.rttc.panel.store_level", this::take).button("gui.rttc.panel.take_level", this::give);
     }
 }

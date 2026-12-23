@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.anchor;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Holds a ticket for every chunk around it, which the level saves. It counts only the time in which it does. */
-public class WorldAnchorBlockEntity extends BlockEntity implements Described {
+public class WorldAnchorBlockEntity extends BlockEntity implements Panelled, Described {
     public static final TicketController TICKETS = new TicketController(RTTC.id("world_anchor"));
     /** How many chunks it reaches in each direction. */
     public static final int REACH = 1;
@@ -84,5 +86,10 @@ public class WorldAnchorBlockEntity extends BlockEntity implements Described {
         super.loadAdditional(tag, registries);
         this.pearls.deserializeNBT(registries, tag.getCompound("pearls"));
         this.left = tag.getInt("left");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.in(this.pearls, 0).gauge(Panel.Look.ENERGY, () -> (double) this.left / PEARL, this::describe);
     }
 }

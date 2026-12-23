@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
@@ -154,5 +155,11 @@ public class RefineryBlockEntity extends ElectricBlockEntity implements HatchedM
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.tank(this.oil).tank(this.diesel).tank(this.tar);
     }
 }

@@ -45,6 +45,6 @@ public class TeslaCoilBlock extends ElectricBlock implements MultiblockControlle
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return Described.use(level, pos, player, this, FRONT);
+        return Described.use(level, pos, player);
     }
 }

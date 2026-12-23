@@ -30,11 +30,7 @@ public class FillerBlock extends AreaMachineBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().isEmpty() && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof FillerBlockEntity filler) {
-            if (player.isShiftKeyDown()) {
-                player.displayClientMessage(filler.nextMode(), true);
-                return InteractionResult.CONSUME;
-            }
+        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof FillerBlockEntity filler) {
             filler.lookAgain(server);
         }
         return Described.use(level, pos, player);

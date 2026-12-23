@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -9,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** Fills the store of its terminal. How much it makes depends on its coils. */
-public class AlternatorBlockEntity extends GeneratorBlockEntity {
+public class AlternatorBlockEntity extends GeneratorBlockEntity implements Panelled {
     /** In Nm. */
     public static final int POWER = 16_000;
     /** With copper coils, in W for each rad/s. */
@@ -43,5 +45,10 @@ public class AlternatorBlockEntity extends GeneratorBlockEntity {
     @Override
     BlockPos storePos() {
         return this.worldPosition.relative(getBlockState().getValue(FacingMachineBlock.FACING).getOpposite(), AlternatorBlock.TERMINAL);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this).energy(this::store);
     }
 }

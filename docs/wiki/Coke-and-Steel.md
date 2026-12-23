@@ -25,10 +25,10 @@ Oven block, `.` stays empty. An old oven of Fire Bricks still works.
 | Log | Charcoal | 100 mB |
 
 - One takes **30 seconds**. Several ovens side by side are worth their bricks.
-- **By hand:** right-click the front with coal or logs, with an empty hand to take out what is done, and with a bucket for the creosote.
+- **By hand:** right-click the front for its screen. A bucket takes the creosote.
 - **With machines:** hoppers and [pipes](Pipes.md) bring coal to the front. A [Mechanical Actuator](Pipes.md#mechanical-actuator) takes out the coke at the front or from below, and the creosote at the hatch on top.
 - It holds 8 buckets of creosote. When it is full, it goes on, and the rest burns off.
-- With an empty hand it also shows what is missing, or how it is doing.
+- As long as something of the walls is missing, a right-click shows what.
 
 ## Creosote
 

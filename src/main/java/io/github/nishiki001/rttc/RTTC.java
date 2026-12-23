@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import io.github.nishiki001.rttc.content.rail.Horn;
+import io.github.nishiki001.rttc.machine.PanelPayload;
 import net.neoforged.bus.api.EventPriority;
 import io.github.nishiki001.rttc.content.storm.LightningCollectorBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -61,6 +62,7 @@ public final class RTTC {
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);
         modBus.addListener(FlashPayload::register);
+        modBus.addListener(PanelPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);

@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
@@ -34,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
  * It makes enough for two users at once; more of them drain it. A {@link LargeBoilerBlockEntity} is as much as several of them.
  */
-public class BoilerBlockEntity extends BlockEntity implements Reading.Source, Described {
+public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.Source, Described {
     /** For a boiler of size 1. Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
@@ -229,5 +231,14 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
         this.heat = tag.getInt("heat");
         this.heating = !tag.contains("heating") || tag.getBoolean("heating");
         this.pressure = this.steam >= READY * this.size || this.steam > 0 && tag.getBoolean("pressure");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.in(this.fuel, 0).tank(this.tank);
+        if (this.warmUp > 0) {
+            panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / this.warmUp, () -> Component.translatable("gui.rttc.panel.heat", 100 * this.heat / this.warmUp));
+        }
+        panel.fluid(ModFluids.STEAM, () -> this.steam / (double) (FULL * this.size), () -> Component.translatable("gui.rttc.panel.steam", 100 * this.steam / (FULL * this.size)));
     }
 }

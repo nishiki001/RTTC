@@ -14,7 +14,10 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 - Machines come first: a [tank](Tanks.md) only gets the steam above half pressure.
 - When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
-- Right-click with an empty hand to see how it is doing. It can't explode.
+- Right-click for its screen: coal, water, steam, and how it is doing. It can't explode.
+
+![The screen of a large boiler: water, heat, steam and coal](images/boiler_screen.png)
+
 
 ## Large Boilers
 
@@ -76,7 +79,7 @@ Casing, `H` the Fluid Hatch, `S` a Block of Steel, `E` the Beam Engine block. `.
 
 - **Steam** comes in at the back, through a [fluid pipe](Pipes.md#fluid-pipes) from the top of a large boiler. A boiler that only touches it isn't enough.
 - The **shaft** comes out at the front. Use **steel shafts**: it breaks all the others, even when nothing needs its power.
-- Right-click the Beam Engine block with an empty hand to see what is missing.
+- Right-click the Beam Engine block: it shows what is missing, or how it is doing.
 
 ## Trip Hammer
 
@@ -96,7 +99,7 @@ Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for th
 
 - The shaft goes in at the **back** of the Trip Hammer block, or from below.
 - Ingots go into that block, by hand, hopper or [pipe](Pipes.md), or thrown on top. Plates come out at its front.
-- Right-click it with an empty hand: it shows what is missing, or how it is doing.
+- Right-click it: it shows what is missing, or its screen with what goes in and what comes out.
 
 ## Stamp Mill
 
@@ -181,7 +184,7 @@ blocks to each side: a bucket a second at 1 rad/s.
 
 - It fills everything connected with the block below it, up to **16 blocks to each side**, and never higher than right below itself. Make sure the hole has walls.
 - It needs no power. A **redstone signal shuts it**.
-- Right-click it with an empty hand to see what it is doing. When all is full, it looks again after 10 seconds, then less and less often, at least every 3 minutes.
+- Its screen shows how much it pumps: 1000 mB a second for every rad/s. When all is full, it looks again after 10 seconds, then less and less often, at least every 3 minutes.
 - In the Nether it takes no water.
 
 ## Steam Drill
@@ -204,7 +207,7 @@ Casing Wall, `I` the Block of Iron, `D` the Steam Drill block, which stands in f
 - It needs a shaft with **1000 Nm** from a steam engine at the side or top of the Steam Drill block.
 - What it digs comes out at the **front**: put a chest or a [pipe](Pipes.md) there. If there is no room, it waits.
 - It drills a block in 4 seconds and takes 3 seconds for each ore. Caves go faster.
-- Right-click it with an empty hand to see how deep it is and how many ores it has found.
+- Right-click it to see how deep it is and how many ores it has found.
 
 It digs like an iron pickaxe, so it leaves obsidian alone, and also everything with something in it, like chests.
 

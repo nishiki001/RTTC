@@ -2,14 +2,13 @@ package io.github.nishiki001.rttc.content.steel;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -23,7 +22,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 /** Bakes coal into coke. It has no screen: click it with coal, with an empty hand for the coke, and with a bucket for the creosote. */
@@ -76,19 +74,7 @@ public class CokeOvenBlock extends FireboxBlock implements MultiblockController 
     /** Gives out what is done, or else tells how it is doing. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (level instanceof ServerLevel server && MultiblockFeedback.check(server, player, this, pos, state.getValue(FACING))
-                && level.getBlockEntity(pos) instanceof CokeOvenBlockEntity oven) {
-            ItemStack made = oven.items.extractItem(CokeOvenBlockEntity.OUTPUT, Integer.MAX_VALUE, false);
-            if (made.isEmpty()) {
-                player.displayClientMessage(oven.describe(), true);
-            } else {
-                ItemHandlerHelper.giveItemToPlayer(player, made);
-            }
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Described.use(level, pos, player);
     }
 
     @Override

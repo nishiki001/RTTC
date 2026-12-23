@@ -62,7 +62,7 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 - It needs **100 V and 4 kW**. Light doesn't matter, but somebody has to be **within 120 blocks**: the game takes monsters away when everybody is further off.
 - It waits when there are 8 of the kind within 8 blocks, or when there is no floor with room around it.
-- A **redstone signal stops it**. Sneak and right-click with an empty hand to take the items out.
+- A **redstone signal stops it**. Right-click for its slot.
 
 ## Sentry Gun
 
@@ -78,4 +78,4 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 - Right-click it with Arrows of any kind, also with potions on them. A hopper or an [item pipe](Pipes.md) can bring them, too. You can pick up the ones that missed.
 - It needs 100 V, and 0.5 kJ for every shot. See [Electricity](Electricity.md).
-- A redstone signal turns it off. **Sneak and right-click** it with an empty hand to take the Arrows out.
+- A redstone signal turns it off. Right-click for its slot, to put Arrows in or take them out.

@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -139,5 +140,11 @@ public class MonsterMachineBlockEntity extends ElectricBlockEntity implements De
         this.monster = EntityType.byString(tag.getString("monster")).orElse(null);
         this.left = this.monster == null ? 0 : tag.getInt("left");
         this.done = tag.getInt("done");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.in(this.bait, 0).gauge(Panel.Look.SHAFT, () -> (double) this.done / SECONDS, this::describe);
     }
 }

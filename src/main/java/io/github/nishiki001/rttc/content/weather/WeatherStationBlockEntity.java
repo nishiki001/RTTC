@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.weather;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -14,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ServerLevelData;
 
 /** Vanilla knows in advance when the weather will change. So does this. */
-public class WeatherStationBlockEntity extends BlockEntity implements Described, Reading.Source {
+public class WeatherStationBlockEntity extends BlockEntity implements Panelled, Described, Reading.Source {
     private static final int INTERVAL = 40, MINUTE = 1200;
 
     enum Weather {
@@ -77,5 +79,10 @@ public class WeatherStationBlockEntity extends BlockEntity implements Described,
         Weather weather = weather();
         int minutes = minutes(weather);
         return new Reading(weather.signal / 15.0, (weather == Weather.CLEAR ? "SUN" : weather == Weather.RAIN ? "RAIN" : "STORM") + (minutes < 0 ? "" : " " + minutes + "m"), describe());
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.gauge(Panel.Look.ENERGY, () -> reading().part(), this::describe);
     }
 }

@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.steel;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -80,11 +81,7 @@ public final class SteelTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, held);
         BlockPos pos = h.absolutePos(CONTROLLER);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
-        if (held.isEmpty()) {
-            h.getLevel().getBlockState(pos).useWithoutItem(h.getLevel(), player, hit);
-        } else {
-            h.getLevel().getBlockState(pos).useItemOn(held, h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
-        }
+        h.getLevel().getBlockState(pos).useItemOn(held, h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
         return player.getMainHandItem();
     }
 
@@ -97,7 +94,8 @@ public final class SteelTests {
             h.assertTrue(oven.items.getStackInSlot(CokeOvenBlockEntity.OUTPUT).is(ModItems.COKE), "should make coke");
             h.assertTrue(oven.tank.getFluidAmount() == 250, "should make creosote");
             Player player = h.makeMockPlayer(GameType.SURVIVAL);
-            h.assertTrue(click(h, player, ItemStack.EMPTY).is(ModItems.COKE), "an empty hand should get the coke");
+            new PanelMenu(1, player.getInventory(), oven).quickMoveStack(player, CokeOvenBlockEntity.OUTPUT);
+            h.assertTrue(player.getInventory().countItem(ModItems.COKE.get()) == 1 && oven.items.getStackInSlot(CokeOvenBlockEntity.OUTPUT).isEmpty(), "should get the coke out of its slot");
             h.assertTrue(click(h, player, new ItemStack(Items.COAL, 3)).isEmpty() && oven.items.getStackInSlot(CokeOvenBlockEntity.INPUT).getCount() == 4,
                     "should take coal by hand");
             oven.tank.fill(new FluidStack(ModFluids.CREOSOTE.source, 750), IFluidHandler.FluidAction.EXECUTE);

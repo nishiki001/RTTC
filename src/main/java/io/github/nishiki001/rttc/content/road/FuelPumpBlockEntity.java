@@ -4,6 +4,8 @@ import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Locale;
@@ -24,7 +26,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /** Looks around once a second, and only if it has any. */
-public class FuelPumpBlockEntity extends BlockEntity implements Described, Reading.Source {
+public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Described, Reading.Source {
     public static final int BUCKETS = 16;
     /** In blocks to every side. */
     public static final int RANGE = 3;
@@ -71,5 +73,10 @@ public class FuelPumpBlockEntity extends BlockEntity implements Described, Readi
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.tank.readFromNBT(registries, tag.getCompound("diesel"));
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.tank(this.tank);
     }
 }

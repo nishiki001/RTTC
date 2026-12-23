@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Ejector;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -100,5 +101,11 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
         this.made = ItemStack.parseOptional(registries, tag.getCompound("made"));
         this.done = tag.getInt("done");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.tank(this.tank);
     }
 }

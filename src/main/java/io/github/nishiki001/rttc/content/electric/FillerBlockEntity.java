@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.machine.Panel;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.core.component.DataComponents;
 import io.github.nishiki001.rttc.kinetic.Digging;
@@ -228,5 +229,11 @@ public class FillerBlockEntity extends AreaMachineBlockEntity {
         this.marked = a.length == 6 ? new BoundingBox(a[0], a[1], a[2], a[3], a[4], a[5]) : null;
         this.mode = Mode.values()[Math.floorMod(tag.getInt("mode"), Mode.values().length)];
         this.output.load(tag, registries);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.button(() -> this.mode.title(), player -> nextMode());
     }
 }

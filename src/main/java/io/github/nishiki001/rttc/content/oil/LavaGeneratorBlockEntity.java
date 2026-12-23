@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.electric.Outlets;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -81,5 +82,11 @@ public class LavaGeneratorBlockEntity extends ElectricBlockEntity implements Des
         super.loadAdditional(tag, registries);
         this.lava.readFromNBT(registries, tag.getCompound("lava"));
         this.burning = tag.getInt("burning");
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.tank(this.lava);
     }
 }

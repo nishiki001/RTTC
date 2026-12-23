@@ -17,11 +17,11 @@ What to do with all those plates? Sell them.
 You don't have to send anything: the parcel goes off by itself when it is full, and the pay is in the box at once.
 
 1. **Right-click** with the goods, or bring them with a hopper or an [item pipe](Pipes.md). It takes only what is wanted, as new, and no more.
-2. When the parcel is full, **right-click with an empty hand** to take the emeralds. Hoppers and [actuators](Pipes.md#mechanical-actuator) can take them, too.
+2. When the parcel is full, right-click and press **Take the pay** for the emeralds. Hoppers and [actuators](Pipes.md#mechanical-actuator) can take them, too.
 3. The next order comes **a minute later**.
 
 - **The pay gets better** with every parcel, until it has doubled after 20.
-- **Sneak and right-click** with an empty hand to refuse an order. You get back what was already in the parcel.
+- Press **Refuse** on its screen if you don't want an order. You get back what was already in the parcel.
 - A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows how full the parcel is.
 
 What they may order, and what they pay a new office:

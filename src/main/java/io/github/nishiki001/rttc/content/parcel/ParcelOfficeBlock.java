@@ -68,13 +68,6 @@ public class ParcelOfficeBlock extends TurnableBlock implements EntityBlock {
     /** With an empty hand: the pay. Sneaking: no, thank you. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ParcelOfficeBlockEntity office && player.getMainHandItem().isEmpty()) {
-            if (player.isSecondaryUseActive()) {
-                office.refuse();
-            } else {
-                player.getInventory().placeItemBackInInventory(office.takePay(Integer.MAX_VALUE, false));
-            }
-        }
         return Described.use(level, pos, player);
     }
 

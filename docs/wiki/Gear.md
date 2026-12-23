@@ -146,7 +146,7 @@ It stops at chests, machines and everything else that has something inside. It a
 ## World Anchor
 
 Machines stop when nobody is near. A world anchor **keeps the 3x3 chunks around it loaded**, so a quarry, a farm or a station goes on without you. It burns an **ender pearl every 4 hours**: right-click it with pearls, or
-let a hopper do it. A redstone signal turns it off and saves the pearls. Right-click it with an empty hand to see how long it will last.
+let a hopper do it. A redstone signal turns it off and saves the pearls. Right-click it to see how long it will last.
 
 ## Reinforced Stone and Glass
 

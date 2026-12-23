@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Fills slowly from the cables and gives it away quickly. The cables bring the power, so it doesn't tick. */
-public class ChargingPadBlockEntity extends BlockEntity implements Described {
+public class ChargingPadBlockEntity extends BlockEntity implements Panelled, Described {
     /** In J, and in W: what comes in, and what goes out. */
     public static final int CAPACITY = 200_000, WATTS_IN = 2000, WATTS_OUT = 20_000;
 
@@ -64,5 +66,10 @@ public class ChargingPadBlockEntity extends BlockEntity implements Described {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.energy.load(tag);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.energy(this.energy);
     }
 }

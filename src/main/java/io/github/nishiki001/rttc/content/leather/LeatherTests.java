@@ -150,24 +150,15 @@ public final class LeatherTests {
         h.assertTrue(vat.tank.getFluidAmount() == 1000 && player.getMainHandItem().is(Items.BUCKET), "should empty the bucket");
         click(h, player, new ItemStack(ModItems.TANNING_AGENT.get(), 6));
         h.assertTrue(player.getMainHandItem().getCount() == 2, "should take 4 tanning agents");
-        player.setShiftKeyDown(true);
-        click(h, player, ItemStack.EMPTY);
-        h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false); // no flesh yet
-        player.setShiftKeyDown(false);
+        h.assertFalse(vat.canSeal(), "no flesh yet");
         click(h, player, new ItemStack(Items.ROTTEN_FLESH, 2));
-        player.setShiftKeyDown(true);
-        click(h, player, ItemStack.EMPTY);
-        h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, true);
+        h.assertTrue(vat.canSeal(), "has all it needs");
+        vat.setSealed(true);
         BlockPos pos = h.absolutePos(VAT);
         h.assertTrue(h.getLevel().getBlockState(pos).useItemOn(new ItemStack(Items.WATER_BUCKET), h.getLevel(), player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)).consumesAction(), "a bucket must not be poured over the lid");
         h.assertTrue(vat.tank.getFluidAmount() == 1000, "nor into it");
-        click(h, player, ItemStack.EMPTY);
-        h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false);
-        player.setShiftKeyDown(false);
-        vat.items.setStackInSlot(AgitatedVatBlockEntity.RESULT, new ItemStack(Items.LEATHER, 5));
-        click(h, player, ItemStack.EMPTY);
-        h.assertTrue(player.getInventory().countItem(Items.LEATHER) == 5 && !vat.hasResult(), "should hand out the leather");
+        vat.setSealed(false);
         player.getAbilities().instabuild = true;
         ItemStack creative = new ItemStack(Items.ROTTEN_FLESH, 2);
         click(h, player, creative);

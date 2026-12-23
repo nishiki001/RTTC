@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -113,5 +114,10 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
             }
         }
         return false;
+    }
+
+    /** For those that are {@link io.github.nishiki001.rttc.machine.Panelled}; the crudest ones have no screen. */
+    public void panel(Panel panel) {
+        panel.shaft(this).machine(this, this::progress);
     }
 }

@@ -110,7 +110,7 @@ A crafting table that a shaft turns: **one craft in 4 seconds** at 1 rad/s, with
 The **Block Breaker** breaks whatever is in front of it, like an iron pickaxe, again and again: 1.5 seconds for stone at 1 rad/s, at 2 rad/s half of that. What it gets comes out at the **back**, into a chest,
 [crate](Crates.md) or pipe if there is one. With lava and water that is a cobblestone machine. It leaves alone what has something inside, and what an iron pickaxe gets nothing from.
 
-The **Block Placer** puts blocks in front of it **whenever there is room**, one a second at 1 rad/s. It holds one stack: right-click it with blocks, or let hoppers and pipes fill it. Sneak and right-click with an empty hand to take them out.
+The **Block Placer** puts blocks in front of it **whenever there is room**, one a second at 1 rad/s. It holds one stack: right-click it with blocks, use its slot, or let hoppers and pipes fill it.
 It also plants saplings and seeds.
 
 - Shafts go into the four sides between front and back.

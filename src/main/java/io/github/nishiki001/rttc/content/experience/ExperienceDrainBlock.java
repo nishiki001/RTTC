@@ -78,11 +78,6 @@ public class ExperienceDrainBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ExperienceDrainBlockEntity drain) {
-            if (player.getMainHandItem().isEmpty() && (player.isSecondaryUseActive() ? drain.give(player) : drain.take(player))) {
-                level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.5F, player.isSecondaryUseActive() ? 1.2F : 0.6F);
-            }
-        }
         return Described.use(level, pos, player);
     }
 }

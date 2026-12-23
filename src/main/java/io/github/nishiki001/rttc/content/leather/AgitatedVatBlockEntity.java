@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Spin;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -38,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
  * Water, tanning agent, hides and leather. Sealed, it needs power and works for {@link #TICKS}; when the shafts stop for longer than a moment,
  * it starts over, but nothing in it is lost. Only the sealed vat ticks.
  */
-public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachine {
+public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 200;
     public static final int TICKS = 12000; // 10 min at 1 rad/s
     public static final int BUCKETS = 4;
@@ -249,5 +251,16 @@ public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachin
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.shaft(this).tank(this.tank).in(this.items, AGENT).in(this.items, HIDES).out(this.items, RESULT);
+        panel.progress(() -> (double) this.progress / TICKS).lockedWhile(this::isSealed);
+        panel.button(() -> Component.translatable(isSealed() ? "gui.rttc.panel.open" : "gui.rttc.panel.seal"), player -> {
+            if (isSealed() || canSeal()) {
+                setSealed(!isSealed());
+            }
+        });
     }
 }
