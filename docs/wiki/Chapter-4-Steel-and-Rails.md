@@ -73,6 +73,6 @@ you have about 40 steel, a few buckets of creosote, tin and redstone.
 
 ## On the side
 
-[Belts, fans and a lift](Conveyor-Belts.md), a [harvester](Farming.md#harvester) and a [tree saw](Farming.md#tree-saw), a [steamboat](Steamboat.md), and [catwalks and beams](Factory.md) so that it looks like a factory, too.
+[Belts, fans and a lift](Conveyor-Belts.md), a [steamboat](Steamboat.md), and [catwalks and beams](Factory.md) so that it looks like a factory, too.
 
 Next: **[5. Electricity](Chapter-5-Electricity.md)**

@@ -45,6 +45,7 @@
     "rttc:block_placer",
     "rttc:roller_shutter",
     "rttc:mechanical_actuator",
+    "rttc:cultivator",
     "rttc:nuclear_reactor",
     "rttc:white_neon_tube",
     "rttc:orange_neon_tube",

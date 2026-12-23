@@ -71,9 +71,13 @@ public class FruitLeavesBlock extends LeavesBlock {
         }
     }
 
+    public static boolean isGrowing(BlockState state, BlockPos pos) {
+        return isAlive(state) && state.getValue(STAGE) < RIPE && bears(pos);
+    }
+
     /** One stage further, if it bears fruit and isn't ripe yet. */
     public void grow(BlockState state, ServerLevel level, BlockPos pos) {
-        if (isAlive(state) && state.getValue(STAGE) < RIPE && bears(pos)) {
+        if (isGrowing(state, pos)) {
             level.setBlock(pos, state.cycle(STAGE), Block.UPDATE_CLIENTS);
         }
     }

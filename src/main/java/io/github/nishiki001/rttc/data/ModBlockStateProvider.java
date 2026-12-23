@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
@@ -227,8 +228,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         whistle();
         calliope();
         sprinkler();
-        harvester();
-        treeSaw();
+        cultivator();
         fan();
         arm(ModBlocks.BLOCK_BREAKER.get(), "block_breaker");
         arm(ModBlocks.BLOCK_PLACER.get(), "block_placer");
@@ -1496,36 +1496,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SPRINKLER.get(), model);
     }
 
-    /** The hub; the renderer draws the arms, three times as big as their model. */
-    private void harvester() {
-        BlockModelBuilder model = part("harvester", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
-        box(model, "#metal", 2, 6, 2, 14, 16, 14);
-        box(model, "#iron", 6, 0, 6, 10, 6, 10);
-        box(model, "#iron", 4, 8, 1, 12, 15, 2);
-        box(model, "#dark", 5, 9, 0.9F, 11, 14, 1);
-        horizontalBlock(ModBlocks.HARVESTER.get(), state -> model);
-        BlockModelBuilder arms = part("harvester_arms", "treated_planks").texture("iron", mcLoc("block/iron_block"));
-        largeBox(arms, "#metal", -16, 7.6F, 7.6F, 32, 8.4F, 8.4F);
-        largeBox(arms, "#metal", 7.6F, 7.6F, -16, 8.4F, 8.4F, 32);
-        largeBox(arms, "#iron", -15, 7.8F, 8.4F, 3, 8, 10);
-        largeBox(arms, "#iron", 13, 7.8F, 6, 31, 8, 7.6F);
-        largeBox(arms, "#iron", 6, 7.8F, -15, 7.6F, 8, 3);
-        largeBox(arms, "#iron", 8.4F, 7.8F, 13, 10, 8, 31);
+    /** The controller, and what stands on the roof. */
+    private void cultivator() {
+        ResourceLocation bricks = mcLoc("block/bricks");
+        ModelFile off = models().orientable("cultivator", bricks, modLoc("block/cultivator_front"), bricks), on = models().orientable("cultivator_on", bricks, modLoc("block/cultivator_front_on"), bricks);
+        horizontalBlock(ModBlocks.CULTIVATOR.get(), state -> state.getValue(CultivatorBlock.LIT) ? on : off);
+        BlockModelBuilder boom = part("cultivator_boom", "steel_beam").texture("iron", mcLoc("block/iron_block"));
+        box(boom, "#iron", 4, 0, 4, 12, 2, 12);
+        box(boom, "#metal", 6, 2, 6, 10, 13, 10);
+        largeBox(boom, "#metal", -14, 10, 7, 30, 12, 9);
+        largeBox(boom, "#metal", 7, 10, -14, 9, 12, 30);
+        for (int end : new int[] {-14, 28}) {
+            largeBox(boom, "#iron", end, 6, 7, end + 2, 10, 9);
+            largeBox(boom, "#iron", 7, 6, end, 9, 10, end + 2);
+        }
+        simpleBlock(ModBlocks.CULTIVATOR_BOOM.get(), boom);
+        BlockModelBuilder hygrometer = roofBox("hygrometer");
+        box(hygrometer, "#iron", 7, 8, 7, 9, 13, 9);
+        box(hygrometer, "#iron", 4, 13, 4, 12, 14, 12);
+        simpleBlock(ModBlocks.HYGROMETER.get(), hygrometer);
+        BlockModelBuilder sensor = roofBox("acidity_sensor");
+        box(sensor, "#iron", 4, 8, 4, 5, 14, 5);
+        box(sensor, "#iron", 11, 8, 11, 12, 11, 12);
+        simpleBlock(ModBlocks.ACIDITY_SENSOR.get(), sensor);
+        BlockModelBuilder motor = part("second_motor", "machine_casing").texture("winding", modLoc("block/copper_winding")).texture("iron", mcLoc("block/iron_block"));
+        box(motor, "#metal", 3, 0, 3, 13, 3, 13);
+        box(motor, "#winding", 4, 3, 4, 12, 10, 12);
+        box(motor, "#metal", 3, 10, 3, 13, 12, 13);
+        box(motor, "#iron", 7, 12, 7, 9, 14, 9);
+        simpleBlock(ModBlocks.SECOND_MOTOR.get(), motor);
     }
 
-    /** A blade that lies flat, half out of its box. */
-    private void treeSaw() {
-        ModelFile still = treeSaw("tree_saw", ""), turning = treeSaw("tree_saw_turning", "_turning");
-        horizontalBlock(ModBlocks.TREE_SAW.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
-    }
-
-    private ModelFile treeSaw(String name, String suffix) {
-        BlockModelBuilder model = part(name, "treated_planks").renderType("cutout").texture("iron", mcLoc("block/iron_block")).texture("blade", modLoc("block/saw_blade" + suffix));
-        box(model, "#metal", 0, 0, 4, 16, 16, 16);
-        box(model, "#iron", 1, 6, 2, 15, 7.5F, 4);
-        box(model, "#iron", 1, 8.5F, 2, 15, 10, 4);
-        return model.element().from(0, 8, -8).to(16, 8, 8).face(Direction.UP).uvs(0, 0, 16, 16).texture("#blade").end()
-                .face(Direction.DOWN).uvs(0, 16, 16, 0).texture("#blade").end().end();
+    /** A box with a dial on each side. */
+    private BlockModelBuilder roofBox(String name) {
+        BlockModelBuilder model = part(name, "machine_casing").texture("iron", mcLoc("block/iron_block")).texture("dial", modLoc("block/" + name));
+        return model.element().from(3, 0, 3).to(13, 8, 13).allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#metal" : "#dial")
+                .uvs(3, side.getAxis().isVertical() ? 3 : 8, 13, side.getAxis().isVertical() ? 13 : 16)).end();
     }
 
     /** A drum of rope in a wooden box; and the cage that hangs on it, which an entity renderer draws. */

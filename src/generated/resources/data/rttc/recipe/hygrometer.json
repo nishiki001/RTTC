@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    " G ",
+    "PCP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:hygrometer"
+  }
+}

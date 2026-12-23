@@ -301,6 +301,8 @@ public final class ModItems {
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_GENERATOR, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR), CULTIVATOR_BOOM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR_BOOM),
+            HYGROMETER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HYGROMETER), ACIDITY_SENSOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACIDITY_SENSOR), SECOND_MOTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SECOND_MOTOR);
     public static final DeferredItem<BlockItem> ASPHALT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT), ASPHALT_SLAB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_SLAB);
     public static final DeferredItem<ManualItem> MANUAL = ModRegistries.ITEMS.registerItem("manual", ManualItem::new);
     public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));
@@ -402,8 +404,6 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_PLACER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HARVESTER));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREE_SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));

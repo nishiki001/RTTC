@@ -85,6 +85,11 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.CULTIVATOR.get());
+                        out.accept(ModItems.CULTIVATOR_BOOM.get());
+                        out.accept(ModItems.HYGROMETER.get());
+                        out.accept(ModItems.ACIDITY_SENSOR.get());
+                        out.accept(ModItems.SECOND_MOTOR.get());
                         out.accept(ModItems.BUILDERS_WAND.get());
                         out.accept(ModItems.POCKET_WORKBENCH.get());
                         out.accept(ModItems.SMOKE_MACHINE.get());

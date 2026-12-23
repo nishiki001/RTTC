@@ -256,7 +256,7 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 **R5, the big farm** (instead of harvester and tree saw; own name, not "multi-farm"): modular and square, needs electricity, water and fertilizer. Modes: crops, fruit trees, forest. Sprinklers on top. Upgrades from
 electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea plant and brewed tea.
 - [x] Step A, plants: fruit trees (apple, lemon, mango), tea with lemon and honey, fertilizer
-- [ ] Step B, the **Cultivator**: a tower in the middle of a square field, four quarters with a plan each, add-ons on its roof. Harvester and Tree Saw go
+- [x] Step B, the **Cultivator**: a tower in the middle of a square field, four quarters with a plan each, add-ons on its roof. Harvester and Tree Saw are gone
 
 **R6, power**
 - [ ] Generators in 3 tiers by their magnets: iron, cobalt or nickel, neodymium. Alternator with coils to choose; turbine with blades to choose; both change efficiency.

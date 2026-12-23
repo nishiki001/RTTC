@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:cultivator"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.cultivator.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:cultivator"
+    },
+    "title": {
+      "translate": "advancements.rttc.cultivator.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

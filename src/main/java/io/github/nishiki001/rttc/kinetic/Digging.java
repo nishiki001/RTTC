@@ -30,6 +30,11 @@ public final class Digging {
         return level.mayInteract(player, pos) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled();
     }
 
+    /** The same for a machine. For what is picked and stays; the others ask by themselves. */
+    public static boolean isAllowed(ServerLevel level, BlockPos pos, BlockState state) {
+        return isAllowed(level, pos, state, FakePlayerFactory.getMinecraft(level));
+    }
+
     /** Not for air, liquids, what has something inside, and what can't be broken. */
     public static boolean isDiggable(ServerLevel level, BlockPos pos, BlockState state) {
         return !state.isAir() && !(state.getBlock() instanceof LiquidBlock) && !state.hasBlockEntity() && state.getDestroySpeed(level, pos) >= 0;

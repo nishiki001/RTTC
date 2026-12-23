@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "L": {
+      "item": "rttc:lemon"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    " L ",
+    "PCP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:acidity_sensor"
+  }
+}

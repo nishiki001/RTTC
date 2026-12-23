@@ -755,14 +755,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PSP").pattern("TTT").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('T', Tags.Items.STRINGS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HARVESTER)
-                .pattern("PSP").pattern("BIB")
-                .define('P', ModItems.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
-                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TREE_SAW)
-                .pattern("BBB").pattern("PWP")
-                .define('P', ModItems.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('W', ModBlocks.SAW)
-                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CULTIVATOR)
+                .pattern("SCS").pattern("HMH").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('H', Items.IRON_HOE).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CULTIVATOR_BOOM)
+                .pattern("BBB").pattern(" S ").pattern(" S ").define('B', Items.IRON_BARS).define('S', ModTags.STEEL_PLATES)
+                .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HYGROMETER)
+                .pattern(" G ").pattern("PCP").pattern(" P ").define('G', Items.GLASS).define('P', ModTags.COPPER_PLATES).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACIDITY_SENSOR)
+                .pattern(" L ").pattern("PCP").pattern(" P ").define('L', ModItems.LEMON).define('P', ModTags.COPPER_PLATES).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SECOND_MOTOR)
+                .pattern(" C ").pattern("SMS").define('S', ModTags.STEEL_PLATES).define('M', ModBlocks.MOTOR).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_cultivator", has(ModBlocks.CULTIVATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BACKPACK)
                 .pattern("LTL").pattern("LCL").pattern("LLL")
                 .define('L', Tags.Items.LEATHERS).define('T', Tags.Items.STRINGS).define('C', Tags.Items.CHESTS_WOODEN)

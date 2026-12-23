@@ -62,6 +62,7 @@ public final class RTTCClient {
             e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
             ModMenus.HIVES.values().forEach(menu -> e.register(menu.get(), HiveScreen::new));
             e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
+            e.register(ModMenus.CULTIVATOR.get(), CultivatorScreen::new);
             e.register(ModMenus.REACTOR.get(), ReactorScreen::new);
             e.register(ModMenus.KEYPAD.get(), KeypadScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
@@ -102,7 +103,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
             e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.DIESEL));
             e.registerEntityRenderer(ModEntities.TUNNEL_BORE.get(), TunnelBoreRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.HARVESTER.get(), HarvesterRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CULTIVATOR.get(), CultivatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STAMP_MILL.get(), StampMillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BEAM_ENGINE.get(), BeamEngineRenderer::new);
@@ -173,7 +174,6 @@ public final class RTTCClient {
             e.register(FanRenderer.BLADES);
             e.register(CentrifugeRenderer.FRAME);
             e.register(SentryGunRenderer.GUN);
-            e.register(HarvesterRenderer.ARMS);
             e.register(TunnelBoreRenderer.HEAD);
             LocomotiveRenderer.STEAM.register(e);
             LocomotiveRenderer.DIESEL.register(e);

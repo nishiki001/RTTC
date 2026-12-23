@@ -46,8 +46,6 @@
     "rttc:block_breaker",
     "rttc:block_placer",
     "rttc:fan",
-    "rttc:harvester",
-    "rttc:tree_saw",
     "rttc:conveyor_belt",
     "rttc:iron_pipe",
     "rttc:mechanical_actuator",

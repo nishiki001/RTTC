@@ -137,20 +137,6 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Iron Plate | Iron Plate | Iron Plate |
 | Treated Planks | Iron Shaft | Treated Planks |
 
-**Harvester**
-
-| | | |
-|---|---|---|
-| Treated Planks | Iron Shaft | Treated Planks |
-| Bronze Plate | Iron Plate | Bronze Plate |
-
-**Tree Saw**
-
-| | | |
-|---|---|---|
-| Bronze Plate | Bronze Plate | Bronze Plate |
-| Treated Planks | Saw | Treated Planks |
-
 **Winch**
 
 | | | |
@@ -708,6 +694,45 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Reactor Casing | Block of Diamond | Reactor Casing |
 | Copper Winding | Machine Casing | Copper Winding |
 | Reactor Casing | Circuit | Reactor Casing |
+
+**Cultivator**
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Iron Hoe | Machine Casing | Iron Hoe |
+| Steel Plate | Circuit | Steel Plate |
+
+**Boom**
+
+| | | |
+|---|---|---|
+| Iron Bars | Iron Bars | Iron Bars |
+| | Steel Plate | |
+| | Steel Plate | |
+
+**Hygrometer**
+
+| | | |
+|---|---|---|
+| | Glass | |
+| Copper Plate | Circuit | Copper Plate |
+| | Copper Plate | |
+
+**Acidity Sensor**
+
+| | | |
+|---|---|---|
+| | Lemon | |
+| Copper Plate | Circuit | Copper Plate |
+| | Copper Plate | |
+
+**Second Motor**
+
+| | | |
+|---|---|---|
+| | Circuit | |
+| Steel Plate | Electric Motor | Steel Plate |
 
 ## Nuclear power
 

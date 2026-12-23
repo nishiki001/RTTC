@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
+import io.github.nishiki001.rttc.content.cultivator.RoofBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -77,11 +79,9 @@ import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.factory.SteelBeamBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
-import io.github.nishiki001.rttc.content.farming.HarvesterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlock;
-import io.github.nishiki001.rttc.content.farming.TreeSawBlock;
 import io.github.nishiki001.rttc.content.field.ProjectorBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -344,8 +344,13 @@ public final class ModBlocks {
     public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = ModRegistries.BLOCKS.register("block_placer", () -> new BlockPlacerBlock(arm()));
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
-    public static final DeferredBlock<HarvesterBlock> HARVESTER = ModRegistries.BLOCKS.register("harvester", () -> new HarvesterBlock(treatedWood().noOcclusion()));
-    public static final DeferredBlock<TreeSawBlock> TREE_SAW = ModRegistries.BLOCKS.register("tree_saw", () -> new TreeSawBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
+    public static final DeferredBlock<RoofBlock> CULTIVATOR_BOOM = roof("cultivator_boom"), HYGROMETER = roof("hygrometer"), ACIDITY_SENSOR = roof("acidity_sensor"), SECOND_MOTOR = roof("second_motor");
+
+    private static DeferredBlock<RoofBlock> roof(String name) {
+        return ModRegistries.BLOCKS.register(name, () -> new RoofBlock(electricMachine().noOcclusion()));
+    }
+
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 

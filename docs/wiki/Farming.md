@@ -139,32 +139,51 @@ The sheep need grass to grow their wool again.
 - It puts out fires there, too.
 - It uses 10 mB of water a second, so a [pump](Steam.md) can feed many of them. A redstone signal turns it off.
 
-## Harvester
+## Cultivator
 
-![It cuts and plants a field of 9 x 9](images/harvester.png)
+![The Cultivator with two quarters of crops, an orchard and a forest](images/cultivator.png)
 
-Four long scythes on a hub. It cuts everything ripe in a field of **9 x 9**, plants it again, and puts the rest out at its front.
+**The big farm.** A tower in the middle of a square field of **15×15**. It tills, plants, waters, harvests and plants again, fells trees and picks fruit.
 
-1. Make a field of 9 x 9 with water in the middle.
-2. Hang the Harvester over the middle, **one block above the plants**: water, a free block, the Harvester. (For [rice](#rice): two above the water, one above the ears.)
-3. Lead a shaft with **500 Nm** to it from above or from a side, but not the front.
-4. Put a chest, a [pipe](Pipes.md) or a [belt](Conveyor-Belts.md) at its front, or it throws everything on the ground.
+![The tower](images/structures/cultivator.png)
 
-It looks after wheat, carrots, potatoes, beetroots, flax, rice, coffee, nether wart, melons, pumpkins, and sugar cane from its second block up. One round takes 16 seconds with a water
-wheel, 8 with a windmill and 4 with a steam engine.
+1. Build the tower out of Bricks, Glass, two Machine Casings and a Fluid Hatch. The [Cultivator](Recipes.md#electricity) stands in front of it, **on the ground of the field**.
+2. Lead **100 V** to the block in front, and water into the hatch at the back.
+3. Right-click it. You see the field from above, with yourself at the bottom. Put something into each of the four **quarters**:
 
-## Tree Saw
+| What you put there | becomes |
+|---|---|
+| Wheat Seeds, Carrots, Potatoes, Beetroot Seeds, Flax Seeds, Coffee Beans, Nether Wart, Rice | crops, cut and planted again |
+| Melon Seeds, Pumpkin Seeds | stems, with every second row free for the melons |
+| Tea Leaves, Sweet Berries | bushes, which are picked |
+| Sugar Cane | cane, where water is next to it |
+| Any sapling (dark oak needs four each time) but no Mangrove Propagule | a **forest** that is felled |
+| Apple, Lemon or Mango Sapling | an **orchard** that is picked |
 
-![The whole tree at once](images/tree_saw.png)
+![A forest, an orchard, wheat and carrots](images/cultivator_screen.png)
 
-Place it with the blade against a trunk or a sapling. It fells the **whole tree**, leaves and all, and plants a sapling if one fell. Wood, apples and more saplings come out at the
-**back**.
+- What lies there is also its store of seeds. It fills it up from the harvest, and **pipes and hoppers can bring more** of the same. When it is empty, the machine waits for more. Take it out yourself to end the plan.
+- Nether Wart needs Soul Sand, and Rice needs water one block deep: you have to make that yourself. All the rest it does alone.
+- It only touches plants and free ground. Flowers, paths and your house are safe. The ground may be one block higher or lower than at the tower.
+- The harvest goes into the 9 slots, at most 3 for one kind of thing. A [pipe](Pipes.md) or a hopper at the **front block** takes it out. If there is no room for one quarter, the others go on.
+- A redstone signal stops it.
 
-- **500 Nm** on a shaft at a side, from above or from below, only while it cuts.
-- It leaves logs without natural leaves alone, and also trees that touch a log house. Right-click it to see what it thinks.
-- Big trees that need four saplings are felled too, but it plants only one, and that won't grow for dark oak.
+### Make it grow faster
 
-Both are made of Treated Planks and Bronze Plates ([recipes](Recipes.md#shafts-and-machines)).
+- **Water:** without it, plants only grow as fast as usual.
+- **[Fertilizer](#fertilizer):** three times the help of water alone. One is enough for 100 plants.
+- **[Bees](Bees.md):** a busy hive that stands in a quarter with a plan helps the whole field.
+- **The roof of the tower** has room for 9 things:
+
+| On the roof | |
+|---|---|
+| Boom | the field is 3 blocks wider on every side. Two of them make it 27×27 |
+| [Sprinkler](#sprinkler) | twice the help of water alone. It needs no pipe there |
+| Hygrometer | half the water |
+| Acidity Sensor | every fertilizer lasts twice as long |
+| Second Motor | works twice as fast, with twice the power |
+
+A larger field takes longer: the machine looks at 5 places a second. **Hold a Wrench or a Boom** to see where the quarters are. It takes about 500 W while things grow, and up to 3 kW while it harvests and plants a lot.
 
 ## Cheese and Pizza
 

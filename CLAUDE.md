@@ -45,6 +45,7 @@ The mod must be fast, free of bugs and uniform.
   `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
 - `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
   that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
+- `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Roof` the blocks that help.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe. A picture in `images/structures/`
   is named after a multiblock's controller, and the game draws it in 3D instead.
 - `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).

@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-/** Finds out what belongs to a tree, for the tree saw and the chainsaw. */
+/** Finds out what belongs to a tree, for the Cultivator and the chainsaw. */
 public final class Trees {
     private static final int MAX_LOGS = 256, REACH = 8;
     /** A tree may have so many logs, besides the trunk, that are further from its leaves than this. More of them are a building. */
@@ -20,7 +20,7 @@ public final class Trees {
 
     private Trees() {}
 
-    static boolean isGrown(BlockState state) {
+    public static boolean isGrown(BlockState state) {
         return state.is(BlockTags.LEAVES) && state.hasProperty(LeavesBlock.PERSISTENT) && !state.getValue(LeavesBlock.PERSISTENT);
     }
 

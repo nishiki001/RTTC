@@ -773,6 +773,11 @@ for y in range(48):
         colour = (232, 72, 32) if level < 0.25 else (244, 196, 48) if level < 0.6 else (88, 208, 88)
         gauge.putpixel((x, y), (*(tuple(round(c * 0.6) for c in colour) if y % 4 == 3 or x == 11 else colour), 255))
 gauge.save(SPRITES / "gauge.png", optimize=True)
+tall = Image.new("RGBA", (12, 88))  # the same for a taller gauge
+for y in range(88):
+    for x in range(12):
+        tall.putpixel((x, y), gauge.getpixel((x, y * 48 // 88))[:3] + (255,) if y % 4 == 3 or x == 11 else gauge.getpixel((0, min(47, y * 48 // 88 // 4 * 4))))
+tall.save(SPRITES / "tall_energy.png", optimize=True)
 charge = Image.new("RGBA", (24, 48))
 for y in range(48):
     for x in range(24):
@@ -986,3 +991,65 @@ def pump(face):
 
 front("fuel_pump_front", pump(True))
 front("fuel_pump_side", pump(False))
+
+
+# the cultivator: a sheaf on a steel sign in the brick wall
+SHEAF = """
+....lg....
+.lg.gg.lg.
+.gg.lg.gg.
+.lg.gg.lg.
+.gg.lg.gg.
+..s.gg.s..
+..ss.sss..
+...ssss...
+....ss....
+....ss....
+"""
+
+
+def sign(on):
+    bricks = vanilla("bricks").convert("RGBA")
+    grain, light, stalk = ((226, 184, 60), (252, 228, 120), (110, 160, 52)) if on else ((136, 116, 62), (166, 146, 86), (70, 84, 50))
+    ear = SHEAF.split()
+
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return bricks.getpixel((x, y))[:3]
+        if x in (2, 13) or y in (2, 13):
+            return tuple(darker[:3])
+        return {".": (38, 44, 52), "g": grain, "l": light, "s": stalk}[ear[y - 3][x - 3]]
+    return pixel
+
+
+front("cultivator_front", sign(False))
+front("cultivator_front_on", sign(True))
+
+
+def dial(colours):
+    def pixel(x, y):
+        if not (4 <= x <= 11 and 9 <= y <= 14):
+            return None
+        return (24, 26, 30) if x in (4, 11) or y in (9, 14) else colours(x, y)
+    return pixel
+
+
+front("hygrometer", dial(lambda x, y: (60, 120, 232) if y >= 12 or y == 11 and x in (6, 7, 9) else (214, 226, 236)))
+front("acidity_sensor", dial(lambda x, y: ((206, 40, 36), (236, 140, 40), (240, 220, 60), (110, 186, 66), (52, 140, 148), (90, 60, 160))[x - 5] if y < 12 else (230, 232, 226)))
+
+gui = screen(226)
+for x in (11, 28):
+    d.rectangle((x - 1, 18, x + 12, 107), fill=darker)
+    d.rectangle((x - 2, 17, x + 13, 108), outline=dark)
+d.rectangle((44, 17, 135, 108), outline=dark)
+d.rectangle((45, 18, 134, 107), fill=darker)
+slot(146, 54)
+d.rectangle((146, 74, 163, 78), fill=darker)
+for i in range(9):
+    slot(7 + i * 18, 111)
+d.rectangle((176, 0, 193, 17), fill=middle)  # over the field, drawn by the screen
+d.line((176, 0, 192, 0), fill=darker)
+d.line((176, 0, 176, 16), fill=darker)
+d.line((193, 1, 193, 17), fill=light)
+d.line((177, 17, 193, 17), fill=light)
+gui.save(OUT / "gui/cultivator.png", optimize=True)

@@ -1,0 +1,391 @@
+package io.github.nishiki001.rttc.content.cultivator;
+
+import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
+import io.github.nishiki001.rttc.content.farming.Trees;
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.StorePort;
+import io.github.nishiki001.rttc.electric.Voltage;
+import io.github.nishiki001.rttc.kinetic.Digging;
+import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.network.BlockNetworks;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/** Goes over its field one place after another, a few times a second, so that a large field costs no more than a small one: it only takes longer. */
+public class CultivatorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described, MenuProvider {
+    public enum State { NO_PLAN, INCOMPLETE, OFF, NO_POWER, FULL, NO_SEEDS, NO_WATER, RUNNING;
+        boolean works() {
+            return ordinal() >= FULL.ordinal();
+        }
+    }
+
+    /** In J: for helping a place to grow, for planting or harvesting, and for each log and each leaf of a tree. */
+    static final int GROW = 100, ACTION = 300;
+    private static final int LOG = 500, LEAF = 50;
+    /** As much as one visit can take. */
+    private static final int NEEDED = 10 * ACTION;
+    /** Ticks between two visits. */
+    private static final int INTERVAL = 4;
+    private static final int SECOND = 20;
+    /** In mB, for helping a place to grow. */
+    static final int WATER = 6;
+    public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
+    /** So many places grow better with one fertilizer. */
+    static final int FED = 100;
+    private static final int LEAVES = 4; // at once
+    private static final int BEES = 6000; // ticks for which they help after they were seen
+    static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_RADIUS = 4, DATA_PROBLEMS = 5, DATA_PLANS = 6, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
+    static final int PERCENT = 100;
+
+    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    public final CultivatorInventory items = new CultivatorInventory(this::setChanged);
+    public final IItemHandler outside = new CultivatorInventory.Outside(this.items);
+    public final SavedTank water = new SavedTank(this, CAPACITY, f -> f.is(FluidTags.WATER));
+    private final IFluidHandler inlet = TankAccess.fillOnly(this.water);
+    private final int[] next = new int[Field.QUARTERS]; // places
+    private int turn; // the quarter that was last
+    /** By quarter: harvest that had no room. That quarter isn't harvested until it is gone, the others go on. */
+    private final List<List<ItemStack>> waiting = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    private final boolean[] lacksSeeds = new boolean[Field.QUARTERS];
+    /** By quarter: what is left of the tree it fells there, from the trunk up, then the leaves. Taken from the end. */
+    private final List<LongArrayList> trees = List.of(new LongArrayList(), new LongArrayList(), new LongArrayList(), new LongArrayList());
+    private int fed;
+    private boolean dry;
+    private long beesSeen = Long.MIN_VALUE / 2;
+    private State state = State.NO_PLAN;
+    @Nullable
+    private Roof roof; // null until the first look
+    private boolean formed, off;
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case DATA_ENERGY -> (int) (PERCENT * energy.energy() / energy.capacity);
+                case DATA_WATER -> PERCENT * water.getFluidAmount() / CAPACITY;
+                case DATA_STATE -> state.ordinal();
+                case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
+                case DATA_RADIUS -> roof == null ? Roof.RADIUS : roof.radius();
+                case DATA_PROBLEMS -> problems();
+                default -> BuiltInRegistries.ITEM.getId(items.plan(index - DATA_PLANS));
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {}
+
+        @Override
+        public int getCount() {
+            return DATA_SIZE;
+        }
+    };
+
+    public CultivatorBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.CULTIVATOR.get(), pos, state, new EnergyStore(20_000, 300));
+    }
+
+    /** Two bits for every quarter: no seeds, no room. */
+    private int problems() {
+        int problems = 0;
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            problems |= (this.lacksSeeds[i] && this.items.plan(i) != Items.AIR && this.items.getStackInSlot(i).isEmpty() ? 1 : 0) << 2 * i | (this.waiting.get(i).isEmpty() ? 0 : 2) << 2 * i;
+        }
+        return problems;
+    }
+
+    @Override
+    public void serverTick() {
+        long time = this.level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
+        int interval = this.roof != null && this.roof.secondMotor() ? INTERVAL / 2 : INTERVAL;
+        if (time % interval != 0) {
+            return;
+        }
+        this.state = step((ServerLevel) this.level, time % SECOND == 0);
+        if (getBlockState().getValue(CultivatorBlock.LIT) != this.state.works()) {
+            this.level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(CultivatorBlock.LIT, this.state.works()));
+        }
+    }
+
+    private boolean hasPlan() {
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            if (this.items.plan(i) != Items.AIR) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private State step(ServerLevel level, boolean look) {
+        for (int i = 0; look && i < Field.QUARTERS; i++) {
+            hasRoom(i); // or tries again
+        }
+        if (!hasPlan()) {
+            return State.NO_PLAN;
+        }
+        if (look || this.roof == null) {
+            look(level);
+        }
+        if (!this.formed) {
+            return State.INCOMPLETE;
+        }
+        if (this.off) {
+            return State.OFF;
+        }
+        if (this.energy.energy() < NEEDED) {
+            return State.NO_POWER;
+        }
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            if (isFelling(i) && hasRoom(i)) {
+                cutTree(level, i);
+                break;
+            }
+        }
+        visitNext(level);
+        int problems = problems();
+        return (problems & 0b10101010) != 0 ? State.FULL : (problems & 0b01010101) != 0 ? State.NO_SEEDS : this.dry ? State.NO_WATER : State.RUNNING;
+    }
+
+    /** Once a second. */
+    void look(ServerLevel level) {
+        Direction facing = getBlockState().getValue(CultivatorBlock.FACING);
+        this.formed = CultivatorBlock.PATTERN.status(level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED;
+        this.roof = Roof.read(level, this.worldPosition, facing);
+        this.off = level.hasNeighborSignal(this.worldPosition);
+        SprinklerBlockEntity sprinkler = Roof.sprinklerAt(level, this.roof.sprinkler());
+        if (sprinkler != null && this.formed && !this.off) {
+            this.water.drain(sprinkler.inlet.fill(this.water.drain(SprinklerBlockEntity.WATER, IFluidHandler.FluidAction.SIMULATE), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+        }
+    }
+
+    private void visitNext(ServerLevel level) {
+        Field field = Field.of(this.worldPosition, getBlockState().getValue(CultivatorBlock.FACING), this.roof.radius());
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            this.turn = (this.turn + 1) % Field.QUARTERS;
+            if (this.items.plan(this.turn) != Items.AIR) {
+                this.next[this.turn] = (this.next[this.turn] + 1) % field.places();
+                visit(level, field, this.turn, this.next[this.turn]);
+                return;
+            }
+        }
+    }
+
+    /** The next visit is there. */
+    void startAt(int quarter, int place) {
+        this.next[quarter] = place - 1;
+        this.turn = quarter - 1;
+    }
+
+    void visit(ServerLevel level, Field field, int quarter, int place) {
+        Plan plan = Plan.of(this.items.plan(quarter));
+        if (plan != null && this.items.plan(quarter) instanceof BlockItem seed) {
+            new FieldWork(level, this, field, quarter, seed, plan).visit(place);
+        }
+    }
+
+    // for the work in the field
+
+    void seeBees() {
+        this.beesSeen = this.level.getGameTime();
+    }
+
+    /** For a crown, of which more can be ripe than a visit has power for. */
+    boolean canPick(int quarter) {
+        return this.energy.energy() >= ACTION && hasRoom(quarter);
+    }
+
+    boolean hasSeeds(int quarter) {
+        return !(this.lacksSeeds[quarter] = this.items.getStackInSlot(quarter).isEmpty());
+    }
+
+    void useSeed(int quarter) {
+        this.items.extractItem(quarter, 1, false);
+    }
+
+    /** Whether all of the harvest so far found its place. */
+    boolean hasRoom(int quarter) {
+        List<ItemStack> left = this.waiting.get(quarter);
+        if (!left.isEmpty()) {
+            List<ItemStack> again = List.copyOf(left);
+            left.clear();
+            store(quarter, again);
+        }
+        return left.isEmpty();
+    }
+
+    void store(int quarter, List<ItemStack> harvest) {
+        for (ItemStack stack : harvest) {
+            ItemStack rest = stack.isEmpty() ? stack : this.items.store(quarter, stack);
+            if (!rest.isEmpty()) {
+                this.waiting.get(quarter).add(rest);
+            }
+        }
+        setChanged();
+    }
+
+    private int fertilizerLasts() {
+        return this.roof != null && this.roof.aciditySensor() ? 2 * FED : FED;
+    }
+
+    /** Gives a place water and fertilizer. Returns how many random ticks that is worth. */
+    int feed() {
+        int amount = this.roof.hygrometer() ? WATER / 2 : WATER;
+        this.dry = this.water.getFluidAmount() < amount;
+        if (this.dry) {
+            return 0;
+        }
+        this.water.drain(amount, IFluidHandler.FluidAction.EXECUTE);
+        this.energy.use(GROW);
+        int growth = 1;
+        if (Roof.sprinklerAt(this.level, this.roof.sprinkler()) != null) {
+            growth++;
+        }
+        if (this.level.getGameTime() - this.beesSeen < BEES) {
+            growth++;
+        }
+        if (this.fed == 0 && !this.items.extractItem(CultivatorInventory.FERTILIZER, 1, false).isEmpty()) {
+            this.fed = fertilizerLasts();
+        }
+        if (this.fed > 0) {
+            this.fed--;
+            growth += 2;
+        }
+        return growth;
+    }
+
+    boolean isFelling(int quarter) {
+        return !this.trees.get(quarter).isEmpty();
+    }
+
+    void fell(int quarter, LongArrayList tree) {
+        this.trees.get(quarter).clear();
+        this.trees.get(quarter).addAll(tree);
+        setChanged();
+    }
+
+    /** A log or a few leaves. */
+    private void cutTree(ServerLevel level, int quarter) {
+        LongArrayList tree = this.trees.get(quarter);
+        for (int i = 0; i < LEAVES && !tree.isEmpty(); i++) {
+            BlockPos pos = BlockPos.of(tree.removeLong(tree.size() - 1));
+            LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
+            BlockState state = chunk == null ? null : chunk.getBlockState(pos);
+            boolean log = state != null && state.is(BlockTags.LOGS);
+            if (log || state != null && Trees.isGrown(state)) { // somebody else may have been here
+                List<ItemStack> drops = Digging.take(level, pos, state, ItemStack.EMPTY);
+                if (drops != null) {
+                    this.energy.use(log ? LOG : LEAF);
+                    store(quarter, drops);
+                }
+            }
+            if (log) {
+                break;
+            }
+        }
+        setChanged();
+    }
+
+    void dropContents() {
+        for (int i = 0; i < this.items.getSlots(); i++) {
+            Block.popResource(this.level, this.worldPosition, this.items.getStackInSlot(i));
+        }
+        this.waiting.forEach(left -> left.forEach(stack -> Block.popResource(this.level, this.worldPosition, stack)));
+    }
+
+    @Override
+    public Component describe() {
+        return Component.translatable("message.rttc.cultivator." + this.state.name().toLowerCase(Locale.ROOT));
+    }
+
+    State state() {
+        return this.state;
+    }
+
+    @Nullable
+    @Override
+    public IFluidHandler tankBehind(BlockPos hatch) {
+        return hatch.equals(CultivatorBlock.waterHatch(this.worldPosition, getBlockState().getValue(CultivatorBlock.FACING))) ? this.inlet : null;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        look((ServerLevel) this.level);
+        return new CultivatorMenu(id, inventory, this.items, this.data, this);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("items", this.items.serializeNBT(registries));
+        tag.put("water", this.water.writeToNBT(registries, new CompoundTag()));
+        tag.putIntArray("next", this.next);
+        tag.putInt("fed", this.fed);
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            tag.putLongArray("tree" + i, this.trees.get(i).toLongArray());
+        }
+        ListTag all = new ListTag();
+        for (List<ItemStack> left : this.waiting) {
+            ListTag list = new ListTag();
+            left.forEach(stack -> list.add(stack.save(registries)));
+            all.add(list);
+        }
+        tag.put("waiting", all);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.items.deserializeNBT(registries, tag.getCompound("items"));
+        this.water.readFromNBT(registries, tag.getCompound("water"));
+        int[] places = tag.getIntArray("next");
+        System.arraycopy(places, 0, this.next, 0, Math.min(places.length, this.next.length));
+        this.fed = tag.getInt("fed");
+        ListTag all = tag.getList("waiting", Tag.TAG_LIST);
+        for (int i = 0; i < Field.QUARTERS; i++) {
+            this.trees.get(i).clear();
+            this.trees.get(i).addAll(LongArrayList.wrap(tag.getLongArray("tree" + i)));
+            List<ItemStack> left = this.waiting.get(i);
+            left.clear();
+            all.getList(i).forEach(t -> ItemStack.parse(registries, t).ifPresent(left::add));
+        }
+    }
+}
