@@ -796,6 +796,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CUP, 4).pattern("B B").pattern("BBB").define('B', Items.BRICK).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.COFFEE_BEANS), RecipeCategory.FOOD, ModItems.ROASTED_COFFEE_BEANS, 0.1F, 200).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);
         SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.COFFEE_BEANS), RecipeCategory.FOOD, ModItems.ROASTED_COFFEE_BEANS, 0.1F, 100).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output, RTTC.id("roasted_coffee_beans_from_smoking"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_TUBE, 8).pattern("GGG").pattern("P P").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.BRONZE_PLATES)
+                .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER)
                 .pattern("PIP").pattern(" F ")
                 .define('P', ModTags.COPPER_PLATES).define('I', Items.IRON_BARS).define('F', ModItems.FLUID_PIPE)

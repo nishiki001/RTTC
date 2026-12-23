@@ -154,6 +154,7 @@ public final class ModItems {
     public static final DeferredItem<Item> ROASTED_COFFEE_BEANS = ModRegistries.ITEMS.registerSimpleItem("roasted_coffee_beans");
     public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");
     public static final DeferredItem<CoffeeItem> COFFEE = ModRegistries.ITEMS.registerItem("coffee", p -> new CoffeeItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build())));
+    public static final DeferredItem<BlockItem> PASSENGER_TUBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PASSENGER_TUBE);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

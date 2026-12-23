@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.zipline;
 
+import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.rope.RopeItem;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.world.phys.Vec3;
@@ -161,7 +162,7 @@ public final class ZipLineTests {
             ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(HIGH), h.absolutePos(LOW));
             h.getLevel().addFreshEntity(seat);
             player.startRiding(seat, true);
-            ZipSeat.onLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
+            Carrier.onLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
             h.assertTrue(seat.isRemoved() && !player.isPassenger(), "the ride is over");
             h.assertTrue(player.blockPosition().equals(h.absolutePos((wall ? HIGH : LOW).above())), "wall " + wall + ", is at " + h.relativePos(player.blockPosition()));
         }

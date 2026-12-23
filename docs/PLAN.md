@@ -156,7 +156,7 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 83. [x] **Phonograph** and records with our own music.
 84. [x] **Radar screen**.
 85. [x] **Coffee**.
-86. [ ] **Tube for people**, with a carrier like the zip line's.
+86. [x] **Tube for people**, with a carrier like the zip line's.
     Not: vending machine, slot machine.
 
 ## Milestones

@@ -76,6 +76,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
+            e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);

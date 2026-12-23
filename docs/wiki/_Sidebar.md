@@ -20,6 +20,7 @@
 - [Logic and Cables](Logic.md)
 - [Weather Rockets](Weather-Rockets.md)
 - [Zip Line](Zip-Line.md)
+- [Passenger Tube](Passenger-Tube.md)
 - [Ruins](Ruins.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)

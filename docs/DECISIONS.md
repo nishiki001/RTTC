@@ -467,3 +467,4 @@
 - 2026-12-23: The paint sprayer finds the colours of a block by name and only takes blocks of which there are all 16, so red sandstone stays red. Blocks with a block entity are left out.
 - 2026-12-23: Records are vanilla jukebox songs (hand-written JSON next to the paintings), so they work in every jukebox. The tunes are our own, notes in `scripts/sound/records.py`. The phonograph uses vanilla's `JukeboxSongPlayer` and only ticks with a record in it.
 - 2026-12-23: The radar looks once a second and sends its dots with the block entity's own update, only when they have changed. 8 blocks up and down, or every cave would set off the alarm.
+- 2026-12-23: The passenger tube carries the player with an entity of its own like the zip line does (both extend `machine/Carrier`), lying down (NeoForge's forced pose), because pushing a player through it would fight with their own game's prediction. No power needed: it only takes people.

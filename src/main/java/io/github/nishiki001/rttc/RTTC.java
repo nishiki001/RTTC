@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.machine.Carrier;
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
@@ -16,7 +17,6 @@ import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
-import io.github.nishiki001.rttc.content.zipline.ZipSeat;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.network.SettlingNetworks;
@@ -67,7 +67,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(JetpackItem::onTravel);
         NeoForge.EVENT_BUS.addListener(LiftCage::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
-        NeoForge.EVENT_BUS.addListener(ZipSeat::onLogout);
+        NeoForge.EVENT_BUS.addListener(Carrier::onLogout);
         NeoForge.EVENT_BUS.addListener(CrateBlock::onLeftClick);
         NeoForge.EVENT_BUS.addListener(Trains::onJoin);
         NeoForge.EVENT_BUS.addListener(Trains::onLeave);

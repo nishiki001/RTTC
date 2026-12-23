@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "P P",
+    "GGG"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:passenger_tube"
+  }
+}

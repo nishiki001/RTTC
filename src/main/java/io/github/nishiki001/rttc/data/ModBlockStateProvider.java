@@ -175,6 +175,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        passengerTube();
         coffeeMachine();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
@@ -774,6 +775,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#iron", 3, 15, 4, 13, 16, 13);
         box(model, "#cup", 6.5F, 3.2F, 3.5F, 9.5F, 6.2F, 6.5F);
         horizontalBlock(ModBlocks.COFFEE_MACHINE.get(), state -> model);
+    }
+
+    /** A wall of glass on every side that leads nowhere, but the end of a tube is open. */
+    private void passengerTube() {
+        ModelFile wall = models().withExistingParent("passenger_tube_wall", mcLoc("block/block")).texture("particle", modLoc("block/passenger_tube")).texture("glass", modLoc("block/passenger_tube")).renderType("cutout")
+                .element().from(0, 0, 0).to(16, 16, 1).face(Direction.NORTH).texture("#glass").end().face(Direction.SOUTH).texture("#glass").end().end();
+        MultiPartBlockStateBuilder tube = getMultipartBuilder(ModBlocks.PASSENGER_TUBE.get());
+        for (Direction side : Direction.values()) {
+            var or = tube.part().modelFile(wall).rotationX(side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0).rotationY(side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360).addModel()
+                    .nestedGroup().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false).end().nestedGroup().useOr().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side.getOpposite()), false);
+            for (Direction other : Direction.values()) {
+                if (other.getAxis() != side.getAxis()) {
+                    or.condition(PipeBlock.PROPERTY_BY_DIRECTION.get(other), true);
+                }
+            }
+            or.end().end();
+        }
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

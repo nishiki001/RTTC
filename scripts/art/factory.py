@@ -149,3 +149,13 @@ def gate_side(x, y):
 
 OUT = OUT.parent / "block"
 draw("flood_gate_side", gate_side)
+
+
+def tube(x, y):
+    """Clear glass in a thin bronze frame, with a bit of shine."""
+    if x in (0, 15) or y in (0, 15):
+        return BRONZE, 0.75 if x == 0 or y == 0 else 0.4
+    return (STEEL, 0.95) if (x, y) in ((3, 5), (4, 4), (5, 3), (3, 6), (4, 5), (11, 12), (12, 11)) else None
+
+
+draw("passenger_tube", tube)

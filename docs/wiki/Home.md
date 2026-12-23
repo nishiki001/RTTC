@@ -29,6 +29,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Defence](Defence.md)**: barbed wire, land mines and sentry guns
 - **[Steamboat](Steamboat.md)**: twice as fast on water, with a chest
 - **[Zip Line](Zip-Line.md)**: slide down a rope between two posts
+- **[Passenger Tube](Passenger-Tube.md)**: fly through your base in a glass tube
 - **[Ruins and the bunker](Ruins.md)**: old sheds, a derailed train and a brickworks to find
 - **[Logic Plate and Redstone Cable](Logic.md)**: all redstone gates in one block, and cables that climb walls
 - **[Storage Crates](Crates.md)**: thousands of one item in one block

@@ -366,6 +366,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.passenger_tube", "Passenger Tube");
+        add("message.rttc.passenger_tube.alone", "A tube needs to lead somewhere");
+        add("message.rttc.passenger_tube.middle", "Get in at the open end of a tube");
+        add("jei.rttc.passenger_tube", "Right-click the open end with an empty hand and fly to the other end. Where tubes part you go where you look. Sneak to get out.");
         add("block.rttc.coffee_machine", "Coffee Machine");
         add("block.rttc.coffee_plant", "Coffee Plant");
         add("item.rttc.coffee_beans", "Coffee Beans");
