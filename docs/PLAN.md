@@ -96,6 +96,16 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 46. [x] **Hot air balloon**, small as a boat.
     Not: linked chests (they would make trains pointless) and canned food (food stacks anyway).
 
+M12, more to play with (talked over with Gemini, `consult-m12`):
+47. [x] **Train signals**: a rail where a train waits while another one is on the stretch ahead.
+48. [ ] **Storage barrel**: a lot of one item, shown on its front.
+49. [ ] **Block breaker and placer** on a shaft.
+50. [ ] **Logic plate**: one flat block for all redstone gates.
+51. [ ] **Matter fabricator**: what to do with a reactor's power in the end.
+52. [ ] **Ruins** of old sheds and derailed trains in the world.
+53. [ ] **Jade**: what machines do, by looking at them.
+    Not: a car (much work, and jetpack, trains and balloon do the same).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
@@ -121,5 +131,6 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 - [x] M9 (32-35 above) Oil
 - [x] M10 (36-39 above) Mischief and comfort
 - [x] M11 (40-46 above) Factories
+- [ ] M12 (47-53 above) More to play with
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

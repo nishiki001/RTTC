@@ -15,6 +15,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -255,6 +256,98 @@ public final class TrainTests {
         h.runAfterDelay(60, () -> h.assertTrue(first.blockPosition().equals(h.absolutePos(new BlockPos(4, Y, 3))), "should wait, is at " + x(h, first)));
         h.runAfterDelay(150, () -> {
             h.assertTrue(x(h, first) > 5.2, "should have been pushed off, is at " + x(h, first));
+            h.succeed();
+        });
+    }
+
+    /** One train is on the stretch behind the signal, and another wants to go there. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void signalHoldsSecondTrain(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 2, 3, RailShape.EAST_WEST);
+        SteamLocomotive ahead = locomotive(h, 6, 3), second = locomotive(h, 0.7, 3);
+        BlockPos signal = new BlockPos(2, Y, 3);
+        second.start(EAST);
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(second.blockPosition().equals(h.absolutePos(signal)), "should wait at the signal, is at " + x(h, second));
+            h.assertBlockProperty(signal, SignalRailBlock.RED, true);
+            ahead.discard();
+        });
+        h.runAfterDelay(100, () -> {
+            h.assertTrue(x(h, second) > 3.5, "should go on, is at " + x(h, second));
+            h.assertBlockProperty(signal, SignalRailBlock.RED, false);
+            Signals signals = Signals.of(h.getLevel());
+            h.assertTrue(signals.entered(second) != null, "the stretch should be taken");
+            Signals loaded = Signals.load(signals.save(new CompoundTag(), h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.assertTrue(signals.entered(second).equals(loaded.entered(second)), "should be saved");
+            second.discard();
+            h.assertTrue(signals.entered(second) == null, "should be free again");
+            h.succeed();
+        });
+    }
+
+    /** What isn't on the stretch, or not connected with it, doesn't count. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void signalLooksOnlyAtItsStretch(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 2, 3, RailShape.EAST_WEST);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 5, 3, RailShape.EAST_WEST);
+        for (int x = 0; x < 8; x++) {
+            rail(h, x, 4, RailShape.EAST_WEST);
+        }
+        locomotive(h, 6.8, 3);
+        locomotive(h, 4, 4);
+        SteamLocomotive locomotive = locomotive(h, 0.7, 3);
+        locomotive.start(EAST);
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(locomotive.blockPosition().equals(h.absolutePos(new BlockPos(5, Y, 3))), "should wait only at the second one, is at " + x(h, locomotive));
+            h.succeed();
+        });
+    }
+
+    /** A fast one never catches up with a slow one on the same loop, and both get round. */
+    @GameTest(template = EMPTY, timeoutTicks = 600)
+    public static void signalsKeepTrainsApart(GameTestHelper h) {
+        loop(h, false);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 3, 0, RailShape.EAST_WEST);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 6, 4, RailShape.NORTH_SOUTH);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 1, 6, RailShape.EAST_WEST);
+        SteamLocomotive slow = locomotive(h, 5, 0);
+        DieselLocomotive fast = diesel(h, 1.5, 0);
+        slow.start(EAST);
+        fast.start(EAST);
+        int[] rounds = new int[4]; // how often each has come to the north side and has been on the south side
+        double middle = h.absolutePos(new BlockPos(0, Y, 3)).getZ() + 0.5;
+        h.onEachTick(() -> {
+            h.assertTrue(slow.distanceTo(fast) > 1.5, "too close: " + slow.distanceTo(fast));
+            for (int i = 0; i < 2; i++) {
+                double z = (i == 0 ? slow : fast).getZ() - middle;
+                if (z > 2.5) {
+                    rounds[i + 2] = 1;
+                } else if (z < -2.5 && rounds[i + 2] == 1) {
+                    rounds[i + 2] = 0;
+                    rounds[i]++;
+                }
+            }
+        });
+        h.runAfterDelay(500, () -> {
+            h.assertTrue(rounds[0] >= 3 && rounds[1] >= 3, "rounds: " + rounds[0] + " and " + rounds[1]);
+            h.succeed();
+        });
+    }
+
+    /** Two that want to go to the same place at the same time. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void signalLetsOneIn(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 1, 3, RailShape.EAST_WEST);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 6, 3, RailShape.EAST_WEST);
+        SteamLocomotive east = locomotive(h, 0.6, 3), west = locomotive(h, 7.4, 3);
+        east.start(EAST);
+        west.start(WEST);
+        h.runAfterDelay(25, () -> {
+            boolean first = x(h, east) > 2, second = x(h, west) < 6;
+            h.assertTrue(first != second, "only one should go: " + x(h, east) + " and " + x(h, west));
             h.succeed();
         });
     }

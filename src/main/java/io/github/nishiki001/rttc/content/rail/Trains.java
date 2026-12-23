@@ -84,6 +84,7 @@ public final class Trains {
             Entity.RemovalReason reason = cart.getRemovalReason();
             if (reason != null && reason != Entity.RemovalReason.UNLOADED_TO_CHUNK && reason != Entity.RemovalReason.UNLOADED_WITH_PLAYER) {
                 trains.uncouple(cart);
+                Signals.of(level).remove(cart);
             }
         }
     }
@@ -298,6 +299,11 @@ public final class Trains {
     static List<AbstractMinecart> trainOf(AbstractMinecart cart) {
         Train train = cart.level() instanceof ServerLevel level ? of(level).byCart.get(cart) : null;
         return train == null ? List.of() : train.carts;
+    }
+
+    /** Of all trains that are loaded. */
+    Stream<AbstractMinecart> carts() {
+        return this.byCart.keySet().stream();
     }
 
     static void drive(Locomotive leader) {

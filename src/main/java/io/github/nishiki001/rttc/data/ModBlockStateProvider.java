@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
+import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
@@ -137,6 +138,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dieselLocomotive();
         tunnelBoreHead();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
+        ModelFile[] signal = {null, null};
+        for (int red = 0; red < 2; red++) {
+            String name = red == 0 ? "signal_rail" : "signal_rail_red";
+            signal[red] = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", modLoc("block/" + name)).renderType("cutout");
+        }
+        straightRail(ModBlocks.SIGNAL_RAIL.get(), "signal_rail", state -> signal[state.getValue(SignalRailBlock.RED) ? 1 : 0]);
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
         routingRail();
         whistle();

@@ -45,6 +45,18 @@ Load and unload with
 - a **[Mechanical Actuator](Pipes.md) next to the rail**: with its mouth to the rail it empties carts, with its back to the rail it fills them. It moves items and fluids, and it can also
   fill a locomotive with coal and water. Leave room for one actuator per cart: carts of a train are 1.6 blocks apart.
 
+## Signal Rail
+
+For **more than one train on the same track**. A train stops on a Signal Rail as long as another train is on the rails ahead, up to the next Signal Rail or the end. Then it goes on by itself. While it waits, the
+rail is red and gives a redstone signal.
+
+- It works both ways, so put one at **each end of a single track**, and trains take turns.
+- All rails that are connected belong together, also behind junctions. The more signals, the more trains can be on their way.
+- To let trains pass each other, build two tracks side by side with a Signal Rail at both ends of each, one track for each direction.
+- It sees locomotives and carts on chains, not single minecarts.
+
+2 of them from 2 Rails, a Bronze Plate and a Redstone Torch.
+
 ## Tank Cart
 
 A Minecart and a Copper Tank: **32 buckets** of one fluid. Use buckets on it, or actuators. Broken, it keeps what is inside.

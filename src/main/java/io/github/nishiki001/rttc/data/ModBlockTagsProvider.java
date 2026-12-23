@@ -22,7 +22,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
+        tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
@@ -32,7 +32,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WATER_WHEEL.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.WORKBENCH.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
-                ModBlocks.TRIP_HAMMER.get(), ModBlocks.WHISTLE.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
+                ModBlocks.TRIP_HAMMER.get(), ModBlocks.WHISTLE.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));

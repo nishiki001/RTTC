@@ -9,6 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
@@ -57,6 +58,11 @@ final class Train {
     private boolean mayLeave;
     private double push; // to get it off, less than 0 if backwards
     private int quiet, cargo;
+
+    /** The signal under the first cart and the way it leads, and the ticks until it asks again; 0 if it may go. */
+    @Nullable
+    private Signals.End signal;
+    private int waitsFor;
 
     Train(List<AbstractMinecart> carts, boolean incomplete) {
         this.carts = carts;
@@ -166,7 +172,7 @@ final class Train {
                 pull += !engine.isRunning() ? 0 : heading.dot(direction) < 0 ? -1 : 1;
             }
         }
-        this.stopped = pull >= 0 && ((pull > 0 || !engines) && waitsInStation(first, engines) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
+        this.stopped = pull >= 0 && ((pull > 0 || !engines) && (waitsInStation(first, engines) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
         if (this.stopped) {
             return 0;
         }
@@ -183,6 +189,33 @@ final class Train {
         }
         speed += pushes / this.carts.size();
         return Math.abs(speed) < LITTLE ? 0 : speed;
+    }
+
+    /** Until no other train is on the stretch ahead. */
+    private boolean waitsAtSignal(AbstractMinecart first, boolean pulled) {
+        BlockPos pos = first.getCurrentRailPosition();
+        ServerLevel level = (ServerLevel) first.level();
+        if (!level.getBlockState(pos).is(ModBlocks.SIGNAL_RAIL)) {
+            this.signal = null;
+            return false;
+        }
+        Direction side = Direction.getNearest(this.ahead.x, 0, this.ahead.z);
+        if (this.signal == null || !this.signal.signal().equals(pos) || this.signal.side() != side) {
+            this.signal = new Signals.End(pos, side);
+            this.waitsFor = -1;
+        }
+        if (this.waitsFor == 0) {
+            return false;
+        }
+        boolean red = this.waitsFor > 0;
+        if (--this.waitsFor <= 0) {
+            this.waitsFor = Signals.of(level).enter(level, this.carts, pos, side) ? 0 : LOOK_INTERVAL;
+            SignalRailBlock.show(level, pos, this.waitsFor > 0);
+            if (red && this.waitsFor == 0 && !pulled) {
+                this.push = PUSH;
+            }
+        }
+        return this.waitsFor > 0;
     }
 
     /** Until nothing has been put into the carts or taken out for a while, or redstone says go. */

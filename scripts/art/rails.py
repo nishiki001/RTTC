@@ -89,6 +89,13 @@ for y in range(5, 11):
         edge = x in (5, 10) or y in (5, 10)
         station.putpixel((x, y), (*(shade(BRONZE, 0.15) if edge else shade(BRONZE, 0.95 if x + y < 14 else 0.65)), 255))
 station.save(OUT / "block/station_rail.png", optimize=True)
+for name, lamp in (("signal_rail", [(90, 220, 70), (40, 150, 40)]), ("signal_rail_red", [(255, 80, 50), (190, 20, 20)])):
+    signal = vanilla("rail")
+    for y in range(6, 10):
+        for x in range(5, 11):
+            edge = x in (5, 10) or y in (6, 9)
+            signal.putpixel((x, y), (*((24, 24, 28) if edge else lamp[y - 7]), 255))
+    signal.save(OUT / f"block/{name}.png", optimize=True)
 vanilla("rail").save(OUT / "block/routing_rail.png", optimize=True)
 for name, edge in (("routing_rail_plate", (70, 10, 10)), ("routing_rail_plate_on", (255, 40, 30))):  # tinted, so the plate itself is grey
     plate = Image.new("RGBA", (16, 16))

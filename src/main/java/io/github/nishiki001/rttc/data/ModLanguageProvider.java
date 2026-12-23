@@ -97,6 +97,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.station_rail", "Station Rail");
         add("block.rttc.steel_rail", "Steel Rail");
         add("block.rttc.routing_rail", "Routing Rail");
+        add("block.rttc.signal_rail", "Signal Rail");
+        add("jei.rttc.signal_rail", "A train waits here while another train is on the rails ahead, up to the next signal rail. While it waits, the rail gives a redstone signal.");
         add("jei.rttc.routing_rail", "Right-click it with a dye: it gives a redstone signal if the last train had a locomotive painted in that colour. Without a colour it gives a signal if the last train was loaded. Put it before a junction to send trains different ways.");
         add("item.rttc.copper_coil", "Copper Coil");
         add("item.rttc.circuit", "Circuit");

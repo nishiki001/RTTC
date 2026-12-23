@@ -97,6 +97,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("landmark", "item/generated").texture("layer0", modLoc("block/landmark"));
         basicItem(ModItems.TUNNEL_BORE.get());
         withExistingParent("station_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/station_rail"));
+        withExistingParent("signal_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/signal_rail"));
         withExistingParent("routing_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/routing_rail")).texture("layer1", modLoc("block/routing_rail_plate"));
         withExistingParent("steel_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/steel_rail"));
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));

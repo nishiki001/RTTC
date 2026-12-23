@@ -638,6 +638,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.STATION_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.SIGNAL_RAIL, 2).requires(Items.RAIL, 2).requires(ModTags.BRONZE_PLATES).requires(Items.REDSTONE_TORCH)
+                .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.ROUTING_RAIL).requires(Items.DETECTOR_RAIL).requires(ModTags.BRONZE_PLATES)
                 .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEEL_RAIL, 16)
