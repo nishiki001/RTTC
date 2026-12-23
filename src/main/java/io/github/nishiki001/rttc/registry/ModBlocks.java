@@ -32,6 +32,8 @@ import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
+import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
+import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlock;
 import io.github.nishiki001.rttc.content.kinetic.FanBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
@@ -211,6 +213,8 @@ public final class ModBlocks {
             () -> new StairBlock(TREATED_PLANKS.get().defaultBlockState(), treatedWood()));
     public static final DeferredBlock<SlabBlock> TREATED_SLAB = ModRegistries.BLOCKS.register("treated_slab", () -> new SlabBlock(treatedWood()));
 
+    public static final DeferredBlock<BlockBreakerBlock> BLOCK_BREAKER = ModRegistries.BLOCKS.register("block_breaker", () -> new BlockBreakerBlock(arm()));
+    public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = ModRegistries.BLOCKS.register("block_placer", () -> new BlockPlacerBlock(arm()));
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<HarvesterBlock> HARVESTER = ModRegistries.BLOCKS.register("harvester", () -> new HarvesterBlock(treatedWood().noOcclusion()));
@@ -356,6 +360,10 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties steamMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties arm() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5F).sound(SoundType.STONE);
     }
 
     private static Map<CrateMaterial, DeferredBlock<CrateBlock>> crates() {

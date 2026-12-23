@@ -612,6 +612,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PPP").pattern("PCP").pattern("PPP")
                 .define('P', ItemTags.PLANKS).define('C', ModFluids.CREOSOTE.bucket)
                 .unlockedBy("has_creosote", has(ModFluids.CREOSOTE.bucket)).save(output);
+        for (boolean breaks : new boolean[] {true, false}) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, breaks ? ModBlocks.BLOCK_BREAKER : ModBlocks.BLOCK_PLACER)
+                    .pattern("CTC").pattern("SGS").pattern("CPC").define('C', Tags.Items.COBBLESTONES).define('T', breaks ? Items.IRON_PICKAXE : Items.PISTON)
+                    .define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('G', ModBlocks.GEARBOXES.get(KineticMaterial.IRON)).define('P', ModTags.IRON_PLATES)
+                    .unlockedBy("has_gearbox", has(ModBlocks.GEARBOXES.get(KineticMaterial.IRON))).save(output);
+        }
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FAN)
                 .pattern("PIP").pattern("ISI").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

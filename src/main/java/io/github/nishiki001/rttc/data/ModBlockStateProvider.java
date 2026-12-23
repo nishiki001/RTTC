@@ -154,6 +154,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         harvester();
         treeSaw();
         fan();
+        arm(ModBlocks.BLOCK_BREAKER.get(), "block_breaker");
+        arm(ModBlocks.BLOCK_PLACER.get(), "block_placer");
         winch();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
@@ -815,6 +817,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
             largeBox(cage, "#iron", x + 0.25F, 14, 2, x + 1.25F, 15, 14); // rails at two sides
         }
         largeBox(cage, "#metal", 0.5F, 31, 0.5F, 15.5F, 32, 15.5F);
+    }
+
+    /** Facing north. */
+    private void arm(Block block, String name) {
+        ResourceLocation side = modLoc("block/arm_side"), front = modLoc("block/" + name + "_front");
+        directional(block, models().cube(name, side, side, front, modLoc("block/arm_back"), side, side).texture("particle", side));
     }
 
     private void fan() {

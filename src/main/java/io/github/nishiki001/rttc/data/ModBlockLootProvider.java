@@ -110,6 +110,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ACTUATOR.get());
         dropSelf(ModBlocks.CONVEYOR_BELT.get());
         dropSelf(ModBlocks.FAN.get());
+        dropSelf(ModBlocks.BLOCK_BREAKER.get());
+        dropSelf(ModBlocks.BLOCK_PLACER.get());
         dropSelf(ModBlocks.WINCH.get());
         dropSelf(ModBlocks.HARVESTER.get());
         dropSelf(ModBlocks.TREE_SAW.get());

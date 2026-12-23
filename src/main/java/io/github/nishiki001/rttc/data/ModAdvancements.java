@@ -113,6 +113,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
                 task("steam_cannon", "steam_engine", ModItems.STEAM_CANNON, placed(ModBlocks.STEAM_CANNON.get()), "Air Mail", "Set up a steam cannon"),
                 task("hot_air_balloon", "iron", ModItems.HOT_AIR_BALLOON, has(ModItems.HOT_AIR_BALLOON), "Around the World", "Make a hot air balloon. It may take more than 80 days"),
+                task("block_breaker", "plate", ModBlocks.BLOCK_BREAKER, placed(ModBlocks.BLOCK_BREAKER.get()), "Breaking the Block", "Set up a block breaker"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),
                 task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Deep Breath", "Make a diving helmet"),

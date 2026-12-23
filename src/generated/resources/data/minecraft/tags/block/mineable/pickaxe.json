@@ -19,6 +19,8 @@
     "rttc:large_boiler",
     "rttc:steam_engine",
     "rttc:trip_hammer",
+    "rttc:block_breaker",
+    "rttc:block_placer",
     "rttc:whistle",
     "rttc:station_rail",
     "rttc:signal_rail",

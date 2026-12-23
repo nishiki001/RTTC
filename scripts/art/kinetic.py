@@ -244,3 +244,35 @@ for board in range(3):
             light = 0.55 if edge else 1.12 if y == 0 else 1
             siding.putpixel((x, top + y), (*(min(255, round(c * light)) for c in (r, g, b)), 255))
 siding.save(OUT.parent / "item" / "siding.png")
+
+
+HOLE = (24, 24, 28)
+
+
+def arm(part):
+    """Block breaker and placer: stone in an iron frame, with the drill, the opening or the shaft's hole in the middle."""
+    stone, iron = vanilla("cobblestone"), ramp(vanilla("iron_block"))
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            rim = min(x, y, 15 - x, 15 - y)
+            dx, dy = x - 7.5, y - 7.5
+            far = math.hypot(dx, dy)
+            c = stone.getpixel((x, y))
+            if rim < 2:
+                c = shade(iron, 0.95 if x == 0 or y == 0 else 0.45 if x == 15 or y == 15 else 0.75)
+            elif part == "side" and far < 3.6:
+                c = shade(iron, 0.9) if far < 1.5 else HOLE
+            elif part == "breaker" and far < 5.6:
+                tooth = abs(abs(dx) - abs(dy)) < 1.1 or min(abs(dx), abs(dy)) < 1
+                c = shade(iron, 1 if far < 1.5 else 0.9 if dx + dy < 0 else 0.55) if tooth else HOLE
+            elif part == "placer" and rim > 3:
+                c = shade(iron, 0.35) if rim == 4 else HOLE
+            elif part == "back" and rim > 5:
+                c = HOLE
+            im.putpixel((x, y), (*c, 255))
+    return im
+
+
+for name, part in (("arm_side", "side"), ("arm_back", "back"), ("block_breaker_front", "breaker"), ("block_placer_front", "placer")):
+    save(name, [arm(part)])

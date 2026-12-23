@@ -159,6 +159,16 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | String | String | String |
 | Treated Planks | Iron Plate | Treated Planks |
 
+**Block Breaker**
+
+| | | |
+|---|---|---|
+| Cobblestone | Iron Pickaxe | Cobblestone |
+| Iron Shaft | Iron Gearbox | Iron Shaft |
+| Cobblestone | Iron Plate | Cobblestone |
+
+**Block Placer**: the same with a Piston instead of the pickaxe
+
 **Fan**
 
 | | | |

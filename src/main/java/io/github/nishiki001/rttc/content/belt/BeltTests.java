@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,17 +36,6 @@ public final class BeltTests {
         h.setBlock(pos, ModBlocks.CONVEYOR_BELT.get().defaultBlockState().setValue(ConveyorBeltBlock.FACING, facing));
     }
 
-    /** An engine with steam, on a shaft that ends at this place. */
-    private static void turn(GameTestHelper h, BlockPos belt) {
-        h.setBlock(belt.south(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
-        h.setBlock(belt.south(2), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
-        h.setBlock(belt.south(3), ModBlocks.BOILER.get());
-        var boiler = h.getBlockEntity(belt.south(3));
-        var tag = boiler.saveWithoutMetadata(h.getLevel().registryAccess());
-        tag.putInt("steam", 2000);
-        boiler.loadWithComponents(tag, h.getLevel().registryAccess());
-    }
-
     private static ItemEntity drop(GameTestHelper h, BlockPos pos, ItemStack stack) {
         ItemEntity item = new ItemEntity(h.getLevel(), 0, 0, 0, stack, 0, 0, 0);
         item.setPos(h.absoluteVec(pos.getBottomCenter().add(0, 0.6, 0.3)));
@@ -63,7 +53,7 @@ public final class BeltTests {
         belt(h, corner, Direction.NORTH);
         belt(h, corner.north(), Direction.NORTH);
         h.setBlock(chest, Blocks.CHEST);
-        turn(h, start);
+        TestPower.turn(h, start);
         drop(h, start, new ItemStack(Items.COBBLESTONE, 20));
         h.runAfterDelay(10, () -> {
             h.assertBlockProperty(corner, KineticPart.TURNING, true);
@@ -114,7 +104,7 @@ public final class BeltTests {
         for (int x = 0; x < 7; x++) {
             belt(h, start.east(x), Direction.EAST);
         }
-        turn(h, start);
+        TestPower.turn(h, start);
         ItemEntity item = drop(h, start, new ItemStack(Items.COBBLESTONE));
         Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, start.above());
         h.runAfterDelay(10, () -> {
@@ -138,7 +128,7 @@ public final class BeltTests {
         for (int i = 0; i < chest.getContainerSize(); i++) {
             chest.setItem(i, new ItemStack(Items.COBBLESTONE, i == 0 ? 60 : 64));
         }
-        turn(h, pos);
+        TestPower.turn(h, pos);
         ItemEntity item = drop(h, pos, new ItemStack(Items.COBBLESTONE, 10));
         h.runAfterDelay(40, () -> {
             h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest");
@@ -153,7 +143,7 @@ public final class BeltTests {
         for (int x = 0; x < 5; x++) {
             belt(h, start.east(x), Direction.EAST);
         }
-        turn(h, start);
+        TestPower.turn(h, start);
         Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, start.above());
         h.runAfterDelay(35, () -> {
             double moved = pig.getX() - h.absoluteVec(start.getBottomCenter()).x;
@@ -164,7 +154,7 @@ public final class BeltTests {
 
     private static ItemEntity blow(GameTestHelper h, Direction facing, BlockPos fan, BlockPos item) {
         h.setBlock(fan, ModBlocks.FAN.get().defaultBlockState().setValue(FanBlock.FACING, facing));
-        turn(h, fan);
+        TestPower.turn(h, fan);
         return drop(h, item, new ItemStack(Items.COBBLESTONE));
     }
 
@@ -189,7 +179,7 @@ public final class BeltTests {
     public static void fanLiftsAnimals(GameTestHelper h) {
         BlockPos fan = new BlockPos(3, 2, 2);
         h.setBlock(fan, ModBlocks.FAN.get().defaultBlockState().setValue(FanBlock.FACING, Direction.UP));
-        turn(h, fan);
+        TestPower.turn(h, fan);
         Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, fan.above());
         h.runAfterDelay(30, () -> {
             double height = pig.getY() - h.absolutePos(fan.above()).getY();
@@ -211,7 +201,7 @@ public final class BeltTests {
         h.setBlock(saw, ModBlocks.SAW.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
         belt(h, out, Direction.EAST);
         h.setBlock(out.east(), Blocks.CHEST);
-        turn(h, in);
+        TestPower.turn(h, in);
         h.setBlock(out.south(), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
         h.setBlock(saw.south(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         h.setBlock(in.south(), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());

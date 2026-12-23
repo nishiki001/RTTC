@@ -331,10 +331,10 @@ public final class GearTests {
         List<OreScannerItem.Find> finds = OreScannerItem.scan(h.getLevel(), chunk);
         h.assertTrue(finds.size() == 2 && finds.getFirst().count() == 3 && finds.getFirst().name().equals(Blocks.IRON_ORE.getName()) && finds.get(1).count() == 1, "found " + finds);
         h.assertTrue(finds.getFirst().height() <= at.getY() && at.getY() <= finds.getFirst().height() + 15, "height " + finds.getFirst().height());
-        BlockPos.betweenClosed(at.offset(16, 50, 0), at.offset(17, 50, 0)).forEach(pos -> h.getLevel().setBlockAndUpdate(pos, Blocks.IRON_ORE.defaultBlockState()));
-        BlockPos.betweenClosed(at.offset(-16, 50, 0), at.offset(-15, 50, 0)).forEach(pos -> h.getLevel().setBlockAndUpdate(pos, Blocks.IRON_ORE.defaultBlockState()));
+        List<BlockPos> high = List.of(chunk.getBlockAt(-3, at.getY() + 50, 8), chunk.getBlockAt(-4, at.getY() + 50, 8), chunk.getBlockAt(18, at.getY() + 50, 8), chunk.getBlockAt(19, at.getY() + 50, 8));
+        high.forEach(pos -> h.getLevel().setBlockAndUpdate(pos, Blocks.IRON_ORE.defaultBlockState()));
         int height = OreScannerItem.scan(h.getLevel(), chunk).getFirst().height();
-        BlockPos.betweenClosed(at.offset(-16, 50, 0), at.offset(17, 50, 0)).forEach(pos -> h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+        high.forEach(pos -> h.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
         h.assertTrue(height == SectionPos.sectionToBlockCoord(SectionPos.blockToSectionCoord(at.getY() + 50)), "2 and 2 in two chunks are more than 3 in one: " + height);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         ItemStack scanner = ModItems.ORE_SCANNER.toStack();

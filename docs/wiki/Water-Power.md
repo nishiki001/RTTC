@@ -31,6 +31,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
 | Automatic Workbench | Needs 200 Nm while it crafts, see [below](#automatic-workbench) |
+| Block Breaker, Block Placer | Need 200 Nm while they have something to do, see [below](#block-breaker-and-block-placer) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit together.
@@ -98,6 +99,18 @@ A crafting table that a shaft turns: **one craft in 4 seconds** at 1 rad/s, with
 - Empty buckets come out with the result. A tool that is used up slowly, like the hammer, stays in its place until it breaks.
 - Click an empty slot with an empty hand to forget what belongs there. The **red cross** takes everything out and forgets it all.
 - If there is no room in front, it waits.
+
+## Block Breaker and Block Placer
+
+The **Block Breaker** breaks whatever is in front of it, like an iron pickaxe, again and again: 1.5 seconds for stone at 1 rad/s, at 2 rad/s half of that. What it gets comes out at the **back**, into a chest,
+[crate](Crates.md) or pipe if there is one. With lava and water that is a cobblestone machine. It leaves alone what has something inside, and what an iron pickaxe gets nothing from.
+
+The **Block Placer** puts blocks in front of it **whenever there is room**, one a second. It holds one stack: right-click it with blocks, or let hoppers and pipes fill it. Sneak and right-click with an empty hand to take them out.
+It also plants saplings and seeds.
+
+- Shafts go into the four sides between front and back.
+- A **redstone signal stops** them.
+- Recipes: [Shafts and machines](Recipes.md#shafts-and-machines).
 
 ## Automating the saw and millstone
 

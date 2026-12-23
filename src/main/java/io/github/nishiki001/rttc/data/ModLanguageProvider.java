@@ -95,6 +95,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
         add("block.rttc.fan", "Fan");
+        add("block.rttc.block_breaker", "Block Breaker");
+        add("block.rttc.block_placer", "Block Placer");
+        add("message.rttc.kinetic.signal", "Stopped by a redstone signal");
+        add("message.rttc.block_breaker.too_hard", "Can't break %s");
+        add("message.rttc.block_placer.holds", "Holds %s %s");
+        add("message.rttc.block_placer.empty", "It has no blocks");
+        add("jei.rttc.block_breaker", "Breaks the block in front of it like an iron pickaxe and puts it out at the back, into an inventory if there is one. Needs 200 Nm. A redstone signal stops it.");
+        add("jei.rttc.block_placer", "Places the blocks it holds in front of it whenever there is room. Fill it by hand, or from hoppers and pipes; sneak and right-click with an empty hand to take them out. Needs 200 Nm. A redstone signal stops it.");
         add("block.rttc.station_rail", "Station Rail");
         add("block.rttc.steel_rail", "Steel Rail");
         add("block.rttc.routing_rail", "Routing Rail");

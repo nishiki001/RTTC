@@ -215,6 +215,8 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AGITATED_VAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACTUATOR));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CONVEYOR_BELT));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_BREAKER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_PLACER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HARVESTER));

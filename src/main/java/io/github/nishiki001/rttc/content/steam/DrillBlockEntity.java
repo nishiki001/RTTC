@@ -153,7 +153,7 @@ public class DrillBlockEntity extends GathererBlockEntity {
     }
 
     private static boolean canDig(BlockState state) {
-        return !state.hasBlockEntity() && (!state.requiresCorrectToolForDrops() || TOOL.isCorrectToolForDrops(state));
+        return !state.hasBlockEntity() && Digging.givesDrops(state, TOOL);
     }
 
     /** Returns whether it was allowed to. */

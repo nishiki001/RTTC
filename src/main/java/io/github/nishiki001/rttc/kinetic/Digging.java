@@ -6,7 +6,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -31,6 +33,11 @@ public final class Digging {
     /** Not for air, liquids, what has something inside, and what can't be broken. */
     public static boolean isDiggable(ServerLevel level, BlockPos pos, BlockState state) {
         return !state.isAir() && !(state.getBlock() instanceof LiquidBlock) && !state.hasBlockEntity() && state.getDestroySpeed(level, pos) >= 0;
+    }
+
+    /** Whether one gets something for breaking it with this tool. */
+    public static boolean givesDrops(BlockState state, ItemStack tool) {
+        return !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state);
     }
 
     /** Breaks it with this tool. Returns what it dropped, or null if that wasn't allowed. */
@@ -63,6 +70,21 @@ public final class Digging {
             return false;
         }
         if (EventHooks.onBlockPlace(player, before, Direction.UP)) {
+            before.restore(Block.UPDATE_ALL);
+            return false;
+        }
+        return true;
+    }
+
+    /** Puts the block of an item here, as a dispenser would from the opposite side. The stack stays as it is. Returns whether that worked and was allowed. */
+    public static boolean place(ServerLevel level, BlockPos pos, Direction facing, ItemStack stack) {
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        BlockSnapshot before = BlockSnapshot.create(level.dimension(), level, pos);
+        if (!level.mayInteract(player, pos) || !(stack.getItem() instanceof BlockItem item)
+                || !item.place(new DirectionalPlaceContext(level, pos, facing, stack.copyWithCount(1), facing.getOpposite())).consumesAction()) {
+            return false;
+        }
+        if (EventHooks.onBlockPlace(player, before, facing.getOpposite())) {
             before.restore(Block.UPDATE_ALL);
             return false;
         }
