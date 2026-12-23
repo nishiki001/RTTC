@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=east,mode=and,powered=false": {
+      "model": "rttc:block/logic_plate_and",
+      "y": 270
+    },
+    "facing=east,mode=and,powered=true": {
+      "model": "rttc:block/logic_plate_and_on",
+      "y": 270
+    },
+    "facing=east,mode=clock,powered=false": {
+      "model": "rttc:block/logic_plate_clock",
+      "y": 270
+    },
+    "facing=east,mode=clock,powered=true": {
+      "model": "rttc:block/logic_plate_clock_on",
+      "y": 270
+    },
+    "facing=east,mode=latch,powered=false": {
+      "model": "rttc:block/logic_plate_latch",
+      "y": 270
+    },
+    "facing=east,mode=latch,powered=true": {
+      "model": "rttc:block/logic_plate_latch_on",
+      "y": 270
+    },
+    "facing=east,mode=nor,powered=false": {
+      "model": "rttc:block/logic_plate_nor",
+      "y": 270
+    },
+    "facing=east,mode=nor,powered=true": {
+      "model": "rttc:block/logic_plate_nor_on",
+      "y": 270
+    },
+    "facing=east,mode=or,powered=false": {
+      "model": "rttc:block/logic_plate_or",
+      "y": 270
+    },
+    "facing=east,mode=or,powered=true": {
+      "model": "rttc:block/logic_plate_or_on",
+      "y": 270
+    },
+    "facing=east,mode=pulse,powered=false": {
+      "model": "rttc:block/logic_plate_pulse",
+      "y": 270
+    },
+    "facing=east,mode=pulse,powered=true": {
+      "model": "rttc:block/logic_plate_pulse_on",
+      "y": 270
+    },
+    "facing=east,mode=toggle,powered=false": {
+      "model": "rttc:block/logic_plate_toggle",
+      "y": 270
+    },
+    "facing=east,mode=toggle,powered=true": {
+      "model": "rttc:block/logic_plate_toggle_on",
+      "y": 270
+    },
+    "facing=east,mode=xor,powered=false": {
+      "model": "rttc:block/logic_plate_xor",
+      "y": 270
+    },
+    "facing=east,mode=xor,powered=true": {
+      "model": "rttc:block/logic_plate_xor_on",
+      "y": 270
+    },
+    "facing=north,mode=and,powered=false": {
+      "model": "rttc:block/logic_plate_and",
+      "y": 180
+    },
+    "facing=north,mode=and,powered=true": {
+      "model": "rttc:block/logic_plate_and_on",
+      "y": 180
+    },
+    "facing=north,mode=clock,powered=false": {
+      "model": "rttc:block/logic_plate_clock",
+      "y": 180
+    },
+    "facing=north,mode=clock,powered=true": {
+      "model": "rttc:block/logic_plate_clock_on",
+      "y": 180
+    },
+    "facing=north,mode=latch,powered=false": {
+      "model": "rttc:block/logic_plate_latch",
+      "y": 180
+    },
+    "facing=north,mode=latch,powered=true": {
+      "model": "rttc:block/logic_plate_latch_on",
+      "y": 180
+    },
+    "facing=north,mode=nor,powered=false": {
+      "model": "rttc:block/logic_plate_nor",
+      "y": 180
+    },
+    "facing=north,mode=nor,powered=true": {
+      "model": "rttc:block/logic_plate_nor_on",
+      "y": 180
+    },
+    "facing=north,mode=or,powered=false": {
+      "model": "rttc:block/logic_plate_or",
+      "y": 180
+    },
+    "facing=north,mode=or,powered=true": {
+      "model": "rttc:block/logic_plate_or_on",
+      "y": 180
+    },
+    "facing=north,mode=pulse,powered=false": {
+      "model": "rttc:block/logic_plate_pulse",
+      "y": 180
+    },
+    "facing=north,mode=pulse,powered=true": {
+      "model": "rttc:block/logic_plate_pulse_on",
+      "y": 180
+    },
+    "facing=north,mode=toggle,powered=false": {
+      "model": "rttc:block/logic_plate_toggle",
+      "y": 180
+    },
+    "facing=north,mode=toggle,powered=true": {
+      "model": "rttc:block/logic_plate_toggle_on",
+      "y": 180
+    },
+    "facing=north,mode=xor,powered=false": {
+      "model": "rttc:block/logic_plate_xor",
+      "y": 180
+    },
+    "facing=north,mode=xor,powered=true": {
+      "model": "rttc:block/logic_plate_xor_on",
+      "y": 180
+    },
+    "facing=south,mode=and,powered=false": {
+      "model": "rttc:block/logic_plate_and"
+    },
+    "facing=south,mode=and,powered=true": {
+      "model": "rttc:block/logic_plate_and_on"
+    },
+    "facing=south,mode=clock,powered=false": {
+      "model": "rttc:block/logic_plate_clock"
+    },
+    "facing=south,mode=clock,powered=true": {
+      "model": "rttc:block/logic_plate_clock_on"
+    },
+    "facing=south,mode=latch,powered=false": {
+      "model": "rttc:block/logic_plate_latch"
+    },
+    "facing=south,mode=latch,powered=true": {
+      "model": "rttc:block/logic_plate_latch_on"
+    },
+    "facing=south,mode=nor,powered=false": {
+      "model": "rttc:block/logic_plate_nor"
+    },
+    "facing=south,mode=nor,powered=true": {
+      "model": "rttc:block/logic_plate_nor_on"
+    },
+    "facing=south,mode=or,powered=false": {
+      "model": "rttc:block/logic_plate_or"
+    },
+    "facing=south,mode=or,powered=true": {
+      "model": "rttc:block/logic_plate_or_on"
+    },
+    "facing=south,mode=pulse,powered=false": {
+      "model": "rttc:block/logic_plate_pulse"
+    },
+    "facing=south,mode=pulse,powered=true": {
+      "model": "rttc:block/logic_plate_pulse_on"
+    },
+    "facing=south,mode=toggle,powered=false": {
+      "model": "rttc:block/logic_plate_toggle"
+    },
+    "facing=south,mode=toggle,powered=true": {
+      "model": "rttc:block/logic_plate_toggle_on"
+    },
+    "facing=south,mode=xor,powered=false": {
+      "model": "rttc:block/logic_plate_xor"
+    },
+    "facing=south,mode=xor,powered=true": {
+      "model": "rttc:block/logic_plate_xor_on"
+    },
+    "facing=west,mode=and,powered=false": {
+      "model": "rttc:block/logic_plate_and",
+      "y": 90
+    },
+    "facing=west,mode=and,powered=true": {
+      "model": "rttc:block/logic_plate_and_on",
+      "y": 90
+    },
+    "facing=west,mode=clock,powered=false": {
+      "model": "rttc:block/logic_plate_clock",
+      "y": 90
+    },
+    "facing=west,mode=clock,powered=true": {
+      "model": "rttc:block/logic_plate_clock_on",
+      "y": 90
+    },
+    "facing=west,mode=latch,powered=false": {
+      "model": "rttc:block/logic_plate_latch",
+      "y": 90
+    },
+    "facing=west,mode=latch,powered=true": {
+      "model": "rttc:block/logic_plate_latch_on",
+      "y": 90
+    },
+    "facing=west,mode=nor,powered=false": {
+      "model": "rttc:block/logic_plate_nor",
+      "y": 90
+    },
+    "facing=west,mode=nor,powered=true": {
+      "model": "rttc:block/logic_plate_nor_on",
+      "y": 90
+    },
+    "facing=west,mode=or,powered=false": {
+      "model": "rttc:block/logic_plate_or",
+      "y": 90
+    },
+    "facing=west,mode=or,powered=true": {
+      "model": "rttc:block/logic_plate_or_on",
+      "y": 90
+    },
+    "facing=west,mode=pulse,powered=false": {
+      "model": "rttc:block/logic_plate_pulse",
+      "y": 90
+    },
+    "facing=west,mode=pulse,powered=true": {
+      "model": "rttc:block/logic_plate_pulse_on",
+      "y": 90
+    },
+    "facing=west,mode=toggle,powered=false": {
+      "model": "rttc:block/logic_plate_toggle",
+      "y": 90
+    },
+    "facing=west,mode=toggle,powered=true": {
+      "model": "rttc:block/logic_plate_toggle_on",
+      "y": 90
+    },
+    "facing=west,mode=xor,powered=false": {
+      "model": "rttc:block/logic_plate_xor",
+      "y": 90
+    },
+    "facing=west,mode=xor,powered=true": {
+      "model": "rttc:block/logic_plate_xor_on",
+      "y": 90
+    }
+  }
+}

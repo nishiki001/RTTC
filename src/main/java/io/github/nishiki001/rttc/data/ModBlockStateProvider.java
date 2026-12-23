@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
+import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
@@ -183,6 +184,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         gauge();
         radio();
         hotAirBalloon();
+        logicPlate();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -1051,6 +1053,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
                 .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
+    }
+
+    /** Its front, where the signal comes out, is north. */
+    private void logicPlate() {
+        getVariantBuilder(ModBlocks.LOGIC_PLATE.get()).forAllStatesExcept(state -> {
+            String name = "logic_plate_" + state.getValue(LogicPlateBlock.MODE).getSerializedName() + (state.getValue(LogicPlateBlock.POWERED) ? "_on" : "");
+            BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#top").texture("top", modLoc("block/" + name)).texture("side", mcLoc("block/smooth_stone"));
+            if (model.getElementCount() == 0) {
+                model.element().from(0, 0, 0).to(16, 2, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#top" : "#side").cullface(face == Direction.UP ? null : face)).end();
+            }
+            return ConfiguredModel.builder().modelFile(model).rotationY((int) state.getValue(LogicPlateBlock.FACING).toYRot()).build();
+        }, LogicPlateBlock.INPUT, LogicPlateBlock.TIME);
     }
 
     /** The renderer draws both. The cloth is wider than a block; its middle is at 8. */

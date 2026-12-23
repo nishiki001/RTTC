@@ -164,6 +164,7 @@ public final class ModItems {
 
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
+    public static final DeferredItem<BlockItem> LOGIC_PLATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOGIC_PLATE);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     /** The other factory blocks. */

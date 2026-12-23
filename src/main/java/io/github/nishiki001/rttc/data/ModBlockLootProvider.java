@@ -87,6 +87,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CATWALK.get());
         dropSelf(ModBlocks.GAUGE.get());
         dropSelf(ModBlocks.RADIO.get());
+        dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.STEAM_CANNON.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();

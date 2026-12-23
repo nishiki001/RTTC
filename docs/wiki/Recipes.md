@@ -701,4 +701,4 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 ## Balloon, gauge, radio, steam cannon and factory blocks
 
-On their own pages: [storage crates](Crates.md), [hot air balloon](Balloon.md), [gauge](Gauge.md), [steam cannon](Steam.md#steam-cannon), [radio](Radio.md), [factory blocks](Factory.md).
+On their own pages: [logic plate](Logic.md), [storage crates](Crates.md), [hot air balloon](Balloon.md), [gauge](Gauge.md), [steam cannon](Steam.md#steam-cannon), [radio](Radio.md), [factory blocks](Factory.md).

@@ -333,6 +333,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.industrial_tnt", "Industrial TNT");
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
+        add("block.rttc.logic_plate", "Logic Plate");
+        add("message.rttc.logic_plate.and", "AND: on with signals from left and right");
+        add("message.rttc.logic_plate.or", "OR: on with any signal");
+        add("message.rttc.logic_plate.xor", "XOR: on with a signal from left or right, but not both");
+        add("message.rttc.logic_plate.nor", "NOR: on without any signal");
+        add("message.rttc.logic_plate.latch", "Latch: left switches it on, right switches it off");
+        add("message.rttc.logic_plate.toggle", "Toggle: every signal from behind switches it over");
+        add("message.rttc.logic_plate.pulse", "Pulse: a signal from behind switches it on for %s s");
+        add("message.rttc.logic_plate.clock", "Clock: a pulse every %s s. A signal from behind stops it");
+        add("jei.rttc.logic_plate", "Every redstone gate in one. Right-click for the next one: AND, OR, XOR, NOR, latch, toggle, pulse and clock. Sneak and right-click to set the time of a pulse or clock. The arrow shows where the signal comes out.");
         add("block.rttc.gauge", "Gauge");
         add("item.rttc.hot_air_balloon", "Hot Air Balloon");
         add("entity.rttc.hot_air_balloon", "Hot Air Balloon");
