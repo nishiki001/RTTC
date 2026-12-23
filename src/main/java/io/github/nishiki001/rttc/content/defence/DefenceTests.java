@@ -75,7 +75,8 @@ public final class DefenceTests {
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void sentryGunShootsMonsters(GameTestHelper h) {
         BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
-        for (int i = 0; i < 8; i++) { // walls, or it shoots at the monsters of other tests
+        BlockPos.betweenClosed(0, 5, 0, 7, 5, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        for (int i = 0; i < 8; i++) { // a closed room, or it shoots at the monsters of other tests
             for (BlockPos foot : List.of(new BlockPos(i, 2, 0), new BlockPos(i, 2, 7), new BlockPos(0, 2, i), new BlockPos(7, 2, i))) {
                 BlockPos.betweenClosed(foot, foot.above(2)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
             }
@@ -98,7 +99,7 @@ public final class DefenceTests {
             h.setBlock(at.west(), Blocks.STONE);
         });
         h.runAfterDelay(91, () -> h.succeedWhen(() -> {
-            h.assertTrue(!husk.isAlive(), "should kill it");
+            h.assertTrue(!husk.isAlive(), "should kill it, has " + husk.getHealth() + " left, bullets " + gun.bullets.getStackInSlot(0).getCount() + ", energy " + gun.energy.energy());
             h.assertTrue(pig.getHealth() == pig.getMaxHealth(), "not the pig");
             int left = gun.bullets.getStackInSlot(0).getCount();
             h.assertTrue(left == 7, "should hit every time, has " + left);

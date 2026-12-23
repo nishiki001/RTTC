@@ -283,7 +283,7 @@ Makes 8. It shines and changes its colours all the time, each tile in its own or
 | Iron Plate | Glass | Iron Plate |
 | Stone Button | Circuit | Stone Button |
 
-**Three little games, and a list of the best eight for each.** The lists are the same on every machine, so everybody on the server plays against each other. Several players can use one machine at once.
+**Three little games, and a list of the best eight for each.** The lists are the same on every machine, so everybody on the server plays against each other. Several players can use one machine at once. A [display board](Control-Room.md#display-board) on it shows the champion of each game.
 
 - **Worm**: eat apples. Don't bite yourself or the edge.
 - **Bricks**: keep the ball in play and break the wall. You have three balls, and each new wall is worth more.

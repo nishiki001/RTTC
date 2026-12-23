@@ -268,6 +268,7 @@ def marking(shape):
 
 
 P = ("######.", "##..##.", "##..##.", "######.", "##.....", "##.....", "##.....")
+draw("finish_line", lambda x, y: (ROAD_PAINT, 0.75) if (x // 4 + y // 4) % 2 == 0 else ([(20, 20, 22), (30, 30, 34), (40, 40, 44)], 0.5))
 draw("road_line", marking(lambda x, y: x in (7, 8) and 2 <= y <= 13))
 draw("road_arrow", marking(lambda x, y: y <= 7 and abs(x - 7.5) <= y - 1 or 7 < y <= 14 and 6 <= x <= 9))
 draw("road_crossing", marking(lambda x, y: x % 4 in (1, 2)))

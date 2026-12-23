@@ -130,6 +130,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("road_parking", "item/generated").texture("layer0", modLoc("block/road_parking"));
         withExistingParent("road_crossing", "item/generated").texture("layer0", modLoc("block/road_crossing"));
         withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));
+        withExistingParent("finish_line", "item/generated").texture("layer0", modLoc("block/finish_line"));
         withExistingParent("road_line", "item/generated").texture("layer0", modLoc("block/road_line"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
         basicItem(ModItems.POCKET_WORKBENCH.get());

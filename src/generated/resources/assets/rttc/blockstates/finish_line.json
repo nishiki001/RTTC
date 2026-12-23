@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/finish_line",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/finish_line"
+    },
+    "facing=south": {
+      "model": "rttc:block/finish_line",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/finish_line",
+      "y": 270
+    }
+  }
+}

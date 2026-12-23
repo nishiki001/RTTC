@@ -18,6 +18,7 @@ Shows in big glowing numbers what a [gauge](Gauge.md) would: the pressure of a b
 
 - Hang it on the machine itself, and it shows that. (If a click opens the machine instead, see below, and click the machine a second time.)
 - To show something **further away**, **sneak and right-click** it with the board, then hang the board on any wall up to **64 blocks** away.
+- From a [finish line](Roads.md#race-track) it shows the five best laps, and from an [arcade machine](Factory.md#arcade-machine) the champion of each game.
 - Right-click the board for the exact numbers.
 - While the machine is in a part of the world that isn't loaded, the board keeps its last number.
 

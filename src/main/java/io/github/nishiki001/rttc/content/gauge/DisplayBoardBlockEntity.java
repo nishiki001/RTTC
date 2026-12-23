@@ -4,12 +4,15 @@ import io.github.nishiki001.rttc.machine.HangingBlock;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class DisplayBoardBlockEntity extends BlockEntity {
     /** Of {@link #percent()}. */
     public static final int NOTHING = -1;
+    /** Of the list. */
+    private static final int LINES = 5;
     private static final String AWAY = "away";
 
     /** Where the other block is from here, or null for the one behind. */
@@ -30,6 +35,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
     private int percent = NOTHING;
     private String big = "--";
     private Block block = Blocks.AIR;
+    private List<Reading.Line> list = List.of();
 
     public DisplayBoardBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DISPLAY_BOARD.get(), pos, state);
@@ -48,6 +54,11 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         return this.big;
     }
 
+    /** Shown instead of the number, unless it is empty. */
+    public List<Reading.Line> list() {
+        return this.list;
+    }
+
     /** What is measured, for its name. */
     public Block block() {
         return this.block;
@@ -63,10 +74,12 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         int percent = reading == null ? NOTHING : (int) Math.round(reading.part() * 100);
         String big = reading == null ? "--" : reading.big();
         Block block = level.getBlockState(target).getBlock();
-        if (percent != this.percent || !big.equals(this.big) || block != this.block) {
+        List<Reading.Line> list = reading == null ? List.of() : reading.list().subList(0, Math.min(LINES, reading.list().size()));
+        if (!list.equals(this.list) || percent != this.percent || !big.equals(this.big) || block != this.block) {
             this.percent = percent;
             this.big = big;
             this.block = block;
+            this.list = list;
             setChanged();
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
@@ -90,6 +103,14 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         tag.putInt("percent", this.percent);
         tag.putString("big", this.big);
         tag.putString("block", BuiltInRegistries.BLOCK.getKey(this.block).toString());
+        ListTag lines = new ListTag();
+        for (Reading.Line line : this.list) {
+            CompoundTag one = new CompoundTag();
+            one.putString("left", line.left());
+            one.putString("right", line.right());
+            lines.add(one);
+        }
+        tag.put("list", lines);
     }
 
     @Override
@@ -101,6 +122,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
             this.big = tag.contains("big") ? tag.getString("big") : this.percent == NOTHING ? "--" : this.percent + "%";
             this.block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(tag.getString("block")));
         }
+        this.list = tag.getList("list", Tag.TAG_COMPOUND).stream().map(CompoundTag.class::cast).map(line -> new Reading.Line(line.getString("left"), line.getString("right"))).toList();
     }
 
     @Override

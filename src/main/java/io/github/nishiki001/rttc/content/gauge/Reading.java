@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gauge;
 
+import io.github.nishiki001.rttc.content.arcade.ArcadeScores;
 import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
@@ -10,6 +11,7 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,8 +26,15 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-/** What a gauge shows: how full or how busy something is, from 0 to 1, and that in words. */
-public record Reading(double part, String big, Component text) {
+/** What a gauge shows: how full or how busy something is, from 0 to 1, and that in words. A display board shows the list instead, if there is one. */
+public record Reading(double part, String big, Component text, List<Line> list) {
+    /** What stands on the left and on the right. */
+    public record Line(String left, String right) {}
+
+    public Reading(double part, String big, Component text) {
+        this(part, big, text, List.of());
+    }
+
     public Reading(double part, Component text) {
         this(part, Math.round(part * 100) + "%", text);
     }
@@ -87,6 +96,9 @@ public record Reading(double part, String big, Component text) {
         BlockEntity entity = chunk.getBlockEntity(pos);
         if (entity instanceof Source source) {
             return source.reading();
+        }
+        if (state.is(ModBlocks.ARCADE_MACHINE)) {
+            return ArcadeScores.of(level).read();
         }
         if (state.is(ModBlocks.STATION_RAIL)) {
             return Timetable.read(level, pos);

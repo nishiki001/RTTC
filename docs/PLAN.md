@@ -305,7 +305,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A. **String lights** and **bunting** between two hooks, in all colours.
 - [x] B. **Laser projector** and **confetti** (thrown, or shot by a dispenser) for the disco.
 - [x] C. **Arcade machine**: little games of our own on a screen in the game, with a list of the best scores that everybody on the server sees.
-- [ ] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
+- [x] D. **Race track**: a finish line that times laps on foot, by car, boat or horse, with a board of the best.
 - [ ] E. **Walnut and maple** (see the farm): wood, nuts, syrup and pancakes.
 - [ ] F. **Trampoline** and other small things for a base.
 - [ ] G. Quality of life: a sleeping bag, a grave that keeps your things, and what else turns up.

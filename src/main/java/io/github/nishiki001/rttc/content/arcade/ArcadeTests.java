@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.arcade;
 
 import com.mojang.authlib.GameProfile;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.gauge.Reading;
+import io.github.nishiki001.rttc.content.party.BestList;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -110,15 +112,16 @@ public final class ArcadeTests {
         ArcadeScores scores = ArcadeScores.load(new CompoundTag(), h.getLevel().registryAccess());
         ArcadeGame.Title title = ArcadeGame.Title.BRICKS;
         h.assertFalse(scores.add(title, player(h, "nobody"), 0), "nothing for no points");
-        for (int i = 1; i <= ArcadeScores.PLACES; i++) {
+        for (int i = 1; i <= BestList.PLACES; i++) {
             h.assertTrue(scores.add(title, player(h, "arcade" + i), i * 10), "there is room");
         }
         h.assertFalse(scores.add(title, player(h, "late"), 10), "not better than the last");
         h.assertTrue(scores.add(title, player(h, "arcade1"), 500) && !scores.add(title, player(h, "arcade1"), 400), "only the best of each player counts");
         h.assertTrue(scores.add(title, player(h, "late"), 25), "the full list has a place for somebody better");
         ArcadeScores loaded = ArcadeScores.load(scores.save(new CompoundTag(), h.getLevel().registryAccess()), h.getLevel().registryAccess());
-        List<ArcadeScores.Entry> best = loaded.best(title);
-        h.assertTrue(best.equals(scores.best(title)) && best.size() == ArcadeScores.PLACES && best.getFirst().name().equals("arcade1") && best.getLast().name().equals("late") && loaded.best(ArcadeGame.Title.WORM).isEmpty(), "got " + best);
+        List<BestList.Entry> best = loaded.best(title);
+        h.assertTrue(best.equals(scores.best(title)) && best.size() == BestList.PLACES && best.getFirst().name().equals("arcade1") && best.getLast().name().equals("late") && loaded.best(ArcadeGame.Title.WORM).isEmpty(), "got " + best);
+        h.assertTrue(loaded.read().list().equals(List.of(new Reading.Line("arcade1", "Bricks 500"))), "a board shows the champion, got " + loaded.read().list());
         h.succeed();
     }
 
@@ -138,7 +141,7 @@ public final class ArcadeTests {
         fast.removed(cheat);
         menu.play(new byte[40]);
         menu.removed(honest);
-        List<ArcadeScores.Entry> best = ArcadeScores.of(h.getLevel()).best(ArcadeGame.Title.MOON_BUGGY);
+        List<BestList.Entry> best = ArcadeScores.of(h.getLevel()).best(ArcadeGame.Title.MOON_BUGGY);
         h.assertTrue(best.stream().anyMatch(entry -> entry.player().equals(honest.getUUID()) && entry.score() == 10), "leaving early counts: " + best);
         h.assertTrue(best.stream().noneMatch(entry -> entry.player().equals(cheat.getUUID())), "cheating doesn't");
         h.succeed();

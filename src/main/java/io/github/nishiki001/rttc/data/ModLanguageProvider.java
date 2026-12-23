@@ -622,6 +622,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.fuel_pump", "Fuel Pump");
         add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars and diesel locomotives that stop within 3 blocks.");
         add("message.rttc.fuel_pump", "Diesel: %s of %s buckets");
+        add("block.rttc.finish_line", "Finish Line");
+        add("message.rttc.finish_line.go", "The clock runs. Come back here after a lap");
+        add("message.rttc.finish_line.lap", "Lap: %s  Best: %s");
+        add("message.rttc.finish_line.record", "%s holds the record with %s!");
+        add("message.rttc.finish_line.nobody", "Nobody has finished a lap yet");
+        add("message.rttc.finish_line.best", "The best laps");
+        add("message.rttc.finish_line.fastest", "The best lap: %s with %s");
+        add("message.rttc.arcade.champions", "%s of %s games have a champion");
+        add("jei.rttc.finish_line", "Times laps for everybody who crosses it, on foot, by car, on a horse or in a boat. Put several side by side across the track. A display board shows the best laps.");
         add("block.rttc.road_line", "Road Line");
         add("block.rttc.road_arrow", "Road Arrow");
         add("block.rttc.road_crossing", "Road Crossing");

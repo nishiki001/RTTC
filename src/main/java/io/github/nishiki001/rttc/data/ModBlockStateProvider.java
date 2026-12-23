@@ -174,7 +174,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.MOON_PANEL.get(), models().withExistingParent("moon_panel", "block/template_daylight_detector").texture("top", modLoc("block/moon_panel_top")).texture("side", modLoc("block/solar_panel_side")));
         ModelFile fuelPump = models().orientable("fuel_pump", modLoc("block/fuel_pump_side"), modLoc("block/fuel_pump_front"), modLoc("block/machine_casing"));
         horizontalBlock(ModBlocks.FUEL_PUMP.get(), state -> fuelPump);
-        for (DeferredBlock<RoadMarkingBlock> marking : List.of(ModBlocks.ROAD_LINE, ModBlocks.ROAD_ARROW, ModBlocks.ROAD_CROSSING, ModBlocks.ROAD_PARKING)) {
+        for (DeferredBlock<? extends RoadMarkingBlock> marking : List.of(ModBlocks.FINISH_LINE, ModBlocks.ROAD_LINE, ModBlocks.ROAD_ARROW, ModBlocks.ROAD_CROSSING, ModBlocks.ROAD_PARKING)) {
             String name = marking.getId().getPath();
             BlockModelBuilder paint = models().withExistingParent(name, mcLoc("block/block")).renderType("cutout").texture("paint", modLoc("block/" + name)).texture("particle", "#paint");
             paint.element().from(0, 0.2F, 0).to(16, 0.2F, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#paint").end().end();

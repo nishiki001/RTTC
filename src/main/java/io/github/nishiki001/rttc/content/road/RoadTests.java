@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.road;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.VehicleItem;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -9,6 +10,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -172,5 +174,58 @@ public final class RoadTests {
             car.discard();
         }
         h.succeed();
+    }
+
+    private static void at(GameTestHelper h, ServerPlayer player, double x, double z) {
+        Vec3 there = h.absoluteVec(new Vec3(x, 2, z));
+        player.setPos(there.x, there.y, there.z);
+    }
+
+    /** A lap counts when it has led away, also for somebody too fast to touch the line; the times stay when a part of the line goes. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void finishLineTimesLaps(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        for (int x = 2; x <= 4; x++) {
+            h.setBlock(new BlockPos(x, 2, 3), ModBlocks.FINISH_LINE.get());
+        }
+        BlockPos middle = new BlockPos(3, 2, 3);
+        FinishLineBlock block = ModBlocks.FINISH_LINE.get();
+        FinishLineBlockEntity line = block.first(h.getLevel(), h.absolutePos(middle), h.getBlockState(middle));
+        h.assertTrue(line == block.first(h.getLevel(), h.absolutePos(middle.west()), h.getBlockState(middle)) && line == block.first(h.getLevel(), h.absolutePos(middle.east()), h.getBlockState(middle)), "three are one line");
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setNoGravity(true);
+        Runnable touch = () -> h.getBlockState(middle).entityInside(h.getLevel(), h.absolutePos(middle), player);
+        at(h, player, 3.5, 3.5);
+        touch.run();
+        h.runAfterDelay(3, () -> {
+            touch.run();
+            h.assertTrue(line.best().isEmpty(), "standing on the line is no lap");
+            at(h, player, 3.5, 3.5 + FinishLineBlockEntity.AWAY + 9);
+        });
+        h.runAfterDelay(20, () -> at(h, player, 3.5, 7.5)); // too far for a tick: teleported, but not over the line
+        h.runAfterDelay(23, () -> {
+            h.assertTrue(line.best().isEmpty(), "it hasn't come back yet");
+            at(h, player, 3.5, 0.5);
+        });
+        h.runAfterDelay(26, () -> {
+            h.assertTrue(line.best().size() == 1 && Math.abs(line.best().getFirst().score() - 21) <= 2, "a lap of about 21 ticks, got " + line.best());
+            touch.run();
+            h.assertTrue(line.best().getFirst().score() > 10, "going back at once is no lap");
+            h.getLevel().getServer().getPlayerList().remove(player);
+            Reading reading = line.reading();
+            h.assertTrue(reading.list().size() == 1 && reading.list().getFirst().right().startsWith("0:01."), "a board shows it, got " + reading);
+            h.destroyBlock(middle.west());
+            h.destroyBlock(middle.west()); // nothing there any more
+            FinishLineBlockEntity left = block.first(h.getLevel(), h.absolutePos(middle), h.getBlockState(middle));
+            h.assertTrue(left != line && left.best().size() == 1, "the next block has the times");
+            h.setBlock(middle.west(), block);
+            FinishLineBlockEntity again = block.first(h.getLevel(), h.absolutePos(middle), h.getBlockState(middle));
+            h.assertTrue(again != left && again.best().size() == 1 && left.best().isEmpty(), "a new first block takes them");
+            FinishLineBlockEntity loaded = new FinishLineBlockEntity(again.getBlockPos(), again.getBlockState());
+            loaded.loadWithComponents(again.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.assertTrue(loaded.best().equals(again.best()), "they are saved");
+            h.assertTrue(FinishLineBlockEntity.time(1269).equals("1:03.45"), "got " + FinishLineBlockEntity.time(1269));
+            h.succeed();
+        });
     }
 }

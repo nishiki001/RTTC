@@ -952,12 +952,15 @@ public final class ElectricTests {
     }
 
     /** By day and under the sky; not at night and not under a roof. Three panels and an inverter are one field, and the one in the shade adds nothing. */
-    @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)
+    @GameTest(template = EMPTY, batch = "solar_mars", timeoutTicks = 1000)
     public static void solarPanelGivesHalfOnMars(GameTestHelper h) {
         BlockPos pos = h.absolutePos(new BlockPos(3, 60, 3));
-        double moon = SolarPanelBlock.light(h.getLevel(), pos, Planet.MOON), mars = SolarPanelBlock.light(h.getLevel(), pos, Planet.MARS);
-        h.assertTrue(moon > 0 && Math.abs(mars - moon / 2) < 1e-6, "moon " + moon + ", Mars " + mars);
-        h.succeed();
+        long time = h.getLevel().getDayTime();
+        h.getLevel().setDayTime(6000);
+        h.startSequence().thenWaitUntil(() -> { // light is worked out on another thread
+            double moon = SolarPanelBlock.light(h.getLevel(), pos, Planet.MOON), mars = SolarPanelBlock.light(h.getLevel(), pos, Planet.MARS);
+            h.assertTrue(moon > 0 && Math.abs(mars - moon / 2) < 1e-6, "moon " + moon + ", Mars " + mars);
+        }).thenExecute(() -> h.getLevel().setDayTime(time)).thenSucceed();
     }
 
     @GameTest(template = EMPTY, batch = "solar_panel", timeoutTicks = 1000)

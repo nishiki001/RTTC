@@ -3,7 +3,7 @@ package io.github.nishiki001.rttc.client;
 import io.github.nishiki001.rttc.content.arcade.ArcadeGame;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMenu;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
-import io.github.nishiki001.rttc.content.arcade.ArcadeScores;
+import io.github.nishiki001.rttc.content.party.BestList;
 import java.io.ByteArrayOutputStream;
 import java.util.List;
 import java.util.Locale;
@@ -182,9 +182,9 @@ public class ArcadeScreen extends AbstractContainerScreen<ArcadeMenu> {
         g.fill(x, y, x + LIST, y + ArcadeGame.HEIGHT, GLASS);
         ArcadeGame.Title title = this.menu.title() == null ? ArcadeGame.Title.WORM : this.menu.title();
         g.drawCenteredString(this.font, name(title), x + LIST / 2, y + 3, YELLOW);
-        List<ArcadeScores.Entry> best = this.menu.best(title);
+        List<BestList.Entry> best = this.menu.best(title);
         for (int i = 0; i < best.size(); i++) {
-            ArcadeScores.Entry entry = best.get(i);
+            BestList.Entry entry = best.get(i);
             String score = Integer.toString(entry.score());
             int colour = entry.player().equals(this.minecraft.player.getUUID()) ? YELLOW : WHITE, line = y + 15 + i * LINE, left = LIST - 6 - this.font.width(score);
             g.drawString(this.font, this.font.plainSubstrByWidth((i + 1) + " " + entry.name(), left - 6), x + 3, line, colour, false);

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.arcade;
 
+import io.github.nishiki001.rttc.content.party.BestList;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModMenus;
 import java.util.List;
@@ -29,7 +30,7 @@ public class ArcadeMenu extends AbstractContainerMenu {
     private ArcadeGame game;
     private long started;
     private int played, starts;
-    private List<List<ArcadeScores.Entry>> best = Stream.generate(List::<ArcadeScores.Entry>of).limit(ArcadeGame.Title.values().length).toList();
+    private List<List<BestList.Entry>> best = Stream.generate(List::<BestList.Entry>of).limit(ArcadeGame.Title.values().length).toList();
 
     public ArcadeMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, ContainerLevelAccess.NULL);
@@ -101,11 +102,11 @@ public class ArcadeMenu extends AbstractContainerMenu {
         }
     }
 
-    void setBest(List<List<ArcadeScores.Entry>> best) {
+    void setBest(List<List<BestList.Entry>> best) {
         this.best = best;
     }
 
-    public List<ArcadeScores.Entry> best(ArcadeGame.Title title) {
+    public List<BestList.Entry> best(ArcadeGame.Title title) {
         return this.best.get(title.ordinal());
     }
 

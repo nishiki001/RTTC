@@ -22,6 +22,7 @@ import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -314,6 +315,7 @@ public final class ModBlocks {
     public static final DeferredBlock<RoadMarkingBlock> ROAD_PARKING = ModRegistries.BLOCKS.register("road_parking", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_CROSSING = ModRegistries.BLOCKS.register("road_crossing", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_ARROW = ModRegistries.BLOCKS.register("road_arrow", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<FinishLineBlock> FINISH_LINE = ModRegistries.BLOCKS.register("finish_line", () -> new FinishLineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AuraBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AuraBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
     public static final DeferredBlock<OxygenVentBlock> OXYGEN_VENT = ModRegistries.BLOCKS.register("oxygen_vent", () -> new OxygenVentBlock(electricMachine()));

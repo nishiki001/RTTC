@@ -29,6 +29,25 @@ What [asphalt](Oil.md#what-else) is really for.
 
 Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
 
+## Race Track
+
+![A finish line with a display board that shows the best laps](images/race.png)
+
+**6 Finish Lines**
+
+| | | |
+|---|---|---|
+| White Dye | Black Dye | White Dye |
+| Black Dye | White Dye | Black Dye |
+
+Put them **side by side across the track**, up to 32. Then cross the line, on foot, by car, on a horse, in a boat on ice, whatever carries you. The clock starts when you leave the line and stops when you come back to it.
+
+- A lap must lead at least **16 blocks** away from the line, or it doesn't count.
+- You see your time and the best one after every lap, and the next lap starts at once.
+- A **record** is celebrated with [confetti](Factory.md#confetti), and everybody around hears about it.
+- **Right-click** the line for the best eight. Hang up a [display board](Control-Room.md#display-board) that is linked to it, and everybody can see the best five.
+- To begin with an empty list, take up the whole line.
+
 ## Road Markings
 
 Made of White Dye, and turned the way you look when you put them down. You walk and drive on them as if they weren't there.

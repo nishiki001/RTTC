@@ -29,7 +29,8 @@ public class ConfettiItem extends Item {
         super(properties);
     }
 
-    private static void burst(ServerLevel level, Vec3 from, Vec3 speed, SoundSource source) {
+    /** speed is in blocks a tick. */
+    public static void burst(ServerLevel level, Vec3 from, Vec3 speed, SoundSource source) {
         FlashPayload.send(level, from, from.add(speed), FlashPayload.Look.CONFETTI);
         level.playSound(null, from.x, from.y, from.z, SoundEvents.FIREWORK_ROCKET_BLAST, source, 0.8F, 1.5F + level.random.nextFloat() * 0.3F);
     }

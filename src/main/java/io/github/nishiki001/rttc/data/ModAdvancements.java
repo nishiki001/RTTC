@@ -149,6 +149,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("steam_cannon", "steam_engine", ModItems.STEAM_CANNON, placed(ModBlocks.STEAM_CANNON.get()), "Air Mail", "Set up a steam cannon"),
                 task("land_mine", "iron", ModItems.LAND_MINE, has(ModItems.LAND_MINE), "Watch Your Step", "Make a land mine"),
                 task("weather_rocket", "steel", ModItems.SUNSHINE_ROCKET, has(ModItems.SUNSHINE_ROCKET), "Weather Forecast", "Make a sunshine rocket"),
+                task("finish_line", "iron", ModItems.FINISH_LINE, placed(ModBlocks.FINISH_LINE.get()), "Ready, Steady, Go", "Paint a finish line and race your friends"),
                 task("laser_projector", "iron", ModItems.LASER_PROJECTOR, has(ModItems.LASER_PROJECTOR), "Saturday Night", "Make a laser projector for the disco"),
                 task("arcade_machine", "accumulator", ModItems.ARCADE_MACHINE, placed(ModBlocks.ARCADE_MACHINE.get()), "Insert Coin", "Put up an arcade machine and beat your friends"),
                 task("string_lights", "iron", ModItems.STRING_LIGHTS, has(ModItems.STRING_LIGHTS), "Deck the Halls", "Make string lights for your base"),
