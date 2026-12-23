@@ -550,6 +550,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SCS").pattern("WMW").pattern("SDS")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('D', ModItems.ELECTRIC_DRILL)
                 .unlockedBy("has_drill", has(ModItems.ELECTRIC_DRILL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BUILDER)
+                .pattern("SAS").pattern("KMK").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('A', Items.CRAFTING_TABLE).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLUEPRINT).requires(Items.PAPER, 2).requires(Tags.Items.DYES_BLUE).requires(Tags.Items.DYES_WHITE)
+                .unlockedBy("has_builder", has(ModBlocks.BUILDER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FILLER)
                 .pattern("SPS").pattern("KMK").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)

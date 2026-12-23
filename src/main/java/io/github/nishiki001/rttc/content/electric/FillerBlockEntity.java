@@ -1,42 +1,31 @@
 package io.github.nishiki001.rttc.content.electric;
 
-import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyStore;
-import io.github.nishiki001.rttc.electric.StorePort;
-import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Digging;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.kinetic.Output;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import java.util.Locale;
-import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Goes through the space between its landmarks once, place by place. Blocks come from the inventories around it, and what it digs goes out at its front. */
-public class FillerBlockEntity extends ElectricBlockEntity implements Described {
+public class FillerBlockEntity extends AreaMachineBlockEntity {
     /** height is what it does without a fourth landmark. */
     public enum Mode {
         FLATTEN(16), CLEAR(16), FILL(1), WALLS(4);
@@ -52,36 +41,21 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
         }
     }
 
-    /** What it waits for. */
-    private enum Wait { NOTHING, BLOCKS, SPACE }
-
-    /** For 8 blocks in a second. */
-    public static final int WATTS = 4000;
-    /** In J, to dig or place one. */
-    public static final int BLOCK = 500;
     /** When it flattens, it fills holes that are up to so deep. */
     public static final int DEPTH = 8;
-    private static final int LOOK = 64, REST = 20;
     private static final ItemStack TOOL = new ItemStack(Items.DIAMOND_PICKAXE);
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     final Output output = new Output(this);
-    private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
     private Mode mode = Mode.FLATTEN;
     /** What the landmarks say, null without them. */
     @Nullable
     private BoundingBox marked;
-    private int next, changed;
-    private boolean done;
-    private Wait waits = Wait.NOTHING;
-    private int rest;
-
     public FillerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.FILLER.get(), pos, state, new EnergyStore(BLOCK * 4, WATTS / 20.0));
+        super(ModBlockEntities.FILLER.get(), pos, state);
     }
 
-    /** All it goes through; null without landmarks. */
     @Nullable
+    @Override
     public BoundingBox area() {
         if (this.marked == null) {
             return null;
@@ -107,51 +81,36 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
     }
 
     @Override
-    public void serverTick() {
-        ServerLevel level = (ServerLevel) this.level;
-        if (!this.output.isEmpty()) {
-            this.output.tick(level, getBlockState().getValue(FillerBlock.FACING));
-        }
-        boolean works = this.marked != null && !this.done && !getBlockState().getValue(FillerBlock.POWERED) && this.output.isEmpty();
-        this.energy.setOpen(works);
-        if (works && this.energy.energy() >= BLOCK && --this.rest <= 0) {
-            work(level);
-        } else if (this.marked == null && --this.rest <= 0) {
-            this.rest = REST;
-            measure(level);
-        }
+    protected boolean isBlocked() {
+        return !this.output.isEmpty();
     }
 
-    /** The next place where there is something to do, if it is within reach. */
-    private void work(ServerLevel level) {
-        BoundingBox area = area();
-        this.waits = Wait.NOTHING;
-        level.blockEntityChanged(this.worldPosition);
-        for (int i = 0; i < LOOK; i++) {
-            BlockPos pos = place(area, this.next);
-            if (pos == null) {
-                this.done = true;
-                show();
-                return;
-            }
-            LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
-            if (chunk == null) {
-                this.rest = REST;
-                return;
-            }
-            BlockState state = chunk.getBlockState(pos);
-            boolean acted = !level.isOutsideBuildHeight(pos) && !pos.equals(this.worldPosition) && (digs(pos) ? dig(level, pos, state) : fills(level, area, pos, state) && fill(level, pos));
-            if (this.waits != Wait.NOTHING) {
-                this.rest = REST;
-                return;
-            }
-            this.next++;
-            if (acted) {
-                this.energy.use(BLOCK);
-                this.changed++;
-                return;
-            }
+    @Override
+    public void serverTick() {
+        if (isBlocked()) {
+            this.output.tick((ServerLevel) this.level, getBlockState().getValue(FillerBlock.FACING));
         }
+        super.serverTick();
+    }
+
+    @Override
+    protected long steps(BoundingBox area) {
+        return (long) area.getXSpan() * area.getZSpan() * area.getYSpan();
+    }
+
+    @Override
+    protected Step step(ServerLevel level, BoundingBox area, int number) {
+        BlockPos pos = place(area, number);
+        if (pos == null) {
+            return Step.DONE;
+        }
+        LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
+        if (chunk == null) {
+            return Step.WAIT;
+        }
+        BlockState state = chunk.getBlockState(pos);
+        boolean acted = !level.isOutsideBuildHeight(pos) && !pos.equals(this.worldPosition) && (digs(pos) ? dig(level, pos, state) : fills(level, area, pos, state) && fill(level, pos));
+        return acted ? Step.ACTED : this.waits == Wait.NOTHING ? Step.NEXT : Step.WAIT;
     }
 
     private boolean dig(ServerLevel level, BlockPos pos, BlockState state) {
@@ -190,12 +149,8 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
                 if (block == null || inventory.extractItem(slot, 1, true).isEmpty()) {
                     continue;
                 }
-                if (!level.isUnobstructed(block, pos, CollisionContext.empty())) {
-                    this.waits = Wait.SPACE;
-                    return false;
-                }
-                if (!Digging.place(level, pos, block)) {
-                    return false; // not allowed here
+                if (!isFree(level, pos, block) || !Digging.place(level, pos, block)) {
+                    return false; // the second: not allowed here
                 }
                 inventory.extractItem(slot, 1, false);
                 return true;
@@ -218,20 +173,13 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
         return state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) ? state : null;
     }
 
-    private void measure(ServerLevel level) {
+    @Override
+    protected void lookForWork(ServerLevel level) {
         BoundingBox found = Landmarks.find(level, this.worldPosition, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
         if (found != null && !found.equals(this.marked)) {
             this.marked = found;
             restart();
         }
-    }
-
-    private void restart() {
-        this.next = 0;
-        this.changed = 0;
-        this.done = false;
-        this.waits = Wait.NOTHING;
-        show();
     }
 
     Component nextMode() {
@@ -243,7 +191,7 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
     /** Looks for new landmarks before it begins and after it has finished. */
     void lookAgain(ServerLevel level) {
         if (this.changed == 0 || this.done) {
-            measure(level);
+            lookForWork(level);
         }
     }
 
@@ -253,39 +201,21 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
             return Component.translatable("message.rttc.filler.no_landmarks", this.mode.title());
         }
         BoundingBox area = area();
-        Component state = this.done ? Component.translatable("message.rttc.filler.done", this.changed)
-                : getBlockState().getValue(FillerBlock.POWERED) ? Component.translatable("message.rttc.filler.stopped")
-                : !this.output.isEmpty() ? Component.translatable("message.rttc.kinetic.blocked")
-                : this.waits == Wait.BLOCKS ? Component.translatable("message.rttc.filler.no_blocks")
-                : this.waits == Wait.SPACE ? Component.translatable("message.rttc.filler.no_space")
-                : this.port.received() > 0 ? Component.translatable("message.rttc.filler.working", 100L * this.next / ((long) area.getXSpan() * area.getZSpan() * area.getYSpan()))
-                : Component.translatable("message.rttc.filler.no_power");
-        return Component.translatable("message.rttc.filler.status", this.mode.title(), area.getXSpan(), area.getZSpan(), state);
+        return Component.translatable("message.rttc.filler.status", this.mode.title(), area.getXSpan(), area.getZSpan(), doing(area));
     }
 
-    public boolean isDone() {
-        return this.done;
-    }
-
-    private void show() {
-        setChanged();
-        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-    }
-
-    private void saveArea(CompoundTag tag) {
+    @Override
+    protected void saveArea(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveArea(tag, registries);
         if (this.marked != null) {
             tag.putIntArray("area", new int[] {this.marked.minX(), this.marked.minY(), this.marked.minZ(), this.marked.maxX(), this.marked.maxY(), this.marked.maxZ()});
         }
         tag.putInt("mode", this.mode.ordinal());
-        tag.putBoolean("done", this.done);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        saveArea(tag);
-        tag.putInt("next", this.next);
-        tag.putInt("blocks", this.changed);
         this.output.save(tag, registries);
     }
 
@@ -295,21 +225,6 @@ public class FillerBlockEntity extends ElectricBlockEntity implements Described 
         int[] a = tag.getIntArray("area");
         this.marked = a.length == 6 ? new BoundingBox(a[0], a[1], a[2], a[3], a[4], a[5]) : null;
         this.mode = Mode.values()[Math.floorMod(tag.getInt("mode"), Mode.values().length)];
-        this.done = tag.getBoolean("done");
-        this.next = Math.max(0, tag.getInt("next"));
-        this.changed = tag.getInt("blocks");
         this.output.load(tag, registries);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveArea(tag);
-        return tag;
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

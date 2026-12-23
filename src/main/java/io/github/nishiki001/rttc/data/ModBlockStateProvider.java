@@ -173,6 +173,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.QUARRY.get(), electricMachine("quarry", "quarry_front"));
         ModelFile filler = electricMachine("filler", "filler_front");
         horizontalBlock(ModBlocks.FILLER.get(), state -> filler);
+        ModelFile builder = electricMachine("builder", "builder_front");
+        horizontalBlock(ModBlocks.BUILDER.get(), state -> builder);
         simpleBlock(ModBlocks.SOLAR_PANEL.get(), models().withExistingParent("solar_panel", "block/template_daylight_detector").texture("top", modLoc("block/solar_panel_top")).texture("side", modLoc("block/solar_panel_side")));
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);

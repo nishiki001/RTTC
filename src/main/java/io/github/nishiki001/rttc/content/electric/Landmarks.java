@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.jetbrains.annotations.Nullable;
 
 /** Three landmarks in an L, of which the middle one is beside a machine, mark the ground that is between them. A fourth one above the middle one says how high. */
-final class Landmarks {
+public final class Landmarks {
     /** From one landmark to the next. */
     static final int MAX_DISTANCE = 34;
 
@@ -20,16 +20,23 @@ final class Landmarks {
     @Nullable
     static BoundingBox find(ServerLevel level, BlockPos machine, Direction... sides) {
         for (Direction side : sides) {
-            BlockPos corner = machine.relative(side);
-            if (isLandmark(level, corner)) {
-                BlockPos x = next(level, corner, Direction.EAST, true), z = next(level, corner, Direction.SOUTH, true), top = next(level, corner, Direction.UP, false);
-                if (x != null && z != null) {
-                    return new BoundingBox(Math.min(corner.getX(), x.getX()) + 1, corner.getY(), Math.min(corner.getZ(), z.getZ()) + 1,
-                            Math.max(corner.getX(), x.getX()) - 1, top == null ? corner.getY() : top.getY() - 1, Math.max(corner.getZ(), z.getZ()) - 1);
-                }
+            BoundingBox found = from(level, machine.relative(side));
+            if (found != null) {
+                return found;
             }
         }
         return null;
+    }
+
+    /** The same if one knows where the middle one is. */
+    @Nullable
+    public static BoundingBox from(ServerLevel level, BlockPos corner) {
+        if (!isLandmark(level, corner)) {
+            return null;
+        }
+        BlockPos x = next(level, corner, Direction.EAST, true), z = next(level, corner, Direction.SOUTH, true), top = next(level, corner, Direction.UP, false);
+        return x == null || z == null ? null : new BoundingBox(Math.min(corner.getX(), x.getX()) + 1, corner.getY(), Math.min(corner.getZ(), z.getZ()) + 1,
+                Math.max(corner.getX(), x.getX()) - 1, top == null ? corner.getY() : top.getY() - 1, Math.max(corner.getZ(), z.getZ()) - 1);
     }
 
     private static boolean isLandmark(ServerLevel level, BlockPos pos) {

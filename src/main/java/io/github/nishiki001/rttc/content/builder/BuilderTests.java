@@ -1,0 +1,177 @@
+package io.github.nishiki001.rttc.content.builder;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class BuilderTests {
+    private static final String EMPTY = "empty";
+    private static final BlockPos CORNER = new BlockPos(0, 2, 0), BUILDER = new BlockPos(5, 2, 3), CHEST = BUILDER.north();
+
+    private BuilderTests() {}
+
+    /** Uses a blank blueprint on the corner, looking east. Returns what the player has then. */
+    private static ItemStack copy(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setYRot(Direction.EAST.toYRot());
+        ItemStack blank = new ItemStack(ModItems.BLUEPRINT.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, blank);
+        BlockPos at = h.absolutePos(CORNER);
+        blank.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+        return player.getInventory().items.stream().filter(stack -> stack.has(ModDataComponents.BLUEPRINT)).findFirst().orElse(ItemStack.EMPTY);
+    }
+
+    /** A floor, and landmarks around 3 by 3 blocks. */
+    private static void site(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.DIRT));
+        for (BlockPos mark : new BlockPos[] {CORNER, CORNER.east(4), CORNER.south(4)}) {
+            h.setBlock(mark, ModBlocks.LANDMARK.get());
+        }
+    }
+
+    /** Builds to the south, into x and z from 4 to 6. */
+    private static BuilderBlockEntity builder(GameTestHelper h, ItemStack blueprint) {
+        h.setBlock(CHEST, Blocks.CHEST);
+        h.setBlock(BUILDER, ModBlocks.BUILDER.get().defaultBlockState().setValue(BuilderBlock.FACING, Direction.NORTH));
+        BuilderBlockEntity builder = h.getBlockEntity(BUILDER);
+        builder.insert(blueprint);
+        h.onEachTick(() -> builder.energy.set(builder.energy.capacity));
+        return builder;
+    }
+
+    private static ChestBlockEntity chest(GameTestHelper h) {
+        return h.getBlockEntity(CHEST);
+    }
+
+    /** A quarter turn to the right, with things that need others, come in two halves, cost two, or are worth more than their item. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void builderCopiesBuilding(GameTestHelper h) {
+        site(h);
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.STONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST));
+        h.setBlock(new BlockPos(1, 2, 2), Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 4));
+        h.setBlock(new BlockPos(1, 2, 3), Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE));
+        var door = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.EAST);
+        h.setBlock(new BlockPos(2, 2, 2), door);
+        h.setBlock(new BlockPos(2, 3, 2), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        h.setBlock(new BlockPos(3, 2, 1), Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 3, 3), Blocks.TORCH);
+        h.setBlock(new BlockPos(3, 2, 2), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.NORTH));
+        ItemStack blueprint = copy(h);
+        Blueprint content = blueprint.get(ModDataComponents.BLUEPRINT);
+        h.assertTrue(content != null && content.width() == 3 && content.height() == 2 && content.depth() == 3 && content.needs().size() == 7 && content.more() == 0, "should be copied, is " + content);
+        BuilderBlockEntity builder = builder(h, blueprint);
+        int slot = 0;
+        for (Item item : List.of(Items.STONE_STAIRS, Items.CANDLE, Items.STONE_SLAB, Items.OAK_DOOR, Items.CAULDRON, Items.STONE, Items.TORCH, Items.TORCH)) {
+            chest(h).setItem(slot++, new ItemStack(item));
+        }
+        ItemStack named = new ItemStack(Items.STONE_SLAB);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Mine"));
+        chest(h).setItem(slot, named);
+        h.runAfterDelay(120, () -> {
+            h.assertFalse(builder.isDone(), "a slab is missing");
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 2, 4));
+            h.assertTrue(builder.describe().getString().contains("2× Stone Slab"), "should say what is missing, says " + builder.describe().getString());
+            chest(h).setItem(20, new ItemStack(Items.STONE_SLAB));
+        });
+        h.runAfterDelay(121, () -> h.succeedWhen(() -> {
+            h.assertTrue(builder.isDone(), "should finish");
+            h.assertBlockProperty(new BlockPos(6, 2, 4), StairBlock.FACING, Direction.SOUTH);
+            h.assertBlockProperty(new BlockPos(5, 2, 4), CandleBlock.CANDLES, 1);
+            h.assertBlockProperty(new BlockPos(4, 2, 4), SlabBlock.TYPE, SlabType.DOUBLE);
+            h.assertBlockProperty(new BlockPos(5, 2, 5), DoorBlock.FACING, Direction.SOUTH);
+            h.assertBlockProperty(new BlockPos(5, 3, 5), DoorBlock.HALF, DoubleBlockHalf.UPPER);
+            h.assertBlockPresent(Blocks.CAULDRON, new BlockPos(6, 2, 6));
+            h.assertBlockPresent(Blocks.STONE, new BlockPos(4, 2, 6));
+            h.assertBlockPresent(Blocks.TORCH, new BlockPos(4, 3, 6));
+            h.assertBlockProperty(new BlockPos(5, 2, 6), WallTorchBlock.FACING, Direction.EAST);
+            h.assertTrue(chest(h).getItem(8).getCount() == 1 && chest(h).countItem(Items.STONE_SLAB) == 1 && chest(h).countItem(Items.TORCH) == 0 && chest(h).countItem(Items.OAK_DOOR) == 0,
+                    "should use up everything but the slab with a name");
+        }));
+    }
+
+    /** What is there stays, half a door is never built, and the blueprint comes back out. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void builderLeavesWhatIsThere(GameTestHelper h) {
+        site(h);
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.STONE);
+        h.setBlock(new BlockPos(1, 2, 2), Blocks.STONE);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.OAK_DOOR);
+        h.setBlock(new BlockPos(6, 2, 4), Blocks.GLASS);
+        h.setBlock(new BlockPos(5, 3, 5), Blocks.GLASS); // where the upper half would be
+        BuilderBlockEntity builder = builder(h, copy(h));
+        chest(h).setItem(0, new ItemStack(Items.STONE, 9));
+        chest(h).setItem(1, new ItemStack(Items.OAK_DOOR, 9));
+        h.succeedWhen(() -> {
+            h.assertTrue(builder.isDone(), "should finish");
+            h.assertBlockPresent(Blocks.GLASS, new BlockPos(6, 2, 4));
+            h.assertBlockPresent(Blocks.STONE, new BlockPos(5, 2, 4));
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(5, 2, 5));
+            h.assertTrue(chest(h).countItem(Items.STONE) == 8 && chest(h).countItem(Items.OAK_DOOR) == 9, "one stone");
+            h.setBlock(BUILDER, Blocks.AIR);
+            h.assertItemEntityPresent(ModItems.BLUEPRINT.get(), BUILDER, 2);
+        });
+    }
+
+    /** No landmarks, nothing in it, a file that comes back as it was, and one that is broken or missing. */
+    @GameTest(template = EMPTY)
+    public static void blueprintKeepsPlan(GameTestHelper h) {
+        h.setBlock(CORNER, ModBlocks.LANDMARK.get());
+        h.assertTrue(copy(h).isEmpty(), "needs three landmarks");
+        site(h);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.WATER);
+        h.assertTrue(copy(h).isEmpty(), "water can't be copied");
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.COBBLESTONE_STAIRS);
+        Blueprint blueprint = copy(h).get(ModDataComponents.BLUEPRINT);
+        var registries = h.getLevel().registryAccess();
+        Plan plan = Plan.read(h.getLevel().getServer(), blueprint), again = Plan.load(plan.save(new CompoundTag(), registries), registries);
+        h.assertTrue(plan.size() == 9 && again.size() == 9, "one layer");
+        for (int i = 0; i < 9; i++) {
+            h.assertTrue(plan.block(i) == again.block(i) && plan.block(i).is(i == 4 ? Blocks.COBBLESTONE_STAIRS : Blocks.AIR), "place " + i);
+        }
+        CompoundTag broken = plan.save(new CompoundTag(), registries);
+        broken.putInt("width", 500);
+        h.assertTrue(Plan.load(broken, registries).size() == 0, "should notice");
+        Blueprint foreign = new Blueprint("0", 3, 1, 3, List.of(), 0);
+        h.assertTrue(Plan.read(h.getLevel().getServer(), foreign) == null, "isn't here");
+        ItemStack stack = new ItemStack(ModItems.BLUEPRINT.get());
+        stack.set(ModDataComponents.BLUEPRINT, foreign);
+        BuilderBlockEntity builder = builder(h, stack);
+        h.runAfterDelay(10, () -> {
+            h.assertFalse(builder.isDone(), "can't do anything");
+            h.succeed();
+        });
+    }
+}

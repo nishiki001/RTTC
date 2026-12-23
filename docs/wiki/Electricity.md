@@ -63,6 +63,21 @@ them from every side.
 - Every block takes 0.5 kJ. With its full 4 kW it does **8 blocks a second**. 100 V.
 - It stops with a redstone signal, waits while its chunks aren't loaded or somebody stands in the way, and leaves chests and machines alone. Right-click it to see what it is doing.
 
+### Blueprint and Builder
+
+**Copies a building.** What you have built once, you can have again, here or somewhere else.
+
+1. Put **three Landmarks in an L** around the building, on the ground, up to 34 blocks apart.
+2. Stand in front of the building, look at it, and use a **Blueprint** on the middle Landmark. It copies what is between them, up to 16 high. A fourth Landmark above the middle one sets another height.
+3. Put down a **Builder** and right-click it with the Blueprint. A **yellow box behind the machine** shows where the building goes: its front edge touches the Builder, its lowest layer is as high as the Builder.
+4. Put chests with the blocks next to the Builder. The Blueprint lists what you need.
+
+- Every block costs what it costs you, and 0.5 kJ. With its full 4 kW the Builder does **8 blocks a second**. 100 V.
+- If something is missing, it builds the rest first, and then waits. Right-click it to see what it needs.
+- What is already there **stays**. Clear the ground with a [Filler](#filler) first.
+- What is inside of chests and machines isn't copied. Neither are water, plants in pots and paintings. Crops begin as seeds.
+- A redstone signal stops it. **Sneak and right-click** it with an empty hand to take the Blueprint out.
+
 ### Recycler and Scrap Boxes
 
 **Finally a use for all that cobblestone.** The Recycler grinds everything, even other machines, but always 8 of the same item for 1 **Scrap**. Of tools and other things that don't stack, one is enough.
@@ -118,7 +133,7 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 
 ### Landmark
 
-A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry) or a [Filler](#filler) where to work.
+A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [Filler](#filler) or a [Blueprint](#blueprint-and-builder) where to work.
 
 ### Teleporter
 

@@ -313,3 +313,22 @@ draw("""
 ......OOOO......
 ................
 ................""").save(OUT / "item/magnet.png", optimize=True)
+
+COLOURS.update({"B": (30, 62, 132), "b": (44, 82, 160), "w": (214, 228, 248), "o": (16, 32, 74), "L": (70, 112, 190)})
+draw("""
+................
+................
+..oooooooooooo..
+.oLLLLLLLLLLLLo.
+.obBBbBBbBBbBBo.
+.oBwwwwwwwwwBBo.
+.oBwBBwBBBBwbBo.
+.obwbBwbBbBwBBo.
+.oBwBBwwwBBwBBo.
+.oBwBBBBwBBwbBo.
+.obwbBbBwbBwBBo.
+.oBwwwwwwwwwBBo.
+.oBBbBBbBBbBBBo.
+.oooooooooooooo.
+................
+................""").save(OUT / "item/blueprint.png", optimize=True)

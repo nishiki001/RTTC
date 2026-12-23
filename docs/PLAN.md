@@ -126,7 +126,7 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 65. [x] **Paintings**: posters for a factory wall.
 66. [x] **Barbed wire and land mine**.
 67. [x] **Neon tubes** in 16 colours.
-68. [ ] **Blueprint and Builder**: copies a building. Block states only, never what is inside; costs what it costs.
+68. [x] **Blueprint and Builder**: copies a building. Block states only, never what is inside; costs what it costs.
 69. [ ] **Sentry gun**: shoots arrows at monsters.
 70. [ ] **Steamboat**, if there is time.
     Not: tiers of solar panels, foam sprayer, mob grinders, cars.

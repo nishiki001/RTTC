@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:crafting_table"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "KMK",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:builder"
+  }
+}

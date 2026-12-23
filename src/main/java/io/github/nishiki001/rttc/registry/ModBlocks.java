@@ -1,13 +1,13 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.defence.LandMineBlock;
-import io.github.nishiki001.rttc.content.defence.BarbedWireBlock;
-import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleLiningBlock;
+import io.github.nishiki001.rttc.content.builder.BuilderBlock;
+import io.github.nishiki001.rttc.content.defence.BarbedWireBlock;
+import io.github.nishiki001.rttc.content.defence.LandMineBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ChargingPadBlock;
@@ -26,6 +26,7 @@ import io.github.nishiki001.rttc.content.electric.SwitchBlock;
 import io.github.nishiki001.rttc.content.electric.TeslaCoilBlock;
 import io.github.nishiki001.rttc.content.electric.TransformerBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
+import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.factory.SteelBeamBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
@@ -281,6 +282,7 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(10, 1200)));
     public static final DeferredBlock<TransparentBlock> REINFORCED_GLASS = ModRegistries.BLOCKS.register("reinforced_glass",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(5, 1200)));
+    public static final DeferredBlock<BuilderBlock> BUILDER = ModRegistries.BLOCKS.register("builder", () -> new BuilderBlock(electricMachine()));
     public static final DeferredBlock<FillerBlock> FILLER = ModRegistries.BLOCKS.register("filler", () -> new FillerBlock(electricMachine()));
     public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = ModRegistries.BLOCKS.register("solar_panel", () -> new SolarPanelBlock(electricMachine().noOcclusion()));
     /** Three of them mark what a quarry digs, or where a filler works. */

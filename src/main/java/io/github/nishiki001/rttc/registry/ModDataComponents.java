@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.builder.Blueprint;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
@@ -37,6 +38,10 @@ public final class ModDataComponents {
     /** The first of two teleporters that a linking tool was used on. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
             .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    /** What a builder should build. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Blueprint>> BLUEPRINT = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("blueprint", b -> b.persistent(Blueprint.CODEC).networkSynchronized(Blueprint.STREAM_CODEC).cacheEncoding());
 
     private ModDataComponents() {}
 

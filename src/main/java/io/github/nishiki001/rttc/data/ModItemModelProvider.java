@@ -73,6 +73,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.MINING_LASER.get());
         basicItem(ModItems.ORE_SCANNER.get());
         basicItem(ModItems.MAGNET.get());
+        basicItem(ModItems.BLUEPRINT.get());
         basicItem(ModItems.ENDER_POUCH.get());
         basicItem(ModItems.CIRCUIT.get());
         handheldItem(ModItems.LINKING_TOOL.get());

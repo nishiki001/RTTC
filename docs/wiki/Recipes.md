@@ -593,6 +593,22 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Circuit | Machine Casing | Iron Shaft |
 | Copper Coil | Copper Coil | Copper Coil |
 
+**Builder**
+
+| | | |
+|---|---|---|
+| Steel Plate | Crafting Table | Steel Plate |
+| Copper Coil | Machine Casing | Copper Coil |
+| Steel Plate | Circuit | Steel Plate |
+
+**Blueprint**
+
+| | | |
+|---|---|---|
+| Paper | Blue Dye | |
+| Paper | White Dye | |
+| | | |
+
 **Filler**
 
 | | | |

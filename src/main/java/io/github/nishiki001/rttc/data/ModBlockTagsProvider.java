@@ -38,7 +38,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(pipe.get()));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FIRE_BRICKS.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.STEEL_BLOCK.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MACHINE_CASING.get(), ModBlocks.WINDING.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ALTERNATOR.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.MOTOR.get(), ModBlocks.QUARRY.get(), ModBlocks.TELEPORTER.get(), ModBlocks.PROJECTOR.get(), ModBlocks.REACTOR_CASING.get(), ModBlocks.REACTOR.get(), ModBlocks.STEAM_TURBINE.get(), ModBlocks.REFINERY.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.ASPHALT.get(), ModBlocks.ASPHALT_SLAB.get(),
-                ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.FILLER.get(), ModBlocks.SOLAR_PANEL.get(), ModBlocks.MACERATOR.get(),
+                ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.SOLAR_PANEL.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get(), ModBlocks.RECYCLER.get(), ModBlocks.CHARGING_PAD.get(), ModBlocks.MATTER_FABRICATOR.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CATWALK.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.GAUGE.get(), ModBlocks.BARBED_WIRE.get(), ModBlocks.DISPLAY_BOARD.get(), ModBlocks.ALARM.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
@@ -65,7 +65,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
         tag(ModTags.REDSTONE_CABLES_REACH).addTags(BlockTags.DOORS, BlockTags.TRAPDOORS, BlockTags.FENCE_GATES).add(Blocks.REDSTONE_LAMP, Blocks.PISTON, Blocks.STICKY_PISTON, Blocks.DISPENSER, Blocks.DROPPER,
                 Blocks.CRAFTER, Blocks.HOPPER, Blocks.NOTE_BLOCK, Blocks.BELL, Blocks.TNT, ModBlocks.SWITCH.get(), ModBlocks.LAMP.get(), ModBlocks.WHISTLE.get(), ModBlocks.ALARM.get(), ModBlocks.LAND_MINE.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.TRANSFORMER.get(), ModBlocks.TESLA_COIL.get(), ModBlocks.PROJECTOR.get(),
-                ModBlocks.FILLER.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.REACTOR.get());
+                ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.DIESEL_GENERATOR.get(), ModBlocks.TELEPORTER.get(), ModBlocks.WORLD_ANCHOR.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.SHUTTER.get(), ModBlocks.ACTUATOR.get(), ModBlocks.REACTOR.get());
         ModBlocks.NEON_TUBES.values().forEach(tube -> tag(ModTags.REDSTONE_CABLES_REACH).add(tube.get()));
         ModBlocks.CLUTCHES.values().forEach(clutch -> tag(ModTags.REDSTONE_CABLES_REACH).add(clutch.get()));
         ModBlocks.CRATES.values().forEach(crate -> tag(BlockTags.MINEABLE_WITH_AXE).add(crate.get()));
