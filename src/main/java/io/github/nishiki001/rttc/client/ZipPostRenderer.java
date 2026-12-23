@@ -39,6 +39,12 @@ final class ZipPostRenderer implements BlockEntityRenderer<ZipPostBlockEntity> {
         }
     }
 
+    /** The rope can be in view while the post isn't. */
+    @Override
+    public boolean shouldRenderOffScreen(ZipPostBlockEntity post) {
+        return true;
+    }
+
     @Override
     public int getViewDistance() {
         return 2 * ZipLine.LONGEST;

@@ -25,4 +25,4 @@
 - You hang two blocks below the rope, so put the posts on a fence or a wall.
 - **Sneak** to let go. That hurts as much as any other fall.
 - A post holds up to 4 ropes. You slide down the one you look along, so posts can make a chain or a crossing.
-- Break a post and its ropes drop.
+- Break a post and its ropes drop. If the other post is too far away to be loaded, the rope waits there until you click or break that one.

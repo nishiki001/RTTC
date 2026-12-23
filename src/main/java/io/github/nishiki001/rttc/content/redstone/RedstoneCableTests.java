@@ -95,4 +95,40 @@ public final class RedstoneCableTests {
             h.succeed();
         });
     }
+
+    /** The same with a block between them, which the dust powers. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void redstoneCableLetsDustOnBlockGoOut(GameTestHelper h) {
+        BlockPos low = new BlockPos(2, 2, 2), stone = low.east(), dust = stone.above();
+        h.setBlock(stone, Blocks.STONE);
+        cable(h, DyeColor.WHITE, low, low.above());
+        h.setBlock(dust, Blocks.REDSTONE_WIRE);
+        h.setBlock(low.west(), Blocks.REDSTONE_BLOCK);
+        h.startSequence().thenExecuteAfter(WAIT, () -> h.assertBlockProperty(dust, RedStoneWireBlock.POWER, 15))
+                .thenExecute(() -> h.setBlock(low.west(), Blocks.AIR))
+                .thenExecuteAfter(40, () -> h.assertBlockProperty(dust, RedStoneWireBlock.POWER, 0)).thenSucceed();
+    }
+
+    /** All of a cable that is too long is dead, wherever one looks. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void redstoneCableCanBeTooLong(GameTestHelper h) {
+        BlockPos first = new BlockPos(0, 10, 0), last = new BlockPos(7, 18, 7);
+        for (BlockPos pos : BlockPos.betweenClosed(first, last)) {
+            cable(h, DyeColor.WHITE, pos.immutable());
+        }
+        h.setBlock(first.below(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(WAIT, () -> {
+            for (BlockPos end : new BlockPos[] {first, last}) {
+                SignalNetwork network = SignalNetworks.at(h.getLevel(), h.absolutePos(end));
+                h.assertTrue(network.isTooLong() && network.strength() == 0, "should be dead, has " + network.strength());
+            }
+            BlockPos.betweenClosed(first.above(4), last).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        });
+        h.runAfterDelay(2 * WAIT, () -> {
+            int strength = SignalNetworks.at(h.getLevel(), h.absolutePos(last.below(5))).strength();
+            BlockPos.betweenClosed(first.below(), last).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.assertTrue(strength == 15, "short enough now, has " + strength);
+            h.succeed();
+        });
+    }
 }

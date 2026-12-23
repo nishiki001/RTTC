@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Connected redstone cables. All of them have the strongest signal that any of them gets. */
+/** Connected redstone cables. All of them have the strongest signal that any of them gets, or none if there are too many of them. */
 public final class SignalNetwork extends BlockNetwork {
     private final SignalNetworks owner;
     private int strength;
@@ -59,6 +59,9 @@ public final class SignalNetwork extends BlockNetwork {
     }
 
     private int hear() {
+        if (isTooLong()) {
+            return 0;
+        }
         int strongest = 0;
         BlockPos.MutableBlockPos next = new BlockPos.MutableBlockPos();
         for (int i = 0; i < this.parts.size(); i++) {
@@ -69,12 +72,31 @@ public final class SignalNetwork extends BlockNetwork {
                 if (state == null || state.isAir() || state.getBlock() instanceof RedstoneCableBlock) {
                     continue;
                 }
-                int signal = this.level.getSignal(next, side);
-                // what dust says may come from this cable. It gets weaker here, so that the two can't keep each other on
-                strongest = Math.max(strongest, state.is(Blocks.REDSTONE_WIRE) ? Math.min(signal, state.getValue(RedStoneWireBlock.POWER) - 1) : signal);
+                strongest = Math.max(strongest, weaker(state, state.getSignal(this.level, next, side)));
+                if (state.shouldCheckWeakPower(this.level, next, side)) {
+                    strongest = Math.max(strongest, through(next));
+                }
                 if (strongest == 15) {
                     return strongest;
                 }
+            }
+        }
+        return strongest;
+    }
+
+    /** What dust says may come from this cable. It gets weaker here, so that the two can't keep each other on. */
+    private static int weaker(BlockState state, int signal) {
+        return state.is(Blocks.REDSTONE_WIRE) ? Math.min(signal, state.getValue(RedStoneWireBlock.POWER) - 1) : signal;
+    }
+
+    /** Like {@code getDirectSignalTo}, but dust on or around the block counts less here, too. */
+    private int through(BlockPos block) {
+        int strongest = 0;
+        for (Direction side : Direction.values()) {
+            BlockPos next = block.relative(side);
+            BlockState state = loadedState(next);
+            if (state != null) {
+                strongest = Math.max(strongest, weaker(state, state.getDirectSignal(this.level, next, side)));
             }
         }
         return strongest;

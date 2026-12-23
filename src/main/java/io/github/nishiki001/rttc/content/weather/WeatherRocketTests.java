@@ -4,6 +4,12 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -52,5 +58,29 @@ public final class WeatherRocketTests {
         cycle.set(before, level.getServer());
         h.assertTrue(storm && clear, "a storm and then the sun, was " + storm + ", " + clear);
         h.succeed();
+    }
+
+    /** All the way, from the hand of a player. Above the ceiling of the test. */
+    @GameTest(template = EMPTY, batch = "weather_flight", timeoutTicks = 2 * WeatherRocket.FLIGHT)
+    public static void weatherRocketBursts(GameTestHelper h) {
+        var level = h.getLevel();
+        var cycle = level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE);
+        boolean before = cycle.get();
+        cycle.set(true, level.getServer());
+        BlockPos ground = new BlockPos(3, 10, 3), at = h.absolutePos(ground);
+        h.setBlock(ground, Blocks.STONE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack rockets = new ItemStack(ModItems.STORM_ROCKET.get(), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, rockets);
+        rockets.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false)));
+        h.assertTrue(rockets.getCount() == 1 && player.getCooldowns().isOnCooldown(ModItems.STORM_ROCKET.get()), "one is used");
+        h.runAfterDelay(WeatherRocket.FLIGHT + 5, () -> {
+            boolean storm = level.getLevelData().isThundering();
+            WeatherRocket.change(level, false);
+            cycle.set(before, level.getServer());
+            h.setBlock(ground, Blocks.AIR);
+            h.assertTrue(storm, "there should be a storm");
+            h.succeed();
+        });
     }
 }

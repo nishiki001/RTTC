@@ -11,13 +11,14 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** What it looks at is saved; what it sees only goes to the clients. */
+/** Remembers what it saw last, for as long as the other block isn't loaded. */
 public class DisplayBoardBlockEntity extends BlockEntity {
     /** Of {@link #percent()}. */
     public static final int NOTHING = -1;
@@ -58,6 +59,7 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         if (percent != this.percent || block != this.block) {
             this.percent = percent;
             this.block = block;
+            setChanged();
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
@@ -77,6 +79,8 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         if (this.away != null) {
             tag.putLong(AWAY, this.away.asLong());
         }
+        tag.putInt("percent", this.percent);
+        tag.putString("block", BuiltInRegistries.BLOCK.getKey(this.block).toString());
     }
 
     @Override
@@ -85,16 +89,13 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         this.away = tag.contains(AWAY) ? BlockPos.of(tag.getLong(AWAY)) : null;
         if (tag.contains("block")) {
             this.percent = tag.getInt("percent");
-            this.block = BuiltInRegistries.BLOCK.byId(tag.getInt("block"));
+            this.block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(tag.getString("block")));
         }
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = saveCustomOnly(registries);
-        tag.putInt("percent", this.percent);
-        tag.putInt("block", BuiltInRegistries.BLOCK.getId(this.block));
-        return tag;
+        return saveCustomOnly(registries);
     }
 
     @Override

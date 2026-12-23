@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** Slides down a rope with whoever holds on to it, and is gone when they are. Never saved. */
 public class ZipSeat extends Entity {
@@ -70,9 +71,9 @@ public class ZipSeat extends Entity {
             letGo(rider);
             return;
         }
-        Vec3 next = place(this.way / length);
+        Vec3 next = place(this.way / length), last = place(Math.max(1, this.way - this.speed) / length);
         // only the upper half: near the posts the feet may drag over the ground
-        AABB body = new AABB(next.add(-0.2, 1.1, -0.2), next.add(0.2, 1.7, 0.2));
+        AABB body = new AABB(next.add(-0.2, 1.1, -0.2), next.add(0.2, 1.7, 0.2)).expandTowards(last.subtract(next)); // all the way, or thin walls would be skipped
         if (this.way > 1 && !level.noBlockCollision(this, body)) {
             letGo(rider);
             return;
@@ -81,6 +82,16 @@ public class ZipSeat extends Entity {
         rider.resetFallDistance();
         if (this.tickCount % RATTLE == 0) {
             level.playSound(null, this, SoundEvents.CHAIN_STEP, SoundSource.NEUTRAL, 0.5F, 0.8F + (float) this.speed);
+        }
+    }
+
+    /** Before the player is saved: when they come back there is no seat any more, so they arrive now. */
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity().getVehicle() instanceof ZipSeat seat) {
+            event.getEntity().stopRiding();
+            event.getEntity().moveTo(Vec3.atBottomCenterOf(seat.to.above()));
+            event.getEntity().resetFallDistance();
+            seat.discard();
         }
     }
 

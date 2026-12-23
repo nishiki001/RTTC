@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.GlobalPos;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.world.phys.Vec3;
@@ -154,5 +156,20 @@ public final class GaugeTests {
     private static void click(GameTestHelper h, Player player, BlockPos pos, Direction side) {
         BlockPos at = h.absolutePos(pos);
         player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).relative(side, 0.5), side, at, false)));
+    }
+
+    @GameTest(template = EMPTY)
+    public static void displayBoardRefusesFarLinks(GameTestHelper h) {
+        h.setBlock(BLOCK, Blocks.STONE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (GlobalPos link : new GlobalPos[] {GlobalPos.of(h.getLevel().dimension(), h.absolutePos(BLOCK).east(DisplayBoardItem.REACH + 5)), GlobalPos.of(Level.NETHER, h.absolutePos(BLOCK))}) {
+            ItemStack stack = new ItemStack(ModItems.DISPLAY_BOARD.get());
+            stack.set(ModDataComponents.LINK, link);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            click(h, player, BLOCK, Direction.SOUTH);
+            h.assertBlockPresent(Blocks.AIR, GAUGE);
+            h.assertTrue(stack.getCount() == 1 && !stack.has(ModDataComponents.LINK), "should forget it and stay in the hand");
+        }
+        h.succeed();
     }
 }

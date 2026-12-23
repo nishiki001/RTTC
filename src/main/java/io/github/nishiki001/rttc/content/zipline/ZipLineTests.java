@@ -5,6 +5,9 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -89,5 +92,57 @@ public final class ZipLineTests {
         tie(h, rope, HIGH);
         h.assertTrue(tie(h, rope, LOW).equals("tied_already") && rope.getCount() == 1, "only once");
         h.succeed();
+    }
+
+    /** The other post went while this one wasn't loaded: the rope comes back once, not twice. */
+    @GameTest(template = EMPTY)
+    public static void zipLineDropsLostRopeOnce(GameTestHelper h) {
+        ZipPostBlockEntity high = post(h, HIGH);
+        high.tie(post(h, LOW));
+        h.getLevel().removeBlockEntity(h.absolutePos(LOW)); // so that it can't say goodbye
+        h.setBlock(LOW, Blocks.AIR);
+        h.assertTrue(high.others().size() == 1, "doesn't know yet");
+        h.setBlock(HIGH, Blocks.AIR);
+        h.assertItemEntityCountIs(ModItems.ZIP_ROPE.get(), HIGH, 3, 1);
+        h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void zipLineHasLimits(GameTestHelper h) {
+        ZipPostBlockEntity low = post(h, LOW);
+        BlockPos far = LOW.above(ZipLine.LONGEST + 1);
+        post(h, far);
+        ItemStack rope = new ItemStack(ModItems.ZIP_ROPE.get(), 9);
+        tie(h, rope, LOW);
+        String message = tie(h, rope, far);
+        h.setBlock(far, Blocks.AIR);
+        h.assertTrue(message.equals("too_long"), "should be too long, is " + message);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.assertTrue("no_rope".equals(ZipPostBlock.ride(h.getLevel(), low, player)), "nothing to ride on");
+        for (int i = 0; i < ZipPostBlockEntity.MOST; i++) {
+            BlockPos other = new BlockPos(1 + i, 5, 1);
+            post(h, other);
+            tie(h, rope, LOW);
+            h.assertTrue(tie(h, rope, other).equals("tied"), "should take rope " + i);
+        }
+        h.assertTrue(tie(h, rope, LOW).equals("full") && rope.getCount() == 9 - ZipPostBlockEntity.MOST, "no more");
+        h.assertTrue("only_down".equals(ZipPostBlock.ride(h.getLevel(), low, player)), "not up");
+        h.succeed();
+    }
+
+    /** At full speed one step is longer than a pane is thick. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void zipLineStopsAtPane(GameTestHelper h) {
+        Cow rider = h.spawnWithNoFreeWill(EntityType.COW, HIGH);
+        ZipSeat seat = tied(h, rider);
+        for (int y = 1; y < 7; y++) {
+            for (int x = 0; x < 8; x++) {
+                h.setBlock(new BlockPos(x, y, 4), Blocks.GLASS_PANE.defaultBlockState().setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true));
+            }
+        }
+        h.succeedWhen(() -> {
+            h.assertTrue(seat.isRemoved(), "should have stopped");
+            h.assertTrue(h.relativeVec(rider.position()).z < 4.5, "in front of the pane, is at " + h.relativeVec(rider.position()));
+        });
     }
 }

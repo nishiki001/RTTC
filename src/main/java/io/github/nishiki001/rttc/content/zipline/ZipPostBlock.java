@@ -84,7 +84,10 @@ public class ZipPostBlock extends BaseEntityBlock {
         if (player.isPassenger() || !level.addFreshEntity(seat)) {
             return "busy";
         }
-        player.startRiding(seat);
+        if (!player.startRiding(seat, true)) { // even right after the last ride, for chains of posts
+            seat.discard();
+            return "busy";
+        }
         return null;
     }
 

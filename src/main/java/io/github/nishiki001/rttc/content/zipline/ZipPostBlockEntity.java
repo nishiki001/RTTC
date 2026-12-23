@@ -45,26 +45,35 @@ public class ZipPostBlockEntity extends BlockEntity {
         other.changed();
     }
 
-    /** Its ropes fall down when the post goes. The other posts let go of them now, or as soon as they are loaded. */
+    /**
+     * Its ropes fall down when the post goes, and the other posts let go of them. A rope to a post that isn't loaded stays there, and falls down in
+     * {@link #check}: only one of the two may drop it.
+     */
     void untieAll(ServerLevel level) {
+        check(level);
         for (BlockPos pos : others()) {
             if (BlockNetworks.loadedChunk(level, pos) != null && level.getBlockEntity(pos) instanceof ZipPostBlockEntity other) {
                 other.ropes.remove(this.worldPosition.subtract(pos));
                 other.changed();
+                drop(level, 1);
             }
         }
-        if (!this.ropes.isEmpty()) {
-            Block.popResource(level, this.worldPosition, new ItemStack(ModItems.ZIP_ROPE.get(), this.ropes.size()));
-            this.ropes.clear();
+        this.ropes.clear();
+    }
+
+    /** Drops ropes whose other post has gone while this one wasn't loaded. */
+    void check(ServerLevel level) {
+        int before = this.ropes.size();
+        this.ropes.removeIf(way -> BlockNetworks.loadedChunk(level, this.worldPosition.offset(way)) != null
+                && !(level.getBlockEntity(this.worldPosition.offset(way)) instanceof ZipPostBlockEntity other && other.leadsTo(this.worldPosition)));
+        if (this.ropes.size() < before) {
+            drop(level, before - this.ropes.size());
+            changed();
         }
     }
 
-    /** Forgets ropes whose other post has gone while this one wasn't loaded. */
-    void check(ServerLevel level) {
-        if (this.ropes.removeIf(way -> BlockNetworks.loadedChunk(level, this.worldPosition.offset(way)) != null
-                && !(level.getBlockEntity(this.worldPosition.offset(way)) instanceof ZipPostBlockEntity other && other.leadsTo(this.worldPosition)))) {
-            changed();
-        }
+    private void drop(ServerLevel level, int ropes) {
+        Block.popResource(level, this.worldPosition, new ItemStack(ModItems.ZIP_ROPE.get(), ropes));
     }
 
     private void changed() {
