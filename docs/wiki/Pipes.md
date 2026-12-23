@@ -77,7 +77,8 @@ there; you keep the item. Click with an empty hand to clear it.
 
 ## Fluid pipes
 
-Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once.
+Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. You can **see what flows** through the holes in
+their walls; some seconds after the last of it they look empty again.
 
 [Pumps](Steam.md#pump) push into them, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything the pipes touch, in
 equal shares. **Machines come first**, and tanks get what is left.
