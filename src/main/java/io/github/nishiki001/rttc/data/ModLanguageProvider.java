@@ -1132,6 +1132,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.balloon.fuel", "Hold jump to rise. Coal for %s:%s min");
         add("message.rttc.balloon.no_coal", "Out of coal");
         add("message.rttc.vehicle.no_room", "It needs a place %s blocks wide and %s high");
+        add("item.rttc.empty_balloon", "Empty Balloon");
+        add("item.rttc.balloon", "Balloon");
+        add("entity.rttc.balloon", "Balloon");
+        add("jei.rttc.balloon", "Right-click a tank or a machine that holds helium or deuterium with empty balloons to fill them, 100 mB each. Tie a balloon to a fence, an animal or a friend, or right-click the air to hold it yourself. Enough of them lift whoever they are tied to. Right-click one to take it back, or hit it.");
         add("item.rttc.airship", "Airship");
         add("entity.rttc.airship", "Airship");
         add("message.rttc.airship.hot_air", "Diesel: %s of %s buckets. Helium: %s of %s. Jump rises, sprint sinks");

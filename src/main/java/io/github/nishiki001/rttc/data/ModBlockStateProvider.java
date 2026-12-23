@@ -379,6 +379,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         radio();
         hotAirBalloon();
         airship();
+        balloon();
         steamboat();
         stationClock();
         keypad();
@@ -2535,6 +2536,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (int angle : new int[] {0, 45}) {
             box(wheel, angle, "#metal", 6, 0, 7.5F, 10, 16, 8.5F);
             box(wheel, angle, "#metal", 6, 7.5F, 0, 10, 8.5F, 16);
+        }
+    }
+
+    /** On a string. Stands on its knot. */
+    private void balloon() {
+        BlockModelBuilder balloon = models().withExistingParent("balloon", mcLoc("block/block")).texture("skin", modLoc("block/balloon")).texture("particle", "#skin");
+        float[][] rings = {{1, 0, 1}, {2, 1, 3}, {4, 3, 5}, {5, 5, 11}, {4, 11, 12}, {2, 12, 13}}; // half as wide as, from and to
+        for (float[] ring : rings) {
+            balloon.element().from(8 - ring[0], ring[1], 8 - ring[0]).to(8 + ring[0], ring[2], 8 + ring[0]).allFaces((face, builder) -> builder.texture("#skin").tintindex(0)).end();
         }
     }
 

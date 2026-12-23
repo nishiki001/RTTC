@@ -333,7 +333,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Cable car**: a cabin for four on a rope between two stations, uphill, too.
 - [x] D. **Dart board and bowling lane**.
 - [x] E. **Airship** with room for four and cargo, on diesel; helium from the fusion reactor makes it better.
-- [ ] F. **Balloons on a string** with helium: for lamps, crates and cows.
+- [x] F. **Balloons on a string** with helium or deuterium: on fences, animals and friends.
 - Not: automatic crafting (the workbench does it), submarine, billiards, a camera (server storage), a storage terminal for now.
 
 ## Milestones

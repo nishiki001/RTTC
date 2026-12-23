@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:hot_air_balloon",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:balloon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.balloon.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:balloon"
+    },
+    "title": {
+      "translate": "advancements.rttc.balloon.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

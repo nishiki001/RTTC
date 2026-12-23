@@ -261,6 +261,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.AIRSHIP.get());
+        basicItem(ModItems.EMPTY_BALLOON.get());
+        basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.ZIP_ROPE.get());

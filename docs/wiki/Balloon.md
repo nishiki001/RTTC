@@ -46,3 +46,28 @@ A new airship flies with hot air, and burns diesel just to stay up. Fill it with
 | Diesel while it stands still in the air | yes | none |
 
 Helium comes out of the [fusion reactor](Fusion.md) and can't be carried in buckets. Lead a pipe from the reactor into an empty fuel pump and land beside it. A pump holds one or the other, so build two.
+
+# Balloons
+
+![Balloons on fences, and a pig that is about to leave](images/balloons.png)
+
+**Empty Balloon**, gives 4
+
+| | |
+|---|---|
+| Slimeball | String |
+
+1. Hold empty balloons and right-click something with **helium** or **deuterium** in it: a tank, a fuel pump, the hatch of a [fusion reactor](Fusion.md), an [electrolyzer](Electricity.md#machines). Each takes 100 mB.
+2. Right-click a **fence**, an **animal** or a **friend** to tie it there, or the air to hold it yourself. Balloons that were never tied get a colour by chance; right-click one with a dye to change it.
+3. Right-click a balloon to take it back. Hit it, or shoot it, and it bursts.
+
+**Enough balloons lift whoever they are tied to**, and with fewer one falls slowly and lands without a scratch:
+
+| Who | Balloons |
+|---|---|
+| Chicken | 1 |
+| You, a pig | 3 |
+| Sheep, cow | 5 |
+| Horse | 13 |
+
+There is no steering, and the way down is to burst one of them. Balloons that lose their hold drift away and burst after a minute.

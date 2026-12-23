@@ -58,7 +58,7 @@
 
 - [Zip Line](Zip-Line.md)
 - [Cable Car](Cable-Car.md)
-- [Hot Air Balloon](Balloon.md)
+- [Balloons and Airship](Balloon.md)
 - [Steamboat](Steamboat.md)
 - [Roads](Roads.md)
 - [Passenger Tube](Passenger-Tube.md)

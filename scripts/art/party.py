@@ -235,3 +235,27 @@ for y in range(16):
         swirl = (x * 2 + y * 3 + (x * y) // 5) % 11
         ball.putpixel((x, y), (*((74, 96, 196) if swirl == 0 else (44, 58, 140) if swirl < 4 else (28, 36, 96)), 255))
 save(ball, "block/bowling_ball")
+
+# a balloon, painted by the game: its skin with a light spot, and as an item full and empty
+rng = random.Random(4)
+skin, full, string, empty = (Image.new("RGBA", (16, 16)) for _ in range(4))
+for y in range(16):
+    for x in range(16):
+        g = 226 - y * 3 + rng.randrange(8)
+        skin.putpixel((x, y), (*([255] * 3 if x in (4, 5) and y in (5, 6, 7) else [g] * 3), 255))
+        far = ((x - 7.5) ** 2 + ((y - 5.5) * 0.9) ** 2) ** 0.5
+        if far < 5.2:
+            g = 255 if (x, y) in ((5, 2), (5, 3), (4, 3), (4, 4)) else 232 if x + y < 12 else 190 if x + y < 17 else 160
+            full.putpixel((x, y), (g, g, g, 255))
+full.putpixel((7, 11), (170, 170, 170, 255))
+full.putpixel((8, 11), (150, 150, 150, 255))
+for x, y in ((7, 12), (8, 13), (8, 14), (7, 15)):
+    string.putpixel((x, y), (222, 216, 200, 255))
+for y, row in enumerate(("..rrr..", ".rRRrr.", ".rRrrd.", ".rrrrd.", "..rrd..", "...d...", "..rdr..", "...s...", "..s....", "..ss...", "....s.."), 3):
+    for x, c in enumerate(row, 4):
+        if c != ".":
+            empty.putpixel((x, y), (*{"r": (196, 48, 40), "R": (238, 120, 104), "d": (134, 28, 24), "s": (222, 216, 200)}[c], 255))
+save(skin, "block/balloon")
+save(full, "item/balloon")
+save(string, "item/balloon_string")
+save(empty, "item/empty_balloon")

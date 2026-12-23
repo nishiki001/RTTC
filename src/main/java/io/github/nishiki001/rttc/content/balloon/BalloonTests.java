@@ -14,6 +14,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -228,5 +229,81 @@ public final class BalloonTests {
         h.assertTrue(loaded.cargo.getItem(53).getCount() == 5, "the hold is saved");
         h.killAllEntities();
         h.succeed();
+    }
+
+    /** From a pump's tank, as many as there is gas for. */
+    @GameTest(template = EMPTY)
+    public static void balloonsAreFilled(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 1, 2);
+        h.setBlock(at, ModBlocks.FUEL_PUMP.get());
+        FuelPumpBlockEntity pump = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack empty = ModItems.EMPTY_BALLOON.toStack(10);
+        player.setItemInHand(InteractionHand.MAIN_HAND, empty);
+        UseOnContext click = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(h.absolutePos(at)), Direction.UP, h.absolutePos(at), false));
+        fill(pump.tank, ModFluids.DIESEL.source.get(), 1000);
+        empty.getItem().onItemUseFirst(empty, click);
+        h.assertTrue(empty.getCount() == 10 && pump.tank.getFluidAmount() == 1000, "not with diesel");
+        pump.tank.setFluid(new FluidStack(ModFluids.HELIUM.get(), 750));
+        empty.getItem().onItemUseFirst(empty, click);
+        h.assertTrue(empty.getCount() == 3 && pump.tank.getFluidAmount() == 50 && player.getInventory().countItem(ModItems.BALLOON.get()) == 7, "seven, " + empty.getCount() + " left");
+        h.succeed();
+    }
+
+    /** Two pull at a pig, three carry it, and when they burst it comes down. */
+    @GameTest(template = EMPTY, timeoutTicks = 150)
+    public static void pigsFly(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 0, 0, 7, 0, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4, 1, 4));
+        h.assertTrue(GasBalloon.needed(pig) == 3, "needs " + GasBalloon.needed(pig));
+        ItemStack stack = ModItems.BALLOON.toStack();
+        GasBalloon.tie(h.getLevel(), pig, stack);
+        GasBalloon.tie(h.getLevel(), pig, stack);
+        double floor = pig.getY();
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(pig.getY() == floor, "two are not enough");
+            GasBalloon.tie(h.getLevel(), pig, stack);
+        });
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(pig.getY() > floor + 0.7, "should fly: " + (pig.getY() - floor));
+            h.getEntities(ModEntities.BALLOON.get()).forEach(balloon -> balloon.hurt(h.getLevel().damageSources().generic(), 1));
+            h.assertEntityNotPresent(ModEntities.BALLOON.get());
+        });
+        h.runAfterDelay(140, () -> {
+            h.assertTrue(pig.getY() < floor + 0.01 && pig.isAlive(), "should be down again: " + (pig.getY() - floor));
+            h.assertEntityNotPresent(EntityType.ITEM);
+            pig.discard();
+            h.succeed();
+        });
+    }
+
+    /** On a fence: it stays on its string, is saved with it, and floats away without a lead when the fence goes. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void balloonHangsOnAFence(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 3);
+        h.setBlock(at, Blocks.OAK_FENCE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack stack = ModItems.BALLOON.toStack(2);
+        stack.set(DataComponents.BASE_COLOR, DyeColor.LIME);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        stack.getItem().onItemUseFirst(stack, new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(h.absolutePos(at)), Direction.UP, h.absolutePos(at), false)));
+        GasBalloon balloon = h.getEntities(ModEntities.BALLOON.get()).getFirst();
+        h.assertTrue(stack.getCount() == 1 && balloon.colour() == DyeColor.LIME && balloon.isLeashed(), "should be tied to it");
+        h.runAfterDelay(60, () -> {
+            double up = balloon.getY() - h.absolutePos(at).getY();
+            h.assertTrue(up > 2 && up < 3.2, "on its string: " + up);
+            CompoundTag saved = balloon.saveWithoutId(new CompoundTag());
+            h.assertTrue(saved.contains("leash") && saved.getInt("colour") == DyeColor.LIME.getId(), "should be saved");
+            Entity knot = balloon.getLeashHolder();
+            h.setBlock(at, Blocks.AIR);
+            knot.discard();
+        });
+        h.runAfterDelay(70, () -> {
+            h.assertFalse(balloon.isLeashed(), "should be loose");
+            h.assertEntityNotPresent(EntityType.ITEM);
+            balloon.interact(player, InteractionHand.MAIN_HAND);
+            h.assertTrue(balloon.isRemoved() && stack.getCount() == 2, "back in the hand");
+            h.succeed();
+        });
     }
 }

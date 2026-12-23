@@ -75,3 +75,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** fuel pumps take helium. Road car, balloon and airship now share their code.
 - **How to get it:** a hot air balloon, wool, steel plates, pistons and a chest.
 - **Not tried by hand:** four real players on board, and a very long flight over new land.
+
+### Balloons
+- **What:** balloons on a string, for fences, animals and friends. Three lift a pig, three lift you, one makes a soft landing.
+- **How to get it:** slimeballs and string, filled with deuterium from an electrolyzer or helium from the fusion reactor.
+- **Not tried by hand:** two players tying balloons to each other.
