@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
 import io.github.nishiki001.rttc.content.factory.CatwalkItem;
 import io.github.nishiki001.rttc.content.fluid.TankItem;
@@ -159,6 +160,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> REINFORCED = Stream.of(ModBlocks.REINFORCED_STONE, ModBlocks.REINFORCED_GLASS, ModBlocks.WORLD_ANCHOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
+    public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));

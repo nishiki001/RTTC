@@ -323,6 +323,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
         add("block.rttc.gauge", "Gauge");
+        add("item.rttc.hot_air_balloon", "Hot Air Balloon");
+        add("entity.rttc.hot_air_balloon", "Hot Air Balloon");
+        add("message.rttc.balloon.fuel", "Hold jump to rise. Coal for %s:%s min");
+        add("message.rttc.balloon.no_coal", "Out of coal");
+        add("message.rttc.balloon.no_room", "It needs a place 3 blocks wide and 6 high");
+        add("jei.rttc.hot_air_balloon", "Carries two. Hold jump to rise, let go to sink, and steer as you walk. It burns coal from the burner or from the pilot's pockets. A dye changes its colour.");
         add("block.rttc.steam_cannon", "Steam Cannon");
         add("message.rttc.steam_cannon.aim", "Aims %s° up");
         add("message.rttc.steam_cannon.no_steam", "Not enough steam: put it on a boiler that is more than half full, or on a pipe, and wait a moment");

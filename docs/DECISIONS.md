@@ -429,3 +429,4 @@
 - 2026-12-23: Radios keep what each transmitter sent last in a `SavedData` per dimension, so unloaded ones stay on the air. Receivers follow with a scheduled tick, never within the same call: a loop of radios can then only blink, not recurse.
 - 2026-12-23: The ore scanner gives numbers and heights, never places, and counts by the palettes of the chunk sections, not block by block. It groups ores by their `c:ores/...` tag, so ores of other mods work.
 - 2026-12-23: The steam cannon lights explosives through `Explosives.light`. A player it shoots takes no fall damage down to the cannon's own height, by the mechanism of vanilla's wind charge.
+- 2026-12-23: The hot air balloon stays (Gemini would have left it out): one entity the size of a tall boat, moved by the pilot's client with vanilla's own vehicle packets, so no code of ours goes over the network. It says it has no gravity, or servers that forbid flying would kick the pilot.

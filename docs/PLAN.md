@@ -93,7 +93,7 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 43. [x] **Radio**: wireless redstone on a frequency of three dyes.
 44. [x] **Ore scanner** that says how much ore there is around, not where: to find a place for a quarry.
 45. [x] **Steam cannon** for items, dynamite and players.
-46. [ ] **Hot air balloon**, small as a boat.
+46. [x] **Hot air balloon**, small as a boat.
     Not: linked chests (they would make trains pointless) and canned food (food stacks anyway).
 
 ## Milestones
@@ -120,6 +120,6 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 - [x] M8 (29-31 above) What all that power is for
 - [x] M9 (32-35 above) Oil
 - [x] M10 (36-39 above) Mischief and comfort
-- [ ] M11 (40-46 above) Factories
+- [x] M11 (40-46 above) Factories
 - [ ] Ongoing: programmer-art textures for post-1.14 vanilla blocks (list in art-bible.md, Gemini can compile it)
 - [ ] Compat: JEI (multiblock and bloomery pages done), Jade

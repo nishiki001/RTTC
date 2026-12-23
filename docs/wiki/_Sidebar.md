@@ -14,6 +14,7 @@
 - [Coke and Steel](Coke-and-Steel.md)
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)
+- [Hot Air Balloon](Balloon.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)
 - [Oil](Oil.md)

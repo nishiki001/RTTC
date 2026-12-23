@@ -71,6 +71,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
+            e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
             e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.DIESEL));
@@ -131,6 +132,9 @@ public final class RTTCClient {
             e.register(TunnelBoreRenderer.HEAD);
             LocomotiveRenderer.STEAM.register(e);
             LocomotiveRenderer.DIESEL.register(e);
+            e.register(HotAirBalloonRenderer.BASKET);
+            e.register(HotAirBalloonRenderer.CLOTH);
+            e.register(HotAirBalloonRenderer.FLAME);
             e.register(LiftCageRenderer.CAGE);
             e.register(LiftCageRenderer.ROPE);
             e.register(StampMillRenderer.STAMP);

@@ -169,6 +169,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         factory();
         gauge();
         radio();
+        hotAirBalloon();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -1031,6 +1032,55 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.STEAM_CANNON.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(SteamCannonBlock.AIM)])
                 .rotationY((int) state.getValue(SteamCannonBlock.FACING).getOpposite().toYRot()).build(), SteamCannonBlock.POWERED);
+    }
+
+    /** The renderer draws both. The cloth is wider than a block; its middle is at 8. */
+    private void hotAirBalloon() {
+        BlockModelBuilder basket = part("hot_air_balloon_basket", "wicker").texture("iron", mcLoc("block/iron_block")).texture("pole", modLoc("block/treated_planks"));
+        largeBox(basket, "#metal", -4, 0, -4, 20, 1, 20);
+        largeBox(basket, "#metal", -4, 1, -4, 20, 13, -3);
+        largeBox(basket, "#metal", -4, 1, 19, 20, 13, 20);
+        largeBox(basket, "#metal", -4, 1, -3, -3, 13, 19);
+        largeBox(basket, "#metal", 19, 1, -3, 20, 13, 19);
+        for (int x : new int[] {-4, 19}) {
+            for (int z : new int[] {-4, 19}) {
+                basket.element().from(x, 13, z).to(x + 1, 32, z + 1).allFaces((face, builder) -> builder.uvs(0, 0, 1, 16).texture("#pole")).end();
+            }
+        }
+        box(basket, "#iron", 5, 30, 5, 11, 32, 11);
+
+        BlockModelBuilder flame = models().withExistingParent("hot_air_balloon_flame", mcLoc("block/block")).texture("particle", mcLoc("block/fire_0")).texture("fire", mcLoc("block/fire_0"));
+        flame.element().from(4, 8, 8).to(12, 18, 8).shade(false).face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#fire").end().face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#fire").end().end();
+        flame.element().from(8, 8, 4).to(8, 18, 12).shade(false).face(Direction.WEST).uvs(0, 0, 16, 16).texture("#fire").end().face(Direction.EAST).uvs(0, 0, 16, 16).texture("#fire").end().end();
+
+        BlockModelBuilder cloth = models().withExistingParent("hot_air_balloon_cloth", mcLoc("block/block")).texture("particle", mcLoc("block/white_wool")).texture("cloth", mcLoc("block/white_wool"));
+        int[][] boxes = {{0, -16, 0, 16, -8, 16}, {-8, -8, -8, 24, 0, 24}, {-16, 0, -8, 32, 24, 24}, {-8, 0, -16, 24, 24, 32}, {-8, 24, -8, 24, 30, 24}, {0, 30, 0, 16, 32, 16}};
+        for (int[] b : boxes) {
+            stripes(cloth, b[0], b[1], b[2], b[3], b[4], b[5]);
+        }
+    }
+
+    /** The outside of a box in panels 8 wide, every other one with a tint. */
+    private static void stripes(BlockModelBuilder model, int x1, int y1, int z1, int x2, int y2, int z2) {
+        int panel = 8, tile = 16;
+        for (Direction side : Direction.values()) {
+            boolean alongX = side.getAxis() != Direction.Axis.X;
+            int from = alongX ? x1 : z1, to = alongX ? x2 : z2, low = side.getAxis() == Direction.Axis.Y ? z1 : y1, high = side.getAxis() == Direction.Axis.Y ? z2 : y2;
+            for (int a = from; a < to; a += panel) {
+                for (int b = low; b < high; b += tile) {
+                    int top = Math.min(high, b + tile), tint = Math.floorMod(a / panel, 2) == 0 ? 0 : -1;
+                    var element = model.element();
+                    if (side.getAxis() == Direction.Axis.Y) {
+                        element.from(a, y1, b).to(a + panel, y2, top);
+                    } else if (alongX) {
+                        element.from(a, b, z1).to(a + panel, top, z2);
+                    } else {
+                        element.from(x1, b, a).to(x2, top, a + panel);
+                    }
+                    element.face(side).uvs(0, 0, panel, top - b).texture("#cloth").tintindex(tint).end().end();
+                }
+            }
+        }
     }
 
     private void factory() {

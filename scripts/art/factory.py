@@ -89,3 +89,12 @@ draw("checker_plate", checker_plate)
 draw("corrugated_iron", lambda x, y: (IRON, RIDGE[x % 4]))
 draw("rusty_corrugated_iron", rusty)
 draw("roller_shutter", lambda x, y: (STEEL, RIDGE[y % 4] + 0.1))
+
+
+def wicker(x, y):
+    over = (x // 2 + y // 2) % 2
+    return WICKER, (0.7 if over else 0.4) - (0.15 if y % 2 else 0)
+
+
+WICKER = [(70, 46, 22), (118, 82, 42), (160, 118, 64), (196, 154, 92)]
+draw("wicker", wicker)

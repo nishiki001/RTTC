@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        8,
+        8
+      ],
+      "shade": false,
+      "to": [
+        12,
+        18,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        8,
+        4
+      ],
+      "shade": false,
+      "to": [
+        8,
+        18,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "fire": "minecraft:block/fire_0",
+    "particle": "minecraft:block/fire_0"
+  }
+}
