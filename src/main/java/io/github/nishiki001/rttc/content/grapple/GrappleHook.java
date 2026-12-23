@@ -1,8 +1,7 @@
 package io.github.nishiki001.rttc.content.grapple;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.InteractionHand;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import javax.annotation.Nullable;
@@ -36,6 +35,8 @@ public class GrappleHook extends Entity {
     /** From where they were at first, flat. */
     @Nullable
     private Vec3 onwards;
+    /** The item, which wears out wherever its owner has put it since. Only on the server. */
+    private ItemStack thrown = ItemStack.EMPTY;
 
     public GrappleHook(EntityType<?> type, Level level) {
         super(type, level);
@@ -46,6 +47,7 @@ public class GrappleHook extends Entity {
     GrappleHook(ServerLevel level, Player owner, Vec3 at) {
         this(ModEntities.GRAPPLE_HOOK.get(), level);
         this.entityData.set(OWNER, owner.getId());
+        this.thrown = owner.getMainHandItem().is(ModItems.GRAPPLING_HOOK) ? owner.getMainHandItem() : owner.getOffhandItem();
         setPos(at);
     }
 
@@ -78,14 +80,8 @@ public class GrappleHook extends Entity {
     /** The hook wears out now and not when it is thrown, or the last throw would let them fall. */
     void letGo() {
         Player owner = owner();
-        if (owner != null) {
-            for (InteractionHand hand : InteractionHand.values()) {
-                ItemStack stack = owner.getItemInHand(hand);
-                if (stack.is(ModItems.GRAPPLING_HOOK)) {
-                    stack.hurtAndBreak(1, owner, LivingEntity.getSlotForHand(hand));
-                    break;
-                }
-            }
+        if (owner != null && !isRemoved()) {
+            this.thrown.hurtAndBreak(1, owner, owner.getOffhandItem() == this.thrown ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
         }
         discard();
     }

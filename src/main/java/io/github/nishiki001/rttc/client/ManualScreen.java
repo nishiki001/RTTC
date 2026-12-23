@@ -177,8 +177,10 @@ final class ManualScreen extends Screen {
         for (Target target : listed()) {
             Manual.Page page = this.pages.get(target.file());
             if (page != null) {
-                this.contents.add(new Piece(0, y, 1, link(page.title(), target.file(), target.file().equals(place.file())).getVisualOrderText(), List.of()));
-                y += LINE + 1;
+                for (FormattedCharSequence line : this.font.split(link(page.title(), target.file(), target.file().equals(place.file())), SIDEBAR - 4)) {
+                    this.contents.add(new Piece(0, y, 1, line, List.of()));
+                    y += LINE + 1;
+                }
             }
         }
         layOut();

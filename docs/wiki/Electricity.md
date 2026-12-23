@@ -65,7 +65,7 @@ A single windmill can fill it at night for a whole workshop in the morning.
 | Copper Coil | Glass Tank | Copper Coil |
 | Steel Plate | Machine Casing | Steel Plate |
 
-**1 kW with 100 V out of lava**, almost as much as a dynamo at full speed. A bucket lasts 100 seconds, 8 fit in. Right-click it with a bucket, or connect a [fluid pipe](Pipes.md): a pump in the Nether and an [ender tank](Crates.md#ender-tank) keep it going forever. It rests while nobody needs power.
+**1 kW with 100 V out of lava**, almost as much as a dynamo at full speed. A bucket lasts 100 seconds, 8 fit in. Right-click it with a bucket, or connect a [fluid pipe](Pipes.md): a pump in the Nether and an [ender tank](Crates.md#ender-tank) keep it going for a very long time. It rests while nobody needs power.
 
 ## Lightning Collector
 

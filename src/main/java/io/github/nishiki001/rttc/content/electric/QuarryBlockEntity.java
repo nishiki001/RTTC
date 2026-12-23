@@ -146,7 +146,7 @@ public class QuarryBlockEntity extends ElectricBlockEntity implements Described 
     /** Turned with a wrench before it began, it digs on the other side. */
     @Override
     public void setBlockState(BlockState state) {
-        if (this.dug == 0 && !this.done && state.getValue(QuarryBlock.FACING) != getBlockState().getValue(QuarryBlock.FACING)) {
+        if (this.level != null && !this.level.isClientSide && this.dug == 0 && !this.done && state.getValue(QuarryBlock.FACING) != getBlockState().getValue(QuarryBlock.FACING)) {
             this.area = null;
             this.next = 0;
         }

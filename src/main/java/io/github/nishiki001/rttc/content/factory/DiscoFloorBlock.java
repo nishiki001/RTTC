@@ -34,6 +34,13 @@ public class DiscoFloorBlock extends Block {
         return defaultBlockState().setValue(LIT, !context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
+    /** Builders and fillers don't look for a signal when they place it. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean movedByPiston) {
+        super.onPlace(state, level, pos, old, movedByPiston);
+        neighborChanged(state, level, pos, this, pos, movedByPiston);
+    }
+
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbour, BlockPos from, boolean movedByPiston) {
         if (!level.isClientSide && state.getValue(LIT) == level.hasNeighborSignal(pos)) {

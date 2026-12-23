@@ -9,6 +9,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -28,6 +31,8 @@ import net.minecraft.world.phys.Vec3;
 public class BuildersWandItem extends Item {
     public static final int MOST = 16;
     private static final int PAUSE = 5;
+    /** It gives up after this many blocks, when they can't be placed. */
+    private static final int SEARCHED = 256;
 
     public BuildersWandItem(Properties properties) {
         super(properties);
@@ -47,6 +52,10 @@ public class BuildersWandItem extends Item {
         int placed = extend(level, player, context.getHand(), block, item, context.getClickedPos(), context.getClickedFace(), context.getClickLocation().subtract(Vec3.atLowerCornerOf(context.getClickedPos())));
         if (placed > 0) {
             player.getCooldowns().addCooldown(this, PAUSE);
+            if (player instanceof ServerPlayer server) { // placing plays it for everybody else
+                SoundType sound = block.defaultBlockState().getSoundType(level, context.getClickedPos(), player);
+                server.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2, sound.getPitch() * 0.8F);
+            }
         }
         return placed > 0 ? InteractionResult.CONSUME : InteractionResult.FAIL;
     }
@@ -56,7 +65,7 @@ public class BuildersWandItem extends Item {
         Deque<BlockPos> open = new ArrayDeque<>(List.of(clicked));
         Set<BlockPos> seen = new HashSet<>(open);
         int placed = 0;
-        while (!open.isEmpty() && placed < MOST) {
+        while (!open.isEmpty() && placed < MOST && seen.size() < SEARCHED) {
             BlockPos pos = open.poll();
             if (!level.getBlockState(pos.relative(face)).canBeReplaced()) {
                 continue; // nothing to be done behind something else
@@ -65,7 +74,8 @@ public class BuildersWandItem extends Item {
             if (stack.isEmpty()) {
                 break;
             }
-            if (stack.useOn(new UseOnContext(level, player, hand, stack, new BlockHitResult(where.add(Vec3.atLowerCornerOf(pos)), face, pos, false))).consumesAction()) {
+            BlockPos front = pos.relative(face); // the game itself has only asked for the clicked block
+            if (level.mayInteract(player, front) && player.mayUseItemAt(front, face, stack) && stack.useOn(new UseOnContext(level, player, hand, stack, new BlockHitResult(where.add(Vec3.atLowerCornerOf(pos)), face, pos, false))).consumesAction()) {
                 placed++;
             }
             for (Direction side : Direction.values()) {

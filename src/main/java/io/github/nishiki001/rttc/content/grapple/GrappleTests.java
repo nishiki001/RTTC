@@ -56,9 +56,11 @@ public final class GrappleTests {
                 h.runAfterDelay(20, () -> {
                     h.assertTrue(second.isRemoved(), "and is over");
                     GrappleHook third = shoot(h, player, wall);
-                    player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    ItemStack thrown = player.getMainHandItem();
+                    player.getInventory().selected = 4;
                     h.runAfterDelay(3, () -> {
                         h.assertTrue(third.isRemoved(), "not without the hook in the hand");
+                        h.assertTrue(thrown.getDamageValue() == 1, "and putting it away doesn't save it from wearing out");
                         player.discard();
                         h.succeed();
                     });

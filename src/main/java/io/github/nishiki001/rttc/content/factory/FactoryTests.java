@@ -171,4 +171,20 @@ public final class FactoryTests {
         h.assertItemEntityCountIs(Items.EMERALD, at, 2, 1);
         h.succeed();
     }
+
+    /** A Builder copies a running one without its signal, and a Filler puts one down beside a signal. */
+    @GameTest(template = "empty")
+    public static void signalCountsHoweverItIsPlaced(GameTestHelper h) {
+        BlockPos without = new BlockPos(1, 2, 1), with = new BlockPos(5, 2, 5);
+        h.setBlock(with.below(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(without, ModBlocks.SMOKE_MACHINE.get().defaultBlockState().setValue(SmokeMachineBlock.POWERED, true));
+        h.setBlock(with, ModBlocks.SMOKE_MACHINE.get());
+        h.assertBlockProperty(without, SmokeMachineBlock.POWERED, false);
+        h.assertBlockProperty(with, SmokeMachineBlock.POWERED, true);
+        h.setBlock(without, ModBlocks.DISCO_FLOOR.get().defaultBlockState().setValue(DiscoFloorBlock.LIT, false));
+        h.setBlock(with, ModBlocks.DISCO_FLOOR.get());
+        h.assertBlockProperty(without, DiscoFloorBlock.LIT, true);
+        h.assertBlockProperty(with, DiscoFloorBlock.LIT, false);
+        h.succeed();
+    }
 }
