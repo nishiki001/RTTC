@@ -20,6 +20,14 @@ public final class Outlets {
 
     /** Every tick. */
     public void run() {
+        List<ElectricNetwork> networks = networks();
+        for (int i = 0; i < networks.size(); i++) {
+            networks.get(i).run();
+        }
+    }
+
+    /** Cheap enough for every tick. */
+    public List<ElectricNetwork> networks() {
         ServerLevel level = (ServerLevel) this.owner.getLevel();
         long now = level.getGameTime();
         boolean look = now >= this.lookAt;
@@ -36,8 +44,6 @@ public final class Outlets {
                 }
             }
         }
-        for (int i = 0; i < this.networks.size(); i++) {
-            this.networks.get(i).run();
-        }
+        return this.networks;
     }
 }

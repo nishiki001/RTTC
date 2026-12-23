@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.freezer;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -51,6 +52,30 @@ public final class FreezerTests {
         work(h, freezer, Fluids.WATER);
         work(h, freezer, Fluids.WATER);
         h.assertTrue(freezer.made().is(Items.ICE) && freezer.inlet.getFluidInTank(0).getAmount() == 1000, "should wait");
+        h.succeed();
+    }
+
+    /** From the compressor through the freezer into the cryostat, side by side and without pipes; and it waits when nobody takes it. */
+    @GameTest(template = "empty", timeoutTicks = 150)
+    public static void airBecomesNitrogen(GameTestHelper h) {
+        BlockPos air = PLACE.south();
+        h.setBlock(air, ModBlocks.AIR_COMPRESSOR.get());
+        h.setBlock(PLACE, ModBlocks.FREEZER.get());
+        h.setBlock(FRONT, ModBlocks.CRYOSTAT.get());
+        AirCompressorBlockEntity compressor = h.getBlockEntity(air);
+        FreezerBlockEntity freezer = h.getBlockEntity(PLACE);
+        CryostatBlockEntity cryostat = h.getBlockEntity(FRONT);
+        compressor.second(h.getLevel());
+        h.assertTrue(freezer.inlet.getFluidInTank(0).isEmpty(), "no power");
+        for (int i = 0; i < 130; i++) {
+            compressor.energy.set(2 * AirCompressorBlockEntity.WATTS);
+            freezer.energy.set(2 * FreezerBlockEntity.WATTS);
+            compressor.second(h.getLevel());
+            freezer.second(h.getLevel());
+        }
+        h.assertTrue(cryostat.inlet.getFluidInTank(0).is(ModFluids.LIQUID_NITROGEN) && cryostat.inlet.getFluidInTank(0).getAmount() == 4000, "should be full");
+        h.assertTrue(freezer.made().isEmpty() && freezer.energy.energy() == 2 * FreezerBlockEntity.WATTS, "and the freezer waits");
+        h.assertTrue(compressor.energy.energy() == 2 * AirCompressorBlockEntity.WATTS && freezer.inlet.getFluidInTank(0).getAmount() == 8000, "and so does the compressor");
         h.succeed();
     }
 }

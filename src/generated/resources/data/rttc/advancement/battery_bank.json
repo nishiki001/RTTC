@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:lightning_tower",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:battery_bank"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.battery_bank.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:battery_bank"
+    },
+    "title": {
+      "translate": "advancements.rttc.battery_bank.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

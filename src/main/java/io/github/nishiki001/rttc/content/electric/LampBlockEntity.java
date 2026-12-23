@@ -28,7 +28,7 @@ public class LampBlockEntity extends BlockEntity implements ElectricBlock.Tickin
         boolean lit = getBlockState().getValue(LampBlock.LIT);
         this.energy.setOpen(on);
         double tick = WATTS / 20.0;
-        boolean light = on && this.energy.energy() >= (lit ? tick : this.energy.capacity / 2);
+        boolean light = on && this.energy.energy() >= (lit ? tick : this.energy.capacity() / 2);
         if (light) {
             this.energy.use(tick);
         }

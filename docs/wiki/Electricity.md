@@ -99,6 +99,7 @@ them from every side.
 |---|---|---|---|
 | **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**, and now and then some [cobalt or neodymium](#better-dynamos) in the slot at the right: empty that too, or it stops when something else belongs there. Also does everything a [millstone](Water-Power.md) does |
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
+| **Electrolyzer** | 2 kW | 10 s | Gets [sodium and lithium](Lightning.md#battery-cells) out of kelp and clay, for a battery bank |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
 | **Recycler** | 200 W | 3 s | **8 of anything → 1 scrap**, see [below](#recycler-and-scrap-boxes) |
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |
@@ -187,7 +188,7 @@ Once a second it puts **everything that lies within 6 blocks** (3 up and down) i
 | Copper Winding | Circuit | Copper Winding |
 | Iron Plate | Machine Casing | Iron Plate |
 
-Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava, one in 5 seconds. It needs 100 V and 800 W. Fill it with buckets or a [fluid pipe](Pipes.md#fluid-pipes); what it makes comes out at the front, into a chest or a pipe if there is one. It keeps going with one kind at a time: the tank has to be empty before the other goes in.
+Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava, one in 5 seconds. Out of the air of an Air Compressor it makes [liquid nitrogen](Lightning.md#superconducting-cable). It needs 100 V and 800 W. Fill it with buckets or a [fluid pipe](Pipes.md#fluid-pipes); what it makes comes out at the front, into a chest or a pipe if there is one. It keeps going with one kind at a time: the tank has to be empty before the other goes in.
 
 ## 1000 volts
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "rttc:hardened_glass"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:fluid_hatch"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "GTG",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:cryostat"
+  }
+}

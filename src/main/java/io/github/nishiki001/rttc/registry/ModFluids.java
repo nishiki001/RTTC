@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.RTTC;
+import java.util.function.Supplier;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
@@ -7,14 +11,11 @@ import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/** Steam only exists in tanks and pipes, so it has no block and no bucket; the others are {@link Liquid liquids}. */
+/** Steam, air and nitrogen only exist in tanks and pipes, so they have no block and no bucket; the others are {@link Liquid liquids}. */
 public final class ModFluids {
-    public static final DeferredHolder<FluidType, FluidType> STEAM_TYPE = ModRegistries.FLUID_TYPES.register("steam",
-            () -> new FluidType(FluidType.Properties.create().density(-1000).viscosity(200).temperature(400).canSwim(false).canDrown(false).canPushEntity(false)));
-    public static final DeferredHolder<Fluid, FlowingFluid> STEAM = ModRegistries.FLUIDS.register("steam", () -> new BaseFlowingFluid.Source(steam()));
-    /** Never used, but a fluid has to have one. */
-    private static final DeferredHolder<Fluid, FlowingFluid> FLOWING_STEAM =
-            ModRegistries.FLUIDS.register("flowing_steam", () -> new BaseFlowingFluid.Flowing(steam()));
+    public static final DeferredHolder<Fluid, FlowingFluid> STEAM = piped("steam", -1000, 200, 400);
+    public static final DeferredHolder<Fluid, FlowingFluid> COMPRESSED_AIR = piped("compressed_air", -100, 200, 300);
+    public static final DeferredHolder<Fluid, FlowingFluid> LIQUID_NITROGEN = piped("liquid_nitrogen", 800, 200, 77);
 
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);
@@ -27,8 +28,14 @@ public final class ModFluids {
 
     private ModFluids() {}
 
-    private static BaseFlowingFluid.Properties steam() {
-        return new BaseFlowingFluid.Properties(STEAM_TYPE, STEAM, FLOWING_STEAM);
+    /** A flowing one is never used, but a fluid has to have it. */
+    private static DeferredHolder<Fluid, FlowingFluid> piped(String name, int density, int viscosity, int kelvin) {
+        Holder<FluidType> type = ModRegistries.FLUID_TYPES.register(name,
+                () -> new FluidType(FluidType.Properties.create().density(density).viscosity(viscosity).temperature(kelvin).canSwim(false).canDrown(false).canPushEntity(false)));
+        Supplier<Fluid> still = DeferredHolder.create(Registries.FLUID, RTTC.id(name)), flowing = DeferredHolder.create(Registries.FLUID, RTTC.id("flowing_" + name));
+        Supplier<BaseFlowingFluid.Properties> properties = () -> new BaseFlowingFluid.Properties(type::value, still, flowing);
+        ModRegistries.FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(properties.get()));
+        return ModRegistries.FLUIDS.register(name, () -> new BaseFlowingFluid.Source(properties.get()));
     }
 
     static void init() {}

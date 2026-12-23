@@ -1,12 +1,17 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
+import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
+import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.oil.LavaGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -206,6 +211,16 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeMachineBlockEntity>> COFFEE_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("coffee_machine",
             () -> BlockEntityType.Builder.of(CoffeeMachineBlockEntity::new, ModBlocks.COFFEE_MACHINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AirCompressorBlockEntity>> AIR_COMPRESSOR = ModRegistries.BLOCK_ENTITY_TYPES.register("air_compressor",
+            () -> BlockEntityType.Builder.of(AirCompressorBlockEntity::new, ModBlocks.AIR_COMPRESSOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CryostatBlockEntity>> CRYOSTAT = ModRegistries.BLOCK_ENTITY_TYPES.register("cryostat",
+            () -> BlockEntityType.Builder.of(CryostatBlockEntity::new, ModBlocks.CRYOSTAT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolyzerBlockEntity>> ELECTROLYZER = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolyzer",
+            () -> BlockEntityType.Builder.of(ElectrolyzerBlockEntity::new, ModBlocks.ELECTROLYZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BatteryBankBlockEntity>> BATTERY_BANK = ModRegistries.BLOCK_ENTITY_TYPES.register("battery_bank",
+            () -> BlockEntityType.Builder.of(BatteryBankBlockEntity::new, ModBlocks.BATTERY_BANK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BankTerminalBlockEntity>> BANK_TERMINAL = ModRegistries.BLOCK_ENTITY_TYPES.register("bank_terminal",
+            () -> BlockEntityType.Builder.of(BankTerminalBlockEntity::new, ModBlocks.BANK_TERMINAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreezerBlockEntity>> FREEZER = ModRegistries.BLOCK_ENTITY_TYPES.register("freezer",
             () -> BlockEntityType.Builder.of(FreezerBlockEntity::new, ModBlocks.FREEZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MonsterMachineBlockEntity>> MONSTER_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("monster_machine",
@@ -458,7 +473,14 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOON_FIELD.get(), (field, side) -> field.port);
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? new InvWrapper(EnderChannels.of(server).items(state.getValue(EnderBlock.COLOUR))) : null, ModBlocks.ENDER_CRATE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
-        event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (collector, side) -> collector.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (tower, side) -> tower.port);
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LIGHTNING_TOWER.get(), (tower, side) -> tower.superPort);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, BANK_TERMINAL.get(), (terminal, side) -> terminal.port());
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, BANK_TERMINAL.get(), (terminal, side) -> terminal.superPort);
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, CRYOSTAT.get(), (cryostat, side) -> cryostat.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CRYOSTAT.get(), (cryostat, side) -> cryostat.inlet);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.outlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAVA_GENERATOR.get(), (generator, side) -> generator.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LAVA_GENERATOR.get(), (generator, side) -> generator.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
@@ -468,7 +490,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, CHARGING_PAD.get(), (pad, side) -> pad.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAMP.get(), (lamp, side) -> lamp.port);
-        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, RECYCLER, MATTER_FABRICATOR)) {
+        for (var machine : List.of(MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, ELECTROLYZER, RECYCLER, MATTER_FABRICATOR)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }

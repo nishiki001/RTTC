@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
+import io.github.nishiki001.rttc.content.electric.ElectrolyzingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.farming.CanningRecipe;
@@ -704,6 +705,24 @@ public class ModRecipeProvider extends RecipeProvider {
         macerating(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
         macerating(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
         macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM, new ProcessingRecipe.Extra(ModItems.NEODYMIUM_DUST.toStack(), NEODYMIUM_CHANCE));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYZER).pattern("GKG").pattern("SMS").pattern(" C ").define('G', Tags.Items.INGOTS_GOLD).define('K', ModItems.COPPER_COIL).define('S', ModTags.STEEL_PLATES).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("GTG").pattern("SGS").define('S', ModTags.STEEL_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)
+                .unlockedBy("has_glass", has(ModBlocks.HARDENED_GLASS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SUPERCONDUCTING_CABLE, 16).pattern("GGG").pattern("NXN").pattern("GGG").define('G', ModBlocks.HARDENED_GLASS).define('N', ModItems.NEODYMIUM_DUST).define('X', ModItems.MOON_CRYSTAL)
+                .unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SODIUM_CELL, 2).pattern("SKS").pattern("NNN").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('N', ModItems.SODIUM).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LITHIUM_CELL).pattern(" L ").pattern("LBL").pattern(" L ").define('L', ModItems.LITHIUM).define('B', ModBlocks.SODIUM_CELL)
+                .unlockedBy("has_lithium", has(ModItems.LITHIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BATTERY_BANK).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('A', ModItems.ACCUMULATOR).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
+        electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK);
+        electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY);
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -725,6 +744,11 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static void magnet(RecipeOutput output, ItemLike dust, ItemLike magnet) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, magnet).requires(dust, 3).requires(Tags.Items.INGOTS_IRON).unlockedBy("has_dust", has(dust)).save(output);
+    }
+
+    private static void electrolyzing(RecipeOutput output, ItemLike metal, int count, ItemLike from) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, ElectrolyzingRecipe::new, Ingredient.of(from), metal, count)
+                .unlockedBy("has_" + getItemName(from), has(from)).save(output, RTTC.id("electrolyzing/" + getItemName(metal)));
     }
 
     private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {

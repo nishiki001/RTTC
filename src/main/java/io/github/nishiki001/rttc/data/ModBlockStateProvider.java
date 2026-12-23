@@ -240,6 +240,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
         winch();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
+        superconductingCable();
+        for (DeferredBlock<? extends Block> machine : List.of(ModBlocks.AIR_COMPRESSOR, ModBlocks.BATTERY_BANK)) {
+            horizontalBlock(machine.get(), electricMachine(machine.getId().getPath(), machine.getId().getPath() + "_front"));
+        }
+        for (DeferredBlock<? extends Block> block : List.of(ModBlocks.CRYOSTAT, ModBlocks.BANK_TERMINAL)) {
+            simpleBlock(block.get());
+        }
+        for (DeferredBlock<? extends Block> cell : List.of(ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL)) {
+            ResourceLocation side = blockTexture(cell.get()), top = modLoc("block/battery_cell_top");
+            simpleBlock(cell.get(), models().cubeBottomTop(cell.getId().getPath(), side, top, top));
+        }
         powerPole();
         returnCapsule();
         showcase();
@@ -339,7 +350,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/line_transformer_top"))).toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.LINE_TRANSFORMER.get(), state -> lineTransformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
         simpleBlock(ModBlocks.MACHINE_CASING.get());
-        for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR)) {
+        for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(ElectricMachineBlock.LIT) ? on : off);
@@ -791,6 +802,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** radius is half of how thick it is. */
+    /** The alloy, with glass around it. */
+    private void superconductingCable() {
+        BlockModelBuilder middle = part("superconducting_cable", "superconducting_cable"), arm = part("superconducting_cable_arm", "superconducting_cable");
+        for (BlockModelBuilder glass : List.of(middle, arm)) {
+            glass.renderType("cutout").texture("glass", modLoc("block/superconducting_cable_glass"));
+        }
+        box(middle, "#metal", 6.5F, 6.5F, 6.5F, 9.5F, 9.5F, 9.5F);
+        box(middle, "#glass", 5, 5, 5, 11, 11, 11);
+        box(arm, "#metal", 6.5F, 6.5F, 0, 9.5F, 9.5F, 6.5F);
+        box(arm, "#glass", 5, 5, 0, 11, 11, 5);
+        arms(getMultipartBuilder(ModBlocks.SUPERCONDUCTING_CABLE.get()).part().modelFile(middle).addModel().end(), arm);
+    }
+
     private void cable(Block block, String name, int radius) {
         int from = 8 - radius, to = 8 + radius;
         BlockModelBuilder middle = part(name, name), arm = part(name + "_arm", name);

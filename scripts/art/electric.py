@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, NEODYMIUM, STEEL, TIN, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, URANIUM, shade, tinted
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
@@ -1188,3 +1188,88 @@ def funnel(x, y):
 
 
 front("item_hatch", funnel)
+
+ICE = [(40, 84, 120), (120, 190, 226), (236, 250, 255)]
+
+
+def compressor(x, y):
+    """A round fan behind a grille, and a pressure gauge."""
+    if 10 <= x <= 13 and 2 <= y <= 5:
+        return (196, 40, 30) if (x, y) in ((12, 3), (11, 4)) else (232, 232, 224)
+    dx, dy = x - 6.5, y - 8.5
+    far = (dx * dx + dy * dy) ** 0.5
+    if far > 5.2:
+        return None
+    if far > 4.3:
+        return (62, 66, 74)
+    return (150, 156, 166) if y % 2 else (30, 32, 38)
+
+
+def cryostat(x, y):
+    """A window with something cold behind it."""
+    if not (3 <= x <= 12 and 3 <= y <= 12):
+        return None
+    if x in (3, 12) or y in (3, 12):
+        return (60, 74, 92)
+    return shade(ICE, 0.35 + 0.5 * ((x * 3 + y * 5) % 7) / 6) if y > 5 + (x // 3) % 2 else (24, 34, 46)
+
+
+def bank(x, y):
+    """Its meter: three bars, and a bolt."""
+    if not (2 <= x <= 13 and 3 <= y <= 12):
+        return None
+    if x in (2, 13) or y in (3, 12):
+        return (52, 52, 56)
+    if x in (4, 5, 7, 8, 10, 11) and 5 <= y <= 10:
+        return (96, 214, 70) if y % 2 else (60, 150, 44)
+    return (20, 24, 26)
+
+
+def terminal(x, y):
+    """A copper bolt in a socket of porcelain."""
+    ring = max(abs(x - 7.5), abs(y - 7.5))
+    if ring > 5:
+        return None
+    if ring > 3:
+        return (236, 232, 220) if x + y < 15 else (176, 170, 156)
+    return shade(COPPER, 0.9 if x + y < 14 else 0.55) if ring < 2 else (30, 28, 30)
+
+
+def electrolyzer(lit):
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 3 <= y <= 13):
+            return None
+        if x in (2, 13) or y in (3, 13):
+            return (62, 66, 74)
+        if x in (5, 10) and y < 11:
+            return (226, 186, 70) if x == 5 else (150, 154, 164)
+        if y < 6:
+            return (22, 26, 32)
+        if lit and (x * 5 + y * 3) % 7 == 0:
+            return (232, 250, 255)
+        return shade(ICE, 0.5 if lit else 0.2)
+    return pixel
+
+
+front("air_compressor_front", compressor)
+front("cryostat", cryostat)
+front("battery_bank_front", bank)
+front("bank_terminal", terminal)
+front("electrolyzer_front", electrolyzer(False))
+front("electrolyzer_front_on", electrolyzer(True))
+for name, ramp in (("sodium", SODIUM), ("lithium", LITHIUM)):
+    front(f"{name}_cell", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y in (1, 14)
+          else shade(ramp, 0.85 - 0.18 * (x % 5)) if y > 3 else (150, 154, 162))
+front("battery_cell_top", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y % 5 == 0
+      else (206, 210, 216) if x % 5 in (2, 3) and y % 5 in (2, 3) else (104, 108, 116))
+alloy = Image.new("RGBA", (16, 16))
+glass = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        alloy.putpixel((x, y), (*shade([(48, 24, 74), (132, 84, 190), (214, 190, 250)], 0.3 + 0.5 * ((x + y) % 4) / 3), 255))
+        if x in (5, 10) or y in (5, 10) or (x + y) % 11 == 3:
+            glass.putpixel((x, y), (196, 226, 236, 255))
+save(alloy, "superconducting_cable")
+save(glass, "superconducting_cable_glass")
+COLOURS |= {"x": (52, 70, 84), "o": (196, 226, 236), "C": (150, 196, 214), "c": (112, 66, 168)}
+save(draw(ROLL), "superconducting_cable", "item")

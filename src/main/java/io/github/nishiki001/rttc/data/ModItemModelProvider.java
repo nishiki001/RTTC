@@ -74,6 +74,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TANK_CART.get());
         basicItem(ModItems.COPPER_CABLE.get());
         basicItem(ModItems.INSULATED_COPPER_CABLE.get());
+        basicItem(ModItems.SUPERCONDUCTING_CABLE.get());
+        basicItem(ModItems.SODIUM.get());
+        basicItem(ModItems.LITHIUM.get());
         basicItem(ModItems.COPPER_COIL.get());
         basicItem(ModItems.BATTERY.get());
         basicItem(ModItems.JETPACK.get());

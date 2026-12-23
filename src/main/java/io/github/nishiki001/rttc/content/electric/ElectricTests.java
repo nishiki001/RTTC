@@ -217,6 +217,16 @@ public final class ElectricTests {
         makes(h, ModBlocks.PLATE_PRESS.get(), ModItems.STEEL_INGOT.get(), ModItems.STEEL_PLATE.get(), 1);
     }
 
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void electrolyzerMakesSodium(GameTestHelper h) {
+        makes(h, ModBlocks.ELECTROLYZER.get(), Items.DRIED_KELP_BLOCK, ModItems.SODIUM.get(), 2);
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 260)
+    public static void electrolyzerMakesLithium(GameTestHelper h) {
+        makes(h, ModBlocks.ELECTROLYZER.get(), Items.CLAY, ModItems.LITHIUM.get(), 1);
+    }
+
     /** What leaves the accumulator arrives, but for 1% for every block of cable; and nothing goes in or out while nothing works. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void cablesLosePower(GameTestHelper h) {
@@ -437,7 +447,7 @@ public final class ElectricTests {
             var network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
             h.assertTrue(alternator.store() == terminal.energy, "should find its terminal");
             h.assertTrue(network.demand() == AlternatorBlockEntity.POWER, "should want 16000 Nm, wants " + network.demand());
-            terminal.energy.set(terminal.energy.capacity);
+            terminal.energy.set(terminal.energy.capacity());
             h.runAfterDelay(5, () -> {
                 h.assertTrue(alternator.demand() == 0, "should rest when it is full");
                 terminal.energy.set(0);
@@ -525,7 +535,7 @@ public final class ElectricTests {
         }
         h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
         TeslaCoilBlockEntity coil = h.getBlockEntity(at);
-        coil.energy.set(coil.energy.capacity);
+        coil.energy.set(coil.energy.capacity());
         var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 2, 1));
         var hidden = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 6));
         var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3));
@@ -535,7 +545,7 @@ public final class ElectricTests {
             h.runAfterDelay(25, () -> {
                 h.assertTrue(husk.getHealth() < husk.getMaxHealth(), "should strike");
                 h.assertTrue(hidden.getHealth() == hidden.getMaxHealth() && pig.getHealth() == pig.getMaxHealth(), "nobody else");
-                h.assertTrue(coil.energy.energy() < coil.energy.capacity, "which costs energy");
+                h.assertTrue(coil.energy.energy() < coil.energy.capacity(), "which costs energy");
                 h.succeed();
             });
         });
@@ -586,7 +596,7 @@ public final class ElectricTests {
         h.setBlock(at.north(), Blocks.CHEST);
         h.setBlock(at, ModBlocks.QUARRY.get());
         QuarryBlockEntity quarry = h.getBlockEntity(at);
-        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity));
+        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity()));
         h.runAfterDelay(100, () -> {
             var area = quarry.area();
             h.assertTrue(area.getXSpan() == 3 && area.getZSpan() == 3, "should dig 3 by 3, not " + area);
@@ -612,7 +622,7 @@ public final class ElectricTests {
         h.setBlock(at.south(4), Blocks.DIRT);
         h.setBlock(at, ModBlocks.QUARRY.get());
         QuarryBlockEntity quarry = h.getBlockEntity(at);
-        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity));
+        h.onEachTick(() -> quarry.energy.set(quarry.energy.capacity()));
         h.runAfterDelay(60, () -> {
             h.assertTrue(quarry.area().getXSpan() == 9 && quarry.area().getZSpan() == 9, "should be 9 by 9");
             h.assertFalse(quarry.output.isEmpty(), "should hold the first block");
@@ -661,7 +671,7 @@ public final class ElectricTests {
         for (int i = 0; i < mode.ordinal(); i++) {
             filler.nextMode();
         }
-        h.onEachTick(() -> filler.energy.set(filler.energy.capacity));
+        h.onEachTick(() -> filler.energy.set(filler.energy.capacity()));
         return filler;
     }
 
@@ -842,7 +852,7 @@ public final class ElectricTests {
         h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
         h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity motor = h.getBlockEntity(at);
-        motor.energy.set(motor.energy.capacity);
+        motor.energy.set(motor.energy.capacity());
         h.runAfterDelay(20, () -> {
             h.assertTrue(h.getBlockState(shaft).getValue(KineticPart.TURNING), "should turn");
             motor.energy.set(0);
@@ -938,7 +948,7 @@ public final class ElectricTests {
         ProjectorBlockEntity projector = h.getBlockEntity(coil);
         ItemStack wire = ModItems.POWER_LINE.toStack(2);
         PowerPoleBlockEntity first = h.getBlockEntity(from), second = h.getBlockEntity(to);
-        h.onEachTick(() -> source.energy.set(source.energy.capacity));
+        h.onEachTick(() -> source.energy.set(source.energy.capacity()));
         h.runAfterDelay(20, () -> {
             h.assertTrue(network(h, from).size() == 1 && projector.energy.energy() == 0, "not connected yet");
             h.assertTrue(RopeItem.tie(h.getLevel(), wire, first, false).equals("first") && RopeItem.tie(h.getLevel(), wire, second, false).equals("tied") && wire.getCount() == 1, "should connect them");
@@ -968,10 +978,10 @@ public final class ElectricTests {
         h.setBlock(up.north(), Blocks.REDSTONE_BLOCK);
         h.<PowerPoleBlockEntity>getBlockEntity(up.above()).tie(h.getBlockEntity(down.above()));
         LineTransformerBlockEntity sends = h.getBlockEntity(up), gets = h.getBlockEntity(down);
-        sends.energy.set(sends.energy.capacity);
+        sends.energy.set(sends.energy.capacity());
         h.runAfterDelay(10, () -> {
             h.assertTrue(LineTransformerBlockEntity.WATTS > TurbineRotor.STEEL.watts, "a turbine has to fit");
-            near(h, gets.energy.energy(), sends.energy.capacity * (1 - 5 * Voltage.LINE.loss) * 0.95, "arrived");
+            near(h, gets.energy.energy(), sends.energy.capacity() * (1 - 5 * Voltage.LINE.loss) * 0.95, "arrived");
             h.succeed();
         });
     }

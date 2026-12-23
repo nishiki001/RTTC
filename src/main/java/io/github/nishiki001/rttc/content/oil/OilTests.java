@@ -83,7 +83,7 @@ public final class OilTests {
         RefineryBlockEntity refinery = h.getBlockEntity(at);
         refinery.tar.setFluid(new FluidStack(ModFluids.TAR.source, RefineryBlockEntity.CAPACITY - 30));
         h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(at), Direction.WEST) == refinery.port, "cables should connect to the front block");
-        h.onEachTick(() -> refinery.energy.set(refinery.energy.capacity));
+        h.onEachTick(() -> refinery.energy.set(refinery.energy.capacity()));
         h.assertTrue(fluids(h, oil).fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no water");
         h.assertTrue(fluids(h, oil).fill(new FluidStack(ModFluids.OIL.source, 550), IFluidHandler.FluidAction.EXECUTE) == 550, "takes oil at the back");
         h.assertTrue(fluids(h, diesel).fill(new FluidStack(ModFluids.OIL.source, 550), IFluidHandler.FluidAction.EXECUTE) == 0, "but not at the side");
@@ -106,7 +106,7 @@ public final class OilTests {
         refinery.oil.setFluid(new FluidStack(ModFluids.OIL.source, 1000));
         h.runAfterDelay(50, () -> {
             h.assertTrue(refinery.oil.getFluidAmount() == 1000, "should need power");
-            refinery.energy.set(refinery.energy.capacity);
+            refinery.energy.set(refinery.energy.capacity());
             h.setBlock(at.south().above(3), Blocks.AIR);
             h.runAfterDelay(50, () -> {
                 h.assertTrue(refinery.oil.getFluidAmount() == 1000, "should need its walls");
@@ -151,7 +151,7 @@ public final class OilTests {
                 int used = before - engine.diesel.getFluidAmount();
                 h.assertTrue(used >= 110 && used <= 130, "48 mB a second at full power, used " + used);
                 h.assertTrue(Math.abs(terminal.energy.energy() - 120_000) < 10_000, "48 kW, made " + terminal.energy.energy());
-                terminal.energy.set(terminal.energy.capacity);
+                terminal.energy.set(terminal.energy.capacity());
                 h.runAfterDelay(5, () -> {
                     int left = engine.diesel.getFluidAmount();
                     h.runAfterDelay(30, () -> {
@@ -218,8 +218,8 @@ public final class OilTests {
         h.assertTrue(tank.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "but lava");
         h.assertTrue(tank.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "only the generator takes it out");
         h.runAfterDelay(60, () -> {
-            h.assertTrue(generator.energy.energy() == generator.energy.capacity && !h.getBlockState(at).getValue(LavaGeneratorBlock.LIT), "should be full and rest");
-            h.assertTrue(generator.lava.getFluidAmount() == 1000 - (int) (generator.energy.capacity / 100), "should have used 1 mB for 100 J, has " + generator.lava.getFluidAmount());
+            h.assertTrue(generator.energy.energy() == generator.energy.capacity() && !h.getBlockState(at).getValue(LavaGeneratorBlock.LIT), "should be full and rest");
+            h.assertTrue(generator.lava.getFluidAmount() == 1000 - (int) (generator.energy.capacity() / 100), "should have used 1 mB for 100 J, has " + generator.lava.getFluidAmount());
             generator.energy.set(0);
             h.runAfterDelay(5, () -> {
                 h.assertTrue(h.getBlockState(at).getValue(LavaGeneratorBlock.LIT) && generator.energy.energy() > 0, "should run again");

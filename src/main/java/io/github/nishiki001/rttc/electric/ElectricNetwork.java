@@ -31,6 +31,9 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 public final class ElectricNetwork extends BlockNetwork {
     private record End(int part, BlockCapabilityCache<ElectricPort, Direction> port) {}
 
+    /** So many ticks superconducting cables stay cold. */
+    private static final int COOLED = 20;
+
     private final List<End> ends = new ArrayList<>();
     private int found;
 
@@ -40,7 +43,8 @@ public final class ElectricNetwork extends BlockNetwork {
     private Group sources, storages, machines;
     private double[][] sourceToMachine, storageToMachine, sourceToStorage;
 
-    private long ranAt = -1, flowedAt = -100;
+    private long ranAt = -1, flowedAt = -100, coldUntil = -1;
+    private boolean superconducting;
     private double used, missing, lost, spare;
 
     /** Ports of one role, the cables each of them touches, and what they give or want in this tick; arrives is only used in {@link #send}. */
@@ -89,6 +93,7 @@ public final class ElectricNetwork extends BlockNetwork {
     @Override
     protected void found(BlockPos pos, BlockState part) {
         this.found++;
+        this.superconducting = ((CableBlock) part.getBlock()).ports == ElectricPort.SUPERCONDUCTING;
     }
 
     @Override
@@ -174,7 +179,7 @@ public final class ElectricNetwork extends BlockNetwork {
                 }
             }
             for (int t = 0; t < losses[f].length; t++) {
-                losses[f][t] = Math.min(1, to.parts.get(t).intStream().mapToDouble(p -> steps[p]).min().orElse(0) * this.voltage.loss);
+                losses[f][t] = Math.min(1, to.parts.get(t).intStream().mapToDouble(p -> steps[p]).min().orElse(0) * (this.superconducting ? 0 : this.voltage.loss));
             }
         }
         return losses;
@@ -183,7 +188,7 @@ public final class ElectricNetwork extends BlockNetwork {
     /** What happens in a tick. Sources and storages call it; only the first call counts. */
     public void run() {
         long now = this.level.getGameTime();
-        if (now == this.ranAt || isTooLong() || !isValid()) {
+        if (now == this.ranAt || isTooLong() || !isValid() || isWarm()) {
             return;
         }
         this.ranAt = now;
@@ -249,6 +254,23 @@ public final class ElectricNetwork extends BlockNetwork {
         return given;
     }
 
+    public boolean isSuperconducting() {
+        return this.superconducting;
+    }
+
+    private boolean isWarm() {
+        return this.superconducting && this.level.getGameTime() > this.coldUntil;
+    }
+
+    /** In mB of liquid nitrogen: what it needs now to carry power for another {@link #COOLED}. */
+    public int coolant() {
+        return isWarm() && !isTooLong() ? size() : 0;
+    }
+
+    public void cool() {
+        this.coldUntil = this.level.getGameTime() + COOLED;
+    }
+
     /** Whether it has to be found again. */
     boolean isGone() {
         return !isCurrent();
@@ -273,6 +295,9 @@ public final class ElectricNetwork extends BlockNetwork {
     public Component describe() {
         if (isTooLong()) {
             return Component.translatable("message.rttc.electric.too_long", MAX_PARTS);
+        }
+        if (isWarm()) {
+            return Component.translatable("message.rttc.electric.warm");
         }
         if (this.level.getGameTime() - this.ranAt > 1 || this.sources.ports.isEmpty() && this.storages.ports.isEmpty()) {
             return Component.translatable("message.rttc.electric.dead");

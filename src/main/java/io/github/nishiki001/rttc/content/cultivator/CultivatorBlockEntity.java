@@ -96,7 +96,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         @Override
         public int get(int index) {
             return switch (index) {
-                case DATA_ENERGY -> (int) (PERCENT * energy.energy() / energy.capacity);
+                case DATA_ENERGY -> (int) (PERCENT * energy.energy() / energy.capacity());
                 case DATA_WATER -> PERCENT * water.getFluidAmount() / CAPACITY;
                 case DATA_STATE -> state.ordinal();
                 case DATA_FED -> Math.min(PERCENT, PERCENT * fed / fertilizerLasts());
@@ -219,7 +219,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     }
 
     private void takePower(ServerLevel level) {
-        if (this.energy.energy() > this.energy.capacity / 2) {
+        if (this.energy.energy() > this.energy.capacity() / 2) {
             return;
         }
         for (BlockPos pos : this.tower.hatches()) {

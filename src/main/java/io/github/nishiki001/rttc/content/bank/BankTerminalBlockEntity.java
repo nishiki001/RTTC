@@ -1,0 +1,98 @@
+package io.github.nishiki001.rttc.content.bank;
+
+import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.Outlets;
+import io.github.nishiki001.rttc.electric.StorePort;
+import io.github.nishiki001.rttc.electric.Voltage;
+import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
+import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+/** Power goes in and out here, with the voltage that a player has chosen, or without a limit through superconducting cables. */
+public class BankTerminalBlockEntity extends BlockEntity implements Panelled, ElectricBlock.Ticking, Described {
+    /** Through ordinary cables: as much as a line transformer takes. */
+    public static final int WATTS = 200_000;
+
+    @Nullable
+    private BatteryBankBlockEntity bank; // the bank looks for its terminals once a second, so this isn't saved
+    private StorePort port = new BankPort(Voltage.LOW, WATTS / 20.0);
+    public final StorePort superPort = new BankPort(Voltage.HIGH, Double.MAX_VALUE);
+    private final Outlets outlets = new Outlets(this);
+
+    public BankTerminalBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.BANK_TERMINAL.get(), pos, state);
+    }
+
+    private final class BankPort extends StorePort {
+        BankPort(Voltage voltage, double rate) {
+            super(BankTerminalBlockEntity.this, ElectricPort.Role.STORAGE, voltage, null, true, rate);
+        }
+
+        @Nullable
+        @Override
+        public EnergyStore store() {
+            return bank != null && bank.isWhole() ? bank.energy : null;
+        }
+
+        @Override
+        protected int shares() {
+            return bank.terminals();
+        }
+    }
+
+    void connect(BatteryBankBlockEntity bank) {
+        this.bank = bank;
+    }
+
+    public StorePort port() {
+        return this.port;
+    }
+
+    /** The cables ask for the new port, because the old one is no longer true. */
+    void setVoltage(Voltage voltage) {
+        this.port = new BankPort(voltage, WATTS / 20.0);
+        invalidateCapabilities();
+        setChanged();
+    }
+
+    @Override
+    public void serverTick() {
+        if (this.port.store() != null) {
+            this.outlets.run();
+        }
+    }
+
+    @Override
+    public Component describe() {
+        return Component.translatable(this.port.store() == null ? "message.rttc.bank_terminal.no_bank" : "message.rttc.bank_terminal.running", this.port.voltage().volts, WATTS / 1000);
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        panel.energy(this.port::store);
+        panel.button(() -> Component.translatable("gui.rttc.panel.volts", this.port.voltage().volts),
+                player -> setVoltage(this.port.voltage() == Voltage.LOW ? Voltage.HIGH : Voltage.LOW));
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putBoolean("high", this.port.voltage() == Voltage.HIGH);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.port = new BankPort(tag.getBoolean("high") ? Voltage.HIGH : Voltage.LOW, WATTS / 20.0);
+    }
+}

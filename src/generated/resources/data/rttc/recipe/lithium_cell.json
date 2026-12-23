@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:sodium_cell"
+    },
+    "L": {
+      "item": "rttc:lithium"
+    }
+  },
+  "pattern": [
+    " L ",
+    "LBL",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:lithium_cell"
+  }
+}

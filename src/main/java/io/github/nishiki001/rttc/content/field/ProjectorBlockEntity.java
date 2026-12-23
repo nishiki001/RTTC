@@ -45,7 +45,7 @@ public class ProjectorBlockEntity extends ElectricBlockEntity implements Describ
         ServerLevel level = (ServerLevel) this.level;
         boolean lit = getBlockState().getValue(ProjectorBlock.LIT), wanted = !getBlockState().getValue(ProjectorBlock.POWERED);
         this.energy.setOpen(wanted);
-        boolean on = wanted && this.energy.energy() >= (lit ? PER_TICK : this.energy.capacity / 2); // or it would flicker
+        boolean on = wanted && this.energy.energy() >= (lit ? PER_TICK : this.energy.capacity() / 2); // or it would flicker
         if (on != lit) {
             ForceFields.set(level, this.worldPosition, on);
             level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(ProjectorBlock.LIT, on));

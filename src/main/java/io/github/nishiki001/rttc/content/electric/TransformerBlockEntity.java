@@ -72,7 +72,7 @@ public class TransformerBlockEntity extends ElectricBlockEntity implements Descr
         double kept = kept();
         this.input.setOpen(kept > 0);
         if (kept > 0 && this.input.energy() > 0) {
-            this.energy.add(this.input.use((this.energy.capacity - this.energy.energy()) / kept) * kept);
+            this.energy.add(this.input.use((this.energy.capacity() - this.energy.energy()) / kept) * kept);
         }
         this.outlets.run();
     }

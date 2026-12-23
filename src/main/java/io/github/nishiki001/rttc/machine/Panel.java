@@ -63,9 +63,9 @@ public final class Panel {
 
     /** For one that may be missing. */
     public Panel energy(Supplier<EnergyStore> store) {
-        return gauge(Look.ENERGY, () -> store.get() == null ? 0 : store.get().energy() / store.get().capacity,
+        return gauge(Look.ENERGY, () -> store.get() == null ? 0 : store.get().energy() / store.get().capacity(),
                 () -> store.get() == null ? Component.translatable("gui.rttc.panel.empty")
-                        : Component.translatable("gui.rttc.panel.energy", kilojoules(store.get().energy()), kilojoules(store.get().capacity)));
+                        : Component.translatable("gui.rttc.panel.energy", kilojoules(store.get().energy()), kilojoules(store.get().capacity())));
     }
 
     private static String kilojoules(double joules) {

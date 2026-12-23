@@ -57,7 +57,7 @@ public class MotorBlockEntity extends ElectricBlockEntity implements KineticMach
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         this.lastTick = level.getGameTime();
-        this.running = this.energy.energy() >= (this.running ? WATTS / 20.0 : this.energy.capacity / 2); // or it would stutter
+        this.running = this.energy.energy() >= (this.running ? WATTS / 20.0 : this.energy.capacity() / 2); // or it would stutter
         KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
         if (network != null && network.isTurning() && this.running && network.demand() > 0) { // asking it also stops the shafts
             this.energy.use(WATTS / 20.0 * network.demand() / network.supply()); // its part of the work

@@ -5,13 +5,23 @@ import net.minecraft.util.Mth;
 
 /** Joules, with a limit for what goes in and out in a tick. */
 public final class EnergyStore {
-    public final double capacity, rate;
-    private double energy;
+    public final double rate;
+    private double capacity, energy;
     private boolean open = true;
 
     public EnergyStore(double capacity, double rate) {
         this.capacity = capacity;
         this.rate = rate;
+    }
+
+    public double capacity() {
+        return this.capacity;
+    }
+
+    /** What has no room any more is gone. */
+    public void resize(double capacity) {
+        this.capacity = capacity;
+        set(this.energy);
     }
 
     public double energy() {
@@ -45,7 +55,12 @@ public final class EnergyStore {
     }
 
     public double wanted() {
-        return this.open ? Math.min(this.rate, this.capacity - this.energy) : 0;
+        return Math.min(this.rate, room());
+    }
+
+    /** What would still go in, however fast. */
+    double room() {
+        return this.open ? this.capacity - this.energy : 0;
     }
 
     public void add(double joules) {

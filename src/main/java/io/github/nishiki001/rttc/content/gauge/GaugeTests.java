@@ -97,7 +97,7 @@ public final class GaugeTests {
     public static void gaugeReadsMachines(GameTestHelper h) {
         h.setBlock(BLOCK, ModBlocks.ACCUMULATOR.get());
         StorePort port = (StorePort) h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(BLOCK), Direction.SOUTH);
-        port.store().set(port.store().capacity / 2);
+        port.store().set(port.store().capacity() / 2);
         expect(h, 0.5, "accumulator");
         h.setBlock(BLOCK, ModBlocks.BOILER.get());
         expect(h, 0, "boiler");

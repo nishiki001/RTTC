@@ -191,6 +191,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.TANKS.values().forEach(b -> dropWith(b.get(), ModDataComponents.FLUID.get()));
         dropSelf(ModBlocks.COPPER_CABLE.get());
         dropSelf(ModBlocks.INSULATED_COPPER_CABLE.get());
+        dropSelf(ModBlocks.SUPERCONDUCTING_CABLE.get());
         dropSelf(ModBlocks.MACHINE_CASING.get());
         ModItems.CHARGES.forEach(item -> dropSelf(item.get().getBlock()));
         ModItems.REINFORCED.forEach(item -> dropSelf(item.get().getBlock()));
@@ -199,6 +200,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.URANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_URANIUM.get()));
         add(ModBlocks.DEEPSLATE_URANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_URANIUM.get()));
         dropWith(ModBlocks.ACCUMULATOR.get(), ModDataComponents.ENERGY.get());
+        dropWith(ModBlocks.BATTERY_BANK.get(), ModDataComponents.ENERGY.get());
         dropSelf(ModBlocks.DRILL.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> dropSelf(pipe.get()));
         dropSelf(ModBlocks.ACTUATOR.get());

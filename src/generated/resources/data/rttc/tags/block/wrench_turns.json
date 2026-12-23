@@ -65,6 +65,8 @@
     "rttc:plate_press",
     "rttc:recycler",
     "rttc:matter_fabricator",
+    "rttc:air_compressor",
+    "rttc:electrolyzer",
     "rttc:logic_plate",
     "rttc:steel_trapdoor",
     "rttc:radio",

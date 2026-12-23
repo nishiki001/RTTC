@@ -426,7 +426,7 @@ public final class SteamTests {
         h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
         h.setBlock(tank, ModBlocks.TANKS.get(TankMaterial.IRON).get());
         MotorBlockEntity power = h.getBlockEntity(motor);
-        h.onEachTick(() -> power.energy.set(power.energy.capacity));
+        h.onEachTick(() -> power.energy.set(power.energy.capacity()));
         TankBlockEntity filled = h.getBlockEntity(tank);
         PumpBlockEntity pumping = h.getBlockEntity(pump);
         h.runAfterDelay(25, () -> h.assertTrue(pumping.hose() == 2 && filled.tank.getFluid().is(ModFluids.OIL.source), "should hang 2 blocks deep and pump, hangs " + pumping.hose()));
@@ -447,7 +447,7 @@ public final class SteamTests {
         h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
         h.setBlock(pump.above(), ModBlocks.TANKS.get(TankMaterial.IRON).get());
         MotorBlockEntity power = h.getBlockEntity(motor);
-        h.onEachTick(() -> power.energy.set(power.energy.capacity));
+        h.onEachTick(() -> power.energy.set(power.energy.capacity()));
         BlockPos forbidden = h.absolutePos(oil);
         int[] asked = {0};
         Consumer<BlockEvent.BreakEvent> guard = event -> {

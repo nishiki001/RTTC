@@ -25,7 +25,6 @@ import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
@@ -41,7 +40,6 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
@@ -131,18 +129,10 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CENTRIFUGE.get(), CentrifugeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
         });
-        modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override
-            public ResourceLocation getStillTexture() {
-                return RTTC.id("block/steam");
-            }
-
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return getStillTexture();
-            }
-        }, ModFluids.STEAM_TYPE));
         modBus.addListener(RegisterClientExtensionsEvent.class, e -> {
+            e.registerFluidType(LiquidLook.gas(0xFFFFFFFF), ModFluids.STEAM.get().getFluidType());
+            e.registerFluidType(LiquidLook.gas(0xFF9CC4DC), ModFluids.COMPRESSED_AIR.get().getFluidType());
+            e.registerFluidType(LiquidLook.tinted(0xFFC8F0FF), ModFluids.LIQUID_NITROGEN.get().getFluidType());
             e.registerFluidType(LiquidLook.tinted(0xFF6B4220), ModFluids.CREOSOTE.type);
             e.registerFluidType(new LiquidLook(RTTC.id("block/oil_still"), RTTC.id("block/oil_flow"), 0xFFFFFFFF, 0xFF101014), ModFluids.OIL.type);
             e.registerFluidType(LiquidLook.tinted(0xFF7FE02A), ModFluids.EXPERIENCE.type);

@@ -273,10 +273,10 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] G2. **Screens** for every machine but the crudest (asked for on 2026-12-23): one shared panel.
 - [x] H. **Lightning tower** (Anton, 2026-12-23): a multiblock in 3 tiers shaped like the Eiffel Tower, taller and wider with each; some logic behind the height as in GregTech, but no fences to count. Coils
       at its foot keep more of each strike. A strike is a huge burst: what the cables can't take is lost.
-- [ ] I. **Battery bank**: a multiblock store that takes in as much as comes and gives it out at a voltage of choice; dearer than transformers, so it doesn't replace them. Better cells with better materials (sodium, lithium).
-- [ ] J. **Liquid nitrogen**: something that compresses air, the freezer cools it down, and pipes bring it to a **superconducting cable** (our alloy inside glass) that carries any power as long as it is cold.
+- [x] I. **Battery bank**: a multiblock store that takes in as much as comes and gives it out at a voltage of choice; dearer than transformers, so it doesn't replace them. Better cells with better materials (sodium, lithium).
+- [x] J. **Liquid nitrogen**: something that compresses air, the freezer cools it down, and pipes bring it to a **superconducting cable** (our alloy inside glass) that carries any power as long as it is cold.
       Tiers 2 and 3 of the tower need it.
-- [ ] K. Maybe an **electrolyzer** for lithium and sodium, and as a second way to neodymium.
+- [x] K. Maybe an **electrolyzer** for lithium and sodium, and as a second way to neodymium.
 
 **R7, oil**: **distillation tower** instead of the refinery: every layer more gives one more product and needs more power: tar, diesel, gas, kerosene. Kerosene becomes rocket fuel in a refinery.
 

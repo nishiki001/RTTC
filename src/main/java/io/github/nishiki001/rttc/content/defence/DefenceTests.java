@@ -76,7 +76,7 @@ public final class DefenceTests {
         BlockPos at = new BlockPos(1, 2, 3);
         h.setBlock(at, ModBlocks.SENTRY_GUN.get());
         SentryGunBlockEntity gun = h.getBlockEntity(at);
-        h.onEachTick(() -> gun.energy.set(gun.energy.capacity));
+        h.onEachTick(() -> gun.energy.set(gun.energy.capacity()));
         var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 3));
         var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(4, 2, 3));
         h.assertTrue(gun.arrows.insertItem(0, new ItemStack(Items.STICK), false).getCount() == 1, "only arrows");
@@ -107,7 +107,7 @@ public final class DefenceTests {
         BlockPos at = new BlockPos(3, 2, 3);
         h.setBlock(at, ModBlocks.SENTRY_GUN.get());
         SentryGunBlockEntity gun = h.getBlockEntity(at);
-        h.onEachTick(() -> gun.energy.set(gun.energy.capacity));
+        h.onEachTick(() -> gun.energy.set(gun.energy.capacity()));
         gun.arrows.insertItem(0, new ItemStack(Items.ARROW, 10), false);
         CompoundTag saved = gun.saveWithoutMetadata(h.getLevel().registryAccess());
         gun.arrows.setStackInSlot(0, ItemStack.EMPTY);

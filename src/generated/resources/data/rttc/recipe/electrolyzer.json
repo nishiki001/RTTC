@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "GKG",
+    "SMS",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:electrolyzer"
+  }
+}

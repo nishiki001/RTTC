@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
+import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
@@ -17,6 +18,11 @@ record LiquidLook(ResourceLocation still, ResourceLocation flow, int tint, int f
     /** Water in another colour, as ARGB. */
     static LiquidLook tinted(int color) {
         return new LiquidLook(ResourceLocation.withDefaultNamespace("block/water_still"), ResourceLocation.withDefaultNamespace("block/water_flow"), color, color);
+    }
+
+    /** Steam in another colour. */
+    static LiquidLook gas(int color) {
+        return new LiquidLook(RTTC.id("block/steam"), RTTC.id("block/steam"), color, color);
     }
 
     @Override

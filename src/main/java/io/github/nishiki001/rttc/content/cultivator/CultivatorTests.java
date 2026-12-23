@@ -56,7 +56,7 @@ public final class CultivatorTests {
     private static CultivatorBlockEntity machine(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.CULTIVATOR.get());
         CultivatorBlockEntity machine = h.getBlockEntity(AT);
-        machine.energy.set(machine.energy.capacity);
+        machine.energy.set(machine.energy.capacity());
         machine.water.fill(new FluidStack(Fluids.WATER, CultivatorBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
         machine.look(h.getLevel());
         for (int out = 1; out <= 3; out++) {
@@ -135,7 +135,7 @@ public final class CultivatorTests {
                 h.assertBlockPresent(Blocks.WHEAT, plant(out));
                 h.assertBlockPresent(Blocks.FARMLAND, plant(out).below());
             }
-            h.assertTrue(machine.energy.energy() < machine.energy.capacity && machine.getBlockState().getValue(CultivatorBlock.LIT), "that takes power");
+            h.assertTrue(machine.energy.energy() < machine.energy.capacity() && machine.getBlockState().getValue(CultivatorBlock.LIT), "that takes power");
             h.assertTrue(machine.items.plan(QUARTER) == Items.WHEAT_SEEDS, "it remembers the plan");
             machine.items.forget(QUARTER);
         });

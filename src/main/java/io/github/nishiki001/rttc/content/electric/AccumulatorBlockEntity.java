@@ -76,7 +76,7 @@ public class AccumulatorBlockEntity extends BaseContainerBlockEntity implements 
             this.level.blockEntityChanged(this.worldPosition);
         }
         if (isEmptying()) {
-            this.energy.add(EnergyItem.drain(this.items.get(EMPTIED), (int) Math.min(this.energy.rate, this.energy.capacity - this.energy.energy())));
+            this.energy.add(EnergyItem.drain(this.items.get(EMPTIED), (int) Math.min(this.energy.rate, this.energy.capacity() - this.energy.energy())));
             this.level.blockEntityChanged(this.worldPosition);
         }
         if (this.level.getGameTime() % SHOW_INTERVAL == 0) {

@@ -30,7 +30,7 @@ public final class ForceFieldTests {
         h.setBlock(AT, ModBlocks.PROJECTOR.get());
         ProjectorBlockEntity projector = h.getBlockEntity(AT);
         if (power) {
-            h.onEachTick(() -> projector.energy.set(projector.energy.capacity));
+            h.onEachTick(() -> projector.energy.set(projector.energy.capacity()));
         }
         return projector;
     }
@@ -67,7 +67,7 @@ public final class ForceFieldTests {
         BlockPos wall = h.absolutePos(new BlockPos(5, 2, 3)), field = h.absolutePos(AT);
         h.runAfterDelay(5, () -> {
             h.assertTrue(affected(h, field.east(20), wall) == 1, "no power, no field");
-            projector.energy.set(projector.energy.capacity);
+            projector.energy.set(projector.energy.capacity());
             h.runAfterDelay(5, () -> {
                 h.assertTrue(affected(h, field.east(20), wall) == 0, "should protect from outside");
                 h.assertTrue(affected(h, field.east(10), wall) == 1, "but not from inside");

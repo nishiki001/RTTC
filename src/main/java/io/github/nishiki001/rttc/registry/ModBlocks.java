@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlock;
+import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
+import io.github.nishiki001.rttc.content.bank.BatteryCellBlock;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
@@ -7,12 +10,16 @@ import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
+import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
+import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
+import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.WallBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
@@ -454,6 +461,16 @@ public final class ModBlocks {
     public static final DeferredBlock<SentryGunBlock> SENTRY_GUN = ModRegistries.BLOCKS.register("sentry_gun", () -> new SentryGunBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
             () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<CableBlock> SUPERCONDUCTING_CABLE = ModRegistries.BLOCKS.register("superconducting_cable",
+            () -> new CableBlock(true, ElectricPort.SUPERCONDUCTING, cable().sound(SoundType.GLASS)));
+    public static final DeferredBlock<AirCompressorBlock> AIR_COMPRESSOR = ModRegistries.BLOCKS.register("air_compressor", () -> new AirCompressorBlock(electricMachine()));
+    public static final DeferredBlock<CryostatBlock> CRYOSTAT = ModRegistries.BLOCKS.register("cryostat", () -> new CryostatBlock(electricMachine()));
+    public static final DeferredBlock<ElectricMachineBlock> ELECTROLYZER = ModRegistries.BLOCKS.register("electrolyzer",
+            () -> new ElectricMachineBlock(ElectrolyzerBlockEntity::new, () -> SoundEvents.BREWING_STAND_BREW, electricMachine()));
+    public static final DeferredBlock<BatteryBankBlock> BATTERY_BANK = ModRegistries.BLOCKS.register("battery_bank", () -> new BatteryBankBlock(electricMachine()));
+    public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));
+    public static final DeferredBlock<BatteryCellBlock> SODIUM_CELL = ModRegistries.BLOCKS.register("sodium_cell", () -> new BatteryCellBlock(BatteryCellBlock.SODIUM, electricMachine()));
+    public static final DeferredBlock<BatteryCellBlock> LITHIUM_CELL = ModRegistries.BLOCKS.register("lithium_cell", () -> new BatteryCellBlock(BatteryCellBlock.LITHIUM, electricMachine()));
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE = ModRegistries.BLOCKS.register("power_pole", () -> new PowerPoleBlock(cable().strength(1.5F).sound(SoundType.STONE)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",

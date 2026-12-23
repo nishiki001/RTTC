@@ -253,7 +253,7 @@ public final class NuclearTests {
         h.runAfterDelay(20, () -> {
             h.assertTrue(terminal.energy.energy() > 10 * TurbineRotor.BRONZE.watts / 20.0, "should make 96 kW, has " + terminal.energy.energy());
             h.assertTrue(h.getBlockState(at).getValue(SteamTurbineBlock.LIT), "and turn");
-            terminal.energy.set(terminal.energy.capacity);
+            terminal.energy.set(terminal.energy.capacity());
             h.runAfterDelay(5, () -> {
                 int before = used[0];
                 h.runAfterDelay(20, () -> {

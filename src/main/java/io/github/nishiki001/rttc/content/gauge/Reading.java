@@ -100,9 +100,9 @@ public record Reading(double part, String big, Component text) {
         if (cables != null) {
             return new Reading(cables.load(), cables.describe());
         }
-        if (level.getCapability(ElectricPort.CAPABILITY, pos, state, entity, side) instanceof StorePort port) {
+        if (level.getCapability(ElectricPort.CAPABILITY, pos, state, entity, side) instanceof StorePort port && port.store() != null) {
             EnergyStore store = port.store();
-            return of("energy", store.energy() / 1000, store.capacity / 1000);
+            return of("energy", store.energy() / 1000, store.capacity() / 1000);
         }
         IFluidHandler tanks = state.is(ModBlocks.FLUID_PIPE) ? null : level.getCapability(Capabilities.FluidHandler.BLOCK, pos, state, entity, side);
         if (tanks != null) {

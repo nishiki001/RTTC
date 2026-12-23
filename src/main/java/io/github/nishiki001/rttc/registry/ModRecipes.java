@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
+import io.github.nishiki001.rttc.content.electric.ElectrolyzingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
@@ -75,6 +76,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("pressing", () -> RecipeType.simple(RTTC.id("pressing")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("pressing", () -> new Serializer<>(PressingRecipe::new));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ElectrolyzingRecipe>> ELECTROLYZING =
+            ModRegistries.RECIPE_TYPES.register("electrolyzing", () -> RecipeType.simple(RTTC.id("electrolyzing")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectrolyzingRecipe>> ELECTROLYZING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("electrolyzing", () -> new Serializer<>(ElectrolyzingRecipe::new));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<CopyingRecipe>> COPYING =
             ModRegistries.RECIPE_TYPES.register("copying", () -> RecipeType.simple(RTTC.id("copying")));

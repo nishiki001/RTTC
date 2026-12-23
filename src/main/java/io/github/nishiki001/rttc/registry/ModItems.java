@@ -296,7 +296,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */
-    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
+    public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.MOTOR,
                     ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
@@ -314,6 +314,9 @@ public final class ModItems {
     public static final DeferredItem<WrenchItem> WRENCH = ModRegistries.ITEMS.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     /** Found by the macerator in other ores. */
+    public static final DeferredItem<BlockItem> SUPERCONDUCTING_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SUPERCONDUCTING_CABLE);
+    /** For battery cells. */
+    public static final DeferredItem<Item> SODIUM = ModRegistries.ITEMS.registerSimpleItem("sodium"), LITHIUM = ModRegistries.ITEMS.registerSimpleItem("lithium");
     public static final DeferredItem<Item> COBALT_DUST = ModRegistries.ITEMS.registerSimpleItem("cobalt_dust");
     public static final DeferredItem<Item> NEODYMIUM_DUST = ModRegistries.ITEMS.registerSimpleItem("neodymium_dust");
     public static final DeferredItem<Item> COBALT_MAGNET = ModRegistries.ITEMS.registerSimpleItem("cobalt_magnet");

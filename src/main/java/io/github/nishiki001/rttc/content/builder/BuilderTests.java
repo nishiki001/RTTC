@@ -80,7 +80,7 @@ public final class BuilderTests {
         h.setBlock(BUILDER, ModBlocks.BUILDER.get().defaultBlockState().setValue(BuilderBlock.FACING, Direction.NORTH));
         BuilderBlockEntity builder = h.getBlockEntity(BUILDER);
         builder.insert(blueprint);
-        h.onEachTick(() -> builder.energy.set(builder.energy.capacity));
+        h.onEachTick(() -> builder.energy.set(builder.energy.capacity()));
         return builder;
     }
 

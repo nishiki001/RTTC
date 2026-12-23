@@ -17,7 +17,7 @@ public class EnergyHatchBlockEntity extends ElectricBlockEntity {
 
     /** For the controller. */
     public void empty(EnergyStore into) {
-        double joules = this.energy.use(into.capacity - into.energy());
+        double joules = this.energy.use(into.capacity() - into.energy());
         if (joules > 0) {
             into.add(joules);
             this.level.blockEntityChanged(this.worldPosition);

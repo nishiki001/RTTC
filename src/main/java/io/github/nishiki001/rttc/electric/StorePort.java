@@ -7,15 +7,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
 
 /** Between the cables and what a block entity has stored. */
-public final class StorePort implements ElectricPort {
+public class StorePort implements ElectricPort {
     private static final float BANG = 1.5F;
 
     private final BlockEntity owner;
     private final Role role;
     private final Voltage voltage;
+    @Nullable
     private final EnergyStore store;
+    private final double rate;
     private final boolean casing;
     /** In J and since when: how much came in and went out within one tick, through all of the networks that touch it. */
     private long receivedAt = -100, sentAt = -100;
@@ -23,11 +26,17 @@ public final class StorePort implements ElectricPort {
 
     /** casing is whether a machine casing is left over when too many volts destroy it. */
     public StorePort(BlockEntity owner, Role role, Voltage voltage, EnergyStore store, boolean casing) {
+        this(owner, role, voltage, store, casing, store.rate);
+    }
+
+    /** With a limit of its own, in J a tick. The store may only be null if {@link #store} finds it. */
+    public StorePort(BlockEntity owner, Role role, Voltage voltage, @Nullable EnergyStore store, boolean casing, double rate) {
         this.owner = owner;
         this.role = role;
         this.voltage = voltage;
         this.store = store;
         this.casing = casing;
+        this.rate = rate;
     }
 
     @Override
@@ -40,24 +49,32 @@ public final class StorePort implements ElectricPort {
         return this.voltage;
     }
 
-    /** For gauges. */
+    /** Null while it has none; then nothing goes in or out. */
+    @Nullable
     public EnergyStore store() {
         return this.store;
     }
 
+    /** How many ports share the store. */
+    protected int shares() {
+        return 1;
+    }
+
     @Override
     public double available() {
-        return this.role == Role.MACHINE ? 0 : Math.min(this.store.available(), this.store.rate - (now() == this.sentAt ? this.sent : 0));
+        EnergyStore store = this.role == Role.MACHINE ? null : store();
+        return store == null ? 0 : Math.min(store.energy() / shares(), this.rate - (now() == this.sentAt ? this.sent : 0));
     }
 
     @Override
     public double wanted() {
-        return this.role == Role.SOURCE ? 0 : Math.min(this.store.wanted(), this.store.rate - (now() == this.receivedAt ? this.received : 0));
+        EnergyStore store = this.role == Role.SOURCE ? null : store();
+        return store == null ? 0 : Math.min(store.room() / shares(), this.rate - (now() == this.receivedAt ? this.received : 0));
     }
 
     @Override
     public void take(double joules) {
-        this.store.use(joules);
+        store().use(joules);
         this.sent = joules + (now() == this.sentAt ? this.sent : 0);
         this.sentAt = now();
         changed();
@@ -65,7 +82,7 @@ public final class StorePort implements ElectricPort {
 
     @Override
     public void give(double joules, double lost) {
-        this.store.add(joules);
+        store().add(joules);
         boolean more = now() == this.receivedAt;
         this.received = joules + (more ? this.received : 0);
         this.lost = lost + (more ? this.lost : 0);

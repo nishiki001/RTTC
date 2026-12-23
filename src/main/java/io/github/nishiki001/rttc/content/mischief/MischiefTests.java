@@ -137,7 +137,7 @@ public final class MischiefTests {
         BlockPos middle = field.east(22);
         level.setBlockAndUpdate(field, ModBlocks.PROJECTOR.get().defaultBlockState());
         ProjectorBlockEntity projector = (ProjectorBlockEntity) level.getBlockEntity(field);
-        projector.energy.set(projector.energy.capacity);
+        projector.energy.set(projector.energy.capacity());
         BlockPos inside = middle.west(8), outside = middle.east(8);
         level.setBlockAndUpdate(inside, Blocks.STONE.defaultBlockState());
         level.setBlockAndUpdate(outside, Blocks.STONE.defaultBlockState());

@@ -39,7 +39,7 @@ public final class WorkbenchTests {
     private static void turn(GameTestHelper h) {
         h.setBlock(MOTOR, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity motor = h.getBlockEntity(MOTOR);
-        h.onEachTick(() -> motor.energy.set(motor.energy.capacity));
+        h.onEachTick(() -> motor.energy.set(motor.energy.capacity()));
     }
 
     /** The iron pickaxe: two materials, and the pattern stays when it runs out. */

@@ -34,7 +34,7 @@ public class CableBlock extends PipeShapeBlock {
         this(insulated, ElectricPort.CAPABILITY, properties);
     }
 
-    protected CableBlock(boolean insulated, BlockCapability<ElectricPort, @Nullable Direction> ports, Properties properties) {
+    public CableBlock(boolean insulated, BlockCapability<ElectricPort, @Nullable Direction> ports, Properties properties) {
         super(insulated ? 3 : 2, ports, properties);
         this.insulated = insulated;
         this.ports = ports;
@@ -42,7 +42,7 @@ public class CableBlock extends PipeShapeBlock {
 
     @Override
     protected MapCodec<? extends PipeBlock> codec() {
-        return simpleCodec(p -> new CableBlock(this.insulated, p));
+        return simpleCodec(p -> new CableBlock(this.insulated, this.ports, p));
     }
 
     /** Whether power gets through. */

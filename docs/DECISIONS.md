@@ -550,3 +550,7 @@
 - 2026-12-23: The **lightning tower** replaces the lightning collector. Three sizes calculated from one curve, 1.5/5/12 MJ a strike times what its coils keep (their watts of an alternator's 3200). Between strikes 45 s at sea level down to 25 s from
   200 blocks up: less spread than first planned, so that a mountain helps but isn't needed. Only the highest of the loaded towers within 64 blocks works (Gemini's point: else people pack them side by side). A strike is there for 2 s, then lost;
   ordinary cables get 1 MW out of it. That limit is the tower's port, not the cables', so the network code still knows no limits. Large tower in a storm without end (rockets are cheap): about 340 kW, less than a 7x7 reactor.
+- 2026-12-23: **Superconducting cable** has a port of its own (`ElectricPort.SUPERCONDUCTING`), like the power lines, so it needs no limits in the network code and never mixes with copper. Being cold belongs to the whole network, not to blocks: a
+  Cryostat pays 1 mB of nitrogen a block for each second. Air and nitrogen are fluids that only exist in tanks and pipes, like steam. Gemini wanted to drop the compressor; Anton had asked for it, so it stayed as one simple block.
+- 2026-12-23: **Battery bank**: the controller only counts cells, its terminals are the ports. Each terminal offers its share of the charge, or two on the same cables would sell it twice. Sodium comes from dried kelp and lithium from
+  clay (electrolyzer), so no new ore. No electrolyzer recipe for neodymium: nothing it could come from is easier to get than uranium ore.

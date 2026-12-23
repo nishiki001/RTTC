@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "rttc:hardened_glass"
+    },
+    "N": {
+      "item": "rttc:neodymium_dust"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "NXN",
+    "GGG"
+  ],
+  "result": {
+    "count": 16,
+    "id": "rttc:superconducting_cable"
+  }
+}

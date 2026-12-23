@@ -175,6 +175,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MACHINE_CASING.get());
                         out.accept(ModItems.COPPER_CABLE.get());
                         out.accept(ModItems.INSULATED_COPPER_CABLE.get());
+                        out.accept(ModItems.SUPERCONDUCTING_CABLE.get());
                         out.accept(ModItems.POWER_POLE.get());
                         out.accept(ModItems.POWER_LINE.get());
                         out.accept(ModItems.ACCUMULATOR.get());
@@ -183,6 +184,8 @@ public final class ModCreativeTabs {
                         ModItems.CHARGES.forEach(out::accept);
                         ModItems.ELECTRIC.forEach(out::accept);
                         ModItems.MAGNETS.forEach(out::accept);
+                        out.accept(ModItems.SODIUM.get());
+                        out.accept(ModItems.LITHIUM.get());
                         out.accept(ModItems.SCRAP.get());
                         out.accept(ModItems.SCRAP_BOX.get());
                         out.accept(ModItems.WRENCH.get());

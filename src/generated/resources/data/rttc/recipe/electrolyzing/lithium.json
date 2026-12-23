@@ -1,0 +1,10 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "minecraft:clay"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:lithium"
+  }
+}

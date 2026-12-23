@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from ramps import BRONZE, COBALT, COPPER, GOLD, IRON_ORE, NEODYMIUM, STEEL, TIN, URANIUM, shade, tinted
+from ramps import BRONZE, COBALT, COPPER, GOLD, IRON_ORE, LITHIUM, NEODYMIUM, SODIUM, STEEL, TIN, URANIUM, shade, tinted
 
 RESOURCES = Path(__file__).resolve().parents[2] / "src/main/resources"
 OUT = RESOURCES / "assets/rttc/textures"
@@ -45,6 +45,7 @@ for name, ramp, base in (("tin_ingot", TIN, image(art, "item/iron_ingot")), ("ra
                          ("uranium_ingot", URANIUM, image(art, "item/iron_ingot")), ("raw_uranium", URANIUM, Image.open(RAW_IRON).convert("RGBA")),
                          ("bronze_ingot", BRONZE, image(art, "item/iron_ingot")), ("steel_ingot", STEEL, image(art, "item/iron_ingot")),
                          ("cobalt_dust", COBALT, image(art, "item/gunpowder")), ("neodymium_dust", NEODYMIUM, image(art, "item/gunpowder")),
+                         ("sodium", SODIUM, image(art, "item/iron_ingot")), ("lithium", LITHIUM, image(art, "item/iron_ingot")),
                          *((f"crushed_{metal}", ramp, image(art, "item/gunpowder")) for metal, ramp in
                            (("iron", IRON_ORE), ("copper", COPPER), ("gold", GOLD), ("tin", TIN), ("uranium", URANIUM)))):
     solid = {at: p for at, p in pixels(base).items() if p[3]}
