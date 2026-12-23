@@ -80,6 +80,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
         ModBlocks.TANKS.values().forEach(tank -> simpleBlock(tank.get(),
                 models().cubeAll(tank.getId().getPath(), blockTexture(tank.get())).renderType("cutout")));
+        ModBlocks.CRATES.values().forEach(crate -> {
+            String name = crate.getId().getPath();
+            horizontalBlock(crate.get(), models().orientable(name, modLoc("block/" + name), modLoc("block/" + name + "_front"), modLoc("block/" + name)));
+        });
         ModBlocks.METAL_CHESTS.forEach((metal, block) -> // drawn by its renderer
                 simpleBlock(block.get(), models().getBuilder(metal.id()).texture("particle", modLoc("block/" + metal.id()))));
         horizontalBlock(ModBlocks.AIR_HATCH.get(), hearth("air_hatch", "air_hatch_front", "adobe_bricks"));

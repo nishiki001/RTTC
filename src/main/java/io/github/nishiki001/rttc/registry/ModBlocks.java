@@ -72,6 +72,8 @@ import io.github.nishiki001.rttc.content.steel.CokeOvenBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
+import io.github.nishiki001.rttc.content.storage.CrateBlock;
+import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlock;
@@ -318,6 +320,7 @@ public final class ModBlocks {
 
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
     public static final Map<TankMaterial, DeferredBlock<TankBlock>> TANKS = tanks();
+    public static final Map<CrateMaterial, DeferredBlock<CrateBlock>> CRATES = crates();
 
     private static Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> itemPipes() {
         Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> pipes = new EnumMap<>(PipeMaterial.class);
@@ -353,6 +356,15 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties steamMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
+
+    private static Map<CrateMaterial, DeferredBlock<CrateBlock>> crates() {
+        Map<CrateMaterial, DeferredBlock<CrateBlock>> crates = new EnumMap<>(CrateMaterial.class);
+        for (CrateMaterial material : CrateMaterial.values()) {
+            crates.put(material, ModRegistries.BLOCKS.register(material.prefix + "_crate",
+                    () -> new CrateBlock(material, BlockBehaviour.Properties.of().mapColor(material.color).strength(2.5F, 6).sound(SoundType.WOOD))));
+        }
+        return crates;
     }
 
     private static Map<TankMaterial, DeferredBlock<TankBlock>> tanks() {

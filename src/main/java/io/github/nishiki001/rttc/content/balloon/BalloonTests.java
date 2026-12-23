@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +46,27 @@ public final class BalloonTests {
         h.runAfterDelay(40, () -> {
             h.assertTrue(Math.abs(balloon.getY() - floor) < 0.01 && balloon.onGround(), "should stand: " + balloon.getY());
             balloon.discard();
+            h.succeed();
+        });
+    }
+
+    /** However far it came down. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void balloonLandsSoftly(GameTestHelper h) {
+        BlockPos.betweenClosed(1, 0, 1, 6, 0, 6).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        HotAirBalloon balloon = balloon(h, 1.4);
+        var rider = EntityType.COW.create(h.getLevel());
+        rider.setPos(balloon.position());
+        h.getLevel().addFreshEntity(rider);
+        rider.startRiding(balloon);
+        balloon.fallDistance = 60;
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(balloon.onGround() && balloon.fallDistance == 0 && rider.getVehicle() == balloon, "should have landed");
+            float health = rider.getHealth();
+            boolean unhurt = health == rider.getMaxHealth();
+            rider.discard();
+            balloon.discard();
+            h.assertTrue(unhurt, "should not hurt: " + health);
             h.succeed();
         });
     }

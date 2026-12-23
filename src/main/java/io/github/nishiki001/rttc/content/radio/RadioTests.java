@@ -46,6 +46,7 @@ public final class RadioTests {
             h.assertBlockProperty(RECEIVER, RadioBlock.POWER, 15);
             h.assertTrue(h.getLevel().getBestNeighborSignal(h.absolutePos(RECEIVER.above())) == 15, "should give it to all sides");
             h.assertBlockProperty(other, RadioBlock.POWER, 0);
+            h.getLevel().removeBlockEntity(h.absolutePos(SENDER)); // as a nuke does it
             h.setBlock(SENDER, Blocks.AIR);
         });
         h.runAfterDelay(10, () -> {

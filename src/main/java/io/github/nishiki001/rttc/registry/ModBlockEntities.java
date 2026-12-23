@@ -56,6 +56,7 @@ import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.steel.CokeOvenBlockEntity;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
+import io.github.nishiki001.rttc.content.storage.CrateBlockEntity;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
@@ -202,6 +203,11 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("tank", () -> BlockEntityType.Builder.of(TankBlockEntity::new,
                     ModBlocks.TANKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrateBlockEntity>> CRATE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("crate", () -> BlockEntityType.Builder.of(CrateBlockEntity::new,
+                    ModBlocks.CRATES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+
     /** Lets pipes and other mods' machines reach our inventories, the way NeoForge does it for vanilla's. */
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DynamoBlockEntity>> DYNAMO = ModRegistries.BLOCK_ENTITY_TYPES.register("dynamo",
@@ -306,6 +312,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILLSTONE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, METAL_CHEST.get(), (chest, side) -> new InvWrapper(chest));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TANK.get(), (tank, side) -> tank.tank);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRATE.get(), (crate, side) -> crate.items);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.fuel);

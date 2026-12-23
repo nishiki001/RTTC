@@ -98,7 +98,7 @@ M11, factories (talked over with Gemini, `consult-nextbatch2`):
 
 M12, more to play with (talked over with Gemini, `consult-m12`):
 47. [x] **Train signals**: a rail where a train waits while another one is on the stretch ahead.
-48. [ ] **Storage barrel**: a lot of one item, shown on its front.
+48. [x] **Storage crate**: a lot of one item, shown on its front.
 49. [ ] **Block breaker and placer** on a shaft.
 50. [ ] **Logic plate**: one flat block for all redstone gates.
 51. [ ] **Matter fabricator**: what to do with a reactor's power in the end.

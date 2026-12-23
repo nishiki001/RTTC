@@ -104,7 +104,7 @@ public class GaugeBlock extends DirectionalBlock {
         }
         Reading reading = Reading.of(level, behind, state.getValue(FACING));
         int value = reading == null ? 0 : Reading.level(reading.part());
-        if (value != state.getValue(LEVEL)) {
+        if (value != state.getValue(LEVEL) && level.getBlockState(pos) == state) { // reading a shaft can break it, and the gauge with it
             level.setBlock(pos, state.setValue(LEVEL, value), signal(state) == signal(state.setValue(LEVEL, value)) ? Block.UPDATE_CLIENTS : Block.UPDATE_ALL);
         }
     }

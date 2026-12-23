@@ -15,6 +15,7 @@
 - [Belts, Fans and Lifts](Conveyor-Belts.md)
 - [Trains](Trains.md)
 - [Hot Air Balloon](Balloon.md)
+- [Storage Crates](Crates.md)
 - [Gear](Gear.md)
 - [Electricity](Electricity.md)
 - [Oil](Oil.md)

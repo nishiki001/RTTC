@@ -63,6 +63,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());
         tag(BlockTags.WOODEN_SLABS).add(ModBlocks.TREATED_SLAB.get());
         tag(BlockTags.CROPS).add(ModBlocks.FLAX.get(), ModBlocks.RICE_EARS.get());
+        ModBlocks.CRATES.values().forEach(crate -> tag(BlockTags.MINEABLE_WITH_AXE).add(crate.get()));
         ModBlocks.TANKS.values().forEach(tank -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tank.get()));
         for (var chest : ModBlocks.METAL_CHESTS.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(chest.get());

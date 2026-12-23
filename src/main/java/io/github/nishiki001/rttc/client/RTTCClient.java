@@ -70,6 +70,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);

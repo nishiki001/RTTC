@@ -90,6 +90,23 @@ public class ShutterBlock extends Block {
         checkSignal(state, level, pos);
     }
 
+    /** It may have been the one with the signal. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+        super.onRemove(state, level, pos, next, moved);
+        if (!next.is(this) && state.getValue(POWERED) && level instanceof ServerLevel server) {
+            for (Direction side : Direction.values()) {
+                LevelChunk chunk = BlockNetworks.loadedChunk(server, pos.relative(side));
+                if (chunk != null && belongs(state, chunk.getBlockState(pos.relative(side)), side)) {
+                    Set<BlockPos> rest = gate(server, pos.relative(side), state);
+                    if (rest.stream().noneMatch(p -> level.getBlockState(p).getValue(POWERED))) {
+                        move(server, pos, rest, false);
+                    }
+                }
+            }
+        }
+    }
+
     /** One signal is enough for the whole gate. */
     private void checkSignal(BlockState state, Level level, BlockPos pos) {
         boolean powered = level.hasNeighborSignal(pos);

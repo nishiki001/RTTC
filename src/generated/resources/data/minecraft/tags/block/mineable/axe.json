@@ -16,6 +16,9 @@
     "rttc:fan",
     "rttc:winch",
     "rttc:harvester",
-    "rttc:tree_saw"
+    "rttc:tree_saw",
+    "rttc:wooden_crate",
+    "rttc:iron_crate",
+    "rttc:steel_crate"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "rttc:upgrade",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:iron_crate"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steel_crate"
+  }
+}

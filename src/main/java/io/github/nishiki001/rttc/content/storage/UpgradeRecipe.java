@@ -1,0 +1,49 @@
+package io.github.nishiki001.rttc.content.storage;
+
+import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.registry.ModRecipes;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+
+/** A shaped recipe that keeps what is in the tank or crate that is made bigger, and its name. */
+public class UpgradeRecipe extends ShapedRecipe {
+    private final ShapedRecipe shaped;
+
+    public UpgradeRecipe(ShapedRecipe shaped) {
+        super(shaped.getGroup(), shaped.category(), shaped.pattern, shaped.getResultItem(null), shaped.showNotification());
+        this.shaped = shaped;
+    }
+
+    @Override
+    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+        ItemStack result = super.assemble(input, registries);
+        input.items().stream().filter(s -> !s.isComponentsPatchEmpty()).findFirst().ifPresent(s -> result.applyComponents(s.getComponentsPatch()));
+        return result;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return ModRecipes.UPGRADE_SERIALIZER.get();
+    }
+
+    public static final class Serializer implements RecipeSerializer<UpgradeRecipe> {
+        private static final MapCodec<UpgradeRecipe> CODEC = ShapedRecipe.Serializer.CODEC.xmap(UpgradeRecipe::new, r -> r.shaped);
+        private static final StreamCodec<RegistryFriendlyByteBuf, UpgradeRecipe> STREAM_CODEC =
+                ShapedRecipe.Serializer.STREAM_CODEC.map(UpgradeRecipe::new, r -> r.shaped);
+
+        @Override
+        public MapCodec<UpgradeRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, UpgradeRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
+    }
+}

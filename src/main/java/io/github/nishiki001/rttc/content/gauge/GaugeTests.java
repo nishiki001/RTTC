@@ -99,6 +99,12 @@ public final class GaugeTests {
         h.setBlock(BLOCK, Blocks.STONE);
         expect(h, -1, "stone");
         h.assertTrue(Reading.level(0) == 0 && Reading.level(0.001) == 1 && Reading.level(0.999) == 14 && Reading.level(1) == 15, "scale");
+        for (int signal = 2; signal <= 15; signal++) {
+            h.assertTrue(Reading.level((signal - 1) / 14.0) == signal, "like a comparator at " + signal);
+        }
+        for (double mark = 0.25; mark <= 1; mark += 0.25) {
+            h.assertTrue(Reading.level(mark - 0.001) < Reading.level(mark), "nothing below a mark counts: " + mark);
+        }
         h.succeed();
     }
 

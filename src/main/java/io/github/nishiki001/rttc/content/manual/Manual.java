@@ -39,10 +39,11 @@ public final class Manual {
     }
 
     private static final Pattern LIST = Pattern.compile("( *)([-*]|\\d+\\.) +(.*)");
+    private static final Pattern QUOTE = Pattern.compile("^> ?");
     private static final Pattern HEADING = Pattern.compile("(#+) +(.*)");
     private static final Pattern RULE = Pattern.compile("[|\\-: ]+");
-    /** Bold, code, or a link. */
-    private static final Pattern INLINE = Pattern.compile("\\*\\*(.+?)\\*\\*|`([^`]+)`|\\[([^]]+)]\\(([^)]+)\\)");
+    /** Bold, code, a link, or italic. */
+    private static final Pattern INLINE = Pattern.compile("\\*\\*(.+?)\\*\\*|`([^`]+)`|\\[([^]]+)]\\(([^)]+)\\)|\\*([^*]+)\\*");
 
     private Manual() {}
 
@@ -53,7 +54,7 @@ public final class Manual {
         int indent = 0;
         List<List<String>> rows = new ArrayList<>();
         for (int i = 0; i <= lines.size(); i++) {
-            String line = i < lines.size() ? lines.get(i) : "";
+            String line = i < lines.size() ? QUOTE.matcher(lines.get(i)).replaceFirst("") : "";
             boolean table = line.startsWith("|");
             if (!table && !rows.isEmpty()) {
                 blocks.add(new Table(List.copyOf(rows)));
@@ -105,6 +106,8 @@ public final class Manual {
                 made.append(inline(matcher.group(1), link).withStyle(style -> style.withBold(true)));
             } else if (matcher.group(2) != null) {
                 made.append(matcher.group(2));
+            } else if (matcher.group(5) != null) {
+                made.append(inline(matcher.group(5), link).withStyle(style -> style.withItalic(true)));
             } else {
                 String target = matcher.group(4);
                 made.append(inline(matcher.group(3), link).withStyle(style -> link.apply(style.withClickEvent(new ClickEvent(target.startsWith("https://") ? ClickEvent.Action.OPEN_URL : ClickEvent.Action.CHANGE_PAGE, target)))));

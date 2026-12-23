@@ -93,6 +93,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             add(block, block instanceof SlabBlock ? createSlabItemTable(block) : createSingleItemTable(block));
         }
         dropSelf(ModBlocks.PUMP.get());
+        ModBlocks.CRATES.values().forEach(b -> dropWith(b.get(), ModDataComponents.CRATE.get()));
         ModBlocks.TANKS.values().forEach(b -> dropWith(b.get(), ModDataComponents.FLUID.get()));
         dropSelf(ModBlocks.COPPER_CABLE.get());
         dropSelf(ModBlocks.INSULATED_COPPER_CABLE.get());

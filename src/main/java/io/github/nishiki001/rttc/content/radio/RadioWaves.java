@@ -50,6 +50,15 @@ final class RadioWaves extends SavedData {
         }
     }
 
+    /** Off the air, whatever it was sending. */
+    void remove(ServerLevel level, BlockPos pos) {
+        for (int frequency : this.sent.keySet().toIntArray()) {
+            if (this.sent.get(frequency).containsKey(pos.asLong())) {
+                send(level, pos, frequency, 0);
+            }
+        }
+    }
+
     void listen(BlockPos pos, int frequency) {
         this.receivers.computeIfAbsent(frequency, f -> new HashSet<>()).add(pos);
     }

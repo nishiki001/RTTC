@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.gear;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import it.unimi.dsi.fastutil.ints.Int2IntMap;
+import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -46,22 +48,24 @@ public class OreScannerItem extends ChargedItem {
     /** Adds up one kind of ore, whatever stone it is in. */
     private static final class Tally {
         private Block block;
-        private int count, most, height;
+        private final Int2IntMap heights = new Int2IntOpenHashMap();
+        private int count;
 
         private Tally(Block block) {
             this.block = block;
         }
 
-        private void add(Block block, int count, int height, Map<Tally, Integer> here) {
+        private void add(Block block, int count, int height) {
             if (path(block).length() < path(this.block).length()) {
                 this.block = block; // "Iron Ore" rather than "Deepslate Iron Ore"
             }
             this.count += count;
-            int sum = here.merge(this, count, Integer::sum);
-            if (sum > this.most) {
-                this.most = sum;
-                this.height = height;
-            }
+            this.heights.merge(height, count, Integer::sum);
+        }
+
+        /** With the most of it, in all chunks together. */
+        private int height() {
+            return this.heights.int2IntEntrySet().stream().max(Comparator.comparingInt(Int2IntMap.Entry::getIntValue)).orElseThrow().getIntKey();
         }
 
         private static String path(Block block) {
@@ -101,18 +105,17 @@ public class OreScannerItem extends ChargedItem {
                 LevelChunkSection section = chunk.getSection(i);
                 int height = SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(i));
                 if (!section.hasOnlyAir() && section.maybeHas(state -> kind(state) != null)) {
-                    Map<Tally, Integer> here = new HashMap<>();
                     section.getStates().count((state, count) -> {
                         ResourceLocation kind = count == 0 ? null : kind(state);
                         if (kind != null) {
-                            ores.computeIfAbsent(kind, k -> new Tally(state.getBlock())).add(state.getBlock(), count, height, here);
+                            ores.computeIfAbsent(kind, k -> new Tally(state.getBlock())).add(state.getBlock(), count, height);
                         }
                     });
                 }
             }
         });
         List<Find> finds = new ArrayList<>();
-        ores.values().stream().sorted(Comparator.comparingInt((Tally t) -> t.count).reversed()).forEach(t -> finds.add(new Find(t.block.getName(), t.count, t.height)));
+        ores.values().stream().sorted(Comparator.comparingInt((Tally t) -> t.count).reversed()).forEach(t -> finds.add(new Find(t.block.getName(), t.count, t.height())));
         return finds;
     }
 

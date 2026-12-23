@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
+import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import java.util.Locale;
 import net.minecraft.data.PackOutput;
@@ -463,6 +464,14 @@ public class ModLanguageProvider extends LanguageProvider {
         for (TankMaterial material : TankMaterial.values()) {
             add("block.rttc." + material.prefix + "_tank", material.englishName + " Tank");
         }
+        for (CrateMaterial material : CrateMaterial.values()) {
+            add("block.rttc." + material.prefix + "_crate", material.englishName + " Crate");
+        }
+        add("message.rttc.crate.empty", "Empty, holds %s stacks of one kind of item");
+        add("message.rttc.crate.content", "%s / %s %s");
+        add("message.rttc.crate.locked", "%s / %s %s, locked");
+        add("message.rttc.gauge.crate", "%s%% full: %s / %s items");
+        add("jei.rttc.crate", "Holds a lot of one kind of item. On the front: right-click puts in what you hold, or with an empty hand everything of its kind. Left-click takes a stack out, sneak and left-click one item. Sneak and right-click with an empty hand to lock it to its kind. Break it from another side: it keeps what is inside.");
         add("message.rttc.tank.empty", "Empty, holds %s buckets");
         add("message.rttc.tank.fluid", "%s / %s buckets of %s");
         for (ChestMetal metal : ChestMetal.values()) {

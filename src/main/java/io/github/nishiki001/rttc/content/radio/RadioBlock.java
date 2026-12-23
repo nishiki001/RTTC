@@ -99,8 +99,8 @@ public class RadioBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        if (!next.is(this) && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof RadioBlockEntity radio) {
-            radio.silence(server);
+        if (!next.is(this) && level instanceof ServerLevel server) { // its block entity may be gone already
+            RadioWaves.of(server).remove(server, pos);
         }
         super.onRemove(state, level, pos, next, moved);
     }
@@ -135,6 +135,9 @@ public class RadioBlock extends HorizontalDirectionalBlock implements EntityBloc
     /** An empty hand switches it over, or with sneaking asks. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS;
+        }
         if (!(level instanceof ServerLevel server) || !(level.getBlockEntity(pos) instanceof RadioBlockEntity radio)) {
             return InteractionResult.SUCCESS;
         }

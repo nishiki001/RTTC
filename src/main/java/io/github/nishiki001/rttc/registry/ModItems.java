@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.steel.SteelTier;
 import io.github.nishiki001.rttc.content.stoneage.FireStarterItem;
 import io.github.nishiki001.rttc.content.stoneage.FlintTier;
+import io.github.nishiki001.rttc.content.storage.CrateItem;
 import io.github.nishiki001.rttc.content.teleport.LinkingToolItem;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftLineItem;
@@ -193,6 +194,8 @@ public final class ModItems {
 
     public static final List<DeferredItem<TankItem>> TANKS = ModBlocks.TANKS.values().stream()
             .map(b -> ModRegistries.ITEMS.registerItem(b.getId().getPath(), p -> new TankItem(b.get(), p))).toList();
+    public static final List<DeferredItem<CrateItem>> CRATES = ModBlocks.CRATES.values().stream()
+            .map(b -> ModRegistries.ITEMS.registerItem(b.getId().getPath(), p -> new CrateItem(b.get(), p))).toList();
     public static final List<DeferredItem<BlockItem>> METAL_CHESTS =
             ModBlocks.METAL_CHESTS.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 

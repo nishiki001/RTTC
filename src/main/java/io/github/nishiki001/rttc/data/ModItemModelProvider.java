@@ -37,6 +37,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.IRON_PLATE.get());
         basicItem(ModItems.COPPER_PLATE.get());
         basicItem(ModItems.BRONZE_PLATE.get());
+        for (var crate : ModItems.CRATES) {
+            withExistingParent(crate.getId().getPath(), modLoc("block/" + crate.getId().getPath()));
+        }
         for (var tank : ModItems.TANKS) {
             withExistingParent(tank.getId().getPath(), modLoc("block/" + tank.getId().getPath()));
         }

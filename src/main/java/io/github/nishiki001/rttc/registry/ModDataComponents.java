@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.storage.CrateContent;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -12,6 +13,10 @@ public final class ModDataComponents {
     /** What is in a tank. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = ModRegistries.DATA_COMPONENTS
             .registerComponentType("fluid", b -> b.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
+
+    /** What is in a crate. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CrateContent>> CRATE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("crate", b -> b.persistent(CrateContent.CODEC).networkSynchronized(CrateContent.STREAM_CODEC));
 
     /** Seconds of air left in a diving helmet. Without it the helmet is full. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> AIR = ModRegistries.DATA_COMPONENTS

@@ -1,0 +1,37 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rttc:wooden_crate",
+              "rttc:iron_crate",
+              "rttc:steel_crate"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.crate.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:wooden_crate"
+    },
+    "title": {
+      "translate": "advancements.rttc.crate.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
+import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.multiblock.MultiblockTrigger;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -52,6 +53,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("bloomery", "adobe_brick", ModItems.BLOOMERY, MultiblockTrigger.finished(ModBlocks.BLOOMERY.get()), "Brick by Brick", "Build a whole bloomery and look inside"),
                 goal("iron", "bloomery", Items.IRON_INGOT, has(Items.IRON_INGOT), "The Iron Age", "Smelt raw iron with charcoal in the bloomery"),
                 task("plate", "iron", ModItems.IRON_PLATE, has(ModTags.IRON_PLATES), "Flat Out", "Hammer 2 iron ingots into a plate"),
+                task("crate", "root", ModBlocks.CRATES.get(CrateMaterial.WOOD), has(ModBlocks.CRATES.values().toArray(ItemLike[]::new)), "Boxed In", "Make a crate for all that cobblestone"),
                 task("metal_chest", "plate", ModBlocks.METAL_CHESTS.get(ChestMetal.IRON), has(ModBlocks.METAL_CHESTS.values().toArray(ItemLike[]::new)),
                         "More Room", "Make a chest from metal plates"),
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
@@ -108,12 +110,12 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("solar_panel", "accumulator", ModBlocks.SOLAR_PANEL, placed(ModBlocks.SOLAR_PANEL.get()), "Here Comes the Sun", "Put down a solar panel"),
                 task("chainsaw", "accumulator", ModItems.CHAINSAW, has(ModItems.CHAINSAW), "Timber!", "Make a chainsaw"),
                 goal("jetpack", "accumulator", ModItems.JETPACK, has(ModItems.JETPACK), "Up, Up and Away", "Make a jetpack"),
-                task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "Under Pressure", "Hang a gauge on something"),
+                task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
                 task("steam_cannon", "steam_engine", ModItems.STEAM_CANNON, placed(ModBlocks.STEAM_CANNON.get()), "Air Mail", "Set up a steam cannon"),
                 task("hot_air_balloon", "iron", ModItems.HOT_AIR_BALLOON, has(ModItems.HOT_AIR_BALLOON), "Around the World", "Make a hot air balloon. It may take more than 80 days"),
                 task("whistle", "steam_engine", ModItems.WHISTLE, placed(ModBlocks.WHISTLE.get()), "Lunch Break", "Put a steam whistle on a boiler"),
                 task("rock_drill", "steel", ModItems.ROCK_DRILL, has(ModItems.ROCK_DRILL), "Rock and Stone", "Make a rock drill and fill it with steam"),
-                task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Under Pressure", "Make a diving helmet"),
+                task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Deep Breath", "Make a diving helmet"),
                 task("harvester", "coke_oven", ModBlocks.HARVESTER, placed(ModBlocks.HARVESTER.get()), "Reap What You Sow", "Hang a harvester over a field"),
                 task("tree_saw", "coke_oven", ModBlocks.TREE_SAW, placed(ModBlocks.TREE_SAW.get()), "Timber!", "Point a tree saw at a tree"),
                 task("winch", "coke_oven", ModBlocks.WINCH, placed(ModBlocks.WINCH.get()), "Going Down", "Hang a winch over a mine shaft and ride its cage"),

@@ -96,6 +96,10 @@ public final class FactoryTests {
         h.assertTrue(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "the other signal is still there");
         h.setBlock(far.above(), Blocks.AIR);
         h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN) || h.getBlockState(far).getValue(ShutterBlock.OPEN), "no signal closes it");
+        h.setBlock(far.above(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "opens again");
+        h.setBlock(far, Blocks.AIR);
+        h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "closes when the one with the signal is gone");
         h.succeed();
     }
 }

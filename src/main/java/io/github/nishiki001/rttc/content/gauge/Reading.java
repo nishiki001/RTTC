@@ -39,9 +39,24 @@ public record Reading(double part, Component text) {
         return new Reading(part, Component.translatable("message.rttc.gauge." + what, (int) Math.round(part * 100), Math.round(value), Math.round(most)));
     }
 
+    /** As many steps of the dial are in each quarter, so that each quarter starts with a step of its own. */
+    private static final int[] QUARTERS = {4, 3, 4, 3};
+
     /** Like a comparator: 0 is only for nothing at all, and 15 only for full. */
     static int level(double part) {
-        return part <= 0 ? 0 : 1 + (int) Math.floor(Math.min(1, part) * (FULL - 1) + 1e-6);
+        if (part <= 0) {
+            return 0;
+        }
+        double left = Math.min(1, part) * QUARTERS.length + 1e-6;
+        int level = 1;
+        for (int steps : QUARTERS) {
+            if (left < 1) {
+                return level + (int) (left * steps);
+            }
+            left--;
+            level += steps;
+        }
+        return level;
     }
 
     /** Null if there is nothing to measure. The block has to be loaded. */

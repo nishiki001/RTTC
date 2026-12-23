@@ -218,6 +218,12 @@ public class HotAirBalloon extends VehicleEntity {
         return getPassengers().size() < PLACES;
     }
 
+    /** It always comes down gently, but vanilla would count every block for those in it. */
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
     @Nullable
     @Override
     public LivingEntity getControllingPassenger() {

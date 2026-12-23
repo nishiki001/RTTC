@@ -1,5 +1,5 @@
 {
-  "type": "rttc:tank_upgrade",
+  "type": "rttc:upgrade",
   "category": "misc",
   "key": {
     "P": {

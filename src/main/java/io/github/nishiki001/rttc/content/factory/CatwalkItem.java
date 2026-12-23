@@ -19,7 +19,7 @@ public class CatwalkItem extends BlockItem {
     public BlockPlaceContext updatePlacementContext(BlockPlaceContext context) {
         Player player = context.getPlayer();
         BlockPos clicked = context.getClickedPos().relative(context.getClickedFace().getOpposite());
-        if (player == null || player.isSecondaryUseActive() || context.replacingClickedOnBlock() || player.getY() < clicked.getY() || !context.getLevel().getBlockState(clicked).is(getBlock())) {
+        if (player == null || player.isSecondaryUseActive() || context.replacingClickedOnBlock() || !context.getLevel().getBlockState(player.getOnPos()).is(getBlock()) || !context.getLevel().getBlockState(clicked).is(getBlock())) {
             return context;
         }
         Direction ahead = context.getHorizontalDirection();
