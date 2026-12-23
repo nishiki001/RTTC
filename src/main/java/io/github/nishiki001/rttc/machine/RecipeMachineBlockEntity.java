@@ -132,11 +132,14 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
         }
     }
 
+    /** Called when one item has been finished. */
+    protected void finished(ServerLevel level, ItemStack input) {}
+
     private void finish(ServerLevel level) {
-        ItemStack input = this.items.get(INPUT);
+        ItemStack input = this.items.get(INPUT), done = input.copyWithCount(1);
         Made made = made();
         Vec3 top = Vec3.atBottomCenterOf(this.worldPosition.above());
-        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, input.copyWithCount(1)), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, done), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
         level.playSound(null, this.worldPosition, this.sound, SoundSource.BLOCKS, 0.5F, 1.0F);
         this.progress = 0;
         input.shrink(made.needed);
@@ -146,6 +149,7 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
                 put(OUTPUT + 1 + i, made.extras.get(i).stack());
             }
         }
+        finished(level, done);
         setChanged();
     }
 

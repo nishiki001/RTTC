@@ -156,7 +156,7 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | Lithium | Sodium Cell | Lithium |
 | | Lithium | |
 
-Both metals come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**.
+Both metals come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also makes **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent): a Water Bucket gives an empty Bucket and 1000 mB of oxygen, and a block of [Moon Dust](Moon.md#on-the-moon) gives 1 Moon Rock and 250 mB. Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full.
 
 **Electrolyzer**
 

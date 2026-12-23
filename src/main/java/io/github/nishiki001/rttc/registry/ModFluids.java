@@ -19,6 +19,8 @@ public final class ModFluids {
 
     /** Out of the distillation tower, for boilers. */
     public static final DeferredHolder<Fluid, FlowingFluid> PETROLEUM_GAS = piped("petroleum_gas", -500, 200, 300);
+    /** Out of the electrolyzer, for oxygen vents. */
+    public static final DeferredHolder<Fluid, FlowingFluid> OXYGEN = piped("oxygen", -500, 200, 300);
 
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);

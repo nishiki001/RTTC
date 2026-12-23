@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -23,6 +24,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -280,6 +284,94 @@ public final class MoonTests {
         h.assertTrue(Math.abs(zombie.getAttributeValue(Attributes.GRAVITY) - before * 0.4) < 1e-6, "light");
         zombie.removeAllEffects();
         h.assertTrue(zombie.getAttributeValue(Attributes.GRAVITY) == before, "and heavy again");
+        h.succeed();
+    }
+
+    /** A 3x2x3 hollow stone room at x=1..5, y=1..4, z=1..5 inside the 8x6x8 arena. */
+    private static void stoneRoom(GameTestHelper h) {
+        BlockPos.betweenClosed(1, 1, 1, 5, 4, 5).forEach(pos -> {
+            boolean wall = pos.getX() == 1 || pos.getX() == 5 || pos.getY() == 1 || pos.getY() == 4 || pos.getZ() == 1 || pos.getZ() == 5;
+            h.setBlock(pos, wall ? Blocks.STONE : Blocks.AIR);
+        });
+    }
+
+    private static void door(GameTestHelper h, BlockPos pos, boolean open) {
+        BlockState base = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH).setValue(DoorBlock.OPEN, open);
+        h.setBlock(pos, base.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        h.setBlock(pos.above(), base.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+    }
+
+    @GameTest(template = "empty")
+    public static void airRoomFindsClosedRooms(GameTestHelper h) {
+        stoneRoom(h);
+        BlockPos inside = new BlockPos(3, 2, 3), doorPos = new BlockPos(3, 2, 1), window = new BlockPos(1, 2, 3), cable = new BlockPos(5, 2, 3);
+        door(h, doorPos, false);
+        h.setBlock(cable, ModBlocks.COPPER_CABLE.get());
+        h.setBlock(cable.east(), ModBlocks.COPPER_CABLE.get());
+        AirRoom.Result closed = AirRoom.find(h.getLevel(), h.absolutePos(inside), 64);
+        // 3*2*3 = 18 air blocks + 1 cable in the wall; closed door facing north occludes the south face of doorPos
+        h.assertTrue(closed.closed() && !closed.unknown() && closed.leak() == null && closed.blocks().size() == 19,
+                "closed room with door and cable should have 19 blocks, got " + (closed.closed() ? closed.blocks().size() : closed));
+
+        door(h, doorPos, true);
+        AirRoom.Result openDoor = AirRoom.find(h.getLevel(), h.absolutePos(inside), 64);
+        h.assertTrue(!openDoor.closed() && !openDoor.unknown() && openDoor.leak() != null, "open door should leak to the sky");
+
+        door(h, doorPos, false);
+        h.setBlock(window, Blocks.GLASS);
+        AirRoom.Result glass = AirRoom.find(h.getLevel(), h.absolutePos(inside), 64);
+        h.assertTrue(glass.closed() && glass.blocks().size() == 19, "a window of glass should hold");
+
+        h.setBlock(window, Blocks.AIR);
+        AirRoom.Result gap = AirRoom.find(h.getLevel(), h.absolutePos(inside), 64);
+        h.assertTrue(!gap.closed() && !gap.unknown() && gap.leak() != null, "a gap should leak");
+
+        h.setBlock(window, Blocks.STONE);
+        AirRoom.Result tooSmall = AirRoom.find(h.getLevel(), h.absolutePos(inside), 10);
+        h.assertTrue(!tooSmall.closed() && !tooSmall.unknown() && tooSmall.leak() == null, "room bigger than max should not be closed");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void oxygenVentSuppliesARoom(GameTestHelper h) {
+        stoneRoom(h);
+        BlockPos ventPos = new BlockPos(3, 2, 5);
+        h.setBlock(ventPos, ModBlocks.OXYGEN_VENT.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.NORTH));
+        OxygenVentBlockEntity vent = h.getBlockEntity(ventPos);
+        Vec3 inside = Vec3.atCenterOf(h.absolutePos(new BlockPos(3, 2, 3))), outside = Vec3.atCenterOf(h.absolutePos(new BlockPos(0, 2, 3)));
+        long now = h.getLevel().getGameTime();
+
+        h.assertTrue(h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(ventPos), Direction.NORTH) == null, "no fluid on the front");
+        IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(ventPos), Direction.SOUTH);
+        h.assertTrue(back != null && back.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "fill-only on the other sides");
+
+        vent.energy.set(10_000);
+        vent.second(h.getLevel(), true);
+        h.assertTrue(!h.getBlockState(ventPos).getValue(OxygenVentBlock.LIT) && vent.energy.energy() == 10_000 && !AirSupplies.of(h.getLevel()).reach(inside, now), "nothing without oxygen");
+
+        back.fill(new FluidStack(ModFluids.OXYGEN, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.setBlock(ventPos.south(), Blocks.REDSTONE_BLOCK);
+        vent.second(h.getLevel(), true);
+        h.assertTrue(!h.getBlockState(ventPos).getValue(OxygenVentBlock.LIT) && vent.energy.energy() == 10_000 && vent.tank.getFluidAmount() == 1000 && !AirSupplies.of(h.getLevel()).reach(inside, now), "nothing with redstone");
+        h.setBlock(ventPos.south(), Blocks.AIR);
+
+        vent.second(h.getLevel(), true);
+        h.assertTrue(h.getBlockState(ventPos).getValue(OxygenVentBlock.LIT), "should be lit");
+        h.assertTrue(AirSupplies.of(h.getLevel()).reach(inside, now) && !AirSupplies.of(h.getLevel()).reach(outside, now), "reaches inside, not outside");
+        h.assertTrue(vent.energy.energy() == 10_000 - OxygenVentBlockEntity.WATTS && vent.tank.getFluidAmount() == 999, "uses 200 J and 1 mB");
+
+        // break a wall: keeps air for 10 s once the leak is seen, then loses it and uses nothing
+        h.setBlock(new BlockPos(1, 2, 3), Blocks.AIR);
+        vent.second(h.getLevel(), true); // odd second, no scan yet
+        for (int s = 0; s < OxygenVentBlockEntity.GRACE; s++) {
+            vent.second(h.getLevel(), true);
+            h.assertTrue(AirSupplies.of(h.getLevel()).reach(inside, now), "keeps air at grace second " + (s + 1));
+        }
+        double energyBefore = vent.energy.energy();
+        int oxygenBefore = vent.tank.getFluidAmount();
+        vent.second(h.getLevel(), true);
+        h.assertTrue(!AirSupplies.of(h.getLevel()).reach(inside, now) && !h.getBlockState(ventPos).getValue(OxygenVentBlock.LIT), "loses air after 10 s");
+        h.assertTrue(vent.energy.energy() == energyBefore && vent.tank.getFluidAmount() == oxygenBefore, "uses nothing once room is lost");
         h.succeed();
     }
 }

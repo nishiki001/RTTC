@@ -67,7 +67,7 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
             this.made = this.ejector.eject(level, getBlockState().getValue(FreezerBlock.FACING), this.made);
             setChanged();
         }
-        AirCompressorBlockEntity.push(level, this.tanks, getBlockState().getValue(FreezerBlock.FACING), this.nitrogen);
+        this.nitrogen.push(level, this.tanks, getBlockState().getValue(FreezerBlock.FACING));
         if (problem() != null) {
             return;
         }

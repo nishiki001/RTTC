@@ -521,6 +521,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.grappling_hook", "Right-click a block up to 24 blocks away and it pulls you there. Sneak to let go.");
         add("jei.rttc.disco_floor", "Changes colour by itself. A redstone signal switches it off.");
         add("jei.rttc.life_support", "Air for 8 blocks around it, on the Moon and under water. 300 W at 100 V, only while somebody is near.");
+        add("jei.rttc.oxygen_vent", "Fills a closed room of up to 4096 blocks with air, on the Moon and under water. Needs 200 W at 100 V and 1 mB of oxygen a second for each 100 blocks, from any side except the front. A redstone signal switches it off.");
         add("jei.rttc.moon_field", "Everything alive within 8 blocks is as light as on the Moon. 500 W at 100 V, only while somebody is near. A redstone signal switches it off.");
         add("message.rttc.moon.here", "This is the moon already");
         add("message.rttc.moon.roof", "Launch aborted: something is above the pad");
@@ -531,6 +532,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("effect.rttc.moon_gravity", "Moon Gravity");
         add("message.rttc.moon_field.running", "Light as on the moon for %s blocks around while somebody is near. Power for %s seconds");
         add("block.rttc.life_support", "Life Support");
+        add("block.rttc.oxygen_vent", "Oxygen Vent");
+        add("message.rttc.oxygen_vent.stopped", "Stopped by redstone");
+        add("message.rttc.oxygen_vent.no_power", "Needs %s W with 100 V");
+        add("message.rttc.oxygen_vent.no_oxygen", "Needs oxygen");
+        add("message.rttc.oxygen_vent.blocked", "Front is blocked");
+        add("message.rttc.oxygen_vent.sky", "Open to the sky at %s, %s, %s");
+        add("message.rttc.oxygen_vent.open", "Not closed, or bigger than %s blocks");
+        add("message.rttc.oxygen_vent.losing", "Losing air! %s");
+        add("message.rttc.oxygen_vent.running", "Air for %s blocks");
         add("block.rttc.return_capsule", "Return Capsule");
         add("block.rttc.moon_dust", "Moon Dust");
         add("block.rttc.moon_cheese_ore", "Moon Cheese Ore");
@@ -935,6 +945,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.diesel_bucket", "Diesel Bucket");
         add("item.rttc.tar_bucket", "Tar Bucket");
         add("fluid_type.rttc.petroleum_gas", "Petroleum Gas");
+        add("fluid_type.rttc.oxygen", "Oxygen");
         add("block.rttc.kerosene", "Kerosene");
         add("fluid_type.rttc.kerosene", "Kerosene");
         add("item.rttc.kerosene_bucket", "Kerosene Bucket");

@@ -141,6 +141,7 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.tinted(0xFFF4E6A0), ModFluids.KEROSENE.type);
             e.registerFluidType(LiquidLook.tinted(0xFFE0402C), ModFluids.ROCKET_FUEL.type);
             e.registerFluidType(LiquidLook.gas(0xFFE8A050), ModFluids.PETROLEUM_GAS.get().getFluidType());
+            e.registerFluidType(LiquidLook.gas(0xFFB8DCF4), ModFluids.OXYGEN.get().getFluidType());
             e.registerFluidType(new LiquidLook(RTTC.id("block/tar_still"), RTTC.id("block/tar_flow"), 0xFFFFFFFF, 0xFF1A130C), ModFluids.TAR.type);
         });
         modBus.addListener(RegisterClientExtensionsEvent.class,

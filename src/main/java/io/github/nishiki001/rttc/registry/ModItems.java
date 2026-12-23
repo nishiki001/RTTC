@@ -238,6 +238,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ROAD_ARROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_ARROW);
     public static final DeferredItem<BlockItem> ROAD_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_LINE);
     public static final DeferredItem<BlockItem> LIFE_SUPPORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIFE_SUPPORT);
+    public static final DeferredItem<BlockItem> OXYGEN_VENT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.OXYGEN_VENT);
     public static final DeferredItem<BlockItem> MOON_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE);
     public static final DeferredItem<BlockItem> MOON_CHEESE_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CHEESE_ORE);
     public static final DeferredItem<BlockItem> MOON_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_DUST);

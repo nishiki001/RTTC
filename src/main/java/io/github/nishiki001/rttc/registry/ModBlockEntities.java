@@ -21,6 +21,8 @@ import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
 import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
+import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
+import io.github.nishiki001.rttc.content.moon.OxygenVentBlockEntity;
 import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
@@ -244,6 +246,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
             () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenVentBlockEntity>> OXYGEN_VENT = ModRegistries.BLOCK_ENTITY_TYPES.register("oxygen_vent",
+            () -> BlockEntityType.Builder.of(OxygenVentBlockEntity::new, ModBlocks.OXYGEN_VENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReturnCapsuleBlockEntity>> RETURN_CAPSULE = ModRegistries.BLOCK_ENTITY_TYPES.register("return_capsule",
             () -> BlockEntityType.Builder.of(ReturnCapsuleBlockEntity::new, ModBlocks.RETURN_CAPSULE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MoonFieldBlockEntity>> MOON_FIELD = ModRegistries.BLOCK_ENTITY_TYPES.register("moon_field",
@@ -474,6 +478,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, OXYGEN_VENT.get(), (vent, side) -> vent.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, OXYGEN_VENT.get(),
+                (vent, side) -> side == vent.getBlockState().getValue(OxygenVentBlock.FACING) ? null : vent.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOON_FIELD.get(), (field, side) -> field.port);
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? new InvWrapper(EnderChannels.of(server).items(state.getValue(EnderBlock.COLOUR))) : null, ModBlocks.ENDER_CRATE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
@@ -497,6 +504,7 @@ public final class ModBlockEntities {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ELECTROLYZER.get(), (electrolyzer, side) -> electrolyzer.outlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOOMERY.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRUCIBLE.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STEAM_BLOOMERY.get(), SidedInvWrapper::new);

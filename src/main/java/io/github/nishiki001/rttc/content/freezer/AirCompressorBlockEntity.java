@@ -13,7 +13,6 @@ import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -53,17 +52,7 @@ public class AirCompressorBlockEntity extends ElectricBlockEntity implements Des
             this.energy.use(WATTS);
             this.tank.fill(new FluidStack(ModFluids.COMPRESSED_AIR, AIR), IFluidHandler.FluidAction.EXECUTE);
         }
-        for (Direction side : Direction.values()) {
-            push(level, this.tanks, side, this.tank);
-        }
-    }
-
-    /** As much as goes in there. */
-    static void push(ServerLevel level, Neighbours<IFluidHandler> tanks, Direction side, SavedTank tank) {
-        IFluidHandler next = tank.isEmpty() ? null : tanks.at(level, side);
-        if (next != null) {
-            tank.drain(next.fill(tank.getFluid().copy(), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
-        }
+        this.tank.push(level, this.tanks);
     }
 
     private String problem() {

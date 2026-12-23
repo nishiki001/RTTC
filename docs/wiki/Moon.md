@@ -67,11 +67,11 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 ![Life support, solar panels, a lander and an outpost](images/moon.png)
 
-- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule and around a running life support, and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
-- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so put a life support into your greenhouse. It only runs while somebody is within 12 blocks, and so do your crops.
+- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so put a life support or an oxygen vent into your greenhouse. A life support only runs while somebody is within 12 blocks, and so do your crops.
 - No monsters.
 
 | Block | Where | Gives |
@@ -100,6 +100,20 @@ There is canned food, coffee, circuits, steel plates and batteries, and always o
 | Steel Plate | Battery | Steel Plate |
 
 Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
+
+### Oxygen Vent
+
+| | | |
+|---|---|---|
+| Steel Plate | Iron Bars | Steel Plate |
+| Glass Tank | Machine Casing | Glass Tank |
+| Steel Plate | Circuit | Steel Plate |
+
+Fills a **closed room** of up to 4096 blocks with air, on the Moon and under water. Put its grille facing into the room, and bring **200 W at 100 V** and **oxygen** (from an [Electrolyzer](Lightning.md#battery-cells)) to any other side. It uses 1 mB of oxygen a second for each 100 blocks, and only runs while somebody is within 64 blocks. A redstone signal switches it off.
+
+- **Build a sealed room:** solid walls, floor and roof, glass windows, closed doors and trapdoors all hold. Slabs hold as a floor or a roof, but not in a wall. Glass panes, fences and bars let air through. Pipes, cables, redstone cables and shafts can go through a wall without letting air out.
+- **Opening a door** doesn't cut the air off at once: the room keeps its air for 10 more seconds, long enough to walk through and shut it behind you.
+- Right-click it to see how many blocks it fills, or where a leak is open to the sky.
 
 ### Moon Field
 

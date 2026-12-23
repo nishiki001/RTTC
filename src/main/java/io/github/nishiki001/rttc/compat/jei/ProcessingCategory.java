@@ -16,6 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 
 /** What a machine without a screen does, how long it takes and how much power it needs. The same page for all of them. */
 final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecipeCategory<RecipeHolder<R>> {
@@ -62,7 +64,8 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
 
     /** Of the input, so that all of it is in the middle. */
     private int left(RecipeHolder<R> recipe) {
-        return 23 - recipe.value().extras().size() * EXTRA / 2;
+        int extras = recipe.value().extras().size() + (recipe.value().fluid().isEmpty() ? 0 : 1);
+        return 23 - extras * EXTRA / 2;
     }
 
     @Override
@@ -83,6 +86,11 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
             if (extra.chance() < 1) {
                 slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.rttc.chance", Math.round(extra.chance() * 100))));
             }
+        }
+        FluidStack fluid = recipe.value().fluid();
+        if (!fluid.isEmpty()) {
+            builder.addOutputSlot(left + OUTPUT + (recipe.value().extras().size() + 1) * EXTRA, 5).setStandardSlotBackground()
+                    .setFluidRenderer(FluidType.BUCKET_VOLUME, false, 16, 16).addFluidStack(fluid.getFluid(), fluid.getAmount());
         }
     }
 

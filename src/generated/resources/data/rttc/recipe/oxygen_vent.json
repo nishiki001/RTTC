@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:glass_tank"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "TMT",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:oxygen_vent"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "minecraft:water_bucket"
+  },
+  "oxygen": 1000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:bucket"
+  }
+}

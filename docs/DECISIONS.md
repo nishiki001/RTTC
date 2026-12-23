@@ -568,3 +568,4 @@
 - 2026-12-24: The **sentry gun** needs our own Bullets instead of arrows, and 1 kJ a shot. They hit at once, like the Tesla coil, so all the aiming ahead is gone, and Endermen feel them. **Monster machine**: 1000 V and 16 kW, one in 4 seconds, up to
   16 of a kind, and diamond blocks and an Eye of Ender in its recipe. **Passenger tube**: 64 tubes far, one upwards counts as 4 (Anton: endless ones would make the lift useless); whoever runs out of air is back at the entrance, so nobody is
   stuck in a shaft. Counted during the ride, so nothing has to search the tubes beforehand.
+- 2026-12-24: **Oxygen and sealed rooms**: the electrolyzer splits water buckets and moon dust into piped oxygen (excess escapes so a full tank never stops it), and the **Oxygen Vent** floods up to 4096 blocks with vanilla's `Shapes.mergedFaceOccludes` plus `#rttc:airtight` for pipes, cables and shafts through walls, keeping air for 10 seconds when a door opens.

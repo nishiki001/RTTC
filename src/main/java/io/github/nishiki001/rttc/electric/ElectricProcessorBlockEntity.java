@@ -84,6 +84,10 @@ public abstract class ElectricProcessorBlockEntity extends RecipeMachineBlockEnt
         }
     }
 
+    protected final boolean isWorking() {
+        return this.working;
+    }
+
     @Override
     public Component getDisplayName() {
         return getBlockState().getBlock().getName();

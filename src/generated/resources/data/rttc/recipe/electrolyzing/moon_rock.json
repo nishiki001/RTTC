@@ -1,0 +1,11 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "rttc:moon_dust"
+  },
+  "oxygen": 250,
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_rock"
+  }
+}

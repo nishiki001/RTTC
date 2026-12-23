@@ -32,6 +32,7 @@ import io.github.nishiki001.rttc.content.ender.EnderCrateBlock;
 import io.github.nishiki001.rttc.content.ender.EnderTankBlock;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
+import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
@@ -305,6 +306,7 @@ public final class ModBlocks {
     public static final DeferredBlock<RoadMarkingBlock> ROAD_ARROW = ModRegistries.BLOCKS.register("road_arrow", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AuraBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AuraBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
+    public static final DeferredBlock<OxygenVentBlock> OXYGEN_VENT = ModRegistries.BLOCKS.register("oxygen_vent", () -> new OxygenVentBlock(electricMachine()));
     public static final DeferredBlock<AuraBlock> MOON_FIELD = ModRegistries.BLOCKS.register("moon_field", () -> new AuraBlock(MoonFieldBlockEntity::new, () -> ParticleTypes.END_ROD, electricMachine()));
     public static final DeferredBlock<Block> MOON_LAMP = ModRegistries.BLOCKS.registerSimpleBlock("moon_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> 15));
     public static final DeferredBlock<ReturnCapsuleBlock> RETURN_CAPSULE = ModRegistries.BLOCKS.register("return_capsule", () -> new ReturnCapsuleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(-1, 3_600_000).noLootTable().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 10).sound(SoundType.METAL)));

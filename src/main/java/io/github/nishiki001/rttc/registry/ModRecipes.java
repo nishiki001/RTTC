@@ -80,7 +80,7 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<ElectrolyzingRecipe>> ELECTROLYZING =
             ModRegistries.RECIPE_TYPES.register("electrolyzing", () -> RecipeType.simple(RTTC.id("electrolyzing")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectrolyzingRecipe>> ELECTROLYZING_SERIALIZER =
-            ModRegistries.RECIPE_SERIALIZERS.register("electrolyzing", () -> new Serializer<>(ElectrolyzingRecipe::new));
+            ModRegistries.RECIPE_SERIALIZERS.register("electrolyzing", ElectrolyzingRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<CopyingRecipe>> COPYING =
             ModRegistries.RECIPE_TYPES.register("copying", () -> RecipeType.simple(RTTC.id("copying")));

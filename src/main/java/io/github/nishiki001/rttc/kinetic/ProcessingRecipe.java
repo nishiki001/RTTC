@@ -14,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** What a {@link ProcessorBlock} does: one kind of item in, one out, and maybe some extras. Each machine has its own subclass and recipe type. */
 public abstract class ProcessingRecipe extends SingleItemRecipe {
@@ -50,6 +51,11 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
     /** How many of the item it takes. */
     public int inputCount() {
         return 1;
+    }
+
+    /** A fluid that comes out besides the item, if any. */
+    public FluidStack fluid() {
+        return FluidStack.EMPTY;
     }
 
     /** Keeps it out of the recipe book, which has no page for it. */

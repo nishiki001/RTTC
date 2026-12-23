@@ -727,8 +727,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
-        electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK);
-        electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY);
+        electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK, 0);
+        electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
+        electrolyzing(output, Items.BUCKET, 1, Items.WATER_BUCKET, 1000);
+        electrolyzing(output, ModItems.MOON_ROCK, 1, ModBlocks.MOON_DUST, 250);
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);
         pressing(output, ModItems.COPPER_PLATE, Tags.Items.INGOTS_COPPER);
         pressing(output, ModItems.BRONZE_PLATE, ModTags.BRONZE_INGOTS);
@@ -752,9 +754,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, magnet).requires(dust, 3).requires(Tags.Items.INGOTS_IRON).unlockedBy("has_dust", has(dust)).save(output);
     }
 
-    private static void electrolyzing(RecipeOutput output, ItemLike metal, int count, ItemLike from) {
-        new SingleItemRecipeBuilder(RecipeCategory.MISC, ElectrolyzingRecipe::new, Ingredient.of(from), metal, count)
-                .unlockedBy("has_" + getItemName(from), has(from)).save(output, RTTC.id("electrolyzing/" + getItemName(metal)));
+    private static void electrolyzing(RecipeOutput output, ItemLike result, int count, ItemLike from, int oxygen) {
+        output.accept(RTTC.id("electrolyzing/" + getItemName(result)), new ElectrolyzingRecipe(Ingredient.of(from), new ItemStack(result, count), oxygen), null);
     }
 
     private static void pressing(RecipeOutput output, ItemLike plate, TagKey<Item> ingots) {
@@ -950,6 +951,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.OXYGEN_VENT).pattern("SBS").pattern("TMT").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('B', Items.IRON_BARS)
+                .define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.RECALL_DEVICE).pattern("XEX").pattern("CLC").pattern("SBS").define('X', ModItems.MOON_CRYSTAL).define('E', Items.ENDER_EYE).define('C', ModItems.CIRCUIT)
                 .define('L', ModItems.LINKING_TOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WRENCH).pattern("P P").pattern(" P ").pattern(" P ").define('P', ModTags.IRON_PLATES).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);

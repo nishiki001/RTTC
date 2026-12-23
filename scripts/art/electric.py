@@ -1285,6 +1285,26 @@ front("battery_bank_front", bank)
 front("bank_terminal", terminal)
 front("electrolyzer_front", electrolyzer(False))
 front("electrolyzer_front_on", electrolyzer(True))
+
+
+def oxygen_vent(lit):
+    """A round grille with dark slats in a light frame, lit pale blue while running."""
+    def pixel(x, y):
+        far = math.hypot(x - 7.5, y - 7.5)
+        if far > 6.2:
+            return None
+        if far > 5.1:
+            return shade(STEEL, 0.95 if x + y < 15 else 0.65)
+        if far > 4.6:
+            return (44, 48, 54)
+        if y % 2 == 0:
+            return (54, 58, 66)
+        return ((216, 238, 252) if far < 2.6 else (164, 208, 238)) if lit else (20, 24, 28)
+    return pixel
+
+
+front("oxygen_vent_front", oxygen_vent(False))
+front("oxygen_vent_front_on", oxygen_vent(True))
 for name, ramp in (("sodium", SODIUM), ("lithium", LITHIUM)):
     front(f"{name}_cell", lambda x, y: None if x in (0, 15) or y in (0, 15) else (44, 46, 52) if x % 5 == 0 or y in (1, 14)
           else shade(ramp, 0.85 - 0.18 * (x % 5)) if y > 3 else (150, 154, 162))

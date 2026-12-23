@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -25,6 +27,7 @@ import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
@@ -54,7 +57,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -225,6 +231,59 @@ public final class ElectricTests {
     @GameTest(template = EMPTY, timeoutTicks = 260)
     public static void electrolyzerMakesLithium(GameTestHelper h) {
         makes(h, ModBlocks.ELECTROLYZER.get(), Items.CLAY, ModItems.LITHIUM.get(), 1);
+    }
+
+    private static void runElectrolyzer(ElectrolyzerBlockEntity electrolyzer) {
+        for (int i = 0; i < ElectrolyzerBlockEntity.TICKS; i++) {
+            electrolyzer.port.give(ElectrolyzerBlockEntity.WATTS / 20.0, 0);
+            electrolyzer.serverTick();
+        }
+    }
+
+    /** Water bucket gives a bucket and 1000 mB, moon dust gives moon rock and 250 mB; a full tank never stops it, nothing goes in, it pushes out and is saved. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void electrolyzerMakesOxygen(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        for (Direction side : Direction.values()) {
+            IFluidHandler outlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), side);
+            h.assertTrue(outlet != null && outlet.fill(new FluidStack(ModFluids.OXYGEN, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "drain-only on " + side);
+        }
+        IFluidHandler outlet = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.UP);
+        electrolyzer.setItem(INPUT, new ItemStack(Items.WATER_BUCKET));
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(Items.BUCKET) && electrolyzer.getItem(INPUT).isEmpty(), "water bucket should leave a bucket");
+        h.assertTrue(outlet.getFluidInTank(0).is(ModFluids.OXYGEN) && outlet.getFluidInTank(0).getAmount() == 1000, "and 1000 mB of oxygen");
+
+        LevelChunk chunk = h.getLevel().getChunkAt(h.absolutePos(at));
+        chunk.setUnsaved(false);
+        FluidStack drained = outlet.drain(250, IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(drained.is(ModFluids.OXYGEN) && drained.getAmount() == 250 && chunk.isUnsaved(), "draining should mark the chunk");
+        CompoundTag saved = electrolyzer.saveWithoutMetadata(h.getLevel().registryAccess());
+        outlet.drain(750, IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(outlet.getFluidInTank(0).isEmpty(), "emptied");
+        electrolyzer.loadWithComponents(saved, h.getLevel().registryAccess());
+        h.assertTrue(outlet.getFluidInTank(0).is(ModFluids.OXYGEN) && outlet.getFluidInTank(0).getAmount() == 750, "tank should be saved");
+
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.setItem(INPUT, new ItemStack(ModBlocks.MOON_DUST.get()));
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.MOON_ROCK) && outlet.getFluidInTank(0).getAmount() == 1000, "moon dust gives moon rock and 250 mB");
+
+        electrolyzer.tank.setFluid(new FluidStack(ModFluids.OXYGEN, ElectrolyzerBlockEntity.CAPACITY));
+        electrolyzer.setItem(OUTPUT, ItemStack.EMPTY);
+        electrolyzer.setItem(INPUT, new ItemStack(Items.WATER_BUCKET));
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(Items.BUCKET) && electrolyzer.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY, "full tank must not stop it");
+
+        h.setBlock(at.east(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        h.runAfterDelay(25, () -> {
+            TankBlockEntity next = h.getBlockEntity(at.east());
+            h.assertTrue(next.tank.getFluid().is(ModFluids.OXYGEN) && next.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY && electrolyzer.tank.isEmpty(),
+                    "should push oxygen into the tank next to it, got " + next.tank.getFluidAmount());
+            h.succeed();
+        });
     }
 
     /** What leaves the accumulator arrives, but for 1% for every block of cable; and nothing goes in or out while nothing works. */
