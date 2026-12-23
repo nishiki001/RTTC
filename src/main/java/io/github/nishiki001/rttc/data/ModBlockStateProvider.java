@@ -270,12 +270,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         tunnelBoreHead();
         tunnelBore();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
-        ModelFile[] signal = {null, null};
-        for (int red = 0; red < 2; red++) {
-            String name = red == 0 ? "signal_rail" : "signal_rail_red";
-            signal[red] = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", modLoc("block/" + name)).renderType("cutout");
-        }
-        straightRail(ModBlocks.SIGNAL_RAIL.get(), "signal_rail", state -> signal[state.getValue(SignalRailBlock.RED) ? 1 : 0]);
+        Function<BlockState, String> signal = state -> "signal_rail" + switch (state.getValue(SignalRailBlock.WAY)) {
+            case BOTH -> "";
+            case UP -> "_up";
+            case DOWN -> "_down";
+        } + (state.getValue(SignalRailBlock.RED) ? "_red" : "");
+        straightRail(ModBlocks.SIGNAL_RAIL.get(), signal, state -> railModel(signal.apply(state), "", "rail_flat"));
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
         routingRail();
         whistle();
@@ -1852,18 +1852,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void straightRail(Block block, String name) {
-        ModelFile flat = models().withExistingParent(name, mcLoc("block/rail_flat")).texture("rail", modLoc("block/" + name)).renderType("cutout");
-        straightRail(block, name, state -> flat);
+        straightRail(block, state -> name, state -> railModel(name, "", "rail_flat"));
     }
 
-    private void straightRail(Block block, String name, Function<BlockState, ModelFile> flat) {
-        ResourceLocation texture = modLoc("block/" + name);
-        ModelFile up = models().withExistingParent(name + "_raised_ne", mcLoc("block/template_rail_raised_ne")).texture("rail", texture).renderType("cutout"),
-                down = models().withExistingParent(name + "_raised_sw", mcLoc("block/template_rail_raised_sw")).texture("rail", texture).renderType("cutout");
+    private ModelFile railModel(String name, String suffix, String parent) {
+        return models().withExistingParent(name + suffix, mcLoc("block/" + parent)).texture("rail", modLoc("block/" + name)).renderType("cutout");
+    }
+
+    /** names: of the texture, and of its models. */
+    private void straightRail(Block block, Function<BlockState, String> names, Function<BlockState, ModelFile> flat) {
         getVariantBuilder(block).forAllStatesExcept(state -> {
             RailShape shape = state.getValue(StraightRailBlock.SHAPE);
+            String name = names.apply(state);
             boolean alongX = shape == RailShape.EAST_WEST || shape == RailShape.ASCENDING_EAST || shape == RailShape.ASCENDING_WEST;
-            ModelFile model = !shape.isAscending() ? flat.apply(state) : shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST ? up : down;
+            boolean up = shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST;
+            ModelFile model = !shape.isAscending() ? flat.apply(state) : railModel(name, up ? "_raised_ne" : "_raised_sw", up ? "template_rail_raised_ne" : "template_rail_raised_sw");
             return ConfiguredModel.builder().modelFile(model).rotationY(alongX ? 90 : 0).build();
         }, StraightRailBlock.WATERLOGGED);
     }
@@ -1997,7 +2000,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             model.element().from(4, 1.05F, 4).to(12, 1.05F, 12).face(Direction.UP).uvs(4, 4, 12, 12).texture("#plate").tintindex(0).end();
             flat[on] = model;
         }
-        straightRail(ModBlocks.ROUTING_RAIL.get(), "routing_rail", state -> flat[state.getValue(RoutingRailBlock.POWERED) ? 1 : 0]);
+        straightRail(ModBlocks.ROUTING_RAIL.get(), state -> "routing_rail", state -> flat[state.getValue(RoutingRailBlock.POWERED) ? 1 : 0]);
     }
 
     private void whistle() {

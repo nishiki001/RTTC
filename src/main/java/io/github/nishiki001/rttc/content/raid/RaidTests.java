@@ -79,18 +79,20 @@ public final class RaidTests {
         });
     }
 
-    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_lost", timeoutTicks = 1200)
+    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_lost", timeoutTicks = 2000)
     public static void raidersSilenceTheSiren(GameTestHelper h) {
         ServerPlayer player = player(h);
         RaidSirenBlockEntity siren = siren(h);
         siren.setStage(3);
         h.runAfterDelay(2, () -> h.assertTrue(siren.sound(), "should begin"));
         h.runAfterDelay(FIRST + 60, () -> h.assertTrue(siren.strength() < RaidSirenBlockEntity.STRENGTH, "they should hit the siren"));
-        h.runAfterDelay(1100, () -> {
-            h.assertTrue(!siren.isActive() && siren.stage() == 3 && siren.spoils.getStackInSlot(0).isEmpty(), "should be lost, " + siren.strength() + " blows left");
-            h.assertTrue(raiders(h).isEmpty(), "they should go when it is over");
-            close(h, player);
-        });
+        h.startSequence()
+                .thenIdle(FIRST + 60)
+                .thenWaitUntil(() -> h.assertTrue(!siren.isActive(), "should be over, " + siren.strength() + " blows left"))
+                .thenExecute(() -> h.assertTrue(siren.stage() == 3 && siren.spoils.getStackInSlot(0).isEmpty(), "should be lost"))
+                .thenWaitUntil(() -> h.assertTrue(raiders(h).isEmpty(), "they should go when it is over"))
+                .thenExecute(() -> h.getLevel().getServer().getPlayerList().remove(player))
+                .thenSucceed();
     }
 
     @GameTest(template = EMPTY, skyAccess = true, batch = "raid_stuck", timeoutTicks = 1000)

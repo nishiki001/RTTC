@@ -91,6 +91,8 @@ Oil is rarely where you live. A train brings it home, and nobody has to be there
 5. **The [schedule](#schedules):** *Well*, until full. *Home*, until empty.
 6. **Fuel:** put a [Diesel Locomotive](#diesel-locomotive) in front and a [Mechanical Actuator](Pipes.md) with diesel beside it at home, where you make it.
 
+**More trains:** a train with four Tank Carts brings about 40 buckets a minute over 600 blocks. For three of them build two platforms with the same name at each end, a Signal Rail where each one begins, and a place [to pass each other](#signal-rail) in the middle: 110 buckets a minute.
+
 The pump at the well needs its chunks loaded, too: a [World Anchor](Gear.md#world-anchor) does that. The tank then fills up while you are far away.
 
 ## Schedules
@@ -117,7 +119,7 @@ A redstone signal at the station rail always sends it on. All other stations it 
 - It takes the shortest way, and turns round at the start if that is better.
 - Everybody on board hears a chime and reads the name of the station when the train stops, and the next stop when it leaves.
 - When there is no way, it waits, tells you so when you right-click it, and looks again every 10 seconds.
-- Several trains still need [Signal Rails](#signal-rail), also in front of junctions.
+- Several trains still need [Signal Rails](#signal-rail), also in front of junctions, and as many platforms at every stop as could be needed.
 - To take the schedule out, right-click the locomotive with a **Wrench**.
 
 ## Through portals
@@ -139,8 +141,13 @@ rail is red and gives a redstone signal.
 
 - It works both ways, so put one at **each end of a single track**, and trains take turns.
 - All rails that are connected belong together, also behind junctions. The more signals, the more trains can be on their way.
-- To let trains pass each other, build two tracks side by side with a Signal Rail at both ends of each, one track for each direction.
+- **One way:** right-click it with a **Wrench**, and trains may only go the way you are looking; an arrow shows it. Do it again to let them go both ways. Trains with a [schedule](#schedules) plan their way by the arrows.
+- **To let trains pass each other**, build two tracks side by side with a Signal Rail at both ends of each, and make one track one-way in one direction and the other one in the other. Without the arrows, trains from both sides take the shorter track, meet, and block each other.
+- The first train on a long new line may wait at the signal for a few seconds: it looks at the whole stretch once.
+- A stretch goes on behind a [portal](#through-portals) that trains have been through, so trains don't meet in it either.
 - It sees locomotives and carts on chains, not single minecarts.
+
+![Two trains pass each other on one-way tracks](images/train_passing.png)
 
 2 of them from 2 Rails, a Bronze Plate and a Redstone Torch.
 

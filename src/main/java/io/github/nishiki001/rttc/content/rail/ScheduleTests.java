@@ -6,6 +6,7 @@ import static io.github.nishiki001.rttc.content.rail.TrainTests.line;
 import static io.github.nishiki001.rttc.content.rail.TrainTests.locomotive;
 import static io.github.nishiki001.rttc.content.rail.TrainTests.rail;
 import static io.github.nishiki001.rttc.content.rail.TrainTests.special;
+import static io.github.nishiki001.rttc.content.rail.TrainTests.x;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -37,8 +38,12 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.NetherPortalBlock;
+import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.RailBlock;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -130,6 +135,77 @@ public final class ScheduleTests {
                 })
                 .thenWaitUntil(() -> h.assertTrue(isAt(h, locomotive, new BlockPos(0, Y, 3)), "should have gone back, is at " + where(h, locomotive)))
                 .thenSucceed();
+    }
+
+    /** The short way has a signal that points the other way, so it takes the long one. With both turned against it, it says so and waits. */
+    @GameTest(template = EMPTY, timeoutTicks = 900)
+    public static void trainObeysOneWaySignals(GameTestHelper h) {
+        for (int x = 0; x < 8; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        rail(h, 2, 4, RailShape.NORTH_SOUTH);
+        rail(h, 2, 5, RailShape.NORTH_EAST);
+        rail(h, 3, 5, RailShape.EAST_WEST);
+        rail(h, 5, 5, RailShape.EAST_WEST);
+        rail(h, 6, 5, RailShape.NORTH_WEST);
+        rail(h, 6, 4, RailShape.NORTH_SOUTH);
+        station(h, new BlockPos(7, Y, 3), RailShape.EAST_WEST, "one way end");
+        station(h, new BlockPos(0, Y, 3), RailShape.EAST_WEST, "one way start");
+        BlockPos north = new BlockPos(4, Y, 3), south = new BlockPos(4, Y, 5);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 4, 3, RailShape.EAST_WEST);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 4, 5, RailShape.EAST_WEST);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.WRENCH.get()));
+        player.setYHeadRot(90);
+        h.useBlock(north, player);
+        h.assertBlockProperty(north, SignalRailBlock.WAY, SignalRailBlock.Way.DOWN);
+        player.setYHeadRot(EAST);
+        h.useBlock(south, player);
+        h.assertBlockProperty(south, SignalRailBlock.WAY, SignalRailBlock.Way.UP);
+        SteamLocomotive locomotive = locomotive(h, 1.5, 3);
+        locomotive.exchange(schedule(Schedule.Leave.DONE, "one way end", "one way start"));
+        locomotive.start(EAST);
+        boolean[] seen = new boolean[2];
+        h.onEachTick(() -> {
+            seen[0] |= isAt(h, locomotive, north);
+            seen[1] |= isAt(h, locomotive, south);
+        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(isAt(h, locomotive, new BlockPos(7, Y, 3)), "should get to the end, is at " + where(h, locomotive)))
+                .thenExecute(() -> h.assertTrue(seen[1] && !seen[0], "by the long way"))
+                .thenExecute(() -> seen[1] = false)
+                .thenWaitUntil(() -> h.assertTrue(isAt(h, locomotive, new BlockPos(0, Y, 3)), "should come back, is at " + where(h, locomotive)))
+                .thenExecute(() -> h.assertTrue(seen[0] && !seen[1], "by the short way"))
+                .thenExecute(() -> {
+                    player.setYHeadRot(90);
+                    h.useBlock(south, player);
+                    h.assertBlockProperty(south, SignalRailBlock.WAY, SignalRailBlock.Way.DOWN);
+                })
+                .thenExecuteAfter(220, () -> {
+                    h.assertTrue(x(h, locomotive) < 4, "nobody lets it through, but it is at " + where(h, locomotive));
+                    h.useBlock(south, player);
+                    h.assertBlockProperty(south, SignalRailBlock.WAY, SignalRailBlock.Way.BOTH);
+                })
+                .thenWaitUntil(() -> h.assertTrue(isAt(h, locomotive, new BlockPos(7, Y, 3)), "should go now, is at " + where(h, locomotive)))
+                .thenSucceed();
+    }
+
+    /** Turned with a structure, it still lets trains go where it did. */
+    @GameTest(template = EMPTY)
+    public static void oneWaySignalTurnsWithItsRails(GameTestHelper h) {
+        for (RailShape shape : new RailShape[] {RailShape.NORTH_SOUTH, RailShape.EAST_WEST}) {
+            BlockState rail = ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, shape).setValue(SignalRailBlock.WAY, SignalRailBlock.Way.UP);
+            Direction way = shape == RailShape.NORTH_SOUTH ? Direction.NORTH : Direction.EAST;
+            for (Rotation rotation : Rotation.values()) {
+                Direction turned = rotation.rotate(way);
+                h.assertTrue(SignalRailBlock.lets(rail.rotate(rotation), turned) && !SignalRailBlock.lets(rail.rotate(rotation), turned.getOpposite()), way + " " + rotation);
+            }
+            for (Mirror mirror : Mirror.values()) {
+                Direction mirrored = mirror.mirror(way);
+                h.assertTrue(SignalRailBlock.lets(rail.mirror(mirror), mirrored) && !SignalRailBlock.lets(rail.mirror(mirror), mirrored.getOpposite()), way + " " + mirror);
+            }
+        }
+        h.succeed();
     }
 
     /** It stays where it is while there is no way, and goes as soon as there is one. */
@@ -325,13 +401,48 @@ public final class ScheduleTests {
                 .thenExecute(() -> carts(nether, there).stream().filter(c -> c instanceof Locomotive).forEach(c -> ((Locomotive) c).exchange(schedule(Schedule.Leave.DONE, "portal there", "portal here"))))
                 .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).size() == 3, "should come back, but there are "
                         + carts(nether, there).stream().map(c -> c.getType().toShortString() + " at " + c.position().subtract(Vec3.atLowerCornerOf(there)) + " " + (c instanceof Locomotive engine ? Trains.problem(engine) : "")).toList()))
-                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).stream().anyMatch(c -> isAt(h, c, new BlockPos(0, Y, 3))), "should stop here"))
+                .thenWaitUntil(() -> h.assertTrue(carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).stream().anyMatch(c -> isAt(h, c, new BlockPos(0, Y, 3))), "should stop here, but there are "
+                        + carts(h.getLevel(), h.absolutePos(new BlockPos(3, Y, 3))).stream().map(c -> c.getType().toShortString() + " at " + where(h, c) + (c instanceof Locomotive engine ? " " + Trains.describe(engine).getString() + " looks " + engine.heading() : "")).toList()))
                 .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 3, "should go there again"))
                 .thenExecute(() -> {
                     h.getLevel().getServer().getPlayerList().remove(player);
                     carts(nether, there).forEach(Entity::discard);
                     keep(nether, there, false);
                     Stations.name(nether, stop, "");
+                })
+                .thenSucceed();
+    }
+
+    /** One train has gone through and stands on the other side. A signal on this side keeps the next one back until it is gone, so they can't meet in the portal. */
+    @GameTest(template = EMPTY, timeoutTicks = 900, batch = "portal_signal")
+    public static void signalSeesThroughPortal(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos there = nether(h, nether), signal = new BlockPos(2, Y, 3);
+        rails(nether, there.east(), WAY);
+        nether.setBlock(there.east(5), Blocks.POWERED_RAIL.defaultBlockState().setValue(PoweredRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); // a stop
+        for (int x = 0; x < 6; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 2, 3, RailShape.EAST_WEST);
+        portal(h.getLevel(), h.absolutePos(new BlockPos(6, Y, 3)));
+        SteamLocomotive first = locomotive(h, 3.5, 3);
+        first.start(EAST);
+        SteamLocomotive[] second = new SteamLocomotive[1];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 1, "the first one should go through"))
+                .thenExecute(() -> {
+                    second[0] = locomotive(h, 0.5, 3);
+                    second[0].start(EAST);
+                })
+                .thenExecuteAfter(120, () -> {
+                    h.assertTrue(isAt(h, second[0], signal), "should wait at the signal, is at " + where(h, second[0]));
+                    h.assertBlockProperty(signal, SignalRailBlock.RED, true);
+                    carts(nether, there).forEach(Entity::discard);
+                })
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 1, "should go through now, is at " + where(h, second[0])))
+                .thenExecute(() -> {
+                    carts(nether, there).forEach(Entity::discard);
+                    keep(nether, there, false);
                 })
                 .thenSucceed();
     }

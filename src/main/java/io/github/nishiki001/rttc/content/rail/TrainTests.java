@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import java.util.stream.Stream;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
@@ -115,6 +116,22 @@ public final class TrainTests {
 
     static double x(GameTestHelper h, Entity entity) {
         return entity.getX() - h.absolutePos(BlockPos.ZERO).getX();
+    }
+
+    /** A fast one goes round a corner in one tick. Its front must still look the way it did, whichever way the corner goes and wherever it stood. */
+    @GameTest(template = EMPTY)
+    public static void frontStaysInFrontAtRightAngles(GameTestHelper h) {
+        SteamLocomotive engine = locomotive(h, 3.5, 3);
+        for (Direction before : Direction.Plane.HORIZONTAL) {
+            for (Direction way : new Direction[] {before, before.getClockWise(), before.getCounterClockWise()}) {
+                for (int front : new int[] {1, -1}) {
+                    Vec3 was = Vec3.atLowerCornerOf(before.getNormal()), is = Vec3.atLowerCornerOf(way.getNormal());
+                    engine.turn(was.scale(front));
+                    h.assertTrue(engine.follow(was, is).dot(is) * front > 0.99 && engine.heading().dot(is) * front > 0.99, "from " + before + " to " + way + ", front " + front);
+                }
+            }
+        }
+        h.succeed();
     }
 
     /** Around four corners again and again, without losing or pushing anybody. */
@@ -353,6 +370,44 @@ public final class TrainTests {
             h.assertTrue(first != second, "only one should go: " + x(h, east) + " and " + x(h, west));
             h.succeed();
         });
+    }
+
+    /** Nobody has ever been on a long stretch, and its middle isn't loaded. Still only one of two trains at its ends may go. */
+    @GameTest(template = EMPTY, timeoutTicks = 1200, batch = "long_stretch")
+    public static void signalKnowsLongStretch(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int length = 160;
+        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 200), east = west.east(length), middle = west.east(length / 2);
+        List<ChunkPos> ends = Stream.of(west, east).flatMap(end -> ChunkPos.rangeClosed(new ChunkPos(end), 1)).toList();
+        ends.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        for (int x = 0; x <= length; x++) {
+            BlockPos pos = west.east(x);
+            level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            boolean signal = x == 3 || x == length - 3;
+            level.setBlock(pos, signal ? ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST)
+                    : Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        SteamLocomotive[] trains = new SteamLocomotive[2];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(level.getChunkSource().getChunkNow(middle.getX() >> 4, middle.getZ() >> 4) == null, "the middle should not be loaded"))
+                .thenExecute(() -> {
+                    for (int i = 0; i < 2; i++) {
+                        trains[i] = fuelled(ModEntities.LOCOMOTIVE.get().create(level));
+                        trains[i].setPos(Vec3.atBottomCenterOf(i == 0 ? west : east).add(0, 0.0625, 0));
+                        level.addFreshEntity(trains[i]);
+                    }
+                })
+                .thenExecuteAfter(5, () -> {
+                    trains[0].start(EAST);
+                    trains[1].start(WEST);
+                })
+                .thenWaitUntil(() -> h.assertTrue(trains[0].getX() > west.getX() + 8 || trains[1].getX() < east.getX() - 8, "one should go"))
+                .thenExecuteAfter(40, () -> {
+                    h.assertTrue(trains[0].getX() < west.getX() + 4 || trains[1].getX() > east.getX() - 4, "but only one");
+                    trains[0].discard();
+                    trains[1].discard();
+                    ends.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                }).thenSucceed();
     }
 
     /** One that stands still doesn't hold the train up, and starting one starts them all the same way. */

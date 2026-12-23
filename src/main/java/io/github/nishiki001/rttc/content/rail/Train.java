@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.rail;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.Iterator;
@@ -59,6 +60,8 @@ final class Train {
     private Deque<Vec3> way = new ArrayDeque<>();
     private double[] behind;
     private Vec3 ahead; // which way the first one goes, horizontal
+    /** Which way each one went in the last tick, or zero. */
+    private Vec3[] before;
     private double speed;
     private boolean stopped; // by a signal or in a station
 
@@ -75,6 +78,9 @@ final class Train {
     private int waitsFor;
 
     final Autopilot autopilot;
+
+    /** It stands at a signal that lets nobody through this way. */
+    private boolean wrongWay;
 
     /** If it couldn't go through a portal, why not, and for how long it waits. */
     @Nullable
@@ -98,6 +104,8 @@ final class Train {
         this.carts = carts;
         this.incomplete = incomplete;
         this.held = carts.stream().map(AbstractMinecart::position).toArray(Vec3[]::new);
+        this.before = new Vec3[carts.size()];
+        Arrays.fill(this.before, Vec3.ZERO);
         findWay();
     }
 
@@ -194,13 +202,14 @@ final class Train {
                 cart.setDeltaMovement(Vec3.ZERO);
             }
             if (cart instanceof Locomotive engine) {
-                Vec3 heading = engine.follow(direction);
+                Vec3 heading = engine.follow(this.before[i].equals(Vec3.ZERO) ? direction : this.before[i], direction);
                 if (this.ahead.equals(Vec3.ZERO)) {
                     this.ahead = heading;
                 }
                 engines = true;
                 pull += !engine.isRunning() ? 0 : heading.dot(direction) < 0 ? -1 : 1;
             }
+            this.before[i] = direction;
         }
         this.waitsAtPortal = pull < 0 ? 0 : this.waitsAtPortal;
         this.stopped = pull >= 0 && (waitsAtPortal(first) || (pull > 0 || !engines) && (waitsInStation(first, engines, pilot) || waitsForWay(pilot) || waitsAtSignal(first, engines)) || pull > 0 && (isSignal(first) || first instanceof TunnelBore bore && bore.isRunning() && bore.dig(this.carts)));
@@ -273,7 +282,7 @@ final class Train {
 
     @Nullable
     String problem() {
-        return this.problem;
+        return this.wrongWay ? "wrong_way" : this.problem;
     }
 
     /** The locomotive with the schedule, if it runs. */
@@ -306,11 +315,19 @@ final class Train {
     private boolean waitsAtSignal(AbstractMinecart first, boolean pulled) {
         BlockPos pos = first.getCurrentRailPosition();
         ServerLevel level = (ServerLevel) first.level();
-        if (!level.getBlockState(pos).is(ModBlocks.SIGNAL_RAIL)) {
+        BlockState state = level.getBlockState(pos);
+        this.wrongWay = false;
+        if (!state.is(ModBlocks.SIGNAL_RAIL)) {
             this.signal = null;
             return false;
         }
         Direction side = Direction.getNearest(this.ahead.x, 0, this.ahead.z);
+        if (!SignalRailBlock.lets(state, side)) {
+            this.wrongWay = true;
+            this.signal = null;
+            this.autopilot.leaveRoute(); // somebody has turned the signal since; there may be another way
+            return true;
+        }
         if (this.signal == null || !this.signal.signal().equals(pos) || this.signal.side() != side) {
             this.signal = new Signals.End(pos, side);
             this.waitsFor = -1;
@@ -320,7 +337,7 @@ final class Train {
         }
         boolean red = this.waitsFor > 0;
         if (--this.waitsFor <= 0) {
-            this.waitsFor = Signals.of(level).enter(level, this.carts, pos, side) ? 0 : LOOK_INTERVAL;
+            this.waitsFor = Signals.of(level).enter(level, this.carts, pos, side);
             SignalRailBlock.show(level, pos, this.waitsFor > 0);
             if (red && this.waitsFor == 0 && !pulled) {
                 this.push = PUSH;
@@ -454,6 +471,8 @@ final class Train {
 
     private void turnAround() {
         int last = this.carts.size() - 1;
+        Vec3[] before = this.before.clone();
+        Arrays.setAll(this.before, i -> before[last - i].scale(-1));
         if (last == 0) {
             this.ahead = this.ahead.scale(-1);
             return;

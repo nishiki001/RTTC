@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Looks for the shortest way along the rails to a station, a few rails each tick. Where chunks aren't loaded it asks for them and goes on when they have come,
@@ -94,12 +95,17 @@ final class RouteSearch {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos next = place.rail.relative(side, 2);
             if (BlockNetworks.loadedChunk(place.level, next) == null) {
-                ChunkPos chunk = new ChunkPos(next);
-                place.level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
+                load(place.level, next);
                 loaded = false;
             }
         }
         return loaded;
+    }
+
+    /** Soon, and for a few seconds. */
+    static void load(ServerLevel level, BlockPos pos) {
+        ChunkPos chunk = new ChunkPos(pos);
+        level.getChunkSource().addRegionTicket(TICKET, chunk, 0, chunk);
     }
 
     private void goOn(Step step) {
@@ -112,7 +118,8 @@ final class RouteSearch {
             ways.stream().filter(way -> way != place.from).forEach(way -> add(step, way, true));
         } else {
             Direction way = Rails.through(place.level, place.rail, place.from);
-            if (way != null) {
+            BlockState state = place.level.getBlockState(place.rail);
+            if (way != null && (!(state.getBlock() instanceof SignalRailBlock) || SignalRailBlock.lets(state, way))) {
                 add(step, way, false);
             }
         }

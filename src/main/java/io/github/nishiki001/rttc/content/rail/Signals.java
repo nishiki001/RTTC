@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -21,26 +22,29 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Which train may be on which stretch of rails between {@link SignalRailBlock}s. A stretch is looked up only when a train comes to a signal,
- * so there is nothing to keep up to date when somebody changes the rails. A long one isn't loaded from end to end, though. For that,
- * this remembers which signals trains have come from and gone to, and the stretch that each train has entered.
+ * so there is nothing to keep up to date when somebody changes the rails. A long one isn't loaded from end to end, though. The first train that wants
+ * to go there waits until all of it has been seen once. From then on this remembers which signals belong together, and the stretch that each train has entered.
+ * A portal that trains know is an end like a signal, and the stretch goes on behind it.
  */
 final class Signals extends SavedData {
     private static final String FILE = "rttc_signals";
     private static final Factory<Signals> FACTORY = new Factory<>(Signals::new, Signals::load);
-    private static final int MOST_RAILS = 1024;
+    /** At once, and when it looks at a long stretch for the first time. */
+    private static final int MOST_RAILS = 1024, MOST_EXPLORED = 20000;
+    /** In ticks, until a train asks again. */
+    private static final int BUSY = 20, EXPLORING = 1;
 
-    /** One end of a stretch: a signal, and the side of it on which the stretch is. */
+    /** One end of a stretch: a signal or the last rail before a portal, and the side of it on which the stretch is. */
     record End(BlockPos signal, Direction side) {
         static final Codec<End> CODEC = RecordCodecBuilder.create(i -> i.group(
                 BlockPos.CODEC.fieldOf("signal").forGetter(End::signal), Direction.CODEC.fieldOf("side").forGetter(End::side)).apply(i, End::new));
     }
-
-    private record Stretch(Set<BlockPos> rails, Set<End> ends) {}
 
     private static final Codec<Map<UUID, End>> ENTERED = Codec.unboundedMap(UUIDUtil.STRING_CODEC, End.CODEC);
     private static final Codec<List<List<End>>> LINKS = End.CODEC.listOf().listOf();
@@ -49,26 +53,111 @@ final class Signals extends SavedData {
     private final Map<UUID, End> entered = new HashMap<>();
     /** Ends of the same stretch. */
     private final Map<End, Set<End>> links = new HashMap<>();
+    /** Stretches that are being looked at for the first time. Not saved. */
+    private final Map<End, Stretch> explored = new HashMap<>();
 
     static Signals of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
     }
 
-    /** A train is on a signal and wants to go on that way. If no other train is there, the stretch is its own from now on. */
-    boolean enter(ServerLevel level, List<AbstractMinecart> train, BlockPos signal, Direction ahead) {
+    /**
+     * A train is on a signal and wants to go on that way. Returns in how many ticks it should ask again. If that is 0, no other train is there, and the
+     * stretch is its own from now on.
+     */
+    int enter(ServerLevel level, List<AbstractMinecart> train, BlockPos signal, Direction ahead) {
         End end = new End(signal.immutable(), ahead), behind = new End(end.signal, ahead.getOpposite());
         End from = train.stream().map(c -> this.entered.get(c.getUUID())).filter(e -> e != null).findFirst().orElse(null);
         if (from != null && !from.equals(behind) && !from.signal.equals(end.signal)) {
             link(from, behind);
         }
-        Stretch stretch = stretch(level, end);
-        if (!isFree(level, train, stretch)) {
-            return false;
+        List<Part> parts = parts(level, end);
+        if (parts == null) {
+            return EXPLORING;
+        }
+        if (!parts.stream().allMatch(part -> of(part.level).isFree(part.level, train, part.stretch))) {
+            return BUSY;
         }
         train.forEach(c -> this.entered.remove(c.getUUID()));
         this.entered.put(train.getFirst().getUUID(), end);
         setDirty();
+        return 0;
+    }
+
+    /** It came out of a portal onto that rail. */
+    void arrive(AbstractMinecart first, BlockPos rail, Direction ahead) {
+        this.entered.put(first.getUUID(), new End(rail, ahead));
+        setDirty();
+    }
+
+    /** The stretch behind an end, and what belongs to it on the other side of portals. Null while some of it is explored. */
+    @Nullable
+    private static List<Part> parts(ServerLevel level, End start) {
+        RailMap map = RailMap.of(level.getServer());
+        List<Part> parts = new ArrayList<>();
+        Stretch first = of(level).stretch(level, start);
+        if (first == null) {
+            return null;
+        }
+        parts.add(new Part(level, first));
+        for (int i = 0; i < parts.size(); i++) {
+            Part part = parts.get(i);
+            for (End end : part.stretch.ends) {
+                RailMap.Gate exit = map.behind(new RailMap.Gate(GlobalPos.of(part.level.dimension(), end.signal), end.side.getOpposite()));
+                ServerLevel there = exit == null ? null : level.getServer().getLevel(exit.rail().dimension());
+                if (there == null) {
+                    continue;
+                }
+                End behind = new End(exit.rail().pos(), exit.way());
+                if (parts.stream().noneMatch(p -> p.level == there && p.stretch.ends.contains(behind))) {
+                    Stretch next = of(there).stretch(there, behind);
+                    if (next == null) {
+                        return null;
+                    }
+                    parts.add(new Part(there, next));
+                }
+            }
+        }
+        return parts;
+    }
+
+    /** With all of its ends, and those of its rails that are loaded. Null while it is explored. */
+    @Nullable
+    private Stretch stretch(ServerLevel level, End end) {
+        if (this.explored.containsKey(end) && !explore(level, end)) {
+            return null;
+        }
+        Stretch stretch = new Stretch(end);
+        if (!stretch.look(level, MOST_RAILS, false)) {
+            if (!this.links.containsKey(end) && !explore(level, end)) {
+                return null;
+            }
+            addLinked(stretch.ends);
+        }
+        return stretch;
+    }
+
+    /** Goes over all of it once, as fast as its chunks can be loaded, and remembers its ends. Returns whether it is done. */
+    private boolean explore(ServerLevel level, End end) {
+        Stretch stretch = this.explored.computeIfAbsent(end, Stretch::new);
+        if (!stretch.look(level, MOST_EXPLORED, true) && stretch.rails.size() < MOST_EXPLORED) {
+            return false;
+        }
+        this.explored.remove(end);
+        this.links.computeIfAbsent(end, e -> new HashSet<>());
+        stretch.ends.stream().filter(other -> !other.equals(end)).forEach(other -> link(end, other));
+        setDirty();
         return true;
+    }
+
+    private void addLinked(Set<End> ends) {
+        List<End> known = new ArrayList<>(ends);
+        for (int i = 0; i < known.size(); i++) {
+            for (End other : this.links.getOrDefault(known.get(i), Set.of())) {
+                if (ends.add(other)) {
+                    known.add(other);
+                }
+            }
+        }
     }
 
     private void link(End one, End other) {
@@ -88,56 +177,6 @@ final class Signals extends SavedData {
         return Trains.in(level).carts().noneMatch(c -> !own.contains(c.getUUID()) && stretch.rails.contains(c.getCurrentRailPosition()));
     }
 
-    /** All rails that are connected behind that end, up to the next signals. */
-    private Stretch stretch(ServerLevel level, End start) {
-        Set<BlockPos> rails = new HashSet<>();
-        Set<End> ends = new HashSet<>();
-        ends.add(start);
-        Deque<BlockPos> open = new ArrayDeque<>();
-        boolean complete = visit(level, start.signal, start.side, rails, ends, open);
-        while (!open.isEmpty() && rails.size() < MOST_RAILS) {
-            BlockPos rail = open.remove();
-            for (Direction side : Direction.Plane.HORIZONTAL) {
-                complete &= visit(level, rail, side, rails, ends, open);
-            }
-        }
-        if (!complete || !open.isEmpty()) {
-            List<End> known = new ArrayList<>(ends);
-            for (int i = 0; i < known.size(); i++) {
-                for (End other : this.links.getOrDefault(known.get(i), Set.of())) {
-                    if (ends.add(other)) {
-                        known.add(other);
-                    }
-                }
-            }
-        }
-        return new Stretch(rails, ends);
-    }
-
-    /** Looks at what is next to a rail on one side. Returns false if that isn't loaded. */
-    private static boolean visit(ServerLevel level, BlockPos rail, Direction side, Set<BlockPos> rails, Set<End> ends, Deque<BlockPos> open) {
-        BlockPos beside = rail.relative(side);
-        if (BlockNetworks.loadedChunk(level, beside) == null) {
-            return false;
-        }
-        boolean leads = Rails.leads(level, rail, side);
-        for (int y = -1; y <= 1; y++) {
-            BlockPos next = beside.above(y);
-            if (rails.contains(next) || !BaseRailBlock.isRail(level, next) || !leads && !Rails.leads(level, next, side.getOpposite())) {
-                continue;
-            }
-            if (level.getBlockState(next).getBlock() instanceof SignalRailBlock) {
-                if (Rails.leads(level, next, side.getOpposite())) {
-                    ends.add(new End(next, side.getOpposite()));
-                }
-            } else {
-                rails.add(next);
-                open.add(next);
-            }
-        }
-        return true;
-    }
-
     /** The cart doesn't exist any more. */
     void remove(AbstractMinecart cart) {
         if (this.entered.remove(cart.getUUID()) != null) {
@@ -145,8 +184,9 @@ final class Signals extends SavedData {
         }
     }
 
-    /** Signals have come or gone, so other ends belong together now. The next trains show which. */
+    /** Signals or known portals have come or gone, so other ends belong together now. The next train finds out. */
     void forgetLinks() {
+        this.explored.clear();
         if (!this.links.isEmpty()) {
             this.links.clear();
             setDirty();
@@ -176,5 +216,88 @@ final class Signals extends SavedData {
         tag.put("entered", ENTERED.encodeStart(NbtOps.INSTANCE, this.entered).getOrThrow());
         tag.put("links", LINKS.encodeStart(NbtOps.INSTANCE, links).getOrThrow());
         return tag;
+    }
+
+    private record Part(ServerLevel level, Stretch stretch) {}
+
+    /** All rails that are connected behind an end, up to the next signals and portals. */
+    private static final class Stretch {
+        private final End start;
+        private final Set<BlockPos> rails = new HashSet<>();
+        private final Set<End> ends = new HashSet<>();
+        private final Deque<BlockPos> open = new ArrayDeque<>();
+
+        private Stretch(End start) {
+            this.start = start;
+            this.ends.add(start);
+        }
+
+        /** Returns whether it has seen all of it. If it should load what isn't, it stops there and goes on next time. */
+        private boolean look(ServerLevel level, int most, boolean loads) {
+            boolean complete = true;
+            if (this.rails.isEmpty() && !isLoaded(level, this.start.signal, loads)) {
+                return false;
+            }
+            if (this.rails.isEmpty() && isPlainRail(level, this.start.signal)) { // before a portal
+                this.rails.add(this.start.signal);
+                this.open.add(this.start.signal);
+            } else if (this.rails.isEmpty()) {
+                complete = visit(level, this.start.signal, this.start.side, loads);
+            }
+            while (!this.open.isEmpty() && this.rails.size() < most && (complete || !loads)) {
+                BlockPos rail = this.open.peek();
+                boolean seen = true;
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    seen &= visit(level, rail, side, loads);
+                }
+                if (seen || !loads) {
+                    this.open.remove();
+                }
+                complete &= seen;
+            }
+            return complete && this.open.isEmpty();
+        }
+
+        /** Looks at what is next to a rail on one side. Returns false if that isn't loaded. */
+        private boolean visit(ServerLevel level, BlockPos rail, Direction side, boolean loads) {
+            BlockPos beside = rail.relative(side);
+            if (!isLoaded(level, beside, loads)) {
+                return false;
+            }
+            boolean leads = Rails.leads(level, rail, side), ends = leads;
+            for (int y = -1; y <= 1; y++) {
+                BlockPos next = beside.above(y);
+                if (this.rails.contains(next) || !BaseRailBlock.isRail(level, next) || !leads && !Rails.leads(level, next, side.getOpposite())) {
+                    ends &= !this.rails.contains(next);
+                    continue;
+                }
+                ends = false;
+                if (level.getBlockState(next).getBlock() instanceof SignalRailBlock) {
+                    if (Rails.leads(level, next, side.getOpposite())) {
+                        this.ends.add(new End(next, side.getOpposite()));
+                    }
+                } else {
+                    this.rails.add(next);
+                    this.open.add(next);
+                }
+            }
+            if (ends && RailMap.of(level.getServer()).behind(new RailMap.Gate(GlobalPos.of(level.dimension(), rail), side)) != null) {
+                this.ends.add(new End(rail, side.getOpposite()));
+            }
+            return true;
+        }
+
+        private static boolean isPlainRail(ServerLevel level, BlockPos pos) {
+            BlockState state = level.getBlockState(pos);
+            return state.getBlock() instanceof BaseRailBlock && !(state.getBlock() instanceof SignalRailBlock);
+        }
+
+        private static boolean isLoaded(ServerLevel level, BlockPos pos, boolean loads) {
+            boolean loaded = BlockNetworks.loadedChunk(level, pos) != null;
+            if (!loaded && loads) {
+                RouteSearch.load(level, pos);
+            }
+            return loaded;
+        }
     }
 }

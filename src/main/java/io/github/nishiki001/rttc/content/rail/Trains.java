@@ -359,7 +359,7 @@ public final class Trains {
         return false;
     }
 
-    /** Why its train can't go through a portal, or null. */
+    /** Why its train can't go on, or null. */
     @Nullable
     static String problem(Locomotive engine) {
         Train train = engine.level() instanceof ServerLevel level ? of(level).byCart.get(engine) : null;
@@ -370,7 +370,7 @@ public final class Trains {
     static Component describe(Locomotive engine) {
         Train train = engine.level() instanceof ServerLevel level ? of(level).byCart.get(engine) : null;
         if (train != null && train.problem() != null) {
-            return Component.translatable("message.rttc.train.portal." + train.problem());
+            return Component.translatable("message.rttc.train.problem." + train.problem());
         }
         return train == null || engine.nextStop() == null ? engine.status() : train.describe(engine.nextStop());
     }

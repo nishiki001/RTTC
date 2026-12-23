@@ -25,7 +25,7 @@ final class Rails {
         return leads(shape(level, pos), side);
     }
 
-    private static boolean leads(RailShape shape, Direction side) {
+    static boolean leads(RailShape shape, Direction side) {
         return switch (shape) {
             case NORTH_SOUTH, ASCENDING_NORTH, ASCENDING_SOUTH -> side.getAxis() == Direction.Axis.Z;
             case EAST_WEST, ASCENDING_EAST, ASCENDING_WEST -> side.getAxis() == Direction.Axis.X;

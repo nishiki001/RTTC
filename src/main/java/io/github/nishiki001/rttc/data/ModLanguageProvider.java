@@ -131,8 +131,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.schedule.leave.half_a_minute", "30 seconds");
         add("gui.rttc.schedule.leave.one_minute", "1 minute");
         add("gui.rttc.schedule.leave.five_minutes", "5 minutes");
-        add("message.rttc.train.portal.no_rails", "No rails next to the portal on the other side");
-        add("message.rttc.train.portal.not_free", "The rails on the other side of the portal are not free");
+        add("message.rttc.train.problem.wrong_way", "This Signal Rail lets trains through only the other way");
+        add("message.rttc.signal_rail.both", "Trains may go both ways");
+        add("message.rttc.signal_rail.one", "Trains may only go %s");
+        add("message.rttc.way.north", "north");
+        add("message.rttc.way.south", "south");
+        add("message.rttc.way.east", "east");
+        add("message.rttc.way.west", "west");
+        add("message.rttc.train.problem.no_rails", "No rails next to the portal on the other side");
+        add("message.rttc.train.problem.not_free", "The rails on the other side of the portal are not free");
         add("message.rttc.schedule.next", "Next stop: %s");
         add("message.rttc.schedule.no_way", "No way leads to %s that a train knows of");
         add("message.rttc.schedule.empty", "The schedule is empty. Right-click with it to write it");
@@ -140,7 +147,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steel_rail", "Steel Rail");
         add("block.rttc.routing_rail", "Routing Rail");
         add("block.rttc.signal_rail", "Signal Rail");
-        add("jei.rttc.signal_rail", "A train waits here while another train is on the rails ahead, up to the next signal rail. While it waits, the rail gives a redstone signal.");
+        add("jei.rttc.signal_rail", "A train waits here while another train is on the rails ahead, up to the next signal rail. While it waits, the rail gives a redstone signal. Right-click it with a Wrench to let trains go only the way you are looking.");
         add("jei.rttc.routing_rail", "Right-click it with a dye: it gives a redstone signal if the last train had a locomotive painted in that colour. Without a colour it gives a signal if the last train was loaded. Put it before a junction to send trains different ways.");
         add("item.rttc.copper_coil", "Copper Coil");
         add("item.rttc.circuit", "Circuit");

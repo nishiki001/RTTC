@@ -44,6 +44,8 @@ public abstract class Locomotive extends RailCart {
     /** 0 is none, then as in {@link DyeColor}. */
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.INT);
     private static final double SEAT_BACK = 0.3, SEAT_HEIGHT = 0.25;
+    /** The cosine of nearly a right angle. */
+    private static final double UNCLEAR = 0.3;
 
     private long lastPull = -1;
     /** The item with its {@link Schedule}, and which of the stops comes next. */
@@ -148,13 +150,20 @@ public abstract class Locomotive extends RailCart {
         Trains.drive(this);
     }
 
-    /** Turns with the rails, which lead this way or the opposite way here, and returns where its front points then. */
-    Vec3 follow(Vec3 rails) {
+    /**
+     * Turns with the train, which goes this way here, and returns where its front points then. A fast one takes a curve in one tick; at a right angle only the
+     * way that it went before tells whether it looks forwards or backwards.
+     */
+    Vec3 follow(Vec3 before, Vec3 way) {
         Vec3 heading = heading();
-        if (rails.equals(Vec3.ZERO)) {
+        if (way.equals(Vec3.ZERO)) {
             return heading;
         }
-        Vec3 turned = rails.dot(heading) < 0 ? rails.scale(-1) : rails;
+        double same = way.dot(heading);
+        if (Math.abs(same) < UNCLEAR) {
+            same = before.dot(heading);
+        }
+        Vec3 turned = same < 0 ? way.scale(-1) : way;
         if (turned.dot(heading) < 0.999) {
             turn(turned);
         }

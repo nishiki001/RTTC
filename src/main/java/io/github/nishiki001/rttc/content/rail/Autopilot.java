@@ -159,6 +159,14 @@ final class Autopilot {
         }
     }
 
+    /** Before a signal that lets nobody through: it looks for another way, but not every tick. */
+    void leaveRoute() {
+        if (this.route != null) {
+            this.route = null;
+            this.wait = 0;
+        }
+    }
+
     private void lost(ServerLevel level) {
         RailMap.of(level.getServer()).forget(this.route);
         forget();

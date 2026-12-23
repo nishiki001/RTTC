@@ -96,6 +96,13 @@ for name, lamp in (("signal_rail", [(90, 220, 70), (40, 150, 40)]), ("signal_rai
             edge = x in (5, 10) or y in (6, 9)
             signal.putpixel((x, y), (*((24, 24, 28) if edge else lamp[y - 7]), 255))
     signal.save(OUT / f"block/{name}.png", optimize=True)
+    arrow = vanilla("rail")  # for one way only
+    for y, row in enumerate("...xx... ..xLLx.. .xLLLLx. xLLLLLLx xxxLLxxx ..xLLx.. ..xLLx.. ..xxxx..".split()):
+        for x, c in enumerate(row):
+            if c != ".":
+                arrow.putpixel((x + 4, y + 4), (*((24, 24, 28) if c == "x" else lamp[0]), 255))
+    for way, im in (("up", arrow), ("down", arrow.transpose(Image.FLIP_TOP_BOTTOM))):
+        im.save(OUT / f"block/{name.replace('signal_rail', 'signal_rail_' + way)}.png", optimize=True)
 vanilla("rail").save(OUT / "block/routing_rail.png", optimize=True)
 for name, edge in (("routing_rail_plate", (70, 10, 10)), ("routing_rail_plate_on", (255, 40, 30))):  # tinted, so the plate itself is grey
     plate = Image.new("RGBA", (16, 16))

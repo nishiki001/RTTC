@@ -52,6 +52,8 @@ final class Crossing {
         RailMap.Gate in = new RailMap.Gate(GlobalPos.of(level.dimension(), BaseRailBlock.isRail(level, last) ? last : last.relative(way.getOpposite())), way);
         if (RailMap.of(level.getServer()).link(in, out)) {
             train.autopilot.forget();
+            Signals.of(level).forgetLinks();
+            Signals.of(there).forgetLinks();
         }
         train.turnEngines(ahead);
         List<AbstractMinecart> arrived = new ArrayList<>();
@@ -66,6 +68,7 @@ final class Crossing {
         });
         if (!arrived.isEmpty()) {
             Trains.in(there).arrive(new Train(arrived, false, train, ahead));
+            Signals.of(there).arrive(arrived.getFirst(), rail, out.way());
         }
         return null;
     }

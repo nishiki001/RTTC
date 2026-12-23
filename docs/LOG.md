@@ -115,3 +115,10 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** ten levels, a giant Husk in the last wave, spoils in the siren, a redstone signal for gates and alarms. They break no blocks.
 - **How to get it:** 2 copper plates, 3 iron plates, a note block and a lever.
 - **Not tried by hand:** fighting one yourself, and with several players. Sentry guns alone were simulated: one holds level 1, three just hold level 10, five hold it well.
+
+### One-Way Signals, and Trains Played for Hours
+- **What:** a Wrench turns a Signal Rail into a one-way signal with an arrow. Trains with a schedule plan their way by it, so two tracks side by side are a real passing place.
+- **Simulated for half an hour:** three diesel trains with four Tank Carts on 600 blocks of single track bring 110 buckets a minute, with nobody there. Without the arrows they blocked each other for ever.
+- **Bugs that this found, all fixed:** diesel trains now and then turned round in a curve; two trains could meet head-on on a long new line; trains could wait for each other on both sides of a portal; one last seed blocked the Fermenter for ever; the Cultivator said "It is working" over bare stone.
+- **How to get it:** Signal Rail and Wrench.
+- **Not tried by hand:** a real line of yours with several trains and portals.
