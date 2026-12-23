@@ -128,6 +128,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
     public static final DeferredItem<BlockItem> FLUID_EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_EXTRACTOR_PIPE);
+    public static final DeferredItem<BlockItem> KILN_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KILN_BRICKS);
+    public static final DeferredItem<Item> BRICK_DUST = ModRegistries.ITEMS.registerSimpleItem("brick_dust"), FIRE_CLAY = ModRegistries.ITEMS.registerSimpleItem("fire_clay");
     public static final DeferredItem<BlockItem> FIRE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FIRE_BRICKS);
     public static final DeferredItem<BlockItem> COKE_OVEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COKE_OVEN);
     public static final DeferredItem<BlockItem> BLAST_FURNACE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLAST_FURNACE);
@@ -361,6 +363,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREE_SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRIP_HAMMER));

@@ -5,13 +5,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The same as {@link ExtractorPipeBlock} for fluids. The network never pushes into what it touches. */
-public class FluidExtractorPipeBlock extends FluidPipeBlock implements EntityBlock {
+public class FluidExtractorPipeBlock extends FluidPipeBlock {
     public FluidExtractorPipeBlock(Properties properties) {
         super(properties);
     }

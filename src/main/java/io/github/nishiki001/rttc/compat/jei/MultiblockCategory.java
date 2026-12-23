@@ -56,7 +56,7 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
         int[] index = {1};
         page.multiblock.multiblock().materials().forEach((block, count) -> addBlock(builder, index[0]++, new ItemStack(block, count)));
         page.multiblock.multiblock().alternatives().forEach(block -> addBlock(builder, index[0]++, new ItemStack(block))
-                .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable("jei.rttc.multiblock.instead"))));
+                .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable(block == ModBlocks.AIR_HATCH.get() ? "jei.rttc.multiblock.instead" : "jei.rttc.multiblock.as_good"))));
     }
 
     private static IRecipeSlotBuilder addBlock(IRecipeLayoutBuilder builder, int index, ItemStack stack) {

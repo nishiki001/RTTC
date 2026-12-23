@@ -6,14 +6,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
-/** Never ticks and holds nothing: it only remembers the tanks around it. */
-public class FluidExtractorPipeBlockEntity extends BlockEntity implements Extractor {
+/** Remembers the tanks around it. */
+public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implements Extractor {
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
 
     public FluidExtractorPipeBlockEntity(BlockPos pos, BlockState state) {

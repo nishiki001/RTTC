@@ -29,6 +29,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ADOBE_BRICK.get());
         basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
+        basicItem(ModItems.BRICK_DUST.get());
+        basicItem(ModItems.FIRE_CLAY.get());
         basicItem(ModItems.TANNING_AGENT.get());
         basicItem(ModItems.FLAX_SEEDS.get());
         basicItem(ModItems.RICE.get());
@@ -150,7 +152,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());
-        simpleBlockItem(ModBlocks.SHEARER.get());
+        withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.FLOOD_GATE.get());
         simpleBlockItem(ModBlocks.LAUNCH_PAD.get());
@@ -202,7 +204,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
         for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "fluid_hatch",
-                "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "treated_planks",
+                "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "kiln_bricks", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "treated_planks",
                 "treated_stairs", "treated_slab", "asphalt", "asphalt_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));
         }

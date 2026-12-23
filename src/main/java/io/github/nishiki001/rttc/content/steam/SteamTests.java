@@ -326,13 +326,14 @@ public final class SteamTests {
     public static void largeBoilerIsWorthFour(GameTestHelper h) {
         build(h, ModBlocks.LARGE_BOILER.get());
         LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
-        BlockPos top = CONTROLLER.south().above(2), wall = CONTROLLER.above();
+        BlockPos top = CONTROLLER.south().above(3), wall = CONTROLLER.above();
         h.assertTrue(BoilerBlockEntity.at(h.getLevel(), h.absolutePos(CONTROLLER)) == null, "gives steam only at the top");
         IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
         IFluidHandler above = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(top), Direction.UP);
         h.assertTrue(above.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "water goes in at the back");
         h.assertTrue(back.fill(new FluidStack(Fluids.WATER, 20000), IFluidHandler.FluidAction.EXECUTE) == 16000, "should hold 16 buckets");
         boiler.fuel.insertItem(0, new ItemStack(Items.COAL, 2), false);
+        set(h, boiler, "heat", BoilerTier.BRONZE.warmUp);
         h.runAfterDelay(100, () -> {
             int steam = get(h, boiler, "steam"), used = 1600 - get(h, boiler, "burning");
             h.assertTrue(steam >= 98 * 8 && steam <= 102 * 8, "should make 8 a tick, got " + steam);
@@ -341,7 +342,7 @@ public final class SteamTests {
         });
         h.runAfterDelay(125, () -> { // it looks once a second
             h.setBlock(top.above(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
-            set(h, boiler, "steam", BoilerBlockEntity.READY * LargeBoilerBlockEntity.SIZE);
+            set(h, boiler, "steam", BoilerBlockEntity.READY * BoilerTier.BRONZE.size);
         });
         h.runAfterDelay(150, () -> {
             h.assertTrue(tankAt(h, top.above()).isEmpty() && !h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT), "should stand still without a wall");
@@ -349,6 +350,38 @@ public final class SteamTests {
         });
         h.runAfterDelay(195, () -> {
             h.assertTrue(tankAt(h, top.above()).getFluid().is(ModFluids.STEAM.get()), "should push steam into the tank");
+            h.succeed();
+        });
+    }
+
+    /** Cold, it makes little steam; hot, twice as much as one of bronze. Without a fire it cools down again, but slowly. */
+    @GameTest(template = EMPTY, timeoutTicks = 320)
+    public static void largeBoilersHeatUp(GameTestHelper h) {
+        build(h, ModBlocks.STEEL_BOILER.get());
+        LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
+        boiler.tank.fill(new FluidStack(Fluids.WATER, 100_000), IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(boiler.tank.getFluidAmount() == 32000, "should hold 32 buckets");
+        boiler.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
+        h.runAfterDelay(100, () -> {
+            int heat = get(h, boiler, "heat"), steam = get(h, boiler, "steam");
+            h.assertTrue(heat >= 98 && heat <= 102 && steam < 100, "should still be cold, got " + heat + " and " + steam);
+            h.assertTrue(boiler.describe().getContents() instanceof TranslatableContents text && text.getKey().equals("message.rttc.boiler.warming"), "and say so: " + boiler.describe());
+            set(h, boiler, "heat", BoilerTier.STEEL.warmUp);
+            set(h, boiler, "steam", 0);
+        });
+        h.runAfterDelay(150, () -> {
+            int steam = get(h, boiler, "steam");
+            h.assertTrue(steam >= 48 * 16 && steam <= 52 * 16, "should make 16 a tick, got " + steam);
+            boiler.tank.drain(100_000, IFluidHandler.FluidAction.EXECUTE);
+        });
+        h.runAfterDelay(250, () -> {
+            int lost = BoilerTier.STEEL.warmUp - get(h, boiler, "heat");
+            h.assertTrue(lost >= 23 && lost <= 27, "should cool down slowly, lost " + lost);
+            set(h, boiler, "heat", BoilerTier.STEEL.warmUp);
+            set(h, boiler, "steam", BoilerBlockEntity.FULL * BoilerTier.STEEL.size);
+        });
+        h.runAfterDelay(300, () -> {
+            h.assertTrue(get(h, boiler, "heat") == BoilerTier.STEEL.warmUp, "a full one should stay hot");
             h.succeed();
         });
     }

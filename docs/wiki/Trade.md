@@ -36,7 +36,7 @@ What they may order, and what they pay a new office:
 | Coffee | 8 | 6 |
 | Asphalt | 64 | 7 |
 | Flour | 32 | 3 |
-| Fire Bricks | 16 | 6 |
+| Kiln Bricks | 16 | 6 |
 | Dynamite | 16 | 7 |
 | Battery | 4 | 10 |
 | Glass | 64 | 5 |

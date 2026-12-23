@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "rttc:block/coke_oven_front_on",
-    "side": "rttc:block/fire_bricks",
-    "top": "rttc:block/fire_bricks"
+    "side": "rttc:block/kiln_bricks",
+    "top": "rttc:block/kiln_bricks"
   }
 }

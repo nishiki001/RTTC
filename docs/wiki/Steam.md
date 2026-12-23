@@ -18,21 +18,31 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 
 ## Large Boiler
 
-As much steam as four boilers, enough for **eight** users, with the coal of three. It holds 16 buckets of water.
+A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and 4 high**.
 
-You need **23 Bronze Casings, 2 Fluid Hatches and 1 Large Boiler block** ([recipes](Recipes.md#shafts-and-machines)). `C` is Bronze Casing, `H` a Fluid Hatch, `B` the
-Large Boiler block, `.` stays empty.
-
-| Layer 1 (ground) | Layer 2 | Layer 3 (top) |
+| | Large Boiler | Large Steel Boiler |
 |---|---|---|
-| `C H C` | `C C C` | `C C C` |
-| `C C C` | `C . C` | `C H C` |
-| `C B C` | `C C C` | `C C C` |
+| Steam for | **8** users, like 4 small boilers | **16** users, like 8 small boilers |
+| Burns the coal of | 3 small boilers | 5 small boilers |
+| Holds | 16 buckets of water | 32 buckets of water |
+| Hot after | 1 minute of fire | 1.5 minutes of fire |
+| `F`, the firebox | 7 Bronze-Encased Adobe Bricks | 7 [Fire Bricks](Coke-and-Steel.md#fire-bricks) |
+| `C`, the walls | 24 Bronze Casings | 24 Machine Casings |
+| `H` | 2 Fluid Hatches | 2 Fluid Hatches |
 
+`B` is the block of the boiler itself ([recipes](Recipes.md#shafts-and-machines)), `.` stays empty.
+
+| Layer 1 (ground) | Layers 2 and 3 | Layer 4 (top) |
+|---|---|---|
+| `F H F` | `C C C` | `C C C` |
+| `F F F` | `C . C` | `C H C` |
+| `F B F` | `C C C` | `C C C` |
+
+- It has to **heat up**: a cold one makes hardly any steam, and more with every second of fire. A full boiler stays hot. One without coal or water cools down again, four times as slowly.
 - **Water** goes in at the hatch at the back, through a pipe or from a pump, or with a bucket at the front.
 - **Coal** goes in at the front, by hand, hopper or item pipe.
 - **Steam** comes out of the hatch on top, into a [fluid pipe](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
-- When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing.
+- When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing, or how far it has heated up.
 
 ## Steam Engine
 

@@ -15,28 +15,25 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** The controller of a boiler of bronze casing: water goes in at the back, steam comes out of the top. */
+/** The controller of a big boiler: water goes in at the back, steam comes out of the top. */
 public class LargeBoilerBlock extends BoilerBlock implements MultiblockController {
-    public static final MapCodec<LargeBoilerBlock> CODEC = simpleCodec(LargeBoilerBlock::new);
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("BHB", "BBB", "BCB")
-            .layer("BBB", "B.B", "BBB")
-            .layer("BBB", "BHB", "BBB")
-            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('H', ModBlocks.FLUID_HATCH).clear('.')
-            .build();
+    public final BoilerTier tier;
+    private final MapCodec<LargeBoilerBlock> codec;
 
-    public LargeBoilerBlock(Properties properties) {
+    public LargeBoilerBlock(BoilerTier tier, Properties properties) {
         super(properties);
+        this.tier = tier;
+        this.codec = simpleCodec(p -> new LargeBoilerBlock(tier, p));
     }
 
     @Override
     public MultiblockPattern multiblock() {
-        return PATTERN;
+        return this.tier.pattern;
     }
 
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
+        return this.codec;
     }
 
     @Override
@@ -54,7 +51,7 @@ public class LargeBoilerBlock extends BoilerBlock implements MultiblockControlle
 
     /** The hatch in the middle of the top layer. */
     static BlockPos steamHatch(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(FACING).getOpposite()).above(2);
+        return pos.relative(state.getValue(FACING).getOpposite()).above(3);
     }
 
     static BlockPos waterHatch(BlockState state, BlockPos pos) {

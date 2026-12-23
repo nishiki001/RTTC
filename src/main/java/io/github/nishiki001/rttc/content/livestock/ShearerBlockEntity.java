@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.livestock;
 
+import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -18,9 +20,19 @@ public class ShearerBlockEntity extends GathererBlockEntity {
     /** Ticks for one sheep at 1 rad/s. */
     private static final int SHEEP_WORK = 60;
     private int progress;
+    private final Spin roller = new Spin(24);
 
     public ShearerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SHEARER.get(), pos, state, POWER);
+    }
+
+    void clientTick() {
+        this.roller.tick(getBlockState().getValue(KineticPart.TURNING));
+    }
+
+    /** Of the roller with the blades, in degrees, for the renderer. */
+    public float angle(float partialTick) {
+        return this.roller.angle(partialTick);
     }
 
     @Override

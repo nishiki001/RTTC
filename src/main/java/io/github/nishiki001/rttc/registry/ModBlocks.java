@@ -114,6 +114,7 @@ import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
+import io.github.nishiki001.rttc.content.steam.BoilerTier;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.PumpBlock;
 import io.github.nishiki001.rttc.content.steam.StampMillBlock;
@@ -227,7 +228,9 @@ public final class ModBlocks {
     public static final DeferredBlock<BoilerBlock> BOILER = ModRegistries.BLOCKS.register("boiler",
             () -> new BoilerBlock(steamMachine().lightLevel(s -> s.getValue(BoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<LargeBoilerBlock> LARGE_BOILER = ModRegistries.BLOCKS.register("large_boiler",
-            () -> new LargeBoilerBlock(steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
+            () -> new LargeBoilerBlock(BoilerTier.BRONZE, steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<LargeBoilerBlock> STEEL_BOILER = ModRegistries.BLOCKS.register("steel_boiler",
+            () -> new LargeBoilerBlock(BoilerTier.STEEL, electricMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));
@@ -302,11 +305,14 @@ public final class ModBlocks {
     public static final DeferredBlock<PumpBlock> PUMP = ModRegistries.BLOCKS.register("pump", () -> new PumpBlock(steamMachine()));
     public static final DeferredBlock<DrillBlock> DRILL = ModRegistries.BLOCKS.register("drill", () -> new DrillBlock(steamMachine()));
 
-    /** Adobe bricks fired a second time: the walls of what gets hotter than a bloomery. */
+    /** Adobe bricks fired a second time: the walls of the coke oven. */
+    public static final DeferredBlock<Block> KILN_BRICKS = ModRegistries.BLOCKS.register("kiln_bricks",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_BROWN)));
+    /** With something from the Nether in them: the walls of the blast furnace. */
     public static final DeferredBlock<Block> FIRE_BRICKS = ModRegistries.BLOCKS.register("fire_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ)));
     public static final DeferredBlock<CokeOvenBlock> COKE_OVEN = ModRegistries.BLOCKS.register("coke_oven",
-            () -> new CokeOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(CokeOvenBlock.LIT) ? 13 : 0)));
+            () -> new CokeOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.TERRACOTTA_BROWN).lightLevel(s -> s.getValue(CokeOvenBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<BlastFurnaceBlock> BLAST_FURNACE = ModRegistries.BLOCKS.register("blast_furnace",
             () -> new BlastFurnaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.QUARTZ).lightLevel(s -> s.getValue(BlastFurnaceBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<Block> STEEL_BLOCK = ModRegistries.BLOCKS.register("steel_block",
@@ -447,7 +453,7 @@ public final class ModBlocks {
 
     /** Stairs, slabs and walls of our stones, as strong as those are. */
     public static final Masonry BRONZE_CASINGS = masonry(BRONZE_CASING);
-    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
+    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
 
     public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
 

@@ -228,6 +228,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('C', ModItems.BRONZE_CASING).define('B', ModBlocks.BOILER)
                 .unlockedBy("has_boiler", has(ModBlocks.BOILER))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEEL_BOILER)
+                .pattern(" C ").pattern("CBC").pattern(" C ")
+                .define('C', ModItems.MACHINE_CASING).define('B', ModBlocks.BOILER)
+                .unlockedBy("has_casing", has(ModItems.MACHINE_CASING))
+                .save(output);
         steamHearth(output, ModItems.STEAM_BLOOMERY, ModItems.BLOOMERY);
         steamHearth(output, ModItems.STEAM_CRUCIBLE, ModItems.CRUCIBLE);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PUMP.get())
@@ -699,15 +704,22 @@ public class ModRecipeProvider extends RecipeProvider {
                         .unlockedBy("has_item", has(item)).save(output, RTTC.id("copying/" + getItemName(item))));
     }
 
+    /** Bricks out of a furnace, or twice as fast out of vanilla's blast furnace. */
+    private static void fired(RecipeOutput output, ItemLike from, ItemLike to) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(from), RecipeCategory.BUILDING_BLOCKS, to, 0.1F, 200).unlockedBy(getHasName(from), has(from)).save(output);
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(from), RecipeCategory.BUILDING_BLOCKS, to, 0.1F, 100).unlockedBy(getHasName(from), has(from))
+                .save(output, RTTC.id(getItemName(to) + "_from_blasting"));
+    }
+
     private static void coking(RecipeOutput output) {
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.FIRE_BRICKS, 0.1F, 200)
-                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS)).save(output);
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(ModItems.ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.FIRE_BRICKS, 0.1F, 100)
-                .unlockedBy("has_adobe_bricks", has(ModItems.ADOBE_BRICKS)).save(output, RTTC.id("fire_bricks_from_blasting"));
+        fired(output, ModItems.ADOBE_BRICKS, ModItems.KILN_BRICKS);
+        fired(output, ModItems.FIRE_CLAY, ModItems.FIRE_BRICKS);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FIRE_CLAY, 4).requires(Items.CLAY_BALL, 4).requires(ModItems.BRICK_DUST, 4)
+                .requires(Ingredient.of(Items.BLAZE_POWDER, Items.MAGMA_CREAM)).unlockedBy("has_brick_dust", has(ModItems.BRICK_DUST)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COKE_OVEN)
                 .pattern("FPF").pattern("F F").pattern("FPF")
-                .define('F', ModItems.FIRE_BRICKS).define('P', ModTags.IRON_PLATES)
-                .unlockedBy("has_fire_bricks", has(ModItems.FIRE_BRICKS)).save(output);
+                .define('F', ModItems.KILN_BRICKS).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_kiln_bricks", has(ModItems.KILN_BRICKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BLAST_FURNACE)
                 .pattern("FFF").pattern("FBF").pattern("FFF")
                 .define('F', ModItems.FIRE_BRICKS).define('B', ModItems.BLOOMERY)
@@ -902,6 +914,7 @@ public class ModRecipeProvider extends RecipeProvider {
         milling(output, Items.SUGAR_CANE, Items.SUGAR, 2);
         milling(output, Items.WHEAT, ModItems.FLOUR.get(), 1);
         milling(output, Items.COBBLESTONE, Items.GRAVEL, 1);
+        milling(output, Items.BRICK, ModItems.BRICK_DUST.get(), 1);
         milling(output, Items.GRAVEL, Items.SAND, 1);
         milling(output, Items.DANDELION, Items.YELLOW_DYE, 2);
         milling(output, Items.SUNFLOWER, Items.YELLOW_DYE, 4);

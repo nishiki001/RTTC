@@ -221,6 +221,16 @@ for y in range(16):
         r, g, b, a = flour.getpixel((x, y))
         flour.putpixel((x, y), (round(r * 0.97), round(g * 0.91), round(b * 0.76), a))
 flour.save(OUT.parent / "item" / "flour.png")
+for name, source, dark, light in (("brick_dust", "gunpowder", (92, 40, 28), (206, 116, 88)), ("fire_clay", "clay_ball", (112, 84, 62), (238, 208, 168))):
+    im = Image.open(art.open(f"assets/minecraft/textures/item/{source}.png")).convert("RGBA")
+    greys = [sum(p[:3]) / 3 for p in im.getdata() if p[3]]
+    for y in range(16):
+        for x in range(16):
+            *rgb, a = im.getpixel((x, y))
+            if a:
+                level = (sum(rgb) / 3 - min(greys)) / (max(greys) - min(greys))
+                im.putpixel((x, y), (*(round(d + (l - d) * level) for d, l in zip(dark, light)), a))
+    im.save(OUT.parent / "item" / f"{name}.png", optimize=True)
 
 lining = vanilla("iron_block").convert("RGBA")
 for y in range(16):

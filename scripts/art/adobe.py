@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from adobe_colours import FIRE_BRICK, FIRED
+from adobe_colours import FIRE_BRICK, FIRED, KILN_BRICK
 
 ROOT = Path(__file__).resolve().parents[2]
 TEXTURES = ROOT / "src/main/resources/assets/rttc/textures"
@@ -69,6 +69,7 @@ def hatch(block):
 
 
 bricks = recolour("adobe_bricks", FIRED, None, 35, 230)
+kiln_bricks = recolour("adobe_bricks", KILN_BRICK, None, 35, 230)
 fire_bricks = recolour("adobe_bricks", FIRE_BRICK, None, 35, 230)
 for name, im in {
     "block/adobe_bricks": bricks,
@@ -77,9 +78,10 @@ for name, im in {
     "block/air_hatch_front": hatch(bricks),
     "block/crucible_front": front(bricks, False, 2, 10),
     "block/crucible_front_on": front(bricks, True, 2, 10),
+    "block/kiln_bricks": kiln_bricks,
     "block/fire_bricks": fire_bricks,
-    "block/coke_oven_front": front(fire_bricks, False, 5, 8),
-    "block/coke_oven_front_on": front(fire_bricks, True, 5, 8),
+    "block/coke_oven_front": front(kiln_bricks, False, 5, 8),
+    "block/coke_oven_front_on": front(kiln_bricks, True, 5, 8),
     "block/blast_furnace_front": front(fire_bricks, False, 3, 8),
     "block/blast_furnace_front_on": front(fire_bricks, True, 3, 8),
     "item/adobe": recolour("adobe", DAMP, DAMP_STRAW, 72, 215),

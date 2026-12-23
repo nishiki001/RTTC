@@ -122,6 +122,9 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.EXTRACTOR_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TANK.get(), TankRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.FLUID_PIPE.get(), FluidPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.FLUID_EXTRACTOR_PIPE.get(), FluidPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SHEARER.get(), ShearerRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
         });
         modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() {
@@ -200,6 +203,7 @@ public final class RTTCClient {
             e.register(QuarryRenderer.BEAM_END);
             e.register(QuarryRenderer.POST_TOP);
             ItemPipeRenderer.sleeves().forEach(e::register);
+            e.register(ShearerRenderer.ROLLER);
             e.register(NuclearRenderers.FUEL_ROD);
             e.register(NuclearRenderers.CHANNEL);
             e.register(NuclearRenderers.REFLECTOR);

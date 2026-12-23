@@ -1,15 +1,15 @@
 # Coke and Steel
 
-## Fire Bricks
+## Kiln Bricks
 
-Adobe Bricks **fired a second time**: put the blocks into a furnace, one gives one. They are the walls of everything that gets hotter than a bloomery.
+Adobe Bricks **fired a second time**: put the blocks into a furnace, one gives one. The coke oven is built of them.
 
 ## Coke Oven
 
 Bakes coal into **coke**, which burns twice as long as coal. It needs no fuel and no power, only a [Fluid Hatch](Steam.md#large-boiler), so you need bronze first.
 
-You need **24 Fire Bricks blocks, 1 Fluid Hatch and 1 Coke Oven block** ([recipes](Recipes.md#coke-and-steel)). `F` is Fire Bricks, `H` the Fluid Hatch, `O` the Coke
-Oven block, `.` stays empty.
+You need **24 Kiln Bricks blocks, 1 Fluid Hatch and 1 Coke Oven block** ([recipes](Recipes.md#coke-and-steel)). `F` is Kiln Bricks, `H` the Fluid Hatch, `O` the Coke
+Oven block, `.` stays empty. An old oven of Fire Bricks still works.
 
 | Layer 1 (ground) | Layer 2 | Layer 3 (top) |
 |---|---|---|
@@ -31,6 +31,16 @@ Oven block, `.` stays empty.
 ## Creosote
 
 Dark oil. 1 bucket and 8 planks make 8 **Treated Planks**, which never burn. There are stairs and slabs of them too. A bucket of creosote also burns as long as 3 coal in a furnace.
+
+## Fire Bricks
+
+They stand the heat that makes steel, and for that they need something **from the Nether**: blaze powder or magma cream.
+
+1. Grind bricks (the item, from clay balls in a furnace) into **Brick Dust** in a [millstone](Water-Power.md) or macerator.
+2. Craft 4 Clay Balls, 4 Brick Dust and 1 Blaze Powder or Magma Cream into 4 **Fire Clay**.
+3. Smelt it: each gives a Fire Bricks **block**.
+
+The blast furnace takes 39 of them: 80 clay balls (half of them for the bricks) and 10 blaze powder, which is 3 blaze rods in a millstone.
 
 ## Blast Furnace
 

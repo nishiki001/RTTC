@@ -120,8 +120,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.WORKBENCH.get(), state -> workbenchModel);
         bellows();
         agitatedVat();
-        boiler(ModBlocks.BOILER.get(), "boiler", "boiler_top");
-        boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing");
+        boiler(ModBlocks.BOILER.get(), "boiler", "bronze_casing", "boiler_top");
+        boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing", "bronze_casing");
+        boiler(ModBlocks.STEEL_BOILER.get(), "steel_boiler", "machine_casing", "machine_casing");
         steamEngine();
         tripHammer();
         stampMill();
@@ -130,6 +131,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.FLUID_HATCH.get());
+        simpleBlock(ModBlocks.KILN_BRICKS.get());
         simpleBlock(ModBlocks.FIRE_BRICKS.get());
         cokeOven();
         bloomery(ModBlocks.BLAST_FURNACE.get(), "blast_furnace", "fire_bricks");
@@ -331,7 +333,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void cokeOven() {
-        ModelFile off = hearth("coke_oven", "coke_oven_front", "fire_bricks"), on = hearth("coke_oven_on", "coke_oven_front_on", "fire_bricks");
+        ModelFile off = hearth("coke_oven", "coke_oven_front", "kiln_bricks"), on = hearth("coke_oven_on", "coke_oven_front_on", "kiln_bricks");
         horizontalBlock(ModBlocks.COKE_OVEN.get(), state -> state.getValue(FireboxBlock.LIT) ? on : off);
     }
 
@@ -538,8 +540,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/stone"));
     }
 
-    private void boiler(Block block, String name, String top) {
-        ResourceLocation casing = modLoc("block/bronze_casing"), above = modLoc("block/" + top);
+    private void boiler(Block block, String name, String side, String top) {
+        ResourceLocation casing = modLoc("block/" + side), above = modLoc("block/" + top);
         ModelFile off = models().orientable(name, casing, modLoc("block/" + name + "_front"), above),
                 on = models().orientable(name + "_on", casing, modLoc("block/" + name + "_front_on"), above);
         horizontalBlock(block, state -> state.getValue(BoilerBlock.LIT) ? on : off);
@@ -808,25 +810,33 @@ public class ModBlockStateProvider extends BlockStateProvider {
             troughs[filled] = trough;
         }
         getVariantBuilder(ModBlocks.FEEDING_TROUGH.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(troughs[state.getValue(FeedingTroughBlock.FILLED) ? 1 : 0]).build());
-        BlockModelBuilder shearer = part("shearer", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
-        shearer.texture("wool", mcLoc("block/white_wool"));
-        box(shearer, "#metal", 0, 0, 3, 16, 13, 16);
-        box(shearer, "#wool", 2, 13, 5, 14, 15, 14); // what it has cut
-        for (int x : new int[] {0, 14}) {
-            box(shearer, "#metal", x, 13, 3, x + 2, 16, 16);
-        }
-        box(shearer, "#metal", 2, 13, 14, 14, 16, 16);
-        box(shearer, "#dark", 2, 1, 2.5F, 14, 12, 3);
-        for (int side = -1; side <= 1; side += 2) { // a big pair of shears on its front, open
-            float z = side < 0 ? 0.5F : 1.5F, angle = 22.5F * side;
-            for (float[] b : new float[][] {{7, 5, 9, 15}, {6.5F, 0, 9.5F, 3}}) { // the blade and the handle
-                shearer.element().from(b[0], b[1], z).to(b[2], b[3], z + 1).rotation().origin(8, 6, 8).axis(Direction.Axis.Z).angle(angle).end()
-                        .allFaces((face, builder) -> builder.uvs(0, 0, 3, 10).texture(b[3] > 3 ? "#iron" : "#red")).end();
-            }
-        }
-        shearer.texture("red", mcLoc("block/red_wool"));
-        box(shearer, "#dark", 7, 5, 0, 9, 7, 0.5F); // the pin
+        BlockModelBuilder shearer = shearerFrame("shearer");
+        shearerRoller(part("shearer_roller", "treated_planks")); // the renderer turns it
+        shearerRoller(shearerFrame("shearer_item"));
         horizontalBlock(ModBlocks.SHEARER.get(), state -> shearer);
+    }
+
+    /** A box, open at the front. */
+    private BlockModelBuilder shearerFrame(String name) {
+        BlockModelBuilder frame = part(name, "treated_planks").texture("dark", mcLoc("block/coal_block"));
+        box(frame, "#metal", 0, 0, 11, 16, 16, 16);
+        box(frame, "#metal", 0, 0, 0, 16, 3, 11);
+        box(frame, "#metal", 0, 13, 0, 16, 16, 11);
+        box(frame, "#metal", 0, 3, 0, 2, 13, 11);
+        box(frame, "#metal", 14, 3, 0, 16, 13, 11);
+        box(frame, "#dark", 2, 3, 10.5F, 14, 13, 11);
+        return frame;
+    }
+
+    /** Round, with eight blades. */
+    private void shearerRoller(BlockModelBuilder model) {
+        model.texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        for (float angle : new float[] {0, 45}) {
+            box(model, angle, "#dark", 2, 6.4F, 4.2F, 14, 9.6F, 11.8F);
+            box(model, angle, "#dark", 2, 4.2F, 6.4F, 14, 11.8F, 9.6F);
+            box(model, angle, "#iron", 2.5F, 3.5F, 7.5F, 13.5F, 12.5F, 8.5F);
+            box(model, angle, "#iron", 2.5F, 7.5F, 3.5F, 13.5F, 8.5F, 12.5F);
+        }
     }
 
     private void phonograph() {

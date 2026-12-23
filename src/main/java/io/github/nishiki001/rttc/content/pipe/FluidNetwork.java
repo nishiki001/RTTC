@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.network.BlockNetworks;
+import net.minecraft.world.level.chunk.LevelChunk;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.network.BlockNetwork;
 import java.util.ArrayList;
@@ -25,6 +27,10 @@ final class FluidNetwork extends BlockNetwork {
     /** Those that only store: they get what the machines leave. */
     private final Set<BlockPos> storage = new HashSet<>();
     private boolean busy;
+    /** For so many ticks after something flowed the pipes show it. They show one fluid after the other when several take turns. */
+    static final int SHOWN = 100;
+    private FluidStack shown = FluidStack.EMPTY;
+    private long lastFlow = this.level.getGameTime(), nextLook;
 
     FluidNetwork(FluidNetworks owner, ServerLevel level) {
         super(owner, level);
@@ -65,10 +71,41 @@ final class FluidNetwork extends BlockNetwork {
             });
             int taken = action.simulate() ? room(machines, fluid) : share(machines, fluid);
             FluidStack rest = fluid.copyWithAmount(fluid.getAmount() - taken);
-            return taken + (rest.isEmpty() || !storage ? 0 : action.simulate() ? room(tanks, rest) : share(tanks, rest));
+            taken += rest.isEmpty() || !storage ? 0 : action.simulate() ? room(tanks, rest) : share(tanks, rest);
+            if (taken > 0 && action.execute()) {
+                flowed(fluid);
+            }
+            return taken;
         } finally {
             this.busy = false;
         }
+    }
+
+    private void flowed(FluidStack fluid) {
+        this.lastFlow = this.level.getGameTime();
+        if (this.lastFlow < this.nextLook || FluidStack.isSameFluidSameComponents(this.shown, fluid)) {
+            return;
+        }
+        this.nextLook = this.lastFlow + SHOWN;
+        this.shown = fluid.copyWithAmount(1);
+        for (int i = 0; i < this.parts.size(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            LevelChunk chunk = BlockNetworks.loadedChunk(this.level, pos);
+            if (chunk != null && chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE) instanceof FluidPipeBlockEntity pipe) { // pipes from before had none
+                pipe.show(this.level, this.shown);
+                this.level.scheduleTick(pos, pipe.getBlockState().getBlock(), SHOWN); // to look whether it still flows
+            }
+        }
+    }
+
+    /** Whether something flowed a moment ago; a new network can't know, and says yes. If not, the next fluid is shown again. */
+    boolean isFlowing() {
+        if (this.level.getGameTime() - this.lastFlow <= SHOWN) {
+            return true;
+        }
+        this.shown = FluidStack.EMPTY;
+        this.nextLook = 0;
+        return false;
     }
 
     private static int room(List<IFluidHandler> tanks, FluidStack fluid) {

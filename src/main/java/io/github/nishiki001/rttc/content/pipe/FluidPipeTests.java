@@ -70,6 +70,27 @@ public final class FluidPipeTests {
         h.succeed();
     }
 
+    /** Only what really flowed, also in a pipe that is cut off, and not for ever. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void fluidPipesShowWhatFlows(GameTestHelper h) {
+        row(h, 3);
+        tank(h, FIRST.above());
+        push(h, Fluids.WATER, 100, FluidAction.SIMULATE);
+        h.assertTrue(h.<FluidPipeBlockEntity>getBlockEntity(FIRST.east(2)).shown().isEmpty(), "nothing flowed yet");
+        h.getLevel().removeBlockEntity(h.absolutePos(FIRST.east(2))); // like one from an older world
+        push(h, Fluids.WATER, 100, FluidAction.EXECUTE);
+        FluidPipeBlockEntity last = (FluidPipeBlockEntity) h.getLevel().getChunkAt(h.absolutePos(FIRST.east(2))).getBlockEntities().get(h.absolutePos(FIRST.east(2)));
+        h.assertTrue(last != null, "should have one now");
+        h.assertTrue(last.shown().is(Fluids.WATER) && last.getUpdateTag(h.getLevel().registryAccess()).contains("shown"), "should show water");
+        h.destroyBlock(FIRST.east());
+        h.runAfterDelay(80, () -> push(h, Fluids.WATER, 100, FluidAction.EXECUTE));
+        h.runAfterDelay(150, () -> h.assertTrue(h.<FluidPipeBlockEntity>getBlockEntity(FIRST).shown().is(Fluids.WATER), "still flows here"));
+        h.runAfterDelay(390, () -> {
+            h.assertTrue(last.shown().isEmpty() && h.<FluidPipeBlockEntity>getBlockEntity(FIRST).shown().isEmpty(), "should be empty again");
+            h.succeed();
+        });
+    }
+
     /** One tank at two pipes is still one tank, and the pipes notice what is built and broken. */
     @GameTest(template = EMPTY)
     public static void fluidPipesNoticeChanges(GameTestHelper h) {

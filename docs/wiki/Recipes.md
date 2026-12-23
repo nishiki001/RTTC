@@ -246,6 +246,8 @@ Mechanical Actuator:
 
 **Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
 
+**Large Steel Boiler:** the same with 4 [Machine Casings](Electricity.md).
+
 **Steam Bloomery, Steam Crucible:** the plain Bloomery or Crucible block with 4 Bronze Plates around it, one on each side.
 
 What these machines do is on the page [Steam](Steam.md).
@@ -307,15 +309,19 @@ Everything else is normal Minecraft, including log → charcoal in a furnace.
 
 ## Coke and steel
 
-**Fire Bricks:** smelt an Adobe Bricks block.
+**Kiln Bricks:** smelt an Adobe Bricks block.
+
+**Fire Clay** (4): 4 Clay Balls, 4 Brick Dust and 1 Blaze Powder or Magma Cream, in any order. Brick Dust is a Brick ground in a millstone or macerator.
+
+**Fire Bricks:** smelt Fire Clay.
 
 **Coke Oven**
 
 | | | |
 |---|---|---|
-| Fire Bricks | Iron Plate | Fire Bricks |
-| Fire Bricks | | Fire Bricks |
-| Fire Bricks | Iron Plate | Fire Bricks |
+| Kiln Bricks | Iron Plate | Kiln Bricks |
+| Kiln Bricks | | Kiln Bricks |
+| Kiln Bricks | Iron Plate | Kiln Bricks |
 
 **Treated Planks** (8)
 

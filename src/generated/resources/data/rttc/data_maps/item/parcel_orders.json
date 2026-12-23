@@ -72,16 +72,16 @@
       "count": 16,
       "emeralds": 7
     },
-    "rttc:fire_bricks": {
-      "count": 16,
-      "emeralds": 6
-    },
     "rttc:flour": {
       "count": 32,
       "emeralds": 3
     },
     "rttc:iron_plate": {
       "count": 24,
+      "emeralds": 6
+    },
+    "rttc:kiln_bricks": {
+      "count": 16,
       "emeralds": 6
     },
     "rttc:steel_ingot": {

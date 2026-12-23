@@ -87,7 +87,7 @@ Any planks will do:
 | Treated Planks | Iron Shaft | Treated Planks |
 | Bronze Plate | Shears | Bronze Plate |
 
-Stands among the sheep and **shears all within 4 blocks**, one after the other. The wool comes out at its front, into a chest, a pipe or on a belt. It needs **200 Nm** and takes 3 seconds for a sheep with a water wheel.
+A box with a roller full of blades in its front. Stands among the sheep and **shears all within 4 blocks**, one after the other. The wool comes out at its front, into a chest, a pipe or on a belt. It needs **200 Nm** and takes 3 seconds for a sheep with a water wheel.
 The sheep need grass to grow their wool again.
 
 ## Sprinkler

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fire_bricks": {
+    "has_kiln_bricks": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:fire_bricks"
+            "items": "rttc:kiln_bricks"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fire_bricks"
+      "has_kiln_bricks"
     ]
   ],
   "rewards": {

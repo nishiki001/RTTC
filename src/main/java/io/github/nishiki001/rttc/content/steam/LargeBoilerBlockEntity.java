@@ -9,14 +9,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
-/** Steam for eight users, with the coal of three small boilers instead of four. When a wall is missing it stands still, but keeps what it has. */
+/** As much steam as several small boilers for less coal, but it has to heat up first. When a wall is missing it stands still, but keeps what it has. */
 public class LargeBoilerBlockEntity extends BoilerBlockEntity implements HatchedMultiblock {
-    public static final int SIZE = 4;
-    private static final int COAL = 3;
-    private final MultiblockWatch watch = new MultiblockWatch(LargeBoilerBlock.PATTERN);
+    private final MultiblockWatch watch;
 
     public LargeBoilerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.LARGE_BOILER.get(), pos, state, SIZE, COAL);
+        this(pos, state, ((LargeBoilerBlock) state.getBlock()).tier);
+    }
+
+    private LargeBoilerBlockEntity(BlockPos pos, BlockState state, BoilerTier tier) {
+        super(ModBlockEntities.LARGE_BOILER.get(), pos, state, tier.size, tier.coal, tier.warmUp);
+        this.watch = new MultiblockWatch(tier.pattern);
     }
 
     @Override

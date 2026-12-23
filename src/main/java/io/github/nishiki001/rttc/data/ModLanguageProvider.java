@@ -81,6 +81,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
         add("block.rttc.large_boiler", "Large Boiler");
+        add("block.rttc.steel_boiler", "Large Steel Boiler");
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.beam_engine", "Beam Engine");
         add("message.rttc.steam.no_pipe", "Not enough steam. Lead a fluid pipe from a large boiler to the hatch at its back");
@@ -92,6 +93,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
         add("block.rttc.steam_bloomery", "Steam Bloomery");
+        add("block.rttc.kiln_bricks", "Kiln Bricks");
+        add("item.rttc.brick_dust", "Brick Dust");
+        add("item.rttc.fire_clay", "Fire Clay");
         add("block.rttc.fire_bricks", "Fire Bricks");
         add("block.rttc.coke_oven", "Coke Oven");
         add("item.rttc.coke", "Coke");
@@ -205,7 +209,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.reactor.stopped", "Stopped by redstone");
         add("gui.rttc.reactor.incomplete", "Something is missing");
         add("jei.rttc.nuclear_reactor", "Boils water into steam for up to two Steam Turbines or more. Water goes in at the back, steam comes out of the top. Every Fuel Rod makes 4 heat, and 4 more for each rod or reflector beside it. A Coolant Channel takes 6 heat from each rod beside it, and that becomes steam. Rods on red get too hot.\n\nAt 100% heat it melts down! It sounds an alarm from 70%. Redstone stops it, and a comparator reads the heat.");
-        add("jei.rttc.steam_turbine", "Makes 96 kW with 1000 V out of the steam of two large boilers, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
+        add("jei.rttc.steam_turbine", "Makes 96 kW with 1000 V out of the steam of two large boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");
@@ -705,7 +709,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
-        for (String stone : new String[] {"Adobe Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone", "Bronze Casing"}) {
+        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Reinforced Stone", "Bronze Casing"}) {
             for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
                 add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
             }
@@ -802,6 +806,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.crucible.steam", "It takes a fire and steam");
         add("jei.rttc.crucible.steam", "Steam Crucible: %s in %s s");
         add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
+        add("message.rttc.boiler.warming", "Heating up, %5$s%% so far. Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s fuel");
         add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
         add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
         add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam, a large boiler gives it only at the top");
@@ -874,6 +879,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.kinetic.limit", "Takes up to %s Nm");
         add("jei.rttc.kinetic", "%s s at %s Nm, %s rad/s");
         add("jei.rttc.multiblock", "Multiblock Structure");
+        add("jei.rttc.multiblock.as_good", "Works in its place just as well.");
         add("jei.rttc.multiblock.instead", "Optional: can replace a brick in the bottom layer, grate outwards. Bellows blow into it.");
         add("jei.rttc.multiblock.layers", "Layers shown, from the bottom. Click to step through them, drag the structure to turn it.");
         add("jei.rttc.bloomery.lighter", "Click the flame icon with this to light it");

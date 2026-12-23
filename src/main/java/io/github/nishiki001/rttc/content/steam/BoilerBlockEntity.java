@@ -47,9 +47,13 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
     /** So much water for so much steam: a bucket lasts 2.5 minutes of fire. */
     private static final int STEAM_PER_WATER = 60, WATER = 10;
 
-    private final int size, coal;
+    private static final int COOLING = 4;
+
+    private final int size, coal, warmUp;
 
     private int steam, burning, boiled;
+    /** From 0 to warmUp. A full boiler stays hot without a fire. */
+    private int heat;
     private boolean heating = true;
     private boolean pressure; // from READY until it is empty, for all users alike
 
@@ -62,14 +66,15 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
     public final CoalBunker fuel = new CoalBunker(this::setChanged);
 
     public BoilerBlockEntity(BlockPos pos, BlockState state) {
-        this(ModBlockEntities.BOILER.get(), pos, state, 1, 1);
+        this(ModBlockEntities.BOILER.get(), pos, state, 1, 1, 0);
     }
 
-    /** size is how many boilers it is worth, coal how many of them it burns the coal of. */
-    protected BoilerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int size, int coal) {
+    /** size is how many boilers it is worth, coal how many of them it burns the coal of, warmUp how many ticks of fire it takes until it makes all of its steam. */
+    protected BoilerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int size, int coal, int warmUp) {
         super(type, pos, state);
         this.size = size;
         this.coal = coal;
+        this.warmUp = warmUp;
         this.tank = new FluidTank(size * BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
             @Override
             protected void onContentsChanged() {
@@ -134,7 +139,11 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
                 && isWhole() && (this.burning > 0 || refuel());
         if (lit) {
             this.burning -= this.coal;
+            this.heat = Math.min(this.warmUp, this.heat + 1);
             int made = STEAM_PER_TICK * this.size;
+            if (this.heat < this.warmUp) {
+                made = made * this.heat / this.warmUp;
+            }
             this.steam = Math.min(full, this.steam + made);
             this.boiled += made;
             if (this.boiled >= STEAM_PER_WATER) {
@@ -142,6 +151,9 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
                 this.tank.drain(WATER, IFluidHandler.FluidAction.EXECUTE);
             }
             this.level.blockEntityChanged(this.worldPosition); // saved, but nothing for comparators
+        } else if (this.heat > 0 && this.heating && this.level.getGameTime() % COOLING == 0) {
+            this.heat--;
+            this.level.blockEntityChanged(this.worldPosition);
         }
         this.pressure |= this.steam >= READY * this.size;
         if (this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
@@ -188,8 +200,8 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
     @Override
     public Component describe() {
         Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
-                this.fuel.count()};
-        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.count() == 0 ? "no_fuel" : "status";
+                this.fuel.count(), this.warmUp == 0 ? 100 : 100 * this.heat / this.warmUp};
+        String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && this.fuel.count() == 0 ? "no_fuel" : this.heat < this.warmUp && getBlockState().getValue(BoilerBlock.LIT) ? "warming" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
     }
 
@@ -201,6 +213,7 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
         tag.putInt("steam", this.steam);
         tag.putInt("burning", this.burning);
         tag.putInt("boiled", this.boiled);
+        tag.putInt("heat", this.heat);
         tag.putBoolean("heating", this.heating);
         tag.putBoolean("pressure", this.pressure);
     }
@@ -213,6 +226,7 @@ public class BoilerBlockEntity extends BlockEntity implements Reading.Source, De
         this.steam = tag.getInt("steam");
         this.burning = tag.getInt("burning");
         this.boiled = tag.getInt("boiled");
+        this.heat = tag.getInt("heat");
         this.heating = !tag.contains("heating") || tag.getBoolean("heating");
         this.pressure = this.steam >= READY * this.size || this.steam > 0 && tag.getBoolean("pressure");
     }

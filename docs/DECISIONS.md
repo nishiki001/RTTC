@@ -506,3 +506,9 @@
 - 2026-12-23: Locomotives are closed carts as long as vanilla's (Anton: the old one looked like a toy), and share their tub, frame and wheels. The tunnel bore has its own body, nearly as big as its tunnel; only its looks changed.
 - 2026-12-23: In a block model, anything above 16 pixels needs `largeBox` or `turnedBox`: `box` takes its texture from the place in the block and gets something of another texture out there.
 - 2026-12-23: From the review of R2: an extractor pipe takes nothing without a pipe to lead on; a fluid network counts the same tank once, since two ender tanks of a colour share one and liquid was lost when its room counted twice.
+- 2026-12-23: Fluid pipes show what flows through them (Anton asked). A block entity on every pipe holds only the look: the network tells its pipes when something else starts to flow, and a scheduled tick of each pipe
+  takes it away again some seconds (5 to 15) after the last of it. So nothing ticks in an idle line, and a steady flow sends nothing. Quarry, filler and tunnel bore now leave fluid pipes alone, like item pipes. The direction isn't shown, because a line may have several sources.
+- 2026-12-23: Bricks: Kiln Bricks (adobe fired twice) for the coke oven, before the Nether; Fire Bricks for steel need blaze powder or magma cream (Anton: like in Railcraft). A fire clay gives a whole block, or 39 blocks would
+  be 156 smelts. Coke ovens of fire bricks stay valid.
+- 2026-12-23: Large boilers are a `BoilerTier` (bronze, steel, room for more) with one shape of 3x3x4, and heat up. A full one stays hot, or with little to do it would burn its coal cold. A 3x3x3 boiler from before misses its new parts and says which. The steel one feeds two beam engines or a steam turbine.
+- 2026-12-23: The shearer is a box with a spinning roller of blades (Anton: the shears were overcomplicated).

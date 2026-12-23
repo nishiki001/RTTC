@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brick_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:brick_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:fire_clay"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brick_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:fire_clay"
+    ]
+  }
+}

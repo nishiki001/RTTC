@@ -56,6 +56,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CRUCIBLE.get());
                         out.accept(ModItems.CRUCIBLE_LINING.get());
                         out.accept(ModItems.BRONZE_INGOT.get());
+                        out.accept(ModItems.KILN_BRICKS.get());
+                        out.accept(ModItems.BRICK_DUST.get());
+                        out.accept(ModItems.FIRE_CLAY.get());
                         out.accept(ModItems.FIRE_BRICKS.get());
                         out.accept(ModItems.COKE_OVEN.get());
                         out.accept(ModItems.COKE.get());

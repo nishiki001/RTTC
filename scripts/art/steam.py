@@ -178,3 +178,7 @@ for name, fire in (("large_boiler_front", "furnace_front"), ("large_boiler_front
     im.paste(mouth, (1, 8))
     im.paste(mouth, (7, 8))
     im.save(OUT / f"{name}.png", optimize=True)
+    steel = Image.open(OUT / "machine_casing.png").convert("RGBA")
+    steel.paste(im.crop((0, 0, 16, 16)).crop((1, 8, 15, 14)), (1, 8))
+    steel.paste(im.crop((6, 1, 11, 6)), (6, 1))
+    steel.save(OUT / f"{name.replace('large', 'steel')}.png", optimize=True)

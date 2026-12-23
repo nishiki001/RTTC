@@ -68,6 +68,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.AGITATED_VAT.get());
         dropSelf(ModBlocks.BOILER.get());
         dropSelf(ModBlocks.LARGE_BOILER.get());
+        dropSelf(ModBlocks.STEEL_BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
         dropSelf(ModBlocks.WHISTLE.get());
@@ -125,6 +126,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUID_HATCH.get());
         add(ModBlocks.STEAM_BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.STEAM_CRUCIBLE.get(), this::createNameableBlockEntityTable);
+        dropSelf(ModBlocks.KILN_BRICKS.get());
         dropSelf(ModBlocks.FIRE_BRICKS.get());
         dropSelf(ModBlocks.COKE_OVEN.get());
         dropSelf(ModBlocks.STEEL_BLOCK.get());

@@ -75,6 +75,7 @@ import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
@@ -161,7 +162,7 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeBoilerBlockEntity>> LARGE_BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("large_boiler",
-                    () -> BlockEntityType.Builder.of(LargeBoilerBlockEntity::new, ModBlocks.LARGE_BOILER.get()).build(null));
+                    () -> BlockEntityType.Builder.of(LargeBoilerBlockEntity::new, ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamEngineBlockEntity>> STEAM_ENGINE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("steam_engine",
@@ -270,6 +271,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtractorPipeBlockEntity>> EXTRACTOR_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_pipe",
                     () -> BlockEntityType.Builder.of(ExtractorPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorPipeBlockEntity>> FLUID_EXTRACTOR_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_fluid_pipe",

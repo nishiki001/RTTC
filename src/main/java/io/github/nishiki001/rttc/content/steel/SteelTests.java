@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -60,6 +61,19 @@ public final class SteelTests {
         oven.items.insertItem(CokeOvenBlockEntity.INPUT, input, false);
         set(h, oven, "progress", CokeOvenBlockEntity.TICKS - 5);
         return oven;
+    }
+
+    /** Ovens from before there were kiln bricks. */
+    @GameTest(template = EMPTY)
+    public static void oldCokeOvensStillWork(GameTestHelper h) {
+        build(h, ModBlocks.COKE_OVEN.get());
+        CokeOvenBlock.PATTERN.forEach(CONTROLLER, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null && part.block().get() == ModBlocks.KILN_BRICKS.get()) {
+                h.setBlock(pos, ModBlocks.FIRE_BRICKS.get());
+            }
+        });
+        h.assertTrue(CokeOvenBlock.PATTERN.status(h.getLevel(), h.absolutePos(CONTROLLER), h.getTestRotation().rotate(Direction.NORTH)) == MultiblockPattern.Status.FORMED, "fire bricks are as good");
+        h.succeed();
     }
 
     private static ItemStack click(GameTestHelper h, Player player, ItemStack held) {

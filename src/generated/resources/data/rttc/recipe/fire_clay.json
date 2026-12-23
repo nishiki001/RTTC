@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "rttc:brick_dust"
+    },
+    {
+      "item": "rttc:brick_dust"
+    },
+    {
+      "item": "rttc:brick_dust"
+    },
+    {
+      "item": "rttc:brick_dust"
+    },
+    [
+      {
+        "item": "minecraft:blaze_powder"
+      },
+      {
+        "item": "minecraft:magma_cream"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:fire_clay"
+  }
+}

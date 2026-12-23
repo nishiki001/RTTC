@@ -40,7 +40,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.COFFEE, new ParcelOrder(8, 6), false)
                 .add(ModItems.ASPHALT, new ParcelOrder(64, 7), false)
                 .add(ModItems.FLOUR, new ParcelOrder(32, 3), false)
-                .add(ModItems.FIRE_BRICKS, new ParcelOrder(16, 6), false)
+                .add(ModItems.KILN_BRICKS, new ParcelOrder(16, 6), false)
                 .add(ModItems.DYNAMITE, new ParcelOrder(16, 7), false)
                 .add(ModItems.BATTERY, new ParcelOrder(4, 10), false)
                 .add(Items.GLASS.builtInRegistryHolder(), new ParcelOrder(64, 5), false)

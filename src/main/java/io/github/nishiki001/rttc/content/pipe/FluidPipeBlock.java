@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.registry.ModAttachments;
@@ -14,7 +17,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Hands fluids on, see {@link FluidNetwork}. Pumps, boilers and actuators push into it. */
-public class FluidPipeBlock extends PipeShapeBlock {
+public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
     public FluidPipeBlock(Properties properties) {
         super(RADIUS, Capabilities.FluidHandler.BLOCK, properties);
     }
@@ -35,7 +38,7 @@ public class FluidPipeBlock extends PipeShapeBlock {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (level instanceof ServerLevel server) {
             server.getData(ModAttachments.FLUID_NETWORKS).changed(pos);
-            if (!state.is(oldState.getBlock())) { // there is no block entity that would do it: boilers and pumps remember what was here
+            if (!state.is(oldState.getBlock())) { // boilers and pumps remember what was here
                 server.invalidateCapabilities(pos);
             }
         }
@@ -48,6 +51,22 @@ public class FluidPipeBlock extends PipeShapeBlock {
             server.invalidateCapabilities(pos);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FluidPipeBlockEntity(pos, state);
+    }
+
+    /** Asked for by the network when it starts to show something. */
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        FluidNetwork network = FluidNetworks.at(level, pos);
+        if (network != null && network.isFlowing()) {
+            level.scheduleTick(pos, this, FluidNetwork.SHOWN);
+        } else if (level.getBlockEntity(pos) instanceof FluidPipeBlockEntity pipe) {
+            pipe.show(level, FluidStack.EMPTY);
+        }
     }
 
     /** Where pumps, boilers and other mods' machines push into the pipe. Nothing can be taken out of it. */

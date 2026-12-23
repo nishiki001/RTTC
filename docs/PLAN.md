@@ -235,8 +235,9 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 - [x] Crates of copper, bronze and diamond.
 
 **R3, bricks and boilers**
-- [ ] Fire bricks for the blast furnace only after the Nether: brick in the millstone -> brick dust; with clay and blaze powder -> fire clay -> furnace. The coke oven gets a brick of its own, before the Nether.
-- [ ] Large boiler 3x3x4, and in tiers: bronze, steel, one more later. Slow to heat up.
+- [x] Fire bricks for the blast furnace only after the Nether: brick in the millstone -> brick dust; with clay and blaze powder -> fire clay -> furnace. The coke oven gets a brick of its own, before the Nether.
+- [x] Large boiler 3x3x4, and in tiers: bronze, steel, one more later. Slow to heat up.
+- [x] Left from R2: fluids visible in pipes, a simpler shearer.
 
 **R4, manual**: explains the whole mod by itself: chapters for each age after iron, every multiblock drawn in it, many pictures, much deeper texts.
 

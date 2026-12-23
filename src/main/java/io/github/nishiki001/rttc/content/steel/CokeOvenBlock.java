@@ -33,7 +33,7 @@ public class CokeOvenBlock extends FireboxBlock implements MultiblockController 
             .layer("FFF", "FFF", "FCF")
             .layer("FFF", "F.F", "FFF")
             .layer("FFF", "FHF", "FFF")
-            .controller('C').block('F', ModBlocks.FIRE_BRICKS).block('H', ModBlocks.FLUID_HATCH).clear('.')
+            .controller('C').block('F', ModBlocks.KILN_BRICKS, ModBlocks.FIRE_BRICKS).block('H', ModBlocks.FLUID_HATCH).clear('.')
             .build();
 
     public CokeOvenBlock(Properties properties) {

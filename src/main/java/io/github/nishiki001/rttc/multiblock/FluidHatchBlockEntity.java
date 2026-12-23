@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** Remembers which controller it belongs to, and looks for one only when somebody moves a fluid. */
 public class FluidHatchBlockEntity extends BlockEntity {
-    /** From a hatch to its controller, which is never higher: enough for the reactor. */
+    /** From a hatch to its controller, which is never higher: enough for the reactor. A large boiler pushes its steam out of the hatch on top by itself. */
     private static final int RANGE = 4, DOWN = 2;
     private static final int SEARCH_INTERVAL = 20;
 
