@@ -153,6 +153,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("finish_line", "iron", ModItems.FINISH_LINE, placed(ModBlocks.FINISH_LINE.get()), "Ready, Steady, Go", "Paint a finish line and race your friends"),
                 task("sleeping_bag", "root", ModItems.SLEEPING_BAG, has(ModItems.SLEEPING_BAG), "Under the Stars", "Make a sleeping bag for the way"),
                 goal("train_schedule", "steel", ModItems.TRAIN_SCHEDULE, has(ModItems.TRAIN_SCHEDULE), "Look, No Driver", "Make a schedule for a train"),
+                goal("loading_station", "steel", ModBlocks.LOADING_STATION, MultiblockTrigger.finished(ModBlocks.LOADING_STATION.get()), "Freight Expectations", "Build a loading station over your rails"),
                 task("trampoline", "iron", ModItems.TRAMPOLINE, has(ModItems.TRAMPOLINE), "Boing", "Make a trampoline"),
                 task("laser_projector", "iron", ModItems.LASER_PROJECTOR, has(ModItems.LASER_PROJECTOR), "Saturday Night", "Make a laser projector for the disco"),
                 task("arcade_machine", "accumulator", ModItems.ARCADE_MACHINE, placed(ModBlocks.ARCADE_MACHINE.get()), "Insert Coin", "Put up an arcade machine and beat your friends"),

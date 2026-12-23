@@ -36,6 +36,7 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
+import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
@@ -447,6 +448,7 @@ public final class ModBlocks {
     public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
     public static final DeferredBlock<ElectricMachineBlock> SEED_PRESS = ModRegistries.BLOCKS.register("seed_press",
             () -> new ElectricMachineBlock(SeedPressBlockEntity::new, () -> SoundEvents.HONEY_BLOCK_SLIDE, electricMachine()));
+    public static final DeferredBlock<LoadingStationBlock> LOADING_STATION = ModRegistries.BLOCKS.register("loading_station", () -> new LoadingStationBlock(steamMachine()));
     public static final DeferredBlock<FermenterBlock> FERMENTER = ModRegistries.BLOCKS.register("fermenter", () -> new FermenterBlock(electricMachine()));
     public static final DeferredBlock<BioRefineryBlock> BIO_REFINERY = ModRegistries.BLOCKS.register("bio_refinery", () -> new BioRefineryBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> COMBUSTION_GENERATOR = ModRegistries.BLOCKS.register("combustion_generator",

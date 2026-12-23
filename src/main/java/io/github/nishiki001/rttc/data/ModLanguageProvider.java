@@ -1113,6 +1113,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.helium", "Helium");
         add("gui.rttc.electrolyzer.oxygen", "Out of water: Oxygen");
         add("gui.rttc.electrolyzer.deuterium", "Out of water: Deuterium");
+        add("block.rttc.loading_station", "Loading Station");
+        add("jei.rttc.loading_station", "A gantry over the rails. It fills or empties all carts of a train that stands under it, with items and liquids, 8 stacks and 8 buckets a second. Hatches in its lowest layer connect it to pipes and chests. Put a Station Rail where the first cart should stop.");
+        add("gui.rttc.loading_station.load", "Loads trains");
+        add("gui.rttc.loading_station.unload", "Unloads trains");
+        add("message.rttc.loading_station.loading", "Loading %s carts");
+        add("message.rttc.loading_station.loading.done", "%s carts here, nothing more to load");
+        add("message.rttc.loading_station.loading.waiting", "Waiting for a train to load");
+        add("message.rttc.loading_station.unloading", "Unloading %s carts");
+        add("message.rttc.loading_station.unloading.done", "%s carts here, nothing more to unload");
+        add("message.rttc.loading_station.unloading.waiting", "Waiting for a train to unload");
         add("block.rttc.titanium_shell", "Titanium Shell");
         add("block.rttc.fusion_coil", "Niobium-Tin Coil");
         add("block.rttc.fusion_reactor", "Fusion Reactor");

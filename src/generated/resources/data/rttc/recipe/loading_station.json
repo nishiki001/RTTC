@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:mechanical_actuator"
+    },
+    "C": {
+      "item": "rttc:bronze_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "ACA",
+    "SHS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:loading_station"
+  }
+}

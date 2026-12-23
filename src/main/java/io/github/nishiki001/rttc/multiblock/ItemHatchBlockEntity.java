@@ -1,18 +1,34 @@
 package io.github.nishiki001.rttc.multiblock;
 
+import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
     /** What pipes and hoppers see; what they may do with it is up to the machine. */
     public final IItemHandler items = new Behind();
+    private final Neighbours<IItemHandler> outside = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
 
     public ItemHatchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ITEM_HATCH.get(), pos, state);
+    }
+
+    /** For the controller: tries it with the pipes and inventories around this hatch, one after the other. Returns whether any took something. */
+    public boolean push(ServerLevel level, Predicate<IItemHandler> give) {
+        boolean taken = false;
+        for (Direction side : Direction.values()) {
+            IItemHandler to = this.outside.at(level, side);
+            taken |= to != null && give.test(to);
+        }
+        return taken;
     }
 
     @Override

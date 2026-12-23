@@ -250,6 +250,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FLUID_PIPE.get());
         dropSelf(ModBlocks.GREENHOUSE.get());
         dropSelf(ModBlocks.FUSION_REACTOR.get());
+        dropSelf(ModBlocks.LOADING_STATION.get());
         dropSelf(ModBlocks.TITANIUM_SHELL.get());
         dropSelf(ModBlocks.FUSION_COIL.get());
         dropWhenSilkTouch(ModBlocks.GREENHOUSE_GLASS.get());

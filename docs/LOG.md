@@ -22,3 +22,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the Electrolyzer has a button to keep deuterium instead of oxygen, five times as much on Mars. Helium is left over (no use for it yet).
 - **How to get it:** niobium from Mars: 36 plates for the coils, 96 titanium plates for the shell.
 - **Not tried by hand:** lighting it with a real lightning strike through a cold cable; a whole fuel supply running for hours.
+
+### Loading Station
+- **What:** a gantry over the rails. When a train stands under it, it fills or empties all carts at once, with liquids and items, and an arm comes down. With train schedules this ships oil home from any distance; the wiki has a guide for it (Trains, "Oil from Far Away").
+- **How to get it:** steel plates, hoppers, two Mechanical Actuators; 15 bronze casings and 8 steel beams.
+- **Not tried by hand:** a whole oil line over thousands of blocks.

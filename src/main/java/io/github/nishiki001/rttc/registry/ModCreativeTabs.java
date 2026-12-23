@@ -229,6 +229,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());
                         out.accept(ModItems.TRAIN_SCHEDULE.get());
+                        out.accept(ModItems.LOADING_STATION.get());
                         out.accept(ModItems.SIGNAL_RAIL.get());
                         out.accept(ModItems.LEVEL_CROSSING.get());
                         out.accept(ModItems.LAUNCH_PAD.get());

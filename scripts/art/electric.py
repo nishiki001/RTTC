@@ -1489,3 +1489,17 @@ def fusion(lit):
 
 front("fusion_reactor_front", fusion(False))
 front("fusion_reactor_front_on", fusion(True))
+
+
+def loading(x, y):
+    """An arrow down into a cart, on bronze."""
+    if not (2 <= x <= 13 and 2 <= y <= 13):
+        return bronze.getpixel((x, y))
+    if y >= 10 and 4 <= x <= 11 and (x in (4, 11) or y == 12) and y <= 12 or y == 13 and x in (5, 10):
+        return (190, 190, 194) if y < 13 else (110, 110, 114)
+    if 7 <= x <= 8 and 3 <= y <= 6 or 7 <= y <= 9 and abs(x - 7.5) <= 9.5 - y:
+        return (255, 196, 40)
+    return (40, 36, 32)
+
+
+front("loading_station_front", loading)

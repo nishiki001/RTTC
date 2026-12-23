@@ -55,7 +55,43 @@ Load and unload with
 
 - **hoppers** under or above the rails, as always, or
 - a **[Mechanical Actuator](Pipes.md) next to the rail**: with its mouth to the rail it empties carts, with its back to the rail it fills them. It moves items and fluids, and it can also
-  fill a locomotive with coal and water. Leave room for one actuator per cart: carts of a train are 1.6 blocks apart.
+  fill a locomotive with coal and water. Leave room for one actuator per cart: carts of a train are 1.6 blocks apart, or
+- a **[Loading Station](#loading-station)**, which does a whole train at once.
+
+## Loading Station
+
+![Two Tank Carts and a chest under the arm](images/loading_station.png)
+
+A gantry over the rails. As soon as one cart of a train stands under it, it fills or empties **all of its carts**, with items and liquids: 8 stacks and 8 buckets a second. It needs no power.
+
+![Loading Station](images/structures/loading_station.png)
+
+Two feet of 3 **Bronze Casings** each, with the rails between them, 3 blocks from foot to foot. Four posts of 2 **Steel Beams**, and 9 more Bronze Casings on top. The **Loading Station** itself is in the middle of one foot. Put **Fluid Hatches** and **Item Hatches** instead of the other casings of the feet.
+
+| | | |
+|---|---|---|
+| Steel Plate | Hopper | Steel Plate |
+| Mechanical Actuator | Bronze Casing | Mechanical Actuator |
+| Steel Plate | Hopper | Steel Plate |
+
+- The button on its screen says whether it **loads** or **unloads** trains.
+- It holds 64 buckets of one liquid and 9 stacks, so it can collect while no train is there.
+- Loading, it also gives locomotives their fuel and water. Unloading, it leaves them alone.
+- What it unloads goes by itself into the pipes, tanks and chests at its hatches.
+- Put a **Station Rail** under it or a few blocks further, where the first cart should stop.
+
+## Oil from Far Away
+
+Oil is rarely where you live. A train brings it home, and nobody has to be there:
+
+1. **At the well:** lead the oil with [fluid pipes](Pipes.md#fluid-pipes) into a fluid hatch of a loading station. A [tank](Tanks.md) in between fills up while the train is away.
+2. **At home:** a second loading station, set to **unload**, with pipes to your [distillation tower](Oil.md).
+3. **The rails:** one track is enough. Put a Station Rail at each end and name them, for example *Well* and *Home*. At the end of the rails the locomotive turns round.
+4. **The train:** a locomotive and up to nine [Tank Carts](#tank-cart), 32 buckets each. It keeps the land around itself loaded while it runs.
+5. **The [schedule](#schedules):** *Well*, until full. *Home*, until empty.
+6. **Fuel:** put a [Diesel Locomotive](#diesel-locomotive) in front and a [Mechanical Actuator](Pipes.md) with diesel beside it at home, where you make it.
+
+The pump at the well needs its chunks loaded, too: a [World Anchor](Gear.md#world-anchor) does that. The tank then fills up while you are far away.
 
 ## Schedules
 

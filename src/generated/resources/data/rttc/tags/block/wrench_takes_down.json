@@ -107,6 +107,7 @@
     "rttc:distillation_tower",
     "rttc:mixing_tank",
     "rttc:seed_press",
+    "rttc:loading_station",
     "rttc:fermenter",
     "rttc:bio_refinery",
     "rttc:combustion_generator",

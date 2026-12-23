@@ -275,6 +275,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.BANK_TERMINAL.get());
         simpleBlock(ModBlocks.TITANIUM_SHELL.get());
+        ModelFile loading = models().orientable("loading_station", modLoc("block/bronze_casing"), modLoc("block/loading_station_front"), modLoc("block/bronze_casing"));
+        horizontalBlock(ModBlocks.LOADING_STATION.get(), state -> loading);
+        box(part("loading_station_pipe", "steel_block"), "#metal", 6, 0, 6, 10, 16, 10);
+        BlockModelBuilder nozzle = part("loading_station_nozzle", "steel_block");
+        box(nozzle, "#metal", 4, 0, 4, 12, 3, 12);
+        box(nozzle, "#metal", 5, 3, 5, 11, 5, 11);
         axisBlock(ModBlocks.FUSION_COIL.get(), modLoc("block/fusion_coil"), modLoc("block/fusion_coil_top"));
         ModelFile upright = models().cubeColumn("cryostat", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
         ModelFile lying = models().cubeColumnHorizontal("cryostat_horizontal", modLoc("block/cryostat"), modLoc("block/cryostat_end"));
