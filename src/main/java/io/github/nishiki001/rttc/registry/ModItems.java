@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -148,6 +149,11 @@ public final class ModItems {
     public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
+    public static final DeferredItem<BlockItem> COFFEE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COFFEE_MACHINE);
+    public static final DeferredItem<ItemNameBlockItem> COFFEE_BEANS = ModRegistries.ITEMS.register("coffee_beans", () -> new ItemNameBlockItem(ModBlocks.COFFEE_PLANT.get(), new Item.Properties()));
+    public static final DeferredItem<Item> ROASTED_COFFEE_BEANS = ModRegistries.ITEMS.registerSimpleItem("roasted_coffee_beans");
+    public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");
+    public static final DeferredItem<CoffeeItem> COFFEE = ModRegistries.ITEMS.registerItem("coffee", p -> new CoffeeItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build())));
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:bronze_casing"
+    },
+    "C": {
+      "item": "rttc:cup"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "PCP",
+    "PBP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:coffee_machine"
+  }
+}

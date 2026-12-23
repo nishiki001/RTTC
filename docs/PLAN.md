@@ -155,7 +155,7 @@ M14 (talked over with Gemini, topic `m14`): what Tekkit had and we don't yet.
 82. [x] **Paint sprayer**: another colour for whatever is coloured.
 83. [x] **Phonograph** and records with our own music.
 84. [x] **Radar screen**.
-85. [ ] **Coffee**.
+85. [x] **Coffee**.
 86. [ ] **Tube for people**, with a carrier like the zip line's.
     Not: vending machine, slot machine.
 

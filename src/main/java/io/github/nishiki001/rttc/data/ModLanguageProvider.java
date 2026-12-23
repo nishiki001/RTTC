@@ -366,6 +366,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
+        add("block.rttc.coffee_machine", "Coffee Machine");
+        add("block.rttc.coffee_plant", "Coffee Plant");
+        add("item.rttc.coffee_beans", "Coffee Beans");
+        add("item.rttc.roasted_coffee_beans", "Roasted Coffee Beans");
+        add("item.rttc.cup", "Cup");
+        add("item.rttc.coffee", "Coffee");
+        add("message.rttc.coffee_machine.no_beans", "Needs Roasted Coffee Beans");
+        add("message.rttc.coffee_machine.no_steam", "Needs steam. Beans: %s");
+        add("message.rttc.coffee_machine.ready", "Ready. Beans: %s");
+        add("jei.rttc.coffee_beans", "Sometimes fall out of jungle leaves when you break them. Plant them like wheat, and roast them in a furnace.");
+        add("jei.rttc.coffee_machine", "Right-click it with a cup. It needs Roasted Coffee Beans, and steam from a boiler below it or a pipe.");
+        add("jei.rttc.coffee", "Run and dig faster for 3 minutes. Another cup before that is over makes you dizzy.");
         add("block.rttc.radar", "Radar");
         add("message.rttc.radar.no_power", "No power");
         add("message.rttc.radar.nothing", "No monsters");

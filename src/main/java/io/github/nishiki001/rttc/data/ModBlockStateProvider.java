@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
@@ -86,6 +87,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucible(ModBlocks.CRUCIBLE.get(), "crucible", "adobe_bricks");
         crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "encased_adobe_bricks");
         crucibleLining();
+        crop(ModBlocks.COFFEE_PLANT.get(), "coffee_plant", CoffeeBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
         crop(ModBlocks.FLAX.get(), "flax", FlaxBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         crop(ModBlocks.RICE.get(), "rice", RiceBlock.AGE, 0, 1, 2, 3);
         crop(ModBlocks.RICE_EARS.get(), "rice_ears", RiceBlock.AGE, 0, 1, 2, 3);
@@ -173,6 +175,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         powerPole();
+        coffeeMachine();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
         phonograph();
@@ -757,6 +760,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
             phonographs[record] = model;
         }
         horizontalBlock(ModBlocks.PHONOGRAPH.get(), state -> phonographs[state.getValue(PhonographBlock.HAS_RECORD) ? 1 : 0]);
+    }
+
+    private void coffeeMachine() {
+        BlockModelBuilder model = part("coffee_machine", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("cup", mcLoc("block/white_terracotta"));
+        box(model, "#metal", 1, 0, 1, 15, 3, 15);
+        box(model, "#metal", 1, 3, 8, 15, 15, 15);
+        box(model, "#metal", 1, 10, 2, 15, 15, 8);
+        box(model, "#dark", 3, 3, 2, 13, 3.2F, 8); // the grid under the cup
+        box(model, "#iron", 7, 8, 4, 9, 10, 6);
+        box(model, "#dark", 4, 11.5F, 1.8F, 6, 13.5F, 2);
+        box(model, "#iron", 9, 11, 1.8F, 13, 14, 2);
+        box(model, "#iron", 3, 15, 4, 13, 16, 13);
+        box(model, "#cup", 6.5F, 3.2F, 3.5F, 9.5F, 6.2F, 6.5F);
+        horizontalBlock(ModBlocks.COFFEE_MACHINE.get(), state -> model);
     }
 
     /** A bell of three ceramic rings around a piece of cable. */

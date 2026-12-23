@@ -98,6 +98,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
         simpleBlockItem(ModBlocks.SPRINKLER.get());
+        basicItem(ModItems.COFFEE_BEANS.get());
+        basicItem(ModItems.ROASTED_COFFEE_BEANS.get());
+        basicItem(ModItems.CUP.get());
+        basicItem(ModItems.COFFEE.get());
+        simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());
         simpleBlockItem(ModBlocks.SHEARER.get());

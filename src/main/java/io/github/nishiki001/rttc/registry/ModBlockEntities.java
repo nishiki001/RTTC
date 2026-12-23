@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.music.PhonographBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
@@ -178,6 +179,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(PhonographBlockEntity::new, ModBlocks.PHONOGRAPH.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeMachineBlockEntity>> COFFEE_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("coffee_machine",
+            () -> BlockEntityType.Builder.of(CoffeeMachineBlockEntity::new, ModBlocks.COFFEE_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -402,6 +405,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLOOD_GATE.get(), (gate, side) -> side == Direction.DOWN ? null : gate.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.beans);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);

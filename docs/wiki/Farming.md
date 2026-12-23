@@ -1,6 +1,6 @@
 # Farming
 
-Two crops besides Minecraft's own. **Flax Seeds** and **Rice** both drop from grass now and then, about half as often as wheat seeds.
+Three crops besides Minecraft's own: flax, rice and [coffee](#coffee). **Flax Seeds** and **Rice** both drop from grass now and then, about half as often as wheat seeds.
 
 ## Flax
 
@@ -36,6 +36,32 @@ Put **any food** into a crafting grid together with Tin Cans: **one can for ever
 
 - A can gives 2 drumsticks, you eat it **twice as fast** as other food, and all cans stack, whatever is in them. You get the empty can back.
 - What comes in a bowl or a bottle can't go into a can, and neither can food with an effect, like Rotten Flesh or a Golden Apple.
+
+## Coffee
+
+**Run and dig faster for 3 minutes.** For long days in the factory.
+
+1. Break **jungle leaves** by hand: about every 25th drops Coffee Beans. Plant them like wheat. When the cherries are red, you get 2 to 5 beans.
+2. Roast the beans in a furnace or a smoker.
+3. Make some Cups, and a Coffee Machine. Put it **on top of a [boiler](Steam.md#boiler)** or lead steam to it with a [fluid pipe](Pipes.md#fluid-pipes).
+4. Right-click it with the roasted beans, then with a Cup. Every cup takes one bean and as much steam as an engine in 2 seconds.
+
+**4 Cups**
+
+| | | |
+|---|---|---|
+| Brick | | Brick |
+| Brick | Brick | Brick |
+
+**Coffee Machine**
+
+| | | |
+|---|---|---|
+| Bronze Plate | Iron Bars | Bronze Plate |
+| Bronze Plate | Cup | Bronze Plate |
+| Bronze Plate | Bronze Casing | Bronze Plate |
+
+You keep the cup. **Another coffee before the first one is over** makes it last longer, but you get dizzy. Hoppers and item pipes can bring the beans.
 
 ## Feeding Trough
 

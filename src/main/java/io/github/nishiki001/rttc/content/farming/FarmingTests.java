@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.farming;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.effect.MobEffects;
+import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import java.util.stream.IntStream;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -190,5 +195,39 @@ public final class FarmingTests {
     private static int canned(GameTestHelper h, ItemStack... stacks) {
         CraftingInput input = CraftingInput.of(2, 2, IntStream.range(0, 4).mapToObj(i -> i < stacks.length ? stacks[i] : ItemStack.EMPTY).toList());
         return h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).map(r -> r.value().assemble(input, h.getLevel().registryAccess()).getCount()).orElse(0);
+    }
+
+    /** Beans and steam go in, and a cup is needed, too. The second one is too much. */
+    @GameTest(template = "empty")
+    public static void coffeeKeepsAwake(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, ModBlocks.COFFEE_MACHINE.get());
+        CoffeeMachineBlockEntity machine = h.getBlockEntity(pos);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.CUP.toStack());
+        h.useBlock(pos, player);
+        h.assertTrue(player.getMainHandItem().is(ModItems.CUP), "nothing in it");
+        h.assertTrue(!machine.beans.insertItem(0, ModItems.COFFEE_BEANS.toStack(), false).isEmpty() && machine.beans.insertItem(0, ModItems.ROASTED_COFFEE_BEANS.toStack(2), false).isEmpty(), "only roasted ones");
+        machine.inlet.fill(new FluidStack(ModFluids.STEAM.get(), CoffeeMachineBlockEntity.STEAM), IFluidHandler.FluidAction.EXECUTE);
+        h.useBlock(pos, player);
+        h.assertTrue(player.getMainHandItem().is(ModItems.COFFEE) && machine.beans.getStackInSlot(0).getCount() == 1 && machine.inlet.getFluidInTank(0).isEmpty(), "one cup");
+        player.setItemInHand(InteractionHand.MAIN_HAND, player.getMainHandItem().finishUsingItem(h.getLevel(), player));
+        h.assertTrue(player.getMainHandItem().is(ModItems.CUP) && player.hasEffect(MobEffects.DIG_SPEED) && player.hasEffect(MobEffects.MOVEMENT_SPEED) && !player.hasEffect(MobEffects.CONFUSION), "awake");
+        ModItems.COFFEE.toStack().finishUsingItem(h.getLevel(), player);
+        h.assertTrue(player.hasEffect(MobEffects.CONFUSION), "too much");
+        h.succeed();
+    }
+
+    /** About one in 25 leaves, but not with shears. */
+    @GameTest(template = "empty")
+    public static void leavesDropCoffee(GameTestHelper h) {
+        var leaves = Blocks.JUNGLE_LEAVES.defaultBlockState();
+        int beans = 0;
+        for (int i = 0; i < 2000; i++) {
+            beans += (int) Block.getDrops(leaves, h.getLevel(), h.absolutePos(WATER), null).stream().filter(s -> s.is(ModItems.COFFEE_BEANS)).count();
+        }
+        h.assertTrue(beans > 40 && beans < 130, "got " + beans);
+        h.assertTrue(Block.getDrops(leaves, h.getLevel(), h.absolutePos(WATER), null, null, new ItemStack(Items.SHEARS)).stream().allMatch(s -> s.is(Items.JUNGLE_LEAVES)), "shears take the leaves");
+        h.succeed();
     }
 }

@@ -79,6 +79,11 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());
+                        out.accept(ModItems.COFFEE_MACHINE.get());
+                        out.accept(ModItems.COFFEE_BEANS.get());
+                        out.accept(ModItems.ROASTED_COFFEE_BEANS.get());
+                        out.accept(ModItems.CUP.get());
+                        out.accept(ModItems.COFFEE.get());
                         out.accept(ModItems.RADAR.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());

@@ -1,5 +1,8 @@
 {
   "values": {
+    "rttc:coffee_beans": {
+      "chance": 0.3
+    },
     "rttc:flax_seeds": {
       "chance": 0.3
     },

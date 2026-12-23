@@ -36,21 +36,23 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 
-/** Our seeds in grass, next to vanilla's wheat seeds: a table of our own, and the loot modifiers that add it. */
+/** Our seeds in grass, next to vanilla's wheat seeds, and coffee in jungle leaves: a table of our own, and the loot modifiers that add it. */
 final class ModGrassLoot {
     private static final ResourceKey<LootTable> SEEDS = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("seeds_from_grass"));
-    private static final float CHANCE = 0.06F; // wheat seeds: 0.125
+    private static final ResourceKey<LootTable> COFFEE = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("coffee_from_leaves"));
+    private static final float CHANCE = 0.06F, COFFEE_CHANCE = 0.04F; // wheat seeds: 0.125
 
     private ModGrassLoot() {}
 
     record Table(HolderLookup.Provider registries) implements LootTableSubProvider {
         @Override
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS)).withPool(seed(ModItems.RICE)));
+            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)));
+            output.accept(COFFEE, LootTable.lootTable().withPool(seed(ModItems.COFFEE_BEANS, COFFEE_CHANCE)));
         }
 
-        private static LootPool.Builder seed(ItemLike item) {
-            return LootPool.lootPool().add(LootItem.lootTableItem(item).when(LootItemRandomChanceCondition.randomChance(CHANCE)));
+        private static LootPool.Builder seed(ItemLike item, float chance) {
+            return LootPool.lootPool().add(LootItem.lootTableItem(item).when(LootItemRandomChanceCondition.randomChance(chance)));
         }
     }
 
@@ -61,15 +63,16 @@ final class ModGrassLoot {
 
         @Override
         protected void start() {
-            seeds("seeds_from_short_grass", Blocks.SHORT_GRASS);
-            seeds("seeds_from_tall_grass", Blocks.TALL_GRASS, AnyOfCondition.anyOf(whole(DoubleBlockHalf.LOWER, 1), whole(DoubleBlockHalf.UPPER, -1)).build());
+            seeds("coffee_from_jungle_leaves", COFFEE, Blocks.JUNGLE_LEAVES);
+            seeds("seeds_from_short_grass", SEEDS, Blocks.SHORT_GRASS);
+            seeds("seeds_from_tall_grass", SEEDS, Blocks.TALL_GRASS, AnyOfCondition.anyOf(whole(DoubleBlockHalf.LOWER, 1), whole(DoubleBlockHalf.UPPER, -1)).build());
         }
 
-        private void seeds(String name, Block grass, LootItemCondition... more) {
+        private void seeds(String name, ResourceKey<LootTable> table, Block grass, LootItemCondition... more) {
             LootItemCondition[] conditions = Arrays.copyOf(more, more.length + 2);
             conditions[more.length] = LootTableIdCondition.builder(grass.getLootTable().location()).build();
             conditions[more.length + 1] = InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))).build();
-            add(name, new AddTableLootModifier(conditions, SEEDS));
+            add(name, new AddTableLootModifier(conditions, table));
         }
 
         /** Both halves of tall grass roll their loot, one after the other. Like vanilla, only the one that goes while the other still stands counts. */

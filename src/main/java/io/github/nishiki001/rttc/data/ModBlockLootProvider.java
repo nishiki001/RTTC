@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.farming.FlaxBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -42,6 +43,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         var ripeFlax = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLAX.get())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FlaxBlock.AGE, FlaxBlock.MAX_AGE));
         add(ModBlocks.FLAX.get(), block -> createCropDrops(block, Items.STRING, ModItems.FLAX_SEEDS.get(), ripeFlax));
+        add(ModBlocks.COFFEE_PLANT.get(), block -> createCropDrops(block, ModItems.COFFEE_BEANS.get(), ModItems.COFFEE_BEANS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CoffeeBlock.AGE, CoffeeBlock.MAX_AGE))));
         dropOther(ModBlocks.RICE.get(), ModItems.RICE.get());
         add(ModBlocks.RICE_EARS.get(), block -> applyExplosionDecay(block, LootTable.lootTable().withPool(LootPool.lootPool()
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
@@ -66,6 +69,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WHISTLE.get());
         dropSelf(ModBlocks.CALLIOPE.get());
         dropSelf(ModBlocks.SPRINKLER.get());
+        dropSelf(ModBlocks.COFFEE_MACHINE.get());
         dropSelf(ModBlocks.RADAR.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SHEARER.get());

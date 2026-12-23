@@ -19,6 +19,7 @@ public class ModDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(ModItems.COFFEE_BEANS, new Compostable(0.3F), false)
                 .add(ModItems.FLAX_SEEDS, new Compostable(0.3F), false)
                 .add(ModItems.RICE, new Compostable(0.3F), false)
                 .add(ModItems.RICE_BREAD, new Compostable(0.85F), false);
