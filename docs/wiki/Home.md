@@ -27,7 +27,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 - **[Radio](Radio.md)**: redstone through the air
 - **[Weather Rockets](Weather-Rockets.md)**: end a storm, or begin one
 - **[Zip Line](Zip-Line.md)**: slide down a rope between two posts
-- **[Ruins](Ruins.md)**: old sheds, a derailed train and a brickworks to find
+- **[Ruins and the bunker](Ruins.md)**: old sheds, a derailed train and a brickworks to find
 - **[Logic Plate and Redstone Cable](Logic.md)**: all redstone gates in one block, and cables that climb walls
 - **[Storage Crates](Crates.md)**: thousands of one item in one block
 - **[Hot Air Balloon](Balloon.md)**: the slow way to travel

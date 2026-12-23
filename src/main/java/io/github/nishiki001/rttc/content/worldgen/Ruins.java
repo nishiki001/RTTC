@@ -9,5 +9,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 public final class Ruins {
     public static final ResourceKey<LootTable> LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/ruin"));
 
+    /** Of the bunker, which is a structure of its own: rarer, and underground. */
+    public static final ResourceKey<LootTable> BUNKER_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/bunker"));
+
     private Ruins() {}
 }

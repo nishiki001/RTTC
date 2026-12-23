@@ -30,6 +30,13 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                 .withPool(LootPool.lootPool()
                         .add(EmptyLootItem.emptyItem().setWeight(4)).add(some(ModItems.DYNAMITE, 3, 1, 3)).add(some(ModItems.BRONZE_INGOT, 3, 1, 4)).add(some(ModItems.GAUGE, 2, 1, 1))
                         .add(some(ModBlocks.SHAFTS.get(KineticMaterial.IRON), 2, 1, 3)).add(some(Items.DIAMOND, 1, 1, 1))));
+        output.accept(Ruins.BUNKER_LOOT, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
+                        .add(some(ModItems.STEEL_INGOT, 8, 2, 6)).add(some(ModItems.STEEL_PLATE, 6, 1, 4)).add(some(ModItems.COPPER_COIL, 6, 1, 3)).add(some(ModItems.INSULATED_COPPER_CABLE, 6, 4, 12))
+                        .add(some(ModItems.CIRCUIT, 4, 1, 2)).add(some(ModItems.DYNAMITE, 5, 2, 5)).add(some(Items.BREAD, 6, 2, 5)).add(some(Items.REDSTONE, 6, 4, 12)))
+                .withPool(LootPool.lootPool()
+                        .add(some(ModItems.BATTERY, 4, 1, 1)).add(some(ModItems.STORM_ROCKET, 3, 1, 2)).add(some(ModItems.SUNSHINE_ROCKET, 3, 1, 2)).add(some(ModItems.CHARGES.getFirst(), 2, 1, 2))
+                        .add(some(Items.DIAMOND, 3, 1, 3)).add(some(ModItems.MAGNET, 1, 1, 1))));
     }
 
     private static LootPoolEntryContainer.Builder<?> some(ItemLike item, int weight, int min, int max) {

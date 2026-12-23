@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:ruin",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "loot_table": "rttc:chests/bunker"
+      },
+      "trigger": "minecraft:player_generates_container_loot"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.bunker.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:hazard_block"
+    },
+    "title": {
+      "translate": "advancements.rttc.bunker.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

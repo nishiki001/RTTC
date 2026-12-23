@@ -123,6 +123,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("zip_line", "iron", ModItems.ZIP_ROPE, has(ModItems.ZIP_ROPE), "Weeeee!", "Make a rope for a zip line"),
                 task("hot_air_balloon", "iron", ModItems.HOT_AIR_BALLOON, has(ModItems.HOT_AIR_BALLOON), "Around the World", "Make a hot air balloon. It may take more than 80 days"),
                 task("ruin", "root", ModItems.ADOBE_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.LOOT), "Finders Keepers", "Open the chest in an old ruin"),
+                task("bunker", "ruin", ModBlocks.HAZARD_BLOCK, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.BUNKER_LOOT), "Duck and Cover", "Open the chest in an old bunker"),
                 task("block_breaker", "plate", ModBlocks.BLOCK_BREAKER, placed(ModBlocks.BLOCK_BREAKER.get()), "Breaking the Block", "Set up a block breaker"),
                 task("redstone_cable", "root", ModBlocks.REDSTONE_CABLES.get(DyeColor.RED), has(ModTags.REDSTONE_CABLES), "Cut the Red One", "Make redstone cables"),
                 task("logic_plate", "plate", ModItems.LOGIC_PLATE, placed(ModBlocks.LOGIC_PLATE.get()), "If This, Then That", "Place a logic plate"),

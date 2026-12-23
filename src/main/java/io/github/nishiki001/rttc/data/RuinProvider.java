@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import com.google.common.hash.Hashing;
 import com.google.common.hash.HashingOutputStream;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -10,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,16 +29,25 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 /** Draws the {@link Ruins} as structure files. In a layer, rows go south and letters east; the lowest layer replaces the ground. The game makes them older when it places them. */
 final class RuinProvider implements DataProvider {
@@ -56,7 +67,8 @@ final class RuinProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
-        return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()));
+        return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()),
+                save(output, "bunker", bunker()));
     }
 
     /** Of a miller whose shaft still leads to the stone. */
@@ -64,7 +76,7 @@ final class RuinProvider implements DataProvider {
         return new Drawing().with('_', Blocks.AIR).with('c', Blocks.COBBLESTONE).with('g', Blocks.GRAVEL).with('p', Blocks.OAK_PLANKS).with('l', Blocks.OAK_LOG).with('w', Blocks.COBWEB)
                 .with('r', ModBlocks.SHEETS.get(2).block().get()).with('m', ModBlocks.MILLSTONE.get())
                 .with('s', ModBlocks.SHAFTS.get(KineticMaterial.WOOD).get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X))
-                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot())
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot(Ruins.LOOT))
                 .layer(".........", ".ccccccc.", ".cppgppc.", ".cpppppc.", ".cgpppgc.", ".cpppppc.", ".cccpccc.", "....g....")
                 .layer("_________", "_lcccccl_", "_c_C__wc_", "ssssm__c_", "_c_____c_", "_c__r__c_", "_lc___cl_", "_________")
                 .layer("_________", "_lpp_ppl_", "_p_____p_", "_______p_", "_p_______", "_p_____p_", "_lp___pl_", "_________")
@@ -76,7 +88,7 @@ final class RuinProvider implements DataProvider {
     private static Drawing train() {
         return new Drawing().with('_', Blocks.AIR).with('g', Blocks.GRAVEL).with('d', Blocks.COARSE_DIRT).with('t', Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z))
                 .with('-', Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST)).with('k', Blocks.COAL_BLOCK).with('f', Blocks.SPRUCE_FENCE).with('L', Blocks.LANTERN)
-                .with('B', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot())
+                .with('B', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.LOOT))
                 .layer("...............", "...............", "gtgtgtggtgdddt.", "gtgtgtdgtgdddt.", "......ddd......", "...............")
                 .layer("_______________", "f_____________f", "----_-________-", "_______________", "_________B_kk__", "_______________")
                 .layer("_______________", "f______________", "_______________", "_______________", "___________k___", "_______________")
@@ -88,7 +100,7 @@ final class RuinProvider implements DataProvider {
     private static Drawing brickworks() {
         return new Drawing().with('_', Blocks.AIR).with('b', Blocks.BRICKS).with('a', ModBlocks.ADOBE_BRICKS.get()).with('c', Blocks.COBBLESTONE).with('g', Blocks.GRAVEL).with('w', Blocks.COBWEB)
                 .with('y', Blocks.CLAY).with('F', Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false)).with('v', Blocks.BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST))
-                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST), loot())
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST), loot(Ruins.LOOT))
                 .layer("bbbb......", "bbbbcccccc", "bbbbcgcccc", "bbbbccccgc", "...ccgcccc", "...cccccyy", "......c.yy")
                 .layer("bbbb______", "b__bbbbbbb", "bF_______b", "bbbb____Cb", "___b_aa__b", "_____aa_yb", "________y_")
                 .layer("bbbb______", "b__bbb__bb", "b__b_____b", "bbbb_____b", "_____a___b", "__________", "__________")
@@ -100,9 +112,48 @@ final class RuinProvider implements DataProvider {
                 .layer("bv________", "b_________", "__________", "__________", "__________", "__________", "__________");
     }
 
-    private static CompoundTag loot() {
+    /** Six blocks under the grass, at the end of a ladder. Whoever was here had steel, and left in a hurry. */
+    private static Drawing bunker() {
+        Drawing drawing = new Drawing().with('_', Blocks.AIR).with('B', Blocks.STONE_BRICKS).with('f', Blocks.POLISHED_ANDESITE).with('g', Blocks.GRAVEL).with('w', Blocks.COBWEB)
+                .with('H', ModBlocks.HAZARD_BLOCK.get()).with('L', ModBlocks.LAMP.get()).with('M', ModBlocks.MACHINE_CASING.get()).with('x', ModBlocks.CHAIN_LINK_FENCE.get())
+                .with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT)).with('b', Blocks.BOOKSHELF).with('t', Blocks.CRAFTING_TABLE).with('s', Blocks.SMOOTH_STONE)
+                .with('a', Blocks.DAMAGED_ANVIL).with('k', Blocks.BLAST_FURNACE).with('r', ModBlocks.RADIO.get().defaultBlockState().setValue(RadioBlock.FACING, Direction.SOUTH))
+                .with('l', Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH)).with('T', Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP))
+                .with('v', Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR)).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.LOOT))
+                .with('C', Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot(Ruins.BUNKER_LOOT))
+                .layer("BBBBBBBBBBBBBBB", "BfffBfffffBfffB", "BfffBfffffBfffB", "BfffHfffffHfffB", "BfffBfffffBfffB", "BfffBffHffBfffB", "BBBBBfHfHfBBBBB", "BfffBffHffBfffB", "BfffBfffffBfffB", "BfffHfffffHfffB",
+                        "BfffBfggffBfffB", "BfffBgggggBfffB", "BBBBBBBBBBBBBBB")
+                .layer("BBBBBBBBBBBBBBB", "BnwnB_sss_BMCMB", "Bu_uB_____BM__B", "B_____________B", "B___B_____Bx_xB", "BbbbB__B__B_wRB", "BBBBB__l__BBBBB", "BtaRB_____BMMMB", "B___B_____B___B", "B_____________B",
+                        "B__sB__g__B__MB", "Bk_sB_ggg_Bw_MB", "BBBBBBBBBBBBBBB")
+                .layer("BBBBBBBBBBBBBBB", "B__wB__r__BM_MB", "B___B_____B___B", "B_____________B", "B___B_____Bx_xB", "Bb_bB__B__Bw__B", "BBBBB__l__BBBBB", "B___B_____BM_MB", "B___B_____B___B", "B_____________B",
+                        "B___B_____B___B", "Bw_rB__g__B___B", "BBBBBBBBBBBBBBB")
+                .layer("BBBBBBBBBBBBBBB", "B___B_____B___B", "B___B_____B___B", "B___H_____H___B", "B___B_____BxxxB", "Bw__B__B__B___B", "BBBBB__l__BBBBB", "B___B_____Bw__B", "B___B_____B___B", "B___H_____H___B",
+                        "B___B_____B___B", "B__wBw____B___B", "BBBBBBBBBBBBBBB")
+                .layer("BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB", "BBLBBBBLBBBBLBB", "BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB", "BBBBBBBlBBBBBBB", "BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB", "BBLBBBBLBBBBLBB",
+                        "BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBB");
+        for (int i = 0; i < 6; i++) {
+            drawing.layer(shaft("BBB", "BlB"));
+        }
+        return drawing.layer(shaft("HBH", "BTB")).layer(shaft("_v_", "___"));
+    }
+
+    /** One layer of the way down: its first and last row, and the one in the middle. */
+    private static String[] shaft(String side, String middle) {
+        String[] rows = new String[13];
+        Arrays.fill(rows, ".".repeat(15));
+        rows[5] = "......" + side + "......";
+        rows[6] = "......" + middle + "......";
+        rows[7] = "......" + side.replace('v', '_') + "......";
+        return rows;
+    }
+
+    private static BlockState bed(BedPart part) {
+        return Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH).setValue(BedBlock.PART, part);
+    }
+
+    private static CompoundTag loot(ResourceKey<LootTable> table) {
         CompoundTag tag = new CompoundTag();
-        tag.putString("LootTable", Ruins.LOOT.location().toString());
+        tag.putString("LootTable", table.location().toString());
         return tag;
     }
 
@@ -146,7 +197,7 @@ final class RuinProvider implements DataProvider {
         }
 
         Drawing entity(String id, double x, double y, double z, float turned) {
-            CompoundTag entity = new CompoundTag(), data = id.contains("chest") ? loot() : new CompoundTag();
+            CompoundTag entity = new CompoundTag(), data = id.contains("chest") ? loot(Ruins.LOOT) : new CompoundTag();
             data.putString("id", id);
             data.put("Rotation", floats(turned, 0));
             entity.put("nbt", data);

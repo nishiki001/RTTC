@@ -2,6 +2,9 @@ package io.github.nishiki001.rttc.content.worldgen;
 
 import io.github.nishiki001.rttc.RTTC;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -65,6 +68,28 @@ public final class RuinTests {
         for (String biome : new String[] {"minecraft:plains", "minecraft:forest", "minecraft:taiga", "rttc:plains", "rttc:forest", "rttc:snowy_plains"}) {
             h.assertTrue(ruins.biomes().stream().anyMatch(holder -> holder.is(ResourceLocation.parse(biome))), "should be in " + biome);
         }
+        h.succeed();
+    }
+
+    /** The hatch has to come out at the surface, wherever that is. */
+    @GameTest(template = EMPTY)
+    public static void bunkerReachesTheSurface(GameTestHelper h) {
+        var level = h.getLevel();
+        var registries = level.registryAccess();
+        var bunker = registries.registryOrThrow(Registries.STRUCTURE).get(RTTC.id("bunker"));
+        h.assertTrue(bunker != null && registries.registryOrThrow(Registries.STRUCTURE_SET).containsKey(RTTC.id("bunkers")), "should be there");
+        var source = level.getChunkSource();
+        var generator = source.getGenerator();
+        var start = bunker.generate(registries, generator, generator.getBiomeSource(), source.randomState(), level.getStructureManager(), 1, new ChunkPos(1000, 1000), 0, level, biome -> true);
+        h.assertTrue(start.isValid() && start.getPieces().size() == 1, "should have one piece");
+        BoundingBox box = start.getPieces().getFirst().getBoundingBox();
+        BlockPos middle = box.getCenter();
+        int ground = generator.getFirstFreeHeight(middle.getX(), middle.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, source.randomState());
+        h.assertTrue(box.maxY() == ground, "only the lever should be above the ground, " + box.maxY() + " and " + ground);
+        var template = level.getStructureManager().get(RTTC.id("bunker")).orElseThrow();
+        var chests = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.CHEST);
+        h.assertTrue(chests.size() == 1 && Ruins.BUNKER_LOOT.location().toString().equals(chests.getFirst().nbt().getString("LootTable")), "should have its chest");
+        h.assertTrue(level.getServer().reloadableRegistries().getLootTable(Ruins.BUNKER_LOOT) != LootTable.EMPTY, "with loot");
         h.succeed();
     }
 }
