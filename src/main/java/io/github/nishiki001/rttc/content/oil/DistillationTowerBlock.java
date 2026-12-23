@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Oil goes in at its foot, and each level has hatches of its own for what it makes. On top is a flare where the rest burns. */
+/** Oil goes in at the back of its foot, steam at the sides, and each level has hatches of its own for what it makes. On top is a flare where the rest burns. */
 public class DistillationTowerBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     static final List<MultiblockPattern> SIZES = List.of(tower(1), tower(2), tower(3), tower(4));
@@ -38,12 +38,12 @@ public class DistillationTowerBlock extends FacingElectricBlock implements Multi
 
     /** Two layers for each level: windows, and over them a ring with the hatches. */
     private static MultiblockPattern tower(int levels) {
-        MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("XHX", "XMX", "XCX");
+        MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("XHX", "HMX", "XCX");
         for (int i = 0; i < levels; i++) {
-            pattern.layer("SGS", "G.G", "SGS").layer("XHX", "XMX", "XXX");
+            pattern.layer("BGB", "G.G", "BGB").layer("XHX", "XMX", "XXX");
         }
-        return pattern.layer("   ", " S ", "   ").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH))
-                .block('H', ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('S', ModBlocks.COPPER_SCAFFOLDING).clear('.').build();
+        return pattern.layer("   ", " B ", "   ").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH))
+                .block('H', ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('B', ModBlocks.STEEL_BEAM).clear('.').build();
     }
 
     @Override

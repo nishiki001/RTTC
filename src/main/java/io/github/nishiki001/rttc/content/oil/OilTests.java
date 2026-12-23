@@ -82,6 +82,7 @@ public final class OilTests {
         h.setBlock(TOWER, ModBlocks.DISTILLATION_TOWER.get());
         DistillationTowerBlockEntity tower = h.getBlockEntity(TOWER);
         tower.energy.set(tower.energy.capacity());
+        tower.steam.setFluid(new FluidStack(ModFluids.STEAM, 4000));
         return tower;
     }
 
@@ -99,8 +100,18 @@ public final class OilTests {
         h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(TOWER), Direction.WEST) == tower.port, "cables should connect to the front block");
         h.onEachTick(() -> tower.energy.set(tower.energy.capacity()));
         h.assertTrue(fluids(h, oil).fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no water");
+        tower.steam.setFluid(FluidStack.EMPTY);
+        BlockPos left = TOWER.south().east(), right = TOWER.south().west();
+        h.setBlock(left, ModBlocks.FLUID_HATCH.get());
+        h.setBlock(right, ModBlocks.FLUID_HATCH.get());
+        for (BlockPos hatch : new BlockPos[] {left, right}) {
+            h.assertTrue(fluids(h, hatch).fill(new FluidStack(ModFluids.STEAM, 300), IFluidHandler.FluidAction.EXECUTE) == 300, "takes steam at the sides");
+            h.assertTrue(fluids(h, hatch).fill(new FluidStack(ModFluids.OIL.source, 300), IFluidHandler.FluidAction.EXECUTE) == 0, "but no oil there");
+        }
+        h.assertTrue(fluids(h, oil).fill(new FluidStack(ModFluids.STEAM, 300), IFluidHandler.FluidAction.EXECUTE) == 0, "and no steam at the back");
         h.assertTrue(fluids(h, oil).fill(new FluidStack(ModFluids.OIL.source, 350), IFluidHandler.FluidAction.EXECUTE) == 350, "takes oil at its foot");
         h.runAfterDelay(100, () -> {
+            h.assertTrue(tower.steam.isEmpty(), "200 mB of steam each time, " + tower.steam.getFluidAmount() + " left");
             h.assertTrue(tower.oil.getFluidAmount() == 50 && !h.getBlockState(TOWER).getValue(DistillationTowerBlock.LIT) && tower.levels() == 4, "three times, and then too little is left, but " + tower.oil.getFluidAmount());
             for (DistillationTowerBlockEntity.Product product : DistillationTowerBlockEntity.Product.values()) {
                 BlockPos hatch = oil.above(2 * product.ordinal() + 2);
@@ -145,7 +156,7 @@ public final class OilTests {
         });
     }
 
-    /** Without power, or with a wall missing, nothing happens to the oil. More levels need more power. */
+    /** Without power or steam, or with a wall missing, nothing happens to the oil. More levels need more power. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void towerNeedsPowerAndWalls(GameTestHelper h) {
         DistillationTowerBlockEntity tower = tower(h, 2);
@@ -157,6 +168,11 @@ public final class OilTests {
             h.setBlock(TOWER.south().above(5), Blocks.AIR);
             h.runAfterDelay(50, () -> {
                 h.assertTrue(tower.oil.getFluidAmount() == 1000, "should need its flare on top");
+                h.setBlock(TOWER.south().above(5), ModBlocks.STEEL_BEAM.get());
+                tower.steam.setFluid(new FluidStack(ModFluids.STEAM, 2 * DistillationTowerBlockEntity.STEAM - 1));
+            });
+            h.runAfterDelay(100, () -> {
+                h.assertTrue(tower.oil.getFluidAmount() == 1000, "should need steam for both levels");
                 remove(h);
                 h.succeed();
             });

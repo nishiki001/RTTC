@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -20,14 +21,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
-/** Boils oil. Each level catches one product more and takes more power, but never less of the others. What isn't caught is lost. */
+/** Boils oil with steam. Each level catches one product more and takes more power, but never less of the others. What isn't caught is lost. */
 public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     /** In mB a second. */
     public static final int OIL = 100;
+    /** For each level: a small boiler is enough for the tallest tower. */
+    public static final int STEAM = 50;
 
     /** From the lowest level up. */
     public enum Product {
@@ -54,9 +58,10 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     private static final Product[] PRODUCTS = Product.values();
 
     public final FluidTank oil = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.OIL.source));
+    public final FluidTank steam = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.STEAM));
     /** By {@link Product}, also of levels that aren't there. */
     public final List<FluidTank> tanks = Stream.of(PRODUCTS).<FluidTank>map(p -> new SavedTank(this, CAPACITY, f -> f.is(p.fluid.get()))).toList();
-    private final IFluidHandler inlet = TankAccess.fillOnly(this.oil);
+    private final IFluidHandler inlet = TankAccess.fillOnly(this.oil), steamInlet = TankAccess.fillOnly(this.steam);
     private final List<IFluidHandler> outlets = this.tanks.stream().<IFluidHandler>map(TankAccess::drainOnly).toList();
     private final MultiblockSizes sizes = new MultiblockSizes(DistillationTowerBlock.SIZES);
     /** The hatches of each level, from the last look. */
@@ -100,6 +105,7 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     protected Component problem() {
         int stopper = stopper();
         return this.oil.getFluidAmount() < OIL ? Component.translatable("message.rttc.distillation_tower.no_oil")
+                : this.steam.getFluidAmount() < STEAM * levels() ? Component.translatable("message.rttc.distillation_tower.no_steam")
                 : stopper >= 0 ? Component.translatable("message.rttc.distillation_tower.full", PRODUCTS[stopper].stack().getHoverName())
                 : this.energy.energy() < watts() ? Component.translatable("message.rttc.distillation_tower.no_power", watts() / 1000) : null;
     }
@@ -136,6 +142,7 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     @Override
     protected void work() {
         this.oil.drain(OIL, IFluidHandler.FluidAction.EXECUTE);
+        this.steam.drain(STEAM * levels(), IFluidHandler.FluidAction.EXECUTE);
         this.burning = false;
         for (int i = 0; i < levels(); i++) {
             this.burning |= this.tanks.get(i).fill(PRODUCTS[i].stack(), IFluidHandler.FluidAction.EXECUTE) < PRODUCTS[i].amount;
@@ -176,18 +183,24 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
-        BlockPos middle = this.worldPosition.relative(getBlockState().getValue(DistillationTowerBlock.FACING).getOpposite());
+        Direction facing = getBlockState().getValue(DistillationTowerBlock.FACING);
+        BlockPos middle = this.worldPosition.relative(facing.getOpposite());
         if (Math.abs(hatch.getX() - middle.getX()) > 1 || Math.abs(hatch.getZ() - middle.getZ()) > 1) {
             return null;
         }
+        if (hatch.getY() == middle.getY()) {
+            boolean back = (hatch.getX() - middle.getX()) * facing.getStepX() + (hatch.getZ() - middle.getZ()) * facing.getStepZ() < 0;
+            return back ? this.inlet : this.steamInlet;
+        }
         int product = product(hatch);
-        return hatch.getY() == middle.getY() ? this.inlet : product < 0 ? null : this.outlets.get(product);
+        return product < 0 ? null : this.outlets.get(product);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("oil", this.oil.writeToNBT(registries, new CompoundTag()));
+        tag.put("steam", this.steam.writeToNBT(registries, new CompoundTag()));
         tag.putBoolean("burns_off", this.burnsOff);
     }
 
@@ -204,6 +217,7 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.oil.readFromNBT(registries, tag.getCompound("oil"));
+        this.steam.readFromNBT(registries, tag.getCompound("steam"));
         for (int i = 0; i < PRODUCTS.length; i++) {
             this.tanks.get(i).readFromNBT(registries, tag.getCompound("product" + i));
         }
@@ -215,7 +229,7 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     @Override
     public void panel(Panel panel) {
         super.panel(panel);
-        panel.tank(this.oil);
+        panel.tank(this.steam).tank(this.oil);
         this.tanks.forEach(panel::tank);
         panel.button(() -> Component.translatable("gui.rttc.panel.burn_off." + (this.burnsOff ? "on" : "off")), player -> {
             this.burnsOff = !this.burnsOff;

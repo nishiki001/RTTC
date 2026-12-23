@@ -24,35 +24,37 @@ Oil is thick and flows slowly. Don't fall in: you see nothing.
 
 Boils oil and catches what comes out of it. You choose how tall it is, from **one to four levels**. **Each level gives you one more product and needs more power**, and it never takes anything away from the levels below.
 
-| Levels | Height | New product | A second | Power |
-|---|---|---|---|---|
-| 1 | 4 blocks | **Tar** | 20 mB | 2 kW |
-| 2 | 6 blocks | **Diesel** | 60 mB | 4 kW |
-| 3 | 8 blocks | **Petroleum Gas** | 60 mB | 8 kW |
-| 4 | 10 blocks | **Kerosene** | 20 mB | 12 kW |
+| Levels | Height | New product | A second | Power | Steam a second |
+|---|---|---|---|---|---|
+| 1 | 4 blocks | **Tar** | 20 mB | 2 kW | 50 mB |
+| 2 | 6 blocks | **Diesel** | 60 mB | 4 kW | 100 mB |
+| 3 | 8 blocks | **Petroleum Gas** | 60 mB | 8 kW | 150 mB |
+| 4 | 10 blocks | **Kerosene** | 20 mB | 12 kW | 200 mB |
 
 It always boils 100 mB of oil a second, however tall it is. What has no level of its own is lost, so a taller tower gets more out of a well.
 
 It is 3 blocks wide and deep. You need the **Distillation Tower block** ([recipes](Recipes.md#oil)) and:
 
-| Levels | Machine Casing | Fluid Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Copper Scaffolding](Lightning.md#lightning-tower) |
+| Levels | Machine Casing | Fluid Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Steel Beam](Factory.md#steel-beam) |
 |---|---|---|---|---|
-| 1 | 15 | 2 | 4 | 5 |
-| 2 | 23 | 3 | 8 | 9 |
-| 3 | 31 | 4 | 12 | 13 |
-| 4 | 39 | 5 | 16 | 17 |
+| 1 | 14 | 3 | 4 | 5 |
+| 2 | 22 | 4 | 8 | 9 |
+| 3 | 30 | 5 | 12 | 13 |
+| 4 | 38 | 6 | 16 | 17 |
 
-`M` is Machine Casing, `H` a Fluid Hatch, `G` Hardened Glass, `S` Copper Scaffolding, `D` the Distillation Tower block, `.` stays empty. From above:
+`M` is Machine Casing, `H` a Fluid Hatch, `G` Hardened Glass, `B` a Steel Beam, `D` the Distillation Tower block, `.` stays empty. From above:
 
 | Bottom | Each level, first layer | Each level, second layer | Very top |
 |---|---|---|---|
-| `M H M` | `S G S` | `M H M` | `. . .` |
-| `M M M` | `G . G` | `M M M` | `. S .` |
-| `M D M` | `S G S` | `M M M` | `. . .` |
+| `M H M` | `B G B` | `M H M` | `. . .` |
+| `H M M` | `G . G` | `M M M` | `. B .` |
+| `M D M` | `B G B` | `M M M` | `. . .` |
 
-To add a level later, take the scaffolding off the top and go on building there.
+To add a level later, take the beam off the top and go on building there.
 
-- **Oil** goes into the hatch in the bottom layer. The power, with **100 V**, goes to the Distillation Tower block.
+- **Oil** goes into the hatch at the back of the bottom layer.
+- **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) with a [fluid pipe](Pipes.md#fluid-pipes) on top makes enough for the tallest tower.
+- The power, with **100 V**, goes to the Distillation Tower block.
 - **Each product** comes out of the hatch of its own level, into the pipes or tanks there. Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
 - Through the glass you see how much of each there is, up to 8 buckets.
 - **Tar that has no room is burnt off** at the top, so you can ignore it. When anything else is full, the tower **stops**, because a well doesn't last forever. With the button on its screen you can have it **burn off** whatever has no room instead. Then it goes on as long as it has room for one of its products.

@@ -58,7 +58,7 @@ final class OilRenderers {
     /** Each level is full of what it makes, behind its four windows. */
     static final class Tower extends MovingPartRenderer<DistillationTowerBlockEntity> {
         private static final float EDGE = 0.02F;
-        /** Between the scaffolding in the corners: one box from window to window, and one at each side of it. */
+        /** Between the beams in the corners: one box from window to window, and one at each side of it. */
         private static final AABB[] CROSS = {new AABB(EDGE - 1, EDGE, EDGE, 2 - EDGE, 1, 1 - EDGE), new AABB(EDGE, EDGE, EDGE - 1, 1 - EDGE, 1, EDGE), new AABB(EDGE, EDGE, 1 - EDGE, 1 - EDGE, 1, 2 - EDGE)};
 
         Tower(BlockEntityRendererProvider.Context context) {}

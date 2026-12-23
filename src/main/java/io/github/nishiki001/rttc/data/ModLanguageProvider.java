@@ -951,10 +951,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.refinery.full", "No room for more rocket fuel");
         add("message.rttc.refinery.no_power", "Needs 4 kW with 100 V");
         add("block.rttc.distillation_tower", "Distillation Tower");
-        add("jei.rttc.distillation_tower", "Boils 100 mB of oil a second. It has one to four levels, and each one adds a product: tar, diesel, petroleum gas, kerosene. It needs 2, 4, 8 or 12 kW at 100 V. Oil goes in at a hatch in the lowest layer, and each level has its own hatches, on any side.");
+        add("jei.rttc.distillation_tower", "Boils 100 mB of oil a second. It has one to four levels, and each one adds a product: tar, diesel, petroleum gas, kerosene. It needs 2, 4, 8 or 12 kW at 100 V, and 50 mB of steam a second for each level. In the lowest layer oil goes in at the back and steam at the sides, and each level has its own hatches, on any side.");
         add("message.rttc.distillation_tower.running", "Running with %s levels and %s kW");
         add("message.rttc.distillation_tower.burning", "Running with %s levels and %s kW, and burning off what has no room");
         add("message.rttc.distillation_tower.no_oil", "Needs oil");
+        add("message.rttc.distillation_tower.no_steam", "Needs steam, at a side of the lowest layer");
         add("message.rttc.distillation_tower.full", "No room for more: %s");
         add("message.rttc.distillation_tower.no_power", "Needs %s kW with 100 V");
         add("gui.rttc.panel.burn_off.on", "Without room: burn it off");

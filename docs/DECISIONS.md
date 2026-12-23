@@ -562,3 +562,5 @@
 - 2026-12-23: **Distillation tower** (R7), talked over with Gemini. Each level only adds: nobody should lose diesel by building higher. Its idea: anything but tar without room stops the tower, because wells are finite, and a button burns it off
   instead. Hatches may be on any side; the tower claims them, so they need no search over ten blocks. Against its advice the liquids are shown (we had the drawing), and old worlds don't count. The **refinery** stays, but makes rocket
   fuel of kerosene, 1:1; an oxidizer can come with the electrolyzer in R9. `RefiningBlockEntity` is what both share. **Gas** goes into large boilers: 1 mB is a tick of a small boiler's fire, so one tower heats one bronze boiler.
+- 2026-12-23: Anton on the distillation tower: corners of **steel beams**, not copper scaffolding, and it needs **steam** too: 50 mB a second for each level, so a small boiler is enough for four. Oil at the back of the foot and steam at its
+  sides, so that no hatch has to tell two fluids apart.
