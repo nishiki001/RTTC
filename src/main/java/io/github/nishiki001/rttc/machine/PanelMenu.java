@@ -102,7 +102,7 @@ public final class PanelMenu extends MachineMenu {
         return new PanelPayload(this.containerId, status == null ? Component.translatable("gui.rttc.panel.incomplete") : status,
                 this.panel.gauges.stream().map(g -> new PanelPayload.Gauge(g.look(), g.fluid().get(), steps(g.level().getAsDouble(), GAUGE_H), g.text().get())).toList(),
                 this.panel.graphs.stream().map(Supplier::get).map(g -> new PanelPayload.Graph(g.value(), g.text(), g.mark() < 0 ? -1 : steps(g.mark(), GAUGE_H),
-                        g.lines().stream().map(l -> Arrays.stream(l).mapToObj(v -> steps(v, GAUGE_H)).toList()).toList())).toList(),
+                        g.lines().stream().map(l -> new PanelPayload.Line(l.color(), Arrays.stream(l.heights()).mapToObj(v -> steps(v, GAUGE_H)).toList())).toList())).toList(),
                 this.panel.progress == null ? 0 : steps(this.panel.progress.getAsDouble(), ARROW_W), this.panel.buttons.stream().map(b -> b.text().get()).toList());
     }
 

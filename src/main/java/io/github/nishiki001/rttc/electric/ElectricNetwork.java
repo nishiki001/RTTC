@@ -63,17 +63,6 @@ public final class ElectricNetwork extends BlockNetwork {
             return sum;
         }
 
-        /** All of them give the same part less, if together they would give more than that. Returns how much is left. */
-        double cut(double sum, double most) {
-            if (sum <= most) {
-                return sum;
-            }
-            for (int i = 0; i < this.joules.length; i++) {
-                this.joules[i] *= most / sum;
-            }
-            return most;
-        }
-
         double ask(boolean available) {
             double sum = 0;
             for (int i = 0; i < this.joules.length; i++) {
@@ -216,14 +205,18 @@ public final class ElectricNetwork extends BlockNetwork {
             }
         }
         this.lost = 0;
-        double most = this.cooling == null ? Double.MAX_VALUE : this.cooling.limit(now);
-        this.spare = this.sources.cut(this.sources.ask(true), most);
+        this.spare = this.sources.ask(true);
         double given = this.spare;
         double wanted = this.machines.ask(false);
+        if (this.cooling != null && Math.min(given, wanted + this.storages.ask(false)) > this.cooling.limit(now)) {
+            this.cooling.quench(now);
+            this.used = this.spare = this.missing = this.flow = 0;
+            return;
+        }
         this.used = wanted > 0 ? send(this.sources, this.machines, this.sourceToMachine) : 0;
         this.spare -= this.used;
         if (wanted > 0 && !this.storages.ports.isEmpty()) {
-            this.storages.cut(this.storages.ask(true), most - this.used);
+            this.storages.ask(true);
             this.used += send(this.storages, this.machines, this.storageToMachine);
         }
         this.missing = this.machines.sum();

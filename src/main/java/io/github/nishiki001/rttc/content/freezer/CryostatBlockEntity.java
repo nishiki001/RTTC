@@ -29,18 +29,24 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 public class CryostatBlockEntity extends BlockEntity implements Panelled, Described {
     /** Enough for the longest cable. */
     private static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME;
-    private static final int INTERVAL = 20, SAMPLE = 10;
+    private static final int INTERVAL = 20, SAMPLE = 5;
     /** In K, each time at most. */
     static final double STEP = 15;
     /** What a cold cable gets warmer in a second: that costs 1 mB for each block, and more than four times as much is never needed at once. */
     private static final double SECOND = 1.12, MOST = 4;
-    /** The scales of the graphs: with room for the number at the top, and for the temperature a fine one while it is cold. */
-    private static final double ROOM_ABOVE = 1.3, LOW = 70, NEAR = 100, FAR = 350;
+    /** The scales of the graphs: with room for the number at the top, and for the temperature the finest one that everything fits into. */
+    private static final double ROOM_ABOVE = 1.3, LOW = 70;
+    private static final int[] TOPS = {100, 150, 350};
+    private static final int HEAT = 0xF03028, ICE = 0x7FD8EC, COPPER = 0xF09058;
+    /** How much the lines tremble, only for the looks: in K while nothing happens, by how much more with all the current it can carry, and as a part of the current. */
+    private static final double TREMBLE = 1.4, EXCITED = 8, RIPPLE = 0.2;
+    /** What is left of the excitement at the next sample. */
+    private static final double CALMING = 0.93;
 
     private final SavedTank tank = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.LIQUID_NITROGEN));
     public final IFluidHandler inlet = TankAccess.fillOnly(this.tank);
     private ElectricNetwork cable; // of the last tick
-    private double kelvin = Cooling.ROOM, limit, peak; // peak is the most it carried in a tick since the last sample
+    private double kelvin = Cooling.ROOM, peak, excited; // peak is the most it carried in a tick since the last sample
     /** The last {@link Panel#SAMPLES} samples in K and in J a tick, the oldest one at next. */
     private final double[] kelvins = new double[Panel.SAMPLES], limits = new double[Panel.SAMPLES], loads = new double[Panel.SAMPLES];
     private int next;
@@ -72,14 +78,26 @@ public class CryostatBlockEntity extends BlockEntity implements Panelled, Descri
         }
         if (time % SAMPLE == 0) {
             this.kelvin = cable.cooling().kelvin(now);
-            this.limit = cable.cooling().limit(now);
-            this.kelvins[this.next] = this.kelvin;
-            this.limits[this.next] = this.limit;
-            this.loads[this.next] = this.peak;
+            this.excited = Math.max(this.excited * CALMING, Math.min(1, this.peak / Cooling.MOST));
+            double seen = this.kelvin + tremble(level) * (TREMBLE + EXCITED * this.excited);
+            // but never to the wrong side of the line
+            this.kelvins[this.next] = this.kelvin < Cooling.CRITICAL ? Math.min(seen, Cooling.CRITICAL - 0.5) : Math.max(seen, Cooling.CRITICAL);
+            this.limits[this.next] = Cooling.limitAt(this.kelvins[this.next]);
+            this.loads[this.next] = this.peak * (1 + tremble(level) * RIPPLE);
             this.next = (this.next + 1) % Panel.SAMPLES;
             this.peak = 0;
             level.blockEntityChanged(this.worldPosition);
         }
+    }
+
+    /** From -1 to 1. */
+    private static double tremble(ServerLevel level) {
+        return level.random.nextDouble() * 2 - 1;
+    }
+
+    /** The newest sample. */
+    private double last(double[] samples) {
+        return samples[Math.floorMod(this.next - 1, samples.length)];
     }
 
     /** In mB, to make so many blocks colder. */
@@ -107,26 +125,26 @@ public class CryostatBlockEntity extends BlockEntity implements Panelled, Descri
     public void panel(Panel panel) {
         panel.tank(this.tank);
         panel.graph(() -> {
-            boolean near = Arrays.stream(this.kelvins).allMatch(k -> k < NEAR);
-            double top = near ? NEAR : FAR;
-            return new Panel.Lines(Component.literal(String.format(Locale.ROOT, "%.1f K", this.kelvin)),
-                    Component.translatable("gui.rttc.panel.kelvin", (int) LOW, (int) top, (int) Cooling.CRITICAL), (Cooling.CRITICAL - LOW) / (top - LOW),
-                    List.of(line(this.kelvins, LOW, top)));
+            double highest = Arrays.stream(this.kelvins).max().orElseThrow();
+            int top = Arrays.stream(TOPS).filter(t -> highest < t).findFirst().orElse(TOPS[TOPS.length - 1]);
+            return new Panel.Lines(Component.literal(String.format(Locale.ROOT, "%.1f K", last(this.kelvins))),
+                    Component.translatable("gui.rttc.panel.kelvin", (int) LOW, top, (int) Cooling.CRITICAL), (Cooling.CRITICAL - LOW) / (top - LOW),
+                    List.of(line(HEAT, this.kelvins, LOW, top)));
         });
         panel.graph(() -> {
-            int load = amperes(this.loads[Math.floorMod(this.next - 1, Panel.SAMPLES)]);
-            return new Panel.Lines(Component.literal(load + " A"), Component.translatable("gui.rttc.panel.current", load, amperes(this.limit)), -1,
-                    List.of(line(this.limits, 0, Cooling.MOST * ROOM_ABOVE), line(this.loads, 0, Cooling.MOST * ROOM_ABOVE)));
+            int load = amperes(last(this.loads));
+            return new Panel.Lines(Component.literal(load + " A"), Component.translatable("gui.rttc.panel.current", load, amperes(last(this.limits))), -1,
+                    List.of(line(ICE, this.limits, 0, Cooling.MOST * ROOM_ABOVE), line(COPPER, this.loads, 0, Cooling.MOST * ROOM_ABOVE)));
         });
     }
 
     /** From the oldest to the newest one, from 0 to 1. */
-    private double[] line(double[] samples, double low, double high) {
+    private Panel.Line line(int color, double[] samples, double low, double high) {
         double[] line = new double[samples.length];
         for (int i = 0; i < line.length; i++) {
             line[i] = (samples[(this.next + i) % line.length] - low) / (high - low);
         }
-        return line;
+        return new Panel.Line(color, line);
     }
 
     @Override

@@ -30,10 +30,12 @@ public final class Panel {
     record Gauge(Look look, DoubleSupplier level, Supplier<? extends Fluid> fluid, Supplier<Component> text) {}
 
     /**
-     * What a graph shows now: a few characters in its corner, a tooltip, a height for a red line or -1, and its lines, each with {@link #SAMPLES} heights from
-     * the oldest to the newest. Heights go from 0 to 1.
+     * What a graph shows now: a few characters in its corner, a tooltip, a height for a red line or -1, and its lines. Heights go from 0 to 1.
      */
-    public record Lines(Component value, Component text, double mark, List<double[]> lines) {}
+    public record Lines(Component value, Component text, double mark, List<Line> lines) {}
+
+    /** {@link #SAMPLES} heights from the oldest to the newest, in an RGB colour. */
+    public record Line(int color, double[] heights) {}
 
     record Place(IItemHandlerModifiable items, int slot) {}
 

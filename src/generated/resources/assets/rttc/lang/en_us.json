@@ -692,7 +692,7 @@
   "gui.rttc.panel.energy": "%s of %s kJ",
   "gui.rttc.panel.heat": "Heat: %s%%",
   "gui.rttc.panel.incomplete": "Something of it is missing",
-  "gui.rttc.panel.kelvin": "Temperature of the cable, from %s to %s K. From the red line at %s K on it isn't superconducting",
+  "gui.rttc.panel.kelvin": "Temperature of the cable, from %s to %s K. From the dashed line at %s K on it isn't superconducting",
   "gui.rttc.panel.launch": "Launch",
   "gui.rttc.panel.no_shaft": "The shafts stand still",
   "gui.rttc.panel.open": "Open",

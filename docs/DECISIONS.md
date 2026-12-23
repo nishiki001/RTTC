@@ -557,3 +557,5 @@
 - 2026-12-23: After Anton's look at it: the **lightning tower** is copper (blocks and a scaffolding of our own) on arches, with its controller under the tip. The **cryostat** is a part of the cable (`CableBlock` with an axis) instead of a
   block beside it, and its cable has a temperature (`Cooling`): worked out only when somebody asks, so it costs no ticks. The limit falls with the square of the temperature, as a real critical current does; 20 MW lets the largest strike through.
   The panel system got **graphs** for its screen. The coils in machines need no nitrogen (casual); the electrolyzer stays and can split water later.
+- 2026-12-23: Too much current **quenches** a superconducting cable (120 K, nothing flows) instead of being cut to the limit; for that a strike leaves the tower as a pulse, twice the average at first, instead of all at once. The graphs
+  tremble on purpose, more under load: only what the cryostat's screen shows, never the real temperature.

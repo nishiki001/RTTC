@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -44,7 +45,7 @@ public final class BankTests {
         }
     }
 
-    /** A strike of the largest tower goes through a cold superconducting cable while it lasts, and warms it. A warm one carries nothing. */
+    /** A strike of the largest tower goes through a cold superconducting cable while it lasts, and warms it. A warm one carries nothing, and too much makes it warm. */
     @GameTest(template = "empty", timeoutTicks = 150)
     public static void coldCableCarriesAStrike(GameTestHelper h) {
         BatteryBankBlockEntity bank = bank(h);
@@ -52,22 +53,31 @@ public final class BankTests {
         h.setBlock(end, ModBlocks.LIGHTNING_TOWER.get());
         cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), near, next);
         LightningTowerBlockEntity tower = h.getBlockEntity(end);
-        tower.energy.set(12 * MJ);
+        struck(h, tower, 12 * MJ, 100);
         h.runAfterDelay(25, () -> {
             h.assertTrue(bank.energy.energy() == 0, "too warm");
             cooling(h, next).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
+            struck(h, tower, 12 * MJ, LightningTowerBlockEntity.BURST);
         });
-        h.runAfterDelay(25 + LightningTowerBlockEntity.BURST, () -> {
+        int over = 25 + LightningTowerBlockEntity.BURST + 2;
+        h.runAfterDelay(over, () -> {
             h.assertTrue(Math.abs(bank.energy.energy() - 12 * MJ) < 1 && tower.energy.energy() < 1, "all of it, without a loss: " + bank.energy.energy());
             double kelvin = cooling(h, next).kelvin(h.getLevel().getGameTime());
             h.assertTrue(kelvin > Cooling.COLDEST + 5 && kelvin < Cooling.CRITICAL, "which warms it: " + kelvin);
-            cooling(h, next).carried(100 * MJ);
-            tower.energy.set(MJ);
+            struck(h, tower, 4 * MJ, 2); // 80 MW
         });
-        h.runAfterDelay(35 + LightningTowerBlockEntity.BURST, () -> {
-            h.assertTrue(tower.energy.energy() == MJ, "warm again");
+        h.runAfterDelay(over + 5, () -> {
+            h.assertTrue(Math.abs(bank.energy.energy() - 12 * MJ) < 1, "too much for it, so nothing gets through: " + bank.energy.energy());
+            h.assertTrue(cooling(h, next).kelvin(h.getLevel().getGameTime()) > Cooling.CRITICAL, "and it isn't superconducting any more");
             h.succeed();
         });
+    }
+
+    private static void struck(GameTestHelper h, LightningTowerBlockEntity tower, double joules, int left) {
+        CompoundTag tag = tower.saveCustomOnly(h.getLevel().registryAccess());
+        tag.putDouble("energy", joules);
+        tag.putInt("left", left);
+        tower.loadCustomOnly(tag, h.getLevel().registryAccess());
     }
 
     private static Cooling cooling(GameTestHelper h, BlockPos cable) {

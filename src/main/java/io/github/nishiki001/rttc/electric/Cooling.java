@@ -2,7 +2,7 @@ package io.github.nishiki001.rttc.electric;
 
 /**
  * How cold a superconducting cable is, and how much it carries because of that. It gets warmer by itself, which is worked out when somebody asks. Close to
- * {@link #CRITICAL} it carries less and less, and from there on nothing.
+ * {@link #CRITICAL} it can carry less and less, and from there on nothing. More than it can carry breaks its superconductivity.
  */
 public final class Cooling {
     /** In K: without cooling, where it stops working, and as cold as liquid nitrogen. */
@@ -13,6 +13,8 @@ public final class Cooling {
     private static final double WARMING = 0.00026;
     /** So many J warm it by 1 K. */
     private static final double JOULES = 2_400_000;
+    /** In K: as warm as it gets when too much current breaks its superconductivity. A cryostat needs two or three seconds to cool that. */
+    static final double BROKEN = 120;
 
     private double kelvin = ROOM;
     private long at;
@@ -27,7 +29,10 @@ public final class Cooling {
 
     /** In J a tick: the critical current of a superconductor falls with the square of its temperature. */
     public double limit(long now) {
-        double kelvin = kelvin(now);
+        return limitAt(kelvin(now));
+    }
+
+    public static double limitAt(double kelvin) {
         return Math.max(0, MOST * (1 - square(kelvin / CRITICAL)) / (1 - square(COLDEST / CRITICAL)));
     }
 
@@ -45,7 +50,11 @@ public final class Cooling {
         this.kelvin = Math.max(COLDEST, Math.min(kelvin(now), kelvin));
     }
 
-    public void carried(double joules) {
+    void quench(long now) {
+        this.kelvin = Math.max(BROKEN, kelvin(now));
+    }
+
+    void carried(double joules) {
         this.kelvin = Math.min(ROOM, this.kelvin + joules / JOULES);
     }
 }

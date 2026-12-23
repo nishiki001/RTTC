@@ -39,8 +39,14 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     private static final int SECOND = 20;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.HIGH, this.energy, true);
-    /** Superconducting cables take all of it at once. */
-    public final StorePort superPort = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.HIGH, this.energy, true, Double.MAX_VALUE);
+    /** Superconducting cables take all of it, as a pulse. */
+    public final StorePort superPort = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.HIGH, this.energy, true, Double.MAX_VALUE) {
+        /** Twice the average at first, and then less and less until the last tick takes the rest. */
+        @Override
+        public double available() {
+            return super.available() * Math.min(1, 2.0 / Math.max(1, left));
+        }
+    };
     private final Outlets outlets = new Outlets(this);
     private final MultiblockSizes sizes = new MultiblockSizes(LightningTowerBlock.SIZES);
     private double coils; // the part of a strike that they keep

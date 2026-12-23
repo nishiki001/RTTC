@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.machine;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,10 +22,14 @@ public record PanelPayload(int containerId, Component status, List<Gauge> gauges
     }
 
     /** mark is -1 without a red line. */
-    public record Graph(Component value, Component text, int mark, List<List<Integer>> lines) {
+    public record Graph(Component value, Component text, int mark, List<Line> lines) {
         private static final StreamCodec<RegistryFriendlyByteBuf, Graph> CODEC = StreamCodec.composite(ComponentSerialization.TRUSTED_STREAM_CODEC, Graph::value,
                 ComponentSerialization.TRUSTED_STREAM_CODEC, Graph::text, ByteBufCodecs.INT, Graph::mark,
-                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).apply(ByteBufCodecs.list()).cast(), Graph::lines, Graph::new);
+                Line.CODEC.apply(ByteBufCodecs.list()).cast(), Graph::lines, Graph::new);
+    }
+
+    public record Line(int color, List<Integer> heights) {
+        private static final StreamCodec<ByteBuf, Line> CODEC = StreamCodec.composite(ByteBufCodecs.INT, Line::color, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), Line::heights, Line::new);
     }
 
     public static final Type<PanelPayload> TYPE = new Type<>(RTTC.id("panel"));

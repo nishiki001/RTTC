@@ -78,10 +78,12 @@ The three also work side by side without any pipes, as in the picture.
 
 ![The screen of a cryostat](images/cryostat.png)
 
-The screen of the Cryostat draws the last half minute, and goes on drawing while you watch.
+The screen of the Cryostat draws the last 16 seconds, and goes on drawing while you watch. The lines always tremble a little, and more when current flows.
 
-- **At the left the temperature.** Liquid nitrogen has 77 K. From **92 K** on, the red line, the cable isn't superconducting any more. It warms by about 1 K a second, and a strike of lightning warms it by a few more, up to 5.
+- **At the left the temperature.** Liquid nitrogen has 77 K. From **92 K** on, the dashed line, the cable isn't superconducting any more. It warms by about 1 K a second, and a strike of lightning warms it by a few more, up to 5.
 - **At the right the current.** Blue is how much the cable could carry: 20,000 A at 77 K, and less the warmer it gets. Orange is how much it does carry.
+
+**Too much current breaks the superconductivity.** Then the cable jumps to 120 K and carries nothing until the Cryostat has cooled it again, two or three seconds later. What was left of the strike is lost. A strike is strongest at first: 12 MW from a large tower with perfect coils, 5 MW from a medium one and 1.5 MW from a small one. So a large tower needs a cable below about 83 K.
 
 A new cable is as warm as the world around it. It takes about 15 seconds to cool down, and four times as much nitrogen in that time. Without any nitrogen a cold one lasts for about 15 seconds.
 

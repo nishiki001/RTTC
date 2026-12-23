@@ -26,9 +26,7 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     private static final ResourceLocation ENERGY = RTTC.id("electric/gauge"), HEAT = RTTC.id("electric/heat"), ARROW = RTTC.id("electric/arrow"), ARROW_FULL = RTTC.id("electric/arrow_full");
     private static final int GAUGE_Y = PanelMenu.TOP + 2, ARROW_H = 17, ARROW_Y = PanelMenu.TOP + (PanelMenu.HEIGHT - ARROW_H) / 2;
     private static final int FRAME = 0xFF39404C, EMPTY = 0xFF20242C, TITLE = 0x404040, TEXT = 0x20242C;
-    private static final int MARK = 0xFFD03028;
-    /** The first line of a graph is ice blue, the second one copper. */
-    private static final int[] LINES_OF_GRAPHS = {0xFF7FD8EC, 0xFFF09058};
+    private static final int MARK = 0xFFF0D060, GRID = 10, GRID_COLOR = 0xFF2E343E;
     private static final float SMALL = 0.75F;
     private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18;
 
@@ -71,16 +69,23 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
         }
     }
 
-    /** Each column of a line reaches up or down to the next one, so that it has no gaps. */
+    /** Each column of a line reaches up or down to the next one, so that it has no gaps, and has a shadow under it. */
     private void graph(GuiGraphics g, PanelPayload.Graph graph, int left, int bottom) {
-        if (graph.mark() >= 0) {
-            g.fill(left, bottom - graph.mark(), left + PanelMenu.GRAPH_W, bottom - graph.mark() + 1, MARK);
+        int right = left + PanelMenu.GRAPH_W;
+        for (int x = left + GRID; x < right; x += GRID) {
+            g.fill(x, bottom - PanelMenu.GAUGE_H, x + 1, bottom, GRID_COLOR);
         }
-        for (int l = 0; l < graph.lines().size(); l++) {
-            List<Integer> line = graph.lines().get(l);
-            for (int i = 0; i < line.size(); i++) {
-                int height = Math.max(1, line.get(i)), before = i == 0 ? height : Math.max(1, line.get(i - 1));
-                g.fill(left + i, bottom - Math.max(height, before), left + i + 1, bottom - Math.min(height, before) + 1, LINES_OF_GRAPHS[l]);
+        for (int y = bottom - GRID; y > bottom - PanelMenu.GAUGE_H; y -= GRID) {
+            g.fill(left, y, right, y + 1, GRID_COLOR);
+        }
+        for (int x = left; graph.mark() >= 0 && x < right; x += 4) {
+            g.fill(x, bottom - graph.mark(), x + 2, bottom - graph.mark() + 1, MARK);
+        }
+        for (PanelPayload.Line line : graph.lines()) {
+            for (int i = 0; i < line.heights().size(); i++) {
+                int height = Math.max(1, line.heights().get(i)), before = i == 0 ? height : Math.max(1, line.heights().get(i - 1));
+                g.fillGradient(left + i, bottom - height, left + i + 1, bottom, 0x50000000 | line.color(), line.color());
+                g.fill(left + i, bottom - Math.max(height, before), left + i + 1, bottom - Math.min(height, before) + 1, 0xFF000000 | line.color());
             }
         }
         g.pose().pushPose();
