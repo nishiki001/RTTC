@@ -127,6 +127,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
+    public static final DeferredItem<BlockItem> FLUID_EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_EXTRACTOR_PIPE);
     public static final DeferredItem<BlockItem> FIRE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FIRE_BRICKS);
     public static final DeferredItem<BlockItem> COKE_OVEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COKE_OVEN);
     public static final DeferredItem<BlockItem> BLAST_FURNACE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLAST_FURNACE);

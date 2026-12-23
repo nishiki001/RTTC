@@ -228,7 +228,7 @@ Where this differs from older notes, this counts. Big steps (from R3 on) get the
 - [x] Manual: overlapping title (done in 665dc57).
 
 **R2, extraction and looks**
-- [ ] **Extractor pipe** as BuildCraft's wooden pipe: it sits at the chest, and the mechanical actuator is the engine at its side that drives it.
+- [x] **Extractor pipe** as BuildCraft's wooden pipe: it sits at the chest, and the mechanical actuator is the engine at its side that drives it.
 - [ ] New models: stamp mill (nobody sees what it is), beam engine (more solid, less janky), locomotives (one closed cart, shaped like a minecart, bronze, short chimney in front), tunnel bore (big, as in Railcraft), shearer,
       steamboat, balloon, diesel generator.
 - [ ] Clear multiblock glass: from glass in a furnace, only a rim, connected.
@@ -256,6 +256,11 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R8, balance**: much bigger nuke; monster machine stronger and more expensive; sentry gun with bullets and power; passenger tube with a limit, so that the lift stays worth it.
 
 **R9, space**: launch pad in the style of Advanced Rocketry (to think about); sealed rooms with oxygen as in Galacticraft; a Moon material (titanium?) for better engines; Mars.
+
+**R10, self-driving trains** (asked for on 2026-12-23, after R1; talk the design over with Gemini first)
+- [ ] Schedules like in Create: a list of named stations with a condition for leaving each (time, loaded, empty, redstone), given to a locomotive, which then finds its own way over switches. Own design, no code or textures of Create.
+- [ ] Trains go through portals to other dimensions, whole, with their couplings and cargo.
+- [ ] Decide first: what a train does in unloaded chunks (keep them loaded, or move it on paper like the Moon rocket), and how two trains on one track don't crash.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

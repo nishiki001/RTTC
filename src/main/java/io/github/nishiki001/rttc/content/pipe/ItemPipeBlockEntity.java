@@ -41,7 +41,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     /** Items a minute, for a gauge that is all the way up. */
     private static final int BUSY = 1200;
 
-    private final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
+    protected final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
     private final List<PipeItem> items = new ArrayList<>();
     private boolean changed;
     private long lastTick;
@@ -61,7 +61,8 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         return !(getBlockState().getBlock() instanceof OneWayPipeBlock) || side == getBlockState().getValue(OneWayPipeBlock.OUT);
     }
 
-    private boolean canEnter(Direction side) {
+    /** Whether it takes something from that side now. */
+    protected boolean canEnter(Direction side) {
         return hasRoom() && !(getBlockState().getBlock() instanceof OneWayPipeBlock && side == getBlockState().getValue(OneWayPipeBlock.OUT));
     }
 
@@ -208,7 +209,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     }
 
     @Nullable
-    private ItemPipeBlockEntity pipe(ServerLevel level, Direction side) {
+    protected ItemPipeBlockEntity pipe(ServerLevel level, Direction side) {
         BlockPos pos = this.worldPosition.relative(side);
         LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
         return chunk != null && level.shouldTickBlocksAt(pos) && chunk.getBlockState(pos).getBlock() instanceof ItemPipeBlock && chunk.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe

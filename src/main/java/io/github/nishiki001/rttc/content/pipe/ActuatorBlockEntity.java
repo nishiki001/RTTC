@@ -20,16 +20,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Moves items and fluids with every stroke. The player chooses the force: twice the power moves twice as much. A faster shaft makes more
+ * Moves items and fluids with every stroke, through an extractor pipe at its mouth or by itself. The player chooses the force: twice the power moves twice as much. A faster shaft makes more
  * strokes. It only needs power while there is something to move, and a redstone signal stops it.
  */
 public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
@@ -70,6 +71,10 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
     public Component problem() {
         ServerLevel level = (ServerLevel) this.level;
         Direction mouth = getBlockState().getValue(ActuatorBlock.FACING), end = mouth.getOpposite();
+        Extractor pipe = extractor(level);
+        if (pipe != null) {
+            return pipe.problem(level);
+        }
         boolean items = this.inventories.at(level, mouth) != null, fluids = this.tanks.at(level, mouth) != null;
         return !items && !fluids ? Component.translatable("message.rttc.actuator.no_source")
                 : !(items && this.inventories.at(level, end) != null) && !(fluids && this.tanks.at(level, end) != null)
@@ -105,17 +110,29 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
         }
     }
 
-    /** Returns whether anything moved, or could. */
-    private boolean move(ServerLevel level, boolean simulate) {
-        Direction mouth = getBlockState().getValue(ActuatorBlock.FACING), end = mouth.getOpposite();
-        boolean moved = moveItems(level, this.inventories.at(level, mouth), this.inventories.at(level, end), simulate);
-        return moved && simulate || moveFluid(level, this.tanks.at(level, mouth), this.tanks.at(level, end), simulate) || moved;
+    @Nullable
+    private Extractor extractor(ServerLevel level) {
+        BlockPos pos = this.worldPosition.relative(getBlockState().getValue(ActuatorBlock.FACING));
+        LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
+        return chunk != null && chunk.getBlockEntity(pos) instanceof Extractor pipe ? pipe : null;
     }
 
-    private boolean moveItems(ServerLevel level, @Nullable IItemHandler from, @Nullable IItemHandler to, boolean simulate) {
-        int left = ITEMS << this.force;
+    /** Returns whether anything moved, or could. */
+    private boolean move(ServerLevel level, boolean simulate) {
+        Extractor pipe = extractor(level);
+        if (pipe != null) {
+            return pipe.extract(level, this.force, simulate);
+        }
+        Direction mouth = getBlockState().getValue(ActuatorBlock.FACING), end = mouth.getOpposite();
+        boolean moved = moveItems(level, this.worldPosition, this.inventories.at(level, mouth), this.inventories.at(level, end), ITEMS << this.force, simulate) > 0;
+        return moved && simulate || moveFluid(this.tanks.at(level, mouth), this.tanks.at(level, end), MB << this.force, simulate) > 0 || moved;
+    }
+
+    /** Up to that many, and returns how many; simulated, it stops at the first that could. */
+    static int moveItems(ServerLevel level, BlockPos pos, @Nullable IItemHandler from, @Nullable IItemHandler to, int most, boolean simulate) {
+        int left = most;
         if (from == null || to == null) {
-            return false;
+            return 0;
         }
         for (int slot = 0; slot < from.getSlots() && left > 0; slot++) {
             ItemStack offered = from.extractItem(slot, left, true);
@@ -124,33 +141,34 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
                 continue;
             }
             if (simulate) {
-                return true;
+                return fits;
             }
             ItemStack taken = from.extractItem(slot, fits, false);
             left -= taken.getCount();
             ItemStack rest = ItemHandlerHelper.insertItemStacked(to, taken, false);
             if (!rest.isEmpty()) { // somebody promised too much
-                Block.popResource(level, this.worldPosition, ItemHandlerHelper.insertItemStacked(from, rest, false));
+                Block.popResource(level, pos, ItemHandlerHelper.insertItemStacked(from, rest, false));
             }
         }
-        return left < ITEMS << this.force;
+        return most - left;
     }
 
-    private boolean moveFluid(ServerLevel level, @Nullable IFluidHandler from, @Nullable IFluidHandler to, boolean simulate) {
+    /** Up to that much, and returns how much. */
+    static int moveFluid(@Nullable IFluidHandler from, @Nullable IFluidHandler to, int most, boolean simulate) {
         if (from == null || to == null) {
-            return false;
+            return 0;
         }
-        FluidStack offered = from.drain(MB << this.force, FluidAction.SIMULATE);
+        FluidStack offered = from.drain(most, FluidAction.SIMULATE);
         int fits = offered.isEmpty() ? 0 : to.fill(offered.copy(), FluidAction.SIMULATE);
         if (fits <= 0 || simulate) {
-            return fits > 0;
+            return fits;
         }
         FluidStack taken = from.drain(offered.copyWithAmount(fits), FluidAction.EXECUTE);
         int left = taken.getAmount() - to.fill(taken.copy(), FluidAction.EXECUTE);
         if (left > 0) { // somebody promised too much
             from.fill(taken.copyWithAmount(left), FluidAction.EXECUTE);
         }
-        return true;
+        return taken.getAmount() - left;
     }
 
     void clientTick() {

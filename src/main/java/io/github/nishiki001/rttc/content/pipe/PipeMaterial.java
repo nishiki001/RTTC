@@ -9,7 +9,9 @@ public enum PipeMaterial {
     IRON("iron_pipe", 2),
     GOLD("golden_pipe", 5),
     /** Sends items where the player wants them, see {@link SortingPipeBlock}. */
-    DIAMOND("diamond_pipe", 2);
+    DIAMOND("diamond_pipe", 2),
+    /** Takes items out of inventories, see {@link ExtractorPipeBlock}. */
+    WOOD("wooden_pipe", 2);
 
     public final String id;
     /** How far items get in a tick; {@link PipeItem#END} is the whole pipe. */
@@ -21,6 +23,6 @@ public enum PipeMaterial {
     }
 
     boolean connects(PipeMaterial other) {
-        return !(this == STONE && other == BRONZE || this == BRONZE && other == STONE);
+        return !(this == STONE && other == BRONZE || this == BRONZE && other == STONE || this == WOOD && other == WOOD);
     }
 }

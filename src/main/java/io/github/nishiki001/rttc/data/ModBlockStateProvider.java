@@ -310,6 +310,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile dark = models().cubeAll("electric_lamp", modLoc("block/electric_lamp")), light = models().cubeAll("electric_lamp_on", modLoc("block/electric_lamp_on"));
         getVariantBuilder(ModBlocks.LAMP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LampBlock.LIT) ? light : dark).build());
         pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
+        pipe(ModBlocks.FLUID_EXTRACTOR_PIPE.get(), "wooden_fluid_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
     }

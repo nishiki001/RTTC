@@ -10,7 +10,8 @@
               "rttc:item_pipe",
               "rttc:iron_pipe",
               "rttc:golden_pipe",
-              "rttc:diamond_pipe"
+              "rttc:diamond_pipe",
+              "rttc:wooden_pipe"
             ]
           }
         ]

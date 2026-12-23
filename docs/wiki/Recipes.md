@@ -225,7 +225,9 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | 8 Iron Pipes | Iron Plate, Glass, Iron Plate in a row |
 | 8 Golden Pipes | Gold Ingot, Glass, Gold Ingot in a row |
 | 8 Diamond Pipes | Diamond, Glass, Diamond in a row |
+| 8 Extractor Pipes | Planks, Glass, Planks in a row |
 | 8 Fluid Pipes | Copper Plate, Glass, Copper Plate in a row |
+| 1 Fluid Extractor Pipe | Fluid Pipe and Planks, anywhere in the grid |
 
 Mechanical Actuator:
 

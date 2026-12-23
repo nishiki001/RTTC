@@ -96,6 +96,8 @@ import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlock;
 import io.github.nishiki001.rttc.content.oil.RefineryBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
+import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
@@ -324,11 +326,12 @@ public final class ModBlocks {
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> ITEM_PIPES = itemPipes();
-    /** Takes things out of inventories and tanks. */
+    /** Takes things out of inventories and tanks, best with an extractor pipe. */
     public static final DeferredBlock<ActuatorBlock> ACTUATOR = ModRegistries.BLOCKS.register("mechanical_actuator",
             () -> new ActuatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
+    public static final DeferredBlock<FluidExtractorPipeBlock> FLUID_EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("wooden_fluid_pipe", () -> new FluidExtractorPipeBlock(pipe()));
 
     public static final DeferredBlock<CableBlock> COPPER_CABLE = ModRegistries.BLOCKS.register("copper_cable", () -> new CableBlock(false, cable().sound(SoundType.COPPER)));
     public static final DeferredBlock<CableBlock> INSULATED_COPPER_CABLE = ModRegistries.BLOCKS.register("insulated_copper_cable",
@@ -483,6 +486,7 @@ public final class ModBlocks {
             pipes.put(material, ModRegistries.BLOCKS.register(material.id, () -> switch (material) {
                 case IRON -> new OneWayPipeBlock(pipe());
                 case DIAMOND -> new SortingPipeBlock(pipe());
+                case WOOD -> new ExtractorPipeBlock(pipe());
                 default -> new ItemPipeBlock(material, pipe());
             }));
         }

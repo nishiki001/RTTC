@@ -181,7 +181,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("tree_saw", "coke_oven", ModBlocks.TREE_SAW, placed(ModBlocks.TREE_SAW.get()), "Timber!", "Point a tree saw at a tree"),
                 task("winch", "coke_oven", ModBlocks.WINCH, placed(ModBlocks.WINCH.get()), "Going Down", "Hang a winch over a mine shaft and ride its cage"),
                 task("conveyor_belt", "coke_oven", ModBlocks.CONVEYOR_BELT, placed(ModBlocks.CONVEYOR_BELT.get()), "Assembly Line", "Lay a conveyor belt and turn it with a shaft"),
-                task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator to pull things out of a chest or tank"),
+                task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator, the engine that pulls things out of a chest or tank"),
                 task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));
     }
 

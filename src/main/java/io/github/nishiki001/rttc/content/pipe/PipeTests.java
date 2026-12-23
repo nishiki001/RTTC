@@ -241,6 +241,72 @@ public final class PipeTests {
         h.succeedWhen(() -> h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything"));
     }
 
+    /** A block with its shape as if a player had put it there last. */
+    private static void join(GameTestHelper h, BlockPos... places) {
+        for (BlockPos pos : places) {
+            BlockPos at = h.absolutePos(pos);
+            h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(h.getLevel().getBlockState(at), h.getLevel(), at));
+        }
+    }
+
+    /** The actuator east of the extractor drives it: out of the barrel in the west, through a pipe on top, into the barrel above that. */
+    private static final BlockPos EXTRACTOR = SOURCE, FULL = EXTRACTOR.west(), LINE = EXTRACTOR.above(), TOP = LINE.above();
+
+    private static void extractor(GameTestHelper h, Block extractor, Block pipe, Block storage) {
+        h.setBlock(FULL, storage);
+        h.setBlock(TOP, storage);
+        h.setBlock(EXTRACTOR.north(), storage); // it is no goal
+        actuator(h);
+        h.setBlock(EXTRACTOR, extractor);
+        h.setBlock(LINE, pipe);
+        join(h, EXTRACTOR, LINE);
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(EXTRACTOR), Direction.EAST), "should connect to the actuator");
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void actuatorDrivesAnExtractorPipe(GameTestHelper h) {
+        extractor(h, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get(), Blocks.BARREL);
+        container(h, FULL).setItem(3, new ItemStack(Items.COBBLESTONE, 20));
+        h.succeedWhen(() -> {
+            h.assertTrue(container(h, EXTRACTOR.north()).isEmpty(), "it only hands things to pipes");
+            h.assertTrue(container(h, TOP).countItem(Items.COBBLESTONE) == 20, "should arrive");
+        });
+    }
+
+    /** Full at the other end: nothing comes back and nothing is lost. Nothing is taken without an actuator either. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void extractorPipesOnlyGiveToPipes(GameTestHelper h) {
+        extractor(h, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get(), Blocks.BARREL);
+        for (int slot = 0; slot < 27; slot++) {
+            container(h, TOP).setItem(slot, new ItemStack(Items.DIRT, 64));
+        }
+        container(h, FULL).setItem(0, new ItemStack(Items.COBBLESTONE, 64));
+        container(h, FULL).setItem(1, new ItemStack(Items.COBBLESTONE, 64));
+        int[] left = new int[1];
+        h.runAfterDelay(250, () -> {
+            int inside = Stream.of(EXTRACTOR, LINE).flatMap(p -> h.<ItemPipeBlockEntity>getBlockEntity(p).items().stream()).mapToInt(i -> i.stack().getCount()).sum();
+            left[0] = container(h, FULL).countItem(Items.COBBLESTONE);
+            h.assertTrue(left[0] > 0 && left[0] + inside == 128, "should stop when the pipes are full, " + left[0] + " left and " + inside + " inside");
+            h.assertTrue(container(h, EXTRACTOR.north()).isEmpty(), "it only hands things to pipes");
+            h.setBlock(ACTUATOR, Blocks.AIR);
+            container(h, TOP).clearContent();
+        });
+        h.runAfterDelay(390, () -> {
+            h.assertTrue(container(h, FULL).countItem(Items.COBBLESTONE) == left[0], "it takes nothing by itself");
+            h.assertTrue(container(h, TOP).countItem(Items.COBBLESTONE) == 128 - left[0], "what was inside should arrive");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void fluidExtractorPipesEmptyTanks(GameTestHelper h) {
+        extractor(h, ModBlocks.FLUID_EXTRACTOR_PIPE.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        TankBlockEntity from = h.getBlockEntity(FULL), to = h.getBlockEntity(TOP), beside = h.getBlockEntity(EXTRACTOR.north());
+        from.tank.setFluid(new FluidStack(Fluids.WATER, 1700));
+        h.onEachTick(() -> h.assertTrue(from.tank.getFluidAmount() + to.tank.getFluidAmount() == 1700 && beside.tank.isEmpty(), "nothing may be lost or go elsewhere"));
+        h.succeedWhen(() -> h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything"));
+    }
+
     private static final BlockPos MIDDLE = new BlockPos(4, 2, 4);
 
     /** A pipe with a barrel at all four sides. */

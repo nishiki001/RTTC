@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** Takes things out of what is at its mouth and pushes them out at the other end. Shafts connect to the four sides in between. */
+/** Drives the {@link Extractor} at its mouth. Without one it takes things out of what is there and pushes them out at the other end. Shafts connect to the four sides in between. */
 public class ActuatorBlock extends DirectionalMachineBlock {
     /** FACING is where the mouth is. */
     public ActuatorBlock(Properties properties) {
@@ -27,6 +27,11 @@ public class ActuatorBlock extends DirectionalMachineBlock {
     @Override
     public boolean connects(BlockState state, Direction side) {
         return side.getAxis() != state.getValue(FACING).getAxis();
+    }
+
+    /** Whether it is an actuator whose mouth is at that side. */
+    static boolean drives(BlockState state, Direction side) {
+        return state.getBlock() instanceof ActuatorBlock && state.getValue(FACING) == side;
     }
 
     /** With the mouth on what the player clicks. */

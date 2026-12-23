@@ -37,6 +37,9 @@ final class FluidNetwork extends BlockNetwork {
 
     @Override
     protected void foundEnd(BlockPos pos, BlockState part, Direction side) {
+        if (part.getBlock() instanceof FluidExtractorPipeBlock) {
+            return; // it takes from there
+        }
         BlockPos end = pos.relative(side);
         this.ends.computeIfAbsent(end, p -> BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, this.level, p, side.getOpposite(),
                 this::isCurrent, () -> {}));

@@ -10,16 +10,27 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 | **Golden Pipe** | Carries items 5 blocks a second |
 | **Iron Pipe** | One way: items only leave at its **solid end**. Right-click it with an empty hand to turn it |
 | **Diamond Pipe** | [Sorts](#sorting) |
+| **Extractor Pipe** | [Takes items out](#taking-things-out) of a chest or machine. Made of wood |
 
 Stone and bronze pipes don't connect to each other, so two lines can lie side by side. The others connect to both.
 
-Pipes don't pull anything out of a chest. A [Mechanical Actuator](#mechanical-actuator) does that, and hoppers can push into pipes too. Machines that
-throw their output out of the front put it into a pipe there: saw, millstone, trip hammer and steam drill.
+Hoppers can push into pipes too. Machines that throw their output out of the front put it into a pipe there: saw, millstone, trip hammer and steam drill.
+
+## Taking things out
+
+Other pipes don't pull anything out of a chest. For that you need two things:
+
+1. An **Extractor Pipe** that touches the chest. It takes from everything it touches, and hands it to the pipes next to it, never to another chest.
+2. A **[Mechanical Actuator](#mechanical-actuator)** at a side of the Extractor Pipe. It is the engine: without it, the pipe takes nothing. Place it by clicking the pipe, and lead a shaft to it.
+
+Then go on with any other pipe; two Extractor Pipes don't connect to each other. For tanks there is the **Fluid Extractor Pipe**, which goes on into [fluid pipes](#fluid-pipes) and works the same way.
 
 ## Mechanical Actuator
 
-Pulls things out of what its **mouth** touches and pushes them out at the **other end**, into a pipe or straight into another inventory. It works for
-items and for fluids, so it also empties [tanks](Tanks.md). It turns its mouth to the block you click when you place it.
+Its **mouth** drives an Extractor Pipe. It turns its mouth to the block you click when you place it.
+
+It can also do without the pipe: then it pulls things out of what its mouth touches and pushes them out at the **other end**, into a pipe or straight into another inventory. That is handy next to [rails](Trains.md#stations),
+where it empties and fills carts. Both ways work for items and for fluids.
 
 Lead a shaft to one of its four sides. **The more force, the more it moves**: sneak and right-click it with an empty hand to choose.
 
@@ -35,7 +46,7 @@ The speed of the shaft decides how often: on a water wheel a stroke takes 2 seco
 
 - It only needs power while there is something to move and room for it.
 - A **redstone signal stops it**.
-- It takes what a hopper could take: from a furnace, bloomery or crucible the finished metal, if the mouth is **underneath**. At the top or side of a
+- It takes what a hopper could take: from a furnace, bloomery or crucible the finished metal, if it sits **underneath**. At the top or side of a
   furnace it would pull out the ore or the fuel.
 
 ## Where items go
@@ -48,7 +59,7 @@ The speed of the shaft decides how often: on a water wheel a stroke takes 2 seco
 Items never fall out. When everything is full, they wait in the pipes, up to 8 stacks in each, and the actuator stops. Break a pipe and you get what
 is in it.
 
-Don't let a pipe touch the chest you take from, or items go straight back in.
+Don't let any pipe but the Extractor Pipe touch the chest you take from, or items go straight back in.
 
 ## How much goes through
 
@@ -70,4 +81,4 @@ Copper pipes carry water, steam, lava and everything else that is fluid. They ho
 equal shares. **Machines come first**, and tanks get what is left.
 
 A line can have up to 512 pipes in all. Use separate lines for water and steam: an empty tank takes whatever comes first. A tank on a steam line stores
-steam, but it only gives it back through a [Mechanical Actuator](#mechanical-actuator).
+steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things-out) or a Mechanical Actuator.

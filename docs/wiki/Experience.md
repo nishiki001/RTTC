@@ -19,4 +19,4 @@ It holds 64 buckets. A bucket is **50 points**, so that is enough for level 40. 
 
 ## More room
 
-A [Mechanical Actuator](Pipes.md#mechanical-actuator) pumps liquid experience out into [fluid pipes](Pipes.md#fluid-pipes) and [tanks](Tanks.md), and back in. You can carry it in buckets, too.
+A [Fluid Extractor Pipe](Pipes.md#taking-things-out) with a Mechanical Actuator pumps liquid experience out into [fluid pipes](Pipes.md#fluid-pipes) and [tanks](Tanks.md), and back in. You can carry it in buckets, too.

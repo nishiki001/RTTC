@@ -246,7 +246,10 @@ public class ModRecipeProvider extends RecipeProvider {
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.IRON), ModTags.IRON_PLATES);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.GOLD), Tags.Items.INGOTS_GOLD);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD), ItemTags.PLANKS);
         pipes(output, ModItems.FLUID_PIPE, ModTags.COPPER_PLATES);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_EXTRACTOR_PIPE).requires(ModItems.FLUID_PIPE).requires(ItemTags.PLANKS)
+                .unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACTUATOR)
                 .pattern("PHP").pattern("PSP")
                 .define('P', ModTags.IRON_PLATES).define('H', Items.HOPPER).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

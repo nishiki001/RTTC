@@ -71,6 +71,9 @@ import io.github.nishiki001.rttc.content.oil.DieselGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
@@ -258,11 +261,19 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemPipeBlockEntity>> ITEM_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("item_pipe",
                     () -> BlockEntityType.Builder.of(ItemPipeBlockEntity::new,
-                            ModBlocks.ITEM_PIPES.values().stream().map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock)).toArray(Block[]::new)).build(null));
+                            ModBlocks.ITEM_PIPES.values().stream().map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock || p instanceof ExtractorPipeBlock)).toArray(Block[]::new)).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingPipeBlockEntity>> SORTING_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("sorting_pipe",
                     () -> BlockEntityType.Builder.of(SortingPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtractorPipeBlockEntity>> EXTRACTOR_PIPE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_pipe",
+                    () -> BlockEntityType.Builder.of(ExtractorPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorPipeBlockEntity>> FLUID_EXTRACTOR_PIPE =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_fluid_pipe",
+                    () -> BlockEntityType.Builder.of(FluidExtractorPipeBlockEntity::new, ModBlocks.FLUID_EXTRACTOR_PIPE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ActuatorBlockEntity>> ACTUATOR =
             ModRegistries.BLOCK_ENTITY_TYPES.register("mechanical_actuator",

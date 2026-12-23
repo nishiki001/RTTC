@@ -95,9 +95,11 @@ def pipe(metal, sleeve=None):
 
 STONE = [(52, 52, 52), (88, 88, 88), (116, 116, 116), (136, 136, 136), (160, 160, 160), (184, 184, 184)]
 GOLD = [(100, 56, 8), (176, 116, 20), (220, 168, 36), (246, 212, 60), (255, 240, 120), (255, 252, 200)]
+WOOD = [(58, 44, 22), (96, 76, 42), (128, 102, 60), (156, 127, 78), (184, 152, 98), (200, 170, 116)]  # as oak planks
 DIAMOND = [(12, 76, 74), (28, 128, 124), (52, 184, 176), (110, 226, 216), (190, 250, 244), (230, 255, 252)]
-for name, metal in (("stone", STONE), ("item", BRONZE_BLOCK), ("iron", IRON), ("golden", GOLD), ("diamond", DIAMOND), ("fluid", COPPER)):
+for name, metal in (("stone", STONE), ("item", BRONZE_BLOCK), ("iron", IRON), ("golden", GOLD), ("diamond", DIAMOND), ("fluid", COPPER), ("wooden", WOOD)):
     pipe(metal).save(OUT / f"{name}_pipe.png", optimize=True)
+pipe(WOOD, (62, 104, 190)).save(OUT / "wooden_fluid_pipe.png", optimize=True)
 pipe(IRON, shade(IRON, 0.45)).save(OUT / "iron_pipe_out.png", optimize=True)  # the way out
 for side, colour in (("down", 0x3C3C40), ("up", 0xE8E8E8), ("north", 0x3C64D2), ("south", 0xC83232), ("west", 0x3CA03C), ("east", 0xE6C832)):  # as in SortingPipeScreen
     pipe(DIAMOND, (colour >> 16, colour >> 8 & 255, colour & 255)).save(OUT / f"diamond_pipe_{side}.png", optimize=True)

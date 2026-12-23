@@ -179,6 +179,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.HARVESTER.get());
         dropSelf(ModBlocks.TREE_SAW.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
+        dropSelf(ModBlocks.FLUID_EXTRACTOR_PIPE.get());
         add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TIN.get()));
         dropSelf(ModBlocks.CRUCIBLE_LINING.get());
