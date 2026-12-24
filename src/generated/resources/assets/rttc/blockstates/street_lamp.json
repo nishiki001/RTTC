@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,lit=false,post=false": {
+      "model": "rttc:block/street_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 90
+    },
+    "facing=east,lit=true,post=false": {
+      "model": "rttc:block/street_lamp_on",
+      "y": 90
+    },
+    "facing=east,lit=true,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 90
+    },
+    "facing=north,lit=false,post=false": {
+      "model": "rttc:block/street_lamp"
+    },
+    "facing=north,lit=false,post=true": {
+      "model": "rttc:block/street_lamp_post"
+    },
+    "facing=north,lit=true,post=false": {
+      "model": "rttc:block/street_lamp_on"
+    },
+    "facing=north,lit=true,post=true": {
+      "model": "rttc:block/street_lamp_post"
+    },
+    "facing=south,lit=false,post=false": {
+      "model": "rttc:block/street_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 180
+    },
+    "facing=south,lit=true,post=false": {
+      "model": "rttc:block/street_lamp_on",
+      "y": 180
+    },
+    "facing=south,lit=true,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 180
+    },
+    "facing=west,lit=false,post=false": {
+      "model": "rttc:block/street_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 270
+    },
+    "facing=west,lit=true,post=false": {
+      "model": "rttc:block/street_lamp_on",
+      "y": 270
+    },
+    "facing=west,lit=true,post=true": {
+      "model": "rttc:block/street_lamp_post",
+      "y": 270
+    }
+  }
+}

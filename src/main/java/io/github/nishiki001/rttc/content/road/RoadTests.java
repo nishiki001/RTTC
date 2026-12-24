@@ -293,6 +293,32 @@ public final class RoadTests {
         h.succeed();
     }
 
+    /** On at night, off by day, and it goes on looking. */
+    @GameTest(template = "empty", batch = "street_lamp", timeoutTicks = 400)
+    public static void streetLampShinesAtNight(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        long before = h.getLevel().getDayTime();
+        h.setDayTime(18000);
+        h.setBlock(at, ModBlocks.STREET_LAMP.get());
+        h.startSequence().thenWaitUntil(() -> h.assertBlockProperty(at, StreetLampBlock.LIT, true)).thenExecute(() -> {
+            h.assertTrue(h.getBlockState(at).getLightEmission(h.getLevel(), h.absolutePos(at)) == StreetLampBlock.LIGHT, "should shine");
+            h.setDayTime(6000);
+        }).thenWaitUntil(() -> h.assertBlockProperty(at, StreetLampBlock.LIT, false)).thenExecute(() -> h.getLevel().setDayTime(before)).thenSucceed();
+    }
+
+    /** Only the uppermost is a lamp, also after that has gone. */
+    @GameTest(template = "empty")
+    public static void streetLampsStack(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.STREET_LAMP.get());
+        h.setBlock(at.above(), ModBlocks.STREET_LAMP.get());
+        h.assertBlockProperty(at, StreetLampBlock.POST, true);
+        h.assertBlockProperty(at.above(), StreetLampBlock.POST, false);
+        h.destroyBlock(at.above());
+        h.assertBlockProperty(at, StreetLampBlock.POST, false);
+        h.succeed();
+    }
+
     /** Behind it, instead of the ground, as long as there is some, and not over what somebody has built. */
     @GameTest(template = "empty")
     public static void bulldozerPaves(GameTestHelper h) {

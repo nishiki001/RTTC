@@ -313,3 +313,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it paves the way behind itself if it has asphalt; one block deeper on demand, a hold of 27 slots, and it spares everything that somebody has built.
 - **How to get it:** steel and iron plates, a piston, a machine casing and yellow dye. It burns diesel.
 - **Not tried by hand:** a long road through mountains, and driving it on a server with lag.
+
+### Street Lamp
+- **What:** put several on top of each other, and they are a post with a lamp at the top. It turns itself on at dusk and off in the morning.
+- **How to get it:** 4 iron plates and glowstone make 8.
+- **Not tried by hand:** a road with hundreds of them.

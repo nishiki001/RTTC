@@ -70,6 +70,7 @@ import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
+import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
@@ -414,6 +415,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
     public static final DeferredBlock<DartBoardBlock> DART_BOARD = ModRegistries.BLOCKS.register("dart_board", () -> new DartBoardBlock(treatedWood().strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GalleryBlock> GALLERY = ModRegistries.BLOCKS.register("gallery", () -> new GalleryBlock(treatedWood().strength(1)));
+    public static final DeferredBlock<StreetLampBlock> STREET_LAMP = ModRegistries.BLOCKS.register("street_lamp", () -> new StreetLampBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(StreetLampBlock.LIT) ? StreetLampBlock.LIGHT : 0)));
     public static final DeferredBlock<TelescopeBlock> TELESCOPE = ModRegistries.BLOCKS.register("telescope", () -> new TelescopeBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<DraughtsTableBlock> DRAUGHTS_TABLE = ModRegistries.BLOCKS.register("draughts_table", () -> new DraughtsTableBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<PopUpTargetBlock> POP_UP_TARGET = ModRegistries.BLOCKS.register("pop_up_target", () -> new PopUpTargetBlock(treatedWood().strength(0.5F).noOcclusion().pushReaction(PushReaction.DESTROY)));

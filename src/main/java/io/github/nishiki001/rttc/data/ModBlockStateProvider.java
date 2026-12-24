@@ -59,6 +59,7 @@ import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
+import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
@@ -2487,6 +2488,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
         draughts();
         telescope();
+        streetLamp();
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];
         for (int up = 0; up < 2; up++) {
             BlockModelBuilder duck = part(up == 1 ? "pop_up_target_up" : "pop_up_target", "rocket_hull").texture("metal", mcLoc("block/spruce_planks")).texture("duck", modLoc("block/pop_up_target")).renderType("cutout");
@@ -2901,6 +2903,22 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#metal", 6, 0, 7.5F, 10, 16, 8.5F);
             box(wheel, angle, "#metal", 6, 7.5F, 0, 10, 8.5F, 16);
         }
+    }
+
+    /** The lamp hangs over the road in front of its post. */
+    private void streetLamp() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder lamp = part(lit == 1 ? "street_lamp_on" : "street_lamp", "steel_beam").texture("dark", mcLoc("block/iron_block")).texture("lamp", mcLoc(lit == 1 ? "block/redstone_lamp_on" : "block/redstone_lamp"));
+            box(lamp, "#metal", 6, 0, 6, 10, 13, 10);
+            largeBox(lamp, "#metal", 7, 13, -9, 9, 15, 10);
+            largeBox(lamp, "#dark", 4, 12, -15, 12, 15, -5);
+            largeBox(lamp, "#lamp", 5, 11, -14, 11, 12, -6);
+            models[lit] = lamp;
+        }
+        BlockModelBuilder post = part("street_lamp_post", "steel_beam");
+        box(post, "#metal", 6, 0, 6, 10, 16, 10);
+        horizontalBlock(ModBlocks.STREET_LAMP.get(), state -> state.getValue(StreetLampBlock.POST) ? post : models[state.getValue(StreetLampBlock.LIT) ? 1 : 0]);
     }
 
     /** A tube on three legs. Its eyepiece is at the front. */

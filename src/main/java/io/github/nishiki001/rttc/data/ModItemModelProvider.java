@@ -163,6 +163,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModBlocks.TROPHIES.forEach(trophy -> simpleBlockItem(trophy.get()));
         withExistingParent("table_lamp", modLoc("block/table_lamp_on"));
         withExistingParent("telescope", modLoc("block/telescope"));
+        withExistingParent("street_lamp", modLoc("block/street_lamp"));
         withExistingParent("present", modLoc("block/present"));
         basicItem(ModItems.WRAPPING_PAPER.get());
         withExistingParent("curtain", modLoc("block/curtain"));

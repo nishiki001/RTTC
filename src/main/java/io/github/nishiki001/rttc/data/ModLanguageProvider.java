@@ -1350,6 +1350,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.cupboard", "Cupboard");
         add("block.rttc.table_lamp", "Table Lamp");
         add("block.rttc.telescope", "Telescope");
+        add("block.rttc.street_lamp", "Street Lamp");
+        add("jei.rttc.street_lamp", "Put several on top of each other: the lower ones are the post, and the uppermost is the lamp. It turns itself on when it gets dark, and off in the morning.");
         add("item.rttc.star_compass", "Compass to a ruin (%s)");
         add("jei.rttc.telescope", "Under the open sky, on a clear night: right-click to look at another world, sneak and right-click to turn it to the next one. Right-click with a compass, and it will point to a ruin there. Rockets land at the coordinates they start from.");
         add("message.rttc.telescope.not_here", "The sky is wrong here");

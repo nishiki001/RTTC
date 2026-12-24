@@ -86,6 +86,20 @@ For races against each other, and for tracks where no paint holds: **water, rail
 - Each round must lead at least 16 blocks away from the gate.
 - Whoever comes home hears the place and the time. The gate keeps the best eight rounds, and a linked [display board](Control-Room.md#display-board) shows them.
 
+## Street Lamp
+
+![A road at night under street lamps](images/street_lamp.png)
+
+**8 Street Lamps**
+
+| | |
+|---|---|
+| Iron Plate | Iron Plate |
+| Glowstone | Iron Plate |
+| | Iron Plate |
+
+Put **several on top of each other**: the lower ones are the post, and the uppermost is the lamp. It hangs over to the side that you stand on, and it can also stand on a fence. It **turns itself on when it gets dark**, also in a thunderstorm, and off in the morning. It needs no power. Where there is no day, as in the Nether, it always shines.
+
 ## Road Markings
 
 Made of White Dye, and turned the way you look when you put them down. You walk and drive on them as if they weren't there.

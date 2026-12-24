@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "II",
+    "GI",
+    " I"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:street_lamp"
+  }
+}
