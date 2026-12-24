@@ -3336,8 +3336,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directional(block, model);
     }
 
+    private void saunaStove() {
+        BlockModelBuilder stove = part("sauna_stove", "sauna_stove").texture("stone", mcLoc("block/cobblestone"));
+        box(stove, "#metal", 0, 0, 0, 16, 10, 16);
+        box(stove, "#metal", 0, 10, 0, 16, 12, 1);
+        box(stove, "#metal", 0, 10, 15, 16, 12, 16);
+        box(stove, "#metal", 0, 10, 1, 1, 12, 15);
+        box(stove, "#metal", 15, 10, 1, 16, 12, 15);
+        int[][] stones = {{1, 1, 5, 5, 13}, {6, 1, 5, 4, 14}, {11, 2, 4, 5, 12}, {1, 6, 4, 5, 14}, {5, 5, 6, 6, 16}, {11, 7, 4, 4, 14}, {1, 11, 5, 4, 12}, {6, 11, 4, 4, 14}, {10, 11, 5, 4, 13}};
+        for (int[] stone : stones) {
+            box(stove, "#stone", stone[0], 10, stone[1], stone[0] + stone[2], stone[4], stone[1] + stone[3]);
+        }
+        simpleBlockWithItem(ModBlocks.SAUNA_STOVE.get(), stove);
+    }
+
     /** A small one, and nine parts of a big one. */
     private void hotTub() {
+        saunaStove();
         BlockModelBuilder floor = part("hot_tub_floor", "hot_tub"), wall = part("hot_tub_wall", "hot_tub"), all = part("hot_tub", "hot_tub");
         BlockModelBuilder water = models().getBuilder("hot_tub_water").ao(false).renderType("translucent").texture("water", mcLoc("block/water_still")).texture("particle", "#water");
         water.element().from(0, 12, 0).to(16, 12, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#water").tintindex(0).end().end();

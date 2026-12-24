@@ -242,6 +242,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("orrery", "telescope", ModItems.ORRERY, placed(ModBlocks.ORRERY.get()), "Everything Revolves Around Me", "Set up an orrery"),
                 task("present", "root", ModItems.PRESENT, has(ModItems.PRESENT), "It's the Thought That Counts", "Wrap something up for a friend"),
                 task("hot_tub", "iron", ModItems.HOT_TUB, placed(ModBlocks.HOT_TUB.get()), "Bubbles", "Build a hot tub"),
+                task("sauna", "hot_tub", ModItems.SAUNA_STOVE, placed(ModBlocks.SAUNA_STOVE.get()), "Finnish Him", "Set up a sauna stove"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("hologram_table", "radar", ModItems.HOLOGRAM_TABLE, placed(ModBlocks.HOLOGRAM_TABLE.get()), "You're My Only Hope", "Set up a hologram table"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),

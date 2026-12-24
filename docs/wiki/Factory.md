@@ -582,6 +582,24 @@ Put them side by side, and they are **one large tub**, up to 36 blocks. Then
 
 Warm water **heals** as long as you sit in it, and twice as fast when a friend sits in it with you. After **20 seconds** the warmth stays with you for another **30 seconds** when you get out.
 
+## Sauna
+
+![Steam in a small sauna](images/sauna.png)
+
+**Sauna Stove**
+
+| | | |
+|---|---|---|
+| Cobblestone | Cobblestone | Cobblestone |
+| Iron Plate | | Iron Plate |
+| Iron Plate | Iron Plate | Iron Plate |
+
+1. Build a **small closed room** of up to 150 blocks, with a door. Put in some [sofas](#sofa) or stairs.
+2. Put the stove above a **fire**: the same things that warm a [hot tub](#hot-tub) do, and a magma block in the floor is the easiest.
+3. **Right-click it with a water bucket.** That makes steam for 30 seconds. The bucket stays full.
+4. Stay in it for **20 seconds or longer**, and pour again if you like. The sign *Sauna Heat* shows how hot you are.
+5. Then get out and **jump into cold water or powder snow** while more than 30 seconds of it are left. For **5 minutes** you walk and dig faster and have 4 more hearts.
+
 ## Smoke Machine
 
 | | | |

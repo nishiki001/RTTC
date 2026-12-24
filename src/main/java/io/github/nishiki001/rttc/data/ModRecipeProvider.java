@@ -1528,6 +1528,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GALLERY).pattern("RWR").pattern("PDP").pattern("PPP").define('R', Items.RED_WOOL).define('W', Items.WHITE_WOOL).define('P', ItemTags.PLANKS).define('D', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_duck", has(ModItems.POP_UP_TARGET)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SAUNA_STOVE).pattern("CCC").pattern("N N").pattern("NNN").define('C', Items.COBBLESTONE).define('N', ModTags.IRON_PLATES)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.HOT_TUB, 4).pattern("P P").pattern("NPN").define('P', ModItems.TREATED_PLANKS).define('N', ModTags.IRON_PLATES)
                 .unlockedBy("has_treated_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOY_RAILS, 16).pattern("N N").pattern("SSS").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN)

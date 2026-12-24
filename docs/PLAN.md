@@ -511,6 +511,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] TT. **Fire Engine:** a water cannon that follows where you look, siren and blue lights.
 - [x] UU. **Treadwheel:** a monster runs in it and turns shafts, as long as it sees somebody.
 - [x] VV. **Laser Satellite:** launch it, point, and a beam comes down from the sky.
+- [x] WW. **Sauna:** water on hot stones in a closed room, and then a jump into cold water.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

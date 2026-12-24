@@ -779,3 +779,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 10 minutes of charging after each shot; obsidian, force fields and chests stop it; several satellites give several shots.
 - **How to get it:** titanium, a mining laser and solar panels; the marker needs a moon crystal.
 - **Tried in the game:** launched by hand, fired by hand from 15 blocks away; warning line, beam and shaft are right. Not yet: a Wither, the Moon, protected land, other players watching, and the sound.
+
+### Sauna
+- **What:** a stove with hot stones. Water on them fills a closed room with steam, and after that a jump into cold water makes you faster and tougher for 5 minutes.
+- **Also:** the steam ends when the room is opened or the fire goes out.
+- **How to get it:** cobblestone and iron plates.
+- **Tried in the game:** poured water by hand, sat in the steam, then into a pool: speed, haste and four hearts came. Not yet: several people in it, and powder snow.

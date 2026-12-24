@@ -805,6 +805,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.hot_tub", "Hot Tub");
         add("message.rttc.hot_tub.cold", "Brr! Make a fire below the tub");
         add("message.rttc.hot_tub.empty", "Fill it with a bucket of water");
+        add("block.rttc.sauna_stove", "Sauna Stove");
+        add("effect.rttc.sauna_heat", "Sauna Heat");
+        add("message.rttc.sauna_stove.cold", "The stones are cold. Make a fire below the stove");
+        add("message.rttc.sauna_stove.hot", "The stones are hot. Pour some water on them");
+        add("message.rttc.sauna_stove.open", "The steam would get out: it needs a closed room of up to %s blocks");
+        add("message.rttc.sauna_stove.fresh", "Aaah! You feel like new");
+        add("jei.rttc.sauna_stove", "Put it above fire, lava, magma or a lit furnace, in a closed room of up to 150 blocks. Right-click with a water bucket for 30 seconds of steam; the bucket stays full. After 20 seconds in it jump into cold water or powder snow: that makes you faster and tougher for 5 minutes.");
         add("jei.rttc.hot_tub", "Put as many side by side as you like, up to 36, and they are one tub. One bucket of water fills it, and a fire, lava, magma or a lit campfire, furnace or boiler below any of them keeps all of it warm. Right-click to sit down and sneak to get out. Warm water heals, and in company twice as fast.");
         add("block.rttc.gallery", "Shooting Gallery");
         add("block.rttc.draughts_table", "Draughts Table");

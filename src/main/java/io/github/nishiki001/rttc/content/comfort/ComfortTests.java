@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModMobEffects;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -34,6 +36,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -215,6 +218,46 @@ public final class ComfortTests {
         h.assertBlockPresent(Blocks.AIR, AT.east());
         h.assertTrue(player.getInventory().countItem(ModItems.SLEEPING_BAG.get()) == 1 && h.getEntities(EntityType.ITEM, AT, 3).isEmpty(), "one bag, not two");
         h.succeed();
+    }
+
+    /** Only hot stones in a closed room make steam, and only who has sweated enough is refreshed by cold water. */
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "sauna")
+    public static void saunaAndColdWater(GameTestHelper h) {
+        BlockPos stove = new BlockPos(2, 2, 2), hole = new BlockPos(3, 5, 3);
+        BlockPos.betweenClosed(1, 1, 1, 5, 5, 5).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos.betweenClosed(2, 2, 2, 4, 4, 4).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        h.setBlock(stove, ModBlocks.SAUNA_STOVE.get());
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        Vec3 in = h.absoluteVec(new Vec3(4.5, 2, 4.5));
+        player.moveTo(in.x, in.y, in.z);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        h.useBlock(stove, player);
+        h.assertBlockProperty(stove, SaunaStoveBlock.STEAM, 0); // cold
+        h.setBlock(stove.below(), Blocks.MAGMA_BLOCK);
+        h.setBlock(hole, Blocks.AIR);
+        h.useBlock(stove, player);
+        h.assertBlockProperty(stove, SaunaStoveBlock.STEAM, 0); // open
+        h.setBlock(hole, Blocks.STONE);
+        h.useBlock(stove, player);
+        h.assertBlockProperty(stove, SaunaStoveBlock.STEAM, 15);
+        h.assertTrue(player.getMainHandItem().is(Items.WATER_BUCKET), "a ladle is enough");
+        h.runAfterDelay(2 * SaunaStoveBlock.PUFF + 5, () -> {
+            h.assertTrue(player.hasEffect(ModMobEffects.SAUNA_HEAT) && player.getEffect(ModMobEffects.SAUNA_HEAT).getDuration() < SaunaStoveBlock.ENOUGH, "warm, but not yet hot");
+            h.setBlock(new BlockPos(4, 2, 4), Blocks.WATER);
+            player.tickCount = 0;
+            SaunaStoveBlock.onPlayerTick(new PlayerTickEvent.Post(player));
+            boolean early = player.hasEffect(MobEffects.MOVEMENT_SPEED);
+            player.addEffect(new MobEffectInstance(ModMobEffects.SAUNA_HEAT, SaunaStoveBlock.ENOUGH + 20));
+            SaunaStoveBlock.onPlayerTick(new PlayerTickEvent.Post(player));
+            boolean fresh = player.hasEffect(MobEffects.MOVEMENT_SPEED) && player.hasEffect(MobEffects.ABSORPTION) && !player.hasEffect(ModMobEffects.SAUNA_HEAT);
+            h.setBlock(hole, Blocks.AIR);
+            h.runAfterDelay(SaunaStoveBlock.PUFF + 5, () -> {
+                h.getLevel().getServer().getPlayerList().remove(player);
+                h.assertTrue(!early && fresh, "early " + early + ", fresh " + fresh);
+                h.assertBlockProperty(stove, SaunaStoveBlock.STEAM, 0); // it got out
+                h.succeed();
+            });
+        });
     }
 
     /** Two blocks are one tub: one bucket and one fire do for both. It heals, and in company better. */

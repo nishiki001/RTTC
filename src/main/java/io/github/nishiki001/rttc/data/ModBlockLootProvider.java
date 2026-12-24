@@ -134,6 +134,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.SOFA.get());
         dyed(ModBlocks.DOMINO.get());
         dropSelf(ModBlocks.HOT_TUB.get());
+        dropSelf(ModBlocks.SAUNA_STOVE.get());
         dyed(ModBlocks.GOLF_HOLE.get());
         dropSelf(ModBlocks.GOLF_GREEN.get());
         add(ModBlocks.LAWN.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
