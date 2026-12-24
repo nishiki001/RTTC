@@ -409,7 +409,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** beeps in your pocket when a radio on its three colours begins to send, wherever you are, also on Mars.
 - **Also:** give it a name in an anvil ("Reactor"), and it says that. Right-click tells whether it is still going on.
 - **How to get it:** a radio, a circuit and an iron plate.
-- **Not tried by hand:** a base with ten alarms and ten pagers.
+- **Added since:** whoever comes back into the game hears of what began while they were away and still goes on.
+- **Checked since:** ten alarms that go off in the same moment make ten pagers beep, each with its own name.
 
 ### Line Tester
 - **What:** right-click a cable, pipe or shaft, and the whole line lights up through walls for 10 seconds, with the machines on it.

@@ -7,12 +7,20 @@ import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -24,6 +32,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -141,6 +151,52 @@ public final class RadioTests {
         player.disconnect();
         h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
+    }
+
+    /** A base where everything goes wrong at once: every one of ten pagers says so, by its name. Who comes back later hears of what still goes on. */
+    @GameTest(template = EMPTY)
+    public static void tenPagersBeepAtOnce(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        List<BlockPos> radios = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            BlockPos pos = new BlockPos(1 + i % 5, 1, 2 + 3 * (i / 5));
+            place(h, pos, true, DyeColor.byId(i));
+            RadioBlockEntity radio = h.getBlockEntity(pos);
+            radio.setColour(h.getLevel(), 2, DyeColor.BROWN);
+            ItemStack pager = ModItems.PAGER.toStack();
+            TunedItem.tune(pager, player, radio);
+            pager.set(DataComponents.CUSTOM_NAME, Component.literal("Alarm " + i));
+            player.getInventory().setItem(3 * i, pager);
+            radios.add(pos);
+        }
+        h.startSequence().thenIdle(5).thenExecute(() -> { // what is sent to a player leaves at the end of a tick
+            beeps(player);
+            radios.forEach(pos -> h.setBlock(pos.above(), Blocks.REDSTONE_BLOCK));
+        }).thenExecuteAfter(2, () -> {
+            List<String> all = beeps(player);
+            h.assertTrue(all.size() == 10 && Set.copyOf(all).size() == 10, "all ten should beep once, but there was " + all);
+            radios.subList(0, 7).forEach(pos -> h.setBlock(pos.above(), Blocks.AIR));
+        }).thenExecuteAfter(2, () -> {
+            h.assertTrue(beeps(player).isEmpty(), "none beeps when it ends");
+            NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedInEvent(player));
+        }).thenExecuteAfter(2, () -> {
+            List<String> left = beeps(player);
+            h.assertTrue(left.size() == 3 && left.stream().allMatch(line -> line.matches("Alarm [789]")), "three still go on, but there was " + left);
+            player.disconnect();
+            h.getLevel().getServer().getPlayerList().remove(player);
+        }).thenSucceed();
+    }
+
+    /** The names of the pagers that beeped since the last look. */
+    private static List<String> beeps(ServerPlayer player) {
+        List<String> names = new ArrayList<>();
+        EmbeddedChannel channel = (EmbeddedChannel) player.connection.getConnection().channel();
+        for (Object packet = channel.readOutbound(); packet != null; packet = channel.readOutbound()) {
+            if (packet instanceof ClientboundSystemChatPacket chat && chat.content().getContents() instanceof TranslatableContents text && text.getKey().equals("message.rttc.pager.beeps")) {
+                names.add(((Component) text.getArgs()[0]).getString());
+            }
+        }
+        return names;
     }
 
     /** Tuned to a receiver, one click makes it give a signal for a second, and a second click later does it again. */

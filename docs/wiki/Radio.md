@@ -32,7 +32,7 @@ Use it to call a [train](Trains.md), to stop a [quarry](Electricity.md#quarry) f
 2. Give it a **name in an anvil**, for example "Reactor". Then it says `Reactor: signal 15`.
 3. Right-click with it in the air to ask whether somebody is sending right now.
 
-It beeps once when the signal begins, not when it gets stronger, and at most every 5 seconds. It has to be in your inventory; you can carry as many as you like.
+It beeps once when the signal begins, not when it gets stronger, and at most every 5 seconds. It has to be in your inventory; you can carry as many as you like. When you **come back into the game**, it tells you what is still going on.
 
 An alarm for anything: hang a [gauge](Gauge.md) on the machine, **sneak and right-click it** for a red mark, and put a sending radio beside it. For example 75% on a [reactor](Nuclear.md), or 100% on a tank that should be emptied.
 
