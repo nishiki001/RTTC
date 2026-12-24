@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.content.radio;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.factory.ShutterBlock;
+import io.github.nishiki001.rttc.content.logic.LogicMode;
+import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -159,5 +162,28 @@ public final class RadioTests {
             h.runAfterDelay(start + RadioWaves.PULSE + 5, () -> h.assertBlockProperty(RECEIVER, RadioBlock.POWER, 0));
         }
         h.runAfterDelay(75, h::succeed);
+    }
+
+    /** What the wiki says about a gate: a logic plate holds it open for five seconds after a click, and then it closes behind the car. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void remoteOpensAGate(GameTestHelper h) {
+        BlockPos radio = new BlockPos(3, 2, 2), gate = radio.south(2);
+        place(h, radio, false, DyeColor.PINK);
+        h.setBlock(radio.south().below(), Blocks.STONE);
+        h.setBlock(radio.south(), ModBlocks.LOGIC_PLATE.get().defaultBlockState().setValue(LogicPlateBlock.MODE, LogicMode.PULSE).setValue(LogicPlateBlock.TIME, 3));
+        for (BlockPos pos : BlockPos.betweenClosed(gate.west(), gate.east().above(2))) {
+            h.setBlock(pos, ModBlocks.SHUTTER.get());
+        }
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack remote = ModItems.REMOTE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, remote);
+        h.useBlock(radio, player);
+        BlockPos corner = gate.west().above(2);
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            h.assertBlockProperty(corner, ShutterBlock.OPEN, false);
+            remote.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        }).thenIdle(10).thenExecute(() -> h.assertBlockProperty(corner, ShutterBlock.OPEN, true))
+                .thenIdle(80).thenExecute(() -> h.assertBlockProperty(corner, ShutterBlock.OPEN, true))
+                .thenIdle(25).thenExecute(() -> h.assertBlockProperty(corner, ShutterBlock.OPEN, false)).thenSucceed();
     }
 }

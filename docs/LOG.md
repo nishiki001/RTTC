@@ -422,7 +422,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a button for your pocket. Every receiving radio on its three colours gives a signal for a second: open the gate from the car, or call a train from the mine.
 - **Also:** pagers on these colours beep, so you can call your friends with it.
 - **How to get it:** a radio, a circuit and any button.
-- **Not tried by hand:** driving through a gate that opens in time.
+- **Good to know:** one second is too short for a gate. A Logic Plate set to Pulse, 5 seconds, between radio and gate holds it open. (Tried in a test, and now in the wiki.)
 
 ### Sky Sign
 - **What:** a winch that lets a small airship up over your base, with big letters on both sides. You see it from very far.

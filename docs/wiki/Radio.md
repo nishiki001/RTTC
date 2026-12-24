@@ -46,7 +46,7 @@ An alarm for anything: hang a [gauge](Gauge.md) on the machine, **sneak and righ
 
 **A button for your pocket.** Right-click a radio with it to tune it, as with the [pager](#pager). From then on, a right-click in the air makes every radio on these colours that **receives** give a **full signal for a second**, wherever you are.
 
-- Put a receiving radio beside your gate, and open it from the driver's seat.
+- Open your [gate](Factory.md#roller-shutter) from the driver's seat. One second is too short to drive through, so put a [Logic Plate](Logic.md#logic-plate) between the radio and the gate, its arrow towards the gate: right-click it until it says **Pulse**, then sneak and right-click it until it says **5 seconds**. The gate closes behind you by itself.
 - Call a [train](Trains.md) to the mine, or launch the fireworks from the hill.
 - **Pagers** on the same colours beep. So it is also a bell to call your friends.
 
