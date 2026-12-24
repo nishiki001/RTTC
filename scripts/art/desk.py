@@ -87,3 +87,26 @@ for i in range(27):
 for i in range(9):
     slot(76 + i * 18, 179)
 gui.save(OUT / "gui/store_desk.png", optimize=True)
+
+COPPER, COPPER_DARK = (206, 118, 78), (138, 70, 42)
+
+# the interface: planks with an iron frame, and a copper socket for the cable in the middle of each side
+socket = framed()
+d = ImageDraw.Draw(socket)
+for x, y in ((1, 1), (12, 1), (1, 12), (12, 12)):
+    d.rectangle((x, y, x + 2, y + 2), fill=IRON, outline=IRON_DARK)
+d.rectangle((4, 4, 11, 11), fill=IRON, outline=IRON_DARK)
+d.rectangle((6, 6, 9, 9), fill=COPPER, outline=COPPER_DARK)
+socket.save(OUT / "block/storage_interface.png", optimize=True)
+
+# the cable: leather, wound with copper wire
+cable = Image.new("RGBA", (16, 16), LEATHER)
+for x in range(16):
+    for y in range(16):
+        if (x + y) % 5 == 0:
+            cable.putpixel((x, y), (*COPPER, 255))
+        elif (x + y) % 5 == 1:
+            cable.putpixel((x, y), (*COPPER_DARK, 255))
+        elif (x * 7 + y * 3) % 11 == 0:
+            cable.putpixel((x, y), (96, 38, 26, 255))
+cable.save(OUT / "block/storage_cable.png", optimize=True)

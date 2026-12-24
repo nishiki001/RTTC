@@ -81,6 +81,6 @@ you have about **30 bronze** and a hammer. For the first 28 the crucible needs 4
 
 ## On the side
 
-A [Store Desk](Crates.md#store-desk) turns your chests into one store with a search, an [automatic workbench](Water-Power.md#automatic-workbench) crafts by itself, a [block breaker](Water-Power.md#block-breaker-and-block-placer) makes endless cobblestone, and a [hot air balloon](Balloon.md) shows you where the hills for your windmills are.
+A [Store Desk](Crates.md#store-desk) turns the chests that you connect to it into one store with a search, an [automatic workbench](Water-Power.md#automatic-workbench) crafts by itself, a [block breaker](Water-Power.md#block-breaker-and-block-placer) makes endless cobblestone, and a [hot air balloon](Balloon.md) shows you where the hills for your windmills are.
 
 Next: **[3. Steam](Chapter-3-Steam.md)**

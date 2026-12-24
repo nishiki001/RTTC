@@ -44,7 +44,27 @@ Hoppers, [pipes](Pipes.md) and machines put in and take out at every side. A com
 
 ![Everything in the store, and a recipe at the left](images/store_desk.png)
 
-Shows **everything in the chests and crates that touch it, or each other**, up to 128 blocks, and needs no power. So a wall of chests with a desk in it is one big store. It counts chests of all metals, barrels, crates and shulker boxes, but no machines and no Ender Crates.
+Shows **everything in the chests and crates that you connect to it**, up to 128 blocks, and needs no power. Chests that touch the desk itself belong to it at once. For all others, lead a **Storage Cable** to a **Storage Interface**: every chest and crate that touches the interface belongs to the desk, but not the ones behind them. A double chest counts as a whole.
+
+It takes chests of all metals, barrels, crates and shulker boxes, but no machines and no Ender Crates. Interfaces may also touch the desk or each other without any cable. A line has up to 512 pieces.
+
+**12 Storage Cables**
+
+| | | |
+|---|---|---|
+| Leather | Leather | Leather |
+| Copper Plate | Copper Plate | Copper Plate |
+| Leather | Leather | Leather |
+
+**2 Storage Interfaces**
+
+| | | |
+|---|---|---|
+| Oak Planks | Iron Plate | Oak Planks |
+| Iron Plate | Storage Cable | Iron Plate |
+| Oak Planks | Iron Plate | Oak Planks |
+
+![A desk, its cable and two interfaces between chests](images/storage_cable.png)
 
 - **Click** takes a stack, **right-click** half of one, **shift-click** puts it straight into your inventory. With something in your hand, a click puts it in, and a right-click one of it.
 - **Shift-click** in your inventory puts things into the store: first to their own kind, then where there is room. An empty crate stays free until you fill it yourself.

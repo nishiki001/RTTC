@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -30,13 +31,14 @@ public final class DeskTests {
 
     private DeskTests() {}
 
-    /** A desk, a double chest beside it, a crate on that, and a chest that touches none of them. */
+    /** A desk, a double chest beside it, a crate on that beside an interface on the desk, and a chest that touches none of them. */
     private static DeskMenu open(GameTestHelper h, ServerPlayer player) {
         h.setBlock(DESK, ModBlocks.STORE_DESK.get());
         var chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH);
         h.setBlock(CHEST, chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
         h.setBlock(CHEST.relative(ChestBlock.getConnectedDirection(chest.setValue(ChestBlock.TYPE, ChestType.LEFT))), chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
         h.setBlock(CRATE, ModBlocks.CRATES.get(CrateMaterial.WOOD).get());
+        h.setBlock(DESK.above(), ModBlocks.STORAGE_INTERFACE.get());
         h.setBlock(LONELY, Blocks.CHEST);
         player.setPos(h.absoluteVec(DESK.above().getCenter()));
         DeskMenu menu = new DeskMenu(1, player.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(DESK)));
@@ -98,11 +100,41 @@ public final class DeskTests {
         h.assertTrue(count(menu, new ItemStack(Items.COBBLESTONE)) == 128, "should see all that is in the crate");
         h.assertTrue(count(menu, new ItemStack(Items.DIAMOND)) == 0, "should not see a chest that doesn't touch");
         h.setBlock(CRATE, Blocks.AIR);
+        look(menu);
+        h.assertTrue(count(menu, new ItemStack(Items.COBBLESTONE)) == 0, "the crate is gone");
+        close(h, player);
+    }
+
+    /** What only touches another chest or a cable isn't seen; what touches an interface at the end of a cable is. */
+    @GameTest(template = EMPTY)
+    public static void deskFollowsItsCable(GameTestHelper h) {
+        ServerPlayer player = player(h);
+        DeskMenu menu = open(h, player);
+        ItemStack diamond = new ItemStack(Items.DIAMOND), dirt = new ItemStack(Items.DIRT);
+        Container lonely = h.getBlockEntity(LONELY);
+        lonely.setItem(0, diamond.copy());
+        h.setBlock(LONELY.above(), Blocks.BARREL);
+        Container barrel = h.getBlockEntity(LONELY.above());
+        barrel.setItem(0, dirt.copy());
+        BlockPos cable = DESK.south();
+        h.setBlock(cable, ModBlocks.STORAGE_CABLE.get());
+        h.setBlock(cable.west(), ModBlocks.STORAGE_CABLE.get());
+        h.setBlock(cable.west(2), ModBlocks.STORAGE_CABLE.get());
+        h.getLevel().setBlockAndUpdate(h.absolutePos(cable), Block.updateFromNeighbourShapes(h.getBlockState(cable), h.getLevel(), h.absolutePos(cable)));
+        h.assertTrue(count(menu, diamond) == 0, "a cable alone takes nothing from a chest");
+        h.setBlock(cable.west(2), ModBlocks.STORAGE_INTERFACE.get());
+        look(menu);
+        h.assertTrue(count(menu, diamond) == 1 && count(menu, dirt) == 0, "the chest at the interface, but not the barrel on that chest");
+        h.setBlock(cable.west(), Blocks.AIR);
+        look(menu);
+        h.assertTrue(count(menu, diamond) == 0, "the cable is cut");
+        close(h, player);
+    }
+
+    private static void look(DeskMenu menu) {
         for (int i = 0; i < 12; i++) {
             menu.broadcastChanges();
         }
-        h.assertTrue(count(menu, new ItemStack(Items.COBBLESTONE)) == 0, "the crate is gone");
-        close(h, player);
     }
 
     @GameTest(template = EMPTY)

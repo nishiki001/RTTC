@@ -185,6 +185,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation desk = modLoc("block/store_desk_side");
         ModelFile deskModel = models().cube("store_desk", mcLoc("block/oak_planks"), modLoc("block/store_desk_top"), modLoc("block/store_desk_front"), desk, desk, desk).texture("particle", desk);
         horizontalBlock(ModBlocks.STORE_DESK.get(), state -> deskModel);
+        simpleBlock(ModBlocks.STORAGE_INTERFACE.get());
+        BlockModelBuilder cableMiddle = part("storage_cable", "storage_cable"), cableArm = part("storage_cable_arm", "storage_cable"), cableItem = part("storage_cable_item", "storage_cable");
+        box(cableMiddle, "#metal", 6, 6, 6, 10, 10, 10);
+        box(cableArm, "#metal", 6, 6, 0, 10, 10, 6);
+        box(cableItem, "#metal", 6, 6, 1, 10, 10, 15);
+        arms(getMultipartBuilder(ModBlocks.STORAGE_CABLE.get()).part().modelFile(cableMiddle).addModel().end(), cableArm);
         bellows();
         agitatedVat();
         boiler(ModBlocks.BOILER.get(), "boiler", "bronze_casing", "boiler_top");

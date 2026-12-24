@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.desk;
 
+import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.storage.CrateBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -26,10 +27,13 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-/** The chests and crates that touch a desk or each other, and what is in them at this moment. Only for one tick: whoever needs it later looks again. */
+/**
+ * The chests and crates that touch a desk or one of the {@link StorageInterfaceBlock interfaces} that hang on its {@link StorageCableBlock cables}, and what is in them at
+ * this moment. Only for one tick: whoever needs it later looks again.
+ */
 final class Stores {
-    /** Blocks. */
-    static final int MOST = 128;
+    /** Chests and crates, and pieces of cable with their interfaces. */
+    static final int MOST = 128, LONGEST = 512;
 
     /** Crates say how much they hold, which their one slot doesn't, and burn nothing that a player puts in. */
     private record Store(IItemHandler items, CrateBlockEntity crate) {}
@@ -40,17 +44,24 @@ final class Stores {
 
     /** Never loads anything. */
     Stores(ServerLevel level, BlockPos desk) {
-        Set<BlockPos> seen = new HashSet<>(Set.of(desk)), stores = new HashSet<>();
+        Set<BlockPos> line = new HashSet<>(Set.of(desk)), stores = new HashSet<>();
         ArrayDeque<BlockPos> open = new ArrayDeque<>(List.of(desk));
         while (!open.isEmpty()) {
             BlockPos from = open.remove();
+            LevelChunk here = KineticNetworks.loadedChunk(level, from);
+            BlockState cable = here != null && here.getBlockState(from).getBlock() instanceof StorageCableBlock ? here.getBlockState(from) : null;
             for (Direction side : Direction.values()) {
                 BlockPos pos = from.relative(side);
-                LevelChunk chunk = seen.add(pos) ? KineticNetworks.loadedChunk(level, pos) : null;
-                BlockState state = chunk == null ? null : chunk.getBlockState(pos);
-                if (state != null && state.is(ModTags.DESK_REACHES) && stores.size() < MOST) {
-                    stores.add(pos);
-                    open.add(pos);
+                LevelChunk chunk = cable == null || PipeShapeBlock.isConnected(cable, side) ? KineticNetworks.loadedChunk(level, pos) : null;
+                if (chunk == null) {
+                    continue;
+                }
+                BlockState state = chunk.getBlockState(pos);
+                if (state.getBlock() instanceof StorageCableBlock || state.getBlock() instanceof StorageInterfaceBlock) { // another desk doesn't lead on
+                    if (line.size() < LONGEST && line.add(pos)) {
+                        open.add(pos);
+                    }
+                } else if (cable == null && state.is(ModTags.DESK_REACHES) && stores.size() < MOST && stores.add(pos)) {
                     add(level, pos, state, stores);
                 }
             }

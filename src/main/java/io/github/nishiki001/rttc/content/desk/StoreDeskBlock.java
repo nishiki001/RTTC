@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Shows what is in all the chests and crates that touch it or each other. Holds nothing itself. */
+/** Shows what is in all the chests and crates that touch it or an interface on its cables. Holds nothing itself. */
 public class StoreDeskBlock extends TurnableBlock {
     public StoreDeskBlock(Properties properties) {
         super(properties);

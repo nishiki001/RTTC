@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_desk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:store_desk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:storage_cable"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_desk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:storage_cable"
+    ]
+  }
+}

@@ -98,6 +98,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WORKBENCH.get());
         dropSelf(ModBlocks.RAID_SIREN.get());
         dropSelf(ModBlocks.STORE_DESK.get());
+        dropSelf(ModBlocks.STORAGE_CABLE.get());
+        dropSelf(ModBlocks.STORAGE_INTERFACE.get());
         dropSelf(ModBlocks.BELLOWS.get());
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.AGITATED_VAT.get());

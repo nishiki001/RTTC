@@ -1502,8 +1502,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.curtain", "Hang it at a window, and more beside or under it. Right-click or a redstone signal draws all of them. Dye gives it another colour.");
         add("block.rttc.woodworking_bench", "Woodworking Bench");
         add("jei.rttc.woodworking_bench", "Put in two kinds of planks and choose what to make: parquet in twelve patterns, chairs, tables and cupboards. Twice the same kind works, too.");
+        add("block.rttc.storage_cable", "Storage Cable");
+        add("block.rttc.storage_interface", "Storage Interface");
+        add("jei.rttc.storage_cable", "Leads from a Store Desk to its Storage Interfaces. Chests don't connect to it by themselves.");
+        add("jei.rttc.storage_interface", "Every chest and crate that touches it belongs to the Store Desk at the other end of its Storage Cable. It can also stand right beside the desk or another interface.");
         add("block.rttc.store_desk", "Store Desk");
-        add("jei.rttc.store_desk", "Shows everything in the chests and crates that touch it or each other, up to 128 blocks. Click to take, or to put in what you hold; shift-click goes straight to your inventory. The crafting grid at its left fills itself again from them.");
+        add("jei.rttc.store_desk", "Shows everything in the chests and crates that touch it, up to 128 blocks. For others, lead Storage Cable from it to a Storage Interface that touches them. Click to take, or to put in what you hold; shift-click goes straight to your inventory. The crafting grid at its left fills itself again from them.");
         add("block.rttc.raid_siren", "Raid Siren");
         add("jei.rttc.raid_siren", "Calls monsters, in waves. They come from one side and want to silence it: 100 blows and the raid is lost. Hold them off, and there are spoils in it; the next raid is harder and gives better ones, up to level 10. Needs open sky and gives a redstone signal during a raid.");
         add("gui.rttc.raid_siren.sound", "Sound it");
@@ -1528,7 +1532,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.raid_siren.from.west", "west");
         add("gui.rttc.store_desk.clear", "Put everything back");
         add("gui.rttc.store_desk.count", "%s in store");
-        add("gui.rttc.store_desk.empty", "Nothing here. Put chests or crates next to the desk, or next to each other.");
+        add("gui.rttc.store_desk.empty", "Nothing here. Put chests or crates next to the desk, or next to a Storage Interface on its cable.");
         add("gui.rttc.store_desk.missing", "Not enough in the stores");
         add("block.rttc.checkered_parquet", "Checkered Parquet");
         add("block.rttc.tiled_parquet", "Tiled Parquet");

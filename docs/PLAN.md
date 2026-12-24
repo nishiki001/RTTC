@@ -444,7 +444,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] K. **Geothermal power:** a deep bore with a heat exchanger, water pumped down comes back as steam for a turbine.
 - [x] L. **Space elevator** instead of freight by return capsule: huge, a lot of energy, a plasma tunnel up into space that carries items.
 - [ ] M. **Quantum Storage Device (QSD):** a glass-walled cube with storage units inside, a terminal, and input and output ports flush in the walls. Automatic crafting: it sends ingredients through a chosen pipe to an Automatic Workbench and takes the result back.
-- [ ] N. **Store Desk** stays as the crude version, but storage is connected by hand with cable and interfaces instead of by touching.
+- [x] N. **Store Desk** stays as the crude version, but storage is connected by hand with cable and interfaces instead of by touching.
 - [x] O. The vanilla **crafter** goes, we have the Automatic Workbench.
 - Unsure, stay for now: raid siren, balsa glider, coffee by pipe, passenger carriage.
 

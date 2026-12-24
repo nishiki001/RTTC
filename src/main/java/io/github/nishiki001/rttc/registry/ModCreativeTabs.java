@@ -333,6 +333,8 @@ public final class ModCreativeTabs {
                         ModItems.TANKS.forEach(out::accept);
                         ModItems.CRATES.forEach(out::accept);
                         out.accept(ModItems.STORE_DESK.get());
+                        out.accept(ModItems.STORAGE_CABLE.get());
+                        out.accept(ModItems.STORAGE_INTERFACE.get());
                     })
                     .build());
 

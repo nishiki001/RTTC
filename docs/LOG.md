@@ -105,7 +105,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** sneak and right-click a crate twice, and its number turns red. When it is full, it burns what pipes and machines bring, so cobblestone never stops a quarry.
 
 ### Store Desk
-- **What:** shows everything in the chests and crates that touch it or each other, with a search, and hands it out. No power, no disks, no cables: a wall of chests with a desk in it is one big store.
+- **What:** shows everything in the chests and crates that you connect to it, with a search, and hands it out. What touches the desk belongs to it; for the rest you lay Storage Cable to Storage Interfaces that touch the chests. No power, no disks.
 - **Also:** its crafting grid fills itself again out of the chests, and JEI's + button lays a recipe out.
 - **How to get it:** 2 iron plates, a book, 2 chests, a crafting table and planks.
 - **Not tried by hand:** typing in the search. (A test has two players at one desk.)

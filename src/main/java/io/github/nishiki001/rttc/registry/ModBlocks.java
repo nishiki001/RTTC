@@ -28,6 +28,8 @@ import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.comfort.TrampolineBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlock;
+import io.github.nishiki001.rttc.content.desk.StorageCableBlock;
+import io.github.nishiki001.rttc.content.desk.StorageInterfaceBlock;
 import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
@@ -743,6 +745,8 @@ public final class ModBlocks {
             .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WoodworkingBenchBlock> WOODWORKING_BENCH = ModRegistries.BLOCKS.register("woodworking_bench",
             () -> new WoodworkingBenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
+    public static final DeferredBlock<StorageCableBlock> STORAGE_CABLE = ModRegistries.BLOCKS.register("storage_cable", () -> new StorageCableBlock(cable().sound(SoundType.COPPER)));
+    public static final DeferredBlock<StorageInterfaceBlock> STORAGE_INTERFACE = ModRegistries.BLOCKS.register("storage_interface", () -> new StorageInterfaceBlock(treatedWood()));
     public static final DeferredBlock<StoreDeskBlock> STORE_DESK = ModRegistries.BLOCKS.register("store_desk", () -> new StoreDeskBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES = ModRegistries.BLOCKS.register("maple_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));
     private static final TreeGrower MAPLE = new TreeGrower(RTTC.MODID + "_maple", Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, RTTC.id("maple_tree"))), Optional.empty());
