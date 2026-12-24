@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
@@ -58,8 +59,14 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             setChanged();
         }
     };
-    /** Pictures of what it takes, from trains or from its hatches. A full bucket stands for its liquid. Empty for everything. */
+    /** Pictures of what it takes, from trains or from its hatches. A full bucket or tank stands for its liquid. Empty for everything. */
     public final ItemStackHandler wanted = new ItemStackHandler(SLOTS) {
+        /** Without what is in a backpack. */
+        @Override
+        public void setStackInSlot(int slot, ItemStack stack) {
+            super.setStackInSlot(slot, contained(stack).isEmpty() ? new ItemStack(stack.getItem()) : stack);
+        }
+
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -123,7 +130,12 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     }
 
     private boolean isWanted(FluidStack fluid) {
-        return isWanted(picture -> FluidUtil.getFluidContained(picture).filter(there -> FluidStack.isSameFluidSameComponents(there, fluid)).isPresent());
+        return isWanted(picture -> FluidStack.isSameFluidSameComponents(contained(picture), fluid));
+    }
+
+    /** Gases have no bucket, but fit into a tank. */
+    private static FluidStack contained(ItemStack stack) {
+        return stack.has(ModDataComponents.FLUID) ? stack.get(ModDataComponents.FLUID).copy() : FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
     }
 
     private boolean isWanted(Predicate<ItemStack> like) {
@@ -156,13 +168,13 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     private boolean load(List<AbstractMinecart> train) {
         int fluid = FLUID, stacks = STACKS;
         for (AbstractMinecart cart : train) {
-            IFluidHandler tank = fluid > 0 && !this.tank.isEmpty() ? cart.getCapability(Capabilities.FluidHandler.ENTITY, null) : null;
+            IFluidHandler tank = fluid > 0 && !this.tank.isEmpty() && isWanted(this.tank.getFluid()) ? cart.getCapability(Capabilities.FluidHandler.ENTITY, null) : null;
             if (tank != null) {
                 fluid -= FluidUtil.tryFluidTransfer(tank, this.tank, fluid, true).getAmount();
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {
-                stacks -= ItemHatchBlockEntity.move(this.items, items, stacks);
+                stacks -= ItemHatchBlockEntity.move(this.items, items, stacks, this::isWanted);
             }
         }
         return fluid < FLUID || stacks < STACKS;
@@ -308,7 +320,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
         @Override
         public boolean isFluidValid(int slot, FluidStack stack) {
-            return !LoadingStationBlockEntity.this.unloads;
+            return !LoadingStationBlockEntity.this.unloads && isWanted(stack);
         }
 
         @Override

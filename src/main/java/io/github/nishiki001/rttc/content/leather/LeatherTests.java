@@ -179,4 +179,27 @@ public final class LeatherTests {
             state.useWithoutItem(h.getLevel(), player, hit);
         }
     }
+
+    /** With hoppers for everything, one batch follows the other without a click, but only if somebody has asked for that. */
+    @GameTest(template = "empty", timeoutTicks = 700)
+    public static void vatSealsItself(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.AGITATED_VAT.get());
+        AgitatedVatBlockEntity vat = h.getBlockEntity(at);
+        fill(vat, 2, 1, 1);
+        h.startSequence().thenExecuteAfter(120, () -> {
+            h.assertFalse(vat.isSealed(), "nobody has asked for it");
+            vat.setAutomatic(true);
+            fill(vat, 1, 1, 1);
+        }).thenExecuteAfter(50, () -> h.assertFalse(vat.isSealed(), "gives hoppers some time"))
+                .thenWaitUntil(() -> h.assertTrue(vat.isSealed(), "closes by itself"))
+                .thenExecute(() -> {
+                    vat.setSealed(false);
+                    vat.items.setStackInSlot(AgitatedVatBlockEntity.RESULT, new ItemStack(Items.LEATHER));
+                })
+                .thenExecuteAfter(120, () -> h.assertFalse(vat.isSealed(), "not on top of the leather"))
+                .thenExecute(vat::takeResult)
+                .thenWaitUntil(() -> h.assertTrue(vat.isSealed(), "goes on when a hopper has taken it"))
+                .thenSucceed();
+    }
 }

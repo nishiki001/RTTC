@@ -337,6 +337,8 @@ public final class BuilderTests {
         }
         h.assertTrue(sizes.getFirst().equals(sizes.getLast()) && sizes.stream().distinct().count() == sizes.size() - 1, "each size once, and the first one again");
         h.setBlock(at, ModBlocks.COKE_OVEN.get());
+        h.assertTrue(draw(h, player, at).get(ModDataComponents.BLUEPRINT).equals(sizes.getLast()), "never over something else");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT.get()));
         ItemStack blueprint = draw(h, player, at);
         h.setBlock(at, Blocks.AIR);
         BuilderBlockEntity builder = builder(h, blueprint);

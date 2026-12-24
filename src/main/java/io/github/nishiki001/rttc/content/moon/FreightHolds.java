@@ -56,7 +56,9 @@ final class FreightHolds extends SavedData {
                 taken.add(stack);
             }
         }
-        setDirty();
+        if (!taken.isEmpty()) {
+            setDirty();
+        }
         return taken;
     }
 

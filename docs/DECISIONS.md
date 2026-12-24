@@ -646,3 +646,6 @@
 - 2026-12-24: **Freight** belongs to the launch site and the planet and is saved with the world, like the ender channels: a landing rocket loads no chunks. Items only: a pipe for liquids would share the hatches with the fuel.
 - 2026-12-24: **2 MW through a power line** only with superconducting coils and cold cable at both ends, so that the cryostat stays the way to large power. Common cables get 200 kW, as before.
 - 2026-12-24: **Adobe** is 4 for 2 clay and 2 sand, and four of them can be fired as one block. 144 clay balls, 72 crafts and 24 minutes of smelting before the first iron were a grind without a decision in it.
+- 2026-12-24: **A written blueprint** is only written over by the next size of the same machine. Filters keep only the kind of an item, never what is inside, except for a liquid.
+- 2026-12-24: **The vat seals itself** only if told to: somebody who fills it by hand decides when it is full.
+- 2026-12-24: **Embers**: every hearth can light itself again for a minute after it has run out of something. Longer would make the fire starter pointless, and none at all is a click for every load.

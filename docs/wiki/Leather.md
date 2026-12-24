@@ -20,6 +20,8 @@ Cows are still the quick way. Without them, an **Agitated Vat** turns rotten fle
 4. After **5 minutes** the lid comes off by itself, and the leather floats on the water. Take it out on the screen, or let a hopper
    below take it. On a windmill it takes half as long.
 
+**By itself:** press **Seal by hand** on its screen until it says **Seals itself**. Then the vat closes 5 seconds after everything has come in, and begins again as soon as a hopper has taken the leather. With hoppers and a [fluid pipe](Pipes.md#fluid-pipes) for the water nobody has to be there.
+
 **1 bucket + 1 Tanning Agent + 1 Rotten Flesh = 1 Leather.** Water and tanning agent that weren't needed stay in the vat.
 
 ## When the power stops

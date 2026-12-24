@@ -356,4 +356,28 @@ public final class StoneAgeTests {
     private static boolean isDone(ServerPlayer player, String name) {
         return player.getAdvancements().getOrStartProgress(player.server.getAdvancements().get(RTTC.id(name))).isDone();
     }
+
+    /** Fresh ore within a minute lights it again. Later, or with a broken wall, somebody has to. */
+    @GameTest(template = EMPTY, timeoutTicks = 1700)
+    public static void embersLightAgain(GameTestHelper h) {
+        BloomeryBlockEntity be = buildBloomery(h);
+        be.setItem(BloomeryBlockEntity.FUEL, new ItemStack(Items.CHARCOAL, 4));
+        ItemStack ore = new ItemStack(Items.RAW_IRON);
+        BlockPos wall = CONTROLLER.above();
+        h.startSequence().thenExecuteAfter(30, () -> {
+            be.setItem(BloomeryBlockEntity.ORE, ore.copy());
+            h.assertTrue(be.canLight(), "has all it needs");
+        }).thenExecuteAfter(30, () -> h.assertFalse(be.isLit(), "never lit, so there are no embers")).thenExecute(() -> {
+            be.setLit(true);
+            be.setItem(BloomeryBlockEntity.ORE, ItemStack.EMPTY);
+        }).thenExecuteAfter(5, () -> {
+            h.assertFalse(be.isLit(), "out of ore");
+            h.setBlock(wall, Blocks.AIR);
+            be.setItem(BloomeryBlockEntity.ORE, ore.copy());
+        }).thenExecuteAfter(30, () -> h.assertFalse(be.isLit(), "not with a hole in it")).thenExecute(() -> h.setBlock(wall, ModBlocks.ADOBE_BRICKS.get()))
+                .thenWaitUntil(() -> h.assertTrue(be.isLit(), "lights again"))
+                .thenExecute(() -> be.setItem(BloomeryBlockEntity.ORE, ItemStack.EMPTY))
+                .thenExecuteAfter(1230, () -> be.setItem(BloomeryBlockEntity.ORE, ore.copy()))
+                .thenExecuteAfter(30, () -> h.assertFalse(be.isLit(), "the embers are cold")).thenSucceed();
+    }
 }

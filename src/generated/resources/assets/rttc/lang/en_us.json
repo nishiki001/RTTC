@@ -1019,6 +1019,8 @@
   "gui.rttc.panel.plasma": "Plasma: %s million °C. The red line is at %s, where it begins to burn",
   "gui.rttc.panel.refuse": "Refuse",
   "gui.rttc.panel.seal": "Seal",
+  "gui.rttc.panel.sealed_by_hand": "Seal by hand",
+  "gui.rttc.panel.seals_itself": "Seals itself",
   "gui.rttc.panel.shaft": "%s of %s Nm used, at %s rad/s",
   "gui.rttc.panel.steam": "Steam: %s%%",
   "gui.rttc.panel.store_level": "Store a level",

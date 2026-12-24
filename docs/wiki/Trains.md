@@ -82,7 +82,7 @@ Two feet of 3 **Bronze Casings** each, with the rails between them, 3 blocks fro
 
 - The button on its screen says whether it **loads** or **unloads** trains.
 - It holds 64 buckets of one liquid and 9 stacks, so it can collect while no train is there.
-- **The blue slots are a filter.** Click one with an item, and only what is in the filter is loaded or unloaded; the item stays with you. A **full bucket** stands for its liquid. So a mixed train can bring coal to one stop, iron to the next and diesel to the last. Tell it to leave when it is **done**, not when it is empty.
+- **The blue slots are a filter.** Click one with an item, and only what is in the filter is loaded or unloaded; the item stays with you. A **full bucket** stands for its liquid, and a [tank](Tanks.md) with some of it for a gas. So a mixed train can bring coal to one stop, iron to the next and diesel to the last. Tell it to leave when it is **done**, not when it is empty.
 - Loading, it also gives locomotives their fuel and water. Unloading, it leaves them alone.
 - What it unloads goes by itself into the pipes, tanks and chests at its hatches.
 - Put a **Station Rail** under it or a few blocks further, where the first cart should stop.

@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -40,8 +42,8 @@ public class BlueprintItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         BlockState state = context.getLevel().getBlockState(context.getClickedPos());
         Player player = context.getPlayer();
-        if (player == null || !(state.getBlock() instanceof MultiblockController controller)) {
-            return InteractionResult.PASS;
+        if (player == null || !(state.getBlock() instanceof MultiblockController controller) || stack.has(ModDataComponents.BLUEPRINT) && drawnSize(state.getBlock(), controller, stack) < 0) {
+            return InteractionResult.PASS; // something else is on it, which nobody wants to lose
         }
         if (context.getLevel() instanceof ServerLevel level && !player.getCooldowns().isOnCooldown(this)) {
             player.getCooldowns().addCooldown(this, REST);
@@ -50,16 +52,17 @@ public class BlueprintItem extends Item {
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
     }
 
+    /** Which size of this multiblock is on it, or -1. */
+    private static int drawnSize(Block block, MultiblockController controller, ItemStack stack) {
+        String id = stack.get(ModDataComponents.BLUEPRINT).id();
+        return IntStream.range(0, controller.sizes().size()).filter(i -> Plan.of(block, controller.sizes().get(i)).id().equals(id)).findFirst().orElse(-1);
+    }
+
     /** The size that somebody seems to be building, or the next one if it is on the blueprint already. */
     private static Component draw(ServerLevel level, BlockPos pos, BlockState state, MultiblockController controller, Player player, ItemStack stack, InteractionHand hand) {
         List<MultiblockPattern> sizes = controller.sizes();
-        Blueprint old = stack.get(ModDataComponents.BLUEPRINT);
-        int size = sizes.indexOf(controller.closest(level, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH)));
-        for (int i = 0; old != null && i < sizes.size(); i++) {
-            if (Plan.of(state.getBlock(), sizes.get(i)).id().equals(old.id())) {
-                size = (i + 1) % sizes.size();
-            }
-        }
+        int size = stack.has(ModDataComponents.BLUEPRINT) ? (drawnSize(state.getBlock(), controller, stack) + 1) % sizes.size()
+                : sizes.indexOf(controller.closest(level, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH)));
         Blueprint blueprint = Plan.of(state.getBlock(), sizes.get(size)).write(level.getServer());
         give(level, pos, player, stack, hand, blueprint);
         Component drawn = Component.translatable("message.rttc.blueprint.drawn", state.getBlock().getName(), blueprint.width(), blueprint.depth(), blueprint.height());

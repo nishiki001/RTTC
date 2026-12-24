@@ -106,7 +106,7 @@ public final class PanelTests {
         h.setBlock(AT, h.getBlockState(AT).setValue(AgitatedVatBlock.SEALED, true));
         menu.clicked(AgitatedVatBlockEntity.HIDES, 0, ClickType.QUICK_MOVE, player);
         h.assertTrue(vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES).getCount() == 2, "is locked while sealed");
-        h.assertFalse(menu.clickMenuButton(player, 1) || menu.clickMenuButton(player, -1), "there is only one button");
+        h.assertFalse(menu.clickMenuButton(player, 2) || menu.clickMenuButton(player, -1), "there are only two buttons");
         h.assertTrue(menu.clickMenuButton(player, 0), "opens it");
         h.assertBlockProperty(AT, AgitatedVatBlock.SEALED, false);
         menu.clicked(AgitatedVatBlockEntity.HIDES, 0, ClickType.QUICK_MOVE, player);

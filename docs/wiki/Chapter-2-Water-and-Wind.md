@@ -46,7 +46,7 @@ It grinds: twice the bone meal, dye and sugar, 3 times the bread, gravel and san
 
 It makes up to three times as much as a water wheel and turns twice as fast, but only **high up and with much room around it**. The [Wind Power](Wind-Power.md) page has the whole formula. In short:
 
-- The axle at least 5 blocks above the ground, better on a hill.
+- The axle at least 5 blocks above the ground, better on a hill. From **height 76** on (F3 shows it as Y) it always makes enough for the crucible, also between two gusts.
 - Nothing in front of it and behind it for 16 blocks.
 - The next windmill 32 blocks away.
 

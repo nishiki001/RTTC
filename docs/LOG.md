@@ -262,3 +262,14 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** the bloomery takes 72 clay instead of 144, and you fire whole blocks of adobe: 6 minutes in one furnace instead of 24.
 - **How to get it:** right at the start.
 - **Not tried by hand:** a fresh world up to the first iron with a clock.
+
+### A vat that seals itself
+- **What:** a button on the Agitated Vat. With hoppers it makes one batch of leather after the other without you.
+- **Also:** written blueprints can't be overwritten by accident any more, and filters know gases.
+- **How to get it:** every vat has it.
+- **Not tried by hand:** a whole leather line with a millstone.
+
+### Embers
+- **What:** a bloomery, a crucible or a blast furnace that has just run out lights again by itself if you refill it within a minute.
+- **How to get it:** they all do it.
+- **Not tried by hand:** nothing special to try.

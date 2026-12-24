@@ -86,7 +86,7 @@ public class CoffeeMachineBlockEntity extends BlockEntity implements Panelled, D
             level.playSound(null, this.worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5F, 1.2F);
         }
         this.drinks.put(level, getBlockState().getValue(CoffeeMachineBlock.FACING), List.of(drink));
-        setChanged();
+        wake();
     }
 
     void drop() {

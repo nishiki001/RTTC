@@ -398,6 +398,8 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R23, the first evenings** (Claude, 2026-12-24; still Anton's free hand)
 - [x] A. **Adobe without the grind**: half the clay, and whole blocks go into the furnace.
+- [x] B. **A vat that seals itself**, so that leather needs no babysitter.
+- [x] C. **Embers**: a bloomery that has just finished lights again by itself.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

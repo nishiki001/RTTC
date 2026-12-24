@@ -67,6 +67,8 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 **What your base makes flies home.** Every Return Capsule has a hold of 27 stacks. **Sneak and right-click** it with an empty hand to open it, or fill it with [item pipes](Pipes.md) and hoppers. The next rocket that comes back from that planet brings it along, on top of its usual cargo: a small one the first **9 stacks**, a large one **all 27**. Pipes can take it out of Mission Control.
 
+Each launch site has its own capsule: if you build Mission Control somewhere else, its rockets land beside another one.
+
 Nobody has to fly along, and your base needn't be loaded when the rocket lands. But machines up there only work while somebody is near, or next to a [World Anchor](Gear.md#world-anchor).
 
 ## On the Moon
