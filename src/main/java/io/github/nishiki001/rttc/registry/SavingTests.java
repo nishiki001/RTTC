@@ -197,7 +197,11 @@ public final class SavingTests {
         List<Block> machines = machines().stream().filter(block -> block != ModBlocks.WORLD_ANCHOR.get()).toList();
         List<BlockPos> places = new ArrayList<>();
         Set<ChunkPos> loaded = new HashSet<>();
-        Consumer<ChunkEvent.Load> watch = event -> loaded.add(event.getChunk().getPos());
+        Consumer<ChunkEvent.Load> watch = event -> {
+            if (event.getLevel() == level && event.getChunk().getPos().getChessboardDistance(home) < 64) { // the portal of another test may still load something
+                loaded.add(event.getChunk().getPos());
+            }
+        };
         h.startSequence().thenWaitUntil(() -> h.assertTrue(ChunkPos.rangeClosed(home, 2).allMatch(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null), "should be there")).thenIdle(20).thenExecute(() -> {
             // the chunk beside the forced one still ticks, and the one behind that is the last
             BlockPos corner = new ChunkPos(home.x + 1, home.z).getBlockAt(0, 0, 0);
