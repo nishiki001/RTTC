@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -582,5 +583,41 @@ public final class ScheduleTests {
         tracks.forEach(Tracks.FORGET + 1, left::add);
         h.assertTrue(left.equals(List.of(2L)), "only the one in use, not " + left);
         h.succeed();
+    }
+
+    /** Four in a carriage, and each keeps the own seat. */
+    @GameTest(template = EMPTY, timeoutTicks = 600, batch = "portal_carriage")
+    public static void fourGoThroughPortal(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos there = nether(h, nether);
+        rails(nether, there.east(), WAY);
+        nether.setBlock(there.east(5), Blocks.POWERED_RAIL.defaultBlockState().setValue(PoweredRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); // a stop
+        for (int x = 0; x < 6; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        portal(h.getLevel(), h.absolutePos(new BlockPos(6, Y, 3)));
+        SteamLocomotive locomotive = locomotive(h, 4.5, 3);
+        PassengerCarriage carriage = cart(h, ModEntities.PASSENGER_CARRIAGE.get(), 2.9, 3);
+        couple(h, carriage);
+        List<ServerPlayer> players = new ArrayList<>();
+        for (int i = 0; i < PassengerCarriage.SEATS; i++) {
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            players.add(player);
+            player.startRiding(carriage, true);
+        }
+        locomotive.start(EAST);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 2, "both should come out, not " + carts(nether, there).size()))
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    AbstractMinecart arrived = carts(nether, there).stream().filter(c -> c instanceof PassengerCarriage).findFirst().orElseThrow();
+                    List<UUID> seated = arrived.getPassengers().stream().map(Entity::getUUID).toList();
+                    boolean same = seated.equals(players.stream().map(Entity::getUUID).toList());
+                    players.forEach(player -> h.getLevel().getServer().getPlayerList().remove(player));
+                    carts(nether, there).forEach(Entity::discard);
+                    keep(nether, there, false);
+                    h.assertTrue(same, "all four in their seats, but " + seated.size());
+                })
+                .thenSucceed();
     }
 }

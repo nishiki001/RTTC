@@ -21,7 +21,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** the last power plant: a hollow ring, 11 blocks across, with pink plasma that you see through the windows. 4 MW out of deuterium (from water), lithium and liquid nitrogen. To light it you have to send 8 MJ quickly, from a battery bank, a lightning strike or three ordinary terminals. It can't explode, it just goes out and says why.
 - **Also:** the Electrolyzer has a button to keep deuterium instead of oxygen, five times as much on Mars. Helium is left over (no use for it yet).
 - **How to get it:** niobium from Mars: 36 plates for the coils, 96 titanium plates for the shell.
-- **Not tried by hand:** lighting it with a real lightning strike through a cold cable; a whole fuel supply running for hours.
+- **Not tried by hand:** a whole fuel supply running for hours. (A strike of lightning lights it: a test does it.)
 
 ### Loading Station
 - **What:** a gantry over the rails. When a train stands under it, it fills or empties all carts at once, with liquids and items, and an arm comes down. With train schedules this ships oil home from any distance; the wiki has a guide for it (Trains, "Oil from Far Away").
@@ -68,7 +68,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Darts and Bowling
 - **What:** a dart board with rings and rounds of three darts, and a bowling lane: ten pins, a ball that rolls and comes back, strikes and spares as everywhere. Both keep a list of the best eight, and a display board can show it. Confetti for a new record.
 - **How to get it:** planks, dyes, string and coal; possible on the first day.
-- **Not tried by hand:** a whole game of ten frames, and two real players taking turns.
+- **Not tried by hand:** a whole game against a friend. (A test plays one for two.)
 
 ### Airship
 - **What:** four seats and the hold of a large chest, on diesel. It stays at its height by itself, up with jump and down with the sprint key. Filled with helium from the fusion reactor it is nearly twice as fast and needs no diesel to stay up.
@@ -108,7 +108,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** shows everything in the chests and crates that touch it or each other, with a search, and hands it out. No power, no disks, no cables: a wall of chests with a desk in it is one big store.
 - **Also:** its crafting grid fills itself again out of the chests, and JEI's + button lays a recipe out.
 - **How to get it:** 2 iron plates, a book, 2 chests, a crafting table and planks.
-- **Not tried by hand:** two players at the same store, and typing in the search.
+- **Not tried by hand:** typing in the search. (A test has two players at one desk.)
 
 ### Raid Siren
 - **What:** calls monsters in waves when you press the button. They come from one side and want to silence the siren, so wire, mines, sentry guns and Tesla coils have something to do.
@@ -140,7 +140,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a cart with four seats under a roof, for trains with friends on board. Dye paints it, a wrench turns it around.
 - **Also:** the chime and the name of the next station reach everybody on board, not only one in each cart.
 - **How to get it:** iron plates, iron bars, wooden stairs and a minecart. It is under Trains in the manual.
-- **Not tried by hand:** four real players in it, and a ride through a portal with all of them.
+- **Not tried by hand:** a ride with real friends. (A test takes four through a portal.)
 
 ### Mini Golf
 - **What:** a club, a ball in any colour, greens, and holes with a flag. Hold the club longer for a harder stroke, sneak to chip.

@@ -39,7 +39,7 @@ public final class BankTests {
     }
 
     /** Placed the way a player does it, so that they connect. */
-    private static void cable(GameTestHelper h, Block cable, BlockPos... places) {
+    public static void cable(GameTestHelper h, Block cable, BlockPos... places) {
         for (BlockPos pos : places) {
             h.setBlock(pos, Block.updateFromNeighbourShapes(cable.defaultBlockState(), h.getLevel(), h.absolutePos(pos)));
         }
@@ -73,14 +73,15 @@ public final class BankTests {
         });
     }
 
-    private static void struck(GameTestHelper h, LightningTowerBlockEntity tower, double joules, int left) {
+    /** As a strike of a tower does it, for other tests. */
+    public static void struck(GameTestHelper h, LightningTowerBlockEntity tower, double joules, int left) {
         CompoundTag tag = tower.saveCustomOnly(h.getLevel().registryAccess());
         tag.putDouble("energy", joules);
         tag.putInt("left", left);
         tower.loadCustomOnly(tag, h.getLevel().registryAccess());
     }
 
-    private static Cooling cooling(GameTestHelper h, BlockPos cable) {
+    public static Cooling cooling(GameTestHelper h, BlockPos cable) {
         return ElectricNetworks.at(h.getLevel(), h.absolutePos(cable)).cooling();
     }
 

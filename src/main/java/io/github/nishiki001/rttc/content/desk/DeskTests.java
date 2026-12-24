@@ -213,4 +213,35 @@ public final class DeskTests {
         h.assertTrue(menu.getCarried().is(Items.CAKE) && menu.getSlot(DeskMenu.RESULT).getItem().is(Items.CAKE) && chest(h).countItem(Items.BUCKET) == 3, "should be ready for the second cake");
         close(h, player);
     }
+
+    /** Two players at one desk, who both want the last of something: nothing is there twice, and nothing gets lost. */
+    @GameTest(template = EMPTY)
+    public static void twoShareADesk(GameTestHelper h) {
+        ServerPlayer one = player(h), two = player(h);
+        DeskMenu first = open(h, one);
+        ItemStack log = new ItemStack(Items.OAK_LOG), iron = new ItemStack(Items.IRON_INGOT);
+        chest(h).setItem(0, iron.copyWithCount(10));
+        chest(h).setItem(1, log.copyWithCount(1));
+        two.setPos(one.position());
+        DeskMenu second = new DeskMenu(1, two.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(DESK)));
+        two.containerMenu = second;
+        h.assertTrue(count(first, iron) == 10 && count(second, iron) == 10, "both see the same");
+        first.click(id(first, iron), DeskPayloads.Action.TAKE_STACK);
+        second.click(id(second, iron), DeskPayloads.Action.TAKE_STACK);
+        h.assertTrue(first.getCarried().getCount() == 10 && second.getCarried().isEmpty(), "only one gets them");
+        first.click(0, DeskPayloads.Action.PUT_ONE);
+        second.click(id(second, iron), DeskPayloads.Action.TAKE_STACK);
+        h.assertTrue(first.getCarried().getCount() == 9 && second.getCarried().getCount() == 1, "and the other what comes back");
+        first.setCarried(ItemStack.EMPTY);
+        second.setCarried(ItemStack.EMPTY);
+        first.getSlot(0).set(log.copyWithCount(1));
+        second.getSlot(0).set(log.copyWithCount(1));
+        first.clicked(DeskMenu.RESULT, 0, ClickType.PICKUP, one);
+        second.clicked(DeskMenu.RESULT, 0, ClickType.PICKUP, two);
+        h.assertTrue(first.getCarried().getCount() == 4 && second.getCarried().getCount() == 4, "both craft planks");
+        h.assertTrue(first.getSlot(0).hasItem() && !second.getSlot(0).hasItem() && chest(h).countItem(Items.OAK_LOG) == 0, "the last log goes to one of them");
+        two.doCloseContainer();
+        h.getLevel().getServer().getPlayerList().remove(two);
+        close(h, one);
+    }
 }

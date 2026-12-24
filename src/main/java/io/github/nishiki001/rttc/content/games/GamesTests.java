@@ -5,12 +5,14 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -258,5 +260,51 @@ public final class GamesTests {
             ball.discard();
             h.succeed();
         });
+    }
+
+    /** Two players take turns for a whole game, and both get onto the list. */
+    @GameTest(template = "empty")
+    public static void twoPlayBowling(GameTestHelper h) {
+        BlockPos pins = new BlockPos(3, 2, 6);
+        h.setBlock(pins.below(), Blocks.STONE);
+        h.setBlock(pins, ModBlocks.BOWLING_PINS.get());
+        BowlingPinsBlockEntity deck = h.getBlockEntity(pins);
+        Vec3 front = h.absoluteVec(new Vec3(3.5, 2, 6.1)), way = new Vec3(0, 0, 0.5);
+        ServerPlayer[] players = {h.makeMockServerPlayerInLevel(), h.makeMockServerPlayerInLevel()};
+        for (ServerPlayer player : players) {
+            player.setPos(front);
+        }
+        int balls = 0;
+        for (int frame = 0; frame < 10; frame++) {
+            for (ServerPlayer player : players) {
+                do {
+                    deck.bowl(player, front, way, 9);
+                    balls++;
+                    if (turn(h, deck) != null) {
+                        ServerPlayer other = player == players[0] ? players[1] : players[0];
+                        int before = thrown(h, deck, other);
+                        deck.bowl(other, front, way, 9);
+                        h.assertTrue(thrown(h, deck, other) == before && player.getUUID().equals(turn(h, deck)), "it isn't their turn");
+                    }
+                } while (turn(h, deck) != null);
+            }
+        }
+        CompoundTag games = deck.saveWithoutMetadata(h.getLevel().registryAccess()).getCompound("games");
+        for (ServerPlayer player : players) {
+            h.getLevel().getServer().getPlayerList().remove(player);
+        }
+        h.assertTrue(games.isEmpty() && deck.best().entries().size() == 2, "both should be done after ten frames and " + balls + " balls, but " + games);
+        h.assertTrue(balls >= 22 && balls <= 42 && deck.best().entries().stream().allMatch(e -> e.score() > 30 && e.score() <= 300), balls + " balls, " + deck.best().entries());
+        h.succeed();
+    }
+
+    private static int thrown(GameTestHelper h, BowlingPinsBlockEntity deck, Player player) {
+        return deck.saveWithoutMetadata(h.getLevel().registryAccess()).getCompound("games").getIntArray(player.getUUID().toString()).length;
+    }
+
+    /** Whoever has to throw again. */
+    private static UUID turn(GameTestHelper h, BowlingPinsBlockEntity deck) {
+        CompoundTag tag = deck.saveWithoutMetadata(h.getLevel().registryAccess());
+        return tag.hasUUID("turn") ? tag.getUUID("turn") : null;
     }
 }

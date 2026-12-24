@@ -65,7 +65,7 @@ The plasma has to reach **100 million °C**. That takes **8 MJ**, and quickly, b
 2. Press **Ignite**. Now the terminals take power, for a minute at most.
 3. Send it everything you have:
    - from a [battery bank](Lightning.md#battery-bank) with 10 MJ in it, through a cold [superconducting cable](Lightning.md#superconducting-cable). It takes less than a second.
-   - or from a strike in a large [lightning tower](Lightning.md) with coils of gold or better, through the same kind of cable. Press Ignite before the strike.
+   - or from a strike in a large [lightning tower](Lightning.md), whatever its coils are made of, through the same kind of cable. Press Ignite before the strike.
    - or through **three** terminals on ordinary cables of 1000 V, each with 200 kW. That takes about 25 seconds. With one or two it never gets hot enough.
 
 ![The graph on its screen: hot enough above the line](images/fusion_screen.png)

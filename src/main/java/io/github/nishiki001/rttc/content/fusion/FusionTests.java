@@ -2,7 +2,10 @@ package io.github.nishiki001.rttc.content.fusion;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -170,5 +173,31 @@ public final class FusionTests {
             remove(h);
             h.succeed();
         });
+    }
+
+    /** One strike of a large tower lights it even with copper coils, as the wiki says; one of a medium tower doesn't with the best ones. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void lightningLightsIt(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        BlockPos near = TERMINAL.north(), next = near.north(), end = next.north();
+        h.setBlock(end, ModBlocks.LIGHTNING_TOWER.get());
+        BankTests.cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), near, next);
+        LightningTowerBlockEntity tower = h.getBlockEntity(end);
+        reactor.startOrStop();
+        h.startSequence().thenIdle(25).thenExecute(() -> {
+            BankTests.cooling(h, next).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
+            BankTests.struck(h, tower, 0.98 * 5_000_000, LightningTowerBlockEntity.BURST);
+        }).thenIdle(LightningTowerBlockEntity.BURST + 5).thenExecute(() -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.HEATING && reactor.heat.energy() > FusionReactorBlockEntity.IGNITION / 2, "the medium tower is not enough: " + reactor.phase() + " " + reactor.heat.energy() + " of " + tower.energy.energy());
+            reactor.heat.set(0);
+            BankTests.cooling(h, next).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
+            BankTests.struck(h, tower, 0.75 * 12_000_000, LightningTowerBlockEntity.BURST);
+        }).thenIdle(LightningTowerBlockEntity.BURST + 5).thenExecute(() -> {
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING, "should burn: " + reactor.describe().getString() + " " + reactor.heat.energy());
+            h.setBlock(end, Blocks.AIR);
+            h.setBlock(next, Blocks.AIR);
+            h.setBlock(near, Blocks.AIR);
+            remove(h);
+        }).thenSucceed();
     }
 }
