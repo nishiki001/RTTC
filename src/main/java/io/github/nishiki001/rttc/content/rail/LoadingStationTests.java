@@ -273,7 +273,8 @@ public final class LoadingStationTests {
                     engine.exchange(schedule);
                     engine.start(-90);
                 })
-                .thenExecuteAfter(5, () -> chunks.forEach(c -> level.setChunkForced(c.x, c.z, false)))
+                .thenWaitUntil(() -> h.assertTrue(train.getFirst().getX() > h.absolutePos(home).getX() + 2, "sets off")) // before its first tick it loads nothing
+                .thenExecute(() -> chunks.forEach(c -> level.setChunkForced(c.x, c.z, false)))
                 .thenWaitUntil(() -> {
                     BlockPos a = h.absolutePos(well), b = h.absolutePos(home);
                     if (level.getChunkSource().getChunkNow(a.getX() >> 4, a.getZ() >> 4) != null && level.getBlockEntity(a) instanceof LoadingStationBlockEntity there) {

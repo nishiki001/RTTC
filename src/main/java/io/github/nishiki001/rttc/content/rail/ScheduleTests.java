@@ -862,6 +862,7 @@ public final class ScheduleTests {
                 .thenExecute(() -> {
                     train.subList(1, train.size()).reversed().forEach(cart -> couple(h, cart));
                     SteamLocomotive engine = (SteamLocomotive) train.getFirst();
+                    before[0] = engine.getX();
                     engine.exchange(schedule(Schedule.Leave.DONE, "loop east", "loop west"));
                     engine.start(EAST);
                 })
