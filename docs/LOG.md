@@ -545,3 +545,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** click a slope with the next one and it gets longer by itself. Sneak and right-click, and the whole slope runs the other way.
 - **How to get it:** three conveyor belts laid diagonally in the crafting grid.
 - **Tried in the game:** goods going up into a chest, and the player riding up. Not yet: long slopes with a lot of traffic.
+
+### Star Projector
+- **What:** a planetarium for a dark room: stars, planets and constellations on the walls and the ceiling, and they turn slowly.
+- **Also:** right-click it for the lines of the constellations. Now and then a star falls.
+- **How to get it:** iron plates, glass, glowstone and a circuit. It needs 100 V and 100 W.
+- **Tried in the game:** in a square room, with and without power. Not yet: a real dome, and with the shader.

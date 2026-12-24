@@ -124,6 +124,7 @@ import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlock;
 import io.github.nishiki001.rttc.content.geothermal.HeatExchangerBlock;
 import io.github.nishiki001.rttc.content.geothermal.WellPipeBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
+import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlock;
@@ -396,6 +397,8 @@ public final class ModBlocks {
             () -> new ToyRailsBlock(BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOD).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<HologramTableBlock> HOLOGRAM_TABLE = ModRegistries.BLOCKS.register("hologram_table",
             () -> new HologramTableBlock(electricMachine().noOcclusion().lightLevel(state -> state.getValue(HologramTableBlock.LIT) ? 10 : 0)));
+    public static final DeferredBlock<StarProjectorBlock> STAR_PROJECTOR = ModRegistries.BLOCKS.register("star_projector",
+            () -> new StarProjectorBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<RadarBlock> RADAR = ModRegistries.BLOCKS.register("radar", () -> new RadarBlock(electricMachine()));
     public static final DeferredBlock<CoffeeMachineBlock> COFFEE_MACHINE = ModRegistries.BLOCKS.register("coffee_machine", () -> new CoffeeMachineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<PassengerTubeBlock> PASSENGER_TUBE = ModRegistries.BLOCKS.register("passenger_tube", () -> new PassengerTubeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.8F)));

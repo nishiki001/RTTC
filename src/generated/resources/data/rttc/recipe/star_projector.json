@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "GLG",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:star_projector"
+  }
+}

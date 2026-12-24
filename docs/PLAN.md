@@ -472,6 +472,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] G. **Arc Furnace:** smelts a stack at a time under three electrodes with real arcs, for what a hundred electric furnaces use.
 - [x] H. **Horse Mill:** an animal on a lead walks in a circle and turns the shafts, where there is no river.
 - [x] I. **Inclined Belt:** belts that go up and down slopes, for items and as an escalator.
+- [x] J. **Star Projector:** a planetarium, with a sky that turns on the walls of a dark room.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -38,6 +38,7 @@ import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
+import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
@@ -385,6 +386,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         passengerTube();
         coffeeMachine();
         hologramTable();
+        starProjector();
         towerBell();
         fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
@@ -3269,6 +3271,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[lit] = model;
         }
         getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
+    private static void shining(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> builder.texture(texture)).emissivity(15, 15).shade(false).end();
+    }
+
+    /** A ball with holes on a stand, and light in them. */
+    private void starProjector() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder model = part(lit == 0 ? "star_projector" : "star_projector_on", "machine_casing").texture("ball", modLoc("block/star_projector"));
+            box(model, "#metal", 4, 0, 4, 12, 2, 12);
+            box(model, "#metal", 6, 2, 6, 10, 5, 10);
+            box(model, "#ball", 4, 5, 4, 12, 15, 12);
+            box(model, "#ball", 3, 6, 4, 13, 14, 12);
+            box(model, "#ball", 4, 6, 3, 12, 14, 13);
+            if (lit == 1) {
+                model.renderType("cutout").texture("holes", modLoc("block/star_projector_holes"));
+                shining(model, "#holes", 3.98F, 4.98F, 3.98F, 12.02F, 15.02F, 12.02F);
+                shining(model, "#holes", 2.98F, 5.98F, 3.98F, 13.02F, 14.02F, 12.02F);
+                shining(model, "#holes", 3.98F, 5.98F, 2.98F, 12.02F, 14.02F, 13.02F);
+            }
+            models[lit] = model;
+        }
+        getVariantBuilder(ModBlocks.STAR_PROJECTOR.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(StarProjectorBlock.LIT) ? 1 : 0]).build(), StarProjectorBlock.LINES);
     }
 
     private void orrery() {

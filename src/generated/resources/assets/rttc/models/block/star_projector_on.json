@@ -1,0 +1,283 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        2,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        5,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        }
+      },
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        }
+      },
+      "from": [
+        3,
+        6,
+        4
+      ],
+      "to": [
+        13,
+        14,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        }
+      },
+      "from": [
+        4,
+        6,
+        3
+      ],
+      "to": [
+        12,
+        14,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#holes"
+        },
+        "east": {
+          "texture": "#holes"
+        },
+        "north": {
+          "texture": "#holes"
+        },
+        "south": {
+          "texture": "#holes"
+        },
+        "up": {
+          "texture": "#holes"
+        },
+        "west": {
+          "texture": "#holes"
+        }
+      },
+      "from": [
+        3.98,
+        4.98,
+        3.98
+      ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false,
+      "to": [
+        12.02,
+        15.02,
+        12.02
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#holes"
+        },
+        "east": {
+          "texture": "#holes"
+        },
+        "north": {
+          "texture": "#holes"
+        },
+        "south": {
+          "texture": "#holes"
+        },
+        "up": {
+          "texture": "#holes"
+        },
+        "west": {
+          "texture": "#holes"
+        }
+      },
+      "from": [
+        2.98,
+        5.98,
+        3.98
+      ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false,
+      "to": [
+        13.02,
+        14.02,
+        12.02
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#holes"
+        },
+        "east": {
+          "texture": "#holes"
+        },
+        "north": {
+          "texture": "#holes"
+        },
+        "south": {
+          "texture": "#holes"
+        },
+        "up": {
+          "texture": "#holes"
+        },
+        "west": {
+          "texture": "#holes"
+        }
+      },
+      "from": [
+        3.98,
+        5.98,
+        2.98
+      ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false,
+      "to": [
+        12.02,
+        14.02,
+        13.02
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "ball": "rttc:block/star_projector",
+    "holes": "rttc:block/star_projector_holes",
+    "metal": "rttc:block/machine_casing",
+    "particle": "#metal"
+  }
+}

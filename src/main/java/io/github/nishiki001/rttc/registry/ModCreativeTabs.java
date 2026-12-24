@@ -110,6 +110,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.HOT_TUB.get());
                         out.accept(ModItems.SMOKE_MACHINE.get());
                         out.accept(ModItems.LASER_PROJECTOR.get());
+                        out.accept(ModItems.STAR_PROJECTOR.get());
                         out.accept(ModItems.FOUNTAIN_JET.get());
                         out.accept(ModItems.ARCADE_MACHINE.get());
                         out.accept(ModItems.EMPTY_BALLOON.get());

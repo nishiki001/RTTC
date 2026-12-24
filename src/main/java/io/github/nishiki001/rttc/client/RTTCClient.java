@@ -115,6 +115,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DRAWBRIDGE.get(), DrawbridgeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PARCEL_OFFICE.get(), ParcelOfficeRenderer::new);

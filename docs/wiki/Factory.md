@@ -506,6 +506,22 @@ Warm water **heals** as long as you sit in it, and twice as fast when a friend s
 - A white one shines in **all colours**. Right-click it with a dye for a single one.
 - All projectors change their figures at the same time.
 
+## Star Projector
+
+![A dark room full of stars](images/star_projector.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Glass | Iron Plate |
+| Glass | Glowstone | Glass |
+| Iron Plate | Circuit | Iron Plate |
+
+**A night sky on your walls and ceiling.** Put it in the middle of a dark room, and there are stars, planets, a band like the Milky Way and four constellations wherever its light falls, up to 24 blocks away. A round dome looks best.
+
+- The sky **turns slowly**, once in five minutes, and now and then a star falls.
+- **Right-click** it for the lines of the constellations, or none.
+- It needs 100 V and 100 W. See [Electricity](Electricity.md).
+
 ## Confetti
 
 **8 Confetti**: Paper, Gunpowder, Red Dye, Yellow Dye and Blue Dye.

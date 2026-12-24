@@ -272,6 +272,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.HOLOGRAM_TABLE.get());
+        simpleBlockItem(ModBlocks.STAR_PROJECTOR.get());
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());
         simpleBlockItem(ModBlocks.SPEAKER.get());
         simpleBlockItem(ModBlocks.SKY_SIGN.get());

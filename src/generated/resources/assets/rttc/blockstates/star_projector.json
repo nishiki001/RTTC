@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/star_projector"
+    },
+    "lit=true": {
+      "model": "rttc:block/star_projector_on"
+    }
+  }
+}

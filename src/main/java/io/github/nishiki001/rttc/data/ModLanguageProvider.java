@@ -998,6 +998,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.hologram_table.shows", "Shows %1$s x %1$s blocks");
         add("message.rttc.hologram_table.no_power", "No power");
         add("jei.rttc.hologram_table", "The land around it as a small model of light, with players in white and trains, cars and boats in yellow. Right-click it to see more or less. Needs 100 V and 500 W.");
+        add("block.rttc.star_projector", "Star Projector");
+        add("jei.rttc.star_projector", "A night sky on the walls and the ceiling, up to 24 blocks away. It turns slowly, and now and then a star falls. Right-click it for the lines of the constellations. Best in the dark. Needs 100 V and 100 W.");
         add("jei.rttc.radar", "Shows monsters in red and players in white, 32 blocks around and 8 blocks up and down. Its redstone signal is stronger the closer the next monster is. Needs 100 V and 200 W.");
         add("block.rttc.phonograph", "Phonograph");
         add("item.rttc.record_last_train", "Record of the Last Train");

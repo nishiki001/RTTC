@@ -1078,6 +1078,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.FOUNTAIN_JET, 4).pattern(" P ").pattern("PGP").pattern("PRP").define('P', ModTags.COPPER_PLATES).define('G', Items.GLOWSTONE_DUST)
                 .define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STAR_PROJECTOR).pattern("PGP").pattern("GLG").pattern("PCP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('L', Items.GLOWSTONE).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.HOLOGRAM_TABLE).pattern("GLG").pattern("CMC").pattern("SRS").define('G', Items.GLOWSTONE_DUST).define('L', ModBlocks.LASER_PROJECTOR).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('R', ModItems.RADAR).unlockedBy("has_radar", has(ModItems.RADAR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADAR).pattern(" K ").pattern("CMC").pattern(" G ").define('K', Items.COMPASS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('G', Tags.Items.GLASS_PANES)

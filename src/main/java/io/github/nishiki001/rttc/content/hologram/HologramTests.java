@@ -36,4 +36,24 @@ public final class HologramTests {
         h.assertBlockProperty(pos, HologramTableBlock.LIT, false);
         h.succeed();
     }
+
+    /** Without power it is dark, and a click changes nothing; with power the click switches the lines. */
+    @GameTest(template = "empty")
+    public static void starsNeedPower(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, ModBlocks.STAR_PROJECTOR.get());
+        StarProjectorBlockEntity projector = h.getBlockEntity(pos);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.useBlock(pos, player);
+        h.assertBlockProperty(pos, StarProjectorBlock.LINES, true);
+        projector.energy.set(StarProjectorBlockEntity.WATTS);
+        projector.pay();
+        h.assertBlockProperty(pos, StarProjectorBlock.LIT, true);
+        h.assertTrue(projector.energy.energy() == 0, "should use its energy");
+        h.useBlock(pos, player);
+        h.assertBlockProperty(pos, StarProjectorBlock.LINES, false);
+        projector.pay();
+        h.assertBlockProperty(pos, StarProjectorBlock.LIT, false);
+        h.succeed();
+    }
 }
