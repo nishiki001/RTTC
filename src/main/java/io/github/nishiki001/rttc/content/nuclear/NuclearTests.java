@@ -419,6 +419,7 @@ public final class NuclearTests {
         BlockPos first = new BlockPos(10, 4, 2), tower = new BlockPos(28, 4, -2), inlet = tower.south(2 * CoolingTowerBlock.RADIUS), start = new BlockPos(0, 1, -2), end = new BlockPos(31, 13, 7);
         List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(start)), new ChunkPos(h.absolutePos(end))).toList();
         chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, true));
+        BlockPos.betweenClosed(start, end.offset(1, 1, 1)).forEach(pos -> h.setBlock(pos, Blocks.AIR)); // it reaches into the places of other tests
         ReactorBlockEntity reactor = reactor(h, LARGE);
         List<PowerTerminalBlockEntity> terminals = new ArrayList<>();
         for (int i = 0; i < count; i++) {

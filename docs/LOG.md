@@ -38,7 +38,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Furniture
 - **What:** chairs to sit on, tables that join into large ones, and cupboards (a chest that opens to the front), all in two woods of your choice from the Woodworking Bench. Table lamps and curtains in 16 colours: curtains that hang together open together, by hand or with redstone.
 - **How to get it:** planks and wool.
-- **Not tried by hand:** hanging a large curtain block by block.
+- **Checked since:** a test hangs a large curtain block by block, in 40 different orders.
+- **Put right since:** a new piece between an open and a closed curtain left one half open and the other closed. Now they are one, and the same goes for the Roller Shutter.
 
 ### Grand Apiary
 - **What:** a glass building around one large comb, for 4 swarms and 6 frames. With 400 W two sliders make it cold, mild or hot, and dry, fresh or damp, and then the bees work day and night.
@@ -79,7 +80,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** four seats and the hold of a large chest, on diesel. It stays at its height by itself, up with jump and down with the sprint key. Filled with helium from the fusion reactor it is nearly twice as fast and needs no diesel to stay up.
 - **Also:** fuel pumps take helium. Road car, balloon and airship now share their code.
 - **How to get it:** a hot air balloon, wool, steel plates, pistons and a chest.
-- **Not tried by hand:** four real players on board, and a very long flight over new land.
+- **Tried since, in the game:** 890 blocks with helium over land that nobody had seen before, with a pig on board. It took 53 seconds without a stutter of the server, and a bucket of diesel lasts 3.3 minutes, as the wiki says.
+- **Not tried by hand:** four real players on board.
 
 ### Balloons
 - **What:** balloons on a string, for fences, animals and friends. Three lift a pig, three lift you, one makes a soft landing.

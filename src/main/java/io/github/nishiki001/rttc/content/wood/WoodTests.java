@@ -4,11 +4,17 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +22,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -102,6 +109,53 @@ public final class WoodTests {
         h.useBlock(AT.east());
         BlockPos.betweenClosed(AT, AT.offset(2, 1, 0)).forEach(pos -> h.assertBlockProperty(pos, CurtainBlock.OPEN, true));
         h.assertBlockProperty(other, CurtainBlock.OPEN, false);
+        h.succeed();
+    }
+
+    /** Block by block and in any order, at the window or at one that hangs there already, also while it is open: it always becomes one large curtain. */
+    @GameTest(template = "empty")
+    public static void largeCurtainHangsInAnyOrder(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.CREATIVE);
+        BlockPos corner = new BlockPos(1, 1, 3), end = corner.offset(5, 3, 0);
+        BlockPos.betweenClosed(corner.south(), end.south()).forEach(pos -> h.setBlock(pos, Blocks.GLASS));
+        Random random = new Random(7);
+        List<BlockPos> places = new ArrayList<>();
+        BlockPos.betweenClosed(corner, end).forEach(pos -> places.add(pos.immutable()));
+        for (int round = 0; round < 40; round++) {
+            places.forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            Collections.shuffle(places, random);
+            boolean open = false;
+            for (int i = 0; i < places.size(); i++) {
+                BlockPos pos = places.get(i);
+                List<Direction> hold = new ArrayList<>(List.of(Direction.SOUTH));
+                for (Direction side : List.of(Direction.UP, Direction.EAST, Direction.WEST)) {
+                    if (h.getBlockState(pos.relative(side)).is(ModBlocks.CURTAIN)) {
+                        hold.add(side);
+                    }
+                }
+                Direction at = hold.get(random.nextInt(hold.size())), face = at.getOpposite();
+                BlockPos clicked = h.absolutePos(pos.relative(at));
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(clicked).relative(face, 0.5), face, clicked, false);
+                ItemStack stack = ModItems.CURTAIN.toStack();
+                player.setPos(Vec3.atBottomCenterOf(h.absolutePos(pos.north(2))));
+                h.assertTrue(stack.useOn(new UseOnContext(h.getLevel(), player, InteractionHand.MAIN_HAND, stack, hit)).consumesAction(), "hangs at " + pos + " from " + at);
+                if (i == places.size() - 5) { // now everything hangs together, or almost
+                    h.useBlock(places.getFirst());
+                    open = h.getBlockState(places.getFirst()).getValue(CurtainBlock.OPEN);
+                }
+            }
+            for (int look = 0; look < 2; look++) {
+                boolean all = h.getBlockState(corner).getValue(CurtainBlock.OPEN);
+                for (BlockPos pos : places) {
+                    BlockState state = h.getBlockState(pos);
+                    h.assertTrue(state.getValue(CurtainBlock.FACING) == Direction.NORTH && state.getValue(CurtainBlock.TOP) == (pos.getY() == end.getY())
+                            && state.getValue(CurtainBlock.LEFT) == (pos.getX() == end.getX()) && state.getValue(CurtainBlock.RIGHT) == (pos.getX() == corner.getX()), "round " + round + " " + pos + " " + state);
+                    h.assertTrue(state.getValue(CurtainBlock.OPEN) == all, "round " + round + ": part of it is open, look " + look + " at " + pos + " opened " + open);
+                }
+                h.useBlock(places.getLast());
+                h.assertTrue(h.getBlockState(corner).getValue(CurtainBlock.OPEN) != all, "one click moves all of it");
+            }
+        }
         h.succeed();
     }
 

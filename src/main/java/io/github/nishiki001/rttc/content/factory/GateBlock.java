@@ -69,7 +69,8 @@ public abstract class GateBlock extends Block {
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
-        if (!old.is(this)) {
+        if (!old.is(this) && level instanceof ServerLevel server) {
+            join(state, server, pos);
             checkSignal(state, level, pos);
         }
     }
@@ -77,6 +78,18 @@ public abstract class GateBlock extends Block {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
         checkSignal(state, level, pos);
+    }
+
+    /** Between an open and a closed one: from now on they are one gate, and as open as the new part. */
+    private void join(BlockState state, ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.values()) {
+            LevelChunk chunk = BlockNetworks.loadedChunk(level, pos.relative(side));
+            BlockState next = chunk == null ? state : chunk.getBlockState(pos.relative(side));
+            if (belongs(state, next, side) && next.getValue(OPEN) != state.getValue(OPEN)) {
+                move(level, pos, gate(level, pos, state), state.getValue(OPEN));
+                return;
+            }
+        }
     }
 
     /** It may have been the one with the signal. */
