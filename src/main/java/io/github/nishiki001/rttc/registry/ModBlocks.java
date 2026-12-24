@@ -61,6 +61,7 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.party.PresentBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
@@ -701,6 +702,7 @@ public final class ModBlocks {
     public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
     public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 14 : 0).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<PresentBlock> PRESENT = ModRegistries.BLOCKS.register("present", () -> new PresentBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.2F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<CurtainBlock> CURTAIN = ModRegistries.BLOCKS.register("curtain", () -> new CurtainBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.4F).sound(SoundType.WOOL)
             .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WoodworkingBenchBlock> WOODWORKING_BENCH = ModRegistries.BLOCKS.register("woodworking_bench",

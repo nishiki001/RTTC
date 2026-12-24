@@ -381,6 +381,18 @@ Warm water **heals** as long as you sit in it, and twice as fast when a friend s
 
 **Right-click** to throw it over your friends. A **dispenser** is a confetti cannon: it shoots it much further. It does no harm and leaves nothing behind.
 
+## Presents
+
+![Presents under a tree](images/presents.png)
+
+**4 Wrapping Paper**: 4 Paper, String and Red Dye.
+
+1. Take the paper in one hand and **what you want to give away in the other**, a whole stack if you like. Right-click.
+2. Put the present down, under a tree for example. Breaking it leaves it wrapped, so you can also carry it to your friend.
+3. A **right-click unwraps it**, with confetti.
+
+It says who it is from, but not what is in it. Write a **player's name** on it in an anvil, and only that player gets it open just like that; everybody else has to sneak. **Dye** changes its colour. Shulker boxes and other presents can't be wrapped up.
+
 ## Darts
 
 ![Three darts in the board, and confetti for a new record](images/darts.png)

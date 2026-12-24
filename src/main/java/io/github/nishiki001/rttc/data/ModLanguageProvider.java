@@ -1340,6 +1340,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.table", "Table");
         add("block.rttc.cupboard", "Cupboard");
         add("block.rttc.table_lamp", "Table Lamp");
+        add("block.rttc.present", "Present");
+        add("item.rttc.wrapping_paper", "Wrapping Paper");
+        add("tooltip.rttc.present", "What could be in it?");
+        add("message.rttc.present.from", "From %s");
+        add("message.rttc.present.for", "This one is for %s. Sneak to unwrap it all the same");
+        add("message.rttc.present.nothing", "Hold in your other hand what you want to wrap up");
+        add("message.rttc.present.no", "This can't be wrapped up");
+        add("jei.rttc.present", "Hold what you want to give away in your other hand and right-click with the paper. Put the present down, and somebody can unwrap it with a right-click. Write a name on it in an anvil, and it is for that player. Dye gives it another colour.");
         add("block.rttc.curtain", "Curtain");
         add("jei.rttc.chair", "Made at a woodworking bench out of two kinds of planks. Right-click to sit down.");
         add("jei.rttc.table", "Made at a woodworking bench out of two kinds of planks. Several side by side are one large table.");

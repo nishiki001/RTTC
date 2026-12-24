@@ -36,6 +36,7 @@ import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.party.PresentBlockEntity;
 import io.github.nishiki001.rttc.content.race.RacePostBlockEntity;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
@@ -483,6 +484,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GarlandHookBlockEntity>> GARLAND_HOOK = ModRegistries.BLOCK_ENTITY_TYPES.register("garland_hook",
             () -> BlockEntityType.Builder.of(GarlandHookBlockEntity::new, ModBlocks.GARLAND_HOOK.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PresentBlockEntity>> PRESENT = ModRegistries.BLOCK_ENTITY_TYPES.register("present",
+            () -> BlockEntityType.Builder.of(PresentBlockEntity::new, ModBlocks.PRESENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DraughtsTableBlockEntity>> DRAUGHTS_TABLE = ModRegistries.BLOCK_ENTITY_TYPES.register("draughts_table",
             () -> BlockEntityType.Builder.of(DraughtsTableBlockEntity::new, ModBlocks.DRAUGHTS_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalleryBlockEntity>> GALLERY = ModRegistries.BLOCK_ENTITY_TYPES.register("gallery",

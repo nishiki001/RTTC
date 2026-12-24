@@ -157,7 +157,7 @@ public final class CrateTests {
     }
 
     /** Into the chest until that is full; the rest stays, and redstone stops it. */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "collector") // it reaches into the arenas beside it
     public static void collectorPicksUp(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 2, 3);
         h.setBlock(pos, ModBlocks.COLLECTOR.get());

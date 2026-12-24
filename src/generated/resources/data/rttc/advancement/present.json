@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:present"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.present.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:present"
+    },
+    "title": {
+      "translate": "advancements.rttc.present.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

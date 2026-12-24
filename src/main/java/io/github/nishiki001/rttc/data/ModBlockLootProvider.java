@@ -123,6 +123,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.GOLF_HOLE.get());
         dropSelf(ModBlocks.GOLF_GREEN.get());
         dyed(ModBlocks.TABLE_LAMP.get());
+        add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)
+                .apply(CopyBlockState.copyState(block).copy(DyedBlock.COLOUR))
+                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(DataComponents.LORE).include(DataComponents.CONTAINER))))));
         dyed(ModBlocks.CURTAIN.get());
         add(ModBlocks.SLEEPING_BAG.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
         dyed(ModBlocks.LASER_PROJECTOR.get());

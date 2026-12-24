@@ -285,3 +285,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** friends can watch, take over a side, or go on tomorrow.
 - **How to get it:** planks, a stick, and red, black and white dye.
 - **Not tried by hand:** two real people at one table.
+
+### Presents
+- **What:** wrap up what is in your other hand, put it under a tree, and a friend unwraps it with confetti.
+- **Also:** it says who it is from. With a player's name from the anvil it is for that player.
+- **How to get it:** 4 paper, string and red dye make 4 sheets.
+- **Not tried by hand:** giving one to a real friend.

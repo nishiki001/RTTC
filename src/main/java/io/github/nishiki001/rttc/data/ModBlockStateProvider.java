@@ -311,6 +311,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.PARQUET.forEach(this::parquet);
         furniture();
         tableLamp();
+        present();
         curtain();
         simpleBlock(ModBlocks.WOODWORKING_BENCH.get(), models().cubeBottomTop("woodworking_bench", modLoc("block/woodworking_bench_side"), mcLoc("block/spruce_planks"), modLoc("block/woodworking_bench_top")));
         ModelFile loading = models().orientable("loading_station", modLoc("block/bronze_casing"), modLoc("block/loading_station_front"), modLoc("block/bronze_casing"));
@@ -1003,6 +1004,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 }
             });
         }
+    }
+
+    private void present() {
+        BlockModelBuilder present = cloth("present", "rttc:block/present");
+        box(present, "#cloth", 2.5F, 0, 2.5F, 13.5F, 8, 13.5F);
+        box(present, "#cloth", 2, 8, 2, 14, 11, 14);
+        tint(present);
+        present.texture("ribbon", mcLoc("block/yellow_wool"));
+        for (float[] strip : new float[][] {{2.3F, 0, 7, 13.7F, 8, 9}, {7, 0, 2.3F, 9, 8, 13.7F}, {1.8F, 8, 7, 14.2F, 11.2F, 9}, {7, 8, 1.8F, 9, 11.2F, 14.2F}, {4.5F, 11.2F, 7, 7.5F, 13, 9}, {8.5F, 11.2F, 7, 11.5F, 13, 9}, {7.2F, 11.2F, 7.2F, 8.8F, 12.4F, 8.8F}}) {
+            box(present, "#ribbon", strip[0], strip[1], strip[2], strip[3], strip[4], strip[5]);
+        }
+        getVariantBuilder(ModBlocks.PRESENT.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(present).build(), DyedBlock.COLOUR);
     }
 
     private void tableLamp() {

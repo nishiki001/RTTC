@@ -24,6 +24,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
@@ -317,6 +318,11 @@ public final class BalloonTests {
         return player;
     }
 
+    /** It drifts out of the chunks that the test itself keeps running. */
+    private static void keepAround(GameTestHelper h, ServerPlayer player, boolean keep) {
+        ChunkPos.rangeClosed(player.chunkPosition(), 1).forEach(chunk -> h.getLevel().setChunkForced(chunk.x, chunk.z, keep));
+    }
+
     private static void useKite(ServerPlayer player) {
         player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
     }
@@ -325,6 +331,7 @@ public final class BalloonTests {
     @GameTest(template = EMPTY, timeoutTicks = 500, skyAccess = true, batch = "kite")
     public static void kiteFlies(GameTestHelper h) {
         ServerPlayer player = flier(h);
+        keepAround(h, player, true);
         useKite(player);
         Kite kite = Kite.of(player);
         h.assertTrue(kite != null, "is up");
@@ -351,6 +358,7 @@ public final class BalloonTests {
                     h.getLevel().getServer().getPlayerList().remove(player);
                 })
                 .thenWaitUntil(() -> h.assertTrue(h.getLevel().getEntitiesOfClass(Kite.class, h.getBounds().inflate(40)).isEmpty(), "gone with its player"))
+                .thenExecute(() -> keepAround(h, player, false))
                 .thenSucceed();
     }
 

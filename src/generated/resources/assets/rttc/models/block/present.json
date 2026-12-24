@@ -1,0 +1,310 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        2.5,
+        0,
+        2.5
+      ],
+      "to": [
+        13.5,
+        8,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        2,
+        8,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        2.3,
+        0,
+        7
+      ],
+      "to": [
+        13.7,
+        8,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        7,
+        0,
+        2.3
+      ],
+      "to": [
+        9,
+        8,
+        13.7
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        1.8,
+        8,
+        7
+      ],
+      "to": [
+        14.2,
+        11.2,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        7,
+        8,
+        1.8
+      ],
+      "to": [
+        9,
+        11.2,
+        14.2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        4.5,
+        11.2,
+        7
+      ],
+      "to": [
+        7.5,
+        13,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        8.5,
+        11.2,
+        7
+      ],
+      "to": [
+        11.5,
+        13,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ribbon"
+        },
+        "east": {
+          "texture": "#ribbon"
+        },
+        "north": {
+          "texture": "#ribbon"
+        },
+        "south": {
+          "texture": "#ribbon"
+        },
+        "up": {
+          "texture": "#ribbon"
+        },
+        "west": {
+          "texture": "#ribbon"
+        }
+      },
+      "from": [
+        7.2,
+        11.2,
+        7.2
+      ],
+      "to": [
+        8.8,
+        12.4,
+        8.8
+      ]
+    }
+  ],
+  "textures": {
+    "cloth": "rttc:block/present",
+    "particle": "#cloth",
+    "ribbon": "minecraft:block/yellow_wool"
+  }
+}

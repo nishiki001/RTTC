@@ -28,6 +28,8 @@ import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.gear.ZeroGItem;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
+import io.github.nishiki001.rttc.content.party.PresentItem;
+import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
 import io.github.nishiki001.rttc.content.rail.ScheduleItem;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.snow.Sledge;
@@ -497,6 +499,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WOODWORKING_BENCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WOODWORKING_BENCH);
     public static final DeferredItem<BlockItem> STORE_DESK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORE_DESK);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
+    public static final DeferredItem<PresentItem> PRESENT = ModRegistries.ITEMS.register("present", () -> new PresentItem(ModBlocks.PRESENT.get(), DyedBlock.item().stacksTo(1)));
+    public static final DeferredItem<WrappingPaperItem> WRAPPING_PAPER = ModRegistries.ITEMS.registerItem("wrapping_paper", WrappingPaperItem::new);
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());
     public static final List<DeferredItem<TwoWoodsItem>> WOODWORK = ModBlocks.WOODWORK.stream()
             .map(block -> ModRegistries.ITEMS.register(block.getId().getPath(), () -> new TwoWoodsItem(block.get(), new Item.Properties()))).toList();

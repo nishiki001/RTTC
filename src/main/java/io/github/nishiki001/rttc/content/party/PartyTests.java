@@ -1,22 +1,27 @@
 package io.github.nishiki001.rttc.content.party;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.rope.RopeItem;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -116,5 +121,50 @@ public final class PartyTests {
             h.assertTrue(dispenser.getItem(0).getCount() == 1, "one is shot");
             h.assertItemEntityNotPresent(ModItems.CONFETTI.get(), at, 4);
         });
+    }
+
+    private static void unwrap(GameTestHelper h, Player player, BlockPos pos) {
+        h.getBlockState(pos).useWithoutItem(h.getLevel(), player, new BlockHitResult(h.absoluteVec(pos.getCenter()), Direction.UP, h.absolutePos(pos), false));
+    }
+
+    /** What goes in comes out: placed, broken, placed again and unwrapped. A name keeps others out, unless they sneak. */
+    @GameTest(template = "empty")
+    public static void presentKeepsItsContent(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos at = new BlockPos(3, 1, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.setDamageValue(17);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.WRAPPING_PAPER.toStack(2));
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.getMainHandItem().getCount() == 2, "nothing to wrap up");
+        player.setItemInHand(InteractionHand.OFF_HAND, sword.copy());
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        ItemStack present = player.getOffhandItem();
+        h.assertTrue(present.is(ModItems.PRESENT) && player.getMainHandItem().getCount() == 1, "wrapped up");
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.getOffhandItem() == present && player.getMainHandItem().getCount() == 1, "not a present in a present");
+        present.set(DataComponents.CUSTOM_NAME, Component.literal("Somebody"));
+        DyeColor colour = DyedBlock.colour(present);
+        ItemStack before = present.copy();
+        for (int i = 0; i < 2; i++) { // the second time it is the one that was broken
+            h.assertTrue(present.useOn(new UseOnContext(h.getLevel(), player, InteractionHand.OFF_HAND, present, new BlockHitResult(h.absoluteVec(new Vec3(3.5, 1, 3.5)), Direction.UP, h.absolutePos(at.below()), false))).consumesAction(), "goes down");
+            h.assertTrue(h.getBlockState(at).getValue(DyedBlock.COLOUR) == colour, "in its colour");
+            h.assertFalse(h.getBlockEntity(at).getUpdateTag(h.getLevel().registryAccess()).contains("content"), "clients aren't told what is in it");
+            if (i == 0) {
+                List<ItemStack> drops = Block.getDrops(h.getBlockState(at), h.getLevel(), h.absolutePos(at), h.getBlockEntity(at));
+                h.assertTrue(drops.size() == 1 && ItemStack.isSameItemSameComponents(drops.getFirst(), before), "is the same as before, not " + drops);
+                present = drops.getFirst();
+                h.setBlock(at, Blocks.AIR);
+            }
+        }
+        unwrap(h, player, at);
+        h.assertBlockPresent(ModBlocks.PRESENT.get(), at);
+        player.setShiftKeyDown(true);
+        unwrap(h, player, at);
+        h.assertBlockPresent(Blocks.AIR, at);
+        List<ItemEntity> items = h.getEntities(EntityType.ITEM, at, 2);
+        h.assertTrue(items.size() == 1 && ItemStack.matches(items.getFirst().getItem(), sword), "the sword as it was, not " + items);
+        h.succeed();
     }
 }
