@@ -593,3 +593,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** sentry guns shoot at what it marks from 40 blocks away instead of 24.
 - **How to get it:** steel plates, glass, glowstone and a machine casing. 100 V, 200 W.
 - **Tried in the game:** two of them with two husks. Not yet: together with sentry guns in a real attack.
+
+### Carousel
+- **What:** six horses on poles under a red and white roof. Put it on a shaft, right-click the post and ride. It starts and stops gently.
+- **Also:** it plays a little waltz that I wrote for it, and lights up while it turns. Up to six can ride.
+- **How to get it:** wool, gold, planks and a wooden shaft. 50 Nm, so a horse mill can turn four of them.
+- **Tried in the game:** riding it, getting off beside it, by day and at night. Not yet: how the waltz sounds, and several people at once.

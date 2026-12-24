@@ -485,6 +485,23 @@ Any wooden slab will do. **Place it under a beam, a branch or a ceiling**, 3 to 
 - **Jump** to fly off, as fast as the swing is just then. The best moment is on the way up in front. With longer ropes you fly farther. A [trampoline](#trampoline) or water is a good place to land, because a fall hurts as usual.
 - Sneak to get off without a jump. A wall in its way stops the swing.
 
+## Carousel
+
+![The carousel at night](images/carousel.png)
+
+| | | |
+|---|---|---|
+| White Wool | White Wool | White Wool |
+| Gold Ingot | Wooden Shaft | Gold Ingot |
+| Oak Planks | Oak Planks | Oak Planks |
+
+Any wool and any planks will do. **It needs 7 x 7 free blocks, 5 high, and 50 Nm from a shaft below it.** The easiest way is a gearbox under the post, with a shaft that leads there under the floor. A [horse mill](Water-Power.md#horse-mill) is enough.
+
+- **Right-click the post** to get on the nearest free horse. There is room for six. Sneak to get off beside it.
+- It starts and stops gently, and goes around once in 8 seconds.
+- While it turns, it gives light. While somebody rides, it plays a **waltz**.
+- Sneak and right-click the post to see the power, or what is in its way.
+
 ## Sofa
 
 | | | |

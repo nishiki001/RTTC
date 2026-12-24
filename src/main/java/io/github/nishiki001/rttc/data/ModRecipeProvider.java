@@ -1296,6 +1296,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SWING).pattern("S S").pattern("S S").pattern("SPS").define('S', Tags.Items.STRINGS).define('P', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WATER_SLIDE, 8).pattern("P P").pattern("PBP").define('P', ModTags.IRON_PLATES).define('B', Items.WATER_BUCKET).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CAROUSEL).pattern("WWW").pattern("GSG").pattern("PPP").define('W', ItemTags.WOOL).define('G', Tags.Items.INGOTS_GOLD).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD)).define('P', ItemTags.PLANKS)
+                .unlockedBy("has_shaft", has(ModBlocks.SHAFTS.get(KineticMaterial.WOOD))).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TRAMPOLINE, 4).pattern("SWS").pattern("SWS").pattern("I I").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL).define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SOFA, 2).pattern("W  ").pattern("WWW").pattern("P P").define('W', ItemTags.WOOL).define('P', ItemTags.PLANKS).unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);

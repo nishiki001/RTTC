@@ -1332,6 +1332,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.golf", "Lay the ball on the ground. Hold right-click with the club next to it, longer for a harder stroke, and let go. Sneak to lift the ball over something. Too fast, and it jumps over the hole. The ball counts your holes and strokes: sneak and right-click into the air with it for a new round.");
         add("block.rttc.trampoline", "Trampoline");
         add("jei.rttc.trampoline", "Jump on it: it throws you higher each time, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts. Right-click it with a dye for another colour.");
+        add("block.rttc.carousel", "Carousel");
+        add("message.rttc.carousel.blocked", "It needs 7 x 7 free blocks, 5 high");
+        add("jei.rttc.carousel", "Six horses under a striped roof. It needs 7 x 7 free blocks, 5 high, and 50 Nm from a shaft below it. Right-click the post to sit on the nearest horse. It plays a waltz while somebody rides.");
         add("block.rttc.water_slide", "Water Slide");
         add("jei.rttc.water_slide", "Step into its beginning and slide. It faces the way you look and bends by itself. Right-click the top of one with another to go down a slope: the next one goes below the end of the slide. Dye it in any colour.");
         add("block.rttc.swing", "Swing");

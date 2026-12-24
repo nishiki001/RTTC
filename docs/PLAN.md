@@ -480,6 +480,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] O. **Biplane:** needs a runway, glides without its engine, and leaves smoke in its colour.
 - [x] P. **Water Slide:** open channels with slopes and bends that find their shape by themselves, and end in a pool.
 - [x] Q. **Searchlight:** sweeps over the land at night, stays on the nearest monster and marks it for people and sentry guns.
+- [x] R. **Carousel:** six horses under a striped roof, turned by a shaft, with a waltz of its own.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

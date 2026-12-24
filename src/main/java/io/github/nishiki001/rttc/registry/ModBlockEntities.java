@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.carousel.CarouselBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
@@ -214,6 +215,8 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("water_wheel",
                     () -> BlockEntityType.Builder.of(WaterWheelBlockEntity::new, ModBlocks.WATER_WHEEL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CarouselBlockEntity>> CAROUSEL = ModRegistries.BLOCK_ENTITY_TYPES.register("carousel",
+            () -> BlockEntityType.Builder.of(CarouselBlockEntity::new, ModBlocks.CAROUSEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HorseMillBlockEntity>> HORSE_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("horse_mill",
                     () -> BlockEntityType.Builder.of(HorseMillBlockEntity::new, ModBlocks.HORSE_MILL.get()).build(null));

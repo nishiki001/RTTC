@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.carousel.CarouselSeat;
 import io.github.nishiki001.rttc.content.slide.SlideRide;
 import io.github.nishiki001.rttc.content.road.Biplane;
 import io.github.nishiki001.rttc.content.balloon.Airship;
@@ -98,6 +99,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<RocketSeat>of(RocketSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("rocket_seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<SlideRide>> SLIDE_RIDE = ModRegistries.ENTITY_TYPES.register("slide_ride",
             () -> EntityType.Builder.<SlideRide>of(SlideRide::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(6).updateInterval(1).build("slide_ride"));
+    public static final DeferredHolder<EntityType<?>, EntityType<CarouselSeat>> CAROUSEL_SEAT = ModRegistries.ENTITY_TYPES.register("carousel_seat",
+            () -> EntityType.Builder.<CarouselSeat>of(CarouselSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(6).build("carousel_seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<SwingSeat>> SWING_SEAT = ModRegistries.ENTITY_TYPES.register("swing_seat",
             () -> EntityType.Builder.<SwingSeat>of(SwingSeat::new, MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().fireImmune().clientTrackingRange(6).build("swing_seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<SofaSeat>> SOFA_SEAT = ModRegistries.ENTITY_TYPES.register("sofa_seat",

@@ -401,6 +401,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         starProjector();
         dominoes();
         robotArm();
+        carousel();
         waterSlide();
         swing();
         towerBell();
@@ -3410,6 +3411,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
             part.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(-45).rescale(true).end();
         }
         part.allFaces((face, builder) -> builder.texture("#paint").tintindex(0)).end();
+    }
+
+    /** The post; the renderer draws the rest. */
+    private void carousel() {
+        BlockModelBuilder post = models().withExistingParent("carousel", mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("gold", mcLoc("block/gold_block")).texture("white", mcLoc("block/white_wool"));
+        box(post, "#gold", 3, 1, 3, 13, 3, 13);
+        box(post, "#white", 4.8F, 3, 4.8F, 11.2F, 14, 11.2F);
+        box(post, "#gold", 4, 14, 4, 12, 16, 12);
+        simpleBlock(ModBlocks.CAROUSEL.get(), post);
     }
 
     /** The foot; the renderer draws the arm. */

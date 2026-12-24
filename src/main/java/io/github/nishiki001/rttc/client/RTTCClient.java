@@ -87,6 +87,7 @@ public final class RTTCClient {
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             e.registerBlockEntityRenderer(ModBlockEntities.HORSE_MILL.get(), HorseMillRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CAROUSEL.get(), CarouselRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), RotorRenderer.WaterWheel::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), RotorRenderer.Windmill::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
@@ -113,6 +114,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SOFA_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SWING_SEAT.get(), NoopRenderer::new);
+            e.registerEntityRenderer(ModEntities.CAROUSEL_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SLIDE_RIDE.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MAP_BOARD.get(), MapBoardRenderer::new);

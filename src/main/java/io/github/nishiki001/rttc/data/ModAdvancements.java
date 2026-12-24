@@ -188,6 +188,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("swing", ROOT, ModItems.SWING, placed(ModBlocks.SWING.get()), "Higher!", "Hang up a swing"),
                 task("golf", "iron", ModItems.GOLF_CLUB, has(ModItems.GOLF_CLUB), "Fore!", "Make a golf club"),
                 task("trampoline", "iron", ModItems.TRAMPOLINE, has(ModItems.TRAMPOLINE), "Boing", "Make a trampoline"),
+                task("carousel", "trampoline", ModItems.CAROUSEL, placed(ModBlocks.CAROUSEL.get()), "Round and Round", "Set up a carousel"),
                 task("water_slide", "trampoline", ModItems.WATER_SLIDE, has(ModItems.WATER_SLIDE), "Make a Splash", "Make a water slide"),
                 task("laser_projector", "iron", ModItems.LASER_PROJECTOR, has(ModItems.LASER_PROJECTOR), "Saturday Night", "Make a laser projector for the disco"),
                 task("star_projector", "laser_projector", ModItems.STAR_PROJECTOR, placed(ModBlocks.STAR_PROJECTOR.get()), "Indoor Astronomy", "Set up a star projector"),

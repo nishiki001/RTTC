@@ -106,6 +106,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BUILDERS_WAND.get());
                         out.accept(ModItems.POCKET_WORKBENCH.get());
                         out.accept(ModItems.TRAMPOLINE.get());
+                        out.accept(ModItems.CAROUSEL.get());
                         out.accept(ModItems.WATER_SLIDE.get());
                         out.accept(ModItems.SWING.get());
                         out.accept(ModItems.SOFA.get());

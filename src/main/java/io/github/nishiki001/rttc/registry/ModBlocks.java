@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.carousel.CarouselBlock;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
@@ -261,6 +262,7 @@ import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlock;
@@ -347,6 +349,8 @@ public final class ModBlocks {
             () -> new WaterWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<HorseMillBlock> HORSE_MILL = ModRegistries.BLOCKS.register("horse_mill",
             () -> new HorseMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<CarouselBlock> CAROUSEL = ModRegistries.BLOCKS.register("carousel",
+            () -> new CarouselBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).lightLevel(state -> state.getValue(KineticPart.TURNING) ? 14 : 0).noOcclusion().forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<WindmillBlock> WINDMILL = ModRegistries.BLOCKS.register("windmill",
             () -> new WindmillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<SawBlock> SAW = ModRegistries.BLOCKS.register("saw",
