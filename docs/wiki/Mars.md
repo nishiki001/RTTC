@@ -10,7 +10,7 @@ The only place with **niobium**. The [large rocket](Moon.md#the-large-rocket) go
 2. Press **To the Moon** on Mission Control's screen. Now it says **To Mars**. You can only change it while the rocket is on its pad.
 3. Press **Launch**, and then **Climb in** while it counts down. There are four seats.
 
-You come out next to a **Return Capsule**, as on the Moon. Right-click it to go home, whenever you like. Mars and the Moon each have their own.
+You come out next to a **Return Capsule**, as on the Moon. Right-click it to go home, whenever you like. Mars and the Moon each have their own. It also takes [freight](Moon.md#freight) home.
 
 The rocket itself is back **after about 10 minutes**, twice as long as from the Moon. It brings **48 to 80 Mars Stone and 8 to 16 Ice**, but no niobium: for that, somebody has to go.
 

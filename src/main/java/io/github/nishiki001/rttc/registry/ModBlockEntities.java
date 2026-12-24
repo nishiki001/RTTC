@@ -152,6 +152,7 @@ import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
 import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -655,6 +656,10 @@ public final class ModBlockEntities {
         }, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.GRAND_APIARY.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RETURN_CAPSULE.get(), (capsule, side) -> {
+            Container freight = capsule.freight();
+            return freight == null ? null : new InvWrapper(freight);
+        });
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);

@@ -880,6 +880,7 @@
   "block.rttc.zigzag_parquet": "Zigzag Parquet",
   "block.rttc.zip_post": "Zip Line Post",
   "config.jade.plugin_rttc.status": "Status of machines",
+  "container.rttc.freight": "Freight for the Next Rocket",
   "death.attack.rttc.bullet": "%1$s was shot by a sentry gun",
   "death.attack.rttc.bullet.player": "%1$s was shot by a sentry gun while fighting %2$s",
   "death.attack.rttc.shock": "%1$s touched a live wire",

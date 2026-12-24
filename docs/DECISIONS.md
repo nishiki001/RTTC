@@ -643,3 +643,4 @@
 - 2026-12-24: **Blueprints of multiblocks** come from the same `MultiblockPattern` that the machine checks, so they can never be out of date. Walls instead of hatches, because nobody knows where the pipes will be.
 - 2026-12-24: **Filters** are picture slots of the shared panel (`Panel.pictures`), like those of the sorting pipe. A filled container stands for its liquid, so one filter does for both.
 - 2026-12-24: **The coffee machine** wakes up when something in it changes and has no ticker. Rockets keep their coffee and food even without a crew: both are automatic now.
+- 2026-12-24: **Freight** belongs to the launch site and the planet and is saved with the world, like the ender channels: a landing rocket loads no chunks. Items only: a pipe for liquids would share the hatches with the fuel.

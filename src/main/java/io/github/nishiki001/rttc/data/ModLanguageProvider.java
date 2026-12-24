@@ -637,6 +637,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.oxygen_vent.losing", "Losing air! %s");
         add("message.rttc.oxygen_vent.running", "Air for %s blocks");
         add("block.rttc.return_capsule", "Return Capsule");
+        add("container.rttc.freight", "Freight for the Next Rocket");
         add("block.rttc.moon_dust", "Moon Dust");
         add("planet.rttc.moon", "the Moon");
         add("planet.rttc.mars", "Mars");

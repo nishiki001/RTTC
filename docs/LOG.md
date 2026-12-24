@@ -246,3 +246,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** cups go in by pipe, full ones come out at the front. The Large Rocket's 8 coffees no longer mean 8 clicks.
 - **How to get it:** every Coffee Machine does it.
 - **Not tried by hand:** a whole supply line up to the rocket.
+
+### Freight from the colonies
+- **What:** pipe what your base on the Moon, on Mars or in the belt makes into the Return Capsule, and the next rocket brings it home, with or without you.
+- **Also:** 9 stacks with the small rocket, 27 with the large one, on top of the usual cargo.
+- **How to get it:** every Return Capsule has a hold; sneak and right-click it.
+- **Not tried by hand:** a mining base on Mars that supplies itself.

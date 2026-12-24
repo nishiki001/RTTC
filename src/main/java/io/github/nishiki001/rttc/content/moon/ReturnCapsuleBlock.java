@@ -4,10 +4,15 @@ import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -20,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The way home. Nobody can break it, or somebody would be stuck up there. */
+/** The way home, for people and for freight. Nobody can break it, or somebody would be stuck up there. */
 public class ReturnCapsuleBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 16, 15);
 
@@ -56,7 +61,17 @@ public class ReturnCapsuleBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer traveller && level.getBlockEntity(pos) instanceof ReturnCapsuleBlockEntity capsule) {
-            Moon.goHome(traveller, capsule.home());
+            Container freight = capsule.freight();
+            if (player.isSecondaryUseActive() && freight != null) {
+                player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new ChestMenu(MenuType.GENERIC_9x3, id, inventory, freight, FreightHolds.ROWS) {
+                    @Override
+                    public boolean stillValid(Player user) {
+                        return Container.stillValidBlockEntity(capsule, user);
+                    }
+                }, Component.translatable("container.rttc.freight")));
+            } else {
+                Moon.goHome(traveller, capsule.home());
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

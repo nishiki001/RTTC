@@ -20,10 +20,12 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModTriggers;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleOptions;
@@ -94,7 +96,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     public final FluidTank tank = new SavedTank(this, Rocket.SMALL.fuel, fluid -> fluid.is(ModFluids.ROCKET_FUEL.source));
     public final FluidTank oxygen = new SavedTank(this, Rocket.SMALL.oxygen, fluid -> fluid.is(ModFluids.OXYGEN));
     private int[] delivered = new int[Rocket.SMALL.needs.size()];
-    private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO + FreightHolds.SIZE, ItemStack.EMPTY);
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
     private int flights;
@@ -151,13 +153,13 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     public final IItemHandler items = new IItemHandler() {
         @Override
         public int getSlots() {
-            return rocket.needs.size() + Rocket.CARGO;
+            return rocket.needs.size() + cargo.size();
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
             int needs = rocket.needs.size();
-            if (slot < 0 || slot >= needs + Rocket.CARGO) {
+            if (slot < 0 || slot >= needs + cargo.size()) {
                 return ItemStack.EMPTY;
             }
             return slot >= needs ? cargo.get(slot - needs)
@@ -185,7 +187,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             int needs = rocket.needs.size();
-            if (slot < needs || slot >= needs + Rocket.CARGO || amount <= 0) {
+            if (slot < needs || slot >= needs + cargo.size() || amount <= 0) {
                 return ItemStack.EMPTY;
             }
             ItemStack stack = cargo.get(slot - needs);
@@ -443,6 +445,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             default -> {
                 this.cargo.clear();
                 List<ItemStack> brought = this.rocket.cargo(this.destination, level.random, this.destination == Planet.MOON && this.flights++ == 0);
+                brought = Stream.concat(brought.stream(), FreightHolds.of(level.getServer()).take(GlobalPos.of(level.dimension(), this.worldPosition), this.destination, this.rocket.freight).stream()).toList();
                 for (int i = 0; i < brought.size(); i++) {
                     this.cargo.set(i, brought.get(i));
                 }

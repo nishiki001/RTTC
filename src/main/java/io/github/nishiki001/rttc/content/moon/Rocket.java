@@ -16,16 +16,16 @@ public enum Rocket {
     SMALL(List.of(
             new Need(ModItems.STEEL_PLATE, 64), new Need(ModItems.CIRCUIT, 16), new Need(ModItems.BATTERY, 4), new Need(ModItems.URANIUM_INGOT, 4),
             new Need(ModItems.CANNED_FOOD, 8), new Need(ModItems.COFFEE, 4)),
-            4, 16 * FluidType.BUCKET_VOLUME, 0, 1_000_000, 20_000, 1, 1.0F, 2, 6, new int[] {0}, 24, 17, 4, 5, 0, 0, 0, 0, "moon_rocket_"),
+            4, 16 * FluidType.BUCKET_VOLUME, 0, 1_000_000, 20_000, 1, 9, 1.0F, 2, 6, new int[] {0}, 24, 17, 4, 5, 0, 0, 0, 0, "moon_rocket_"),
     LARGE(List.of(
             new Need(ModItems.TITANIUM_PLATE, 32), new Need(ModItems.STEEL_PLATE, 32), new Need(ModItems.CIRCUIT, 16), new Need(ModItems.BATTERY, 8), new Need(ModItems.URANIUM_INGOT, 4),
             new Need(ModItems.CANNED_FOOD, 16), new Need(ModItems.COFFEE, 8)),
-            5, 32 * FluidType.BUCKET_VOLUME, 32 * FluidType.BUCKET_VOLUME, 4_000_000, 50_000, 4, 1.5F, 3, 9, new int[] {-1, 1}, 48, 33, 8, 9, 2, 3, 48, 17, "large_rocket_");
+            5, 32 * FluidType.BUCKET_VOLUME, 32 * FluidType.BUCKET_VOLUME, 4_000_000, 50_000, 4, FreightHolds.SIZE, 1.5F, 3, 9, new int[] {-1, 1}, 48, 33, 8, 9, 2, 3, 48, 17, "large_rocket_");
 
     /** Parts are needed once, the rest for each flight. */
     public record Need(Supplier<? extends Item> item, int count) {}
 
-    /** Enough slots for the largest load plus the record on the first flight. */
+    /** Enough slots for the largest load plus the record on the first flight, without freight. */
     static final int CARGO = 6;
 
     public final List<Need> needs;
@@ -35,6 +35,8 @@ public enum Rocket {
     /** In joules and watts. */
     public final int energy, watts;
     public final int seats;
+    /** Stacks out of the return capsule. */
+    final int freight;
     public final float scale;
     /** Blocks behind Mission Control to the pad middle, and how high its towers are. */
     public final int padBack, padHeight;
@@ -43,7 +45,7 @@ public enum Rocket {
     private final int rocks, moreRocks, cheese, moreCheese, crystals, moreCrystals, dust, moreDust;
     public final String modelPrefix;
 
-    Rocket(List<Need> needs, int parts, int fuel, int oxygen, int energy, int watts, int seats, float scale, int padBack, int padHeight, int[] hatches,
+    Rocket(List<Need> needs, int parts, int fuel, int oxygen, int energy, int watts, int seats, int freight, float scale, int padBack, int padHeight, int[] hatches,
             int rocks, int moreRocks, int cheese, int moreCheese, int crystals, int moreCrystals, int dust, int moreDust, String modelPrefix) {
         this.needs = needs;
         this.parts = parts;
@@ -52,6 +54,7 @@ public enum Rocket {
         this.energy = energy;
         this.watts = watts;
         this.seats = seats;
+        this.freight = freight;
         this.scale = scale;
         this.padBack = padBack;
         this.padHeight = padHeight;

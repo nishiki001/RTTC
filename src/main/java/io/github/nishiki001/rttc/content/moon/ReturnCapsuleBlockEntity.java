@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -29,7 +30,15 @@ public class ReturnCapsuleBlockEntity extends BlockEntity {
     void setHome(GlobalPos home) {
         this.home = home;
         setChanged();
+        invalidateCapabilities();
         AirSupplies.of((ServerLevel) this.level).supply(this.worldPosition, this.level.getGameTime());
+    }
+
+    /** What the next rocket takes home. Null if it doesn't know where that is. */
+    @Nullable
+    public Container freight() {
+        Planet here = Planet.of(this.level);
+        return this.home == null || here == null || !(this.level instanceof ServerLevel server) ? null : FreightHolds.of(server.getServer()).hold(this.home, here);
     }
 
     void serverTick() {
