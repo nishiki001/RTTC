@@ -37,7 +37,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
 /** Two seats and a diesel engine. As with vanilla's boats the driver's own game moves it. It goes where it points, up single blocks, and is only fast on asphalt. */
-public class RoadCar extends DrivenVehicle {
+public class RoadCar extends DrivenVehicle implements Hitch.Owner {
     public static final float WIDTH = 1.4F, HEIGHT = 1.1F;
     public static final int BUCKETS = 4;
     private static final EntityDataAccessor<Boolean> FUELLED = SynchedEntityData.defineId(RoadCar.class, EntityDataSerializers.BOOLEAN);
@@ -50,6 +50,8 @@ public class RoadCar extends DrivenVehicle {
     private static final int KNOCK_INTERVAL = 4;
     private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3, BESIDE = 0.6;
 
+    private static final double HOOK = 1.4;
+    private final Hitch hitch = new Hitch(this, HOOK);
     private final DieselTank tank = new DieselTank(BUCKETS);
     public final IFluidHandler diesel = this.tank.inlet;
     /** On the client: radians, and degrees to the left. */
@@ -74,6 +76,12 @@ public class RoadCar extends DrivenVehicle {
             burn();
             makeWay();
         }
+        this.hitch.moved();
+    }
+
+    @Override
+    public Hitch hitch() {
+        return this.hitch;
     }
 
     @Override

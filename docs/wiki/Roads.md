@@ -55,6 +55,23 @@ For everything around the house. It seats one and burns diesel like the car.
 - It keeps up to 27 stacks of cut grass. A [Fermenter](Biofuel.md#fermenter) makes **ethanol** of that, so mowing pays for its own fuel. The hold opens as the bulldozer's does, and when it is full, the rest just stays on the lawn.
 - A [golf ball](Factory.md#mini-golf) rolls further on a lawn than on other ground, but not as far as on a Golf Green.
 
+## Trailer
+
+| | | |
+|---|---|---|
+| Steel Plate | | Steel Plate |
+| Chest | Iron Plate | Chest |
+| Block of Coal | | Block of Coal |
+
+![A car with two trailers](images/trailer.png)
+
+**54 slots on two wheels**, for moving house or bringing ore home.
+
+- Put it down behind a **car, bulldozer, mower or another trailer**, with its bar towards the hook. **Sneak and right-click** it to hitch it, and again to unhitch it.
+- **Right-click** opens its hold. Hoppers can fill and empty it. The more slots are in use, the more boxes you see.
+- It climbs single blocks like the car. If it gets stuck and the car drives on, the hitch gives way.
+- It can be dyed and picked up like the car; what is in it falls out.
+
 ## Fuel Pump
 
 | | | |

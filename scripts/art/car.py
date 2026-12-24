@@ -111,3 +111,28 @@ for y, row in enumerate(BUMPER_CAR, 1):
         if c != ".":
             im.putpixel((x, y), (*COLOURS[c], 255))
 im.save(OUT / "bumper_car.png", optimize=True)
+
+TRAILER = """
+................
+................
+....bbbb........
+....bBBb.bbbbb..
+....bBBb.bBBBb..
+.r..bbbb.bbbbbr.
+.rrrrrrrrrrrrrr.
+.rRRRRRRRRRRRRr.
+.rRRRRRRRRRRRRr.
+irrrrrrrrrrrrrr.
+iiiiii.kkk......
+..i...kgggk.....
+......kgwgk.....
+......kgggk.....
+.......kkk......
+................""".strip("\n").split("\n")
+LOADED = {**COLOURS, "b": (104, 78, 47), "B": (159, 132, 77), "r": (122, 24, 24), "R": (170, 42, 38)}
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(TRAILER):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*LOADED[c], 255))
+im.save(OUT / "trailer.png", optimize=True)

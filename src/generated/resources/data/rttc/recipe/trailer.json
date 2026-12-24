@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "minecraft:coal_block"
+    }
+  },
+  "pattern": [
+    "P P",
+    "CIC",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:trailer"
+  }
+}

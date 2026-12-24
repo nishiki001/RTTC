@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:asphalt",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:trailer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.trailer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:trailer"
+    },
+    "title": {
+      "translate": "advancements.rttc.trailer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

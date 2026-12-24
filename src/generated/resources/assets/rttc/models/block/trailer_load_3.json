@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        2,
+        15,
+        -2
+      ],
+      "to": [
+        11,
+        23,
+        7
+      ]
+    }
+  ],
+  "textures": {
+    "metal": "rttc:block/wooden_crate",
+    "particle": "#metal"
+  }
+}

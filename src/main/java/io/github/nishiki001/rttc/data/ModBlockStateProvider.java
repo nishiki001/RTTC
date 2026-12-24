@@ -356,6 +356,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         roadCar();
         bulldozer();
         mower();
+        trailer();
         balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
         ModelFile darkLawn = models().withExistingParent("lawn_dark", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_dark"));
@@ -1748,6 +1749,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** The wheels are the car's, and the deck goes up and down. */
+    /** The bar ends on the hook, and each load goes on top of the one before. */
+    private void trailer() {
+        BlockModelBuilder body = part("trailer_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("floor", modLoc("block/treated_planks"));
+        largeBox(body, "#paint", -1, 5, -5, 0, 13, 23);
+        largeBox(body, "#paint", 16, 5, -5, 17, 13, 23);
+        largeBox(body, "#paint", 0, 5, -5, 16, 13, -4);
+        largeBox(body, "#paint", 0, 5, 22, 16, 13, 23);
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(body, "#floor", 0, 4, -4, 16, 6, 22);
+        largeBox(body, "#iron", 7, 4, -16, 9, 6, -4); // the bar
+        box(body, "#iron", 7, 0, -9, 9, 4, -7); // what it stands on
+        largeBox(body, "#iron", 7, 4, 23, 9, 6, 25);
+        BlockModelBuilder first = part("trailer_load_1", "wooden_crate"), second = part("trailer_load_2", "wooden_crate"), third = part("trailer_load_3", "wooden_crate");
+        box(first, "#metal", 1, 6, -3, 12, 15, 8);
+        largeBox(second, "#metal", 3, 6, 9, 15, 17, 21);
+        box(third, "#metal", 2, 15, -2, 11, 23, 7);
+    }
+
     private void mower() {
         BlockModelBuilder body = part("mower_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
                 .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));

@@ -11,7 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
@@ -457,6 +459,83 @@ public final class RoadTests {
         h.setBlock(at, ModBlocks.LAWN.get());
         h.assertTrue(BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), h.getLevel(), h.absolutePos(at), player), "should take bone meal");
         h.assertBlockPresent(Blocks.GRASS_BLOCK, at);
+        h.succeed();
+    }
+
+    private static Trailer trailer(GameTestHelper h, double x, double z, float yaw) {
+        Trailer trailer = VehicleItem.at(ModEntities.TRAILER.get(), h.getLevel(), h.absoluteVec(new Vec3(x, 2, z)), yaw);
+        h.getLevel().addFreshEntity(trailer);
+        return trailer;
+    }
+
+    /** One tick in which the car goes along so far, with the trailer before it or after it. */
+    private static void pull(RoadCar car, Trailer trailer, Vec3 way, boolean trailerFirst) {
+        if (trailerFirst) {
+            trailer.tick();
+        }
+        car.setPos(car.position().add(way));
+        car.hitch().moved();
+        if (!trailerFirst) {
+            trailer.tick();
+        }
+    }
+
+    /** Its bar stays on the hook, also around a corner and whichever of the two moves first; too far away it is lost. */
+    @GameTest(template = "empty", batch = "trailer")
+    public static void trailerFollowsCar(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        Vec3 ahead = h.absoluteVec(new Vec3(4, 2, 5)).subtract(h.absoluteVec(new Vec3(4, 2, 4))), side = h.absoluteVec(new Vec3(5, 2, 4)).subtract(h.absoluteVec(new Vec3(4, 2, 4)));
+        float yaw = (float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)), sideYaw = (float) Math.toDegrees(Math.atan2(-side.x, side.z));
+        RoadCar car = car(h, 3, 4.4, yaw);
+        Trailer trailer = trailer(h, 3, 1.4, yaw);
+        h.assertTrue(trailer.toggle().equals("on") && !car.hitch().isFree(), "should be hitched");
+        for (int i = 0; i < 16; i++) {
+            pull(car, trailer, ahead.scale(0.1), i % 2 == 0);
+            double off = trailer.position().add(Vec3.directionFromRotation(0, trailer.getYRot()).scale(1.5)).distanceTo(car.hitch().place());
+            h.assertTrue(off < 0.15, "the bar is " + off + " from the hook");
+        }
+        car.setYRot(sideYaw);
+        for (int i = 0; i < 25; i++) {
+            pull(car, trailer, side.scale(0.1), i % 2 == 0);
+        }
+        float bend = Math.abs(Mth.wrapDegrees(trailer.getYRot() - sideYaw));
+        h.assertTrue(bend < 60, "should turn after the car, but is still at " + bend);
+        car.setPos(car.position().add(side.scale(20)));
+        trailer.tick();
+        car.hitch().moved();
+        h.assertTrue(trailer.tower() == null && car.hitch().isFree(), "should be lost");
+        car.discard();
+        trailer.discard();
+        h.succeed();
+    }
+
+    /** Trailers go behind trailers, but not in a circle, and only one to a hook. One finds its car again after it was loaded. */
+    @GameTest(template = "empty", batch = "trailer_train")
+    public static void trailersGoInARow(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        Vec3 ahead = h.absoluteVec(new Vec3(4, 2, 5)).subtract(h.absoluteVec(new Vec3(4, 2, 4)));
+        float yaw = (float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z));
+        Trailer front = trailer(h, 4, 5.5, yaw), back = trailer(h, 4, 3, yaw);
+        h.assertTrue(back.toggle().equals("on"), "should go behind the other");
+        h.assertTrue(front.toggle().equals("none"), "should not go in a circle");
+        Trailer third = trailer(h, 5.5, 3, yaw);
+        h.assertTrue(third.toggle().equals("none") || third.tower() == back.hitch(), "the hook is taken");
+        third.discard();
+        back.cargo.setItem(0, new ItemStack(Items.APPLE, 3));
+        h.assertTrue(back.load() == 1, "should show that something is in it");
+        CompoundTag tag = back.saveWithoutId(new CompoundTag());
+        back.discard();
+        Trailer again = ModEntities.TRAILER.get().create(h.getLevel());
+        again.load(tag);
+        h.getLevel().addFreshEntity(again);
+        h.assertTrue(again.tower() == null, "should not know yet");
+        again.tick();
+        h.assertTrue(again.tower() == front.hitch() && again.cargo.getItem(0).getCount() == 3, "should find the other again and keep the apples");
+        again.destroy(ModItems.TRAILER.get());
+        h.assertItemEntityPresent(Items.APPLE);
+        h.assertItemEntityPresent(ModItems.TRAILER.get());
+        h.assertTrue(front.hitch().isFree(), "the hook should be free");
+        front.discard();
         h.succeed();
     }
 }

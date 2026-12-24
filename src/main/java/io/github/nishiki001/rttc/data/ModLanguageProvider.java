@@ -779,6 +779,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.mower", "Ride-on Mower");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");
+        add("item.rttc.trailer", "Trailer");
+        add("entity.rttc.trailer", "Trailer");
+        add("message.rttc.trailer.on", "Hitched");
+        add("message.rttc.trailer.off", "Unhitched");
+        add("message.rttc.trailer.none", "There is no hook near its bar");
+        add("jei.rttc.trailer", "Put it down behind a car, a bulldozer, a mower or another trailer, then sneak and right-click it to hitch it, and again to unhitch it. A right-click opens its hold of 54 slots.");
         add("message.rttc.mower.down", "Mowing");
         add("message.rttc.mower.up", "Deck up");
         add("item.rttc.sledge", "Sledge");

@@ -412,3 +412,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a name tag writes on it, dye colours the airship, 12 to 48 blocks of rope, and a redstone signal pulls it down.
 - **How to get it:** wool, a steel rope, treated planks and an iron plate.
 - **Not tried by hand:** a whole town of them; with a shader pack.
+
+### Trailer
+- **What:** a trailer for the road car, the bulldozer, the mower or another trailer. It holds 54 stacks and looks fuller the more is in it.
+- **Also:** sneak and right-click hitches and unhitches it; hoppers work with it; dye colours it.
+- **How to get it:** steel plates, two chests, an iron plate and two blocks of coal.
+- **Not tried by hand:** a long drive with several trailers, driving backwards, and with other players on a server.

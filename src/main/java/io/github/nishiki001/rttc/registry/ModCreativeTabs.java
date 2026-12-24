@@ -290,6 +290,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.BULLDOZER.get());
                         out.accept(ModItems.MOWER.get());
+                        out.accept(ModItems.TRAILER.get());
                         out.accept(ModItems.STREET_LAMP.get());
                         out.accept(ModItems.LIGHTHOUSE.get());
                         List.of(ModItems.SLEDGE, ModItems.SKATES, ModItems.SNOWBALL_GUN).forEach(out::accept);
