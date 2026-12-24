@@ -428,3 +428,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** several boards side by side become one large one, with larger letters. That makes a real departure board for a station.
 - **How to get it:** as before. Link one, hang it up, and put more beside it.
 - **Not tried by hand:** a very large one (8 x 5) with a full list.
+
+### Rail Map, Drawn Again
+- **What:** black, with thin coloured lines, white stations and soft corners, like the map of an underground. A right-click opens it on the whole screen, to drag and zoom.
+- **Also:** a line has the colour of its locomotives, and tracks that several trains share show all of them. Point at a train to see where it goes.
+- **How to get it:** as before.
+- **Not tried by hand:** a very large network.

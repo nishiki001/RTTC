@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Horn;
+import io.github.nishiki001.rttc.content.rail.MapMenu;
 import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
@@ -87,6 +88,7 @@ public final class RTTC {
         modBus.addListener(Horn::register);
         modBus.addListener(ArcadePayloads::register);
         modBus.addListener(DeskPayloads::register);
+        modBus.addListener(MapMenu::register);
         modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);

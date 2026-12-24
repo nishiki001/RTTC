@@ -17,7 +17,9 @@ import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -27,6 +29,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -583,15 +586,15 @@ public final class ScheduleTests {
         long first = Tracks.square(h.absolutePos(new BlockPos(3, Y, 3))), last = Tracks.square(h.absolutePos(new BlockPos(6, Y, 3)));
         h.succeedWhen(() -> {
             List<Long> squares = new ArrayList<>();
-            Tracks.of(h.getLevel()).forEach(h.getLevel().getGameTime(), squares::add);
+            Tracks.of(h.getLevel()).forEach(h.getLevel().getGameTime(), (x, z, links, lines) -> squares.add(ChunkPos.asLong(x, z)));
             h.assertTrue(squares.contains(first) && squares.contains(last), "should have noted the line");
             board.turnPage(h.getLevel());
             while (!board.chart().dimension().equals(h.getLevel().dimension())) {
                 board.turnPage(h.getLevel()); // other tests may have a railway elsewhere
             }
             h.assertTrue(board.chart().stations().stream().anyMatch(s -> s.name().equals("map one")), "should show the station, but has " + board.chart().stations().size() + " of " + Stations.of(h.getLevel()).all().size() + ", " + Stations.of(h.getLevel()).all().containsValue("map one"));
-            h.assertTrue(!board.chart().lines().isEmpty() && board.chart().wide() <= 2 * MapBoardBlockEntity.CELLS && board.chart().high() <= MapBoardBlockEntity.CELLS, "should fit, but " + board.chart());
-            h.assertTrue(board.trains().stream().anyMatch(dot -> dot.color() == 5), "should show the train");
+            h.assertTrue(board.chart().lines().stream().anyMatch(line -> (line.lines() & 1 << 4) != 0) && board.chart().wide() <= 2 * MapBoardBlockEntity.CELLS && board.chart().high() <= MapBoardBlockEntity.CELLS, "should fit, but " + board.chart());
+            h.assertTrue(board.trains().stream().anyMatch(train -> train.dye() == 4), "should show the train");
         });
     }
 
@@ -625,12 +628,64 @@ public final class ScheduleTests {
     @GameTest(template = EMPTY)
     public static void oldTracksAreForgotten(GameTestHelper h) {
         Tracks tracks = new Tracks();
-        tracks.drives(1, 0);
-        tracks.drives(2, Tracks.FORGET);
-        List<Long> left = new ArrayList<>();
-        tracks.forEach(Tracks.FORGET + 1, left::add);
-        h.assertTrue(left.equals(List.of(2L)), "only the one in use, not " + left);
+        long one = ChunkPos.asLong(0, 0), two = ChunkPos.asLong(1, 0), three = ChunkPos.asLong(1, 1);
+        tracks.drives(one, ChunkPos.INVALID_CHUNK_POS, 3, 0);
+        tracks.drives(two, one, 3, Tracks.FORGET);
+        tracks.drives(three, two, 14, Tracks.FORGET);
+        tracks.drives(two, three, 14, Tracks.FORGET);
+        Map<Long, List<Integer>> left = new HashMap<>();
+        tracks.forEach(Tracks.FORGET + 1, (x, z, links, lines) -> left.put(ChunkPos.asLong(x, z), List.of(links, lines)));
+        h.assertTrue(left.equals(Map.of(two, List.of(1 << 2, 1 << 3 | 1 << 14), three, List.of(0, 1 << 14))), "only those in use, with their lines and one link to the south, not " + left);
+        tracks.drives(two, three, 14, Tracks.FORGET + Tracks.FORGET / 2);
+        tracks.forEach(Tracks.FORGET + Tracks.FORGET / 2, (x, z, links, lines) -> h.assertTrue(x != 1 || z != 0 || lines == 1 << 14, "a line that is gone loses its colour, has " + lines));
         h.succeed();
+    }
+
+    /** Stairs become a slope, a corner is cut, and a station stays on its line. Two lines on the same tracks are one with two colours. */
+    @GameTest(template = EMPTY)
+    public static void chartIsDrawnLikeAnUnderground(GameTestHelper h) {
+        ServerLevel nowhere = h.getLevel().getServer().getLevel(Level.END);
+        BlockPos start = new BlockPos(400000, 64, 400000);
+        Tracks tracks = Tracks.of(nowhere);
+        int x = ChunkPos.getX(Tracks.square(start)), z = ChunkPos.getZ(Tracks.square(start));
+        long now = nowhere.getGameTime(), before = ChunkPos.INVALID_CHUNK_POS;
+        // six east, then stairs to the southeast
+        int[][] way = {{0, 0}, {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {5, 1}, {6, 1}, {6, 2}, {7, 2}, {7, 3}, {8, 3}, {9, 3}, {10, 3}};
+        for (int[] at : way) {
+            long square = ChunkPos.asLong(x + at[0], z + at[1]);
+            tracks.drives(square, before, 14, now);
+            if (at[1] == 0) {
+                tracks.drives(square, before, 11, now);
+            }
+            before = square;
+        }
+        RailChart chart = RailChart.draw(nowhere, 1 << 20, 1 << 20, start);
+        int left = x - chart.west() / Tracks.SQUARE, top = z - chart.north() / Tracks.SQUARE;
+        List<RailChart.Segment> ours = chart.lines().stream().filter(line -> line.x() >= left && line.x() <= left + 10 && line.z() >= top && line.z() <= top + 3).toList();
+        h.assertTrue(chart.grain() == Tracks.SQUARE && ours.contains(new RailChart.Segment(left, top, 1, 0, 5, 1 << 14 | 1 << 11)), "both go east together, has " + ours);
+        h.assertTrue(ours.stream().anyMatch(line -> line.dx() == 1 && line.dz() == 1 && line.length() >= 2 && line.lines() == 1 << 14) && ours.stream().noneMatch(line -> line.dx() == 0),
+                "the stairs are a slope, has " + ours);
+        h.assertTrue(RailChart.CODEC.encodeStart(NbtOps.INSTANCE, chart).flatMap(tag -> RailChart.CODEC.parse(NbtOps.INSTANCE, tag)).getOrThrow().equals(chart), "arrives as it was sent");
+        h.succeed();
+    }
+
+    /** Somebody looks at it from close up, turns the page and goes away. */
+    @GameTest(template = EMPTY)
+    public static void mapOpensOnTheScreen(GameTestHelper h) {
+        MapBoardBlockEntity board = mapWall(h, 2, 1);
+        station(h, new BlockPos(7, Y, 3), RailShape.EAST_WEST, "screen one");
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(2, Y, 3))));
+        MapMenu menu = new MapMenu(1, player.getInventory(), board);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(menu.stillValid(player) && menu.clickMenuButton(player, MapMenu.TURN) && !menu.clickMenuButton(player, 7), "one button");
+            while (board.shown(h.getLevel()) != h.getLevel()) {
+                menu.clickMenuButton(player, MapMenu.TURN);
+            }
+            player.setPos(player.position().add(0, 0, 40));
+            h.assertFalse(menu.stillValid(player), "closes when one goes away");
+            h.succeed();
+        });
     }
 
     /** Four in a carriage, and each keeps the own seat. */

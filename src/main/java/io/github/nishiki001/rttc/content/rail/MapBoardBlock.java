@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -39,11 +40,10 @@ public class MapBoardBlock extends WallBoardBlock {
         }
     }
 
-    /** The next dimension with a railway. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server && first(level, pos, state) instanceof BlockPos first && level.getBlockEntity(first) instanceof MapBoardBlockEntity board) {
-            board.turnPage(server);
+        if (level instanceof ServerLevel && first(level, pos, state) instanceof BlockPos first && level.getBlockEntity(first) instanceof MapBoardBlockEntity board) {
+            player.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> new MapMenu(id, inventory, board), getName()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

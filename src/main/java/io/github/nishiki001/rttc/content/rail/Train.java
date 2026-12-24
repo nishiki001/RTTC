@@ -20,6 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
@@ -84,6 +85,7 @@ final class Train {
     final Autopilot autopilot;
 
     /** The last one that {@link Tracks} has heard of. */
+    private static final DyeColor[] BRIGHT = {DyeColor.RED, DyeColor.YELLOW, DyeColor.BLUE, DyeColor.LIME, DyeColor.ORANGE, DyeColor.LIGHT_BLUE, DyeColor.MAGENTA};
     private long square = ChunkPos.INVALID_CHUNK_POS;
 
     /** It stands at a signal that lets nobody through this way. */
@@ -186,9 +188,9 @@ final class Train {
         this.way.addFirst(first.position());
         long square = Tracks.square(first.blockPosition());
         if (square != this.square) {
-            this.square = square;
             ServerLevel level = (ServerLevel) first.level();
-            Tracks.of(level).drives(square, level.getGameTime());
+            Tracks.of(level).drives(square, this.square, line(), level.getGameTime());
+            this.square = square;
         }
         return moved;
     }
@@ -310,6 +312,22 @@ final class Train {
             }
         }
         return null;
+    }
+
+    /** The dye of its line on the map: that of its locomotive, or one of the bright ones that stays the same for this train. */
+    private int line() {
+        for (AbstractMinecart cart : this.carts) {
+            if (cart instanceof Locomotive locomotive) {
+                return locomotive.color() > 0 ? locomotive.color() - 1 : BRIGHT[Math.floorMod(locomotive.getUUID().hashCode(), BRIGHT.length)].getId();
+            }
+        }
+        return DyeColor.LIGHT_GRAY.getId();
+    }
+
+    /** For the map. */
+    Trains.Place place() {
+        Locomotive pilot = pilot();
+        return new Trains.Place(this.carts.getFirst().position(), line(), pilot == null ? "" : pilot.nextStop().station());
     }
 
     /** For the board at a station: null if this train doesn't go there next. */

@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.gear.BackpackMenu;
 import io.github.nishiki001.rttc.content.music.SequencerMenu;
 import io.github.nishiki001.rttc.content.nuclear.ReactorMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
+import io.github.nishiki001.rttc.content.rail.MapMenu;
 import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.steel.BlastFurnaceMenu;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryMenu;
@@ -59,6 +60,7 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<WoodworkingMenu>> WOODWORKING_BENCH =
             ModRegistries.MENU_TYPES.register("woodworking_bench", () -> new MenuType<>(WoodworkingMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<MapMenu>> RAIL_MAP = ModRegistries.MENU_TYPES.register("rail_map", () -> new MenuType<>(MapMenu::new, FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<DeskMenu>> STORE_DESK = ModRegistries.MENU_TYPES.register("store_desk", () -> new MenuType<>(DeskMenu::new, FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcadeMenu>> ARCADE =
             ModRegistries.MENU_TYPES.register("arcade_machine", () -> new MenuType<>(ArcadeMenu::new, FeatureFlags.VANILLA_SET));

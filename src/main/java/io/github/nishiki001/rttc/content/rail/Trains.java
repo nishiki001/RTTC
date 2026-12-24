@@ -373,11 +373,11 @@ public final class Trains {
                 .sorted(Comparator.comparingInt(Timetable.Visitor::ticks)).toList();
     }
 
-    /** Where a train is, and the colour of its locomotive or, without one, of nothing. */
-    record Place(Vec3 at, int color) {}
+    /** Where a train is, the dye of its line, and where it goes, which may be empty. */
+    record Place(Vec3 at, int dye, String to) {}
 
     static Stream<Place> places(ServerLevel level) {
-        return of(level).trains.stream().map(train -> new Place(train.carts.getFirst().position(), train.carts.stream().filter(Locomotive.class::isInstance).mapToInt(c -> ((Locomotive) c).color()).findFirst().orElse(0)));
+        return of(level).trains.stream().map(Train::place);
     }
 
     /** Whether another train stands in that station or is on its way there. */

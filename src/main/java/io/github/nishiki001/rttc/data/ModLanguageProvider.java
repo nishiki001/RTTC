@@ -1166,8 +1166,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.display_board.too_far", "That is too far away: %s blocks at most");
         add("jei.rttc.display_board", "Shows what a gauge would, in big numbers. It measures the block it hangs on. To show something else, sneak and right-click that first, then hang the board up to 64 blocks away.");
         add("block.rttc.map_board", "Rail Map");
+        add("gui.rttc.rail_map.blocks", "%s blocks");
+        add("gui.rttc.rail_map.hint", "Drag, or turn the wheel");
+        add("gui.rttc.rail_map.to", "To %s");
         add("message.rttc.map_board.empty", "No train has driven here yet");
-        add("jei.rttc.map_board", "Shows all tracks where trains have driven, all named stations, portals, and where every train is right now. Hang up to 8 x 5 of them side by side for one big map. A right-click shows the next dimension.");
+        add("jei.rttc.map_board", "Shows all tracks where trains have driven, all named stations, portals, and where every train is right now. Hang up to 8 x 5 of them side by side for one big map. A right-click opens it on the whole screen, where one can move it and come closer.");
         add("block.rttc.notice_board", "Notice Board");
         add("jei.rttc.notice_board", "Right-click it with a Book and Quill or a written book, and it shows a page in letters as large as the board. Several side by side and above each other are one big board, up to 8 x 5. Right-click for the next page, sneak and right-click to take the book back. A dye changes the colour of the chalk.");
         add("block.rttc.sequencer", "Sequencer");

@@ -27,7 +27,7 @@ See from one place how your machines are doing, and hear it when they aren't doi
 
 ## Rail Map
 
-![Three trains on a wall of rail maps](images/map_board.png)
+![Four trains on a wall of rail maps](images/map_board.png)
 
 **4 Rail Maps**
 
@@ -39,11 +39,12 @@ See from one place how your machines are doing, and hear it when they aren't doi
 
 Your whole railway on the wall. Hang several side by side and above each other, up to **8 wide and 5 high**, and they are one big map.
 
+- **Right-click** it, and it fills the whole screen: **drag** to move it, turn the **wheel** to come closer, and point at a train to see where it goes. A click on the name in the corner shows the **next dimension** with a railway.
 - **Lines** are all tracks where a train has driven. There is nothing to set up: let a train drive once, and its way is on the map. Tracks that no train has used for 20 days disappear.
-- **Stations** with a [name](Trains.md#schedules) are green, [portals](Trains.md#through-portals) that trains know are purple.
-- **Trains** are the dots that move, each in the colour of its locomotive.
-- **North is up**, and the map always fits everything there is.
-- A right-click shows the **next dimension** with a railway.
+- **Each line has the colour of its locomotives.** Paint one red, and its tracks are the red line. One without paint gets a bright colour by itself. Tracks that several trains use show all of their colours side by side, and a colour that hasn't been there for 5 to 10 days goes away.
+- **Stations** with a [name](Trains.md#schedules) are white rings, [portals](Trains.md#through-portals) that trains know are purple.
+- **Trains** are the large dots that move.
+- **North is up**, and the map on the wall always fits everything there is.
 - Only trains count: carts that are coupled, or a locomotive. A single minecart isn't on the map.
 
 ## Alarm

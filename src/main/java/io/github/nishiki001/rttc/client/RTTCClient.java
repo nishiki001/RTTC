@@ -75,6 +75,7 @@ public final class RTTCClient {
             e.register(ModMenus.KEYPAD.get(), KeypadScreen::new);
             e.register(ModMenus.SEQUENCER.get(), SequencerScreen::new);
             e.register(ModMenus.ARCADE.get(), ArcadeScreen::new);
+            e.register(ModMenus.RAIL_MAP.get(), RailMapScreen::new);
             e.register(ModMenus.STORE_DESK.get(), StoreDeskScreen::new);
             e.register(ModMenus.SCHEDULE.get(), ScheduleScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
