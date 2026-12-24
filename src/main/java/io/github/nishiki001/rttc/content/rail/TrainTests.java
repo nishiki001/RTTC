@@ -773,6 +773,57 @@ public final class TrainTests {
                 .thenSucceed();
     }
 
+    /** Two pump it faster than one, towards where the first one looks, and it pulls another cart along. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void handcarIsPumped(GameTestHelper h) {
+        line(h);
+        Handcar handcar = cart(h, ModEntities.HANDCAR.get(), 1.5, 3);
+        List<ServerPlayer> players = new ArrayList<>();
+        for (int i = 0; i <= Handcar.SEATS; i++) {
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            players.add(player);
+            handcar.interact(player, InteractionHand.MAIN_HAND);
+            player.setYRot(EAST);
+        }
+        h.assertTrue(handcar.getPassengers().size() == Handcar.SEATS, "two should ride it, not " + handcar.getPassengers().size());
+        double[] speeds = new double[2];
+        h.startSequence().thenIdle(3).thenExecute(() -> {
+            h.assertTrue(handcar.getDeltaMovement().horizontalDistance() < 0.01, "should stand while nobody pumps");
+            for (int riders = 1; riders <= 2; riders++) {
+                for (int i = 0; i < 60; i++) {
+                    players.get(0).zza = 1;
+                    players.get(1).zza = riders - 1;
+                    if (x(h, handcar) > 6) {
+                        handcar.setPos(handcar.position().subtract(4, 0, 0)); // the line is short
+                    }
+                    Vec3 before = handcar.position();
+                    handcar.tick();
+                    speeds[riders - 1] = handcar.position().subtract(before).x;
+                }
+                handcar.setDeltaMovement(Vec3.ZERO);
+            }
+            h.assertTrue(speeds[0] > 0.1 && speeds[1] > speeds[0] * 1.3, "two should be faster than one: " + speeds[0] + " and " + speeds[1]);
+            players.forEach(p -> h.getLevel().getServer().getPlayerList().remove(p));
+        }).thenSucceed();
+    }
+
+    /** Whichever end of the train it is at. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void handcarMovesOtherCarts(GameTestHelper h) {
+        line(h);
+        AbstractMinecart chest = cart(h, EntityType.CHEST_MINECART, 3, 3);
+        Handcar handcar = cart(h, ModEntities.HANDCAR.get(), 1.5, 3);
+        couple(h, handcar);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        handcar.interact(player, InteractionHand.MAIN_HAND);
+        h.onEachTick(() -> {
+            player.setYRot(EAST);
+            player.zza = x(h, chest) < 5.5 ? 1 : 0;
+        });
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(x(h, chest) > 5, "should push the chest along"))
+                .thenExecute(() -> h.getLevel().getServer().getPlayerList().remove(player)).thenSucceed();
+    }
+
     /** Alone it is a cart like others, and turns by itself in a curve. Broken, it is an item. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void carriageRollsAlone(GameTestHelper h) {

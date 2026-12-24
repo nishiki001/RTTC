@@ -106,6 +106,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DIESEL_LOCOMOTIVE.get());
         basicItem(ModItems.TANK_CART.get());
         basicItem(ModItems.PASSENGER_CARRIAGE.get());
+        basicItem(ModItems.HANDCAR.get());
         basicItem(ModItems.COPPER_CABLE.get());
         basicItem(ModItems.INSULATED_COPPER_CABLE.get());
         basicItem(ModItems.SUPERCONDUCTING_CABLE.get());

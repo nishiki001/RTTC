@@ -10,6 +10,22 @@ Right-click a minecart with a **Chain** to couple it to the closest cart (at mos
 - **Sneak and right-click** with a chain to take a cart off. You get the chains back.
 - The carts follow the first one exactly, around corners, over hills and through switches.
 
+## Handcar
+
+![Two handcars](images/handcar.png)
+
+| | | |
+|---|---|---|
+| Stick | Lever | Stick |
+| Oak Planks | Minecart | Oak Planks |
+
+Any planks will do. **The first train you can have, and it runs on nothing but you.** It seats two.
+
+- **Hold forward to pump** towards where you look, back for the other way. Let go and it rolls on for a while.
+- **5 blocks a second alone, and 8 if both of you pump.** It makes you a third as hungry as running.
+- Chain a chest cart or two to it, and it takes them along, but slower.
+- **Dye** paints it. Sneak to get off, and hit it to pick it up.
+
 ## Steam Locomotive
 
 ![A train with a tank cart, chests and a seat](images/train.png)

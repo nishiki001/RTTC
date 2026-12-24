@@ -495,6 +495,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.passenger_carriage", "Passenger Carriage");
         add("entity.rttc.passenger_carriage", "Passenger Carriage");
         add("jei.rttc.passenger_carriage", "A cart with four seats under a roof. Chain it to a train like any other cart. Dye paints it.");
+        add("item.rttc.handcar", "Handcar");
+        add("entity.rttc.handcar", "Handcar");
+        add("jei.rttc.handcar", "Runs on rails without fuel. Hold forward to pump towards where you look. Two people are faster than one. It can push or pull other carts that are chained to it. Dye paints it.");
         add("item.rttc.tunnel_bore", "Tunnel Bore");
         add("entity.rttc.tunnel_bore", "Tunnel Bore");
         add("jei.rttc.tunnel_bore", "A locomotive that digs where the rails end: a tunnel 3 wide and 3 high, with rails. Couple chest carts with rails and some cobblestone behind it. What it digs goes into them.");

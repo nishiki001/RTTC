@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.rail.Handcar;
 import io.github.nishiki001.rttc.content.road.Bicycle;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.road.Excavator;
@@ -55,6 +56,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<DieselLocomotive>> DIESEL_LOCOMOTIVE = ModRegistries.ENTITY_TYPES.register("diesel_locomotive",
             () -> EntityType.Builder.<DieselLocomotive>of(DieselLocomotive::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("diesel_locomotive"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Handcar>> HANDCAR = ModRegistries.ENTITY_TYPES.register("handcar",
+            () -> EntityType.Builder.<Handcar>of(Handcar::new, MobCategory.MISC).sized(0.98F, 0.9F).clientTrackingRange(8).build("handcar"));
     public static final DeferredHolder<EntityType<?>, EntityType<PassengerCarriage>> PASSENGER_CARRIAGE = ModRegistries.ENTITY_TYPES.register("passenger_carriage",
             () -> EntityType.Builder.<PassengerCarriage>of(PassengerCarriage::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("passenger_carriage"));
     public static final DeferredHolder<EntityType<?>, EntityType<TankCart>> TANK_CART = ModRegistries.ENTITY_TYPES.register("tank_cart",

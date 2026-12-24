@@ -635,3 +635,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a boiler burns 2% less coal for each block, up to 20%. Right-click it with more of them, and they go on top.
 - **How to get it:** six bricks and a bronze plate for four.
 - **Tried in the game:** beside a small boiler and behind a large one. Not yet: the bigger ones at night.
+
+### Handcar
+- **What:** the pump trolley from old westerns. Two seats and a lever that goes up and down with the wheels.
+- **Also:** 5 blocks a second alone, 8 with a friend. It pushes or pulls a chest cart or two, and takes dye.
+- **How to get it:** a minecart, a lever, sticks and planks: the first train you can have.
+- **Tried in the game:** pumping it alone along a straight line. Not yet: with two people, or uphill.

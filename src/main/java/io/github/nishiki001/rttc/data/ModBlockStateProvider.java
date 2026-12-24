@@ -302,6 +302,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         locomotive();
         dieselLocomotive();
         passengerCarriage();
+        handcar();
         tunnelBoreHead();
         tunnelBore();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
@@ -2441,6 +2442,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder painted = part("passenger_carriage_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
         carriageBody(painted);
         tint(painted);
+    }
+
+    /** A platform with a stool at each end, and a stand in the middle for the lever. */
+    private void handcar() {
+        BlockModelBuilder model = part("handcar", "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("gold", mcLoc("block/gold_block")).texture("wood", mcLoc("block/oak_planks"));
+        cartFrame(model);
+        largeBox(model, "#wood", 0.5F, 3, -4, 15.5F, 4, 8);
+        largeBox(model, "#wood", 0.5F, 3, 8, 15.5F, 4, 20);
+        for (int z : new int[] {-4, 16}) {
+            largeBox(model, "#dark", 4, 4, z, 12, 6, z + 4);
+        }
+        largeBox(model, "#iron", 3, 15, 7, 13, 17, 9); // the pivot
+        handcarBody(part("handcar_body", "carriage_paint"));
+        BlockModelBuilder painted = part("handcar_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
+        handcarBody(painted);
+        tint(painted);
+        BlockModelBuilder lever = part("handcar_lever", "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("wood", mcLoc("block/oak_planks"));
+        largeBox(lever, "#iron", 7, 7, -1, 9, 9, 17);
+        largeBox(lever, "#wood", 2, 7, -3, 14, 9, -1);
+        largeBox(lever, "#wood", 2, 7, 17, 14, 9, 19);
+    }
+
+    private static void handcarBody(BlockModelBuilder model) {
+        largeBox(model, "#metal", 0, 2, -5, 16, 5, -4);
+        largeBox(model, "#metal", 0, 2, 20, 16, 5, 21);
+        for (float x : new float[] {4, 11}) {
+            largeBox(model, "#metal", x, 4, 4, x + 1, 6, 12);
+            largeBox(model, "#metal", x, 6, 5.5F, x + 1, 11, 10.5F);
+            largeBox(model, "#metal", x, 11, 6.5F, x + 1, 17.5F, 9.5F);
+        }
     }
 
     /** Low walls with a door between them, and the roof. */

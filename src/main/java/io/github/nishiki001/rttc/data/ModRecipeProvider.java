@@ -1027,6 +1027,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('B', ModTags.BRONZE_PLATES).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).define('P', Items.PISTON).define('S', ModTags.STEEL_INGOTS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
         electric(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HANDCAR)
+                .pattern("SLS").pattern("PMP").define('S', Tags.Items.RODS_WOODEN).define('L', Items.LEVER).define('P', ItemTags.PLANKS).define('M', Items.MINECART)
+                .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_CARRIAGE)
                 .pattern("PPP").pattern("B B").pattern("SMS").define('P', ModTags.IRON_PLATES).define('B', Items.IRON_BARS).define('S', ItemTags.WOODEN_STAIRS).define('M', Items.MINECART)
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
