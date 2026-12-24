@@ -454,7 +454,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Matter Fabricator** as a large chamber with plasma, for up to 1 MW.
 - [x] D. **Electrolysis Hall:** a bath behind glass with glowing electrodes and bubbles, instead of five small boxes for one fusion reactor. The small one stays for the start.
 - [x] E. **People in the space elevator:** step into the tunnel, and it takes you up.
-- [ ] F. **A blueprint at the QSD's terminal:** it lists, makes and hands out what a building takes.
+- [x] F. **The Builder at the QSD:** in front of an export port it takes its blocks from the storage and orders what is missing.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

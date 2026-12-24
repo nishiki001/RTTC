@@ -63,7 +63,7 @@ public final class BuilderTests {
     private BuilderTests() {}
 
     /** Uses a blank blueprint on the corner, looking east. Returns what the player has then. */
-    private static ItemStack copy(GameTestHelper h) {
+    public static ItemStack copy(GameTestHelper h) {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         player.setYRot(Direction.EAST.toYRot());
         ItemStack blank = new ItemStack(ModItems.BLUEPRINT.get());
@@ -73,8 +73,13 @@ public final class BuilderTests {
         return player.getInventory().items.stream().filter(stack -> stack.has(ModDataComponents.BLUEPRINT)).findFirst().orElse(ItemStack.EMPTY);
     }
 
+    /** For the tests of others. */
+    public static void insert(BuilderBlockEntity builder, ItemStack blueprint) {
+        builder.insert(blueprint);
+    }
+
     /** A floor, and landmarks around 3 by 3 blocks. */
-    private static void site(GameTestHelper h) {
+    public static void site(GameTestHelper h) {
         BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.DIRT));
         for (BlockPos mark : new BlockPos[] {CORNER, CORNER.east(4), CORNER.south(4)}) {
             h.setBlock(mark, ModBlocks.LANDMARK.get());

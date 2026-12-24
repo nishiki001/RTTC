@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.content.qsd;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.builder.BuilderBlock;
+import io.github.nishiki001.rttc.content.builder.BuilderBlockEntity;
+import io.github.nishiki001.rttc.content.builder.BuilderTests;
 import io.github.nishiki001.rttc.content.desk.Stock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
@@ -197,6 +200,50 @@ public final class QuantumStorageTests {
             h.assertTrue(stock.counts().getInt(chest) == 3 && stock.counts().getInt(log) == 1 && stock.counts().getInt(new ItemStack(Items.OAK_PLANKS)) == 0, "three chests, one log: " + stock.counts());
             h.setBlock(new BlockPos(6, 3, 2), Blocks.STONE);
             h.assertTrue(stock.orderable().size() == 1, "without its workbench a port makes nothing");
+        }).thenSucceed();
+    }
+
+    /** A builder on the roof takes its blocks through an export port, and has the planks made that are missing. */
+    @GameTest(template = "empty", timeoutTicks = 900)
+    public static void builderBuildsOutOfTheStore(GameTestHelper h) {
+        BuilderTests.site(h);
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.OAK_PLANKS);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 2, 2), Blocks.OAK_PLANKS);
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.OAK_PLANKS);
+        ItemStack blueprint = BuilderTests.copy(h);
+        h.assertTrue(!blueprint.isEmpty(), "should be copied");
+        BlockPos.betweenClosed(0, 1, 0, 7, 2, 7).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        QuantumStorageBlockEntity storage = build(h);
+        crafter(h, new BlockPos(5, 3, 2), Direction.EAST, HATCH);
+        WorkbenchBlockEntity planks = h.getBlockEntity(new BlockPos(6, 3, 2));
+        planks.grid.setItem(4, new ItemStack(Items.OAK_LOG));
+        planks.grid.setItem(4, ItemStack.EMPTY);
+        BlockPos port = new BlockPos(3, 5, 2), at = port.above();
+        h.setBlock(port, ModBlocks.EXPORT_PORT.get());
+        BlockPos.betweenClosed(1, 6, 1, 5, 7, 5).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        h.setBlock(at, ModBlocks.BUILDER.get().defaultBlockState().setValue(BuilderBlock.FACING, Direction.NORTH));
+        BuilderBlockEntity builder = h.getBlockEntity(at);
+        EnergyHatchBlockEntity hatch = h.getBlockEntity(POWER);
+        boolean[] on = {true};
+        h.onEachTick(() -> {
+            builder.energy.set(builder.energy.capacity());
+            hatch.energy.set(on[0] ? hatch.energy.capacity() : 0);
+        });
+        h.startSequence().thenIdle(60).thenExecute(() -> {
+            storage.stock(h.getLevel()).put(new ItemStack(Items.STONE, 5));
+            on[0] = false;
+        }).thenIdle(40).thenExecute(() -> BuilderTests.insert(builder, blueprint)).thenIdle(60).thenExecute(() -> {
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 6, 4)); // no power, no blocks
+            on[0] = true;
+        }).thenWaitUntil(() -> h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 6, 4))).thenIdle(60).thenExecute(() -> {
+            h.assertTrue(storage.job() == null && !builder.isDone(), "without logs there is nothing to order");
+            storage.stock(h.getLevel()).put(new ItemStack(Items.OAK_LOG, 3));
+        }).thenWaitUntil(() -> h.assertTrue(builder.isDone(), "should finish: " + builder.describe().getString())).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            int placed = (int) BlockPos.betweenClosedStream(2, 6, 3, 4, 6, 5).filter(pos -> h.getBlockState(pos).is(Blocks.OAK_PLANKS)).count();
+            h.assertTrue(placed == 3 && stock.counts().getInt(new ItemStack(Items.STONE)) == 4, placed + " planks, and " + stock.counts());
+            BlockPos.betweenClosed(1, 6, 1, 5, 7, 5).forEach(pos -> h.setBlock(pos, Blocks.AIR));
         }).thenSucceed();
     }
 

@@ -105,6 +105,7 @@ The **QSD** is the big store for late in the game: a cube of glass with racks of
 
 - An **Item Hatch** takes in whatever pipes bring.
 - An **Export Port** (Item Hatch and Circuit) sends things out, into the pipe or chest in front of it. Right-click it and put pictures of what you want into its slots; it goes on as long as there is some.
+- A [Builder](Electricity.md#blueprint-and-builder) right in front of an Export Port **builds straight out of the storage**. What is missing it has made, if there is a workbench for it. Its pictures can stay empty for that.
 
 **Having things made**
 

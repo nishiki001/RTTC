@@ -1,11 +1,14 @@
 package io.github.nishiki001.rttc.content.builder;
 
+import io.github.nishiki001.rttc.content.desk.Stock;
 import io.github.nishiki001.rttc.content.electric.AreaMachineBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -192,13 +195,40 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
                 this.missing.clear();
                 this.taken = 0;
                 this.next = 0;
-                break;
+                return Step.WAIT;
             }
         }
+        order(level);
         return Step.WAIT;
     }
 
-    /** From the inventories around it, but nothing that has something inside. Returns how many it got. */
+    /** Has a quantum storage beside it make the first missing thing that it can, unless it is busy. */
+    private void order(ServerLevel level) {
+        for (Direction side : Direction.values()) {
+            Stock stock = storage(level, side);
+            if (stock == null || stock.order() != null) {
+                continue;
+            }
+            Object2IntMap<ItemStack> kinds = stock.orderable();
+            for (Map.Entry<Item, Lack> lack : this.missing.entrySet()) {
+                ItemStack kind = new ItemStack(lack.getKey());
+                int amount = lack.getValue().needed - lack.getValue().had;
+                if (amount > 0 && kinds.containsKey(kind) && stock.order(kind, amount) == null) {
+                    return;
+                }
+            }
+        }
+    }
+
+    /** Behind an export port on that side, if there is one. */
+    @Nullable
+    private Stock storage(ServerLevel level, Direction side) {
+        BlockPos pos = this.worldPosition.relative(side);
+        LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
+        return chunk != null && chunk.getBlockEntity(pos) instanceof ExportPortBlockEntity port ? port.stock(level) : null;
+    }
+
+    /** From the inventories and quantum storages around it, but nothing that has something inside. Returns how many it got. */
     private int take(ServerLevel level, Item item, int count, boolean simulate) {
         int got = 0;
         for (Direction side : Direction.values()) {
@@ -208,6 +238,11 @@ public class BuilderBlockEntity extends AreaMachineBlockEntity {
                 if (stack.is(item) && stack.isComponentsPatchEmpty()) {
                     got += inventory.extractItem(slot, count - got, simulate).getCount();
                 }
+            }
+            Stock stock = got < count ? storage(level, side) : null;
+            if (stock != null) {
+                ItemStack kind = new ItemStack(item);
+                got += simulate ? Math.min(count - got, stock.counts().getInt(kind)) : stock.take(kind, count - got).getCount();
             }
         }
         return got;

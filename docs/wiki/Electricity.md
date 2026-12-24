@@ -151,7 +151,7 @@ them from every side.
 1. Put **three Landmarks in an L** around the building, on the ground, up to 34 blocks apart.
 2. Stand in front of the building, look at it, and use a **Blueprint** on the middle Landmark. It copies what is between them, up to 16 high. A fourth Landmark above the middle one sets another height.
 3. Put down a **Builder** and right-click it with the Blueprint. A **yellow box behind the machine** shows where the building goes: its front edge touches the Builder, its lowest layer is as high as the Builder.
-4. Put chests with the blocks next to the Builder. The Blueprint lists what you need.
+4. Put chests with the blocks next to the Builder. The Blueprint lists what you need. Later it can also stand in front of an Export Port of a [Quantum Storage Device](Crates.md#quantum-storage-device), take everything from there and even have it made.
 
 ![A Builder puts up a fusion reactor](images/builder_multiblock.png)
 

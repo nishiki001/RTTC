@@ -52,7 +52,8 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
     /** The most that one can order at once, and crafts that one workbench may have before it. */
     public static final int MOST = 10_000;
     static final int AHEAD = 16;
-    private static final int WORK = 10, LOOK = 40;
+    static final int WORK = 10;
+    private static final int LOOK = 40;
     /** Looks from one check of what it should keep to the next. */
     private static final int CHECK = 3;
 
@@ -188,7 +189,7 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         if (powered) {
             for (BlockPos pos : this.exports) {
                 if (level.getBlockEntity(pos) instanceof ExportPortBlockEntity port) {
-                    port.export(level, store, out(pos));
+                    port.export(level, this, store, out(pos));
                 }
             }
             if (this.job != null) {
