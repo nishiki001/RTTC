@@ -258,6 +258,7 @@
     "rttc:core_laser",
     "rttc:warp_gate",
     "rttc:arc_furnace",
+    "rttc:particle_collider",
     "rttc:electrolysis_hall",
     "rttc:space_elevator",
     "rttc:orbital_dock",

@@ -1795,6 +1795,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terminal_machine.no_terminal", "Needs a Bank Terminal in its floor");
         add("message.rttc.terminal_machine.no_power", "Needs power");
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
+        add("block.rttc.particle_collider", "Particle Collider");
+        add("jei.rttc.particle_collider", "Two beams race around a ring in opposite directions, faster and faster, and crash into each other in the detector. Something else comes out, for 100 MJ each time. Power and items go in at the lowest layer.");
+        add("message.rttc.particle_collider.empty", "Needs something to crash, like a Block of Iron");
+        add("message.rttc.particle_collider.running", "Speeding up with %s kW");
+        add("item.rttc.black_hole", "Micro Black Hole");
+        add("entity.rttc.black_hole", "Micro Black Hole");
+        add("jei.rttc.black_hole", "Throw it. For 6 seconds it pulls in all monsters, loose items and experience within 12 blocks. Monsters are crushed, and what they drop lies there in a heap. It leaves people, animals, bosses and blocks alone. Works from a dispenser, too.");
         add("jei.rttc.electrolysis_hall", "Does the work of twenty Electrolyzers, up to 2 rounds a second with 40 kW. Water gives it both gases at once: oxygen comes out at the left side of its roof and deuterium at the right, seen from the front. Power, liquids and items go in at the edge of its floor.");
         add("message.rttc.electrolysis_hall.empty", "Needs water or something else to split");
         add("message.rttc.electrolysis_hall.running", "Splitting with %s kW");

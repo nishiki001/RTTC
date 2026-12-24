@@ -17,9 +17,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -57,6 +59,8 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     /** In J, for the round that it is at, and how much of that came in the last tick. */
     protected double done, rate;
     private long lastWork = Long.MIN_VALUE / 2;
+    /** On the client: when it last heard of it. */
+    private long heard;
 
     protected TerminalMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MultiblockPattern pattern, int watts, int inputs, int outputs) {
         super(type, pos, state, new EnergyStore(watts / 10.0, watts / 20.0));
@@ -117,6 +121,17 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     protected void whileWorking(ServerLevel level, long time) {}
 
     protected void startedOrStopped(ServerLevel level, boolean works) {}
+
+    /** Tells everybody near it what {@link #getUpdateTag} says: for {@link #progress}, about once a second is enough. */
+    protected final void show() {
+        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /** How much of its round is done, from 0 to 1, also on the client if it calls {@link #show}. */
+    public final float progress(float partialTick) {
+        double since = this.level.isClientSide && isLit() ? Math.min(this.level.getGameTime() - this.heard + partialTick, 2 * SECOND) : 0;
+        return (float) Math.clamp((this.done + since * this.rate) / round(), 0, 1);
+    }
 
     protected final void contentsChanged() {
         this.changed = true;
@@ -268,7 +283,23 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
         if (tag.contains("items")) { // not what is sent to a client
             this.items.deserializeNBT(registries, tag.getCompound("items"));
             this.changed = true;
+        } else {
+            this.rate = tag.getDouble("rate");
+            this.heard = this.level == null ? 0 : this.level.getGameTime();
         }
         this.done = tag.getDouble("done");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putDouble("done", this.done);
+        tag.putDouble("rate", this.rate);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

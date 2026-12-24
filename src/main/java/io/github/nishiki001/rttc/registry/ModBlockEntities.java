@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.collider.ParticleColliderBlockEntity;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.WarpGateBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlockEntity;
@@ -338,6 +339,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ExportPortBlockEntity::new, ModBlocks.EXPORT_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcFurnaceBlockEntity>> ARC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("arc_furnace",
             () -> BlockEntityType.Builder.of(ArcFurnaceBlockEntity::new, ModBlocks.ARC_FURNACE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParticleColliderBlockEntity>> PARTICLE_COLLIDER = ModRegistries.BLOCK_ENTITY_TYPES.register("particle_collider",
+            () -> BlockEntityType.Builder.of(ParticleColliderBlockEntity::new, ModBlocks.PARTICLE_COLLIDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
             () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("warp_gate",

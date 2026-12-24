@@ -1,0 +1,10 @@
+{
+  "type": "rttc:colliding",
+  "ingredient": {
+    "item": "minecraft:iron_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:black_hole"
+  }
+}

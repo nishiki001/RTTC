@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.collider.BlackHole;
 import io.github.nishiki001.rttc.content.rail.SnowPlough;
 import io.github.nishiki001.rttc.content.rail.Handcar;
 import io.github.nishiki001.rttc.content.road.Bicycle;
@@ -104,6 +105,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Steamboat>> STEAMBOAT = ModRegistries.ENTITY_TYPES.register("steamboat",
             () -> EntityType.Builder.<Steamboat>of(Steamboat::new, MobCategory.MISC).sized(Steamboat.WIDTH, Steamboat.HEIGHT).clientTrackingRange(10).build("steamboat"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackHole>> BLACK_HOLE = ModRegistries.ENTITY_TYPES.register("black_hole",
+            () -> EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(8).updateInterval(5).build("black_hole"));
     public static final DeferredHolder<EntityType<?>, EntityType<WeatherRocket>> WEATHER_ROCKET = ModRegistries.ENTITY_TYPES.register("weather_rocket",
             () -> EntityType.Builder.<WeatherRocket>of(WeatherRocket::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(10).updateInterval(5).build("weather_rocket"));
 

@@ -94,6 +94,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
+            e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
@@ -184,6 +185,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.PARTICLE_COLLIDER.get(), ParticleColliderRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ELECTROLYSIS_HALL.get(), ElectrolysisHallRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_CANNON.get(), SupplyCannonRenderer::new);

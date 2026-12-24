@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.collider.CollidingRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
@@ -1255,6 +1256,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_supply_cannon", has(ModBlocks.SUPPLY_CANNON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SPACE_ELEVATOR).pattern("SKS").pattern("CTC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)
                 .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PARTICLE_COLLIDER).pattern("SCS").pattern("NMN").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)
+                .define('N', ModBlocks.FUSION_COIL).define('M', ModItems.MOON_CRYSTAL).unlockedBy("has_fusion_coil", has(ModBlocks.FUSION_COIL)).save(output);
+        Map.of(Items.IRON_BLOCK, ModItems.BLACK_HOLE, Items.GOLD_BLOCK, Items.NETHERITE_SCRAP, Items.AMETHYST_BLOCK, Items.ECHO_SHARD, Items.SEA_LANTERN, Items.HEART_OF_THE_SEA, ModItems.MOON_CRYSTAL, ModItems.STAR_CRYSTAL)
+                .forEach((from, to) -> new SingleItemRecipeBuilder(RecipeCategory.MISC, CollidingRecipe::new, Ingredient.of(from), to, 1)
+                        .unlockedBy("has_item", has(from)).save(output, RTTC.id("colliding/" + getItemName(to))));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WARP_GATE).pattern("SXS").pattern("CTC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ORBITAL_DOCK).pattern("SKS").pattern("CMC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)

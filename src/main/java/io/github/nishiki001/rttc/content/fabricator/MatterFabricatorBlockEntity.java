@@ -10,14 +10,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -35,8 +33,6 @@ public class MatterFabricatorBlockEntity extends TerminalMachineBlockEntity {
     private final RecipeManager.CachedCheck<SingleRecipeInput, CopyingRecipe> recipes = RecipeManager.createCheck(ModRecipes.COPYING.get());
     /** What one round makes, or nothing. */
     private ItemStack result = ItemStack.EMPTY;
-    /** On the client: when it last heard of it. */
-    private long heard;
 
     public MatterFabricatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MATTER_FABRICATOR.get(), pos, state, MatterFabricatorBlock.PATTERN, WATTS, SAMPLE + 1, SLOTS - SAMPLE - 1);
@@ -90,19 +86,8 @@ public class MatterFabricatorBlockEntity extends TerminalMachineBlockEntity {
         show();
     }
 
-    /** To everybody near it. */
-    private void show() {
-        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-    }
-
     public ItemStack sample() {
         return this.items.getStackInSlot(SAMPLE);
-    }
-
-    /** On the client, how much of the next copy there is, from 0 to 1. */
-    public float progress(float partialTick) {
-        double since = isLit() ? Math.min(this.level.getGameTime() - this.heard + partialTick, 2 * SECOND) : 0;
-        return (float) Math.clamp((this.done + since * this.rate) / COPY, 0, 1);
     }
 
     @Override
@@ -139,22 +124,13 @@ public class MatterFabricatorBlockEntity extends TerminalMachineBlockEntity {
         super.loadAdditional(tag, registries);
         if (!tag.contains("items")) { // what is sent to a client
             this.items.setStackInSlot(SAMPLE, ItemStack.parseOptional(registries, tag.getCompound("sample")));
-            this.rate = tag.getDouble("rate");
-            this.heard = this.level == null ? 0 : this.level.getGameTime();
         }
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
+        CompoundTag tag = super.getUpdateTag(registries);
         tag.put("sample", sample().saveOptional(registries));
-        tag.putDouble("done", this.done);
-        tag.putDouble("rate", this.rate);
         return tag;
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

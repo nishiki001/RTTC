@@ -165,6 +165,7 @@
     "rttc:recycler",
     "rttc:charging_pad",
     "rttc:arc_furnace",
+    "rttc:particle_collider",
     "rttc:electrolysis_hall",
     "rttc:matter_fabricator",
     "rttc:supply_cannon",

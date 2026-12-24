@@ -1698,6 +1698,21 @@ def warp_gate(lit):
     return pixel
 
 
+def collider(lit):
+    """The ring from above, with a crash in its detector at the bottom."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        if y >= 11 and 5 <= x <= 10:
+            crash = abs(x - 7.5) + abs(y - 12) < 1.6
+            return ((255, 255, 255) if lit else (70, 72, 88)) if crash else shade(TITANIUM, 0.95 if y == 11 else 0.6)
+        if 4 <= far < 5.2:
+            return ((90, 200, 255) if x < 7.5 else (255, 140, 80)) if lit else (52, 56, 74)
+        return shade(TITANIUM, 0.8 if y < 8 else 0.5) if 3 <= far < 6.4 else (22, 20, 28)
+    return pixel
+
+
 def terraformer(lit):
     """A window: snow, meadow and desert next to each other, under the sun."""
     def pixel(x, y):
@@ -1848,6 +1863,8 @@ for y in range(16):
         lamp = 3 <= x <= 12 and y in (4, 7, 10) and (x - 3) % 3 < 2
         unit.putpixel((x, y), (*(shade(STEEL, 0.35) if edge == 0 else shade(STEEL, 0.6) if edge == 1 else (CYAN if (x // 3 + y) % 4 else CYAN_DARK) if lamp else NIGHT), 255))
 save(unit, "storage_unit")
+front("particle_collider_front", collider(False))
+front("particle_collider_front_on", collider(True))
 front("warp_gate_front", warp_gate(False))
 front("warp_gate_front_on", warp_gate(True))
 front("core_laser_front", core(False))

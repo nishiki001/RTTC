@@ -33,6 +33,7 @@
 - [Fusion Reactor](Fusion.md)
 - [Core Laser](Core-Laser.md)
 - [Warp Gate](Warp-Gate.md)
+- [Particle Collider](Particle-Collider.md)
 
 ## Moving things
 

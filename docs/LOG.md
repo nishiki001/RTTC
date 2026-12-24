@@ -665,3 +665,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** there is a new edition every day. If nothing happened, the reporters complain.
 - **How to get it:** as soon as you have a water wheel: iron plates, black dye, logs, planks and a wooden shaft.
 - **Tried in the game:** the press running, and reading a paper. Not yet: a day in a real world with deaths and bosses.
+
+### Particle Collider and Micro Black Hole
+- **What:** a ring of glass and coils, 25 blocks wide. Two beams race around it in opposite directions, faster and faster, and crash into each other in the detector. It turns iron into black holes, gold into netherite, amethyst into echo shards, sea lanterns into hearts of the sea and moon crystals into star crystals.
+- **Also:** the **Micro Black Hole** is for throwing. It pulls in all monsters and loose items around it for 6 seconds, crushes the monsters and leaves their drops in a heap. People, animals, bosses and blocks are safe.
+- **How to get it:** after the fusion reactor: 95 Niobium-Tin Coils and 59 Titanium Shells. Each crash costs 100 MJ.
+- **Tried in the game:** the beams at full speed, and a black hole with eight monsters and loose items around it. Not yet: with the power of a real fusion reactor, and by several players.

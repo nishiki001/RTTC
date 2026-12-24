@@ -492,6 +492,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] AA. **Snow Plough:** a cart for the front of a train that throws snow, leaves and animals off the track.
 - [x] BB. **Lava Lamp:** a second lamp for a table, with wax that goes up and down.
 - [x] CC. **Printing Press:** a newspaper about what happened in your own world.
+- [x] DD. **Particle Collider:** a ring 25 blocks wide for after fusion, and the Micro Black Hole that comes out of it.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
