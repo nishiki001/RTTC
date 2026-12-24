@@ -1,0 +1,8 @@
+{
+  "sound_event": "rttc:record.last_train",
+  "description": {
+    "translate": "jukebox_song.rttc.last_train"
+  },
+  "length_in_seconds": 58.2,
+  "comparator_output": 2
+}

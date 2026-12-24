@@ -111,13 +111,18 @@ Shows the time of day on a wall, and glows a little. **Nine of them in a square*
 
 **A jukebox that begins again** when the record is over. Right-click with a music disc to put it on, with an empty hand to take it off. It is quiet as long as it gets a redstone signal, and hoppers and pipes can change the record.
 
-The game's own discs fit, and there are four of **our own records**, which also fit in a jukebox. One comes [from the moon](Moon.md). Press the others out of [tar](Oil.md) in a crafting grid. You get the bucket back:
+The game's own discs fit, and there are eight of **our own records**, which also fit in a jukebox. They only come as presents from an [Export Depot](Trade.md#export-depot). Each rank there adds to the ones before:
 
-| Record | From |
-|---|---|
-| Record of the Steam Waltz | Tar Bucket, Paper, Orange Dye |
-| Record of the Night Shift | Tar Bucket, Paper, Blue Dye |
-| Record of the Assembly Line | Tar Bucket, Paper, Red Dye |
+| Rank | Record | Sounds like |
+|---|---|---|
+| 1 | Record of the Steam Waltz | a fairground organ |
+| 1 | Record of the Last Train | a fast boogie on a piano |
+| 2 | Record of the Night Shift | slow jazz |
+| 2 | Record of the Assembly Line | machines in step |
+| 3 | Record of the Deep Shaft | dark, slow, drops of water |
+| 3 | Record of the Harvest | a jig to dance to |
+| 4 | Record of Moonlight | quiet and far away |
+| 5 | Record of Overdrive | loud, fast, electronic |
 
 ## Speaker
 

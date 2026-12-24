@@ -99,7 +99,8 @@ steel.save(OUT.parent / "item" / "steel_rope.png", optimize=True)
 tinted_coil(coil).save(OUT.parent / "item" / "power_line.png", optimize=True)
 
 # records: black, with grooves and a paper label
-for name, label in (("waltz", (222, 130, 40)), ("night_shift", (60, 84, 190)), ("assembly_line", (190, 44, 38)), ("moonlight", (222, 218, 190))):
+for name, label in (("waltz", (222, 130, 40)), ("night_shift", (60, 84, 190)), ("assembly_line", (190, 44, 38)), ("moonlight", (222, 218, 190)),
+                    ("last_train", (112, 72, 44)), ("deep_shaft", (40, 122, 118)), ("harvest", (228, 190, 60)), ("overdrive", (226, 60, 176))):
     disc = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):

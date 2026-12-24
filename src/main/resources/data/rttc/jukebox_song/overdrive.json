@@ -1,0 +1,8 @@
+{
+  "sound_event": "rttc:record.overdrive",
+  "description": {
+    "translate": "jukebox_song.rttc.overdrive"
+  },
+  "length_in_seconds": 75.8,
+  "comparator_output": 8
+}

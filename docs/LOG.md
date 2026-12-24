@@ -51,7 +51,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** running it from a real fusion reactor, and in the Nether, the End, on the Moon and on Mars.
 
 ### Export Depot
-- **What:** an open shed with large orders on its wall: hundreds of plates, or 256 buckets of oil. It pays in emerald blocks and presents that one can't make (music discs, totems, elytra, nether stars). Five ranks, each with better orders and a trophy to put on a shelf.
+- **What:** an open shed with large orders on its wall: hundreds of plates, or 256 buckets of oil. It pays in emerald blocks and presents that one can't make (our own records, elytra, nether stars). Five ranks, each with better orders and a trophy to put on a shelf.
 - **Why:** something to do for the trains and the factory once everything is built.
 - **Also:** monsters hit by a sentry gun are now thrown away from it instead of anywhere.
 - **How to get it:** a parcel office, steel plates and circuits, then planks, steel beams and corrugated iron.
@@ -416,3 +416,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** works at night over a fire. It needs no power. Cactus and kelp no longer give sodium.
 - **How to get it:** mirrors of glass and iron plates, copper plates, a machine casing and adobe bricks.
 - **Not tried by hand:** a whole line from the pump to a battery bank.
+
+### Records
+- **What:** four new tunes for the phonograph, all written for this mod: Last Train (boogie), Deep Shaft (dark and slow), Harvest (a jig) and Overdrive (loud and electronic). That makes eight.
+- **Also:** they come only from the Export Depot, about every third present. The recipes out of tar, the engineer's offer and the one from the first Moon flight are gone.
+- **How to get it:** finish orders. Rank 1 has two of them, rank 5 all eight.
+- **Not tried by hand:** nobody has listened to the new ones yet.

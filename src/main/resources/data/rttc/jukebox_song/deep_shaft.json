@@ -1,0 +1,8 @@
+{
+  "sound_event": "rttc:record.deep_shaft",
+  "description": {
+    "translate": "jukebox_song.rttc.deep_shaft"
+  },
+  "length_in_seconds": 73.7,
+  "comparator_output": 5
+}

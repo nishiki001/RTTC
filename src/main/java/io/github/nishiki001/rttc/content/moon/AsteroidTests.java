@@ -124,7 +124,7 @@ public final class AsteroidTests {
     public static void largeRocketReachesTheBelt(GameTestHelper h) {
         h.assertTrue(Rocket.LARGE.reaches(Planet.BELT) && !Rocket.SMALL.reaches(Planet.BELT), "only the large one");
         int stone = 0, iron = 0;
-        for (ItemStack stack : Rocket.LARGE.cargo(Planet.BELT, h.getLevel().random, false)) {
+        for (ItemStack stack : Rocket.LARGE.cargo(Planet.BELT, h.getLevel().random)) {
             h.assertTrue(stack.is(ModItems.ASTEROID_STONE) || stack.is(Items.RAW_IRON), "not " + stack);
             stone += stack.is(ModItems.ASTEROID_STONE) ? stack.getCount() : 0;
             iron += stack.is(Items.RAW_IRON) ? stack.getCount() : 0;

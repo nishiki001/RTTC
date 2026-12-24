@@ -79,11 +79,11 @@ The Export Depot is the counter, in the middle of the front. Around it, all on t
 
 ### Rank
 
-The more orders you finish, the higher your rank, and the better the orders and the presents. Each new rank also brings a **trophy**, which nobody can make.
+The more orders you finish, the higher your rank, and the better the orders and the presents. Each new rank also brings a **trophy**, which nobody can make. About every third present is one of our own [records](Factory.md#phonograph), which come from nowhere else; higher ranks have more of them.
 
 | Rank | Finished orders | Goods in one order | Presents, for example | Trophy at its end |
 |---|---|---|---|---|
-| 1 | 0 | 2 | music discs, golden apples, name tags | Bronze |
+| 1 | 0 | 2 | golden apples, name tags, saddles | Bronze |
 | 2 | 2 | 3 | tridents, sponges, nautilus shells | Gold |
 | 3 | 5 | 3 | a heart of the sea, echo shards | Titanium |
 | 4 | 10 | 4 | enchanted golden apples, shulker shells | Niobium |
@@ -147,6 +147,6 @@ This is the **Drafting Table**. A villager without a job who finds one becomes a
 | Apprentice | 10 Bronze Ingots | Hammer (3), Gauge (4) |
 | Journeyman | 8 Steel Ingots | Circuit (4), Station Clock (5) |
 | Expert | 4 Circuits | Battery (10), Paint Sprayer (8) |
-| Master | | Electric Drill (32), Linking Tool (16), a record (12) |
+| Master | | Electric Drill (32), Linking Tool (16) |
 
 Like every villager, one offers only two of these at each level.

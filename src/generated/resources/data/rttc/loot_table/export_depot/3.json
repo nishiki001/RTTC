@@ -6,7 +6,8 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:heart_of_the_sea"
+          "name": "minecraft:heart_of_the_sea",
+          "weight": 12
         },
         {
           "type": "minecraft:item",
@@ -21,11 +22,43 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:echo_shard"
+          "name": "minecraft:echo_shard",
+          "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:trident"
+          "name": "minecraft:trident",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_waltz",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_last_train",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_night_shift",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_assembly_line",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_deep_shaft",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_harvest",
+          "weight": 3
         }
       ],
       "rolls": 2.0

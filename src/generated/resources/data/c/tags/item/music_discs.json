@@ -1,8 +1,12 @@
 {
   "values": [
     "rttc:record_waltz",
+    "rttc:record_last_train",
     "rttc:record_night_shift",
     "rttc:record_assembly_line",
-    "rttc:record_moonlight"
+    "rttc:record_deep_shaft",
+    "rttc:record_harvest",
+    "rttc:record_moonlight",
+    "rttc:record_overdrive"
   ]
 }

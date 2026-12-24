@@ -99,7 +99,6 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO + FreightHolds.SIZE, ItemStack.EMPTY);
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
-    private int flights;
     private Planet destination = Planet.MOON;
     /** Where it brings travellers on each planet. */
     private final Map<Planet, BlockPos> capsules = new EnumMap<>(Planet.class);
@@ -444,7 +443,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
             default -> {
                 this.cargo.clear();
-                List<ItemStack> brought = this.rocket.cargo(this.destination, level.random, this.destination == Planet.MOON && this.flights++ == 0);
+                List<ItemStack> brought = this.rocket.cargo(this.destination, level.random);
                 brought = Stream.concat(brought.stream(), FreightHolds.of(level.getServer()).take(GlobalPos.of(level.dimension(), this.worldPosition), this.destination, this.rocket.freight).stream()).toList();
                 for (int i = 0; i < brought.size(); i++) {
                     this.cargo.set(i, brought.get(i));
@@ -649,7 +648,6 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             tag.put("oxygen", this.oxygen.writeToNBT(registries, new CompoundTag()));
         }
         ContainerHelper.saveAllItems(tag, this.cargo, registries);
-        tag.putInt("flights", this.flights);
         this.capsules.forEach((planet, pos) -> tag.put("capsule_" + planet.name(), NbtUtils.writeBlockPos(pos)));
     }
 
@@ -679,7 +677,6 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         this.oxygen.readFromNBT(registries, tag.getCompound("oxygen"));
         this.cargo.clear();
         ContainerHelper.loadAllItems(tag, this.cargo, registries);
-        this.flights = tag.getInt("flights");
         this.capsules.clear();
         for (Planet planet : Planet.values()) {
             NbtUtils.readBlockPos(tag, "capsule_" + planet.name()).ifPresent(pos -> this.capsules.put(planet, pos));

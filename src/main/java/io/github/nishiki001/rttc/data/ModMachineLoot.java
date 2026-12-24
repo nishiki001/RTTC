@@ -5,11 +5,11 @@ import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -17,7 +17,6 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -46,19 +45,19 @@ record ModMachineLoot(HolderLookup.Provider registries) implements LootTableSubP
                 new Ore(Items.REDSTONE, 60, 3, 5), new Ore(Items.DIAMOND, 10, 1, 1)));
     }
 
-    /** Only what one can't make, or hardly. */
+    /** Only what one can't make, or hardly: goods of this rank, and about every third time one of our records, up to those of this rank. */
     private static LootTable.Builder presents(int rank) {
+        List<LootPoolSingletonContainer.Builder<?>> goods = switch (rank) {
+            case 1 -> List.of(item(Items.EXPERIENCE_BOTTLE, 16, 32), item(Items.NAME_TAG, 2, 3), item(Items.SADDLE, 1, 1), item(Items.GOLDEN_APPLE, 2, 4));
+            case 2 -> List.of(item(Items.EXPERIENCE_BOTTLE, 16, 32), item(Items.NAME_TAG, 2, 3), item(Items.GOLDEN_APPLE, 2, 4), item(Items.NAUTILUS_SHELL, 2, 5), item(Items.SPONGE, 4, 8), item(Items.TRIDENT, 1, 1));
+            case 3 -> List.of(item(Items.HEART_OF_THE_SEA, 1, 1), item(Items.ECHO_SHARD, 3, 6), item(Items.TRIDENT, 1, 1));
+            case 4 -> List.of(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1), item(Items.WITHER_SKELETON_SKULL, 1, 1), item(Items.SHULKER_SHELL, 2, 4));
+            default -> List.of(item(Items.NETHER_STAR, 1, 1), item(Items.ELYTRA, 1, 1), item(Items.DRAGON_HEAD, 1, 1), item(Items.ENCHANTED_GOLDEN_APPLE, 2, 4), item(Items.HEAVY_CORE, 1, 1));
+        };
+        int records = ExportDepotBlockEntity.records(rank);
         LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(2));
-        switch (rank) {
-            case 1 -> pool.add(TagEntry.expandTag(ItemTags.CREEPER_DROP_MUSIC_DISCS));
-            case 2 -> pool.add(TagEntry.expandTag(ItemTags.CREEPER_DROP_MUSIC_DISCS)).add(item(Items.NAUTILUS_SHELL, 2, 5)).add(item(Items.SPONGE, 4, 8)).add(item(Items.TRIDENT, 1, 1));
-            case 3 -> pool.add(item(Items.HEART_OF_THE_SEA, 1, 1)).add(item(Items.ECHO_SHARD, 3, 6)).add(item(Items.TRIDENT, 1, 1));
-            case 4 -> pool.add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1)).add(item(Items.WITHER_SKELETON_SKULL, 1, 1)).add(item(Items.SHULKER_SHELL, 2, 4));
-            default -> pool.add(item(Items.NETHER_STAR, 1, 1)).add(item(Items.ELYTRA, 1, 1)).add(item(Items.DRAGON_HEAD, 1, 1)).add(item(Items.ENCHANTED_GOLDEN_APPLE, 2, 4)).add(item(Items.HEAVY_CORE, 1, 1));
-        }
-        if (rank <= 2) {
-            pool.add(item(Items.EXPERIENCE_BOTTLE, 16, 32)).add(item(Items.NAME_TAG, 2, 3)).add(item(Items.SADDLE, 1, 1)).add(item(Items.GOLDEN_APPLE, 2, 4));
-        }
+        goods.forEach(entry -> pool.add(entry.setWeight(2 * records)));
+        ModItems.RECORDS.subList(0, records).forEach(record -> pool.add(item(record, 1, 1).setWeight(goods.size())));
         return LootTable.lootTable().withPool(pool);
     }
 

@@ -4,11 +4,13 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -16,13 +18,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -114,7 +119,14 @@ public final class ExportTests {
                 h.assertTrue(order.stream().filter(line -> line.fluid != null).count() <= 1, "one fluid at most");
                 h.assertTrue(order.stream().noneMatch(line -> line.icon().isEmpty()), "all of them have a picture");
             }
-            h.assertTrue(h.getLevel().getServer().reloadableRegistries().getLootTable(ExportDepotBlockEntity.presents(rank)) != LootTable.EMPTY, "presents for rank " + rank);
+            LootTable presents = h.getLevel().getServer().reloadableRegistries().getLootTable(ExportDepotBlockEntity.presents(rank));
+            List<Item> records = ModItems.RECORDS.stream().map(DeferredItem::get).toList();
+            int last = ExportDepotBlockEntity.records(rank);
+            for (int i = 0; i < 100; i++) {
+                List<ItemStack> given = presents.getRandomItems(new LootParams.Builder(h.getLevel()).create(LootContextParamSets.EMPTY));
+                h.assertTrue(given.size() == 2, "two presents, got " + given);
+                h.assertTrue(given.stream().allMatch(stack -> stack.has(DataComponents.JUKEBOX_PLAYABLE) == records.contains(stack.getItem()) && records.indexOf(stack.getItem()) < last), "only our own records, and only those of rank " + rank + ", got " + given);
+            }
         }
         h.succeed();
     }

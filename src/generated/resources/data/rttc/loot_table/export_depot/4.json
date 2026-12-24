@@ -6,11 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:enchanted_golden_apple"
+          "name": "minecraft:enchanted_golden_apple",
+          "weight": 14
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wither_skeleton_skull"
+          "name": "minecraft:wither_skeleton_skull",
+          "weight": 14
         },
         {
           "type": "minecraft:item",
@@ -25,7 +27,43 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:shulker_shell"
+          "name": "minecraft:shulker_shell",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_waltz",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_last_train",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_night_shift",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_assembly_line",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_deep_shaft",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_harvest",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rttc:record_moonlight",
+          "weight": 3
         }
       ],
       "rolls": 2.0

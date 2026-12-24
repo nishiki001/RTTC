@@ -52,6 +52,30 @@
       }
     ]
   },
+  "record.deep_shaft": {
+    "sounds": [
+      {
+        "name": "rttc:record/deep_shaft",
+        "stream": true
+      }
+    ]
+  },
+  "record.harvest": {
+    "sounds": [
+      {
+        "name": "rttc:record/harvest",
+        "stream": true
+      }
+    ]
+  },
+  "record.last_train": {
+    "sounds": [
+      {
+        "name": "rttc:record/last_train",
+        "stream": true
+      }
+    ]
+  },
   "record.moonlight": {
     "sounds": [
       {
@@ -64,6 +88,14 @@
     "sounds": [
       {
         "name": "rttc:record/night_shift",
+        "stream": true
+      }
+    ]
+  },
+  "record.overdrive": {
+    "sounds": [
+      {
+        "name": "rttc:record/overdrive",
         "stream": true
       }
     ]

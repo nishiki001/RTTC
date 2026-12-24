@@ -182,7 +182,6 @@ A Moon Crystal with Glass on its four sides makes 4. As bright as glowstone, wit
 
 - **24 to 40 Moon Rocks**
 - **4 to 8 Moon Cheese**: good food, and you fall slowly for 30 seconds after it
-- from the first flight, the **Record from the Moon** for the [phonograph](Factory.md#phonograph)
 
 ### Moon Boots
 

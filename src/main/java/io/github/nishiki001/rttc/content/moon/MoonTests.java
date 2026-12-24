@@ -146,13 +146,12 @@ public final class MoonTests {
                     control.skip(200);
                 }).thenExecuteAfter(2, () -> {
                     h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && control.built() == 1, "home, in one piece");
-                    int rocks = 0, records = 0;
+                    int rocks = 0;
                     for (int slot = 0; slot < control.items.getSlots(); slot++) {
                         ItemStack stack = control.items.extractItem(slot, 64, false);
                         rocks += stack.is(ModItems.MOON_ROCK) ? stack.getCount() : 0;
-                        records += stack.is(ModItems.RECORDS.getLast()) ? 1 : 0;
                     }
-                    h.assertTrue(rocks >= 24 && rocks <= 40 && records == 1, rocks + " rocks, " + records + " records");
+                    h.assertTrue(rocks >= 24 && rocks <= 40, rocks + " rocks");
                     h.assertTrue(left(control, new ItemStack(ModItems.COFFEE.get(), 4)) == 0, "the coffee is gone");
                 }).thenSucceed();
     }
@@ -588,16 +587,15 @@ public final class MoonTests {
         });
         h.runAfterDelay(28, () -> {
             h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.ON_THE_PAD && control.built() == 1 && control.rocket() == Rocket.LARGE, "home intact");
-            int rocks = 0, cheese = 0, crystals = 0, records = 0;
+            int rocks = 0, cheese = 0, crystals = 0;
             for (int slot = 0; slot < control.items.getSlots(); slot++) {
                 ItemStack stack = control.items.extractItem(slot, 64, false);
                 rocks += stack.is(ModItems.MOON_ROCK) ? stack.getCount() : 0;
                 cheese += stack.is(ModItems.MOON_CHEESE) ? stack.getCount() : 0;
                 crystals += stack.is(ModItems.MOON_CRYSTAL) ? stack.getCount() : 0;
-                records += stack.is(ModItems.RECORDS.getLast()) ? 1 : 0;
             }
-            h.assertTrue(rocks >= 48 && rocks <= 80 && cheese >= 8 && cheese <= 16 && crystals >= 2 && crystals <= 4 && records == 1,
-                    rocks + " rocks, " + cheese + " cheese, " + crystals + " crystals, " + records + " records");
+            h.assertTrue(rocks >= 48 && rocks <= 80 && cheese >= 8 && cheese <= 16 && crystals >= 2 && crystals <= 4,
+                    rocks + " rocks, " + cheese + " cheese, " + crystals + " crystals");
             h.assertTrue(left(control, new ItemStack(ModItems.COFFEE.get(), 8)) == 0, "large supplies were used up");
             clearPad(h);
             h.succeed();

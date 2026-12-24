@@ -145,7 +145,7 @@ public final class ReachableTests {
 
         // far away; on the first flight, on foot, and what stands in the ruins there, because nothing else brings potatoes to Mars
         step(rocket(Rocket.SMALL, ModFluids.ROCKET_FUEL.source.get()), MOON);
-        step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE, ModItems.RECORDS.getLast());
+        step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE);
         step(rocket(Rocket.LARGE, ModFluids.ROCKET_FUEL.source.get(), ModFluids.OXYGEN.get(), MOON), MARS, BELT);
         step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
         step(List.of(BELT), ModItems.STAR_CRYSTAL, ModItems.ASTEROID_STONE);
@@ -166,6 +166,7 @@ public final class ReachableTests {
         step(List.of(ModBlocks.FUEL_PUMP, ModFluids.DEUTERIUM.get(), ModItems.EMPTY_BALLOON), ModItems.BALLOON);
         step(List.of(ModItems.WRAPPING_PAPER), ModItems.PRESENT);
         step(List.of(ModItems.MOWER, ModFluids.DIESEL.bucket), ModItems.LAWN);
+        ModItems.RECORDS.forEach(record -> step(List.of(built(ModBlocks.EXPORT_DEPOT.get())), record));
         ModItems.TROPHIES.forEach(trophy -> step(List.of(built(ModBlocks.EXPORT_DEPOT.get())), trophy));
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block instanceof MultiblockController controller) {

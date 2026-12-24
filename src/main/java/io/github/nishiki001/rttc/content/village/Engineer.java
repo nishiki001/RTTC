@@ -39,7 +39,6 @@ public final class Engineer {
         trades.get(2).addAll(List.<ItemListing>of(new EmeraldForItems(ModItems.BRONZE_INGOT, 10, NORMAL, 10), new ItemsForEmeralds(ModItems.HAMMER.get(), 3, 1, NORMAL, 5), new ItemsForEmeralds(ModItems.GAUGE.get(), 4, 1, NORMAL, 5)));
         trades.get(3).addAll(List.<ItemListing>of(new EmeraldForItems(ModItems.STEEL_INGOT, 8, NORMAL, 20), new ItemsForEmeralds(ModItems.CIRCUIT.get(), 4, 1, NORMAL, 10), new ItemsForEmeralds(ModItems.STATION_CLOCK.get(), 5, 1, NORMAL, 10)));
         trades.get(4).addAll(List.<ItemListing>of(new EmeraldForItems(ModItems.CIRCUIT, 4, NORMAL, 30), new ItemsForEmeralds(ModItems.BATTERY.get(), 10, 1, SELDOM, 15), new ItemsForEmeralds(ModItems.PAINT_SPRAYER.get(), 8, 1, SELDOM, 15)));
-        trades.get(5).addAll(List.<ItemListing>of(new ItemsForEmeralds(ModItems.ELECTRIC_DRILL.get(), 32, 1, SELDOM, 30), new ItemsForEmeralds(ModItems.RECORDS.getFirst().get(), 12, 1, SELDOM, 30),
-                new ItemsForEmeralds(ModItems.LINKING_TOOL.get(), 16, 1, SELDOM, 30)));
+        trades.get(5).addAll(List.<ItemListing>of(new ItemsForEmeralds(ModItems.ELECTRIC_DRILL.get(), 32, 1, SELDOM, 30), new ItemsForEmeralds(ModItems.LINKING_TOOL.get(), 16, 1, SELDOM, 30)));
     }
 }

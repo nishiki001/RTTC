@@ -686,3 +686,4 @@
 - 2026-12-24: **Terraformer** takes 1 MJ for each place (was 5 kJ) through Bank Terminals (Anton: work for the lightning tower or the fusion reactor), at most 4 MW.
 - 2026-12-24: Vanilla's **crafter** can't be made any more (Anton): the Automatic Workbench does that. The block still exists, only its recipe is gone.
 - 2026-12-24: **Sodium** comes only from brine (Anton: like Mekanism does it, no cactus); kelp went, too, so that there is one way in every world. Salt itself is no item: nothing else would need it.
+- 2026-12-24: **Records only from the Export Depot** (Anton). Higher ranks keep the records of the lower ones, because a rank never goes down again and the others would be lost. "Jetstream!" stays out until its artist says yes.

@@ -242,7 +242,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SEQUENCER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SEQUENCER);
     public static final DeferredItem<BlockItem> TOY_RAILS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TOY_RAILS);
     public static final DeferredItem<Item> TOY_TRAIN = ModRegistries.ITEMS.registerSimpleItem("toy_train", new Item.Properties().stacksTo(1));
-    public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line", "moonlight").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
+    /** In the order in which the export depot, the only place that has them, begins to give them. */
+    public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "last_train", "night_shift", "assembly_line", "deep_shaft", "harvest", "moonlight", "overdrive").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
     public static final DeferredItem<BlockItem> COFFEE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COFFEE_MACHINE);

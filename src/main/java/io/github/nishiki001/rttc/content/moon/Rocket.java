@@ -106,7 +106,7 @@ public enum Rocket {
     }
 
     /** What comes back from a flight. Never niobium or star crystals: for those somebody has to go there. */
-    List<ItemStack> cargo(Planet from, RandomSource random, boolean firstFlight) {
+    List<ItemStack> cargo(Planet from, RandomSource random) {
         List<ItemStack> out = new ArrayList<>();
         if (from == Planet.MARS) {
             add(out, ModItems.MARS_STONE.get(), this.rocks + random.nextInt(this.moreRocks));
@@ -125,9 +125,6 @@ public enum Rocket {
         }
         if (this.dust > 0) {
             add(out, ModItems.MOON_DUST.get(), this.dust + random.nextInt(this.moreDust));
-        }
-        if (firstFlight) {
-            out.add(ModItems.RECORDS.getLast().toStack());
         }
         return out;
     }

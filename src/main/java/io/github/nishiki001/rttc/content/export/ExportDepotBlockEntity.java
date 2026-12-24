@@ -171,6 +171,11 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
         close(level);
     }
 
+    /** How many of our records this rank can get, the first ones on the list. */
+    public static int records(int rank) {
+        return Math.min(2 * rank, rank + 3);
+    }
+
     /** The loot table with the presents for this rank. */
     public static ResourceKey<LootTable> presents(int rank) {
         return ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("export_depot/" + rank));
