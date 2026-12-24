@@ -1,0 +1,56 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_water"
+      },
+      "when": {
+        "filled": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_wall",
+        "uvlock": true
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_wall",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_wall",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/hot_tub_wall",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "false"
+      }
+    }
+  ]
+}

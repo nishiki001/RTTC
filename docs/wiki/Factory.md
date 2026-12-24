@@ -331,6 +331,25 @@ Makes 4. Any wool will do. **Jump on it, and it throws you higher each time**, u
 
 Makes 2. **Right-click it to sit down**, and sneak to get up. Several side by side are one long sofa. Dye changes its colour.
 
+## Hot Tub
+
+![A hot tub in a wooden deck](images/hot_tub.png)
+
+**4 Hot Tubs**
+
+| | | |
+|---|---|---|
+| Treated Planks | | Treated Planks |
+| Iron Plate | Treated Planks | Iron Plate |
+
+Put them side by side, and they are **one large tub**, up to 36 blocks. Then
+
+1. fill it with **one bucket of water**,
+2. make it warm: fire, lava, magma or a lit campfire, furnace or boiler **below any of its blocks** is enough for all of it,
+3. right-click to sit down, and sneak to get out.
+
+Warm water **heals** as long as you sit in it, and twice as fast when a friend sits in it with you.
+
 ## Smoke Machine
 
 | | | |

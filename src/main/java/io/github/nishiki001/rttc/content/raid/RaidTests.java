@@ -134,19 +134,19 @@ public final class RaidTests {
         });
     }
 
-    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_alone", timeoutTicks = 200)
+    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_alone", timeoutTicks = 1200)
     public static void raidNeedsSkyAndPlayers(GameTestHelper h) {
         RaidSirenBlockEntity siren = siren(h);
+        BlockPos above = h.absolutePos(SIREN.above());
         h.setBlock(SIREN.above(2), Blocks.STONE);
-        h.runAfterDelay(20, () -> {
-            h.assertFalse(siren.sound(), "not under a roof");
-            h.setBlock(SIREN.above(2), Blocks.AIR);
-            h.runAfterDelay(20, () -> h.assertTrue(siren.sound(), "should begin"));
-            h.runAfterDelay(60, () -> {
-                h.assertFalse(siren.isActive(), "nobody is there");
-                h.succeed();
-            });
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertFalse(h.getLevel().canSeeSky(above), "its shadow takes a while"))
+                .thenExecute(() -> h.assertFalse(siren.sound(), "not under a roof"))
+                .thenExecute(() -> h.setBlock(SIREN.above(2), Blocks.AIR))
+                .thenWaitUntil(() -> h.assertTrue(h.getLevel().canSeeSky(above), "so does the light"))
+                .thenExecute(() -> h.assertTrue(siren.sound(), "should begin"))
+                .thenExecuteAfter(40, () -> h.assertFalse(siren.isActive(), "nobody is there"))
+                .thenSucceed();
     }
 
     /** One spider in a hundred would. Enough of them come here to notice that most of the time. */

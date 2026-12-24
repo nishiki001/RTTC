@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:hot_tub",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.hot_tub.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:hot_tub"
+    },
+    "title": {
+      "translate": "advancements.rttc.hot_tub.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

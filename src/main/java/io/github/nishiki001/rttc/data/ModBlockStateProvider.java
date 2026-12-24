@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
+import io.github.nishiki001.rttc.content.comfort.HotTubBlock;
 import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
@@ -410,6 +411,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         racePost();
         toyTrain();
         gallery();
+        hotTub();
         keypad();
         doorBlockWithRenderType(ModBlocks.STEEL_DOOR.get(), modLoc("block/steel_door_bottom"), modLoc("block/steel_door_top"), "cutout");
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
@@ -2407,6 +2409,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A small one, and nine parts of a big one. */
+    private void hotTub() {
+        BlockModelBuilder floor = part("hot_tub_floor", "hot_tub"), wall = part("hot_tub_wall", "hot_tub"), all = part("hot_tub", "hot_tub");
+        BlockModelBuilder water = models().getBuilder("hot_tub_water").ao(false).renderType("translucent").texture("water", mcLoc("block/water_still")).texture("particle", "#water");
+        water.element().from(0, 12, 0).to(16, 12, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#water").tintindex(0).end().end();
+        for (BlockModelBuilder model : List.of(floor, all)) {
+            box(model, "#metal", 0, 0, 0, 16, 2, 16);
+        }
+        box(wall, "#metal", 0, 2, 0, 16, 14, 2); // in the north
+        box(all, "#metal", 0, 2, 0, 16, 14, 2);
+        box(all, "#metal", 0, 2, 14, 16, 14, 16);
+        box(all, "#metal", 0, 2, 2, 2, 14, 14);
+        box(all, "#metal", 14, 2, 2, 16, 14, 14);
+        MultiPartBlockStateBuilder tub = getMultipartBuilder(ModBlocks.HOT_TUB.get()).part().modelFile(floor).addModel().end().part().modelFile(water).addModel().condition(HotTubBlock.FILLED, true).end();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            tub.part().modelFile(wall).rotationY((int) side.getOpposite().toYRot()).uvLock(true).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false);
+        }
+    }
+
     private void gallery() {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];

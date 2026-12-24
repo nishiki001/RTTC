@@ -194,6 +194,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("sequencer", "phonograph", ModItems.SEQUENCER, placed(ModBlocks.SEQUENCER.get()), "Four on the Floor", "Put up a sequencer and write a tune"),
                 task("toy_train", "root", ModItems.TOY_TRAIN, has(ModItems.TOY_TRAIN), "All Aboard, Mice", "Make a toy train"),
                 task("gallery", "root", ModItems.GALLERY, placed(ModBlocks.GALLERY.get()), "Sitting Ducks", "Open a shooting gallery"),
+                task("hot_tub", "iron", ModItems.HOT_TUB, placed(ModBlocks.HOT_TUB.get()), "Bubbles", "Build a hot tub"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
                 task("keg", "farming", ModItems.KEG, has(ModItems.BREWS.values().toArray(ItemLike[]::new)), "Last Orders", "Fill a cup from a keg"),

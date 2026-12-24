@@ -224,3 +224,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** double points for quick ones; the best eight rounds, also on a display board.
 - **How to get it:** planks, wool, redstone and yellow dye.
 - **Not tried by hand:** how hard a round feels.
+
+### Hot Tub
+- **What:** a tub of any shape, warm from a fire below. Sitting in it heals, and with a friend twice as fast.
+- **How to get it:** treated planks and iron plates.
+- **Not tried by hand:** a party in a large one.

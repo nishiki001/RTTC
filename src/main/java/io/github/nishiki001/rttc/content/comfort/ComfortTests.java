@@ -4,11 +4,14 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Pig;
@@ -19,10 +22,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -206,5 +212,47 @@ public final class ComfortTests {
         h.assertBlockPresent(Blocks.AIR, AT.east());
         h.assertTrue(player.getInventory().countItem(ModItems.SLEEPING_BAG.get()) == 1 && h.getEntities(EntityType.ITEM, AT, 3).isEmpty(), "one bag, not two");
         h.succeed();
+    }
+
+    /** Two blocks are one tub: one bucket and one fire do for both. It heals, and in company better. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void hotTubWarmsFriends(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 3), next = at.east();
+        BlockPos.betweenClosed(2, 2, 2, 5, 2, 4).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        HotTubBlock block = ModBlocks.HOT_TUB.get();
+        for (BlockPos pos : List.of(at, next)) {
+            h.setBlock(pos, Block.updateFromNeighbourShapes(block.defaultBlockState(), h.getLevel(), h.absolutePos(pos)));
+        }
+        h.assertTrue(h.getBlockState(at).getValue(BlockStateProperties.EAST) && h.getBlockState(next).getValue(BlockStateProperties.WEST) && !h.getBlockState(at).getValue(BlockStateProperties.WEST), "no wall between them");
+        ServerPlayer one = h.makeMockServerPlayerInLevel(), two = h.makeMockServerPlayerInLevel();
+        one.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        h.useBlock(at, one);
+        h.assertTrue(h.getBlockState(next).getValue(HotTubBlock.FILLED), "one bucket fills both");
+        h.setBlock(at.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
+        h.assertFalse(block.isWarm(h.getLevel(), h.absolutePos(next)), "the fire is out");
+        one.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        h.useBlock(at, one);
+        h.assertTrue(one.getVehicle() instanceof SofaSeat, "sits");
+        h.runAfterDelay(HotTubBlock.LOOKS + 5, () -> {
+            h.assertFalse(one.hasEffect(MobEffects.REGENERATION), "cold water does nothing");
+            h.setBlock(at.below(), Blocks.CAMPFIRE);
+            h.assertTrue(block.isWarm(h.getLevel(), h.absolutePos(next)), "one fire warms both");
+            h.runAfterDelay(HotTubBlock.LOOKS + 5, () -> {
+                h.assertTrue(one.hasEffect(MobEffects.REGENERATION) && one.getEffect(MobEffects.REGENERATION).getAmplifier() == 0, "warm");
+                h.useBlock(next, two);
+                h.runAfterDelay(HotTubBlock.LOOKS + 5, () -> {
+                    int together = one.getEffect(MobEffects.REGENERATION).getAmplifier();
+                    one.stopRiding();
+                    Vec3 out = h.relativeVec(one.position());
+                    h.getLevel().getServer().getPlayerList().remove(two);
+                    h.getLevel().getServer().getPlayerList().remove(one);
+                    h.assertTrue(together == 1, "better in company");
+                    h.assertTrue(!h.getBlockState(BlockPos.containing(out)).is(block), "gets out at the side, not at " + out);
+                    h.setBlock(next, Blocks.AIR);
+                    h.assertFalse(h.getBlockState(at).getValue(BlockStateProperties.EAST), "a wall again");
+                    h.succeed();
+                });
+            });
+        });
     }
 }

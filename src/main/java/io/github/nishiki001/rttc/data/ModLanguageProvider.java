@@ -684,6 +684,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.finish_line", "Finish Line");
         add("block.rttc.race_post", "Race Post");
         add("block.rttc.toy_rails", "Toy Rails");
+        add("block.rttc.hot_tub", "Hot Tub");
+        add("message.rttc.hot_tub.cold", "Brr! Make a fire below the tub");
+        add("message.rttc.hot_tub.empty", "Fill it with a bucket of water");
+        add("jei.rttc.hot_tub", "Put as many side by side as you like, up to 36, and they are one tub. One bucket of water fills it, and a fire, lava, magma or a lit campfire, furnace or boiler below any of them keeps all of it warm. Right-click to sit down and sneak to get out. Warm water heals, and in company twice as fast.");
         add("block.rttc.gallery", "Shooting Gallery");
         add("block.rttc.pop_up_target", "Pop-Up Duck");
         add("message.rttc.gallery.busy", "Somebody is shooting. Wait for the next round");

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
@@ -297,6 +298,7 @@ public final class RTTCClient {
             int color = state.getValue(RoutingRailBlock.COLOR);
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : -1, ModBlocks.HOT_TUB.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->

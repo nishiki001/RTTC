@@ -328,6 +328,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TRAMPOLINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRAMPOLINE, DyedBlock.item());
     public static final DeferredItem<BedItem> SLEEPING_BAG = ModRegistries.ITEMS.register("sleeping_bag", () -> new BedItem(ModBlocks.SLEEPING_BAG.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> SOFA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOFA, DyedBlock.item());
+    public static final DeferredItem<BlockItem> HOT_TUB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HOT_TUB);
     public static final DeferredItem<BlockItem> SMOKE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKE_MACHINE, DyedBlock.item());
     public static final DeferredItem<PocketWorkbenchItem> POCKET_WORKBENCH = ModRegistries.ITEMS.registerItem("pocket_workbench", PocketWorkbenchItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BuildersWandItem> BUILDERS_WAND = ModRegistries.ITEMS.registerItem("builders_wand", BuildersWandItem::new, new Item.Properties().stacksTo(1));

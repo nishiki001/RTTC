@@ -69,7 +69,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.DART_BOARD.get(), ModBlocks.GALLERY.get(), ModBlocks.POP_UP_TARGET.get(), ModBlocks.BOWLING_PINS.get(), ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.DART_BOARD.get(), ModBlocks.HOT_TUB.get(), ModBlocks.GALLERY.get(), ModBlocks.POP_UP_TARGET.get(), ModBlocks.BOWLING_PINS.get(), ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
         ModItems.FACTORY.forEach(item -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock()));
         ModBlocks.SHEETS.forEach(sheet -> {
             tag(BlockTags.STAIRS).add(sheet.stairs().get());
@@ -99,6 +99,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.NOTICE_BOARD.get(), ModBlocks.TOY_RAILS.get(), ModBlocks.SEQUENCER.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.SHOWCASE.get(), ModBlocks.DRAFTING_TABLE.get(), ModBlocks.PARCEL_OFFICE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.WILD_NEST.get(), ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.CENTRIFUGE.get());
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
+        tag(ModTags.WARMS_HOT_TUBS).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, ModBlocks.BOILER.get());
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());

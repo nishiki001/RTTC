@@ -17,6 +17,8 @@ public final class ModTags {
     public static final TagKey<Block> BEE_FLOWERS = TagKey.create(Registries.BLOCK, RTTC.id("bee_flowers"));
     /** What a sledge slides on. */
     public static final TagKey<Block> SLEDGE_RUNS = TagKey.create(Registries.BLOCK, RTTC.id("sledge_runs"));
+    /** Under a hot tub. What can be lit has to be. */
+    public static final TagKey<Block> WARMS_HOT_TUBS = TagKey.create(Registries.BLOCK, RTTC.id("warms_hot_tubs"));
     /** What redstone cables are drawn to, besides everything that dust connects to. */
     public static final TagKey<Block> REDSTONE_CABLES_REACH = TagKey.create(Registries.BLOCK, RTTC.id("redstone_cables_reach"));
     /** Pipes, cables and shafts: things that go through a wall without letting air out of a sealed room. */
