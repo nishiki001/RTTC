@@ -66,23 +66,17 @@ public final class OddCropTests {
     public static void moonbellWaitsForTheNight(GameTestHelper h) {
         h.setBlock(AT.below(), Blocks.FARMLAND);
         h.setDayTime(6000);
-        h.runAfterDelay(2, () -> {
+        h.startSequence().thenIdle(2).thenExecute(() -> {
             h.assertFalse(grows(h, ModBlocks.MOONBELL.get()), "not by day");
             h.setDayTime(18000);
-        });
-        h.runAfterDelay(5, () -> {
+        }).thenIdle(3).thenExecute(() -> {
             h.assertTrue(grows(h, ModBlocks.MOONBELL.get()) && bonemeal(h, ModBlocks.MOONBELL.get()), "at night");
             h.setBlock(AT.above(2), Blocks.GLASS);
-        });
-        h.runAfterDelay(25, () -> { // light takes a moment
+        }).thenIdle(20).thenExecute(() -> {
             h.assertTrue(grows(h, ModBlocks.MOONBELL.get()), "also under glass");
             h.setBlock(AT.above(2), Blocks.STONE);
-        });
-        h.runAfterDelay(45, () -> {
-            h.assertFalse(grows(h, ModBlocks.MOONBELL.get()), "not under stone");
-            h.setDayTime(6000);
-            h.succeed();
-        });
+        }).thenWaitUntil(() -> h.assertFalse(grows(h, ModBlocks.MOONBELL.get()), "not under stone")) // its shadow takes a while
+                .thenExecute(() -> h.setDayTime(6000)).thenSucceed();
     }
 
     @GameTest(template = "empty")
@@ -93,14 +87,11 @@ public final class OddCropTests {
                 h.setBlock(pos, Blocks.STONE);
             }
         });
-        h.runAfterDelay(20, () -> {
-            h.assertTrue(grows(h, ModBlocks.SLIME_BULB.get()) && bonemeal(h, ModBlocks.SLIME_BULB.get()), "in the dark");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(grows(h, ModBlocks.SLIME_BULB.get()), "in the dark")).thenExecute(() -> {
+            h.assertTrue(bonemeal(h, ModBlocks.SLIME_BULB.get()), "with bone meal, too");
             h.setBlock(AT.above(), Blocks.GLOWSTONE);
-        });
-        h.runAfterDelay(40, () -> {
-            h.assertFalse(grows(h, ModBlocks.SLIME_BULB.get()) || bonemeal(h, ModBlocks.SLIME_BULB.get()), "not in the light");
-            h.succeed();
-        });
+        }).thenWaitUntil(() -> h.assertFalse(grows(h, ModBlocks.SLIME_BULB.get()), "not in the light"))
+                .thenExecute(() -> h.assertFalse(bonemeal(h, ModBlocks.SLIME_BULB.get()), "nor with bone meal")).thenSucceed();
     }
 
     @GameTest(template = "empty")

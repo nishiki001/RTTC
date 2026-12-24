@@ -275,7 +275,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a tower of 22 blocks that presses a tunnel of plasma up into the sky and sends items through it to a dock on the Moon, on Mars or in the asteroid belt, and back. It replaces the freight that rockets took home.
 - **Also:** 9 stacks each way every 5 seconds. It takes megawatts: 40 MJ to open and 1 MW to hold. Step into the tunnel, and it lifts you to the other end as well.
 - **How to get it:** titanium shells and niobium-tin coils; link both ends with a Linking Tool.
-- **Power, too:** with a Bank Terminal in its floor the dock brings up to 1 MW from home, for 1.25 J each.
+- **Power, too:** with a Bank Terminal in its floor the dock brings up to 1 MW from home, for 1.25 J each. Tried between home and the Moon.
 - **Tried in the game:** one between home and the Moon, with loads and a player both ways. Not yet: one to Mars or the belt, and a base that lives on it.
 
 ### Megawatts over land

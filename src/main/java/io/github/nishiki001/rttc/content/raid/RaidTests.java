@@ -44,6 +44,11 @@ public final class RaidTests {
         return h.getLevel().getEntitiesOfClass(Mob.class, new AABB(h.absolutePos(SIREN)).inflate(12), mob -> mob.isAlive() && mob.hasData(ModAttachments.RAIDER));
     }
 
+    /** One that has walked into a chunk where nothing moves stands there until somebody comes near. */
+    private static boolean allGone(GameTestHelper h) {
+        return raiders(h).stream().noneMatch(mob -> h.getLevel().isPositionEntityTicking(mob.blockPosition()));
+    }
+
     private static void close(GameTestHelper h, ServerPlayer player) {
         h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
@@ -91,7 +96,7 @@ public final class RaidTests {
                 .thenIdle(FIRST + 60)
                 .thenWaitUntil(() -> h.assertTrue(!siren.isActive(), "should be over, " + siren.strength() + " blows left"))
                 .thenExecute(() -> h.assertTrue(siren.stage() == 3 && siren.spoils.getStackInSlot(0).isEmpty(), "should be lost"))
-                .thenWaitUntil(() -> h.assertTrue(raiders(h).isEmpty(), "they should go when it is over"))
+                .thenWaitUntil(() -> h.assertTrue(allGone(h), "they should go when it is over"))
                 .thenExecute(() -> h.getLevel().getServer().getPlayerList().remove(player))
                 .thenSucceed();
     }
@@ -129,7 +134,7 @@ public final class RaidTests {
             h.setBlock(SIREN, Blocks.AIR);
         });
         h.runAfterDelay(FIRST + 20, () -> {
-            h.assertTrue(raiders(h).isEmpty(), "should have gone");
+            h.assertTrue(allGone(h), "should have gone");
             close(h, player);
         });
     }

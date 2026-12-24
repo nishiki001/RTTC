@@ -90,7 +90,7 @@ public final class FarmingTests {
         use(h, rice, GROUND);
         h.assertBlockPresent(ModBlocks.RICE.get(), WATER);
         h.assertTrue(rice.isEmpty() && h.getBlockState(WATER).getFluidState().isSource(), "should be planted, and the water should stay");
-        h.runAfterDelay(20, () -> { // the light needs a moment
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(h.getLevel().getRawBrightness(h.absolutePos(TOP), 0) >= 9, "the light needs a moment")).thenExecute(() -> {
             for (int harvest = 0; harvest < 2; harvest++) {
                 randomTicks(h, WATER, 400);
                 h.assertBlockPresent(ModBlocks.RICE_EARS.get(), TOP);
@@ -102,8 +102,7 @@ public final class FarmingTests {
                 h.destroyBlock(TOP);
                 h.assertBlockPresent(ModBlocks.RICE.get(), WATER);
             }
-            h.succeed();
-        });
+        }).thenSucceed();
     }
 
     @GameTest(template = EMPTY)
