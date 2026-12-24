@@ -694,7 +694,7 @@ public final class ScheduleTests {
     public static void routeCanBeVeryLong(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int wide = 125, rows = 200;
-        BlockPos corner = h.absolutePos(new BlockPos(0, 60, 200)), last = corner.south(2 * (rows - 1)).east(1);
+        BlockPos corner = h.absolutePos(new BlockPos(0, 60, 2000)), last = corner.south(2 * (rows - 1)).east(1);
         List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(corner.offset(-2, 0, -2)), new ChunkPos(corner.offset(wide + 2, 0, 2 * rows + 2))).toList();
         chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
         RouteSearch[] search = new RouteSearch[1];

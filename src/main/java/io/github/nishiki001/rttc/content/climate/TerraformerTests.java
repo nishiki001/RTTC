@@ -23,6 +23,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.MushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -121,7 +122,7 @@ public final class TerraformerTests {
         int tried = 0;
         for (Block block : BuiltInRegistries.BLOCK) {
             BlockState state = block.defaultBlockState();
-            if (state.isAir() || land.contains(block) || block == Blocks.SUGAR_CANE) { // that has a test of its own
+            if (state.isAir() || land.contains(block) || block == Blocks.SUGAR_CANE || block instanceof MushroomBlock) { // cane has a test of its own, and daylight kills mushrooms
                 continue;
             }
             for (BlockPos pos : BlockPos.betweenClosed(corner.offset(0, -4, 0), corner.offset(3, 9, 3))) {

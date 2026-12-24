@@ -195,6 +195,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the dam can be on either side of the bearing. An alternator now makes do with less than 16000 Nm.
 - **How to get it:** two water wheels, steel and a circuit, plus casings and stone bricks.
 - **Put right since:** from the seventh turbine on, those at one lake got little or no water, however large it was. Now a lake fills as many as it is large enough for (tested with 12).
+- **Flood Gate, put right since:** a lake of full width and more than 15 blocks deep never got full, and the gate said it was. Now it fills any depth (tested with 24).
 - **Not tried by hand:** listening to it, and two wheels side by side at one lake.
 
 ### No Dead Ends

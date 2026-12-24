@@ -861,7 +861,7 @@ public final class TrainTests {
     public static void signalSeesCartInTheMiddle(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int rails = 3000;
-        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 240), east = west.east(rails);
+        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 2800), east = west.east(rails);
         List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(west), new ChunkPos(east)).toList();
         chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
         AbstractMinecart[] carts = new AbstractMinecart[2];
@@ -888,6 +888,9 @@ public final class TrainTests {
                     carts[1].discard();
                     h.assertTrue(signals.enter(level, train, west, Direction.EAST) == 0, "free without it");
                     carts[0].discard();
+                    for (int x = 0; x <= rails; x++) {
+                        level.setBlock(west.east(x), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    }
                     chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
                 }).thenSucceed();
     }

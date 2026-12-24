@@ -4,12 +4,12 @@ import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import it.unimi.dsi.fastutil.ints.IntArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.longs.LongHeapPriorityQueue;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.BitSet;
+import java.util.Comparator;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -28,8 +28,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** The opposite of the pump: puts down block after block, the lowest first, never higher than right below itself. */
 public class FloodGateBlockEntity extends BlockEntity implements Described {
-    /** How far to the sides it fills, and how many blocks it looks at for that. */
-    public static final int REACH = 16, MOST = 16384;
+    /** How far to the sides it fills. */
+    public static final int REACH = 16;
+    private static final int WIDE = 2 * REACH + 1, LAYER = WIDE * WIDE;
+    /** The places of one layer. */
+    private static final int[] FAR_FIRST = IntStream.range(0, LAYER).boxed().sorted(Comparator.comparingInt(FloodGateBlockEntity::far).reversed()).mapToInt(Integer::intValue).toArray();
     private static final int INTERVAL = 10, BUCKETS = 4;
     /** How long it waits when there is nothing left to fill: longer each time, because a full lake mostly stays full. */
     private static final int REST = 200, LONGEST_REST = 3200;
@@ -105,41 +108,67 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
         return state.getBlock() instanceof LiquidBlock && state.getFluidState().getType().isSame(fluid);
     }
 
-    /** Everything that is connected with the block below, also through what is full already. It goes down before it goes to the sides. */
+    /** Everything that is connected with the block below, also through what is full already. */
     private void findPlaces(ServerLevel level, Fluid fluid) {
         BlockPos start = this.worldPosition.below();
-        LongSet seen = new LongOpenHashSet();
-        LongHeapPriorityQueue queue = new LongHeapPriorityQueue((a, b) -> {
-            int byHeight = Integer.compare(BlockPos.getY(a), BlockPos.getY(b));
-            return byHeight != 0 ? byHeight : Double.compare(far(start, a), far(start, b));
-        });
-        seen.add(start.asLong());
-        queue.enqueue(start.asLong());
+        BitSet seen = new BitSet(), room = new BitSet(); // by layers from the start down
+        IntArrayFIFOQueue queue = new IntArrayFIFOQueue();
+        int first = REACH * WIDE + REACH;
+        seen.set(first);
+        queue.enqueue(first);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         while (!queue.isEmpty()) {
-            BlockPos pos = BlockPos.of(queue.dequeueLong());
+            int place = queue.dequeueInt(), x = place % WIDE, z = place / WIDE % WIDE;
+            at(start, place, pos);
             LevelChunk chunk = level.isOutsideBuildHeight(pos) ? null : BlockNetworks.loadedChunk(level, pos);
             BlockState state = chunk == null ? null : chunk.getBlockState(pos);
-            if (state == null || !isRoom(state, fluid) && !isSame(state, fluid)) {
+            if (state == null) {
                 continue;
             }
             if (isRoom(state, fluid)) {
-                this.places.add(pos.asLong());
+                room.set(place);
+            } else if (!isSame(state, fluid)) {
+                continue;
             }
-            for (Direction side : Direction.values()) {
-                BlockPos next = pos.relative(side);
-                if (seen.size() < MOST && next.getY() <= start.getY() && Math.abs(next.getX() - start.getX()) <= REACH && Math.abs(next.getZ() - start.getZ()) <= REACH && seen.add(next.asLong())) {
-                    queue.enqueue(next.asLong());
+            visit(place + LAYER, seen, queue);
+            if (place >= LAYER) {
+                visit(place - LAYER, seen, queue);
+            }
+            if (x > 0) {
+                visit(place - 1, seen, queue);
+            }
+            if (x < WIDE - 1) {
+                visit(place + 1, seen, queue);
+            }
+            if (z > 0) {
+                visit(place - WIDE, seen, queue);
+            }
+            if (z < WIDE - 1) {
+                visit(place + WIDE, seen, queue);
+            }
+        }
+        for (int layer = 0; layer < room.length(); layer += LAYER) { // the lowest and closest last
+            for (int column : FAR_FIRST) {
+                if (room.get(layer + column)) {
+                    this.places.add(at(start, layer + column, pos).asLong());
                 }
             }
         }
-        this.places.sort((a, b) -> {
-            int byHeight = Integer.compare(BlockPos.getY(b), BlockPos.getY(a));
-            return byHeight != 0 ? byHeight : Double.compare(far(start, b), far(start, a));
-        });
     }
 
-    private static double far(BlockPos start, long pos) {
-        int x = BlockPos.getX(pos) - start.getX(), z = BlockPos.getZ(pos) - start.getZ();
+    private static void visit(int place, BitSet seen, IntArrayFIFOQueue queue) {
+        if (!seen.get(place)) {
+            seen.set(place);
+            queue.enqueue(place);
+        }
+    }
+
+    private static BlockPos at(BlockPos start, int place, BlockPos.MutableBlockPos pos) {
+        return pos.setWithOffset(start, place % WIDE - REACH, -(place / LAYER), place / WIDE % WIDE - REACH);
+    }
+
+    private static int far(int column) {
+        int x = column % WIDE - REACH, z = column / WIDE - REACH;
         return x * x + z * z;
     }
 

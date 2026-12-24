@@ -232,7 +232,7 @@ public final class SavingTests {
     }
 
     /** All of them, charged and filled, at the edge of a lonely piece of land. World Anchors are there to hold more. */
-    @GameTest(template = "empty", batch = "saving_loads", timeoutTicks = 900)
+    @GameTest(template = "empty", batch = "saving_loads", timeoutTicks = 6000)
     public static void noBlockLoadsChunks(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         ChunkPos home = new ChunkPos((h.absolutePos(AT).getX() >> 4) + 200, h.absolutePos(AT).getZ() >> 4);

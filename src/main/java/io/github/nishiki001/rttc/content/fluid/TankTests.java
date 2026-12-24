@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
@@ -35,6 +37,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class TankTests {
     private static final String EMPTY = "empty";
     private static final BlockPos TANK = new BlockPos(2, 2, 2);
+
+    private static final int STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private TankTests() {}
 
@@ -134,6 +138,32 @@ public final class TankTests {
             h.assertTrue(inlet.getFluidInTank(0).getAmount() == 1000 && h.getBlockState(gate.east()).isAir(), "one bucket is left, and nothing is beside the gate");
             h.succeed();
         });
+    }
+
+    /** As wide as it reaches and 24 deep. All is full already but the start and one place far from it. */
+    @GameTest(template = EMPTY, batch = "flood_gate_deep", timeoutTicks = 400)
+    public static void floodGateFillsADeepLake(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int reach = FloodGateBlockEntity.REACH, deep = 24;
+        BlockPos gate = h.absolutePos(new BlockPos(0, 90, 1600)), top = gate.below(), corner = top.offset(-reach, 1 - deep, -reach), far = top.offset(reach, 0, reach);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(gate), 2).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        FloodGateBlockEntity[] flood = new FloodGateBlockEntity[1];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(corner.offset(-1, -1, -1), top.offset(reach + 1, 0, reach + 1)).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), STILL));
+                    BlockPos.betweenClosed(corner, top.offset(reach, 0, reach)).forEach(pos -> level.setBlock(pos, Blocks.LAVA.defaultBlockState(), STILL));
+                    List.of(top, far).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL));
+                    level.setBlock(gate, ModBlocks.FLOOD_GATE.get().defaultBlockState(), STILL);
+                    flood[0] = (FloodGateBlockEntity) level.getBlockEntity(gate);
+                    flood[0].inlet.fill(new FluidStack(Fluids.LAVA, 4000), IFluidHandler.FluidAction.EXECUTE);
+                })
+                .thenWaitUntil(() -> h.assertTrue(level.getFluidState(top).isSourceOfType(Fluids.LAVA) && level.getFluidState(far).isSourceOfType(Fluids.LAVA), "should fill the top, says " + flood[0].describe().getString()))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(corner.offset(-1, -1, -1), gate.offset(reach + 1, 0, reach + 1)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                }).thenSucceed();
     }
 
     private static boolean isLava(GameTestHelper h, BlockPos pos) {

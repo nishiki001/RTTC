@@ -123,7 +123,7 @@ public final class DamTests {
     public static void manyTurbinesShareALake(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int turbines = 12;
-        BlockPos from = h.absolutePos(new BlockPos(0, 60, 200)), to = from.offset(35, 9, 35);
+        BlockPos from = h.absolutePos(new BlockPos(0, 60, 1200)), to = from.offset(35, 9, 35);
         List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(from.offset(-1, 0, -1)), new ChunkPos(to.offset(1, 0, 1))).toList();
         chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
         h.startSequence()
