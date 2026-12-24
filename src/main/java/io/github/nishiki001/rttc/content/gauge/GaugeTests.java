@@ -27,6 +27,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -284,6 +285,38 @@ public final class GaugeTests {
         h.setBlock(pos.above(), Blocks.REDSTONE_BLOCK);
         h.assertBlockProperty(pos, TowerBellBlock.POWERED, true);
         h.succeed();
+    }
+
+    /** Three calls when a part of the day begins, but none at midnight, and a pulse through the wall with each. */
+    @GameTest(template = "empty")
+    public static void cuckooCallsThreeTimesADay(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3), lamp = new BlockPos(3, 2, 5);
+        h.setBlock(pos.south(), Blocks.STONE);
+        h.setBlock(lamp, Blocks.REDSTONE_LAMP);
+        h.setBlock(pos, ModBlocks.CUCKOO_CLOCK.get().defaultBlockState()); // looks north
+        CuckooClockBlockEntity clock = h.getBlockEntity(pos);
+        h.assertTrue(calls(clock, 5000) == 0, "has only just begun to look");
+        h.assertTrue(calls(clock, 6100) == 3, "noon");
+        h.assertTrue(calls(clock, 12000) == 0, "too early for bed");
+        clock.look(12600);
+        h.assertBlockProperty(lamp, RedstoneLampBlock.LIT, true);
+        h.assertTrue(calls(clock, 12600) == 2, "dusk");
+        h.assertBlockProperty(pos, CuckooClockBlock.OPEN, false);
+        h.assertTrue(calls(clock, 18100) == 0, "midnight");
+        h.assertTrue(calls(clock, 24000) == 3, "dawn");
+        clock.look(30100);
+        h.setBlock(pos, Blocks.AIR); // with the bird out
+        h.succeedWhen(() -> h.assertBlockProperty(lamp, RedstoneLampBlock.LIT, false));
+    }
+
+    private static int calls(CuckooClockBlockEntity clock, long time) {
+        int calls = 0;
+        for (int i = 0; i < 10; i++) {
+            boolean before = clock.getBlockState().getValue(CuckooClockBlock.OPEN);
+            clock.look(time);
+            calls += !before && clock.getBlockState().getValue(CuckooClockBlock.OPEN) ? 1 : 0;
+        }
+        return calls;
     }
 
     /** After twenty looks at the same hour. */

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlock;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
@@ -725,6 +726,8 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(AlarmBlock.POWERED) ? 9 : 0)));
     public static final DeferredBlock<TowerBellBlock> TOWER_BELL = ModRegistries.BLOCKS.register("tower_bell",
             () -> new TowerBellBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(3, 6).sound(SoundType.ANVIL).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<CuckooClockBlock> CUCKOO_CLOCK = ModRegistries.BLOCKS.register("cuckoo_clock",
+            () -> new CuckooClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<StationClockBlock> STATION_CLOCK = ModRegistries.BLOCKS.register("station_clock",
             () -> new StationClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> 6)));
     public static final DeferredBlock<KeypadBlock> KEYPAD = ModRegistries.BLOCKS.register("keypad",

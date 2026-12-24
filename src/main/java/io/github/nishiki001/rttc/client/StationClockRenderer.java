@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
@@ -29,7 +30,6 @@ final class StationClockRenderer implements BlockEntityRenderer<StationClockBloc
         if (part != StationClockBlock.SMALL && part != StationClockBlock.MIDDLE) {
             return;
         }
-        float hours = StationClockBlock.hours(clock.getLevel().getDayTime());
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-clock.getBlockState().getValue(HangingBlock.FACING).toYRot()));
@@ -37,11 +37,17 @@ final class StationClockRenderer implements BlockEntityRenderer<StationClockBloc
         if (part == StationClockBlock.MIDDLE) {
             pose.scale(BIG, BIG, 1);
         }
+        hands(clock.getLevel(), pose, buffers, light);
+        pose.popPose();
+    }
+
+    /** Around 0, for somebody who looks north. */
+    static void hands(Level level, PoseStack pose, MultiBufferSource buffers, int light) {
+        float hours = StationClockBlock.hours(level.getDayTime());
         VertexConsumer quads = buffers.getBuffer(RenderType.textBackground());
         hand(quads, pose, hours * 360 / 12, HOUR_LENGTH, HOUR_WIDTH, light);
         pose.translate(0, 0, LAYER);
         hand(quads, pose, hours % 1 * 360, MINUTE_LENGTH, MINUTE_WIDTH, light);
-        pose.popPose();
     }
 
     private static void hand(VertexConsumer quads, PoseStack pose, float degrees, float length, float width, int light) {

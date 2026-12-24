@@ -1462,6 +1462,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOWER_BELL).pattern("TTT").pattern("BBB").pattern("BIB").define('T', ModBlocks.TREATED_PLANKS).define('B', ModTags.BRONZE_PLATES).define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_bronze", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CUCKOO_CLOCK).pattern(" P ").pattern("PCP").pattern("IFI").define('P', ItemTags.PLANKS).define('C', Items.CLOCK).define('I', Tags.Items.NUGGETS_IRON).define('F', Tags.Items.FEATHERS)
+                .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
         building(ModItems.STATION_CLOCK, 3).pattern("PGP").pattern("GCG").pattern("PGP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_PANES).define('C', Items.CLOCK)
                 .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.TIN_CAN, 8).pattern("T T").pattern(" T ").define('T', ModTags.TIN_INGOTS).unlockedBy("has_tin", has(ModTags.TIN_INGOTS)).save(output);

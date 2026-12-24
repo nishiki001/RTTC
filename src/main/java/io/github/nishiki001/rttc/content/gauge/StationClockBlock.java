@@ -39,6 +39,12 @@ public class StationClockBlock extends HangingBlock implements EntityBlock {
         return (dayTime + DAWN * HOUR) % (24 * HOUR) / (float) HOUR;
     }
 
+    /** What a clock says when somebody asks it. */
+    static Component time(Level level) {
+        float hours = hours(level.getDayTime());
+        return Component.translatable("message.rttc.station_clock", String.format(Locale.ROOT, "%d:%02d", (int) hours, (int) (hours % 1 * 60)));
+    }
+
     @Override
     protected MapCodec<StationClockBlock> codec() {
         return CODEC;
@@ -109,8 +115,7 @@ public class StationClockBlock extends HangingBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide) {
-            float hours = hours(level.getDayTime());
-            player.displayClientMessage(Component.translatable("message.rttc.station_clock", String.format(Locale.ROOT, "%d:%02d", (int) hours, (int) (hours % 1 * 60))), true);
+            player.displayClientMessage(time(level), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

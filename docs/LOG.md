@@ -599,3 +599,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it plays a little waltz that I wrote for it, and lights up while it turns. Up to six can ride.
 - **How to get it:** wool, gold, planks and a wooden shaft. 50 Nm, so a horse mill can turn four of them.
 - **Tried in the game:** riding it, getting off beside it, by day and at night. Not yet: how the waltz sounds, and several people at once.
+
+### Cuckoo Clock
+- **What:** a little wooden house for your wall with a real dial and a pendulum. The bird comes out and calls three times at dawn, at noon and at dusk, when you can go to bed. At midnight it is quiet.
+- **Also:** each call is a redstone pulse, also through the wall. Right-click it for the time.
+- **How to get it:** a clock, planks, iron nuggets and a feather.
+- **Tried in the game:** the calls at dusk. Not yet: how the call sounds.

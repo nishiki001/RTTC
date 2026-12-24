@@ -319,6 +319,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.NOTICE_BOARD.get());
                         out.accept(ModItems.ALARM.get());
                         out.accept(ModItems.STATION_CLOCK.get());
+                        out.accept(ModItems.CUCKOO_CLOCK.get());
                         out.accept(ModItems.TOWER_BELL.get());
                         out.accept(ModItems.STEEL_DOOR.get());
                         out.accept(ModItems.STEEL_TRAPDOOR.get());

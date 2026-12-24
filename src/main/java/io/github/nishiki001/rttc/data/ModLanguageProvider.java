@@ -540,6 +540,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.station_clock", "Station Clock");
         add("message.rttc.station_clock", "It is %s");
         add("jei.rttc.station_clock", "Shows the time of day on a wall. Nine of them in a square, 3×3, become one big clock.");
+        add("block.rttc.cuckoo_clock", "Cuckoo Clock");
+        add("jei.rttc.cuckoo_clock", "Its bird calls three times at dawn, at noon, and at dusk when you can go to bed. While the bird is out it gives a redstone signal, also through the wall behind it. Right-click it for the time.");
         add("block.rttc.steel_door", "Steel Door");
         add("block.rttc.steel_trapdoor", "Steel Trapdoor");
         add("jei.rttc.steel_door", "Opens only with redstone, and explosions don't break it.");

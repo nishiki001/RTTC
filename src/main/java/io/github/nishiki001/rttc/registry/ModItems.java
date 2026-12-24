@@ -521,6 +521,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ALARM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALARM);
     public static final DeferredItem<BlockItem> TOWER_BELL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TOWER_BELL);
     public static final DeferredItem<BlockItem> STATION_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STATION_CLOCK);
+    public static final DeferredItem<BlockItem> CUCKOO_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CUCKOO_CLOCK);
     public static final DeferredItem<BlockItem> KEYPAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);

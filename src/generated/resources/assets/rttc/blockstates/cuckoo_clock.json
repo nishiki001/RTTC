@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,open=false": {
+      "model": "rttc:block/cuckoo_clock",
+      "x": 90
+    },
+    "facing=down,open=true": {
+      "model": "rttc:block/cuckoo_clock_open",
+      "x": 90
+    },
+    "facing=east,open=false": {
+      "model": "rttc:block/cuckoo_clock",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "rttc:block/cuckoo_clock_open",
+      "y": 90
+    },
+    "facing=north,open=false": {
+      "model": "rttc:block/cuckoo_clock"
+    },
+    "facing=north,open=true": {
+      "model": "rttc:block/cuckoo_clock_open"
+    },
+    "facing=south,open=false": {
+      "model": "rttc:block/cuckoo_clock",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "rttc:block/cuckoo_clock_open",
+      "y": 180
+    },
+    "facing=up,open=false": {
+      "model": "rttc:block/cuckoo_clock",
+      "x": 270
+    },
+    "facing=up,open=true": {
+      "model": "rttc:block/cuckoo_clock_open",
+      "x": 270
+    },
+    "facing=west,open=false": {
+      "model": "rttc:block/cuckoo_clock",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "rttc:block/cuckoo_clock_open",
+      "y": 270
+    }
+  }
+}

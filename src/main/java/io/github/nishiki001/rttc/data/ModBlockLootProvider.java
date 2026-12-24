@@ -251,6 +251,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.NOTICE_BOARD.get());
         dropSelf(ModBlocks.ALARM.get());
         dropSelf(ModBlocks.STATION_CLOCK.get());
+        dropSelf(ModBlocks.CUCKOO_CLOCK.get());
         dropSelf(ModBlocks.TOWER_BELL.get());
         dropSelf(ModBlocks.RACE_POST.get());
         dropSelf(ModBlocks.TOY_RAILS.get());

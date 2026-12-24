@@ -136,6 +136,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AQUARIUM.get(), AquariumRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CUCKOO_CLOCK.get(), CuckooClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BOWLING_PINS.get(), context -> new BowlingPinsRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
@@ -257,6 +258,7 @@ public final class RTTCClient {
             e.register(RobotArmRenderer.CLAW);
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(HorseMillRenderer.BEAM);
+            e.register(CuckooClockRenderer.PENDULUM);
             e.register(RotorRenderer.Windmill.HUB);
             e.register(RotorRenderer.Windmill.SAIL);
             e.register(WindTurbineRenderer.HUB);

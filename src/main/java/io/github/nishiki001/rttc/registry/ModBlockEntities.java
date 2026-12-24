@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
@@ -591,6 +592,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TowerBellBlockEntity>> TOWER_BELL = ModRegistries.BLOCK_ENTITY_TYPES.register("tower_bell",
             () -> BlockEntityType.Builder.of(TowerBellBlockEntity::new, ModBlocks.TOWER_BELL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuckooClockBlockEntity>> CUCKOO_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("cuckoo_clock",
+            () -> BlockEntityType.Builder.of(CuckooClockBlockEntity::new, ModBlocks.CUCKOO_CLOCK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationClockBlockEntity>> STATION_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("station_clock",
             () -> BlockEntityType.Builder.of(StationClockBlockEntity::new, ModBlocks.STATION_CLOCK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KeypadBlockEntity>> KEYPAD = ModRegistries.BLOCK_ENTITY_TYPES.register("keypad",

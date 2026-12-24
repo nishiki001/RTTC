@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
@@ -402,6 +403,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dominoes();
         robotArm();
         carousel();
+        cuckooClock();
         waterSlide();
         swing();
         towerBell();
@@ -3411,6 +3413,50 @@ public class ModBlockStateProvider extends BlockStateProvider {
             part.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(-45).rescale(true).end();
         }
         part.allFaces((face, builder) -> builder.texture("#paint").tintindex(0)).end();
+    }
+
+    /** A little house with a dial; the renderer draws the hands and the pendulum. */
+    private void cuckooClock() {
+        BlockModelBuilder[] models = new BlockModelBuilder[2];
+        for (int open = 0; open <= 1; open++) {
+            BlockModelBuilder model = models().withExistingParent(open == 1 ? "cuckoo_clock_open" : "cuckoo_clock", mcLoc("block/block")).texture("particle", mcLoc("block/spruce_planks")).texture("wood", mcLoc("block/oak_planks"))
+                    .texture("roof", mcLoc("block/spruce_planks")).texture("door", mcLoc("block/red_wool")).texture("dial", mcLoc("block/white_wool")).texture("rim", mcLoc("block/gold_block")).texture("iron", mcLoc("block/iron_block")).texture("hole", mcLoc("block/coal_block"));
+            box(model, "#wood", 4, 4, 10, 12, 11, 16);
+            box(model, "#wood", 5, 11, 10, 11, 12.5F, 16);
+            box(model, "#wood", 6, 12.5F, 10, 10, 13.7F, 16);
+            box(model, "#roof", 3.5F, 3.3F, 9.5F, 12.5F, 4.3F, 16);
+            for (int side = -1; side <= 1; side += 2) { // from the ridge down
+                float from = side < 0 ? 0 : 7.5F;
+                model.element().from(from, 14, 8.5F).to(from + 8.5F, 15, 16).rotation().origin(8, 15, 8).axis(Direction.Axis.Z).angle(-45 * side).end().allFaces((face, builder) -> builder.texture("#roof")).end();
+            }
+            box(model, "#rim", 5, 5, 9.8F, 11, 10, 10);
+            box(model, "#dial", 5.5F, 5.3F, 9.6F, 10.5F, 9.7F, 10);
+            box(model, "#hole", 6.6F, 10.4F, 9.8F, 9.4F, 13, 10);
+            for (float x : new float[] {5, 10.2F}) { // the weights
+                box(model, "#iron", x + 0.2F, 1.5F, 11.8F, x + 0.4F, 3.5F, 12);
+                box(model, "#roof", x - 0.2F, 0, 11.4F, x + 0.8F, 2, 12.4F);
+            }
+            if (open == 0) {
+                box(model, "#door", 6.6F, 10.4F, 9.6F, 7.9F, 13, 9.8F);
+                box(model, "#door", 8.1F, 10.4F, 9.6F, 9.4F, 13, 9.8F);
+            } else {
+                model.texture("bird", mcLoc("block/light_blue_wool")).texture("belly", mcLoc("block/yellow_wool")).texture("beak", mcLoc("block/orange_wool"));
+                box(model, "#door", 6.3F, 10.4F, 8.3F, 6.6F, 13, 9.8F);
+                box(model, "#door", 9.4F, 10.4F, 8.3F, 9.7F, 13, 9.8F);
+                box(model, "#iron", 7.7F, 10.5F, 7, 8.3F, 10.8F, 9.8F); // what it stands on
+                box(model, "#belly", 7.2F, 10.8F, 6.4F, 8.8F, 11.5F, 8.8F);
+                box(model, "#bird", 7.2F, 11.5F, 6.4F, 8.8F, 12.2F, 9.4F);
+                box(model, "#bird", 7.3F, 12.2F, 5.8F, 8.7F, 13.4F, 7.2F);
+                box(model, "#beak", 7.7F, 12.5F, 4.8F, 8.3F, 12.9F, 5.8F);
+                box(model, "#hole", 7.2F, 12.8F, 6.1F, 7.3F, 13.1F, 6.4F); // eyes
+                box(model, "#hole", 8.7F, 12.8F, 6.1F, 8.8F, 13.1F, 6.4F);
+            }
+            models[open] = model;
+        }
+        directional(ModBlocks.CUCKOO_CLOCK.get(), state -> models[state.getValue(CuckooClockBlock.OPEN) ? 1 : 0]);
+        BlockModelBuilder pendulum = models().withExistingParent("cuckoo_clock_pendulum", mcLoc("block/block")).texture("particle", mcLoc("block/gold_block")).texture("gold", mcLoc("block/gold_block"));
+        box(pendulum, "#gold", 7.8F, 1.5F, 13, 8.2F, 4.5F, 13.3F);
+        box(pendulum, "#gold", 7, 0.3F, 12.8F, 9, 2.3F, 13.5F);
     }
 
     /** The post; the renderer draws the rest. */

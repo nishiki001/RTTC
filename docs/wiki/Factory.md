@@ -105,6 +105,21 @@ After a wrong code it doesn't listen for a second. To change the code, break the
 
 Shows the time of day on a wall, and glows a little. **Nine of them in a square**, 3x3, become **one big clock** that you can read from far away. Right-click it for the exact time. You can sleep from about 18:30.
 
+## Cuckoo Clock
+
+![The bird is out](images/cuckoo_clock.png)
+
+| | | |
+|---|---|---|
+| | Oak Planks | |
+| Oak Planks | Clock | Oak Planks |
+| Iron Nugget | Feather | Iron Nugget |
+
+For the living room. Any planks will do, and it hangs on a wall. **The bird calls three times at dawn, at noon and at dusk**, when you can go to bed. At midnight it lets you sleep.
+
+- **Right-click** it for the time. Then the bird calls once.
+- While the bird is out, it gives a **redstone signal**, also through the wall behind it. So each call is one pulse, which can ring a [tower bell](#tower-bell), for example.
+
 ## Tower Bell
 
 ![A clock tower with a big clock and a bell](images/tower_bell.png)
