@@ -8,6 +8,8 @@ import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
+import io.github.nishiki001.rttc.content.field.LightBlock;
+import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
@@ -222,6 +224,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");
         dyedBlock(ModBlocks.SMOKE_MACHINE, "machine_casing", "smoke_machine_top");
         laserProjector();
+        lights();
         trampoline();
         games();
         sofa();
@@ -1716,6 +1719,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(seat, "#cloth", 0.5F, 5, 0.5F, 15.5F, 8, 12); // the cushion
         box(seat, "#cloth", 0, 2, 12, 16, 16, 16);
         return seat;
+    }
+
+    /** The emitters point with their top, and what they lay is only light. */
+    private void lights() {
+        for (Block emitter : List.of(ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get())) {
+            String name = BuiltInRegistries.BLOCK.getKey(emitter).getPath();
+            ModelFile off = models().cubeBottomTop(name, modLoc("block/light_emitter_side"), modLoc("block/machine_casing"), modLoc("block/" + name));
+            ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/light_emitter_side"), modLoc("block/machine_casing"), modLoc("block/" + name + "_on"));
+            directionalBlock(emitter, state -> state.getValue(LightEmitterBlock.LIT) ? on : off);
+        }
+        ModelFile curtain = models().cubeAll("air_curtain_light", modLoc("block/air_curtain_light")).renderType("translucent");
+        simpleBlock(ModBlocks.CURTAIN_LIGHT.get(), curtain);
+        BlockModelBuilder plate = models().getBuilder("light_bridge_light").renderType("translucent").texture("light", modLoc("block/light_bridge_light")).texture("particle", "#light");
+        plate.element().from(0, 14, 0).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, face.getAxis().isVertical() ? 16 : 2).texture("#light").cullface(face == Direction.DOWN ? null : face)).end();
+        getVariantBuilder(ModBlocks.BRIDGE_LIGHT.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(plate).rotationY(((int) state.getValue(LightBlock.FACING).toYRot() + 180) % 360).build(), LightBlock.DISTANCE);
     }
 
     private void laserProjector() {

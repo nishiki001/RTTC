@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "rttc:block/light_bridge_light",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "rttc:block/light_bridge_light",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/light_bridge_light"
+    },
+    "facing=south": {
+      "model": "rttc:block/light_bridge_light",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "rttc:block/light_bridge_light",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "rttc:block/light_bridge_light",
+      "y": 270
+    }
+  }
+}

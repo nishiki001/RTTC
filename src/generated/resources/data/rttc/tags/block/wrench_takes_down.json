@@ -118,6 +118,8 @@
     "rttc:diesel_engine",
     "rttc:teleporter",
     "rttc:force_field_projector",
+    "rttc:light_bridge",
+    "rttc:air_curtain",
     "rttc:automatic_workbench",
     "rttc:world_anchor",
     "rttc:builder",

@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:belt_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:tractor_beam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.tractor_beam.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:tractor_beam"
+    },
+    "title": {
+      "translate": "advancements.rttc.tractor_beam.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

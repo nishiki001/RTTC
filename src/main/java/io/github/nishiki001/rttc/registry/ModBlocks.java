@@ -34,6 +34,8 @@ import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.farming.OddCropBlock;
+import io.github.nishiki001.rttc.content.field.LightBlock;
+import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
@@ -242,6 +244,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** Blocks (each with a block item registered in {@link ModItems}). */
@@ -494,6 +497,11 @@ public final class ModBlocks {
             () -> new TeleporterBlock(electricMachine().lightLevel(s -> s.getValue(TeleporterBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<ProjectorBlock> PROJECTOR = ModRegistries.BLOCKS.register("force_field_projector",
             () -> new ProjectorBlock(electricMachine().lightLevel(s -> s.getValue(ProjectorBlock.LIT) ? 12 : 0)));
+    /** Solid light; the emitters come after what they lay. */
+    public static final DeferredBlock<LightBlock> BRIDGE_LIGHT = ModRegistries.BLOCKS.register("light_bridge_light", () -> new LightBlock(LightBlock.LONGEST, Block.box(0, 14, 0, 16, 16, 16), light())),
+            CURTAIN_LIGHT = ModRegistries.BLOCKS.register("air_curtain_light", () -> new LightBlock(8, Shapes.empty(), light().noCollission().forceSolidOn()));
+    public static final DeferredBlock<LightEmitterBlock> LIGHT_BRIDGE = ModRegistries.BLOCKS.register("light_bridge", () -> new LightEmitterBlock(BRIDGE_LIGHT, true, electricMachine().lightLevel(s -> s.getValue(LightEmitterBlock.LIT) ? 10 : 0))),
+            AIR_CURTAIN = ModRegistries.BLOCKS.register("air_curtain", () -> new LightEmitterBlock(CURTAIN_LIGHT, false, electricMachine().lightLevel(s -> s.getValue(LightEmitterBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<WorkbenchBlock> WORKBENCH = ModRegistries.BLOCKS.register("automatic_workbench",
             () -> new WorkbenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<WorldAnchorBlock> WORLD_ANCHOR = ModRegistries.BLOCKS.register("world_anchor",
@@ -741,6 +749,11 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties electricMachine() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties light() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(-1, 3_600_000).noLootTable().noOcclusion().sound(SoundType.GLASS).pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)
+                .isValidSpawn((state, level, pos, type) -> false).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false);
     }
 
     private static BlockBehaviour.Properties asphalt() {

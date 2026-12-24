@@ -129,3 +129,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** rocks with whole blocks of raw metal in them, green Star Crystals that glow, a wrecked freighter and an old station with loot. If you fall out, your line pulls you back for 2 hearts.
 - **How to get it:** Mission Control's destination button, once you have the large rocket.
 - **Not tried by hand:** a whole flight there and back, and hopping around with friends.
+
+### What Star Crystals Are For
+- **What:** a **Light Bridge** on redstone, 32 blocks long; an **Air Curtain** that you walk through while air stays in and water stays out; and a **Tractor Beam** that holds and throws creatures, boats and things.
+- **Also:** the curtain means no more doors on the Moon and on Mars, and it works for tunnels into lakes.
+- **How to get it:** star crystals, titanium plates, circuits. They are under Asteroid Belt in the manual.
+- **Not tried by hand:** throwing things with the beam, and a base under water with curtains.

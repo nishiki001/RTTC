@@ -6,6 +6,7 @@
     "rttc:chainsaw",
     "rttc:magnet",
     "rttc:ore_scanner",
-    "rttc:mining_laser"
+    "rttc:mining_laser",
+    "rttc:tractor_beam"
   ]
 }

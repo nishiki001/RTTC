@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "item": "rttc:star_crystal"
+    }
+  },
+  "pattern": [
+    "S P",
+    "PSC",
+    " BP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:tractor_beam"
+  }
+}

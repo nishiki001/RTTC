@@ -977,6 +977,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.ore_scanner.nothing", "No ores in the 3×3 chunks around you");
         add("item.rttc.ore_scanner.find", "%s × %s, most of it at height %s to %s");
         add("jei.rttc.ore_scanner", "Right-click to learn how much of each ore there is in the 3×3 chunks around you, and at which height. It also finds oil. Each scan takes 10 kJ.");
+        add("block.rttc.light_bridge", "Light Bridge");
+        add("block.rttc.light_bridge_light", "Light Bridge");
+        add("block.rttc.air_curtain", "Air Curtain");
+        add("block.rttc.air_curtain_light", "Air Curtain");
+        add("item.rttc.tractor_beam", "Tractor Beam");
+        add("jei.rttc.light_bridge", "With a redstone signal it lays a bridge of light, up to 32 blocks long, at the height of its own top. It stops at the first thing in its way and goes on when that is gone.");
+        add("jei.rttc.air_curtain", "Lays up to 8 blocks of a curtain that you, creatures and things pass through, but neither air nor water. Put one over each block of a doorway. A redstone signal opens it.");
+        add("jei.rttc.tractor_beam", "Hold right-click on a creature, a boat or something that lies around, up to 16 blocks away, and it floats in front of you. Let go while you turn, and it flies.");
         add("item.rttc.mining_laser", "Mining Laser");
         add("item.rttc.mining_laser.mining", "Mining: through 10 blocks of stone");
         add("item.rttc.mining_laser.precise", "Precise: one block, however hard");

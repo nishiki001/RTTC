@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/machine_casing",
+    "side": "rttc:block/light_emitter_side",
+    "top": "rttc:block/air_curtain_on"
+  }
+}

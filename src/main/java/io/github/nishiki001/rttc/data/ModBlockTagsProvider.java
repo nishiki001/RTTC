@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
+import io.github.nishiki001.rttc.content.field.LightBlock;
+import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import net.minecraft.world.level.block.BedBlock;
@@ -160,7 +162,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES).addTag(ModTags.NIOBIUM_ORES);
         tag(BlockTags.NEEDS_DIAMOND_TOOL).addTag(ModTags.NIOBIUM_ORES);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.NIOBIUM_ORES).add(ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.NIOBIUM_BLOCK.get(), ModBlocks.MARS_STONE.get(), ModBlocks.MARS_BRICKS.get(),
-                ModBlocks.ASTEROID_STONE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
+                ModBlocks.ASTEROID_STONE.get(), ModBlocks.STAR_CRYSTAL_ORE.get(), ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.URANIUM_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
@@ -173,7 +175,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.GREENHOUSE_PLANTS).addTag(BlockTags.CROPS).addTag(BlockTags.SAPLINGS).add(Blocks.SUGAR_CANE, Blocks.CACTUS, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING, Blocks.NETHER_WART, Blocks.COCOA,
                 Blocks.SWEET_BERRY_BUSH, Blocks.CAVE_VINES, Blocks.KELP, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM, ModBlocks.TEA_BUSH.get(), ModBlocks.RICE.get());
         ModBlocks.FRUIT_LEAVES.values().forEach(leaves -> tag(ModTags.GREENHOUSE_PLANTS).add(leaves.get()));
-        tag(ModTags.AIRTIGHT).add(ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get(),
+        tag(ModTags.AIRTIGHT).add(ModBlocks.CURTAIN_LIGHT.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get(),
                 ModBlocks.COPPER_CABLE.get(), ModBlocks.INSULATED_COPPER_CABLE.get(), ModBlocks.SUPERCONDUCTING_CABLE.get(), ModBlocks.SWITCH.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> tag(ModTags.AIRTIGHT).add(pipe.get()));
         ModBlocks.REDSTONE_CABLES.values().forEach(cable -> tag(ModTags.AIRTIGHT).add(cable.get()));
@@ -187,14 +189,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.WRENCH_TAKES_DOWN).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.HOPPER);
         for (var entry : ModRegistries.BLOCKS.getEntries()) {
             Block block = entry.get();
-            if (block instanceof BedBlock || block instanceof GraveBlock || ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
-                continue; // nor are vanilla's beds, doors and gates
+            if (block instanceof BedBlock || block instanceof GraveBlock || block instanceof LightBlock || ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
+                continue; // nor are vanilla's beds, doors and gates, and light isn't either
             }
             if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
                     || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block.defaultBlockState().hasProperty(TwoHigh.HALF))) {
                 tag(ModTags.WRENCH_TURNS).add(block);
             }
-            if (block != ModBlocks.RETURN_CAPSULE.get() && (block instanceof EntityBlock || block instanceof KineticPart || block instanceof PipeBlock)) {
+            if (block != ModBlocks.RETURN_CAPSULE.get() && (block instanceof EntityBlock || block instanceof KineticPart || block instanceof PipeBlock || block instanceof LightEmitterBlock)) {
                 tag(ModTags.WRENCH_TAKES_DOWN).add(block);
             }
         }

@@ -239,7 +239,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WRENCH.get());
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);
-                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
+                        List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.TUNNEL_BORE.get());
                         out.accept(ModItems.STATION_RAIL.get());

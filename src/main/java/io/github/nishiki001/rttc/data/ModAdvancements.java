@@ -223,6 +223,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("fusion", "fusion_reactor", ModBlocks.FUSION_COIL, ModTriggers.FUSION.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "A Star Is Born", "Be there when a fusion reactor ignites"),
                 goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 goal("zero_g", "nova_suit", ModItems.ZERO_G_CHESTPLATE, wearing(List.of(ModItems.NOVA_HELMET, ModItems.ZERO_G_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS)), "Gravity Is Optional", "Wear a Zero-G Chestplate with the rest of the Nova Suit"),
+                task("tractor_beam", "belt_landing", ModItems.TRACTOR_BEAM, has(ModItems.TRACTOR_BEAM), "Not the Droids", "Make a tractor beam out of star crystals"),
                 task("belt_ruin", "belt_landing", ModBlocks.TITANIUM_SHELL, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.BELT_LOOT), "Salvage Rights", "Find a wreck in the Asteroid Belt"),
                 task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),

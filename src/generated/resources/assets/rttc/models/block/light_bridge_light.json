@@ -1,0 +1,46 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#light"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#light"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#light"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#light"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#light"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#light"
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "light": "rttc:block/light_bridge_light",
+    "particle": "#light"
+  }
+}

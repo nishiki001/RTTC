@@ -120,7 +120,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get(), ModItems.VOLT_CHESTPLATE.get(), ModItems.ECLIPSE_CHESTPLATE.get(), ModItems.NOVA_CHESTPLATE.get(), ModItems.ZERO_G_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get(), ModItems.VOLT_LEGGINGS.get(), ModItems.ECLIPSE_LEGGINGS.get(), ModItems.NOVA_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(ModItems.SPRING_BOOTS.get(), ModItems.MOON_BOOTS.get(), ModItems.VOLT_BOOTS.get(), ModItems.ECLIPSE_BOOTS.get(), ModItems.NOVA_BOOTS.get());
-        tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get());
+        tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get(), ModItems.TRACTOR_BEAM.get());
         tag(ModTags.CHEESE).add(ModItems.CHEESE.get(), ModItems.MOON_CHEESE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }

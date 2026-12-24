@@ -1038,4 +1038,34 @@ public final class GearTests {
                 && tank.tank.getFluidAmount() == 3000, "should refuse water");
         h.succeed();
     }
+
+    /** It floats in front of the player, flies on when they let go, and costs energy all the while. Players and bosses don't. */
+    @GameTest(template = EMPTY)
+    public static void tractorBeamHoldsCreatures(GameTestHelper h) {
+        var pig = h.spawn(EntityType.PIG, new BlockPos(3, 2, 6));
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(p -> h.setBlock(p, Blocks.STONE));
+        ServerPlayer player = shooter(h, MiningLaserItem.Mode.MINING);
+        ItemStack beam = EnergyItem.full(ModItems.TRACTOR_BEAM.toStack());
+        player.setItemInHand(InteractionHand.MAIN_HAND, beam);
+        pig.setPos(h.absoluteVec(new Vec3(3.5, 2, 6.5)));
+        shoot(player);
+        h.assertTrue(player.isUsingItem(), "should have caught it");
+        player.moveTo(player.getX(), player.getY(), player.getZ(), 0, -40);
+        int[] left = {30};
+        h.onEachTick(() -> {
+            if (left[0]-- > 0) {
+                beam.getItem().onUseTick(h.getLevel(), player, beam, left[0]);
+            }
+        });
+        h.runAfterDelay(29, () -> {
+            h.assertTrue(pig.getY() > h.absolutePos(BlockPos.ZERO).getY() + 3.5, "should float, is at " + h.relativeVec(pig.position()));
+            h.assertTrue(pig.distanceTo(player) < 6, "in front of them");
+            h.assertTrue(EnergyItem.energy(beam) < TractorBeamItem.CAPACITY - 20 * TractorBeamItem.JOULES, "for energy");
+            h.assertFalse(TractorBeamItem.canHold(player) || TractorBeamItem.canHold(EntityType.WITHER.create(h.getLevel())), "neither players nor bosses");
+            pig.discard();
+            beam.getItem().onUseTick(h.getLevel(), player, beam, 1);
+            h.assertFalse(player.isUsingItem(), "lets go of what is gone");
+            h.succeed();
+        });
+    }
 }

@@ -1,5 +1,6 @@
 {
   "values": [
+    "rttc:air_curtain_light",
     "rttc:fluid_pipe",
     "rttc:wooden_fluid_pipe",
     "rttc:copper_cable",

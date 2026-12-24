@@ -748,6 +748,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ORE_SCANNER)
                 .pattern("KGK").pattern("SCS").pattern("SBS").define('K', ModItems.COPPER_COIL).define('G', Tags.Items.GLASS_BLOCKS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('B', ModItems.BATTERY).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.LIGHT_BRIDGE, 2).pattern("PPP").pattern("CSG").pattern("PPP").define('P', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
+                .define('S', ModItems.STAR_CRYSTAL).define('G', Tags.Items.GLASS_BLOCKS).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.AIR_CURTAIN, 2).pattern("PCP").pattern("PSP").pattern("PGP").define('P', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
+                .define('S', ModItems.STAR_CRYSTAL).define('G', Tags.Items.GLASS_BLOCKS).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.TRACTOR_BEAM).pattern("S P").pattern("PSC").pattern(" BP").define('P', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
+                .define('S', ModItems.STAR_CRYSTAL).define('B', ModItems.BATTERY).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MINING_LASER)
                 .pattern("DGG").pattern("SCW").pattern(" BB")
                 .define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('G', ModBlocks.REINFORCED_GLASS).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)

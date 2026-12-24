@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.drinks.BrewItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
+import io.github.nishiki001.rttc.content.gear.TractorBeamItem;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -294,9 +295,11 @@ public final class ModItems {
     public static final DeferredItem<Item> NIOBIUM_PLATE = ModRegistries.ITEMS.registerSimpleItem("niobium_plate");
     public static final DeferredItem<BlockItem> ASTEROID_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASTEROID_STONE);
     public static final DeferredItem<BlockItem> STAR_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAR_CRYSTAL_ORE);
+    public static final DeferredItem<BlockItem> LIGHT_BRIDGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHT_BRIDGE);
+    public static final DeferredItem<BlockItem> AIR_CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AIR_CURTAIN);
     public static final DeferredItem<Item> STAR_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("star_crystal", new Item.Properties().rarity(Rarity.RARE));
     /** In the order of the creative tab. */
-    public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, ASTEROID_STONE);
+    public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, LIGHT_BRIDGE, AIR_CURTAIN, ASTEROID_STONE);
     /** In the order of the creative tab. */
     public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
@@ -334,6 +337,7 @@ public final class ModItems {
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
     public static final DeferredItem<EnderPouchItem> ENDER_POUCH = ModRegistries.ITEMS.registerItem("ender_pouch", EnderPouchItem::new);
     public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
+    public static final DeferredItem<TractorBeamItem> TRACTOR_BEAM = ModRegistries.ITEMS.registerItem("tractor_beam", TractorBeamItem::new);
     public static final DeferredItem<MiningLaserItem> MINING_LASER = ModRegistries.ITEMS.registerItem("mining_laser", MiningLaserItem::new);
     public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", ChainsawItem::new);
     public static final DeferredItem<PoweredArmorItem> GOGGLES = ModRegistries.ITEMS.registerItem("goggles",

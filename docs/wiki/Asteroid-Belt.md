@@ -46,3 +46,49 @@ About one every 200 blocks, and their lamps still burn. In the barrel are circui
 
 - **A freighter**, full of holes. Take the hull with you: titanium shells are useful.
 - **A station** with a bed, a life support and most of its solar panels.
+
+## Light Bridge
+
+![Three of them side by side over a ditch](images/light_bridge.png)
+
+Makes 2:
+
+| | | |
+|---|---|---|
+| Titanium Plate | Titanium Plate | Titanium Plate |
+| Circuit | Star Crystal | Glass |
+| Titanium Plate | Titanium Plate | Titanium Plate |
+
+**With a redstone signal it lays a bridge of light**, up to **32 blocks** long and as high as its own top, so sink it into the ground. Without the signal the bridge is gone at once, with everybody who stands on it.
+
+- It points away from you when you put it down.
+- It stops at the first thing in its way, and goes on when that is gone. Nobody can break the light, and it needs no power.
+- For a wider bridge put several side by side.
+
+## Air Curtain
+
+![A room on the Moon that needs no door](images/air_curtain.png)
+
+Makes 2:
+
+| | | |
+|---|---|---|
+| Titanium Plate | Circuit | Titanium Plate |
+| Titanium Plate | Star Crystal | Titanium Plate |
+| Titanium Plate | Glass | Titanium Plate |
+
+**A door that you walk through.** Players, creatures and things pass, but **neither air nor water**. So a room with an [oxygen vent](Moon.md#oxygen-vent) keeps its air, and a tunnel into a lake stays dry.
+
+Hang one over each block of the doorway. The curtain reaches up to **8 blocks** down, or in whatever way the block points. It is always there, and a **redstone signal opens it**. It doesn't push away water that is already in the doorway: get that out first.
+
+## Tractor Beam
+
+| | | |
+|---|---|---|
+| Star Crystal | | Titanium Plate |
+| Titanium Plate | Star Crystal | Circuit |
+| | Battery | Titanium Plate |
+
+**Hold right-click** on a creature, a boat or something that lies around, up to **16 blocks** away. It floats in front of you and goes where you look, until you let go. **Let go while you turn, and it flies.**
+
+It takes 2 kW while it holds something, and a full one lasts for 100 seconds. It can't lift players, bosses or carts, nor anything behind a wall.

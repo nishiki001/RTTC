@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "item": "rttc:star_crystal"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "CSG",
+    "PPP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:light_bridge"
+  }
+}

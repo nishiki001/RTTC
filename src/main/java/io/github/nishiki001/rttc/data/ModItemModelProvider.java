@@ -115,6 +115,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.ELECTRIC_DRILL.get());
         handheldItem(ModItems.CHAINSAW.get());
         handheldItem(ModItems.MINING_LASER.get());
+        handheldItem(ModItems.TRACTOR_BEAM.get());
         basicItem(ModItems.ORE_SCANNER.get());
         basicItem(ModItems.MAGNET.get());
         basicItem(ModItems.BLUEPRINT.get());
