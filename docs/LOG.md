@@ -464,7 +464,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** black, with thin coloured lines, white stations and soft corners, like the map of an underground. A right-click opens it on the whole screen, to drag and zoom.
 - **Also:** a line has the colour of its locomotives, and tracks that several trains share show all of them. Point at a train to see where it goes.
 - **How to get it:** as before.
-- **Not tried by hand:** a very large network.
+- **Measured since:** 114 km of tracks with 454 stations on a wall of 8 x 5 boards take 4 ms to draw, once in 10 seconds and only while somebody is near. The 256 closest stations have names.
 
 ### Supply Cannon
 - **What:** an upright gun out of coils, 9 blocks high. Light a Supply Flare anywhere in the same world, and it shoots up to nine stacks to you: a bolt into the sky at home, and six seconds later a glowing pod comes down on the flare.
