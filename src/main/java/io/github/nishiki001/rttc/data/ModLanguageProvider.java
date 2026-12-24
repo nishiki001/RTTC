@@ -683,6 +683,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.fuel_pump", "%s: %s of %s buckets");
         add("block.rttc.finish_line", "Finish Line");
         add("block.rttc.race_post", "Race Post");
+        add("block.rttc.toy_rails", "Toy Rails");
+        add("item.rttc.toy_train", "Toy Train");
+        add("jei.rttc.toy_rails", "For the floor or a table. They join by themselves, make curves, and cross where four others meet. No minecart fits on them.");
+        add("jei.rttc.toy_train", "Right-click toy rails with it. In a ring it drives round and round, on any other line up and down. Dyes paint it, a right-click with an empty hand makes it whistle, and sneak and right-click takes it off. A redstone signal at the place where you put it down stops it.");
         add("message.rttc.race.alone", "Put a second post on the other side, turned the same way, up to 32 blocks away");
         add("message.rttc.race.gate", "A race gate, %s wide. Right-click to start a race");
         add("message.rttc.race.running", "The race is running");

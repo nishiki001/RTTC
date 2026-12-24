@@ -226,6 +226,8 @@ public final class ModItems {
     public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
     public static final DeferredItem<BlockItem> SEQUENCER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SEQUENCER);
+    public static final DeferredItem<BlockItem> TOY_RAILS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TOY_RAILS);
+    public static final DeferredItem<Item> TOY_TRAIN = ModRegistries.ITEMS.registerSimpleItem("toy_train", new Item.Properties().stacksTo(1));
     public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "night_shift", "assembly_line", "moonlight").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);

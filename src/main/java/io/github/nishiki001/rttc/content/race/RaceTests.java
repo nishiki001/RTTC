@@ -54,7 +54,7 @@ public final class RaceTests {
     }
 
     /** Two rounds for somebody at the start, by redstone; whoever is far away takes no part. */
-    @GameTest(template = EMPTY, timeoutTicks = 300)
+    @GameTest(template = EMPTY, timeoutTicks = 300, batch = "laps")
     public static void raceRuns(GameTestHelper h) {
         RacePostBlockEntity keeper = post(h, LEFT, Direction.NORTH);
         post(h, RIGHT, Direction.NORTH);

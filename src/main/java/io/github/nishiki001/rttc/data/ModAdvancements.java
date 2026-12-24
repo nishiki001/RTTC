@@ -192,6 +192,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("paint_sprayer", "iron", ModItems.PAINT_SPRAYER, has(ModItems.PAINT_SPRAYER), "Fresh Coat", "Make a paint sprayer"),
                 task("phonograph", "coke_oven", ModItems.PHONOGRAPH, placed(ModBlocks.PHONOGRAPH.get()), "Music While You Work", "Put up a phonograph"),
                 task("sequencer", "phonograph", ModItems.SEQUENCER, placed(ModBlocks.SEQUENCER.get()), "Four on the Floor", "Put up a sequencer and write a tune"),
+                task("toy_train", "root", ModItems.TOY_TRAIN, has(ModItems.TOY_TRAIN), "All Aboard, Mice", "Make a toy train"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
                 task("keg", "farming", ModItems.KEG, has(ModItems.BREWS.values().toArray(ItemLike[]::new)), "Last Orders", "Fill a cup from a keg"),

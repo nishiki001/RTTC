@@ -40,6 +40,7 @@ import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -243,6 +244,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ShearerBlockEntity::new, ModBlocks.SHEARER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhonographBlockEntity>> PHONOGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("phonograph",
             () -> BlockEntityType.Builder.of(PhonographBlockEntity::new, ModBlocks.PHONOGRAPH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ToyTrainBlockEntity>> TOY_TRAIN = ModRegistries.BLOCK_ENTITY_TYPES.register("toy_train",
+            () -> BlockEntityType.Builder.of(ToyTrainBlockEntity::new, ModBlocks.TOY_RAILS.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SequencerBlockEntity>> SEQUENCER = ModRegistries.BLOCK_ENTITY_TYPES.register("sequencer",
             () -> BlockEntityType.Builder.of(SequencerBlockEntity::new, ModBlocks.SEQUENCER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",

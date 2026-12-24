@@ -412,6 +412,34 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
 
+## Toy Railway
+
+![A toy train on a table, and two on the floor](images/toy_railway.png)
+
+**16 Toy Rails**
+
+| | | |
+|---|---|---|
+| Iron Nugget | | Iron Nugget |
+| Stick | Stick | Stick |
+
+**Toy Train**
+
+| | | |
+|---|---|---|
+| Coal | Red Dye | |
+| Oak Planks | Oak Planks | Oak Planks |
+| Iron Nugget | Iron Nugget | Iron Nugget |
+
+For the floor of a hobby room or a [table](#furniture). The rails join by themselves and make curves. One that you put **between four others** is a crossing, so you can build an eight.
+
+Right-click the rails with the train, and it drives off. **In a ring** it goes round and round, on any other line up and down. A red plate shows where you put it down, and there you can
+
+- right-click with a **dye** to paint it,
+- right-click with an empty hand to make it whistle,
+- sneak and right-click to take it off,
+- give a **redstone signal** to stop it. A line can have up to 256 rails.
+
 ## Mini Golf
 
 ![Two holes: one around a corner, one over a pond](images/golf.png)

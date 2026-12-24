@@ -383,6 +383,12 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. What `docs/LOG.md` lists as not tried by hand and a test can do: two at one Store Desk, a whole game of bowling for two, four passengers through a portal, lightning into the fusion reactor. All of it worked; only the wiki was wrong about the coils.
 - Not: a firework mortar (a dispenser does it), a snow cannon (its snow would stay in a desert for ever, and lie on rails and fields).
 
+**R21, the hobby room** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [x] A. **Toy railway** for tables and floors, with curves and crossings.
+- [ ] B. **Shooting gallery**: targets that pop up, a button that starts a round, and the best on a display board.
+- [ ] C. **Hot tub**: as large as you like, warm from a fire below, better with friends.
+- Not: paintball (nothing to do alone, and rounds that follow players everywhere).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

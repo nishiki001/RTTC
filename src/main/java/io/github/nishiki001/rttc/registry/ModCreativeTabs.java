@@ -199,6 +199,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
                         out.accept(ModItems.SEQUENCER.get());
+                        out.accept(ModItems.TOY_RAILS.get());
+                        out.accept(ModItems.TOY_TRAIN.get());
                         ModItems.RECORDS.forEach(out::accept);
                         out.accept(ModItems.SHEARER.get());
                         out.accept(ModItems.FEEDING_TROUGH.get());

@@ -65,6 +65,7 @@ import io.github.nishiki001.rttc.content.rail.MapBoardBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
+import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.wood.ChairBlock;
 import io.github.nishiki001.rttc.content.wood.CupboardBlock;
 import io.github.nishiki001.rttc.content.wood.TableBlock;
@@ -345,6 +346,8 @@ public final class ModBlocks {
     public static final DeferredBlock<ShearerBlock> SHEARER = ModRegistries.BLOCKS.register("shearer", () -> new ShearerBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<PhonographBlock> PHONOGRAPH = ModRegistries.BLOCKS.register("phonograph", () -> new PhonographBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<SequencerBlock> SEQUENCER = ModRegistries.BLOCKS.register("sequencer", () -> new SequencerBlock(treatedWood()));
+    public static final DeferredBlock<ToyRailsBlock> TOY_RAILS = ModRegistries.BLOCKS.register("toy_rails",
+            () -> new ToyRailsBlock(BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOD).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RadarBlock> RADAR = ModRegistries.BLOCKS.register("radar", () -> new RadarBlock(electricMachine()));
     public static final DeferredBlock<CoffeeMachineBlock> COFFEE_MACHINE = ModRegistries.BLOCKS.register("coffee_machine", () -> new CoffeeMachineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<PassengerTubeBlock> PASSENGER_TUBE = ModRegistries.BLOCKS.register("passenger_tube", () -> new PassengerTubeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.8F)));

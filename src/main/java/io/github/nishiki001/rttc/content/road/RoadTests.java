@@ -182,7 +182,7 @@ public final class RoadTests {
     }
 
     /** A lap counts when it has led away, also for somebody too fast to touch the line; the times stay when a part of the line goes. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "laps") // the player goes far away, and would pick up what lies in other tests
     public static void finishLineTimesLaps(GameTestHelper h) {
         floor(h, Blocks.STONE);
         for (int x = 2; x <= 4; x++) {

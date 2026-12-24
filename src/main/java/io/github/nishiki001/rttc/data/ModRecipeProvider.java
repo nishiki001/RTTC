@@ -1329,6 +1329,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.KEYPAD).pattern("BBB").pattern("PCP").pattern(" R ")
                 .define('B', Items.STONE_BUTTON).define('P', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOY_RAILS, 16).pattern("N N").pattern("SSS").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_nugget", has(Tags.Items.NUGGETS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOY_TRAIN).pattern("CR ").pattern("PPP").pattern("NNN").define('C', ItemTags.COALS).define('R', Tags.Items.DYES_RED).define('P', ItemTags.PLANKS).define('N', Tags.Items.NUGGETS_IRON)
+                .unlockedBy("has_toy_rails", has(ModItems.TOY_RAILS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RACE_POST, 2).pattern(" L ").pattern("BPW").pattern(" P ").define('L', Items.REDSTONE_LAMP).define('B', Tags.Items.DYES_BLACK).define('W', Tags.Items.DYES_WHITE).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         building(ModItems.STATION_CLOCK, 3).pattern("PGP").pattern("GCG").pattern("PGP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_PANES).define('C', Items.CLOCK)

@@ -60,6 +60,7 @@ import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
+import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.wood.TableBlock;
 import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
@@ -406,6 +407,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         steamboat();
         stationClock();
         racePost();
+        toyTrain();
         keypad();
         doorBlockWithRenderType(ModBlocks.STEEL_DOOR.get(), modLoc("block/steel_door_bottom"), modLoc("block/steel_door_top"), "cutout");
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
@@ -2403,6 +2405,51 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A small one, and nine parts of a big one. */
+    private void toyTrain() {
+        ModelFile[] rails = new ModelFile[3];
+        String[] names = {"toy_rails", "toy_rails_curve", "toy_rails_cross"};
+        for (int i = 0; i < rails.length; i++) {
+            rails[i] = models().getBuilder(names[i]).ao(false).renderType("cutout").texture("rails", modLoc("block/" + names[i])).texture("particle", "#rails")
+                    .element().from(0, 0.3F, 0).to(16, 0.3F, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#rails").end().end();
+        }
+        BlockModelBuilder home = part("toy_rails_home", "rocket_hull").texture("metal", mcLoc("block/red_concrete"));
+        box(home, "#metal", 7, 0, 7, 9, 0.7F, 9); // where the train belongs
+        MultiPartBlockStateBuilder parts = getMultipartBuilder(ModBlocks.TOY_RAILS.get());
+        for (ToyRailsBlock.Track track : ToyRailsBlock.Track.values()) {
+            int model = switch (track) {
+                case NORTH_SOUTH, EAST_WEST -> 0;
+                case CROSS -> 2;
+                default -> 1;
+            };
+            int turn = switch (track) {
+                case EAST_WEST, SOUTH_WEST -> 90;
+                case NORTH_WEST -> 180;
+                case NORTH_EAST -> 270;
+                default -> 0;
+            };
+            parts.part().modelFile(rails[model]).rotationY(turn).addModel().condition(ToyRailsBlock.TRACK, track);
+        }
+        parts.part().modelFile(home).addModel().condition(ToyRailsBlock.TRAIN, true);
+        BlockModelBuilder engine = part("toy_engine", "rocket_hull").texture("paint", mcLoc("block/white_wool")).texture("iron", mcLoc("block/iron_block")).texture("coal", mcLoc("block/coal_block"));
+        BlockModelBuilder wagon = part("toy_wagon", "rocket_hull").texture("paint", mcLoc("block/white_wool")).texture("iron", mcLoc("block/iron_block")).texture("coal", mcLoc("block/coal_block"));
+        box(engine, "#paint", 6, 2, 4.5F, 10, 5, 9); // boiler
+        box(engine, "#paint", 5.5F, 2, 9, 10.5F, 7, 11.5F); // cab
+        box(wagon, "#paint", 5.5F, 2, 4.6F, 10.5F, 4.5F, 11.4F);
+        for (BlockModelBuilder car : List.of(engine, wagon)) {
+            for (int i = car.getElementCount() - 1; i >= 0; i--) {
+                car.element(i).faces((side, face) -> face.tintindex(0));
+            }
+            box(car, "#coal", 6, 1, 4.6F, 10, 2, 11.4F);
+            for (float z : new float[] {5, 9}) {
+                box(car, "#iron", 5.5F, 0.4F, z, 6, 2.2F, z + 1.8F);
+                box(car, "#iron", 10, 0.4F, z, 10.5F, 2.2F, z + 1.8F);
+            }
+        }
+        box(engine, "#coal", 7.2F, 5, 5.2F, 8.8F, 7.5F, 6.8F); // chimney
+        box(engine, "#coal", 5.2F, 7, 8.7F, 10.8F, 7.6F, 11.8F); // roof
+        box(wagon, "#coal", 6.2F, 4.5F, 5.4F, 9.8F, 5.1F, 10.6F); // what it carries
+    }
+
     /** Two blocks tall, though only the lower one is there. */
     private void racePost() {
         ModelFile[] models = new ModelFile[RacePostBlock.Lamp.values().length];

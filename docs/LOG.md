@@ -212,3 +212,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Faster Drawing
 - **What:** full pipes and tanks and items in pipes take less time to draw. Measured with 800 of each in view.
 - **Fixed:** when two machines burst one after the other, the second bang destroyed what the first one had dropped.
+
+### Toy Railway
+- **What:** small rails for tables and floors, and a train with two wagons that drives on them, round and round or up and down.
+- **Also:** curves and crossings by themselves, 16 colours, a whistle, redstone stops it.
+- **How to get it:** sticks, iron nuggets, planks, coal and red dye; possible on the first day.
+- **Not tried by hand:** a line of hundreds of rails.

@@ -1,0 +1,72 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails"
+      },
+      "when": {
+        "track": "north_south"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails",
+        "y": 90
+      },
+      "when": {
+        "track": "east_west"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_curve",
+        "y": 270
+      },
+      "when": {
+        "track": "north_east"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_curve"
+      },
+      "when": {
+        "track": "south_east"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_curve",
+        "y": 90
+      },
+      "when": {
+        "track": "south_west"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_curve",
+        "y": 180
+      },
+      "when": {
+        "track": "north_west"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_cross"
+      },
+      "when": {
+        "track": "cross"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/toy_rails_home"
+      },
+      "when": {
+        "train": "true"
+      }
+    }
+  ]
+}

@@ -219,6 +219,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ALARM.get());
         dropSelf(ModBlocks.STATION_CLOCK.get());
         dropSelf(ModBlocks.RACE_POST.get());
+        dropSelf(ModBlocks.TOY_RAILS.get());
         dropSelf(ModBlocks.KEYPAD.get());
         dropSelf(ModBlocks.STEEL_TRAPDOOR.get());
         add(ModBlocks.STEEL_DOOR.get(), this::createDoorTable);
