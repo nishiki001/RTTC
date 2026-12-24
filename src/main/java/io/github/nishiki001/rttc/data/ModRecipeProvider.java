@@ -1158,6 +1158,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('O', ModFluids.PLANT_OIL.bucket).define('E', ModFluids.ETHANOL.bucket).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_plant_oil", has(ModFluids.PLANT_OIL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COMBUSTION_GENERATOR).pattern("SPS").pattern("OMO").pattern("STS").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('O', ModItems.COPPER_COIL)
                 .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TERRAFORMER).pattern("SNS").pattern("PMK").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('N', Items.SNOW_BLOCK).define('P', ItemTags.SAPLINGS)
+                .define('M', ModBlocks.MACHINE_CASING).define('K', Items.CACTUS).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GREENHOUSE).pattern("GGG").pattern("FMF").pattern("GCG").define('G', ModBlocks.GREENHOUSE_GLASS).define('F', ModItems.FERTILIZER)
                 .define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREENHOUSE_GLASS, 8).pattern("GGG").pattern("GIG").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)

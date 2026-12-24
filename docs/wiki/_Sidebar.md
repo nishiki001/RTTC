@@ -53,6 +53,7 @@
 - [Farming](Farming.md)
 - [Bees](Bees.md)
 - [Leather](Leather.md)
+- [Terraformer](Terraformer.md)
 - [Trade](Trade.md)
 - [Liquid Experience](Experience.md)
 

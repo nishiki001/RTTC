@@ -146,6 +146,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LIFE_SUPPORT.get());
                         out.accept(ModItems.OXYGEN_VENT.get());
                         ModItems.GREENHOUSE.forEach(out::accept);
+                        out.accept(ModItems.TERRAFORMER.get());
                         out.accept(ModItems.MOON_FIELD.get());
                         out.accept(ModItems.MOON_LAMP.get());
                         out.accept(ModItems.ROAD_LINE.get());

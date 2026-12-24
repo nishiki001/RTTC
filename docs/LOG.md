@@ -296,3 +296,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** signals see single carts and the tail of a train far away. Trains look at the other side of a portal before they go through, also when nobody has been there for a while.
 - **Also:** a stopped train gives up its platform; a train without fuel no longer searches for its way again and again; no chunks stay loaded after a crash.
 - **Not tried by hand:** a real line with a forgotten cart.
+
+### Terraformer
+- **What:** a mast that gives the land up to 64 blocks around it another climate: meadow, forest, jungle, desert, snow, or as it was.
+- **Also:** weather, colours, ground and a few plants change. What you have built or planted stays.
+- **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. 100 V.
+- **Not tried by hand:** a whole base with 64 blocks around it.

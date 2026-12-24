@@ -229,6 +229,7 @@
     "rttc:light_bridge",
     "rttc:air_curtain",
     "rttc:greenhouse_control",
+    "rttc:terraformer",
     "rttc:core_laser",
     "rttc:laser_lens",
     "rttc:fusion_reactor",

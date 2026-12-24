@@ -119,6 +119,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("radio", "dynamo", ModItems.RADIO, placed(ModBlocks.RADIO.get()), "On the Air", "Set up a radio. It is lonely without a second one"),
                 task("accumulator", "dynamo", ModItems.ACCUMULATOR, has(ModItems.ACCUMULATOR), "Fully Charged", "Build an accumulator"),
                 goal("alternator", "dynamo", ModBlocks.ALTERNATOR, MultiblockTrigger.finished(ModBlocks.ALTERNATOR.get()), "High Voltage", "Build a whole alternator, and mind the 1000 V"),
+                goal("terraformer", "accumulator", ModBlocks.TERRAFORMER, MultiblockTrigger.finished(ModBlocks.TERRAFORMER.get()), "Climate Change", "Build a terraformer, and choose your own weather"),
                 task("transformer", "alternator", ModBlocks.TRANSFORMER, placed(ModBlocks.TRANSFORMER.get()), "More Than Meets the Eye", "Put down a transformer"),
                 task("power_line", "accumulator", ModItems.POWER_LINE, placed(ModBlocks.POWER_POLE.get()), "High Tension", "Put up an insulator for a power line"),
                 task("keypad", "accumulator", ModItems.KEYPAD, placed(ModBlocks.KEYPAD.get()), "1234", "Protect something with a keypad"),

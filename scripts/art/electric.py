@@ -1524,6 +1524,27 @@ def core(lit):
     return pixel
 
 
+def terraformer(lit):
+    """A window: snow, meadow and desert next to each other, under the sun."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 3 <= y <= 12):
+            return None
+        land = 9 if x < 6 else 8 if x < 10 else 9
+        if y >= land:
+            ground = ((236, 244, 250), (196, 212, 226)) if x < 6 else ((96, 176, 60), (68, 132, 44)) if x < 10 else ((226, 210, 154), (196, 176, 120))
+            return ground[(x * 5 + y * 3) % 4 == 0] if lit else tuple(c // 2 for c in ground[(x * 5 + y * 3) % 4 == 0])
+        if x == 8 and y in (6, 7) or x == 7 and y == 6:
+            return (44, 104, 34) if lit else (22, 52, 17)
+        if x == 12 and y in (7, 8):
+            return (30, 120, 40) if lit else (15, 60, 20)
+        if 9 <= x <= 11 and 4 <= y <= 5:
+            return (255, 226, 90) if lit else (90, 84, 60)
+        return ((120, 180, 240) if (x, y) not in ((3, 5), (4, 5), (4, 4)) else (250, 250, 250)) if lit else (40, 52, 70)
+    return pixel
+
+
+front("terraformer_front", terraformer(False))
+front("terraformer_front_on", terraformer(True))
 front("core_laser_front", core(False))
 front("core_laser_front_on", core(True))
 glass = Image.new("RGBA", (16, 16))

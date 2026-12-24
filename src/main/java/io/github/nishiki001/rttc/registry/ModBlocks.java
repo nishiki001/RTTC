@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CableCarStationBlock;
 import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
+import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
 import io.github.nishiki001.rttc.content.comfort.HotTubBlock;
@@ -598,6 +599,7 @@ public final class ModBlocks {
     public static final DeferredBlock<LaserLensBlock> LASER_LENS = ModRegistries.BLOCKS.register("laser_lens", () -> new LaserLensBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<CoreLaserBlock> CORE_LASER = ModRegistries.BLOCKS.register("core_laser",
             () -> new CoreLaserBlock(electricMachine().lightLevel(state -> state.getValue(CoreLaserBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<TerraformerBlock> TERRAFORMER = ModRegistries.BLOCKS.register("terraformer", () -> new TerraformerBlock(electricMachine()));
     public static final DeferredBlock<ExportDepotBlock> EXPORT_DEPOT = ModRegistries.BLOCKS.register("export_depot", () -> new ExportDepotBlock(treatedWood()));
     /** From the first to the last. */
     public static final List<DeferredBlock<TrophyBlock>> TROPHIES = Stream.of("bronze", "gold", "titanium", "niobium", "diamond")

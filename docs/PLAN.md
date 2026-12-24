@@ -407,6 +407,9 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Draughts table**: real rules, played on the block itself, also against the table.
 - [x] C. **Presents**: wrap something up for a friend, who unwraps it with confetti.
 
+**R25, land and sky** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [x] A. **Terraformer**: another climate for the land around it, as in the days of Tekkit.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

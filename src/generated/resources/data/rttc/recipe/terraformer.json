@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "minecraft:cactus"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "N": {
+      "item": "minecraft:snow_block"
+    },
+    "P": {
+      "tag": "minecraft:saplings"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SNS",
+    "PMK",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:terraformer"
+  }
+}

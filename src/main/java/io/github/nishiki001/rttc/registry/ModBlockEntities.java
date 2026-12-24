@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
+import io.github.nishiki001.rttc.content.climate.TerraformerBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
@@ -307,6 +308,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
             () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerraformerBlockEntity>> TERRAFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("terraformer",
+            () -> BlockEntityType.Builder.of(TerraformerBlockEntity::new, ModBlocks.TERRAFORMER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GreenhouseBlockEntity>> GREENHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("greenhouse_control",
             () -> BlockEntityType.Builder.of(GreenhouseBlockEntity::new, ModBlocks.GREENHOUSE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

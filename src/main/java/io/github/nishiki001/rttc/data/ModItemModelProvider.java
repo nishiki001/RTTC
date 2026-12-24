@@ -206,6 +206,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.LIFE_SUPPORT.get());
         simpleBlockItem(ModBlocks.OXYGEN_VENT.get());
         simpleBlockItem(ModBlocks.GREENHOUSE.get());
+        simpleBlockItem(ModBlocks.TERRAFORMER.get());
         simpleBlockItem(ModBlocks.GREENHOUSE_GLASS.get());
         simpleBlockItem(ModBlocks.SHOWCASE.get());
         simpleBlockItem(ModBlocks.KEG.get());
