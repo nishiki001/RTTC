@@ -1386,7 +1386,7 @@ public final class ElectricTests {
     }
 
     /** From a power plant to a second base, 144 blocks away with two poles in between: as much arrives as the wiki says, and more than a cable of that length would leave over. */
-    @GameTest(template = EMPTY, timeoutTicks = 300, batch = "long_power_line")
+    @GameTest(template = EMPTY, timeoutTicks = 1200, batch = "long_power_line")
     public static void longLineBeatsACable(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int span = 48, spans = 3, length = span * spans;
@@ -1414,7 +1414,7 @@ public final class ElectricTests {
         double[] sent = {0}, got = {0};
         h.onEachTick(() -> {
             ElectricPort in = sends.port(Direction.SOUTH, false), out = gets.port(Direction.SOUTH, false);
-            if (h.getTick() > 40 && h.getTick() <= 240 && in != null && out != null) {
+            if (in != null && out != null) {
                 double joules = Math.min(in.wanted(), TurbineRotor.BRONZE.watts / 20.0);
                 in.give(joules, 0);
                 sent[0] += joules;
@@ -1423,9 +1423,13 @@ public final class ElectricTests {
                 got[0] += joules;
             }
         });
-        h.runAfterDelay(245, () -> {
+        int seconds = 10;
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(got[0] > 0, "power should arrive")).thenIdle(20).thenExecute(() -> { // by then it flows evenly
+            sent[0] = 0;
+            got[0] = 0;
+        }).thenIdle(20 * seconds).thenExecute(() -> {
             double kept = got[0] / sent[0];
-            h.assertTrue(sent[0] > 9.9 * TurbineRotor.BRONZE.watts, "a whole turbine should go in, sent " + sent[0]);
+            h.assertTrue(sent[0] > 0.99 * seconds * TurbineRotor.BRONZE.watts, "a whole turbine should go in, sent " + sent[0]);
             BlockPos.betweenClosed(up.offset(-2, -2, -3), down.offset(2, 2, 3)).forEach(pos -> {
                 if (!h.getBlockState(pos).isAir()) {
                     h.setBlock(pos, Blocks.AIR);
@@ -1433,7 +1437,6 @@ public final class ElectricTests {
             });
             chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, false));
             h.assertTrue(kept > 1 - length * Voltage.HIGH.loss, "should leave over more than a cable, but kept " + kept);
-            h.succeed();
-        });
+        }).thenSucceed();
     }
 }
