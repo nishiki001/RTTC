@@ -79,6 +79,8 @@ Any planks work. For iron or bronze parts, use those ingots instead of planks an
 | 1 Horse Mill | 3 Planks at the bottom, a Wooden Shaft in the middle, and Log, Wooden Shaft, Log on top |
 | 1 Windmill | Wooden Shaft in the middle, 4 Wooden Siding on the sides, 4 Wool of any colour in the corners |
 | 1 Millstone | 8 Stone (smelted cobblestone) around a Wooden Shaft |
+| 1 Printing Press | Iron Plate, Black Dye, Iron Plate / Log, Wooden Shaft, Log / 3 Planks |
+| 1 Newspaper | 1 Paper, in a printing press |
 | 1 Air Hatch | 4 Iron Bars around an Adobe Bricks block |
 | 1 Bread | 1 Flour, in a furnace or smoker |
 | 1 Rice Bread | 3 Rice in a row, see [Farming](Farming.md) |

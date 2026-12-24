@@ -659,3 +659,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** right-click or redstone switches it, as with the table lamp. It is dimmer.
 - **How to get it:** an iron plate, glass and a torch, then dye.
 - **Tried in the game:** a shelf full, lit and one dark.
+
+### Printing Press
+- **What:** a machine on a shaft that prints a newspaper about your own world: the weather to come, the moon, who died of what, who achieved something, which boss has fallen, and a silly advertisement.
+- **Also:** there is a new edition every day. If nothing happened, the reporters complain.
+- **How to get it:** as soon as you have a water wheel: iron plates, black dye, logs, planks and a wooden shaft.
+- **Tried in the game:** the press running, and reading a paper. Not yet: a day in a real world with deaths and bosses.

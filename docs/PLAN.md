@@ -491,6 +491,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Z. **Warp Gate:** a ring as high as a house; two of them are one door that cars drive through, also to other planets. Not: trains through it (rails would have to go on in another world, as portals already do).
 - [x] AA. **Snow Plough:** a cart for the front of a train that throws snow, leaves and animals off the track.
 - [x] BB. **Lava Lamp:** a second lamp for a table, with wax that goes up and down.
+- [x] CC. **Printing Press:** a newspaper about what happened in your own world.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:printing",
+  "ingredient": {
+    "item": "minecraft:paper"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:newspaper"
+  }
+}

@@ -94,6 +94,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),
+                task("newspaper", "water_wheel", ModItems.NEWSPAPER, has(ModItems.NEWSPAPER), "Hot off the Press", "Print a newspaper. You may be in it soon"),
                 task("agitated_vat", "millstone", ModBlocks.AGITATED_VAT, placed(ModBlocks.AGITATED_VAT.get()), "No Cows Needed", "Set up an agitated vat to make leather from rotten flesh"),
                 task("windmill", "water_wheel", ModBlocks.WINDMILL, placed(ModBlocks.WINDMILL.get()), "Up in the Air", "Put up a windmill, the higher the better"),
                 task("kite", "windmill", ModItems.KITE, has(ModItems.KITE), "Go Fly a Kite", "Make a kite. It tells you where a windmill is worth it"),

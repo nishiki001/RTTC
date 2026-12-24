@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
@@ -1373,6 +1374,11 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ROYAL_FRAME).pattern("GJG").pattern("JFJ").pattern("GJG")
                 .define('G', Tags.Items.INGOTS_GOLD).define('J', ModItems.ROYAL_JELLY).define('F', ModItems.WAXED_FRAME)
                 .unlockedBy("has_jelly", has(ModItems.ROYAL_JELLY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRINTING_PRESS).pattern("IDI").pattern("LSL").pattern("PPP")
+                .define('I', ModTags.IRON_PLATES).define('D', Tags.Items.DYES_BLACK).define('L', ItemTags.LOGS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD)).define('P', ItemTags.PLANKS)
+                .unlockedBy("has_shaft", has(ModBlocks.SHAFTS.get(KineticMaterial.WOOD))).save(output);
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, PrintingRecipe::new, Ingredient.of(Items.PAPER), ModItems.NEWSPAPER.get(), 1)
+                .unlockedBy("has_paper", has(Items.PAPER)).save(output, RTTC.id("printing/newspaper"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CENTRIFUGE).pattern("PGP").pattern("GFG").pattern("PSP")
                 .define('P', ItemTags.PLANKS).define('G', Tags.Items.GLASS_BLOCKS).define('F', ModItems.WOODEN_FRAME).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
                 .unlockedBy("has_comb", has(ModTags.COMBS)).save(output);

@@ -205,6 +205,7 @@ public final class ReachableTests {
         machines.put(ModRecipes.ELECTROLYZING.get(), List.of(ModBlocks.ELECTROLYZER.asItem()));
         machines.put(ModRecipes.COPYING.get(), List.of(ModBlocks.MATTER_FABRICATOR.asItem()));
         machines.put(ModRecipes.ELECTRIC_SMELTING.get(), List.of(ModBlocks.ELECTRIC_FURNACE.asItem()));
+        machines.put(ModRecipes.PRINTING.get(), List.of(ModBlocks.PRINTING_PRESS.asItem()));
         machines.put(ModRecipes.CENTRIFUGING.get(), List.of(ModBlocks.CENTRIFUGE.asItem()));
         return machines;
     }

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.news.News;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
@@ -144,6 +145,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(PagerItem::onLogin);
         NeoForge.EVENT_BUS.addListener(Raider::onJoin);
         NeoForge.EVENT_BUS.addListener(Raider::onLeave);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, News::onDeath);
+        NeoForge.EVENT_BUS.addListener(News::onAdvancement);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);

@@ -241,6 +241,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BEESWAX.get());
                         ModItems.COMBS.values().forEach(comb -> out.accept(comb.get()));
                         out.accept(ModItems.CENTRIFUGE.get());
+                        out.accept(ModItems.PRINTING_PRESS.get());
+                        out.accept(ModItems.NEWSPAPER.get());
                         out.accept(ModItems.HONEY.get());
                         out.accept(ModItems.BEE_GLUE.get());
                         out.accept(ModItems.SALTPETRE.get());

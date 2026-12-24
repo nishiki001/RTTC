@@ -213,6 +213,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
         dropSelf(ModBlocks.CENTRIFUGE.get());
+        dropSelf(ModBlocks.PRINTING_PRESS.get());
         dropSelf(ModBlocks.APIARY.get());
         add(ModBlocks.BEE_TOWER.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.BEEHOUSE.get());

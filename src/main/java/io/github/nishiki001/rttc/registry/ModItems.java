@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.news.NewspaperItem;
 import io.github.nishiki001.rttc.content.road.Bicycle;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.road.Excavator;
@@ -228,6 +229,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GRAND_APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GRAND_APIARY);
     public static final DeferredItem<BlockItem> BEE_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEE_TOWER);
     public static final DeferredItem<BlockItem> CENTRIFUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CENTRIFUGE);
+    public static final DeferredItem<BlockItem> PRINTING_PRESS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PRINTING_PRESS);
+    public static final DeferredItem<NewspaperItem> NEWSPAPER = ModRegistries.ITEMS.registerItem("newspaper", NewspaperItem::new, new Item.Properties().stacksTo(16));
     public static final DeferredItem<FrameItem> WOODEN_FRAME = frame("wooden_frame", 50, false, 40), WAXED_FRAME = frame("waxed_frame", 50, false, 160),
             INSULATED_FRAME = frame("insulated_frame", 0, true, 160), ROYAL_FRAME = frame("royal_frame", 100, false, 320);
     public static final List<DeferredItem<FrameItem>> FRAMES = List.of(WOODEN_FRAME, WAXED_FRAME, INSULATED_FRAME, ROYAL_FRAME);

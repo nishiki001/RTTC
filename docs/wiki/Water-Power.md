@@ -33,6 +33,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
+| Printing Press | Always needs 200 Nm. Prints a [newspaper](#printing-press) about your world |
 | Automatic Workbench | Needs 200 Nm while it crafts, see [below](#automatic-workbench) |
 | Block Breaker, Block Placer | Need 200 Nm while they have something to do, see [below](#block-breaker-and-block-placer) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
@@ -113,6 +114,22 @@ It gives twice the bone meal, dye, sugar and blaze powder you get by hand, and 3
 | Any log or stem | 1 Tanning Agent, for [leather](Leather.md) |
 
 It takes items and gives them out just like the saw.
+
+## Printing Press
+
+It prints **The Daily Block**, a newspaper about your own world: one Paper gives one Newspaper, in 3 seconds at 1 rad/s, with 200 Nm.
+
+![A printing press with paper on its rollers](images/printing_press.png)
+
+Right-click with the newspaper to read it. In it are:
+
+- how long it will rain or stay dry, and what the moon will be like tonight
+- who died in the last three days and of what, who got an advancement, and which boss has fallen: the 8 newest
+- an advertisement
+
+There is **one edition a day**. It is made up when the first one of the day is printed, and what happens after that is in tomorrow's. If nothing happens, the paper complains.
+
+It takes paper and gives newspapers out just like the saw.
 
 ## Automatic Workbench
 

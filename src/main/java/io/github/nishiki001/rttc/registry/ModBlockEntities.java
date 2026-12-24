@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.WarpGateBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
@@ -287,6 +288,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HiveBlockEntity>> HIVE = ModRegistries.BLOCK_ENTITY_TYPES.register("hive",
             () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrintingPressBlockEntity>> PRINTING_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("printing_press",
+            () -> BlockEntityType.Builder.of(PrintingPressBlockEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = ModRegistries.BLOCK_ENTITY_TYPES.register("centrifuge",
             () -> BlockEntityType.Builder.of(CentrifugeBlockEntity::new, ModBlocks.CENTRIFUGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShearerBlockEntity>> SHEARER = ModRegistries.BLOCK_ENTITY_TYPES.register("shearer",
@@ -781,6 +784,7 @@ public final class ModBlockEntities {
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLOOD_GATE.get(), (gate, side) -> side == Direction.DOWN ? null : gate.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CENTRIFUGE.get(), SidedInvWrapper::new);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PRINTING_PRESS.get(), SidedInvWrapper::new);
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> { // the upper half of a tower, too
             HiveBlockEntity hive = ((HiveBlock) state.getBlock()).hive(level, pos, state);
             return hive == null ? null : hive.outside;

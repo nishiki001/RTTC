@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:water_wheel",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:newspaper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.newspaper.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:newspaper"
+    },
+    "title": {
+      "translate": "advancements.rttc.newspaper.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -290,6 +290,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.APIARY.get());
         withExistingParent("centrifuge", modLoc("block/centrifuge_with_frames"));
+        withExistingParent("printing_press", modLoc("block/printing_press_with_rollers"));
+        basicItem(ModItems.NEWSPAPER.get());
         withExistingParent("bee_tower", modLoc("block/bee_tower_whole"));
         ModItems.FRAMES.forEach(frame -> basicItem(frame.get()));
         ModItems.COMBS.values().forEach(comb -> basicItem(comb.get()));

@@ -1381,6 +1381,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.3F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.3F).end();
         horizontalBlock(ModBlocks.BEE_TOWER.get(), state -> state.getValue(TwoHigh.HALF) == DoubleBlockHalf.LOWER ? lower : upper);
+        printingPress();
         BlockModelBuilder centrifuge = centrifuge("centrifuge");
         horizontalBlock(ModBlocks.CENTRIFUGE.get(), state -> centrifuge);
         centrifugeFrame(part("centrifuge_frame", "beehouse"), 8);
@@ -1390,6 +1391,40 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Wood and glass, with a tap at the front. The renderer draws the frames in it. */
+    /** Two cheeks of iron on a table, and paper that goes from a stack at the back to one at the front. */
+    private void printingPress() {
+        BlockModelBuilder press = pressTable("printing_press"), inHand = pressTable("printing_press_with_rollers"); // an item has no renderer
+        horizontalBlock(ModBlocks.PRINTING_PRESS.get(), state -> press);
+        pressRoller(inHand, 13);
+        pressRoller(inHand, 7);
+        pressRoller(part("printing_press_roller", "newsprint").texture("paper", modLoc("block/newsprint")).texture("iron", mcLoc("block/iron_block")), 8);
+    }
+
+    private BlockModelBuilder pressTable(String name) {
+        BlockModelBuilder press = part(name, "newsprint").texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"))
+                .texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("paper", modLoc("block/newsprint"));
+        box(press, "#wood", 0, 2, 0, 16, 4, 16);
+        for (int x : new int[] {0, 14}) {
+            for (int z : new int[] {0, 14}) {
+                box(press, "#log", x, 0, z, x + 2, 2, z + 2);
+            }
+            box(press, "#iron", x, 4, 4, x + 2, 16, 12);
+        }
+        box(press, "#dark", 2, 15, 6, 14, 16, 10); // the ink
+        box(press, "#paper", 3, 9.9F, 1, 13, 10.1F, 15);
+        box(press, "#paper", 3, 4, 0.5F, 13, 6, 3.5F);
+        box(press, "#paper", 3, 4, 12.5F, 13, 8, 15.5F);
+        return press;
+    }
+
+    /** height is that of its axle. Round enough with two of them across each other. */
+    private static void pressRoller(BlockModelBuilder model, float height) {
+        for (int angle = 0; angle <= 45; angle += 45) {
+            model.element().from(2.5F, height - 2, 6).to(13.5F, height + 2, 10).rotation().angle(angle).axis(Direction.Axis.X).origin(8, height, 8).end()
+                    .allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.X ? "#iron" : "#paper")).end();
+        }
+    }
+
     private BlockModelBuilder centrifuge(String name) {
         BlockModelBuilder centrifuge = hiveModel(name).texture("glass", mcLoc("block/glass")).texture("tap", modLoc("block/centrifuge_tap")).texture("log", mcLoc("block/oak_log")).renderType("cutout");
         box(centrifuge, "#oak", 0, 0, 0, 16, 4, 16);
