@@ -127,7 +127,7 @@ public class RoadCar extends DrivenVehicle {
     /** The server sees which keys the driver holds. */
     private void burn() {
         LivingEntity driver = getControllingPassenger();
-        if (driver != null && Math.abs(driver.zza) > 0.01F) {
+        if (driver != null && !isInWater() && Math.abs(driver.zza) > 0.01F) {
             this.tank.burn();
         }
         this.entityData.set(FUELLED, !this.tank.isEmpty());

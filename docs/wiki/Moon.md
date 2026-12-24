@@ -15,7 +15,7 @@ The biggest thing there is to build. It needs [steel](Coke-and-Steel.md), [rocke
 Have a look before you go. It needs **a clear night and the open sky** above it.
 
 - **Right-click** with an empty hand to look at another world. **Sneak and right-click** to turn it to the next: the Moon, [Mars](Mars.md) or the [Asteroid Belt](Asteroid-Belt.md).
-- **Right-click with a Compass**, and it will point to a [ruin](#ruins) there, with its coordinates on it. Every compass gets another ruin.
+- **Right-click with a Compass**, and it will point to a [ruin](#ruins) there, with its coordinates on it. Every compass gets another ruin. It takes a moment until you can look for the next.
 - Rockets land at the same coordinates that they start from, so put the telescope next to your launch pad.
 
 ## Launch Pad

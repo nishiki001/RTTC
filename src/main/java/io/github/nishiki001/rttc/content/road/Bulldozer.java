@@ -8,6 +8,8 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import it.unimi.dsi.fastutil.longs.LongList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,6 +36,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -61,6 +64,9 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
     /** Where the lowest blocks are that it takes, while the blade is down. */
     private int grade;
     private boolean wasPressed, full;
+    /** Logs that turned out to belong to a building, since the blade went down; and whether this look has already asked about one. */
+    private final LongSet built = new LongOpenHashSet();
+    private boolean asked;
     /** On the client: 0 is up and 1 is down. */
     private float blade, oldBlade;
 
@@ -91,7 +97,7 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
                 driver.displayClientMessage(Component.translatable("message.rttc.bulldozer." + moveBlade(driver.getXRot() > DOWN)), true);
             }
             this.wasPressed = pressed;
-            if (isBladeDown() && isFuelled() && driver.mayBuild() && driver.zza > 0 && this.tickCount % WORK_INTERVAL == 0) {
+            if (isBladeDown() && isFuelled() && !isInWater() && driver.mayBuild() && driver.zza > 0 && this.tickCount % WORK_INTERVAL == 0) {
                 work((ServerLevel) level(), driver);
             }
         } else if (isBladeDown()) {
@@ -102,6 +108,7 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
     /** Down to the floor, one block deeper, or up again. Returns which. */
     String moveBlade(boolean deeper) {
         int floor = floor();
+        this.built.clear();
         playSound(SoundEvents.PISTON_EXTEND, 0.4F, 0.6F);
         if (!isBladeDown()) {
             this.entityData.set(BLADE, true);
@@ -129,12 +136,14 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
         }
         boolean wasFull = this.full;
         this.full = false;
+        this.asked = false;
+        LongSet seen = new LongOpenHashSet();
         Vec3 ahead = heading(), right = new Vec3(-ahead.z, 0, ahead.x);
         for (double far = NEAR; far <= FAR; far += STEP) {
             for (double side = -SIDE; side <= SIDE; side += STEP) {
                 Vec3 at = position().add(ahead.scale(far)).add(right.scale(side));
                 BlockPos pos = BlockPos.containing(at.x, this.grade, at.z);
-                if (!level.isLoaded(pos)) {
+                if (!seen.add(pos.asLong()) || !level.isLoaded(pos)) {
                     continue;
                 }
                 for (int y = floor + HIGH - 1; y >= this.grade; y--) {
@@ -144,7 +153,10 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
             }
         }
         for (double side = -SIDE; side <= SIDE && floor == this.grade; side += STEP) {
-            pave(level, BlockPos.containing(position().add(ahead.scale(-NEAR)).add(right.scale(side)).with(Direction.Axis.Y, floor - 1)), driver);
+            BlockPos pos = BlockPos.containing(position().add(ahead.scale(-NEAR)).add(right.scale(side)).with(Direction.Axis.Y, floor - 1));
+            if (seen.add(pos.asLong())) {
+                pave(level, pos, driver);
+            }
         }
         if (this.full && !wasFull) {
             driver.displayClientMessage(Component.translatable("message.rttc.bulldozer.full"), true);
@@ -157,20 +169,39 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
         if (state.isAir() || !log && !state.is(ModTags.BULLDOZED) || !Digging.isDiggable(level, pos, state)) {
             return;
         }
-        for (long part : log ? Trees.find(level, pos) : LongList.of(pos.asLong())) {
-            take(level, BlockPos.of(part), driver);
+        if (!log) {
+            take(level, pos, driver);
+        } else if (!this.asked && !this.full && !this.built.contains(pos.asLong())) {
+            this.asked = true;
+            BlockPos trunk = pos;
+            while (trunk.getY() > this.grade && level.getBlockState(trunk.below()).is(BlockTags.LOGS)) {
+                trunk = trunk.below();
+            }
+            LongList tree = Trees.find(level, trunk);
+            if (tree.isEmpty()) {
+                this.built.add(pos.asLong());
+            }
+            for (int i = 0; i < tree.size() && !this.full; i++) {
+                take(level, BlockPos.of(tree.getLong(i)), driver);
+            }
         }
     }
 
-    /** Into the hold. Returns whether it is gone. */
-    private boolean take(ServerLevel level, BlockPos pos, ServerPlayer driver) {
-        if (this.cargo.getItems().stream().noneMatch(ItemStack::isEmpty)) {
+    /** Into the hold, if there is room. */
+    private void take(ServerLevel level, BlockPos pos, ServerPlayer driver) {
+        BlockState state = level.getBlockState(pos);
+        if (Block.getDrops(state, level, pos, null, driver, TOOL).stream().allMatch(this.cargo::canAddItem)) {
+            dig(level, pos, state, driver);
+        } else {
             this.full = true;
-            return false;
         }
-        List<ItemStack> drops = Digging.take(level, pos, level.getBlockState(pos), TOOL, driver);
+    }
+
+    /** Returns whether it is gone. What has no room falls down. */
+    private boolean dig(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer driver) {
+        List<ItemStack> drops = Digging.take(level, pos, state, TOOL, driver);
         if (drops != null) {
-            drops.stream().map(this.cargo::addItem).forEach(this::spawnAtLocation); // what has no room
+            drops.stream().map(this.cargo::addItem).forEach(this::spawnAtLocation);
         }
         return drops != null;
     }
@@ -185,7 +216,7 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
                 || !state.is(ModTags.BULLDOZED) && !state.getBlock().asItem().getDefaultInstance().is(ModTags.BORE_FILLING)) {
             return;
         }
-        if (take(level, pos, driver) && Digging.place(level, pos, ModBlocks.ASPHALT.get().defaultBlockState())) {
+        if (dig(level, pos, state, driver) && Digging.place(level, pos, ModBlocks.ASPHALT.get().defaultBlockState(), driver)) {
             this.cargo.removeItemType(ModItems.ASPHALT.get(), 1);
         }
     }
@@ -199,7 +230,7 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
             ItemStack stack = this.cargo.getItem(slot);
             if (stack.is(ModTags.BORE_FILLING) && stack.getItem() instanceof BlockItem item) {
                 BlockState state = item.getBlock().defaultBlockState();
-                if (level.isUnobstructed(state, pos, CollisionContext.empty()) && Digging.place(level, pos, state)) {
+                if (level.isUnobstructed(state, pos, CollisionContext.empty()) && Digging.place(level, pos, state, driver)) {
                     this.cargo.removeItem(slot, 1);
                 }
                 return;

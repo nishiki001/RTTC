@@ -69,7 +69,11 @@ public final class Digging {
 
     /** Puts a block here. Returns whether that was allowed. */
     public static boolean place(ServerLevel level, BlockPos pos, BlockState state) {
-        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        return place(level, pos, state, FakePlayerFactory.getMinecraft(level));
+    }
+
+    /** The same for a player. */
+    public static boolean place(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         BlockSnapshot before = BlockSnapshot.create(level.dimension(), level, pos);
         if (!level.mayInteract(player, pos) || !level.setBlock(pos, state, Block.UPDATE_ALL)) {
             return false;

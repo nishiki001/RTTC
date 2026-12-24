@@ -319,6 +319,29 @@ public final class RoadTests {
         h.succeed();
     }
 
+    /** A tree falls as a whole. A wall of logs stays, and what fits into a hold without an empty slot still goes in. */
+    @GameTest(template = "empty")
+    public static void bulldozerKnowsTrees(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Bulldozer dozer = bulldozer(h, driver);
+        BlockPos.betweenClosed(2, 2, 4, 2, 4, 4).forEach(pos -> h.setBlock(pos, Blocks.OAK_LOG));
+        BlockPos.betweenClosed(4, 2, 4, 4, 5, 4).forEach(pos -> h.setBlock(pos, Blocks.BIRCH_LOG));
+        BlockPos.betweenClosed(4, 6, 4, 5, 6, 4).forEach(pos -> h.setBlock(pos, Blocks.BIRCH_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, pos.getX() - 3)));
+        h.setBlock(3, 2, 4, Blocks.DIRT);
+        for (int slot = 0; slot < dozer.cargo.getContainerSize(); slot++) {
+            dozer.cargo.setItem(slot, new ItemStack(slot == 0 ? Items.DIRT : slot == 1 ? Items.BIRCH_LOG : Items.STICK));
+        }
+        for (int look = 0; look < 10; look++) { // it asks about one log in each
+            dozer.work(h.getLevel(), driver);
+        }
+        BlockPos.betweenClosed(2, 2, 4, 2, 4, 4).forEach(pos -> h.assertBlockPresent(Blocks.OAK_LOG, pos));
+        BlockPos.betweenClosed(4, 2, 4, 4, 5, 4).forEach(pos -> h.assertBlockPresent(Blocks.AIR, pos));
+        h.assertTrue(dozer.cargo.countItem(Items.DIRT) == 2 && dozer.cargo.countItem(Items.BIRCH_LOG) == 5, "dirt and birch should fit");
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
     /** Behind it, instead of the ground, as long as there is some, and not over what somebody has built. */
     @GameTest(template = "empty")
     public static void bulldozerPaves(GameTestHelper h) {

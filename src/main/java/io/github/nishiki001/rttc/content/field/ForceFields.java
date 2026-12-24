@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.field;
 
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -14,8 +15,9 @@ public final class ForceFields {
 
     private ForceFields() {}
 
+    /** Not while a chunk is generated: that is another thread. */
     public static void onSpawn(MobSpawnEvent.PositionCheck event) {
-        if (event.getEntity() instanceof Enemy && covers(event.getLevel().getLevel(), new Vec3(event.getX(), event.getY(), event.getZ()))) {
+        if (event.getEntity() instanceof Enemy && event.getLevel() instanceof ServerLevel level && covers(level, new Vec3(event.getX(), event.getY(), event.getZ()))) {
             event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
         }
     }

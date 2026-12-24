@@ -12,6 +12,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,6 +61,7 @@ public final class TelescopeTests {
         ItemStack compass = TelescopeBlock.compass(Planet.MARS, new BlockPos(100, 0, -200));
         LodestoneTracker tracker = compass.get(DataComponents.LODESTONE_TRACKER);
         h.assertTrue(tracker.target().orElseThrow().equals(GlobalPos.of(Planet.MARS.level, new BlockPos(100, 0, -200))) && tracker.tick(h.getLevel()).equals(tracker), "should point there for good");
+        h.assertTrue(h.getBlockState(AT).useItemOn(compass, h.getLevel(), player, InteractionHand.MAIN_HAND, hit) == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION, "should leave one alone that points somewhere");
         for (Planet planet : Planet.values()) {
             h.assertTrue(h.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(planet.ruin()), "no ruin on " + planet);
         }

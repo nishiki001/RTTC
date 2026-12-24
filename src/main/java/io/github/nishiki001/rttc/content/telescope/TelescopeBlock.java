@@ -43,7 +43,7 @@ public class TelescopeBlock extends TurnableBlock {
     public static final EnumProperty<Planet> TARGET = EnumProperty.create("target", Planet.class);
     private static final VoxelShape SHAPE = box(2, 0, 2, 14, 16, 14);
     /** In the squares of the grid that vanilla spreads ruins over; and ticks until a player can look for another. */
-    private static final int FAR = 12, PAUSE = 100;
+    private static final int FAR = 8, PAUSE = 100;
 
     public TelescopeBlock(Properties properties) {
         super(properties);
@@ -94,18 +94,20 @@ public class TelescopeBlock extends TurnableBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Items.COMPASS) || player.getCooldowns().isOnCooldown(Items.COMPASS)) {
+        if (!stack.is(Items.COMPASS) || stack.has(DataComponents.LODESTONE_TRACKER) || player.getCooldowns().isOnCooldown(Items.COMPASS)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level instanceof ServerLevel server) {
             Component problem = problem(level, pos);
             Planet planet = state.getValue(TARGET);
             BlockPos ruin = problem == null ? find(server.getServer().getLevel(planet.level), planet, pos) : null;
+            if (problem == null) {
+                player.getCooldowns().addCooldown(Items.COMPASS, PAUSE); // the search takes longest when it finds nothing
+            }
             if (ruin == null) {
                 player.displayClientMessage(problem != null ? problem : Component.translatable("message.rttc.telescope.nothing"), true);
                 return ItemInteractionResult.CONSUME;
             }
-            player.getCooldowns().addCooldown(Items.COMPASS, PAUSE);
             stack.consume(1, player);
             player.getInventory().placeItemBackInInventory(compass(planet, ruin));
             level.playSound(null, pos, SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 1, 1);
