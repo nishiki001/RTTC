@@ -9,7 +9,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** Greenhouse Glass, and a fluid pipe, a bronze item pipe and a cable *in glass* that go through its walls without letting air out.
 - **How to get it:** Greenhouse Glass, Fertilizer, Machine Casing, Circuit.
 - **Checked since:** a test builds a round dome, 31 blocks wide and 16 high inside, with 749 canes. It is one room, tells of a hole at its top, and a look around takes 2.7 ms every ten seconds.
-- **Not tried by hand:** living in one on Mars.
+- **Tried since, in the game:** more than a day in a glass house on Mars, 11 by 11 blocks inside, without a suit. The player stayed in full health, a cow lived, the water stayed and the wheat grew. It took 500 W and 8 mB of oxygen a second.
 
 ### Biofuel
 - **What:** renewable diesel. Seeds go through a Seed Press into plant oil, any crops and water through a Fermenter (a wooden vat, multiblock) into ethanol, and a Bio Refinery (multiblock) makes biodiesel out of both. Biodiesel works wherever diesel does: engines, cars, fuel pumps, locomotives.

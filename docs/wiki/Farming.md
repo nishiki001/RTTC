@@ -231,7 +231,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 - The control needs **500 W at 100 V**. Right-click it to see how many plants it looks after, or what is wrong: it tells you where the house is open.
 - Crops, saplings, fruit leaves, tea, berries, sugar cane, cactus, bamboo, nether wart, cocoa, kelp and mushrooms all grow faster. A [sprinkler](#sprinkler) and [bees](Bees.md) help on top of that.
 - **Pipes and cables through the glass:** craft a Fluid Pipe, a Bronze Pipe or an Insulated Copper Cable together with one Greenhouse Glass. The **Fluid Pipe in Glass**, **Bronze Pipe in Glass** and **Cable in Glass** connect on all sides and keep the house closed, so a sprinkler inside gets its water from outside.
-- **[On the Moon](Moon.md#on-the-moon) and on Mars** nothing grows without air. There the control also takes **oxygen**, from any side but its front, and fills the house with air like an [oxygen vent](Moon.md#oxygen-vent). You can breathe in it, and plants grow as fast as at home, but not faster.
+- **[On the Moon](Moon.md#on-the-moon) and on Mars** nothing grows without air. There the control also takes **oxygen**, from any side but its front, and fills the house with air like an [oxygen vent](Moon.md#oxygen-vent). You can breathe in it, and plants grow as fast as at home, but not faster. It stores power for **one minute** only, so put an [accumulator](Electricity.md) on its cable before you take off your helmet.
 
 ## Cultivator
 
