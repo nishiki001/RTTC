@@ -171,3 +171,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a runner turns behind the glass, and the water shoots out in front. Several turbines share a lake.
 - **How to get it:** two Water Wheels, a Machine Casing, a Copper Winding, a Circuit and Steel Plates; the rest are casings, Iron Bars and Hardened Glass.
 - **Not tried by hand:** a natural lake or the sea behind it.
+
+### No Dead Ends
+- **What:** a test that plays through the whole mod on paper, from the first tree to the last item, with only what a Classic world has.
+- **Found:** Classic worlds have no kelp, so nobody could make sodium, battery cells, Nova or Zero-G chestplates there. A Cactus now gives 1 Sodium in the Electrolyzer.
+- **Also:** all other items can be made, 641 with their blocks.

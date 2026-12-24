@@ -119,7 +119,7 @@ public final class BeltTests {
     }
 
     /** What doesn't fit stays on the belt. */
-    @GameTest(template = EMPTY)
+    @GameTest(template = EMPTY, timeoutTicks = 1200) // on a busy computer nothing moves before the chunks around it are there
     public static void waitsAtFullChest(GameTestHelper h) {
         BlockPos pos = new BlockPos(2, 2, 2);
         belt(h, pos, Direction.EAST);
@@ -130,11 +130,9 @@ public final class BeltTests {
         }
         TestPower.turn(h, pos);
         ItemEntity item = drop(h, pos, new ItemStack(Items.COBBLESTONE, 10));
-        h.runAfterDelay(40, () -> {
-            h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest");
-            h.assertTrue(item.isAlive() && item.getItem().getCount() == 6 && item.blockPosition().equals(h.absolutePos(pos)), "6 should wait on the belt");
-            h.succeed();
-        });
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest, " + item.getItem() + " is at " + h.relativeVec(item.position())))
+                .thenExecuteAfter(20, () -> h.assertTrue(item.isAlive() && item.getItem().getCount() == 6 && item.blockPosition().equals(h.absolutePos(pos)), "6 should wait on the belt, but " + item.getItem() + " is at " + h.relativeVec(item.position())))
+                .thenSucceed();
     }
 
     @GameTest(template = EMPTY)

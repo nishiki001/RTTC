@@ -1,0 +1,10 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "minecraft:cactus"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:sodium"
+  }
+}

@@ -853,6 +853,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK, 0);
+        electrolyzing(output, ModItems.SODIUM, 1, Items.CACTUS, 0); // there is no kelp in Classic worlds
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
         electrolyzing(output, ModItems.LITHIUM, 1, ModItems.MARS_POTATO, 0);
         electrolyzing(output, ModItems.MOON_ROCK, 1, ModBlocks.MOON_DUST, 250);
