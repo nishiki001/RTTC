@@ -287,7 +287,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 9 stacks each way every 5 seconds. It takes megawatts: 40 MJ to open and 1 MW to hold. Step into the tunnel, and it lifts you to the other end as well.
 - **How to get it:** titanium shells and niobium-tin coils; link both ends with a Linking Tool.
 - **Power, too:** with a Bank Terminal in its floor the dock brings up to 1 MW from home, for 1.25 J each. Tried between home and the Moon.
-- **Tried in the game:** one between home and the Moon, with loads and a player both ways. Not yet: one to Mars or the belt, and a base that lives on it.
+- **Tried in the game:** one between home and the Moon, with loads and a player both ways, and one to Mars, with loads both ways. Not yet: one to the belt, and a base that lives on it.
 
 ### Megawatts over land
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
@@ -356,6 +356,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** no monsters appear under the open sky for 64 blocks around, and dye changes its colour.
 - **How to get it:** steel plates, glass, glowstone and a circuit. 200 W.
 - **Not tried by hand:** coming home to it by boat from 200 blocks away.
+- **Tried since:** seen from the sea at night, 60, 110 and 158 blocks away. **Put right since:** the haze in the distance swallowed the flash, and the tower and the beam covered a part of it. Now it is bright and whole. Not yet: from more than 158 blocks, which needs a longer render distance.
 
 ### Northern Lights
 - **What:** two nights out of three, green and violet curtains in the sky wherever it snows, also where a Terraformer has made it snow.
