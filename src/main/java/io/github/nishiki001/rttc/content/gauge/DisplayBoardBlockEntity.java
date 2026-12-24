@@ -1,10 +1,12 @@
 package io.github.nishiki001.rttc.content.gauge;
 
 import io.github.nishiki001.rttc.machine.HangingBlock;
+import io.github.nishiki001.rttc.machine.WallBoardBlock;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import java.util.List;
+import java.util.Objects;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -25,8 +27,9 @@ import net.minecraft.world.level.block.state.BlockState;
 public class DisplayBoardBlockEntity extends BlockEntity {
     /** Of {@link #percent()}. */
     public static final int NOTHING = -1;
-    /** Of the list. */
-    private static final int LINES = 5;
+    /** Of a letter with its flaps, in blocks, on a small board. The frame around it takes away some. */
+    public static final float WIDE = 0.88F / 14, HIGH = 0.11F;
+    private static final float FRAME = 0.119F;
     private static final String AWAY = "away";
 
     /** Where the other block is from here, or null for the one behind. */
@@ -36,6 +39,11 @@ public class DisplayBoardBlockEntity extends BlockEntity {
     private String big = "--";
     private Block block = Blocks.AIR;
     private List<Reading.Line> list = List.of();
+    @Nullable
+    private WallBoardBlock.Size size;
+    /** Only for the client: what it shows, and whether that is old. */
+    public final Flaps flaps = new Flaps();
+    private boolean news = true;
 
     public DisplayBoardBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DISPLAY_BOARD.get(), pos, state);
@@ -43,6 +51,42 @@ public class DisplayBoardBlockEntity extends BlockEntity {
 
     BlockPos target() {
         return this.away == null ? this.worldPosition.relative(getBlockState().getValue(HangingBlock.FACING).getOpposite()) : this.worldPosition.offset(this.away);
+    }
+
+    boolean isLinked() {
+        return this.away != null;
+    }
+
+    void link(BlockPos target) {
+        this.away = target.subtract(this.worldPosition);
+        setChanged();
+    }
+
+    /** Null if it draws nothing. */
+    @Nullable
+    public WallBoardBlock.Size size() {
+        return this.size;
+    }
+
+    /** How many times as large the letters are on a large board. */
+    public static int scale(WallBoardBlock.Size size) {
+        return Math.min(size.high(), (size.wide() + 1) / 2);
+    }
+
+    public static int columns(WallBoardBlock.Size size) {
+        return (int) ((size.wide() - FRAME) / (WIDE * scale(size)));
+    }
+
+    /** Lines of letters. */
+    public static int rows(WallBoardBlock.Size size) {
+        return (int) ((size.high() - FRAME) / (HIGH * scale(size)));
+    }
+
+    /** Whether there is something new since the last time. */
+    public boolean takeNews() {
+        boolean news = this.news;
+        this.news = false;
+        return news;
     }
 
     public int percent() {
@@ -64,25 +108,31 @@ public class DisplayBoardBlockEntity extends BlockEntity {
         return this.block;
     }
 
-    /** Keeps the last value while the other block isn't loaded. */
-    void look(ServerLevel level) {
+    /** Keeps the last value while the other block isn't loaded. Returns whether it is the one that draws, and so has to look again. */
+    boolean look(ServerLevel level) {
+        WallBoardBlock.Size size = WallBoardBlock.size(level, this.worldPosition, getBlockState());
+        boolean other = !Objects.equals(size, this.size);
+        this.size = size;
         BlockPos target = target();
-        if (BlockNetworks.loadedChunk(level, target) == null) {
-            return;
+        if (size != null && BlockNetworks.loadedChunk(level, target) != null) {
+            Reading reading = Reading.of(level, target);
+            int percent = reading == null ? NOTHING : (int) Math.round(reading.part() * 100);
+            String big = reading == null ? "--" : reading.big();
+            Block block = level.getBlockState(target).getBlock();
+            List<Reading.Line> list = reading == null ? List.of() : reading.list().subList(0, Math.min(rows(size) - 1, reading.list().size()));
+            if (!list.equals(this.list) || percent != this.percent || !big.equals(this.big) || block != this.block) {
+                this.percent = percent;
+                this.big = big;
+                this.block = block;
+                this.list = list;
+                setChanged();
+                other = true;
+            }
         }
-        Reading reading = Reading.of(level, target);
-        int percent = reading == null ? NOTHING : (int) Math.round(reading.part() * 100);
-        String big = reading == null ? "--" : reading.big();
-        Block block = level.getBlockState(target).getBlock();
-        List<Reading.Line> list = reading == null ? List.of() : reading.list().subList(0, Math.min(LINES, reading.list().size()));
-        if (!list.equals(this.list) || percent != this.percent || !big.equals(this.big) || block != this.block) {
-            this.percent = percent;
-            this.big = big;
-            this.block = block;
-            this.list = list;
-            setChanged();
+        if (other) {
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
+        return size != null;
     }
 
     @Override
@@ -116,6 +166,11 @@ public class DisplayBoardBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains("size")) { // from the server
+            int[] size = tag.getIntArray("size");
+            this.size = size.length == 2 ? new WallBoardBlock.Size(size[0], size[1]) : null;
+            this.news = true;
+        }
         this.away = tag.contains(AWAY) ? BlockPos.of(tag.getLong(AWAY)) : null;
         if (tag.contains("block")) {
             this.percent = tag.getInt("percent");
@@ -127,7 +182,9 @@ public class DisplayBoardBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+        CompoundTag tag = saveCustomOnly(registries);
+        tag.putIntArray("size", this.size == null ? new int[0] : new int[] {this.size.wide(), this.size.high()});
+        return tag;
     }
 
     @Override

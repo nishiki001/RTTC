@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.content.gauge;
 
+import io.github.nishiki001.rttc.machine.WallBoardBlock;
+import java.util.List;
+import javax.annotation.Nullable;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.minecraft.network.chat.Component;
 import io.github.nishiki001.rttc.RTTC;
@@ -150,6 +153,54 @@ public final class GaugeTests {
             h.assertTrue(percent(h, far) == DisplayBoardBlockEntity.NOTHING, "nothing to measure any more");
             h.succeed();
         });
+    }
+
+    /** One without a link joins the one beside it, one that hangs on something to measure doesn't, and when the first is gone the next one draws. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void displayBoardsJoin(GameTestHelper h) {
+        BlockPos chest = new BlockPos(1, 2, 1), first = new BlockPos(4, 2, 5), second = first.west(), third = second.west();
+        BlockPos.betweenClosed(1, 2, 6, 4, 2, 6).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        h.setBlock(chest, Blocks.CHEST);
+        h.setBlock(third.south(), Blocks.CHEST);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.DISPLAY_BOARD.get(), 3));
+        player.setShiftKeyDown(true);
+        click(h, player, chest, Direction.UP);
+        click(h, player, first.south(), Direction.NORTH);
+        player.setShiftKeyDown(false);
+        click(h, player, second.south(), Direction.NORTH);
+        h.setBlock(third, ModBlocks.DISPLAY_BOARD.get().defaultBlockState().setValue(GaugeBlock.FACING, Direction.NORTH));
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(new WallBoardBlock.Size(2, 1).equals(size(h, first)) && size(h, second) == null, "two are one, not " + size(h, first) + " and " + size(h, second));
+            h.assertTrue(new WallBoardBlock.Size(1, 1).equals(size(h, third)), "the one on the other chest stays alone, not " + size(h, third));
+            h.setBlock(first, Blocks.AIR);
+            h.runAfterDelay(15, () -> {
+                h.assertTrue(new WallBoardBlock.Size(1, 1).equals(size(h, second)) && percent(h, second) == 0, "the second should draw now, " + size(h, second) + ", " + percent(h, second));
+                h.succeed();
+            });
+        });
+    }
+
+    @Nullable
+    private static WallBoardBlock.Size size(GameTestHelper h, BlockPos board) {
+        return ((DisplayBoardBlockEntity) h.getBlockEntity(board)).size();
+    }
+
+    /** Letters turn past others and end at the right one, and those that stay the same don't move. */
+    @GameTest(template = EMPTY)
+    public static void flapsTurn(GameTestHelper h) {
+        Flaps flaps = new Flaps();
+        h.assertTrue(flaps.show(List.of("HOME 9"), 100) == 0, "a new board doesn't turn");
+        h.assertTrue(flaps.show(List.of("HALT 8"), 200) == 4, "four letters change");
+        Flaps.Row row = flaps.rows().getFirst();
+        h.assertTrue(row.turned(0, 200) < 0 && row.letter(0, -1) == 'H', "the first stays");
+        h.assertTrue(row.turned(1, 200) == 0 && row.letter(1, 0) == 'O', "begins with the old one");
+        h.assertTrue(row.turned(5, 200 + Flaps.TURN) < 0 && row.letter(5, -1) == '8', "a digit needs one turn");
+        for (int i = 0; i < row.length(); i++) {
+            h.assertTrue(row.turned(i, 200 + 6 * Flaps.TURN) < 0 && row.letter(i, -1) == "HALT 8".charAt(i), "all of them end");
+        }
+        h.assertTrue(flaps.show(List.of("HALT 8", "MORE"), 300) == 0 && flaps.rows().size() == 2, "a larger one is new");
+        h.succeed();
     }
 
     private static int percent(GameTestHelper h, BlockPos board) {

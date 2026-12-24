@@ -44,6 +44,12 @@
     ],
     "subtitle": "subtitles.rttc.calliope"
   },
+  "flaps": {
+    "sounds": [
+      "rttc:flaps"
+    ],
+    "subtitle": "subtitles.rttc.flaps"
+  },
   "record.assembly_line": {
     "sounds": [
       {

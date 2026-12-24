@@ -2355,6 +2355,7 @@
   "planet.rttc.moon": "the Moon",
   "subtitles.rttc.alarm": "Alarm howls",
   "subtitles.rttc.calliope": "Calliope plays",
+  "subtitles.rttc.flaps": "Board rattles",
   "subtitles.rttc.steam_whistle": "Steam whistle blows",
   "tooltip.rttc.balsa_glider": "Best flight: %s blocks",
   "tooltip.rttc.battery_bank": "Holds %s kJ",

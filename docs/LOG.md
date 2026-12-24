@@ -422,3 +422,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** they come only from the Export Depot, about every third present. The recipes out of tar, the engineer's offer and the one from the first Moon flight are gone.
 - **How to get it:** finish orders. Rank 1 has two of them, rank 5 all eight.
 - **Not tried by hand:** nobody has listened to the new ones yet.
+
+### Split-Flap Boards
+- **What:** the display board has white letters on black flaps now. They turn over with a rattle when something changes.
+- **Also:** several boards side by side become one large one, with larger letters. That makes a real departure board for a station.
+- **How to get it:** as before. Link one, hang it up, and put more beside it.
+- **Not tried by hand:** a very large one (8 x 5) with a full list.

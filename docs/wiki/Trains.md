@@ -47,7 +47,7 @@ A **Station Rail** makes a train wait when its first cart drives onto it. It lea
 
 So a train has no timetable: it goes on when it is done. If it should wait longer, keep something loading, slowly. If it should go now, give the rail a signal.
 
-**When does the next train come?** Link a [display board](Control-Room.md#display-board) to the station rail. After two trains it knows how often they come, and counts down to the next one. It says HERE while one waits.
+**When does the next train come?** Link a [display board](Control-Room.md#display-board) to the station rail. After two trains it knows how often they come, and counts down to the next one. Hang more boards beside it for a long one. It says HERE while one waits.
 
 ![Which trains come next, and where they go](images/departures.png)
 

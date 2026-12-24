@@ -37,26 +37,35 @@ public abstract class WallBoardBlock extends HangingBlock implements EntityBlock
         return state.getValue(FACING).getCounterClockWise();
     }
 
+    private static boolean joins(BlockGetter level, BlockPos pos, BlockPos other, BlockState state) {
+        return level.getBlockState(other) == state && ((WallBoardBlock) state.getBlock()).belong(level, pos, other);
+    }
+
+    /** Whether two boards of this kind that hang the same way can be parts of one. */
+    protected boolean belong(BlockGetter level, BlockPos pos, BlockPos other) {
+        return true;
+    }
+
     /** Null if another one draws. What sticks out of the rectangle stays dark. */
     @Nullable
     public static Size size(BlockGetter level, BlockPos pos, BlockState state) {
         Direction right = right(state);
-        if (level.getBlockState(pos.relative(right, -1)) == state || level.getBlockState(pos.below()) == state) {
+        if (joins(level, pos, pos.relative(right, -1), state) || joins(level, pos, pos.below(), state)) {
             return null;
         }
         int wide = 1, high = 1;
-        while (wide < WIDEST && level.getBlockState(pos.relative(right, wide)) == state) {
+        while (wide < WIDEST && joins(level, pos, pos.relative(right, wide), state)) {
             wide++;
         }
-        while (high < HIGHEST && isRow(level, pos.above(high), state, wide)) {
+        while (high < HIGHEST && isRow(level, pos, high, state, wide)) {
             high++;
         }
         return new Size(wide, high);
     }
 
-    private static boolean isRow(BlockGetter level, BlockPos first, BlockState state, int wide) {
+    private static boolean isRow(BlockGetter level, BlockPos pos, int up, BlockState state, int wide) {
         for (int i = 0; i < wide; i++) {
-            if (level.getBlockState(first.relative(right(state), i)) != state) {
+            if (!joins(level, pos, pos.above(up).relative(right(state), i), state)) {
                 return false;
             }
         }

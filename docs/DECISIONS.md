@@ -687,3 +687,4 @@
 - 2026-12-24: Vanilla's **crafter** can't be made any more (Anton): the Automatic Workbench does that. The block still exists, only its recipe is gone.
 - 2026-12-24: **Sodium** comes only from brine (Anton: like Mekanism does it, no cactus); kelp went, too, so that there is one way in every world. Salt itself is no item: nothing else would need it.
 - 2026-12-24: **Records only from the Export Depot** (Anton). Higher ranks keep the records of the lower ones, because a rank never goes down again and the others would be lost. "Jetstream!" stays out until its artist says yes.
+- 2026-12-24: **Display boards are split-flap boards** (Anton: no green screens). `Flaps` only knows letters and times, and a flap falls by getting flatter: half letters would need their own font renderer. Boards join like rail maps (`WallBoardBlock`), but only if they show the same block, so that a control room keeps its many small ones.

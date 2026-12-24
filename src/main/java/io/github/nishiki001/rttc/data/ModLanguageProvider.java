@@ -482,6 +482,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.rock_drill", "%s of %s mB steam");
         add("message.rttc.whistle.no_steam", "It needs steam: put it on a boiler that is more than half full, or on a pipe");
         add("subtitles.rttc.steam_whistle", "Steam whistle blows");
+        add("subtitles.rttc.flaps", "Board rattles");
         add("subtitles.rttc.calliope", "Calliope plays");
         add("block.rttc.calliope", "Calliope Pipe");
         add("block.rttc.station_clock", "Station Clock");

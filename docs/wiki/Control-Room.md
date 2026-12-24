@@ -14,10 +14,13 @@ See from one place how your machines are doing, and hear it when they aren't doi
 | Glowstone Dust | [Gauge](Gauge.md) | Glowstone Dust |
 | Steel Plate | Circuit | Steel Plate |
 
-Shows in big glowing numbers what a [gauge](Gauge.md) would: the pressure of a boiler, the heat of a reactor, how full a tank, a chest or an accumulator is.
+![A display board on a wall, and one that is changing](images/display_board.png)
+
+**White letters on black flaps, which turn over with a rattle** when something changes, like the boards in old stations. It shows in big numbers what a [gauge](Gauge.md) would: the pressure of a boiler, the heat of a reactor, how full a tank, a chest or an accumulator is.
 
 - Hang it on the machine itself, and it shows that. (If a click opens the machine instead, see below, and click the machine a second time.)
 - To show something **further away**, **sneak and right-click** it with the board, then hang the board on any wall up to **64 blocks** away.
+- **Larger:** hang more boards beside, above or below one that is linked, without linking them, and they all become one, up to **8 wide and 5 high**. From 3 wide and 2 high on the letters get larger, too.
 - From a [finish line](Roads.md#race-track) it shows the five best laps, and from an [arcade machine](Factory.md#arcade-machine) the champion of each game.
 - Right-click the board for the exact numbers.
 - While the machine is in a part of the world that isn't loaded, the board keeps its last number.

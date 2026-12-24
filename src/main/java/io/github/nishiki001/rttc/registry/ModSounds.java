@@ -18,6 +18,9 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CALLIOPE =
             ModRegistries.SOUND_EVENTS.register("calliope", () -> SoundEvent.createFixedRangeEvent(RTTC.id("calliope"), CALLIOPE_RANGE));
 
+    /** Of a split-flap board. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLAPS = ModRegistries.SOUND_EVENTS.register("flaps", id -> SoundEvent.createVariableRangeEvent(id));
+
     /** In blocks. */
     public static final int ALARM_RANGE = 64;
     public static final List<DeferredHolder<SoundEvent, SoundEvent>> ALARMS = Stream.of("alarm_siren", "alarm_klaxon", "alarm_beeper", "alarm_two_tone")
