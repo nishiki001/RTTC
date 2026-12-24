@@ -37,3 +37,11 @@ For snowy hills and frozen lakes. All three are made early on.
 | | Lever | Oak Planks |
 
 **Hold right-click** to throw almost 7 snowballs a second. It takes the snowballs you carry, and makes 4 out of each Snow Block when they run out. Nobody gets hurt, except for Blazes.
+
+## Northern Lights
+
+![Northern lights over the snow](images/aurora.png)
+
+**Two nights out of three**, when the sky is clear, green and violet curtains hang over the land wherever it snows. Look **north**. They do nothing but look good, best from a [hot tub](Factory.md#hot-tub).
+
+No snow at home? A [Terraformer](Terraformer.md) set to snow brings them, too.

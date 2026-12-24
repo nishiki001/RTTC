@@ -324,3 +324,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** no monsters appear under the open sky for 64 blocks around, and dye changes its colour.
 - **How to get it:** steel plates, glass, glowstone and a circuit. 200 W.
 - **Not tried by hand:** coming home to it by boat from 200 blocks away.
+
+### Northern Lights
+- **What:** two nights out of three, green and violet curtains in the sky wherever it snows, also where a Terraformer has made it snow.
+- **Not tried by hand:** how they look with a shader pack.
