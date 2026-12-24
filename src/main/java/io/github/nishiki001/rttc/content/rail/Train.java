@@ -41,6 +41,8 @@ final class Train {
     private static final double ACCELERATION = 0.02;
     /** Vanilla slows down a cart with somebody in it when it moves. */
     private static final double RIDDEN = 0.75;
+    /** In blocks a tick: one that is slower than that, or stands, is expected to go on like this. */
+    private static final double SLOW = 0.2;
     private static final double LITTLE = 1.0E-4, FAR = 3;
     /** In a station: how often it looks into the carts, how long nothing must happen there, and how hard it pushes a train off. */
     private static final int LOOK_INTERVAL = 20, QUIET = 100;
@@ -295,6 +297,19 @@ final class Train {
             }
         }
         return null;
+    }
+
+    /** For the board at a station: null if this train doesn't go there next. */
+    @Nullable
+    Timetable.Visitor visits(String station) {
+        Locomotive pilot = pilot();
+        if (pilot == null || !pilot.nextStop().station().equals(station)) {
+            return null;
+        }
+        double left = this.autopilot.left();
+        int ticks = this.station != null && !this.mayLeave && station.equals(Stations.of((ServerLevel) pilot.level()).name(this.station)) ? 0
+                : left < 0 ? Timetable.Visitor.SOMETIME : 1 + (int) (left / Math.max(this.speed, SLOW));
+        return new Timetable.Visitor(pilot.stopAfterNext().station(), ticks);
     }
 
     /** Until the way to the next stop is known. */

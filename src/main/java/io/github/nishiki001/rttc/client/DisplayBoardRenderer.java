@@ -36,7 +36,7 @@ final class DisplayBoardRenderer implements BlockEntityRenderer<DisplayBoardBloc
         pose.mulPose(Axis.YP.rotationDegrees(-board.getBlockState().getValue(HangingBlock.FACING).toYRot()));
         pose.translate(0, 0, GLASS);
         if (!board.list().isEmpty()) {
-            write(board.block().getName().getString(), TITLE, NAME, DIM, pose, buffers);
+            write(board.big().equals("--") ? board.block().getName().getString() : board.big(), TITLE, NAME, DIM, pose, buffers);
             for (int i = 0; i < board.list().size(); i++) {
                 Reading.Line line = board.list().get(i);
                 float top = TITLE - (i + 1) * LINE, right = Math.min(this.font.width(line.right()) * LISTED, WIDE / 2);

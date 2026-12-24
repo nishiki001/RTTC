@@ -177,6 +177,11 @@ final class Autopilot {
         return this.route == null ? null : this.route.goal();
     }
 
+    /** Blocks to the next stop, or -1 if it doesn't know the way yet. */
+    double left() {
+        return this.route == null ? -1 : Math.max(0, this.route.length() - this.driven);
+    }
+
     Component describe(String stop) {
         return Component.translatable("message.rttc.schedule." + (this.noWay ? "no_way" : "next"), stop);
     }

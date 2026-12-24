@@ -4,14 +4,17 @@ import io.github.nishiki001.rttc.registry.ModAttachments;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
@@ -347,6 +350,12 @@ public final class Trains {
     static List<AbstractMinecart> trainOf(AbstractMinecart cart) {
         Train train = cart.level() instanceof ServerLevel level ? of(level).byCart.get(cart) : null;
         return train == null ? List.of() : train.carts;
+    }
+
+    /** Those that go to this station next, from all dimensions, the first one first. */
+    static List<Timetable.Visitor> visitors(MinecraftServer server, String station) {
+        return StreamSupport.stream(server.getAllLevels().spliterator(), false).flatMap(level -> of(level).trains.stream()).map(train -> train.visits(station)).filter(Objects::nonNull)
+                .sorted(Comparator.comparingInt(Timetable.Visitor::ticks)).toList();
     }
 
     /** Whether another train stands in that station or is on its way there. */

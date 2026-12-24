@@ -86,6 +86,12 @@ public abstract class Locomotive extends PaintedCart {
         return stops.isEmpty() ? null : stops.get(this.stop % stops.size());
     }
 
+    /** Where its schedule sends it from there. */
+    Schedule.Stop stopAfterNext() {
+        List<Schedule.Stop> stops = this.schedule.get(ModDataComponents.SCHEDULE).stops();
+        return stops.get((this.stop + 1) % stops.size());
+    }
+
     /** It is done at this stop. */
     void goOn() {
         this.stop = (this.stop + 1) % this.schedule.getOrDefault(ModDataComponents.SCHEDULE, Schedule.NONE).stops().size();

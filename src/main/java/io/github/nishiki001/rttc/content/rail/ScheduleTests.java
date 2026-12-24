@@ -9,6 +9,7 @@ import static io.github.nishiki001.rttc.content.rail.TrainTests.special;
 import static io.github.nishiki001.rttc.content.rail.TrainTests.x;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -496,5 +497,26 @@ public final class ScheduleTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         h.assertFalse(menu.stillValid(player), "not in the hand any more");
         h.succeed();
+    }
+
+    /** The board tells which trains with a schedule come next, when, and where they go from there. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void boardShowsWhatComes(GameTestHelper h) {
+        TrainTests.line(h);
+        BlockPos here = new BlockPos(7, Y, 3);
+        station(h, new BlockPos(0, Y, 3), RailShape.EAST_WEST, "times one");
+        station(h, here, RailShape.EAST_WEST, "times two");
+        SteamLocomotive locomotive = locomotive(h, 1.5, 3);
+        h.assertTrue(Timetable.read(h.getLevel(), h.absolutePos(here)).list().isEmpty(), "nothing has a schedule yet");
+        locomotive.exchange(schedule(Schedule.Leave.SIGNAL, "times two", "times one"));
+        locomotive.start(EAST);
+        boolean[] announced = {false};
+        h.onEachTick(() -> announced[0] |= Timetable.read(h.getLevel(), h.absolutePos(here)).list().equals(List.of(new Reading.Line("times one", "0:05"))));
+        h.succeedWhen(() -> {
+            Reading board = Timetable.read(h.getLevel(), h.absolutePos(here));
+            h.assertTrue(board.list().equals(List.of(new Reading.Line("times one", "HERE"))) && board.big().equals("times two"), "should be here, but " + board);
+            h.assertTrue(announced[0], "should have been announced");
+            h.assertTrue(Timetable.read(h.getLevel(), h.absolutePos(new BlockPos(0, Y, 3))).list().isEmpty(), "goes there only after that");
+        });
     }
 }

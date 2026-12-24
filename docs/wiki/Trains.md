@@ -49,6 +49,10 @@ So a train has no timetable: it goes on when it is done. If it should wait longe
 
 **When does the next train come?** Link a [display board](Control-Room.md#display-board) to the station rail. After two trains it knows how often they come, and counts down to the next one. It says HERE while one waits.
 
+![Which trains come next, and where they go](images/departures.png)
+
+**With [schedules](#schedules) it is a real departure board:** for each train that comes to this station next it shows where it goes from here, and in how many minutes and seconds it comes. That also works for trains from other dimensions. All platforms with the same name show the same trains.
+
 **Where the rails end behind the station, the locomotive turns round** and goes back. So one track with a station at each end is already a working line.
 
 Load and unload with

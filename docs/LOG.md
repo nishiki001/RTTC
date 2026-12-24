@@ -153,3 +153,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Result:** a thousand idle machines take 0.02 of the 50 milliseconds that a tick may last. Twenty running trains take 0.2.
 - **Also:** a test now fails if a new machine does too much while it is idle.
 - **Not measured:** how fast the game draws a very large base.
+
+### Departure Boards
+- **What:** a display board on a Station Rail lists the trains that come next, where they go from there, and when they come.
+- **Also:** trains from other dimensions are on it, too.
+- **How to get it:** link any display board to a named Station Rail; the trains need schedules.
+- **Not tried by hand:** a busy station with many trains.

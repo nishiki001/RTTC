@@ -365,7 +365,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R18, built to last** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Everything at once**: what each block entity, network and train costs, idle and busy. Nothing to fix; the idle part is a test now (`IdleTests`).
 - [ ] B. **Network map**: a wall of screens in the control room with all rails, stations, trains, portals and launch pads.
-- [ ] C. **Train times** on a display board at a station: which trains come, and when.
+- [x] C. **Train times** on a display board at a station: which trains come, and when.
 - [ ] D. **Dam**: a big water turbine whose power follows from the lake behind it and how high that is.
 - Not: a rover (the road car drives on the Moon), a helper robot (finding its way is a source of bugs, and carrying is solved).
 
