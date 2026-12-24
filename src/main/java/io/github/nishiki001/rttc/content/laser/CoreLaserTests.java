@@ -6,15 +6,25 @@ import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -132,5 +142,59 @@ public final class CoreLaserTests {
             h.assertTrue(level.getServer().reloadableRegistries().getLootTable(CoreLaserBlockEntity.table(dimension)) != LootTable.EMPTY, "something below " + dimension.location());
         }
         h.succeed();
+    }
+
+    /** On natural land: through lava, caves and whatever else is there to the bedrock of the Nether, and through the End into the void. */
+    @GameTest(template = "empty", batch = "laser_worlds", timeoutTicks = 60000)
+    public static void coreLaserBoresInOtherWorlds(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER), end = h.getLevel().getServer().getLevel(Level.END);
+        BlockPos hot = new BlockPos(8008, 70, 8008), island = new BlockPos(50, 0, 50);
+        Map<ServerLevel, CoreLaserBlockEntity> lasers = new LinkedHashMap<>();
+        around(hot).forEach(c -> nether.setChunkForced(c.x, c.z, true));
+        around(island).forEach(c -> end.setChunkForced(c.x, c.z, true));
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(isLoaded(nether, hot) && isLoaded(end, island), "loads"))
+                .thenExecute(() -> {
+                    lasers.put(nether, build(nether, hot));
+                    lasers.put(end, build(end, end.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, island)));
+                })
+                .thenWaitUntil(() -> lasers.forEach((level, laser) -> {
+                    laser.energy.set(laser.energy.capacity());
+                    h.assertTrue(laser.describe().getString().contains("blocked"), "finds until it is full: " + laser.describe().getString() + " at " + laser.bottom());
+                }))
+                .thenExecute(() -> {
+                    h.assertTrue(lasers.get(nether).bottom() < 6 && holds(lasers.get(nether), Items.QUARTZ), "quartz above the bedrock, at " + lasers.get(nether).bottom());
+                    h.assertTrue(lasers.get(end).bottom() == end.getMinBuildHeight() && holds(lasers.get(end), Items.ENDER_PEARL), "pearls above the void, at " + lasers.get(end).bottom());
+                    lasers.forEach((level, laser) -> {
+                        BlockPos at = laser.getBlockPos();
+                        BlockPos.betweenClosed(at.offset(-2, 0, 0), at.offset(2, 5, 4)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS));
+                        around(at).forEach(c -> level.setChunkForced(c.x, c.z, false));
+                    });
+                })
+                .thenSucceed();
+    }
+
+    private static CoreLaserBlockEntity build(ServerLevel level, BlockPos at) {
+        BlockPos.betweenClosed(at.offset(-2, 0, 0), at.offset(2, 5, 4)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+        CoreLaserBlock.PATTERN.forEach(at, Direction.NORTH, (pos, part) -> {
+            if (part.block() != null) {
+                level.setBlockAndUpdate(pos, part.block().get().defaultBlockState());
+            }
+        });
+        level.setBlockAndUpdate(at, ModBlocks.CORE_LASER.get().defaultBlockState().setValue(CoreLaserBlock.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(at.east(), ModBlocks.BANK_TERMINAL.get().defaultBlockState());
+        return (CoreLaserBlockEntity) level.getBlockEntity(at);
+    }
+
+    private static boolean holds(CoreLaserBlockEntity laser, Item item) {
+        return IntStream.range(CoreLaserBlockEntity.SAMPLE + 1, CoreLaserBlockEntity.SLOTS).anyMatch(slot -> laser.items.getStackInSlot(slot).is(item));
+    }
+
+    private static boolean isLoaded(ServerLevel level, BlockPos at) {
+        return around(at).allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null);
+    }
+
+    private static Stream<ChunkPos> around(BlockPos at) {
+        return ChunkPos.rangeClosed(new ChunkPos(at), 1);
     }
 }

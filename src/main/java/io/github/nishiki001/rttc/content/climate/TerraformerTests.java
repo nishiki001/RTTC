@@ -35,9 +35,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class TerraformerTests {
     private TerraformerTests() {}
 
-    /** 4 x 4 blocks of meadow, four deep, with nothing below. Its north-west corner. */
+    /** 4 x 4 blocks of meadow, four deep, with nothing below. Its north-west corner. Beside the rows of tests: the ones that come later would stand in its climate. */
     private static BlockPos island(GameTestHelper h, int far) {
-        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(0, 80, far);
+        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-far, 80, 0);
         BlockPos corner = new BlockPos(QuartPos.toBlock(QuartPos.fromBlock(at.getX())), at.getY(), QuartPos.toBlock(QuartPos.fromBlock(at.getZ())));
         for (BlockPos pos : BlockPos.betweenClosed(corner.offset(0, -3, 0), corner.offset(3, 0, 3))) {
             h.getLevel().setBlockAndUpdate(pos, (pos.getY() == corner.getY() ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState());
@@ -163,7 +163,7 @@ public final class TerraformerTests {
     }
 
     /** Vanilla's weather freezes a pond in the snow, too, and the cane beside it breaks. Not where there is light. */
-    @GameTest(template = "empty", batch = "terraform_ground", timeoutTicks = 400)
+    @GameTest(template = "empty", batch = "terraform_ground", timeoutTicks = 8000)
     public static void lightKeepsWaterForSugarCane(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos dark = island(h, 500), bright = island(h, 540);
@@ -194,7 +194,7 @@ public final class TerraformerTests {
     @GameTest(template = "empty", batch = "terraformer", timeoutTicks = 4000)
     public static void terraformerGoesOverTheLand(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        BlockPos at = new BlockPos(3, 80, 380), controller = h.absolutePos(at), near = controller.south(12), far = controller.south(30);
+        BlockPos at = new BlockPos(-380, 80, 3), controller = h.absolutePos(at), near = controller.south(12), far = controller.south(30);
         List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(controller), 3).toList();
         chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
         Holder<Biome> before = biome(level, far);

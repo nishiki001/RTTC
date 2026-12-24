@@ -50,7 +50,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a tower that burns a narrow shaft to bedrock with a red beam and then brings up ore forever, up to 4 finds a second with 2 MW. Each dimension has other ores, the Moon and Mars too. An ore in its slot makes it find more of that.
 - **Why:** something to do with 4 MW of fusion power, and automatic mining after the quarry.
 - **How to get it:** a Mining Laser, titanium, niobium-tin coils and a Moon Crystal.
-- **Not tried by hand:** running it from a real fusion reactor, and in the Nether, the End, on the Moon and on Mars.
+- **Checked since:** a test lets it bore through natural land in the Nether and in the End, where it goes into the void, and then it finds quartz and ender pearls. 100,000 finds each at home, in the Nether and in the End agree with the numbers in the wiki.
+- **Not tried by hand:** running it from a real fusion reactor, and on the Moon and on Mars.
 
 ### Export Depot
 - **What:** an open shed with large orders on its wall: hundreds of plates, or 256 buckets of oil. It pays in emerald blocks and presents that one can't make (our own records, elytra, nether stars). Five ranks, each with better orders and a trophy to put on a shelf.
@@ -129,7 +130,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a cube of glass, 5, 7 or 9 blocks wide, with storage units inside for 8192 items and 64 kinds each. A terminal in the front shows it all, with the screen of the Store Desk. Item hatches take in, export ports send out.
 - **Also:** it has things made. A crafting port is linked with an Automatic Workbench; order something, and it sends the ingredients through your pipe and takes the result back, also over several workbenches in a row. One order at a time. Or let it always keep so many of something. Break the terminal, and everything stays in the item.
 - **How to get it:** the terminal needs titanium, a Moon Crystal, circuits, a Store Desk and an ender pearl; the units steel, glass and a circuit each.
-- **Not tried by hand:** orders over long pipes. (Tests have the small and the largest cube.)
+- **Tests** have the small and the largest cube.
 - **Checked since:** 40 pistons, ordered at a workbench 60 blocks of pipe away, and as far back. All 40 came, and nothing was lost or left over. It took four and a half minutes, most of it on the way through stone pipe. A test does it.
 
 ### Store Desk
