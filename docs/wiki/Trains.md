@@ -171,6 +171,25 @@ Where a road goes over the rails. With a **redstone signal** its arm comes down,
 
 A Minecart and a Copper Tank: **32 buckets** of one fluid. Use buckets on it, or actuators. Broken, it keeps what is inside.
 
+## Passenger Carriage
+
+![Piglins on their way to work](images/passenger_carriage.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Iron Plate | Iron Plate |
+| Iron Bars | | Iron Bars |
+| Oak Stairs | Minecart | Oak Stairs |
+
+Stairs of any wood will do.
+
+**Four seats under a roof**, for you and your friends. Chain it to a train like any other cart, as many as you like. Right-click it to get in, and sneak to get out.
+
+- **Dye** paints it, like a locomotive.
+- If the benches look backwards, a **wrench** turns the carriage around.
+- Only players get in. Animals and villagers ride in vanilla's minecarts, which you can chain to the same train.
+- On a train with a [schedule](#schedules) everybody on board hears the chime and reads which station is next.
+
 ## Steel Rail
 
 For long ways: carts can go **16 blocks per second** on it, twice as fast as on other rails. It only goes straight, up and down, so use normal rails for the corners; trains slow down for

@@ -135,3 +135,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the curtain means no more doors on the Moon and on Mars, and it works for tunnels into lakes.
 - **How to get it:** star crystals, titanium plates, circuits. They are under Asteroid Belt in the manual.
 - **Not tried by hand:** throwing things with the beam, and a base under water with curtains.
+
+### Passenger Carriage
+- **What:** a cart with four seats under a roof, for trains with friends on board. Dye paints it, a wrench turns it around.
+- **Also:** the chime and the name of the next station reach everybody on board, not only one in each cart.
+- **How to get it:** iron plates, iron bars, wooden stairs and a minecart. It is under Trains in the manual.
+- **Not tried by hand:** four real players in it, and a ride through a portal with all of them.

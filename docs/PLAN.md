@@ -358,7 +358,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R17, far out** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Asteroid belt**: a third place for the large rocket, with rocks of stone, metal, ice and crystal, wrecks, and a line that pulls back whoever falls out.
 - [x] B. What **Star Crystals** are for, no new tier: a **light bridge** on redstone, an **air curtain** that one walks through while the air stays in, and a **tractor beam** for creatures and carts.
-- [ ] C. **Passenger carriage** for trains, for four.
+- [x] C. **Passenger carriage** for trains, for four.
 - [ ] D. **Mini golf**: club, ball, and a hole with a flag that counts strokes.
 - Not: rubber from trees (nothing needs it here), meteorites (turned down before: they hit what people have built).
 

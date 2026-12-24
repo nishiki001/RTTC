@@ -272,6 +272,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         actuator();
         locomotive();
         dieselLocomotive();
+        passengerCarriage();
         tunnelBoreHead();
         tunnelBore();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
@@ -1955,6 +1956,44 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(model, "#dark", 4, 12, 11, 12, 12.1F, 16);
         cartBody(part("diesel_locomotive_body", "diesel_paint"));
         paintedCart("diesel_locomotive_painted", "machine_casing");
+    }
+
+    /** An open carriage: two benches that look to the front, and a roof on four posts. */
+    private void passengerCarriage() {
+        BlockModelBuilder model = part("passenger_carriage", "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("gold", mcLoc("block/gold_block")).texture("wood", mcLoc("block/oak_planks"));
+        cartFrame(model);
+        largeBox(model, "#wood", 0.5F, 3, -3.5F, 15.5F, 4, 8);
+        largeBox(model, "#wood", 0.5F, 3, 8, 15.5F, 4, 19.5F);
+        for (int z : new int[] {4, 13}) {
+            largeBox(model, "#wood", 1, 7, z, 15, 8, z + 5);
+            largeBox(model, "#dark", 1, 4, z + 1, 15, 7, z + 4);
+            largeBox(model, "#wood", 1, 8, z + 5, 15, 14, z + 6);
+        }
+        for (float x : new float[] {0.2F, 14.8F}) {
+            for (float z : new float[] {-3.8F, 18.8F}) {
+                largeBox(model, "#gold", x, 4, z, x + 1, 30, z + 1);
+            }
+        }
+        largeBox(model, "#gold", 7, 27, 7, 9, 30, 9); // the lamp
+        carriageBody(part("passenger_carriage_body", "carriage_paint"));
+        BlockModelBuilder painted = part("passenger_carriage_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
+        carriageBody(painted);
+        tint(painted);
+    }
+
+    /** Low walls with a door between them, and the roof. */
+    private static void carriageBody(BlockModelBuilder model) {
+        for (float x : new float[] {0, 15}) {
+            largeBox(model, "#metal", x, 3, -4, x + 1, 11, 8.5F);
+            largeBox(model, "#metal", x, 3, 13, x + 1, 11, 20);
+        }
+        largeBox(model, "#metal", 1, 3, -4, 15, 11, -3);
+        largeBox(model, "#metal", 1, 3, 19, 15, 11, 20);
+        for (int z : new int[] {-5, 8}) {
+            largeBox(model, "#metal", -1, 30, z, 17, 31, z + 13);
+            largeBox(model, "#metal", 2, 31, z == 8 ? 8 : -4, 14, 32, z == 8 ? 20 : 8);
+        }
     }
 
     /** 3 blocks wide: a cross and a ring, with teeth. It turns around z. */

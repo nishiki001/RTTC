@@ -55,7 +55,7 @@ final class Crossing {
             Signals.of(level).forgetLinks();
             Signals.of(there).forgetLinks();
         }
-        train.turnEngines(ahead);
+        train.turnCarts(ahead);
         List<AbstractMinecart> arrived = new ArrayList<>();
         trains.sendAway(() -> {
             for (AbstractMinecart cart : List.copyOf(train.carts)) {

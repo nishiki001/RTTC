@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "tag": "minecraft:wooden_stairs"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "B B",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:passenger_carriage"
+  }
+}

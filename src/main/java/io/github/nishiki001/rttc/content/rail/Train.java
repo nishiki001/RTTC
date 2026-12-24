@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
@@ -201,8 +202,8 @@ final class Train {
                 pushes += cart.getDeltaMovement().dot(direction);
                 cart.setDeltaMovement(Vec3.ZERO);
             }
+            Vec3 heading = cart instanceof PaintedCart painted ? painted.follow(this.before[i].equals(Vec3.ZERO) ? direction : this.before[i], direction) : Vec3.ZERO;
             if (cart instanceof Locomotive engine) {
-                Vec3 heading = engine.follow(this.before[i].equals(Vec3.ZERO) ? direction : this.before[i], direction);
                 if (this.ahead.equals(Vec3.ZERO)) {
                     this.ahead = heading;
                 }
@@ -249,10 +250,10 @@ final class Train {
     }
 
     /** Before it comes out of a portal, where all of it goes that way. */
-    void turnEngines(Vec3 ahead) {
+    void turnCarts(Vec3 ahead) {
         for (int i = 0; i < this.carts.size(); i++) {
-            if (this.carts.get(i) instanceof Locomotive engine) {
-                engine.turn(engine.heading().dot(direction(i)) < 0 ? ahead.scale(-1) : ahead);
+            if (this.carts.get(i) instanceof PaintedCart cart) {
+                cart.turn(cart.heading().dot(direction(i)) < 0 ? ahead.scale(-1) : ahead);
             }
         }
     }
@@ -395,9 +396,11 @@ final class Train {
     /** To everybody on board. */
     private void announce(Component text) {
         for (AbstractMinecart cart : this.carts) {
-            if (cart.getFirstPassenger() instanceof Player player) {
-                player.displayClientMessage(text, true);
-                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.5F, 1.2F);
+            for (Entity passenger : cart.getPassengers()) {
+                if (passenger instanceof Player player) {
+                    player.displayClientMessage(text, true);
+                    player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 0.5F, 1.2F);
+                }
             }
         }
     }

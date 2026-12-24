@@ -110,6 +110,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("level_crossing", "steam_engine", ModItems.LEVEL_CROSSING, placed(ModBlocks.LEVEL_CROSSING.get()), "Look Both Ways", "Put up a level crossing"),
                 task("launch_pad", "steel", ModItems.LAUNCH_PAD, placed(ModBlocks.LAUNCH_PAD.get()), "Express Delivery", "Put down a launch pad and step on it"),
                 task("locomotive", "steam_engine", ModItems.LOCOMOTIVE, has(ModItems.LOCOMOTIVE), "All Aboard", "Build a steam locomotive"),
+                task("passenger_carriage", "locomotive", ModItems.PASSENGER_CARRIAGE, has(ModItems.PASSENGER_CARRIAGE), "Tickets, Please", "Build a passenger carriage"),
                 task("steel_rail", "steel", ModItems.STEEL_RAIL, has(ModItems.STEEL_RAIL), "Full Steam Ahead", "Make steel rails, which are twice as fast"),
                 goal("tunnel_bore", "steel_rail", ModItems.TUNNEL_BORE, has(ModItems.TUNNEL_BORE), "Light at the End", "Build a tunnel bore"),
                 task("dynamo", "steel", ModBlocks.DYNAMO, placed(ModBlocks.DYNAMO.get()), "It's Alive", "Put a dynamo on a shaft"),

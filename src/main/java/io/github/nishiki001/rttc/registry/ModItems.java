@@ -330,6 +330,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SIGNAL_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_RAIL);
     public static final DeferredItem<BlockItem> ROUTING_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROUTING_RAIL);
     public static final DeferredItem<BlockItem> STEEL_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_RAIL);
+    public static final DeferredItem<CartItem> PASSENGER_CARRIAGE = ModRegistries.ITEMS.registerItem("passenger_carriage", p -> new CartItem(ModEntities.PASSENGER_CARRIAGE, p));
     public static final DeferredItem<CartItem> TANK_CART = ModRegistries.ITEMS.registerItem("tank_cart", p -> new CartItem(ModEntities.TANK_CART, p));
     public static final DeferredItem<BatteryItem> BATTERY = ModRegistries.ITEMS.registerItem("battery", BatteryItem::new);
     public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);

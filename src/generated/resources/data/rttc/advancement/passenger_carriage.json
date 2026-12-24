@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:locomotive",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:passenger_carriage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.passenger_carriage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:passenger_carriage"
+    },
+    "title": {
+      "translate": "advancements.rttc.passenger_carriage.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

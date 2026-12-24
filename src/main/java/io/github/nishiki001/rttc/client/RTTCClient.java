@@ -116,8 +116,9 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
-            e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.STEAM));
-            e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new LocomotiveRenderer<>(context, LocomotiveRenderer.DIESEL));
+            e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.STEAM));
+            e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.DIESEL));
+            e.registerEntityRenderer(ModEntities.PASSENGER_CARRIAGE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.CARRIAGE));
             e.registerEntityRenderer(ModEntities.TUNNEL_BORE.get(), TunnelBoreRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CULTIVATOR.get(), CultivatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FAN.get(), FanRenderer::new);
@@ -208,9 +209,10 @@ public final class RTTCClient {
             e.register(CentrifugeRenderer.FRAME);
             e.register(SentryGunRenderer.GUN);
             e.register(TunnelBoreRenderer.HEAD);
-            LocomotiveRenderer.STEAM.register(e);
-            LocomotiveRenderer.DIESEL.register(e);
-            LocomotiveRenderer.BORE.register(e);
+            PaintedCartRenderer.STEAM.register(e);
+            PaintedCartRenderer.DIESEL.register(e);
+            PaintedCartRenderer.BORE.register(e);
+            PaintedCartRenderer.CARRIAGE.register(e);
             e.register(HotAirBalloonRenderer.BASKET);
             e.register(SteamboatRenderer.HULL);
             e.register(SteamboatRenderer.WHEEL);

@@ -414,6 +414,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.accumulator", "Keeps up to 500 kJ of what the dynamos have left over, and gives up to 2000 W when they can't keep up. It stays charged when you break it.");
         add("jei.rttc.electric_lamp", "Light for 40 W. A redstone signal turns it off.");
         add("item.rttc.tank_cart", "Tank Cart");
+        add("item.rttc.passenger_carriage", "Passenger Carriage");
+        add("entity.rttc.passenger_carriage", "Passenger Carriage");
+        add("jei.rttc.passenger_carriage", "A cart with four seats under a roof. Chain it to a train like any other cart. Dye paints it.");
         add("item.rttc.tunnel_bore", "Tunnel Bore");
         add("entity.rttc.tunnel_bore", "Tunnel Bore");
         add("jei.rttc.tunnel_bore", "A locomotive that digs where the rails end: a tunnel 3 wide and 3 high, with rails. Couple chest carts with rails and some cobblestone behind it. What it digs goes into them.");

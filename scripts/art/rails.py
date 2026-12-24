@@ -154,3 +154,30 @@ IxYYYYYYYYYYYyxI
 ...xx......xx...
 """.split()
 drawn(DIESEL_LOCOMOTIVE).save(OUT / "item/diesel_locomotive.png", optimize=True)
+CARRIAGE = """
+xxxxxxxxxxxxxxxx
+xRRRRRRRRRRRRRRx
+xrrrrrrrrrrrrrrx
+.xxxxxxxxxxxxxx.
+..g..........g..
+..g..........g..
+..g.oo....oo.g..
+..g.oo....oo.g..
+..g.ooooo.ooog..
+.xxxxxxxxxxxxxx.
+.xRRRRRRRRRRRRx.
+.xggggggggggggx.
+.xrrrrrrrrrrrrx.
+.xxxxxxxxxxxxxx.
+..xIIx....xIIx..
+...xx......xx...
+""".split()
+COLOURS |= {"R": (168, 36, 36), "r": (128, 24, 26)}
+drawn(CARRIAGE).save(OUT / "item/passenger_carriage.png", optimize=True)
+paint = Image.new("RGBA", (16, 16))  # with a golden line, as on old carriages
+iron = vanilla("iron_block")
+for y in range(16):
+    for x in range(16):
+        level = sum(iron.getpixel((x, y))[:3]) / 765
+        paint.putpixel((x, y), (*(COLOURS["g"] if y == 2 else (int(190 * level), int(42 * level), int(42 * level))), 255))
+paint.save(OUT / "block/carriage_paint.png", optimize=True)

@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import java.util.stream.Stream;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
@@ -736,5 +739,62 @@ public final class TrainTests {
         player.stopRiding();
         h.killAllEntities();
         h.succeed();
+    }
+
+    /** Four get in and a fifth doesn't. They sit in their own places, and the train takes all of them along. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void carriageTakesFour(GameTestHelper h) {
+        line(h);
+        SteamLocomotive locomotive = locomotive(h, 3, 3);
+        PassengerCarriage carriage = cart(h, ModEntities.PASSENGER_CARRIAGE.get(), 1.4, 3);
+        couple(h, carriage);
+        List<ServerPlayer> players = new ArrayList<>();
+        for (int i = 0; i <= PassengerCarriage.SEATS; i++) {
+            ServerPlayer player = h.makeMockServerPlayerInLevel();
+            players.add(player);
+            carriage.interact(player, InteractionHand.MAIN_HAND);
+        }
+        h.assertTrue(carriage.getPassengers().equals(players.subList(0, PassengerCarriage.SEATS)), "four should sit in it, but " + carriage.getPassengers().size());
+        Pig pig = h.spawn(EntityType.PIG, new BlockPos(1, Y, 5));
+        h.assertFalse(pig.startRiding(carriage), "no seats for pigs");
+        players.getLast().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
+        carriage.interact(players.getLast(), InteractionHand.MAIN_HAND);
+        h.assertTrue(carriage.color() == DyeColor.BLUE.getId() + 1, "should be blue");
+        locomotive.start(EAST);
+        h.startSequence().thenIdle(5).thenWaitUntil(() -> h.assertTrue(x(h, carriage) > 3, "should drive"))
+                .thenExecute(() -> {
+                    double front = carriage.heading().x;
+                    h.assertTrue(Math.abs(front) > 0.99, "should stand along the rails, not " + carriage.heading());
+                    for (int i = 0; i < PassengerCarriage.SEATS; i++) {
+                        Vec3 seat = players.get(i).position().subtract(carriage.position());
+                        h.assertTrue(seat.x * front > -0.2 == i < 2 && seat.z * front < 0 == (i % 2 == 0), "seat " + i + " is at " + seat);
+                    }
+                    players.getLast().setItemInHand(InteractionHand.MAIN_HAND, ModItems.WRENCH.toStack());
+                    carriage.interact(players.getLast(), InteractionHand.MAIN_HAND);
+                    h.assertTrue(carriage.heading().x * front < -0.99, "a wrench should turn it around");
+                    players.forEach(p -> h.getLevel().getServer().getPlayerList().remove(p));
+                })
+                .thenSucceed();
+    }
+
+    /** Alone it is a cart like others, and turns by itself in a curve. Broken, it is an item. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void carriageRollsAlone(GameTestHelper h) {
+        for (int x = 0; x < 4; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        rail(h, 4, 3, RailShape.SOUTH_WEST);
+        rail(h, 4, 4, RailShape.NORTH_SOUTH);
+        rail(h, 4, 5, RailShape.NORTH_SOUTH);
+        PassengerCarriage carriage = cart(h, ModEntities.PASSENGER_CARRIAGE.get(), 1.5, 3);
+        carriage.setDeltaMovement(0.4, 0, 0);
+        h.startSequence().thenExecuteAfter(2, () -> h.assertTrue(Math.abs(carriage.heading().x) > 0.99, "should stand along the rails"))
+                .thenWaitUntil(() -> h.assertTrue(carriage.blockPosition().equals(h.absolutePos(new BlockPos(4, Y, 5))), "should get around the curve"))
+                .thenExecute(() -> {
+                    h.assertTrue(Math.abs(carriage.heading().z) > 0.99, "should have turned");
+                    carriage.destroy(ModItems.PASSENGER_CARRIAGE.get());
+                })
+                .thenExecuteAfter(1, () -> h.assertItemEntityPresent(ModItems.PASSENGER_CARRIAGE.get()))
+                .thenSucceed();
     }
 }

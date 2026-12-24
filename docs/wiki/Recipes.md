@@ -362,6 +362,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 
 **Tank Cart**: a Minecart and a Copper Tank, in any order
 
+**Passenger Carriage** (stairs of any wood)
+
+| | | |
+|---|---|---|
+| Iron Plate | Iron Plate | Iron Plate |
+| Iron Bars | | Iron Bars |
+| Oak Stairs | Minecart | Oak Stairs |
+
 **Steel Rail** (16)
 
 | | | |
