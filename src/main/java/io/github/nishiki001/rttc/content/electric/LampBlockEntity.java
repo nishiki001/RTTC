@@ -22,6 +22,15 @@ public class LampBlockEntity extends BlockEntity implements ElectricBlock.Tickin
         super(ModBlockEntities.LAMP.get(), pos, state);
     }
 
+    /** What was lit stays lit when its chunk is loaded: that second isn't saved. */
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (getBlockState().getValue(LampBlock.LIT)) {
+            this.energy.set(this.energy.capacity());
+        }
+    }
+
     @Override
     public void serverTick() {
         boolean on = !getBlockState().getValue(LampBlock.POWERED);

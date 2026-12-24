@@ -547,6 +547,18 @@ public final class ElectricTests {
         });
     }
 
+    /** A lit one that has just been loaded: it has a second for the power to come back. */
+    @GameTest(template = EMPTY)
+    public static void lampStaysLitWhenLoaded(GameTestHelper h) {
+        BlockPos lamp = new BlockPos(3, 2, 3);
+        h.setBlock(lamp, ModBlocks.LAMP.get().defaultBlockState().setValue(LampBlock.LIT, true));
+        h.runAfterDelay(10, () -> h.assertBlockProperty(lamp, LampBlock.LIT, true));
+        h.runAfterDelay(30, () -> {
+            h.assertBlockProperty(lamp, LampBlock.LIT, false);
+            h.succeed();
+        });
+    }
+
     /** Only while power flows, and only without insulation. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void bareCablesShock(GameTestHelper h) {

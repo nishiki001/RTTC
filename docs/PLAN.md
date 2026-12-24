@@ -459,6 +459,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] H. **Power up the space elevator:** a Bank Terminal at the dock brings up to 1 MW from home.
 - [x] I. **Checked over:** tests that depended on lucky timing, leftovers, and what every idle machine costs (see `DECISIONS.md`).
 - [x] J. **Supply Cannon:** a flare calls nine stacks from home, anywhere in the same world.
+- [x] K. **Checked over again:** what is reached from afar while nobody is there, and a test that every block and vehicle keeps and drops what is in it.
 - Not: a huge air liquefier. One compressor and one freezer already make ten times the nitrogen that a fusion reactor uses.
 
 ## Milestones
