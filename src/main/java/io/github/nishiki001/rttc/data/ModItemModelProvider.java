@@ -347,6 +347,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BIPLANE.get());
         basicItem(ModItems.HELICOPTER.get());
         basicItem(ModItems.MOWER.get());
+        basicItem(ModItems.FIRE_ENGINE.get());
         basicItem(ModItems.FORKLIFT.get());
         basicItem(ModItems.CAROUSEL.get());
         basicItem(ModItems.TRAILER.get());

@@ -417,6 +417,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         mower();
         hovercraft();
         biplane();
+        fireEngine();
         helicopter();
         trailer();
         balsaGlider();
@@ -2142,6 +2143,61 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private BlockModelBuilder planeModel(String name) {
         return part(name, "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
                 .texture("wood", modLoc("block/treated_planks")).texture("white", mcLoc("block/white_wool"));
+    }
+
+    /** An old one, open to the wind. The renderer adds the wheels, the lights and the cannon on its post. */
+    private void fireEngine() {
+        BlockModelBuilder body = planeModel("fire_engine_body").texture("gold", mcLoc("block/gold_block")).texture("light", mcLoc("block/yellow_wool")).texture("red", mcLoc("block/red_wool"));
+        largeBox(body, "#paint", 1, 6, -14, 15, 14, -3); // the bonnet
+        largeBox(body, "#paint", -1, 5, -3, 17, 7, 10);
+        largeBox(body, "#paint", -1, 7, -3, 0, 12, 1);
+        largeBox(body, "#paint", 16, 7, -3, 17, 12, 1);
+        largeBox(body, "#paint", -1, 6, 10, 17, 20, 32); // the tank
+        for (int x : new int[] {-3, 15}) {
+            largeBox(body, "#paint", x, 10.5F, -13, x + 4, 12, -2); // mudguards
+        }
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(body, "#dark", 0, 3, -14, 16, 6, 31);
+        largeBox(body, "#gold", 3, 6.5F, -14.5F, 13, 13, -14); // the grille
+        for (int x : new int[] {-2, 14}) {
+            largeBox(body, "#light", x, 7, -14.8F, x + 4, 10, -13);
+            largeBox(body, "#red", x, 7, 32, x + 4, 9, 32); // flat: there is no room behind it
+        }
+        largeBox(body, "#iron", -2, 3.5F, -16, 18, 5.5F, -14);
+        largeBox(body, "#gold", 6.5F, 14, -11, 9.5F, 17, -8); // the bell
+        largeBox(body, "#iron", -1, 12, -3, 0, 22, -2);
+        largeBox(body, "#iron", 16, 12, -3, 17, 22, -2);
+        largeBox(body, "#iron", -1, 22, -3, 17, 23, -2);
+        for (int x : new int[] {1, 9}) {
+            box(body, "#seat", x, 7, 1, x + 6, 9, 8);
+            box(body, "#seat", x, 9, 7, x + 6, 18, 9);
+        }
+        box(body, "#dark", 2, 12, 1, 6, 16, 1.5F); // the steering wheel
+        for (float x : new float[] {-1.5F, 17}) {
+            largeBox(body, "#gold", x, 12, 10, x + 0.5F, 13, 32);
+            for (int y : new int[] {15, 18}) { // a ladder on each side
+                largeBox(body, "#white", x < 0 ? -2.5F : 17.5F, y, 10, x < 0 ? -1.5F : 18.5F, y + 1, 32);
+            }
+            for (int z = 12; z < 32; z += 4) {
+                largeBox(body, "#white", x < 0 ? -2.3F : 17.7F, 16, z, x < 0 ? -1.7F : 18.3F, 18, z + 1);
+            }
+        }
+        box(body, "#iron", 5, 20, 10.5F, 11, 22, 16); // what the cannon stands on
+        largeBox(body, "#dark", 7, 22, 12.5F, 9, 28, 14.5F);
+        largeBox(body, "#white", 3, 20, 20, 13, 24, 28); // the hose
+        largeBox(body, "#dark", 2, 20, 23, 3, 25, 25);
+        largeBox(body, "#dark", 13, 20, 23, 14, 25, 25);
+        BlockModelBuilder cannon = planeModel("fire_engine_cannon").texture("gold", mcLoc("block/gold_block"));
+        box(cannon, "#iron", 6.5F, 6.5F, 1, 9.5F, 9.5F, 11);
+        box(cannon, "#gold", 6, 6, 0, 10, 10, 2);
+        box(cannon, "#gold", 6, 6, 9, 10, 10, 11);
+        BlockModelBuilder lamp = planeModel("fire_engine_lamp").texture("paint", mcLoc("block/white_wool"));
+        box(lamp, "#paint", 7, 8, 7, 9, 10.5F, 9);
+        for (int i = lamp.getElementCount() - 1; i >= 0; i--) {
+            lamp.element(i).faces((side, face) -> face.tintindex(0));
+        }
     }
 
     /** The renderer turns the rotor, a big one on top and a small one at the tail. */

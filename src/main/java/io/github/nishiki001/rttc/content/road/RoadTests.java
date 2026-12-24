@@ -21,6 +21,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -901,6 +903,43 @@ public final class RoadTests {
             h.assertTrue(!pig.isPassenger() && pig.getY() < ground + 0.6, "let go");
             List.of(pilot, second).forEach(player -> h.getLevel().getServer().getPlayerList().remove(player));
             craft.discard();
+            h.succeed();
+        });
+    }
+
+    /** It fills up at a pond by itself. The jet puts out fire, wets a field, cools lava, and hurts and pushes a blaze. */
+    @GameTest(template = "empty", batch = "fire_engine")
+    public static void fireEnginePutsOutFire(GameTestHelper h) {
+        floor(h, Blocks.NETHERRACK);
+        h.setBlock(new BlockPos(1, 1, 2), Blocks.WATER);
+        FireEngine engine = VehicleItem.at(ModEntities.FIRE_ENGINE.get(), h.getLevel(), h.absoluteVec(new Vec3(1.5, 2, 4.5)), -90);
+        h.getLevel().addFreshEntity(engine);
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        driver.startRiding(engine, true);
+        driver.setYRot(-90);
+        driver.setXRot(35);
+        engine.jumped(driver);
+        h.assertTrue(!engine.hasJet(), "no water yet");
+        BlockPos fire = new BlockPos(5, 2, 4), lava = new BlockPos(6, 2, 5), field = new BlockPos(6, 1, 3);
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(engine.inlet().getFluidInTank(1).getAmount() >= 1000, "should have filled up at the pond");
+            engine.jumped(driver);
+            h.assertTrue(engine.hasJet(), "the water is on");
+            h.setBlock(fire, Blocks.FIRE);
+            h.setBlock(lava, Blocks.LAVA);
+            h.setBlock(field, Blocks.FARMLAND);
+            LivingEntity blaze = h.spawnWithNoFreeWill(EntityType.BLAZE, new Vec3(4.5, 2, 4.5));
+            engine.spray(h.getLevel(), driver);
+            h.assertBlockPresent(Blocks.AIR, fire);
+            h.assertBlockPresent(Blocks.OBSIDIAN, lava);
+            h.assertBlockProperty(field, FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE);
+            h.assertTrue(blaze.getHealth() < blaze.getMaxHealth() && blaze.getDeltaMovement().x > 0.1, "a blaze doesn't like it: " + blaze.getHealth() + ", " + blaze.getDeltaMovement());
+            driver.stopRiding();
+        });
+        h.runAfterDelay(28, () -> {
+            h.assertTrue(!engine.hasJet(), "nobody there any more");
+            h.getLevel().getServer().getPlayerList().remove(driver);
+            engine.discard();
             h.succeed();
         });
     }

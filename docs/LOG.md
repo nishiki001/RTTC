@@ -761,3 +761,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** zoom with the mouse wheel, a compass at the bottom of the picture. Getting hit brings you back.
 - **How to get it:** iron plates and glass.
 - **Tried in the game:** built it from below, looked out, turned it, and was thrown out by a hit. Not yet: turning it with a real mouse (only keys), and the zoom.
+
+### Fire Engine
+- **What:** an old open fire engine for two. The water cannon goes where the driver looks.
+- **Also:** siren with blue lights, fills up by itself beside a pond, cools lava to obsidian, wets fields, keeps blazes away.
+- **How to get it:** a road car, a pump, an iron tank, a redstone lamp and a steel plate.
+- **Tried in the game:** put out a burning hut from the driver's seat, with siren and lights. Not yet: how the siren sounds, with two people, and filling up at a real lake.

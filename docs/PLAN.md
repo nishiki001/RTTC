@@ -508,6 +508,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] QQ. **Claw Machine:** stop the claw over a prize and win it.
 - [x] RR. **Helicopter:** hovers, and lifts animals, boats and cars on a hook.
 - [x] SS. **Periscope:** look out of a bunker from below.
+- [x] TT. **Fire Engine:** a water cannon that follows where you look, siren and blue lights.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

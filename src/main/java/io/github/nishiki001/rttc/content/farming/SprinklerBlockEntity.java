@@ -9,11 +9,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -68,19 +65,15 @@ public class SprinklerBlockEntity extends BlockEntity implements Described {
         for (int y = 0; chunk != null && y <= DOWN; y++) {
             BlockPos pos = top.below(y);
             BlockState state = chunk.getBlockState(pos);
-            if (state.getBlock() instanceof BaseFireBlock) {
-                level.removeBlock(pos, false);
-                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.5F);
-            } else if (state.getBlock() instanceof FarmBlock) {
-                if (state.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
-                    level.setBlock(pos, state.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
-                }
+            Watering.wet(level, pos, state);
+            if (state.getBlock() instanceof FarmBlock) {
                 BlockState crop = chunk.getBlockState(pos.above());
                 if (crop.is(BlockTags.CROPS) && level.random.nextInt(GROWS) == 0) {
                     crop.randomTick(level, pos.above(), level.random);
                 }
                 return;
-            } else if (!pos.equals(this.worldPosition) && !state.getCollisionShape(level, pos).isEmpty()) {
+            }
+            if (!pos.equals(this.worldPosition) && !state.getCollisionShape(level, pos).isEmpty()) {
                 return; // under a roof
             }
         }

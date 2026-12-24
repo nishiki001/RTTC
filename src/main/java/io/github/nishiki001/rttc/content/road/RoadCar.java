@@ -94,6 +94,11 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
         this.entityData.set(FUELLED, !this.tank.isEmpty());
     }
 
+    /** Everything that can be filled into it, for players, pumps and pipes. */
+    public IFluidHandler inlet() {
+        return this.diesel;
+    }
+
     /** Whether the engine has something to do. */
     protected boolean works(LivingEntity driver) {
         return Math.abs(driver.zza) > 0.01F || Math.abs(driver.xxa) > 0.01F && runsUnderWater();
@@ -141,7 +146,7 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
         if (paint(player, stack)) {
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if (MachineFilling.use(stack, level(), player, hand, this.diesel, EmptyItemHandler.INSTANCE).consumesAction()) {
+        if (MachineFilling.use(stack, level(), player, hand, inlet(), EmptyItemHandler.INSTANCE).consumesAction()) {
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (player.isSecondaryUseActive()) {

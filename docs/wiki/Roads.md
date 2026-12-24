@@ -148,6 +148,24 @@ For everything around the house. It seats one and burns diesel like the car.
 - It takes chests, barrels, crates, tanks, kegs, furnaces, hoppers, beehives, boilers, and small machines that work by themselves, like the saw, the millstone or the macerator. Of a double chest it takes one half.
 - While it carries something, nobody can break it.
 
+## Fire Engine
+
+![A fire engine puts out a burning hut](images/fire_engine.png)
+
+| | | |
+|---|---|---|
+| | Redstone Lamp | |
+| [Pump](Steam.md#pump) | Road Car | Iron Tank |
+| | Steel Plate | |
+
+**An old open fire engine for two, with 16 buckets of water and a cannon.** It drives like the car and also needs diesel.
+
+- **Water:** park it beside a pond with the engine idle, and it takes a bucket every second. A bucket or a pipe works as well. A full tank sprays for almost 3 minutes.
+- **Spray:** press **jump** to turn the water on, and again to turn it off. It goes where you look, some 25 blocks far. Aim a little higher for far away.
+- It **puts out fire**, on blocks and on creatures, **wets fields**, and turns **lava** into obsidian, or cobblestone if it was flowing.
+- It pushes everybody away. Blazes, endermen and striders can't stand it at all.
+- **The horn's key (G) turns the siren and the blue lights on and off.**
+
 ## Trailer
 
 | | | |
