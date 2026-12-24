@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.road.Bicycle;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.road.Excavator;
 import io.github.nishiki001.rttc.content.carousel.CarouselSeat;
@@ -71,6 +72,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<HotAirBalloon>> HOT_AIR_BALLOON = ModRegistries.ENTITY_TYPES.register("hot_air_balloon",
             () -> EntityType.Builder.<HotAirBalloon>of(HotAirBalloon::new, MobCategory.MISC).sized(HotAirBalloon.WIDTH, HotAirBalloon.HEIGHT).clientTrackingRange(10).build("hot_air_balloon"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Bicycle>> BICYCLE = ModRegistries.ENTITY_TYPES.register("bicycle",
+            () -> EntityType.Builder.<Bicycle>of(Bicycle::new, MobCategory.MISC).sized(Bicycle.WIDTH, Bicycle.HEIGHT).clientTrackingRange(10).build("bicycle"));
     public static final DeferredHolder<EntityType<?>, EntityType<RoadCar>> ROAD_CAR = ModRegistries.ENTITY_TYPES.register("road_car",
             () -> EntityType.Builder.<RoadCar>of(RoadCar::new, MobCategory.MISC).sized(RoadCar.WIDTH, RoadCar.HEIGHT).clientTrackingRange(10).build("road_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<Bulldozer>> BULLDOZER = ModRegistries.ENTITY_TYPES.register("bulldozer",

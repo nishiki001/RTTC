@@ -221,3 +221,22 @@ for y, row in enumerate(WALKER, 1):
         if c != ".":
             im.putpixel((x, y), (*ORANGE[c], 255))
 im.save(OUT / "walker.png", optimize=True)
+
+BICYCLE = """
+...........ii...
+..sss.....i.....
+...r......rr....
+...rrrrrrrrr....
+...rr....r.r....
+.kkkr...r.kkkk..
+k..krr.r.k.r..k.
+k.i.kri..k..r.k.
+k..rrrgg.k..i.k.
+k...k.g..k....k.
+.kkk......kkkk..""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(BICYCLE, 3):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*COLOURS[c], 255))
+im.save(OUT / "bicycle.png", optimize=True)

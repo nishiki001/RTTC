@@ -414,6 +414,38 @@ public final class RoadTests {
         }).thenSucceed();
     }
 
+    /** Fast on planks, slower on grass, and faster than running on both. It needs nothing but takes no more than two. */
+    @GameTest(template = "empty", batch = "bicycle")
+    public static void bicycleRuns(GameTestHelper h) {
+        for (boolean hard : new boolean[] {true, false}) {
+            BlockPos.betweenClosed(0, 0, 0, 7, 0, 7).forEach(pos -> h.setBlock(pos, hard ? Blocks.OAK_PLANKS : Blocks.GRASS_BLOCK));
+            Bicycle bicycle = VehicleItem.at(ModEntities.BICYCLE.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 1, 4)), 0);
+            for (int i = 0; i < 60; i++) {
+                bicycle.setPos(h.absoluteVec(new Vec3(4, 1, 4))); // on the spot
+                bicycle.drive(1, 0);
+            }
+            double speed = bicycle.getDeltaMovement().horizontalDistance(), wanted = hard ? Bicycle.HARD : Bicycle.SOFT;
+            h.assertTrue(Math.abs(speed - wanted) < 0.03, "should go " + wanted + ", goes " + speed);
+        }
+        Bicycle bicycle = VehicleItem.at(ModEntities.BICYCLE.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 1, 4)), 0);
+        ServerPlayer[] riders = {h.makeMockServerPlayerInLevel(), h.makeMockServerPlayerInLevel(), h.makeMockServerPlayerInLevel()};
+        for (int i = 0; i < riders.length; i++) {
+            h.assertTrue(riders[i].startRiding(bicycle) == (i < 2), "seats two, not number " + (i + 1));
+        }
+        riders[0].getAbilities().invulnerable = false;
+        riders[0].zza = 1;
+        bicycle.tick();
+        bicycle.setPos(bicycle.position().add(0, 0, 0.5)); // as the driver's game does
+        float before = riders[0].getFoodData().getExhaustionLevel();
+        bicycle.tick();
+        h.assertTrue(riders[0].getFoodData().getExhaustionLevel() > before, "pedalling should tire");
+        for (ServerPlayer rider : riders) {
+            rider.disconnect();
+            h.getLevel().getServer().getPlayerList().remove(rider);
+        }
+        h.succeed();
+    }
+
     /** On at night, off by day, and it goes on looking. */
     @GameTest(template = "empty", batch = "street_lamp", timeoutTicks = 400)
     public static void streetLampShinesAtNight(GameTestHelper h) {

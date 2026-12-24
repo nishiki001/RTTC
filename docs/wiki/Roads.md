@@ -4,6 +4,23 @@
 
 What [asphalt](Oil.md#what-else) is really for.
 
+## Bicycle
+
+![Three bicycles on a cobblestone road](images/bicycle.png)
+
+| | | |
+|---|---|---|
+| Leather | | Iron Ingot |
+| Iron Ingot | Iron Ingot | Iron Ingot |
+| Chain | | Chain |
+
+**The first thing on wheels, and it needs no fuel.** It seats two: one pedals, a friend sits on the back.
+
+- **11 blocks a second on hard ground**: stone, cobblestone, asphalt, planks and dirt paths. 6.5 anywhere else, which is still a bit faster than running.
+- Pedalling makes you a **third as hungry** as running the same way.
+- It climbs single blocks. In water it doesn't get anywhere.
+- The **horn key** (G) rings its bell. **Right-click with any dye** to paint it, and hit it a few times to pick it up.
+
 ## Road Car
 
 | | | |

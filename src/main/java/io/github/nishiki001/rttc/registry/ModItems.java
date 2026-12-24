@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.road.Bicycle;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.road.Excavator;
 import io.github.nishiki001.rttc.content.road.Biplane;
@@ -494,6 +495,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> POWER_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POWER_POLE);
     public static final DeferredItem<RopeItem> POWER_LINE = ModRegistries.ITEMS.registerItem("power_line", p -> new RopeItem("power_line", p));
     public static final DeferredItem<VehicleItem<Steamboat>> STEAMBOAT = ModRegistries.ITEMS.registerItem("steamboat", p -> new VehicleItem<>(ModEntities.STEAMBOAT, ClipContext.Fluid.ANY, p));
+    public static final DeferredItem<VehicleItem<Bicycle>> BICYCLE = ModRegistries.ITEMS.registerItem("bicycle", p -> new VehicleItem<>(ModEntities.BICYCLE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<RoadCar>> ROAD_CAR = ModRegistries.ITEMS.registerItem("road_car", p -> new VehicleItem<>(ModEntities.ROAD_CAR, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Bulldozer>> BULLDOZER = ModRegistries.ITEMS.registerItem("bulldozer", p -> new VehicleItem<>(ModEntities.BULLDOZER, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Excavator>> EXCAVATOR = ModRegistries.ITEMS.registerItem("excavator", p -> new VehicleItem<>(ModEntities.EXCAVATOR, ClipContext.Fluid.NONE, p));

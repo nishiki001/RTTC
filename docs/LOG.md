@@ -617,3 +617,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** monsters are hurt where it lands, and the horn key is its fist. The cab takes most of what is meant for you.
 - **How to get it:** two robot arms, a diesel engine, a circuit and steel plates.
 - **Tried in the game:** walking, climbing, jumping, a punch at a husk, and under water. Not yet: a real fight at night, on the Moon.
+
+### Bicycle
+- **What:** a bicycle for you and a friend on the back. No fuel. 11 blocks a second on stone, planks and paths, 6.5 anywhere else.
+- **Also:** it leans into its turns, the pedals turn, the horn key rings its bell, and it takes dye. Pedalling makes a third as hungry as running.
+- **How to get it:** iron, chains and leather, so it comes long before the car.
+- **Tried in the game:** riding on a cobblestone road and in a curve over grass. Not yet: with two people.

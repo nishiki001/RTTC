@@ -484,6 +484,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] S. **Cuckoo Clock:** its bird calls at dawn, at noon and when one can go to bed, with a redstone pulse for each call. Not: a road roller (the bulldozer lays asphalt), a catapult (the steam cannon), a weather vane (weather station and kite).
 - [x] T. **Bucket-Wheel Excavator:** as big as a house, takes hills away 11 blocks wide and 7 high. It shares `EarthMover` with the bulldozer.
 - [x] U. **Walker:** a machine on two legs that steps over two blocks, jumps, walks on the ground of the sea, stomps and punches.
+- [x] V. **Bicycle:** for two, without fuel, long before the first car.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
