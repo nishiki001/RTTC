@@ -208,6 +208,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("string_lights", "iron", ModItems.STRING_LIGHTS, has(ModItems.STRING_LIGHTS), "Deck the Halls", "Make string lights for your base"),
                 task("zip_line", "iron", ModItems.ZIP_ROPE, has(ModItems.ZIP_ROPE), "Weeeee!", "Make a rope for a zip line"),
                 task("telegraph", "iron", ModItems.TELEGRAPH, placed(ModBlocks.TELEGRAPH.get()), "What Hath Notch Wrought", "Put up a telegraph"),
+                task("claw_machine", "iron", ModItems.CLAW_MACHINE, placed(ModBlocks.CLAW_MACHINE.get()), "The Claw Decides", "Put up a claw machine"),
                 task("steamboat", "iron", ModItems.STEAMBOAT, has(ModItems.STEAMBOAT), "Full Steam Ahead", "Make a steamboat"),
                 task("sledge", "iron", ModItems.SLEDGE, has(ModItems.SLEDGE), "Cool Runnings", "Make a sledge"),
                 task("bumper_car", "iron", ModItems.BUMPER_CAR, has(ModItems.BUMPER_CAR), "Not My Fault", "Make bumper cars"),

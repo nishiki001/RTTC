@@ -154,6 +154,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.FOUNTAIN_JET.get());
         dyed(ModBlocks.LIGHTHOUSE.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
+        add(ModBlocks.CLAW_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());

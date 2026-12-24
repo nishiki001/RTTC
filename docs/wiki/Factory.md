@@ -845,3 +845,21 @@ Right-click the hole with an empty hand for the eight players with the fewest st
 ![Playing Pinball](images/pinball.png)
 
 Play with the **arrow keys or WASD**, and **Space** to shoot, jump and play again. When you walk away in the middle of a game, your points count.
+
+## Claw Machine
+
+![A claw machine full of prizes](images/claw_machine.png)
+
+| | | |
+|---|---|---|
+| Glass | Chain | Glass |
+| Glass | Redstone Lamp | Glass |
+| Iron Plate | Chest | Iron Plate |
+
+**Win what somebody else has put in.** Up to 9 different prizes lie in three rows of three.
+
+1. **Fill it:** right-click it with an item at any side but the front, or use a hopper or a pipe. An empty hand takes the last one out again.
+2. **Play:** right-click the front. The claw goes from side to side. Press again when it is over a prize, and it goes to and fro in depth. Press once more, and it grabs.
+3. If it was close enough to the prize, you get one of it out of the flap. There is no luck in it, only timing.
+
+It needs no power.

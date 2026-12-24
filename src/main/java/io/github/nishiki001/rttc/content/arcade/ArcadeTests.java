@@ -17,9 +17,15 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -189,6 +195,52 @@ public final class ArcadeTests {
         h.getLevel().destroyBlock(h.absolutePos(at.above()), true);
         h.assertBlockPresent(Blocks.AIR, at);
         h.assertItemEntityCountIs(ModItems.ARCADE_MACHINE.get(), at, 2, 1);
+        h.succeed();
+    }
+
+    /** Stopped over the prize in the middle it brings one, over nothing none. Nobody can press while it grabs, and it gives up on whoever goes away. */
+    @GameTest(template = EMPTY, timeoutTicks = 700)
+    public static void clawGrabs(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 4);
+        BlockState state = ModBlocks.CLAW_MACHINE.get().defaultBlockState();
+        h.setBlock(pos, state);
+        h.setBlock(pos.above(), state.setValue(TwoHigh.HALF, DoubleBlockHalf.UPPER));
+        ClawMachineBlockEntity machine = h.getBlockEntity(pos);
+        h.assertTrue(machine.press(h.getLevel()).equals("empty"), "nothing to win");
+        machine.prizes.insertItem(4, new ItemStack(Items.DIAMOND, 2), false);
+        int middle = ClawMachineBlockEntity.SWEEP / 2;
+        Runnable press = () -> machine.press(h.getLevel());
+        h.startSequence()
+                .thenExecute(press).thenIdle(middle).thenExecute(press).thenIdle(middle).thenExecute(press).thenExecute(() -> {
+                    h.assertTrue(machine.caught().is(Items.DIAMOND) && machine.prizes.getStackInSlot(4).getCount() == 1, "over the middle");
+                    h.assertTrue(machine.press(h.getLevel()) == null, "busy");
+                }).thenIdle(ClawMachineBlockEntity.DONE + 8).thenExecute(() -> {
+                    h.assertItemEntityCountIs(Items.DIAMOND, pos, 3, 1);
+                    h.assertTrue(machine.phase() == ClawMachineBlockEntity.Phase.IDLE && machine.caught().isEmpty(), "ready again");
+                }).thenExecute(press).thenIdle(middle / 2).thenExecute(press).thenIdle(middle).thenExecute(press)
+                .thenExecute(() -> h.assertTrue(machine.caught().isEmpty() && machine.prizes.getStackInSlot(4).getCount() == 1, "beside it"))
+                .thenIdle(ClawMachineBlockEntity.DONE + 8).thenExecute(press).thenIdle(320)
+                .thenExecute(() -> h.assertTrue(machine.phase() == ClawMachineBlockEntity.Phase.IDLE, "nobody there any more")).thenSucceed();
+    }
+
+    /** Prizes go in at the side and not at the front, also in the upper half, and nothing gets lost when it is broken. */
+    @GameTest(template = EMPTY)
+    public static void clawMachineIsFilled(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 4);
+        BlockState state = ModBlocks.CLAW_MACHINE.get().defaultBlockState();
+        h.setBlock(pos, state);
+        h.setBlock(pos.above(), state.setValue(TwoHigh.HALF, DoubleBlockHalf.UPPER));
+        ClawMachineBlockEntity machine = h.getBlockEntity(pos);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CAKE));
+        BlockPos upper = h.absolutePos(pos.above());
+        for (Direction side : List.of(Direction.NORTH, Direction.EAST)) {
+            h.getLevel().getBlockState(upper).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(upper), side, upper, false));
+            h.assertTrue(player.getMainHandItem().isEmpty() == (side == Direction.EAST), "only at the side");
+        }
+        h.assertTrue(machine.prizes.getStackInSlot(0).is(Items.CAKE), "in the first place");
+        h.setBlock(pos, Blocks.AIR);
+        h.assertItemEntityPresent(Items.CAKE, pos, 2);
         h.succeed();
     }
 }

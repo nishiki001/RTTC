@@ -119,6 +119,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STAR_PROJECTOR.get());
                         out.accept(ModItems.FOUNTAIN_JET.get());
                         out.accept(ModItems.ARCADE_MACHINE.get());
+                        out.accept(ModItems.CLAW_MACHINE.get());
                         out.accept(ModItems.EMPTY_BALLOON.get());
                         out.accept(ModItems.BALLOON.get());
                         out.accept(ModItems.KITE.get());

@@ -629,6 +629,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_HOLE).pattern("W").pattern("S").pattern("G").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN).define('G', ModItems.GOLF_GREEN)
                 .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CLAW_MACHINE).pattern("GHG").pattern("GRG").pattern("PCP").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('H', Items.CHAIN)
+                .define('R', Items.REDSTONE_LAMP).define('P', ModTags.IRON_PLATES).define('C', Tags.Items.CHESTS_WOODEN).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ARCADE_MACHINE).pattern("PLP").pattern("PGP").pattern("BCB").define('P', ModTags.IRON_PLATES).define('L', Items.REDSTONE_LAMP).define('G', Tags.Items.GLASS_BLOCKS)
                 .define('B', Items.STONE_BUTTON).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLARE, 4).pattern("PG").pattern("SG").define('P', Items.PAPER).define('G', Tags.Items.GUNPOWDERS).define('S', Tags.Items.RODS_WOODEN)

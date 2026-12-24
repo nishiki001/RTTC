@@ -743,3 +743,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** four seats, a laid table and a striped awning. Dye paints it, and hoppers fill it.
 - **How to get it:** a Passenger Carriage, a Smoker and a Chest.
 - **Tried in the game:** opened the larder, got in hungry and was served one steak. Not yet: a full train with several players.
+
+### Claw Machine
+- **What:** a glass cabinet with prizes and a claw. Press to start it, press to stop it sideways, press to stop it in depth, and it grabs.
+- **Also:** you fill it yourself with up to 9 kinds of prizes. Only timing counts, no luck.
+- **How to get it:** glass, a chain, a redstone lamp, iron plates and a chest.
+- **Tried in the game:** won a clock with three presses. Not yet: over a slow connection, and with others watching.

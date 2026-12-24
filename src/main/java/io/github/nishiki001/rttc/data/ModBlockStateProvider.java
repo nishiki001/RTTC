@@ -271,6 +271,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(grave, "#stone", 3, 13, 9, 13, 14, 12);
         horizontalBlock(ModBlocks.GRAVE.get(), grave);
         arcadeMachine();
+        clawMachine();
         smokestack();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
@@ -2295,6 +2296,52 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Facing north. The screen is in between two side walls and shines. */
+    /** A box of glass on a chest with a flap; the renderer draws the claw and the prizes. */
+    private void clawMachine() {
+        BlockModelBuilder[] halves = new BlockModelBuilder[2];
+        for (int i = 0; i < halves.length; i++) {
+            halves[i] = part(i == 0 ? "claw_machine" : "claw_machine_upper", "machine_casing").renderType("cutout").texture("metal", mcLoc("block/purple_wool")).texture("gold", mcLoc("block/gold_block"))
+                    .texture("glass", mcLoc("block/glass")).texture("white", mcLoc("block/white_wool")).texture("dark", mcLoc("block/coal_block")).texture("red", mcLoc("block/redstone_block")).texture("lamp", mcLoc("block/glowstone"));
+            for (int corner = 0; corner < 4; corner++) {
+                int x = corner % 2 * 15, z = corner / 2 * 15;
+                box(halves[i], "#gold", x, i == 0 ? 14 : 0, z, x + 1, i == 0 ? 16 : 13, z + 1);
+            }
+        }
+        BlockModelBuilder lower = halves[0], upper = halves[1];
+        box(lower, "#metal", 0, 0, 1, 16, 13, 16);
+        box(lower, "#gold", 0, 13, 0, 16, 14, 16);
+        box(lower, "#white", 1, 14, 1, 15, 14.2F, 15);
+        box(lower, "#gold", 1, 2, 0.5F, 7, 9, 1);
+        box(lower, "#dark", 2, 3, 0.3F, 6, 8, 0.5F); // the flap that prizes come out of
+        largeBox(lower, "#gold", 8, 9, -1.5F, 15, 10.5F, 1);
+        largeBox(lower, "#red", 9, 10.5F, -1, 11, 11.5F, 0.8F);
+        largeBox(lower, "#dark", 12.7F, 10.5F, -0.5F, 13.3F, 12.5F, 0);
+        largeBox(lower, "#red", 12.3F, 12.5F, -0.9F, 13.7F, 13.9F, 0.4F);
+        glass(lower, 14, 16);
+        glass(upper, 0, 13);
+        box(upper, "#metal", 0, 13, 0, 16, 16, 16);
+        box(upper, "#lamp", 2, 12.7F, 2, 14, 13, 14);
+        for (int bulb = 0; bulb < 4; bulb++) {
+            largeBox(upper, "#lamp", 1.5F + 4 * bulb, 14, -0.4F, 2.5F + 4 * bulb, 15, 0);
+        }
+        horizontalBlock(ModBlocks.CLAW_MACHINE.get(), state -> TwoHigh.isUpper(state) ? upper : lower);
+        BlockModelBuilder claw = part("claw_machine_claw", "machine_casing").texture("metal", mcLoc("block/iron_block"));
+        box(claw, "#metal", 6.8F, 7.5F, 6.8F, 9.2F, 9.5F, 9.2F);
+        BlockModelBuilder finger = part("claw_machine_finger", "machine_casing").texture("metal", mcLoc("block/iron_block"));
+        box(finger, "#metal", 7.6F, 3.5F, 7.8F, 8.4F, 8, 8.4F);
+        box(finger, "#metal", 7.6F, 3, 6.6F, 8.4F, 3.6F, 8.4F);
+        box(part("claw_machine_rope", "machine_casing").texture("metal", mcLoc("block/coal_block")), "#metal", 7.8F, 0, 7.8F, 8.2F, 16, 8.2F);
+        box(part("claw_machine_rail", "machine_casing").texture("metal", mcLoc("block/iron_block")), "#metal", 1, 7.5F, 7.5F, 15, 8.5F, 8.5F);
+    }
+
+    /** Four thin panes between the corners. */
+    private static void glass(BlockModelBuilder model, float from, float to) {
+        box(model, "#glass", 1, from, 0.4F, 15, to, 0.6F);
+        box(model, "#glass", 1, from, 15.4F, 15, to, 15.6F);
+        box(model, "#glass", 0.4F, from, 1, 0.6F, to, 15);
+        box(model, "#glass", 15.4F, from, 1, 15.6F, to, 15);
+    }
+
     private void arcadeMachine() {
         BlockModelBuilder lower = part("arcade_machine", "arcade_side").texture("front", modLoc("block/arcade_front")).texture("deck", modLoc("block/arcade_deck")).texture("red", mcLoc("block/redstone_block")).texture("dark", mcLoc("block/coal_block"));
         lower.element().from(0, 0, 3).to(16, 16, 16).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face == Direction.NORTH ? "#front" : "#metal")).end();

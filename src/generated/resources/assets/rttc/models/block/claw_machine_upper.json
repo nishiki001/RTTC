@@ -1,0 +1,608 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        1,
+        13,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      },
+      "from": [
+        15,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      },
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        1,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      },
+      "from": [
+        15,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        1,
+        0,
+        0.4
+      ],
+      "to": [
+        15,
+        13,
+        0.6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        1,
+        0,
+        15.4
+      ],
+      "to": [
+        15,
+        13,
+        15.6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        0.4,
+        0,
+        1
+      ],
+      "to": [
+        0.6,
+        13,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        15.4,
+        0,
+        1
+      ],
+      "to": [
+        15.6,
+        13,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lamp"
+        },
+        "east": {
+          "texture": "#lamp"
+        },
+        "north": {
+          "texture": "#lamp"
+        },
+        "south": {
+          "texture": "#lamp"
+        },
+        "up": {
+          "texture": "#lamp"
+        },
+        "west": {
+          "texture": "#lamp"
+        }
+      },
+      "from": [
+        2,
+        12.7,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        1.5,
+        14,
+        -0.4
+      ],
+      "to": [
+        2.5,
+        15,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        5.5,
+        14,
+        -0.4
+      ],
+      "to": [
+        6.5,
+        15,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        9.5,
+        14,
+        -0.4
+      ],
+      "to": [
+        10.5,
+        15,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.4
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        13.5,
+        14,
+        -0.4
+      ],
+      "to": [
+        14.5,
+        15,
+        0
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "dark": "minecraft:block/coal_block",
+    "glass": "minecraft:block/glass",
+    "gold": "minecraft:block/gold_block",
+    "lamp": "minecraft:block/glowstone",
+    "metal": "minecraft:block/purple_wool",
+    "particle": "#metal",
+    "red": "minecraft:block/redstone_block",
+    "white": "minecraft:block/white_wool"
+  }
+}

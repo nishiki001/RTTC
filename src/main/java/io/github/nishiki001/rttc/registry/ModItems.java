@@ -503,6 +503,7 @@ public final class ModItems {
     public static final DeferredItem<GolfClubItem> GOLF_CLUB = ModRegistries.ITEMS.registerItem("golf_club", p -> new GolfClubItem(p.stacksTo(1)));
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);
+    public static final DeferredItem<BlockItem> CLAW_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CLAW_MACHINE);
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);
     public static final DeferredItem<FlareItem> FLARE = ModRegistries.ITEMS.registerItem("flare", p -> new FlareItem(p.stacksTo(16)));
     public static final DeferredItem<GarlandItem> STRING_LIGHTS = ModRegistries.ITEMS.registerItem("string_lights", p -> new GarlandItem(true, p));

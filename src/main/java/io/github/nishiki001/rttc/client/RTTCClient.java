@@ -122,6 +122,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.NOTICE_BOARD.get(), NoticeBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRAWBRIDGE.get(), DrawbridgeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CLAW_MACHINE.get(), ClawMachineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ROBOT_ARM.get(), RobotArmRenderer::new);
@@ -360,6 +361,10 @@ public final class RTTCClient {
             e.register(GarlandRenderer.BULB);
             e.register(GarlandRenderer.FLAG);
             e.register(LevelCrossingRenderer.ARM);
+            e.register(ClawMachineRenderer.CLAW);
+            e.register(ClawMachineRenderer.FINGER);
+            e.register(ClawMachineRenderer.ROPE);
+            e.register(ClawMachineRenderer.RAIL);
             e.register(LevelCrossingRenderer.LAMP);
             e.register(StampMillRenderer.STAMP);
             e.register(PumpRenderer.HOSE);

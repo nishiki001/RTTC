@@ -1526,6 +1526,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.telegraph.too_long", "Too far: a wire is %s blocks long");
         add("message.rttc.telegraph.blocked", "Something is in the way of the wire");
         add("message.rttc.telegraph.full", "No more wires fit here");
+        add("block.rttc.claw_machine", "Claw Machine");
+        add("jei.rttc.claw_machine", "Put prizes in from the side or the back. At the front, one press starts the claw, one stops it sideways, and one stops it in depth. Then it grabs.");
+        add("message.rttc.claw_machine.empty", "No prizes in it. Put some in from the side");
+        add("message.rttc.claw_machine.sideways", "Press again to stop it over a prize");
+        add("message.rttc.claw_machine.depth", "And once more, to stop it in depth");
+        add("message.rttc.claw_machine.grabs", "Fingers crossed...");
+        add("message.rttc.claw_machine.won", "The claw got it: %s!");
+        add("message.rttc.claw_machine.missed", "Nothing. Try again!");
         add("jei.rttc.zip_rope", "Click one Zip Line Post, then another one up to 64 blocks away. Right-click the higher post with an empty hand to slide down the rope. Sneak to let go.");
         add("block.rttc.logic_plate", "Logic Plate");
         add("message.rttc.logic_plate.and", "AND: on with signals from left and right");
