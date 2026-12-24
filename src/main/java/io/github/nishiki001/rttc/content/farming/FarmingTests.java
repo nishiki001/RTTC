@@ -10,14 +10,22 @@ import java.util.stream.IntStream;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.CraftingInput;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
+import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -27,8 +35,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -230,6 +240,37 @@ public final class FarmingTests {
         }
         h.assertTrue(beans > 40 && beans < 130, "got " + beans);
         h.assertTrue(Block.getDrops(leaves, h.getLevel(), h.absolutePos(WATER), null, null, new ItemStack(Items.SHEARS)).stream().allMatch(s -> s.is(Items.JUNGLE_LEAVES)), "shears take the leaves");
+        h.succeed();
+    }
+
+    /** Neither monsters nor players trample a field near one. Its shirt can be dyed at either half, and it drops once. */
+    @GameTest(template = "empty")
+    public static void scarecrowGuardsTheField(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 2, 1), field = new BlockPos(6, 2, 6);
+        h.setBlock(at, ModBlocks.SCARECROW.get());
+        h.setBlock(at.above(), ModBlocks.SCARECROW.get().defaultBlockState().setValue(TwoHigh.HALF, DoubleBlockHalf.UPPER));
+        h.setBlock(field, Blocks.FARMLAND);
+        Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, field.above());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (LivingEntity heavy : List.of(zombie, player)) {
+            Blocks.FARMLAND.fallOn(h.getLevel(), h.getBlockState(field), h.absolutePos(field), heavy, 10);
+            h.assertBlockPresent(Blocks.FARMLAND, field);
+        }
+        Rabbit rabbit = h.spawnWithNoFreeWill(EntityType.RABBIT, field.above());
+        h.assertFalse(EventHooks.canEntityGrief(h.getLevel(), rabbit), "a rabbit keeps away");
+        h.assertTrue(EventHooks.canEntityGrief(h.getLevel(), zombie), "others don't care");
+
+        ItemStack dye = new ItemStack(Items.RED_DYE, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, dye);
+        BlockPos upper = h.absolutePos(at.above());
+        h.getBlockState(at.above()).useItemOn(dye, h.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(upper), Direction.UP, upper, false));
+        h.assertBlockProperty(at, DyedBlock.COLOUR, DyeColor.RED);
+        h.getLevel().destroyBlock(upper, true);
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.assertItemEntityCountIs(ModItems.SCARECROW.get(), at, 2, 1);
+
+        Blocks.FARMLAND.fallOn(h.getLevel(), h.getBlockState(field), h.absolutePos(field), zombie, 10);
+        h.assertBlockPresent(Blocks.DIRT, field);
         h.succeed();
     }
 }

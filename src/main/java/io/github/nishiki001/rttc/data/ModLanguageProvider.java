@@ -1629,6 +1629,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.cupboard", "Cupboard");
         add("block.rttc.table_lamp", "Table Lamp");
         add("block.rttc.chandelier", "Chandelier");
+        add("block.rttc.scarecrow", "Scarecrow");
+        add("jei.rttc.scarecrow", "Within 16 blocks of it nobody tramples a field, not even you, and rabbits leave the carrots alone. Dye gives it another shirt.");
         add("jei.rttc.chandelier", "Hang it under a ceiling or a chain. It is 3 blocks wide, but only its middle is in the way. Right-click or a redstone signal switches it. Dye gives its candles another colour.");
         add("block.rttc.lava_lamp", "Lava Lamp");
         add("block.rttc.telescope", "Telescope");

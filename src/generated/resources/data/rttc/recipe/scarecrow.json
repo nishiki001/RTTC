@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "P": [
+      {
+        "item": "minecraft:pumpkin"
+      },
+      {
+        "item": "minecraft:carved_pumpkin"
+      }
+    ],
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    " P ",
+    "SWS",
+    " H "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:scarecrow"
+  }
+}

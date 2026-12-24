@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.news.News;
 import io.github.nishiki001.rttc.content.road.Walker;
@@ -144,6 +145,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ForceFields::onSpawn);
         NeoForge.EVENT_BUS.addListener(Lighthouses::onSpawn);
+        NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onTrample);
+        NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onGrief);
         NeoForge.EVENT_BUS.addListener(PagerItem::onLogin);
         NeoForge.EVENT_BUS.addListener(Raider::onJoin);
         NeoForge.EVENT_BUS.addListener(Raider::onLeave);

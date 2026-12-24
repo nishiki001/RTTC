@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
@@ -347,6 +348,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         furniture();
         tableLamp();
         chandelier();
+        scarecrow();
         lavaLamp();
         present();
         curtain();
@@ -1226,6 +1228,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
             lamps[lit] = lamp;
         }
         getVariantBuilder(ModBlocks.TABLE_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
+    }
+
+    /** All of it in the lower half. */
+    private void scarecrow() {
+        BlockModelBuilder model = cloth("scarecrow", "minecraft:block/white_wool");
+        box(model, "#cloth", 4, 10, 6, 12, 15.5F, 10);
+        largeBox(model, "#cloth", 4, 15.5F, 6, 12, 21, 10);
+        largeBox(model, "#cloth", -1, 17, 6.5F, 4, 21, 9.5F);
+        largeBox(model, "#cloth", 12, 17, 6.5F, 17, 21, 9.5F);
+        tint(model);
+        model.texture("wood", mcLoc("block/oak_log")).texture("trousers", mcLoc("block/blue_wool")).texture("straw", mcLoc("block/hay_block_side")).texture("hat", mcLoc("block/brown_wool"))
+                .texture("face", mcLoc("block/carved_pumpkin")).texture("head", mcLoc("block/pumpkin_side")).texture("top", mcLoc("block/pumpkin_top"));
+        box(model, "#wood", 7, 0, 7, 9, 10, 9);
+        box(model, "#trousers", 4, 5, 6, 7, 10, 10);
+        box(model, "#trousers", 9, 5, 6, 12, 10, 10);
+        box(model, "#straw", 4.5F, 3.5F, 6.5F, 6.5F, 5, 9.5F);
+        box(model, "#straw", 9.5F, 3.5F, 6.5F, 11.5F, 5, 9.5F);
+        largeBox(model, "#straw", -3, 17.5F, 7, -1, 20.5F, 9);
+        largeBox(model, "#straw", 17, 17.5F, 7, 19, 20.5F, 9);
+        model.element().from(4, 21, 4).to(12, 28.5F, 12).allFaces((face, builder) -> builder.uvs(0, 0, 16, 16).texture(face == Direction.NORTH ? "#face" : face.getAxis().isVertical() ? "#top" : "#head")).end();
+        largeBox(model, "#hat", 2, 28.5F, 2, 14, 29.5F, 14);
+        largeBox(model, "#hat", 5, 29.5F, 5, 11, 32, 11);
+        BlockModelBuilder upper = models().getBuilder("scarecrow_upper").texture("particle", mcLoc("block/hay_block_side"));
+        getVariantBuilder(ModBlocks.SCARECROW.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(TwoHigh.isUpper(state) ? upper : model)
+                .rotationY((int) state.getValue(ScarecrowBlock.FACING).getOpposite().toYRot()).build(), DyedBlock.COLOUR);
     }
 
     /** A ring with eight corners, a small one above it, and drops of crystal. */

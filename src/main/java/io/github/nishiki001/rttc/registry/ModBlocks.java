@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlock;
 import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlock;
@@ -826,6 +827,8 @@ public final class ModBlocks {
             () -> new WindChimesBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.CHAIN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<LavaLampBlock> LAVA_LAMP = ModRegistries.BLOCKS.register("lava_lamp", () -> new LavaLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.GLASS)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 9 : 0).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<ScarecrowBlock> SCARECROW = ModRegistries.BLOCKS.register("scarecrow", () -> new ScarecrowBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.8F).sound(SoundType.GRASS)
+            .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<ChandelierBlock> CHANDELIER = ModRegistries.BLOCKS.register("chandelier", () -> new ChandelierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.8F).sound(SoundType.CHAIN)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 15 : 0).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)

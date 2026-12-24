@@ -199,6 +199,18 @@ Any planks will do:
 A box with a roller full of blades in its front. Stands among the sheep and **shears all within 4 blocks**, one after the other. The wool comes out at its front, into a chest, a pipe or on a belt. It needs **200 Nm** and takes 3 seconds for a sheep with a water wheel.
 The sheep need grass to grow their wool again.
 
+## Scarecrow
+
+![A scarecrow in a field](images/scarecrow.png)
+
+| | | |
+|---|---|---|
+| | Pumpkin | |
+| Stick | White Wool | Stick |
+| | Hay Bale | |
+
+**Within 16 blocks of it, nobody tramples a field**: no monster, no animal, and not you either, however high you jump. Rabbits leave the carrots alone there, too. It is two blocks high. Any wool will do, and a carved pumpkin as well. A right-click with dye gives it another shirt.
+
 ## Sprinkler
 
 **Rain for a field of 9×9.** Put it in the middle, on a [fluid pipe](Pipes.md) with water, or hang the pipe above it. It wets the field up to 2 blocks below it, unless there is a roof over it.

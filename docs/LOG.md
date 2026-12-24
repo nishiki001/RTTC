@@ -707,3 +707,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 64 buckets, and a hatch in the floor for a pipe. One sees how full it is from above.
 - **How to get it:** oak logs, treated planks, iron plates and a bucket, as soon as there are rails.
 - **Tried in the game:** a locomotive took 8 buckets in four seconds, and rain filled the tank slowly. Not yet: with a schedule on a real line.
+
+### Scarecrow
+- **What:** a straw man with a pumpkin head. Within 16 blocks nobody tramples a field, not even you.
+- **Also:** rabbits keep away from the carrots, and dye gives it another shirt.
+- **How to get it:** a pumpkin, sticks, wool and a hay bale.
+- **Tried in the game:** one in red and one in white, in a field of wheat and carrots; jumping on the field is only tested by the machine. Not yet: with rabbits over a longer time.

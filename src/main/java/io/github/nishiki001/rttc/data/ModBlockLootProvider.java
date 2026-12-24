@@ -136,6 +136,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.LAWN.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         dyed(ModBlocks.TABLE_LAMP.get());
         dyed(ModBlocks.CHANDELIER.get());
+        Block scarecrow = ModBlocks.SCARECROW.get();
+        add(scarecrow, LootTable.lootTable().withPool(applyExplosionCondition(scarecrow, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(scarecrow).apply(CopyBlockState.copyState(scarecrow).copy(DyedBlock.COLOUR))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(scarecrow).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TwoHigh.HALF, DoubleBlockHalf.LOWER)))))));
         dyed(ModBlocks.LAVA_LAMP.get());
         dropSelf(ModBlocks.WIND_CHIMES.get());
         add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)

@@ -1222,6 +1222,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LAVA_LAMP).pattern("I").pattern("G").pattern("T").define('I', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('T', Items.TORCH)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SCARECROW).pattern(" P ").pattern("SWS").pattern(" H ").define('P', Ingredient.of(Items.PUMPKIN, Items.CARVED_PUMPKIN)).define('S', Tags.Items.RODS_WOODEN).define('W', ItemTags.WOOL).define('H', Items.HAY_BLOCK)
+                .unlockedBy("has_hay", has(Items.HAY_BLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CHANDELIER).pattern(" H ").pattern("GGG").pattern("CCC").define('H', Items.CHAIN).define('G', Tags.Items.INGOTS_GOLD).define('C', ItemTags.CANDLES)
                 .unlockedBy("has_gold", has(Tags.Items.INGOTS_GOLD)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TABLE_LAMP).pattern("W").pattern("T").pattern("P").define('W', ItemTags.WOOL).define('T', Items.TORCH).define('P', ItemTags.PLANKS)

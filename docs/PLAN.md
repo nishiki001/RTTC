@@ -499,6 +499,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] HH. **Flamethrower:** a stream of burning diesel.
 - [x] II. **Chandelier:** three blocks wide, with coloured candles.
 - [x] JJ. **Water Tower:** collects rain for steam locomotives.
+- [x] KK. **Scarecrow:** nobody tramples the field around it.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
