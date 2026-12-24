@@ -417,6 +417,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         chargingPad();
         alarm();
         speaker();
+        skySign();
         radio();
         hotAirBalloon();
         airship();
@@ -2707,6 +2708,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[i] = model;
         }
         directional(ModBlocks.KEYPAD.get(), state -> models[state.getValue(KeypadBlock.POWERED) ? 1 : 0]);
+    }
+
+    /** The renderer draws the rope, one block long and stretched, and the airship. */
+    private void skySign() {
+        BlockModelBuilder winch = part("sky_sign", "treated_planks").texture("rope", mcLoc("block/brown_wool")).texture("iron", mcLoc("block/iron_block"));
+        box(winch, "#metal", 2, 0, 2, 14, 2, 14);
+        box(winch, "#metal", 2, 2, 5, 4, 11, 11);
+        box(winch, "#metal", 12, 2, 5, 14, 11, 11);
+        box(winch, "#rope", 4, 4, 5, 12, 10, 11);
+        box(winch, "#iron", 1, 6, 7, 2, 8, 9);
+        box(winch, "#iron", 14, 6, 7, 15, 8, 9);
+        horizontalBlock(ModBlocks.SKY_SIGN.get(), state -> winch);
+        box(part("sky_sign_rope", "treated_planks").texture("rope", mcLoc("block/brown_wool")), "#rope", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
     }
 
     private void speaker() {

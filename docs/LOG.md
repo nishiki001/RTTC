@@ -406,3 +406,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** pagers on these colours beep, so you can call your friends with it.
 - **How to get it:** a radio, a circuit and any button.
 - **Not tried by hand:** driving through a gate that opens in time.
+
+### Sky Sign
+- **What:** a winch that lets a small airship up over your base, with big letters on both sides. You see it from very far.
+- **Also:** a name tag writes on it, dye colours the airship, 12 to 48 blocks of rope, and a redstone signal pulls it down.
+- **How to get it:** wool, a steel rope, treated planks and an iron plate.
+- **Not tried by hand:** a whole town of them; with a shader pack.

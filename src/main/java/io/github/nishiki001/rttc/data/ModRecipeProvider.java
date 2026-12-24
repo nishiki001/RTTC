@@ -1095,6 +1095,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EXPERIENCE_DRAIN).pattern("BBB").pattern("LGL").pattern("PPP").define('B', Items.IRON_BARS).define('L', Tags.Items.GEMS_LAPIS).define('G', Items.GLASS_BOTTLE).define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SKY_SIGN).pattern("WWW").pattern("WRW").pattern("TIT").define('W', ItemTags.WOOL).define('R', ModItems.STEEL_ROPE).define('T', ModItems.TREATED_PLANKS)
+                .define('I', ModTags.IRON_PLATES).unlockedBy("has_rope", has(ModItems.STEEL_ROPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.NEON_SIGN).pattern("TTT").pattern("PRP").define('T', ModTags.NEON_TUBES).define('P', ModTags.IRON_PLATES).define('R', Items.REDSTONE)
                 .unlockedBy("has_tube", has(ModTags.NEON_TUBES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COLLECTOR).pattern(" H ").pattern("WMW").pattern(" C ").define('H', Items.HOPPER).define('W', ModBlocks.WINDING).define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT)

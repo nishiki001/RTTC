@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "item": "rttc:steel_rope"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WRW",
+    "TIT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:sky_sign"
+  }
+}

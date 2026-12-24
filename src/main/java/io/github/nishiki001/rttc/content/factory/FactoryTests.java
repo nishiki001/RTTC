@@ -168,6 +168,29 @@ public final class FactoryTests {
         h.succeed();
     }
 
+    /** A click lets out more rope, and after the longest it is short again. A signal pulls it down, and what it says stays. */
+    @GameTest(template = "empty")
+    public static void skySignGoesUpAndDown(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, ModBlocks.SKY_SIGN.get());
+        SkySignBlockEntity sign = h.getBlockEntity(pos);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack tag = new ItemStack(Items.NAME_TAG);
+        tag.set(DataComponents.CUSTOM_NAME, Component.literal("Station"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, tag);
+        h.useBlock(pos, player);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        for (int length : new int[] {3, 4, 1}) {
+            h.useBlock(pos, player);
+            h.assertBlockProperty(pos, SkySignBlock.LENGTH, length);
+        }
+        h.setBlock(pos.east(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(SkySignBlock.height(h.getBlockState(pos)) < SkySignBlock.STEP, "a signal should pull it down");
+        h.setBlock(pos.east(), Blocks.AIR);
+        h.assertTrue(SkySignBlock.height(h.getBlockState(pos)) == SkySignBlock.STEP && sign.text().equals("Station"), "should go up again and say the same");
+        h.succeed();
+    }
+
     /** One of them goes in, and it comes back by hand or when the case breaks. */
     @GameTest(template = "empty")
     public static void showcaseGivesItBack(GameTestHelper h) {

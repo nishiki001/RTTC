@@ -23,6 +23,7 @@ import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
+import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
@@ -301,6 +302,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ExperienceDrainBlockEntity::new, ModBlocks.EXPERIENCE_DRAIN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> NEON_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("neon_sign",
             () -> BlockEntityType.Builder.of(NeonSignBlockEntity::new, ModBlocks.NEON_SIGN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SkySignBlockEntity>> SKY_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("sky_sign",
+            () -> BlockEntityType.Builder.of(SkySignBlockEntity::new, ModBlocks.SKY_SIGN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CollectorBlockEntity>> COLLECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("collector",
             () -> BlockEntityType.Builder.of(CollectorBlockEntity::new, ModBlocks.COLLECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParcelOfficeBlockEntity>> PARCEL_OFFICE = ModRegistries.BLOCK_ENTITY_TYPES.register("parcel_office",

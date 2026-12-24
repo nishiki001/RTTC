@@ -188,6 +188,25 @@ Put hooks on walls, floors or ceilings. Click one with the lights or the flags i
 
 **Big glowing letters**, as high as a block; any colour of tube will do. Name a **Name Tag** in an anvil and right-click the sign with it to write that; you keep the tag. A **dye** changes the colour. Long texts reach over the blocks beside it, up to 8 blocks wide, then the letters get smaller. A redstone signal puts it out.
 
+## Sky Sign
+
+| | | |
+|---|---|---|
+| White Wool | White Wool | White Wool |
+| White Wool | Steel Rope | White Wool |
+| Treated Planks | Iron Plate | Treated Planks |
+
+![A sky sign over a station](images/sky_sign.png)
+
+**A small airship on a rope, with big letters on both sides.** Everybody finds your station, your shop or your race track.
+
+- Name a **Name Tag** in an anvil and right-click the winch with it to write that; you keep the tag. A **dye** colours the airship.
+- **Right-click with an empty hand** to let out more rope: 12, 24, 36 or 48 blocks.
+- A **redstone signal** pulls it down.
+- The letters face the front and the back of the winch, and glow at night. You see them from up to 256 blocks away, if your render distance is that far.
+
+Any wool will do. It flies through walls and trees, so give it open sky.
+
 ## Showcase
 
 | | | |

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,length=1,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=1,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=2,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=2,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=3,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=3,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=4,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=east,length=4,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 90
+    },
+    "facing=north,length=1,powered=false": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=1,powered=true": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=2,powered=false": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=2,powered=true": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=3,powered=false": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=3,powered=true": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=4,powered=false": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=north,length=4,powered=true": {
+      "model": "rttc:block/sky_sign"
+    },
+    "facing=south,length=1,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=1,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=2,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=2,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=3,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=3,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=4,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=south,length=4,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 180
+    },
+    "facing=west,length=1,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=1,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=2,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=2,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=3,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=3,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=4,powered=false": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    },
+    "facing=west,length=4,powered=true": {
+      "model": "rttc:block/sky_sign",
+      "y": 270
+    }
+  }
+}

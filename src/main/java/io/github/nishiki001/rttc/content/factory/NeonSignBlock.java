@@ -5,17 +5,12 @@ import io.github.nishiki001.rttc.machine.HangingBlock;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -68,18 +63,7 @@ public class NeonSignBlock extends HangingBlock implements EntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        Component name = stack.is(Items.NAME_TAG) ? stack.get(DataComponents.CUSTOM_NAME) : null;
-        DyeColor dye = DyeColor.getColor(stack);
-        if (name == null && dye == null || !player.mayBuild() || !(level.getBlockEntity(pos) instanceof NeonSignBlockEntity sign)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        if (!level.isClientSide && (name != null ? sign.write(name.getString()) : sign.paint(dye))) {
-            level.playSound(null, pos, name != null ? SoundEvents.GLASS_HIT : SoundEvents.DYE_USE, SoundSource.BLOCKS, 1, 1);
-            if (dye != null) {
-                stack.consume(1, player);
-            }
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return LetteredBlockEntity.use(stack, level, pos, player);
     }
 
     @Override

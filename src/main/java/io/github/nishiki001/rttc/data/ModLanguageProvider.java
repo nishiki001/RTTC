@@ -1362,6 +1362,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.flare", "Signal Flare");
         add("entity.rttc.flare", "Signal Flare");
         add("jei.rttc.flare", "Right-click to shoot it where you look: straight up is best. High above the land it burns for 40 seconds and sinks slowly, seen from as far as you can see. Dye it like leather armour. A dispenser shoots it, too.");
+        add("block.rttc.sky_sign", "Sky Sign");
+        add("message.rttc.sky_sign", "%s blocks of rope");
+        add("jei.rttc.sky_sign", "Lets a small airship with big letters up over your base. Right-click it with a named name tag to write that, with a dye to colour the airship, and with an empty hand to let out more rope. A redstone signal pulls it down.");
         add("block.rttc.orrery", "Orrery");
         add("message.rttc.orrery.full", "Day %s. Full moon tonight");
         add("message.rttc.orrery.days", "Day %s. Full moon in %s days");

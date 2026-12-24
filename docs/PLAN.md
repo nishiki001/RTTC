@@ -427,6 +427,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Q. **Signal flare**: burns high over the land, so that friends find you.
 - [x] R. **Orrery**: a model of the worlds that moves with the days.
 - [x] S. **Remote control**: a radio button for the pocket.
+- [x] T. **Sky sign**: a small airship on a rope with big letters over the base.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
