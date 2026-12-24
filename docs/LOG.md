@@ -194,3 +194,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** right-click turns the page, a dye changes the chalk.
 - **How to get it:** planks and a black dye make 4 boards; blank Blueprints and a written one in the crafting grid make copies.
 - **Not tried by hand:** very long books, several players who turn pages at once.
+
+### Raiders without Riders (a bug)
+- **Found:** one raid spider in a hundred had an invisible skeleton on its back that steered it, so it didn't go for the siren and stayed after the raid. Rare test failures gave it away.
+- **Now:** raiders come without riders, and a test watches that.

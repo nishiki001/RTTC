@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -145,6 +146,23 @@ public final class RaidTests {
                 h.assertFalse(siren.isActive(), "nobody is there");
                 h.succeed();
             });
+        });
+    }
+
+    /** One spider in a hundred would. Enough of them come here to notice that most of the time. */
+    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_riders")
+    public static void nobodyRidesInARaid(GameTestHelper h) {
+        siren(h);
+        h.runAfterDelay(2, () -> {
+            for (int i = 0; i < 20; i++) {
+                Wave.spawn(h.getLevel(), new Raider(h.absolutePos(SIREN), -1), 2, 24, false, Direction.NORTH, 1, 3);
+                List<Mob> raiders = raiders(h);
+                h.assertTrue(!raiders.isEmpty(), "somebody should come");
+                boolean ridden = raiders.stream().anyMatch(Mob::isVehicle);
+                raiders.forEach(Mob::discard);
+                h.assertTrue(!ridden, "a raider with a rider");
+            }
+            h.succeed();
         });
     }
 }

@@ -75,6 +75,7 @@ final class Wave {
             mob.moveTo(place.x, place.y, place.z, from.toYRot() + 180, 0);
             SpawnGroupData grown = mob instanceof Zombie ? new Zombie.ZombieGroupData(false, false) : null;
             EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, grown);
+            mob.ejectPassengers(); // some spiders bring a skeleton, which would steer them past the siren
             if (mob.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) { // against the sun
                 ItemStack helmet = new ItemStack(Items.IRON_HELMET);
                 helmet.set(DataComponents.UNBREAKABLE, new Unbreakable(false));
