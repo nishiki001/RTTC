@@ -164,6 +164,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("table_lamp", modLoc("block/table_lamp_on"));
         withExistingParent("telescope", modLoc("block/telescope"));
         withExistingParent("street_lamp", modLoc("block/street_lamp"));
+        withExistingParent("lighthouse", modLoc("block/lighthouse"));
         withExistingParent("present", modLoc("block/present"));
         basicItem(ModItems.WRAPPING_PAPER.get());
         withExistingParent("curtain", modLoc("block/curtain"));

@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.desk.DeskPayloads;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.gear.NightVision;
+import io.github.nishiki001.rttc.content.lighthouse.Lighthouses;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.raid.Raider;
@@ -130,6 +131,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Trains::onInteract);
         NeoForge.EVENT_BUS.addListener(Trains::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ForceFields::onSpawn);
+        NeoForge.EVENT_BUS.addListener(Lighthouses::onSpawn);
         NeoForge.EVENT_BUS.addListener(Raider::onJoin);
         NeoForge.EVENT_BUS.addListener(Raider::onLeave);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);

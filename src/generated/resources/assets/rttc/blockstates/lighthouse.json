@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/lighthouse"
+    },
+    "lit=true": {
+      "model": "rttc:block/lighthouse_on"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
+import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -2489,6 +2490,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         draughts();
         telescope();
         streetLamp();
+        lighthouse();
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];
         for (int up = 0; up < 2; up++) {
             BlockModelBuilder duck = part(up == 1 ? "pop_up_target_up" : "pop_up_target", "rocket_hull").texture("metal", mcLoc("block/spruce_planks")).texture("duck", modLoc("block/pop_up_target")).renderType("cutout");
@@ -2903,6 +2905,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#metal", 6, 0, 7.5F, 10, 16, 8.5F);
             box(wheel, angle, "#metal", 6, 7.5F, 0, 10, 8.5F, 16);
         }
+    }
+
+    /** A lamp in glass under a small roof. The renderer adds the beam. */
+    private void lighthouse() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder lamp = part(lit == 1 ? "lighthouse_on" : "lighthouse", "machine_casing").renderType("cutout").texture("roof", mcLoc("block/red_wool")).texture("glass", mcLoc("block/glass"))
+                    .texture("lamp", mcLoc(lit == 1 ? "block/redstone_lamp_on" : "block/redstone_lamp")).texture("lens", mcLoc("block/white_wool"));
+            box(lamp, "#metal", 0, 0, 0, 16, 3, 16);
+            box(lamp, "#lens", 4, 5, 4, 12, 11, 12);
+            lamp.element(1).faces((side, face) -> face.tintindex(0));
+            box(lamp, "#lamp", 5, 3, 5, 11, 13, 11);
+            box(lamp, "#glass", 1, 3, 1, 15, 13, 15);
+            box(lamp, "#roof", 0, 13, 0, 16, 14.5F, 16);
+            box(lamp, "#roof", 4, 14.5F, 4, 12, 16, 12);
+            models[lit] = lamp;
+        }
+        getVariantBuilder(ModBlocks.LIGHTHOUSE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(LighthouseBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR);
     }
 
     /** The lamp hangs over the road in front of its post. */

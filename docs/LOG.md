@@ -318,3 +318,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** put several on top of each other, and they are a post with a lamp at the top. It turns itself on at dusk and off in the morning.
 - **How to get it:** 4 iron plates and glowstone make 8.
 - **Not tried by hand:** a road with hundreds of them.
+
+### Lighthouse
+- **What:** a lamp for the top of a tower. At night its beam turns, and one sees it flash from far away.
+- **Also:** no monsters appear under the open sky for 64 blocks around, and dye changes its colour.
+- **How to get it:** steel plates, glass, glowstone and a circuit. 200 W.
+- **Not tried by hand:** coming home to it by boat from 200 blocks away.

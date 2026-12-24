@@ -120,6 +120,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.LIGHTHOUSE.get(), context -> new LighthouseRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
@@ -310,8 +311,8 @@ public final class RTTCClient {
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : -1, ModBlocks.HOT_TUB.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.LIGHTHOUSE, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof RadioBlockEntity radio ? radio.colour(knob).getTextureDiffuseColor() : -1, ModBlocks.RADIO.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));

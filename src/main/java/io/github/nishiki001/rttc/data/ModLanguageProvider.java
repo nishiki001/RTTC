@@ -1351,6 +1351,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.table_lamp", "Table Lamp");
         add("block.rttc.telescope", "Telescope");
         add("block.rttc.street_lamp", "Street Lamp");
+        add("block.rttc.lighthouse", "Lighthouse Lamp");
+        add("jei.rttc.lighthouse", "Put it on top of a tower. At night its beam turns, and one can see it from 256 blocks away. No monsters appear under the open sky for 64 blocks around. 200 W at 100 V. Dye changes its colour.");
+        add("message.rttc.lighthouse.on", "Shines. No monsters appear under the open sky for %s blocks around");
+        add("message.rttc.lighthouse.day", "Waits for the night");
+        add("message.rttc.lighthouse.no_power", "No power");
         add("jei.rttc.street_lamp", "Put several on top of each other: the lower ones are the post, and the uppermost is the lamp. It turns itself on when it gets dark, and off in the morning.");
         add("item.rttc.star_compass", "Compass to a ruin (%s)");
         add("jei.rttc.telescope", "Under the open sky, on a clear night: right-click to look at another world, sneak and right-click to turn it to the next one. Right-click with a compass, and it will point to a ruin there. Rockets land at the coordinates they start from.");

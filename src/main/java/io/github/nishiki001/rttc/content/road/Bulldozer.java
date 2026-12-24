@@ -91,7 +91,7 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
                 driver.displayClientMessage(Component.translatable("message.rttc.bulldozer." + moveBlade(driver.getXRot() > DOWN)), true);
             }
             this.wasPressed = pressed;
-            if (isBladeDown() && isFuelled() && driver.zza > 0 && this.tickCount % WORK_INTERVAL == 0) {
+            if (isBladeDown() && isFuelled() && driver.mayBuild() && driver.zza > 0 && this.tickCount % WORK_INTERVAL == 0) {
                 work((ServerLevel) level(), driver);
             }
         } else if (isBladeDown()) {

@@ -412,6 +412,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Telescope**: other worlds at night, and compasses to the ruins there.
 - [x] C. **Bulldozer**: a level way through the hills, for roads and rails, which also lays asphalt.
 - [x] D. **Street lamp** that turns itself on at dusk.
+- [x] E. **Lighthouse**: a beam that turns, seen from far away, and no monsters under it.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

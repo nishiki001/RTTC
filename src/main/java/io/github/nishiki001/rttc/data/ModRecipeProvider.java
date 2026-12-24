@@ -1117,6 +1117,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SNOWBALL_GUN).pattern("IIP").pattern(" LW").define('I', ModTags.IRON_PLATES).define('P', Items.PISTON).define('L', Items.LEVER).define('W', ItemTags.PLANKS)
                 .unlockedBy("has_snowball", has(Items.SNOWBALL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LIGHTHOUSE).pattern("SSS").pattern("GLG").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('L', Items.GLOWSTONE)
+                .define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STREET_LAMP, 8).pattern("II").pattern("GI").pattern(" I").define('I', ModTags.IRON_PLATES).define('G', Items.GLOWSTONE)
                 .unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BULLDOZER).pattern("PDM").pattern("PEP").pattern("III").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_YELLOW).define('M', ModItems.MACHINE_CASING)

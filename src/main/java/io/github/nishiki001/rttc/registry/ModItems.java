@@ -446,6 +446,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DRAUGHTS_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRAUGHTS_TABLE);
     public static final DeferredItem<BlockItem> TELESCOPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELESCOPE);
     public static final DeferredItem<BlockItem> STREET_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STREET_LAMP);
+    public static final DeferredItem<BlockItem> LIGHTHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHTHOUSE, DyedBlock.item());
     public static final DeferredItem<GolfClubItem> GOLF_CLUB = ModRegistries.ITEMS.registerItem("golf_club", p -> new GolfClubItem(p.stacksTo(1)));
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);

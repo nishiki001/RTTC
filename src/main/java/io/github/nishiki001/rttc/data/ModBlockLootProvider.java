@@ -129,6 +129,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.CURTAIN.get());
         add(ModBlocks.SLEEPING_BAG.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
         dyed(ModBlocks.LASER_PROJECTOR.get());
+        dyed(ModBlocks.LIGHTHOUSE.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());

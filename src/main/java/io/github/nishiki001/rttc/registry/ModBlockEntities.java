@@ -30,6 +30,7 @@ import io.github.nishiki001.rttc.content.games.DraughtsTableBlockEntity;
 import io.github.nishiki001.rttc.content.games.GalleryBlockEntity;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
+import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.music.SequencerBlockEntity;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlockEntity;
@@ -306,6 +307,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ShowcaseBlockEntity::new, ModBlocks.SHOWCASE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPumpBlockEntity>> FUEL_PUMP = ModRegistries.BLOCK_ENTITY_TYPES.register("fuel_pump",
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LighthouseBlockEntity>> LIGHTHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("lighthouse",
+            () -> BlockEntityType.Builder.of(LighthouseBlockEntity::new, ModBlocks.LIGHTHOUSE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
             () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerraformerBlockEntity>> TERRAFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("terraformer",
@@ -604,6 +607,7 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.BULLDOZER.get(), (dozer, context) -> new InvWrapper(dozer.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.BULLDOZER.get(), (dozer, side) -> new InvWrapper(dozer.cargo));
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTHOUSE.get(), (lamp, side) -> lamp.port);
         for (Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>> type : List.<Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>>>of(OXYGEN_VENT, GREENHOUSE)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, type.get(), (vent, side) -> vent.port);
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (vent, side) -> side == vent.getBlockState().getValue(OxygenVentBlock.FACING) ? null : vent.inlet);
