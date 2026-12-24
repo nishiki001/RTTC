@@ -44,7 +44,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.WIND_TURBINE.get(), ModBlocks.COOLING_TOWER.get(), ModBlocks.AQUARIUM.get(), ModBlocks.STREET_LAMP.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ELECTRICITY_METER.get(), ModBlocks.WIND_TURBINE.get(), ModBlocks.COOLING_TOWER.get(), ModBlocks.AQUARIUM.get(), ModBlocks.STREET_LAMP.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
         ModBlocks.TROPHIES.forEach(trophy -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(trophy.get()));
         ModBlocks.WOODWORK.forEach(work -> tag(BlockTags.MINEABLE_WITH_AXE).add(work.get()));
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.STORE_DESK.get(), ModBlocks.KEG.get(), ModBlocks.TELESCOPE.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());

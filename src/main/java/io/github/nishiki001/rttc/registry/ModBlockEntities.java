@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
@@ -466,6 +467,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransformerBlockEntity>> TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("transformer",
             () -> BlockEntityType.Builder.of(TransformerBlockEntity::new, ModBlocks.TRANSFORMER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricityMeterBlockEntity>> ELECTRICITY_METER = ModRegistries.BLOCK_ENTITY_TYPES.register("electricity_meter",
+            () -> BlockEntityType.Builder.of(ElectricityMeterBlockEntity::new, ModBlocks.ELECTRICITY_METER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LineTransformerBlockEntity>> LINE_TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("line_transformer",
             () -> BlockEntityType.Builder.of(LineTransformerBlockEntity::new, ModBlocks.LINE_TRANSFORMER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -591,6 +594,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, QUARRY.get(), (quarry, side) -> quarry.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POWER_TERMINAL.get(), (terminal, side) -> terminal.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ELECTRICITY_METER.get(), ElectricityMeterBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, false));
         event.registerBlockEntity(ElectricPort.LINE, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, true));
         event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.superPort(side));

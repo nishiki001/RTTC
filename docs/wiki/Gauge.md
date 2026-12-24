@@ -16,6 +16,7 @@ A dial for the side of anything. The needle shows how full or how busy that thin
 | [Shaft](Water-Power.md#parts) or a machine on shafts | how much of the power is used |
 | [Cable](Electricity.md) | how much of what the sources make is used |
 | [Accumulator](Electricity.md#accumulator) or an electric machine | how much electricity it holds |
+| [Electricity Meter](Electricity.md#electricity-meter) | how much of its limit is used, or of the next kWh |
 | [Tank](Tanks.md) or another machine with a liquid | how full it is |
 | [Reactor](Nuclear.md) | the heat |
 | Chest, furnace and so on | what a comparator would |

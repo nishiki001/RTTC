@@ -80,6 +80,25 @@ and things to charge at the sides, and take what is done out at the bottom.
 
 A single windmill can fill it at night for a whole workshop in the morning.
 
+## Electricity Meter
+
+![Electricity Meter](images/electricity_meter.png)
+
+| | | |
+|---|---|---|
+| | Gauge | |
+| Insulated Copper Cable | Machine Casing | Insulated Copper Cable |
+| | Copper Coil | |
+
+**Counts the power that goes through it**, so friends on one power plant can see who uses how much. Put it between two cables: when you look at its front, the power goes **from the left to the right**, like the arrow.
+
+- It works with 100 V and with 1000 V, whatever the cable at its left has, and lets up to 100 kW through.
+- Its screen shows the **kWh** since the last reset, and a graph of the last 5 minutes. 1 kWh is 3600 kJ: 1000 W for an hour, or about 7 full accumulators.
+- **Limit**: after 1, 5, 10, 50, 100 or 500 kWh it cuts the power off, until somebody presses **Reset**.
+- A [gauge](Gauge.md) on it shows how much of the limit is used. Without a limit its needle goes around once for each kWh. A [display board](Control-Room.md#display-board) shows the number.
+
+There must be no other cable around it. If the same cable is on both sides, it lets nothing through and says so.
+
 ## Lava Generator
 
 | | | |

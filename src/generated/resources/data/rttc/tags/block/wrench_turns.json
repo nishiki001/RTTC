@@ -63,6 +63,7 @@
     "rttc:iron_pipe",
     "rttc:mechanical_actuator",
     "rttc:transformer",
+    "rttc:electricity_meter",
     "rttc:electric_motor",
     "rttc:quarry",
     "rttc:seed_press",

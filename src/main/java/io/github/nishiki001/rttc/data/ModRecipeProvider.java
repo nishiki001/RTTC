@@ -487,6 +487,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("KIK").pattern("KMK").pattern("BIB")
                 .define('K', ModItems.COPPER_COIL).define('I', ModTags.IRON_PLATES).define('M', ModItems.MACHINE_CASING).define('B', Items.BRICK)
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ELECTRICITY_METER)
+                .pattern(" G ").pattern("KMK").pattern(" C ").define('G', ModItems.GAUGE).define('K', ModItems.INSULATED_COPPER_CABLE).define('M', ModItems.MACHINE_CASING)
+                .define('C', ModItems.COPPER_COIL).unlockedBy("has_casing", has(ModItems.MACHINE_CASING)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.SWITCH).requires(Items.LEVER).requires(ModItems.INSULATED_COPPER_CABLE).requires(ModTags.IRON_PLATES)
                 .unlockedBy("has_cable", has(ModItems.INSULATED_COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BULLET, 16)

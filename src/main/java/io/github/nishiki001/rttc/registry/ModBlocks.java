@@ -32,6 +32,7 @@ import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
+import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlock;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
@@ -510,6 +511,7 @@ public final class ModBlocks {
     public static final DeferredBlock<TransformerBlock> TRANSFORMER = ModRegistries.BLOCKS.register("transformer", () -> new TransformerBlock(electricMachine()));
     public static final DeferredBlock<LineTransformerBlock> LINE_TRANSFORMER = ModRegistries.BLOCKS.register("line_transformer", () -> new LineTransformerBlock(electricMachine()));
     public static final DeferredBlock<SwitchBlock> SWITCH = ModRegistries.BLOCKS.register("power_switch", () -> new SwitchBlock(cable().sound(SoundType.METAL)));
+    public static final DeferredBlock<ElectricityMeterBlock> ELECTRICITY_METER = ModRegistries.BLOCKS.register("electricity_meter", () -> new ElectricityMeterBlock(electricMachine()));
     public static final DeferredBlock<TeslaCoilBlock> TESLA_COIL = ModRegistries.BLOCKS.register("tesla_coil", () -> new TeslaCoilBlock(electricMachine()));
     public static final DeferredBlock<MotorBlock> MOTOR = ModRegistries.BLOCKS.register("electric_motor", () -> new MotorBlock(electricMachine()));
     public static final DeferredBlock<QuarryBlock> QUARRY = ModRegistries.BLOCKS.register("quarry", () -> new QuarryBlock(electricMachine()));

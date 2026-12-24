@@ -462,6 +462,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile[] transformer = Stream.of("transformer", "transformer_up").map(name -> models().cube(name, modLoc("block/" + name), modLoc("block/" + name), modLoc("block/transformer_front"),
                 modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/" + name)).texture("particle", modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
         directional(ModBlocks.TRANSFORMER.get(), state -> transformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
+        ModelFile meter = electricMachine("electricity_meter", "electricity_meter_front");
+        horizontalBlock(ModBlocks.ELECTRICITY_METER.get(), state -> meter);
         ModelFile[] lineTransformer = Stream.of("line_transformer", "line_transformer_up").map(name -> models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"),
                 modLoc("block/line_transformer_top"))).toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.LINE_TRANSFORMER.get(), state -> lineTransformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);

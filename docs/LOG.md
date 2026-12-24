@@ -352,3 +352,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the same wind as for windmills, so height, free air and distance to others count. It brakes in a thunderstorm.
 - **How to get it:** with electricity: two windmills, steel plates, a circuit and a copper winding, and white concrete for the mast.
 - **Not tried by hand:** a whole wind farm on a mountain ridge.
+
+### Electricity Meter
+- **What:** goes between two cables and counts in kWh what goes through, with a graph of the last minutes.
+- **Also:** 100 V or 1000 V, up to 100 kW. It can cut the power off after 1 to 500 kWh, until somebody resets it. Gauges and display boards read it.
+- **How to get it:** with the first electricity: a gauge, a machine casing, two insulated cables, a copper coil.
+- **Not tried by hand:** a server where friends really pay each other for power.

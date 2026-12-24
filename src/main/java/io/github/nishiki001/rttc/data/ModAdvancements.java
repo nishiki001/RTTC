@@ -123,6 +123,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("terraformer", "accumulator", ModBlocks.TERRAFORMER, MultiblockTrigger.finished(ModBlocks.TERRAFORMER.get()), "Climate Change", "Build a terraformer, and choose your own weather"),
                 task("transformer", "alternator", ModBlocks.TRANSFORMER, placed(ModBlocks.TRANSFORMER.get()), "More Than Meets the Eye", "Put down a transformer"),
                 task("power_line", "accumulator", ModItems.POWER_LINE, placed(ModBlocks.POWER_POLE.get()), "High Tension", "Put up an insulator for a power line"),
+                task("electricity_meter", "accumulator", ModBlocks.ELECTRICITY_METER, placed(ModBlocks.ELECTRICITY_METER.get()), "Who Left the Lights On?", "Put down an electricity meter"),
                 task("keypad", "accumulator", ModItems.KEYPAD, placed(ModBlocks.KEYPAD.get()), "1234", "Protect something with a keypad"),
                 task("display_board", "accumulator", ModItems.DISPLAY_BOARD, placed(ModBlocks.DISPLAY_BOARD.get()), "Control Room", "Hang up a display board"),
                 task("map_board", "display_board", ModItems.MAP_BOARD, placed(ModBlocks.MAP_BOARD.get()), "Fat Controller", "Hang up a rail map, and see where all your trains are"),

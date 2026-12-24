@@ -277,6 +277,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.power_terminal", "Power Terminal");
         add("block.rttc.alternator", "Alternator");
         add("block.rttc.transformer", "Transformer");
+        add("block.rttc.electricity_meter", "Electricity Meter");
+        add("message.rttc.electricity_meter.counting", "%s kWh since day %s, %s W now");
+        add("message.rttc.electricity_meter.stopped", "Cut off after %s kWh");
+        add("message.rttc.electricity_meter.bypassed", "The same cable is on both sides");
+        add("gui.rttc.electricity_meter.graph", "The last %s minutes, up to %s W");
+        add("gui.rttc.electricity_meter.no_limit", "No limit");
+        add("gui.rttc.electricity_meter.limit", "Limit: %s kWh");
+        add("gui.rttc.electricity_meter.reset", "Reset");
+        add("jei.rttc.electricity_meter", "Goes between two cables and counts the power that goes from the left to the right. It works with 100 V and 1000 V, up to 100 kW. If you want, it cuts the power off after some kWh, until somebody resets it. A gauge or a display board shows what it has counted.");
         add("block.rttc.line_transformer", "Line Transformer");
         add("jei.rttc.line_transformer", "One goes at each end of a power line. The insulator stands on top of it, and cables with 1000 V go to its front or back. The one that sends needs a redstone signal, the one at the other end none. 200 kW get through. Copper coils lose 5% of it, gold ones 3% and superconducting ones 0.5%, and each counts for itself. With three superconducting ones, a cold superconducting cable gets 2 MW through.");
         add("message.rttc.line_transformer.up", "Sends %s W into the line, its coils lose %s%%");

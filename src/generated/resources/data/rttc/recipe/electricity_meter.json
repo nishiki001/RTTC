@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:copper_coil"
+    },
+    "G": {
+      "item": "rttc:gauge"
+    },
+    "K": {
+      "item": "rttc:insulated_copper_cable"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    }
+  },
+  "pattern": [
+    " G ",
+    "KMK",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:electricity_meter"
+  }
+}

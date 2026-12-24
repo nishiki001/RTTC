@@ -110,6 +110,7 @@
     "rttc:transformer",
     "rttc:line_transformer",
     "rttc:power_switch",
+    "rttc:electricity_meter",
     "rttc:tesla_coil",
     "rttc:electric_motor",
     "rttc:quarry",
