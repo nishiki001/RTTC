@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
@@ -350,6 +351,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SkySignBlockEntity::new, ModBlocks.SKY_SIGN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CollectorBlockEntity>> COLLECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("collector",
             () -> BlockEntityType.Builder.of(CollectorBlockEntity::new, ModBlocks.COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RobotArmBlockEntity>> ROBOT_ARM = ModRegistries.BLOCK_ENTITY_TYPES.register("robot_arm",
+            () -> BlockEntityType.Builder.of(RobotArmBlockEntity::new, ModBlocks.ROBOT_ARM.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParcelOfficeBlockEntity>> PARCEL_OFFICE = ModRegistries.BLOCK_ENTITY_TYPES.register("parcel_office",
             () -> BlockEntityType.Builder.of(ParcelOfficeBlockEntity::new, ModBlocks.PARCEL_OFFICE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MissionControlBlockEntity>> MISSION_CONTROL = ModRegistries.BLOCK_ENTITY_TYPES.register("mission_control",
@@ -683,6 +686,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MONSTER_MACHINE.get(), (machine, side) -> machine.bait);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ROBOT_ARM.get(), (arm, side) -> arm.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SUPPLY_POD.get(), (pod, side) -> pod.outlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);

@@ -117,6 +117,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.ROBOT_ARM.get(), RobotArmRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SWING.get(), context -> new SwingRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
@@ -242,6 +243,8 @@ public final class RTTCClient {
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(HangGliderLayer.WING);
             e.register(SwingRenderer.SEAT);
+            e.register(RobotArmRenderer.LINK);
+            e.register(RobotArmRenderer.CLAW);
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(HorseMillRenderer.BEAM);
             e.register(RotorRenderer.Windmill.HUB);

@@ -398,6 +398,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         hologramTable();
         starProjector();
         dominoes();
+        robotArm();
         swing();
         towerBell();
         fountainJet();
@@ -3283,6 +3284,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[lit] = model;
         }
         getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
+    /** The foot; the renderer draws the arm. */
+    private void robotArm() {
+        BlockModelBuilder foot = armModel("robot_arm");
+        box(foot, "#metal", 1, 0, 1, 15, 4, 15);
+        box(foot, "#paint", 4, 4, 4, 12, 13, 12);
+        box(foot, "#dark", 5, 13, 5, 11, 15, 11);
+        horizontalBlock(ModBlocks.ROBOT_ARM.get(), state -> foot);
+        BlockModelBuilder link = armModel("robot_arm_link");
+        box(link, "#paint", 6.5F, 1, 6.5F, 9.5F, 15, 9.5F);
+        box(link, "#dark", 6, 0, 6, 10, 1.5F, 10);
+        box(link, "#dark", 6, 14.5F, 6, 10, 16, 10);
+        claw(armModel("robot_arm_claw"), 0, 0);
+        BlockModelBuilder item = armModel("robot_arm_item");
+        box(item, "#metal", 3, 0, 5, 13, 3, 15);
+        box(item, "#paint", 6, 3, 8, 10, 7, 12);
+        box(item, "#paint", 7, 7, 9, 9, 15, 11);
+        box(item, "#paint", 7, 13, 1, 9, 15, 9);
+        claw(item, 3, -6);
+    }
+
+    private BlockModelBuilder armModel(String name) {
+        return part(name, "machine_casing").texture("paint", modLoc("block/robot_arm")).texture("dark", mcLoc("block/coal_block"));
+    }
+
+    private static void claw(BlockModelBuilder model, float up, float back) {
+        box(model, "#dark", 5, up + 7, back + 7, 11, up + 9, back + 9);
+        box(model, "#dark", 5, up + 3, back + 7, 6, up + 7, back + 9);
+        box(model, "#dark", 10, up + 3, back + 7, 11, up + 7, back + 9);
     }
 
     /** The renderer draws all of it. */

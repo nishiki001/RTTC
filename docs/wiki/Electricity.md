@@ -195,6 +195,24 @@ one field share it. A field can have up to 512 panels, solar and [moon panels](#
 
 1 Solar Panel and 4 [Moon Rocks](Moon.md#what-it-brings) make 1. It works at night: up to **400 W** under a full moon, less each night after that, and still 160 W at new moon. By day it makes nothing, so put it next to your solar panels: they are one field then, with the same inverter.
 
+### Robot Arm
+
+![Three arms load a conveyor belt](images/robot_arm.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Iron Plate | Copper Winding |
+| Iron Plate | | Circuit |
+| Machine Casing | Copper Winding | |
+
+**It takes a stack behind it, swings round and puts it down in front.** Like a conveyor belt, it works the way you look when you place it. No pipes needed.
+
+- On each side it uses the **first chest, machine or [conveyor belt](Conveyor-Belts.md) within 3 blocks**, at its own height. It reaches over whatever else is between.
+- It only takes **what there is room for**. So nothing piles up in a machine, and it waits for a gap on a belt.
+- Its screen has five places for **pictures** of what it should take. Click them with an item in hand, and you keep the item. Without any, it takes everything. Several arms with different pictures along one belt sort what comes by.
+- Up to a stack every 2 seconds. It needs 100 V, and 200 W only while it moves. A redstone signal stops it.
+- Cables don't go through it: lead them past it with a branch to each arm.
+
 ### Item Collector
 
 | | | |

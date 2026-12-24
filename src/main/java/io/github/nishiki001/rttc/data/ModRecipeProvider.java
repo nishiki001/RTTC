@@ -1128,6 +1128,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', ModTags.IRON_PLATES).unlockedBy("has_rope", has(ModItems.STEEL_ROPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.NEON_SIGN).pattern("TTT").pattern("PRP").define('T', ModTags.NEON_TUBES).define('P', ModTags.IRON_PLATES).define('R', Items.REDSTONE)
                 .unlockedBy("has_tube", has(ModTags.NEON_TUBES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ROBOT_ARM).pattern("PPM").pattern("P C").pattern("KM ").define('P', ModTags.IRON_PLATES).define('M', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('K', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COLLECTOR).pattern(" H ").pattern("WMW").pattern(" C ").define('H', Items.HOPPER).define('W', ModBlocks.WINDING).define('M', ModBlocks.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PARCEL_OFFICE).pattern("SPS").pattern("TCT").pattern("TTT").define('S', Tags.Items.STRINGS).define('P', Items.PAPER).define('T', ModBlocks.TREATED_PLANKS).define('C', Tags.Items.CHESTS_WOODEN)

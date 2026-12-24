@@ -476,6 +476,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] K. **Chain Lift Rail:** a chain driven by a shaft pulls carts and trains uphill; also for roller coasters.
 - [x] L. **Dominoes:** rows that fall around corners, over steps and both ways at a branch, with a signal at the end.
 - [x] M. **Swing:** hangs from anything up to 16 blocks above, swings higher with the forward key, and throws you off with a jump.
+- [x] N. **Robot Arm:** carries stacks from the chest, machine or belt behind it to the one in front.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

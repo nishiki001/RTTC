@@ -240,6 +240,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("neon_sign", "accumulator", ModItems.NEON_SIGN, placed(ModBlocks.NEON_SIGN.get()), "Open All Night", "Hang up a neon sign"),
                 task("sky_sign", "neon_sign", ModItems.SKY_SIGN, placed(ModBlocks.SKY_SIGN.get()), "Your Name Up in the Sky", "Let up a sky sign and write something on it"),
                 task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),
+                task("robot_arm", "collector", ModItems.ROBOT_ARM, placed(ModBlocks.ROBOT_ARM.get()), "Lend a Hand", "Put down a robot arm"),
                 task("parcel_office", "bronze", ModItems.PARCEL_OFFICE, placed(ModBlocks.PARCEL_OFFICE.get()), "Signed, Sealed, Delivered", "Open a parcel office"),
                 task("mission_control", "radar", ModItems.MISSION_CONTROL, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get()), "We Have a Problem", "Build a whole launch pad"),
                 task("life_support", "mission_control", ModItems.LIFE_SUPPORT, has(ModItems.LIFE_SUPPORT), "Houseplants", "Build a life support, for where there is no air"),

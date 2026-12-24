@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.arm.RobotArmBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMachineBlock;
@@ -412,6 +413,7 @@ public final class ModBlocks {
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<RobotArmBlock> ROBOT_ARM = ModRegistries.BLOCKS.register("robot_arm", () -> new RobotArmBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<CollectorBlock> COLLECTOR = ModRegistries.BLOCKS.register("collector", () -> new CollectorBlock(electricMachine()));
     public static final DeferredBlock<ParcelOfficeBlock> PARCEL_OFFICE = ModRegistries.BLOCKS.register("parcel_office", () -> new ParcelOfficeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava()));
     public static final DeferredBlock<DraftingTableBlock> DRAFTING_TABLE = ModRegistries.BLOCKS.register("drafting_table", () -> new DraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion()));

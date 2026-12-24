@@ -872,6 +872,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.away", "On its way to %s and back. Lands in %s:%s");
         add("message.rttc.moon.back", "The rocket is landing. Keep clear of the pad!");
         add("block.rttc.collector", "Item Collector");
+        add("block.rttc.robot_arm", "Robot Arm");
+        add("gui.rttc.robot_arm.wanted", "Only takes this. Empty: everything");
+        add("message.rttc.robot_arm.no_power", "No power");
+        add("message.rttc.robot_arm.nothing_behind", "No chest, machine or belt within %s blocks behind it");
+        add("message.rttc.robot_arm.nothing_ahead", "No chest, machine or belt within %s blocks in front of it");
+        add("message.rttc.robot_arm.works", "Carrying");
+        add("message.rttc.robot_arm.full", "No room in front of it");
+        add("message.rttc.robot_arm.stopped", "Stopped by redstone");
+        add("message.rttc.robot_arm.waits", "Waiting for something to carry");
+        add("jei.rttc.robot_arm", "Takes a stack out of the first chest or machine, or off the first conveyor belt, within 3 blocks behind it, and puts it into or onto the first one in front. It only takes what there is room for. Its screen has five pictures for what it should take. Needs 100 V and 200 W while it moves. A redstone signal stops it.");
         add("jei.rttc.collector", "Puts everything that lies within 6 blocks into the chests and pipes that touch it. Needs 100 V. A redstone signal stops it.");
         add("message.rttc.collector.running", "Collecting");
         add("message.rttc.collector.stopped", "Stopped by redstone");

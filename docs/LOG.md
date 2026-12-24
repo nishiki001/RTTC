@@ -569,3 +569,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** its ropes reach up to 16 blocks by themselves, and the longer they are, the farther you fly.
 - **How to get it:** string and a wooden slab.
 - **Tried in the game:** the player swinging up to three and a half blocks high, and three jumps. Not yet: very long ropes, and two players watching each other.
+
+### Robot Arm
+- **What:** an orange arm that takes stacks out of a chest or machine, or off a moving belt, swings round and puts them down in front.
+- **Also:** its screen has five pictures for what it should take, so several of them sort a belt.
+- **How to get it:** iron plates, copper windings, a circuit and a machine casing. 100 V.
+- **Tried in the game:** three arms that load a belt from chests. Not yet: a real sorting line.

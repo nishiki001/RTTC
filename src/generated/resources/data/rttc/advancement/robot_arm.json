@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:collector",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:robot_arm",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.robot_arm.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:robot_arm"
+    },
+    "title": {
+      "translate": "advancements.rttc.robot_arm.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

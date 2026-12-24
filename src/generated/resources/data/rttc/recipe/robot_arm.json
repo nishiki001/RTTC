@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:machine_casing"
+    },
+    "M": {
+      "item": "rttc:copper_winding"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "PPM",
+    "P C",
+    "KM "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:robot_arm"
+  }
+}
