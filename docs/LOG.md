@@ -307,3 +307,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** at night it shows the Moon, Mars and the Asteroid Belt. A compass held to it points to a ruin there.
 - **How to get it:** 2 bronze plates, glass and 3 sticks.
 - **Not tried by hand:** following a compass on Mars.
+
+### Bulldozer
+- **What:** drive it with the blade down, and it leaves a level way 3 blocks wide: it takes hills and trees away and fills holes with the earth.
+- **Also:** one block deeper on demand, a hold of 27 slots, and it spares everything that somebody has built.
+- **How to get it:** steel and iron plates, a piston, a machine casing and yellow dye. It burns diesel.
+- **Not tried by hand:** a long road through mountains, and driving it on a server with lag.

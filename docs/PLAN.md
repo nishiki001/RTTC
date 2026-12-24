@@ -410,6 +410,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R25, land and sky** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Terraformer**: another climate for the land around it, as in the days of Tekkit.
 - [x] B. **Telescope**: other worlds at night, and compasses to the ruins there.
+- [x] C. **Bulldozer**: a level way through the hills, for roads and rails.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

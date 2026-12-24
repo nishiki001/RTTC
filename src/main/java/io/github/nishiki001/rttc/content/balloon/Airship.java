@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
+import io.github.nishiki001.rttc.machine.CargoHold;
 import io.github.nishiki001.rttc.machine.DrivenVehicle;
 import io.github.nishiki001.rttc.mixin.LivingEntityAccessor;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -19,11 +20,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -61,19 +59,13 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
     private static final double SEAT = 0.3, SIDE = 0.35, FRONT = 0.75, ROW = 0.85;
     private static final float SPIN_IDLE = 0.35F, SPIN = 1.2F;
     private static final int KNOCK_INTERVAL = 4;
-    private static final double REACH = 8;
     private static final EntityDataAccessor<Boolean> FUELLED = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FULL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     private final DieselTank diesel = new DieselTank(BUCKETS);
     private final FluidTank helium = new FluidTank(HELIUM, fluid -> fluid.is(ModFluids.HELIUM));
     /** For pumps and players. */
     public final IFluidHandler tanks = SeveralTanks.of(this.diesel.inlet, TankAccess.fillOnly(this.helium));
-    public final SimpleContainer cargo = new SimpleContainer(ROWS * 9) {
-        @Override
-        public boolean stillValid(Player player) {
-            return isAlive() && player.canInteractWithEntity(Airship.this, REACH);
-        }
-    };
+    public final CargoHold cargo = new CargoHold(this, ROWS * 9);
     /** The pilot's own game sets it: there is no key for it that the server hears of. */
     private boolean sinking;
     private float turning;
@@ -224,12 +216,9 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
         return false;
     }
 
-    /** As with vanilla's boats with a chest. */
     @Override
     public void remove(RemovalReason reason) {
-        if (!level().isClientSide && reason.shouldDestroy()) {
-            Containers.dropContents(level(), this, this.cargo);
-        }
+        this.cargo.onRemove(reason);
         super.remove(reason);
     }
 
@@ -243,7 +232,7 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
         super.addAdditionalSaveData(tag);
         this.diesel.save(tag, registryAccess());
         tag.put("helium", this.helium.writeToNBT(registryAccess(), new CompoundTag()));
-        ContainerHelper.saveAllItems(tag, this.cargo.getItems(), registryAccess());
+        this.cargo.save(tag, registryAccess());
     }
 
     @Override
@@ -251,7 +240,7 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
         super.readAdditionalSaveData(tag);
         this.diesel.load(tag, registryAccess());
         this.helium.readFromNBT(registryAccess(), tag.getCompound("helium"));
-        ContainerHelper.loadAllItems(tag, this.cargo.getItems(), registryAccess());
+        this.cargo.load(tag, registryAccess());
     }
 
     /** The hull is longer than what bumps into things. */

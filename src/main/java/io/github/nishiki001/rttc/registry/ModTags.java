@@ -39,6 +39,8 @@ public final class ModTags {
 
     /** What a tunnel bore builds with (cobblestone, stone, dirt). */
     public static final TagKey<Item> BORE_FILLING = TagKey.create(Registries.ITEM, RTTC.id("bore_filling"));
+    /** Ground and what grows on it. Nothing that players make. */
+    public static final TagKey<Block> BULLDOZED = TagKey.create(Registries.BLOCK, RTTC.id("bulldozed"));
 
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));

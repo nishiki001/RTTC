@@ -290,6 +290,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
+        basicItem(ModItems.BULLDOZER.get());
         basicItem(ModItems.SLEDGE.get());
         basicItem(ModItems.TOY_TRAIN.get());
         withExistingParent("toy_rails", "item/generated").texture("layer0", modLoc("block/toy_rails"));

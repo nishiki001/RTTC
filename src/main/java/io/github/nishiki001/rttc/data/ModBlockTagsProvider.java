@@ -101,6 +101,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
         tag(ModTags.WARMS_HOT_TUBS).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, ModBlocks.BOILER.get());
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
+        tag(ModTags.BULLDOZED).addTag(BlockTags.DIRT).addTag(BlockTags.SAND).addTag(Tags.Blocks.GRAVELS).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.BASE_STONE_NETHER).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).addTag(Tags.Blocks.ORES)
+                .addTag(BlockTags.LEAVES).addTag(BlockTags.FLOWERS).addTag(BlockTags.SAPLINGS).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.VINE, Blocks.CACTUS, Blocks.SUGAR_CANE, Blocks.BROWN_MUSHROOM,
+                        Blocks.RED_MUSHROOM, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.CLAY, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.POINTED_DRIPSTONE, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.END_STONE, ModBlocks.MOON_STONE.get(), ModBlocks.MOON_DUST.get(),
+                        ModBlocks.MARS_STONE.get(), ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.MARS_DUST.get(), ModBlocks.ASTEROID_STONE.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());

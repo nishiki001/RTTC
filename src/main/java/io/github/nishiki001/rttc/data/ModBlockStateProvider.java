@@ -350,6 +350,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         laidTable();
         weatherStation();
         roadCar();
+        bulldozer();
         sledge();
         moonRocket();
         draftingTable();
@@ -1614,6 +1615,46 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
         }
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
+    }
+
+    /** The wheels in its tracks are the car's. The blade is drawn 16 further ahead, where a model may not reach. */
+    private void bulldozer() {
+        BlockModelBuilder body = part("bulldozer_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
+                .texture("light", mcLoc("block/yellow_wool"));
+        largeBox(body, "#paint", 0, 6, -12, 16, 16, 8); // the engine
+        largeBox(body, "#paint", 0, 5, 8, 16, 7, 26);
+        largeBox(body, "#paint", 0, 7, 22, 16, 15, 26);
+        largeBox(body, "#paint", -3, 30, 6, 19, 31.5F, 26); // the roof
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        for (int x : new int[] {-9, 17}) { // tracks: above and below the wheels, and around the ends
+            largeBox(body, "#dark", x, 0, -13, x + 8, 1, 29);
+            largeBox(body, "#dark", x, 11, -13, x + 8, 12, 29);
+            largeBox(body, "#dark", x, 1, -15, x + 8, 11, -13);
+            largeBox(body, "#dark", x, 1, 29, x + 8, 11, 31);
+            largeBox(body, "#iron", x == -9 ? -3 : 17, 4, -12, x == -9 ? -1 : 19, 8, 28);
+        }
+        for (int x : new int[] {-2, 17}) { // the posts of the roof
+            largeBox(body, "#iron", x, 12, 7, x + 1, 30, 8);
+            largeBox(body, "#iron", x, 12, 24, x + 1, 30, 25);
+        }
+        box(body, "#seat", 4, 7, 11, 12, 8, 19);
+        largeBox(body, "#seat", 4, 8, 18, 12, 19, 20);
+        box(body, "#dark", 5, 16, 5, 11, 20, 6); // the wheel
+        largeBox(body, "#iron", 3, 7.5F, -12.5F, 13, 14, -12); // the grille
+        largeBox(body, "#dark", 11, 16, -6, 13, 25, -4); // the exhaust
+        largeBox(body, "#light", 0, 27, 5.5F, 3, 30, 6);
+        largeBox(body, "#light", 13, 27, 5.5F, 16, 30, 6);
+        BlockModelBuilder blade = part("bulldozer_blade", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block"));
+        largeBox(blade, "#paint", -13, 2, -5, 29, 13, -3);
+        largeBox(blade, "#paint", -13, 11, -6.5F, 29, 14, -4.5F);
+        for (int i = blade.getElementCount() - 1; i >= 0; i--) {
+            blade.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(blade, "#iron", -13, 0, -6, 29, 2, -4); // its edge
+        largeBox(blade, "#iron", -12, 5, -3, -10, 7, 22); // arms
+        largeBox(blade, "#iron", 26, 5, -3, 28, 7, 22);
     }
 
     /** One box for each slice, in the order of the shapes in PizzaBlock. */

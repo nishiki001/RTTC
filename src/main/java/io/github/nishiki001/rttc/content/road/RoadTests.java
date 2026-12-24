@@ -230,4 +230,85 @@ public final class RoadTests {
             h.succeed();
         });
     }
+
+    /** With a driver, diesel and its blade down, on a stone floor. It faces along z of the test. */
+    private static Bulldozer bulldozer(GameTestHelper h, ServerPlayer driver) {
+        floor(h, Blocks.STONE);
+        Vec3 ahead = h.absoluteVec(new Vec3(4, 2, 5)).subtract(h.absoluteVec(new Vec3(4, 2, 2)));
+        Bulldozer dozer = VehicleItem.at(ModEntities.BULLDOZER.get(), h.getLevel(), h.absoluteVec(new Vec3(3.5, 2, 2.5)), (float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)));
+        h.getLevel().addFreshEntity(dozer);
+        dozer.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        driver.setPos(dozer.position());
+        driver.startRiding(dozer);
+        h.assertTrue(dozer.moveBlade(false).equals("down"), "the blade should go down");
+        return dozer;
+    }
+
+    /** Ground goes into the hold, and out of it into holes. What is built stays, and so does what is higher or beside. */
+    @GameTest(template = "empty")
+    public static void bulldozerLevels(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Bulldozer dozer = bulldozer(h, driver);
+        BlockPos.betweenClosed(1, 2, 4, 5, 5, 4).forEach(pos -> h.setBlock(pos, Blocks.DIRT));
+        h.setBlock(3, 3, 4, Blocks.OAK_PLANKS);
+        h.setBlock(4, 2, 4, Blocks.CHEST);
+        h.setBlock(3, 1, 4, Blocks.AIR);
+        dozer.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.OAK_PLANKS, 3, 3, 4);
+        h.assertBlockPresent(Blocks.CHEST, 4, 2, 4);
+        h.assertBlockPresent(Blocks.DIRT, 3, 5, 4);
+        h.assertBlockPresent(Blocks.DIRT, 1, 2, 4);
+        h.assertBlockPresent(Blocks.DIRT, 3, 1, 4);
+        h.assertBlockPresent(Blocks.AIR, 2, 2, 4);
+        h.assertBlockPresent(Blocks.AIR, 4, 4, 4);
+        h.assertTrue(dozer.cargo.countItem(Items.DIRT) == 6, "should have 7 less the one in the hole, has " + dozer.cargo.countItem(Items.DIRT));
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
+    /** A full hold takes nothing more, and it goes down one block and no further. */
+    @GameTest(template = "empty")
+    public static void bulldozerGoesDeeper(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Bulldozer dozer = bulldozer(h, driver);
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> {
+            h.setBlock(pos, Blocks.DIRT);
+            h.setBlock(pos.below(), Blocks.STONE);
+        });
+        h.assertTrue(dozer.moveBlade(true).equals("deeper") && dozer.moveBlade(true).equals("deeper"), "should go deeper");
+        for (int slot = 0; slot < dozer.cargo.getContainerSize(); slot++) {
+            dozer.cargo.setItem(slot, new ItemStack(Items.STICK));
+        }
+        dozer.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.DIRT, 3, 1, 4);
+        dozer.cargo.clearContent();
+        dozer.work(h.getLevel(), driver);
+        dozer.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.AIR, 3, 1, 4);
+        h.assertBlockPresent(Blocks.STONE, 3, 0, 4);
+        h.assertTrue(dozer.moveBlade(false).equals("up") && dozer.maxUpStep() == 1, "should go up again");
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
+    /** What was in the hold falls out once, and nothing of it is in the item. */
+    @GameTest(template = "empty")
+    public static void bulldozerDropsItsHold(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        Bulldozer dozer = VehicleItem.at(ModEntities.BULLDOZER.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 2, 4)), 0);
+        h.getLevel().addFreshEntity(dozer);
+        dozer.cargo.setItem(3, new ItemStack(Items.DIRT, 60));
+        dozer.cargo.setItem(20, new ItemStack(Items.DIRT, 40));
+        dozer.destroy(dozer.getDropItem());
+        int dirt = 0;
+        ItemStack packed = ItemStack.EMPTY;
+        for (var item : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, dozer.getBoundingBox().inflate(3))) {
+            dirt += item.getItem().is(Items.DIRT) ? item.getItem().getCount() : 0;
+            packed = item.getItem().is(ModItems.BULLDOZER) ? item.getItem() : packed;
+        }
+        h.assertTrue(dirt == 100 && !packed.isEmpty() && !packed.toString().contains("dirt") && packed.get(net.minecraft.core.component.DataComponents.ENTITY_DATA).copyTag().getList("Items", 10).isEmpty(), "100 dirt and an empty bulldozer, not " + dirt);
+        h.succeed();
+    }
 }

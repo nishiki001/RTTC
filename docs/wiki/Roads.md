@@ -19,6 +19,24 @@ What [asphalt](Oil.md#what-else) is really for.
 - **Right-click with any dye** to paint it.
 - Hit it a few times to pick it up. It keeps its colour and its diesel.
 
+## Bulldozer
+
+![A bulldozer and the level way it leaves through a hill](images/bulldozer.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Yellow Dye | Machine Casing |
+| Steel Plate | Piston | Steel Plate |
+| Iron Plate | Iron Plate | Iron Plate |
+
+For the way before the road. It seats one, burns diesel like the car, and drives 5 blocks a second.
+
+- **Jump** to lower the blade. Now it makes a **level way, 3 blocks wide and 3 high**, at 2.4 blocks a second: through hills, and over holes and shallow water, which it fills with the earth and stone that it has in its hold.
+- **Look down and jump** to go one block deeper. Jump again to raise the blade.
+- It takes only **natural ground, ores, plants and whole trees**. Planks, bricks, cobblestone, glass, chests and everything else that somebody has made stay where they are, and it stops in front of them. A house out of plain dirt or stone is ground for it, too.
+- The hold has 27 slots. The key for your inventory opens it, or **sneak and right-click**. Hoppers can empty it. When it is full, the blade takes nothing more.
+- It can be dyed and picked up like the car.
+
 ## Fuel Pump
 
 | | | |
@@ -27,7 +45,7 @@ What [asphalt](Oil.md#what-else) is really for.
 | Fluid Pipe | Copper Tank | Fluid Pipe |
 | Steel Plate | Steel Plate | Steel Plate |
 
-Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, [airship](Balloon.md#airship) and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
+Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, bulldozer, [airship](Balloon.md#airship) and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
 
 ## Race Track
 

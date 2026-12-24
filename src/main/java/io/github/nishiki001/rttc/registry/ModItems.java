@@ -31,6 +31,7 @@ import io.github.nishiki001.rttc.content.party.GarlandItem;
 import io.github.nishiki001.rttc.content.party.PresentItem;
 import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
 import io.github.nishiki001.rttc.content.rail.ScheduleItem;
+import io.github.nishiki001.rttc.content.road.Bulldozer;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.snow.SnowballGunItem;
@@ -458,6 +459,7 @@ public final class ModItems {
     public static final DeferredItem<RopeItem> POWER_LINE = ModRegistries.ITEMS.registerItem("power_line", p -> new RopeItem("power_line", p));
     public static final DeferredItem<VehicleItem<Steamboat>> STEAMBOAT = ModRegistries.ITEMS.registerItem("steamboat", p -> new VehicleItem<>(ModEntities.STEAMBOAT, ClipContext.Fluid.ANY, p));
     public static final DeferredItem<VehicleItem<RoadCar>> ROAD_CAR = ModRegistries.ITEMS.registerItem("road_car", p -> new VehicleItem<>(ModEntities.ROAD_CAR, ClipContext.Fluid.NONE, p));
+    public static final DeferredItem<VehicleItem<Bulldozer>> BULLDOZER = ModRegistries.ITEMS.registerItem("bulldozer", p -> new VehicleItem<>(ModEntities.BULLDOZER, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Sledge>> SLEDGE = ModRegistries.ITEMS.registerItem("sledge", p -> new VehicleItem<>(ModEntities.SLEDGE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<SkatesItem> SKATES = ModRegistries.ITEMS.registerItem("skates", SkatesItem::new);
     public static final DeferredItem<SnowballGunItem> SNOWBALL_GUN = ModRegistries.ITEMS.registerItem("snowball_gun", SnowballGunItem::new);

@@ -2,6 +2,8 @@
   "values": [
     "#c:cobblestones",
     "#c:stones",
-    "#minecraft:dirt"
+    "#minecraft:dirt",
+    "rttc:moon_dust",
+    "rttc:mars_dust"
   ]
 }

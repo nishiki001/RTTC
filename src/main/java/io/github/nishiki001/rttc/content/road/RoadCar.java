@@ -48,7 +48,7 @@ public class RoadCar extends DrivenVehicle {
     private static final float TURN = 3.5F;
     private static final double TURN_SPEED = 0.2;
     private static final int KNOCK_INTERVAL = 4;
-    private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3, BESIDE = 1.3;
+    private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3, BESIDE = 0.6;
 
     private final DieselTank tank = new DieselTank(BUCKETS);
     public final IFluidHandler diesel = this.tank.inlet;
@@ -92,11 +92,11 @@ public class RoadCar extends DrivenVehicle {
     void drive(float ahead, float left) {
         Vec3 heading = heading(), motion = getDeltaMovement();
         double speed = motion.dot(heading);
-        boolean runs = this.entityData.get(FUELLED) && !isInWater();
+        boolean runs = isFuelled() && !isInWater();
         if (ahead * speed < 0) {
             speed = Mth.approach((float) speed, 0, (float) BRAKE);
         } else if (ahead != 0 && runs) {
-            double most = ahead > 0 ? isOnRoad() ? ROAD : ROUGH : BACKWARDS;
+            double most = ahead > 0 ? top() : BACKWARDS;
             speed = Math.abs(speed) > most ? speed * 0.95 : Mth.clamp(speed + Math.signum(ahead) * FASTER, -most, most);
         } else {
             speed = Mth.approach((float) speed, 0, (float) (isInWater() ? BRAKE : ROLL));
@@ -108,6 +108,15 @@ public class RoadCar extends DrivenVehicle {
         Vec3 along = heading().scale(speed);
         setDeltaMovement(along.x, (motion.y - GRAVITY) * AIR, along.z);
         move(MoverType.SELF, getDeltaMovement());
+    }
+
+    /** How fast it can go here. */
+    protected double top() {
+        return isOnRoad() ? ROAD : ROUGH;
+    }
+
+    protected final boolean isFuelled() {
+        return this.entityData.get(FUELLED);
     }
 
     private boolean isOnRoad() {
@@ -141,7 +150,7 @@ public class RoadCar extends DrivenVehicle {
         LivingEntity driver = getControllingPassenger();
         float wanted = isControlledByLocalInstance() && driver != null ? driver.xxa * 25 : Mth.clamp(Mth.wrapDegrees(this.yRotO - getYRot()) * 8, -25, 25);
         this.steer = Mth.approach(this.steer, wanted, 5);
-        if (driver == null || !this.entityData.get(FUELLED)) {
+        if (driver == null || !isFuelled()) {
             return;
         }
         if (this.tickCount % KNOCK_INTERVAL == 0) {
@@ -173,7 +182,7 @@ public class RoadCar extends DrivenVehicle {
         }
         if (player.isSecondaryUseActive()) {
             if (!level().isClientSide && hand == InteractionHand.MAIN_HAND) {
-                player.displayClientMessage(status(), true);
+                look(player);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
@@ -183,13 +192,22 @@ public class RoadCar extends DrivenVehicle {
         return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
+    /** Somebody sneaks and clicks. */
+    protected void look(Player player) {
+        player.displayClientMessage(status(), true);
+    }
+
     Component status() {
         return Component.translatable("message.rttc.road_car." + (this.tank.isEmpty() ? "empty" : "fuel"), this.tank.buckets(), BUCKETS);
     }
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return passenger instanceof Player && getPassengers().size() < 2;
+        return passenger instanceof Player && getPassengers().size() < seats();
+    }
+
+    protected int seats() {
+        return 2;
     }
 
     /** The driver sits on the left. */
@@ -201,13 +219,13 @@ public class RoadCar extends DrivenVehicle {
     /** On their own side if there is room, else on the other, else on top. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        double left = passenger.position().subtract(position()).yRot(getYRot() * Mth.DEG_TO_RAD).x < 0 ? -BESIDE : BESIDE;
+        double beside = getBbWidth() / 2 + BESIDE, left = passenger.position().subtract(position()).yRot(getYRot() * Mth.DEG_TO_RAD).x < 0 ? -beside : beside;
         for (int side = 1; side >= -1; side -= 2) {
-            Vec3 beside = position().add(new Vec3(side * left, 0, 0).yRot(-getYRot() * Mth.DEG_TO_RAD));
+            Vec3 out = position().add(new Vec3(side * left, 0, 0).yRot(-getYRot() * Mth.DEG_TO_RAD));
             for (int up = 1; up >= -1; up--) {
-                BlockPos pos = BlockPos.containing(beside.x, getY() + up, beside.z);
+                BlockPos pos = BlockPos.containing(out.x, getY() + up, out.z);
                 double floor = level().getBlockFloorHeight(pos);
-                Vec3 place = new Vec3(beside.x, pos.getY() + floor, beside.z);
+                Vec3 place = new Vec3(out.x, pos.getY() + floor, out.z);
                 if (DismountHelper.isBlockFloorValid(floor) && DismountHelper.canDismountTo(level(), place, passenger, Pose.STANDING)) {
                     return place;
                 }

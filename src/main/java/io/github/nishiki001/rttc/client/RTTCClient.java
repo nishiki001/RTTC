@@ -125,6 +125,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
+            e.registerEntityRenderer(ModEntities.BULLDOZER.get(), BulldozerRenderer::new);
             e.registerEntityRenderer(ModEntities.SLEDGE.get(), SledgeRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.STEAM));
@@ -230,6 +231,8 @@ public final class RTTCClient {
             e.register(SteamboatRenderer.WHEEL);
             e.register(RoadCarRenderer.BODY);
             e.register(RoadCarRenderer.WHEEL);
+            e.register(BulldozerRenderer.BODY);
+            e.register(BulldozerRenderer.BLADE);
             e.register(SledgeRenderer.MODEL);
             e.register(ToyTrainRenderer.ENGINE);
             e.register(ToyTrainRenderer.WAGON);

@@ -1117,6 +1117,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SNOWBALL_GUN).pattern("IIP").pattern(" LW").define('I', ModTags.IRON_PLATES).define('P', Items.PISTON).define('L', Items.LEVER).define('W', ItemTags.PLANKS)
                 .unlockedBy("has_snowball", has(Items.SNOWBALL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BULLDOZER).pattern("PDM").pattern("PEP").pattern("III").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_YELLOW).define('M', ModItems.MACHINE_CASING)
+                .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)
                 .define('E', Items.PISTON).define('C', Items.COAL_BLOCK).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.FINISH_LINE, 6).pattern("WBW").pattern("BWB").define('W', Tags.Items.DYES_WHITE).define('B', Tags.Items.DYES_BLACK).unlockedBy("has_dye", has(Tags.Items.DYES_BLACK)).save(output);

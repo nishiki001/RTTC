@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:asphalt",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:bulldozer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.bulldozer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:bulldozer"
+    },
+    "title": {
+      "translate": "advancements.rttc.bulldozer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

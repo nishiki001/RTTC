@@ -40,7 +40,7 @@ For a rocket you only need the fermenter: one makes 32 buckets of ethanol in 11 
 
 - A **[Combustion Generator](Biofuel.md#combustion-generator)**: one block, 2 kW, whatever you put in.
 - The **[Diesel Engine](Oil.md#diesel-engine)**: as strong as a beam engine, but it starts at once and stops by itself when nobody needs it. The best reserve there is.
-- A **[road car](Roads.md)**, a **[diesel locomotive](Trains.md#diesel-locomotive)** and an **[airship](Balloon.md#airship)** for four.
+- A **[bulldozer](Roads.md#bulldozer)** that makes a level way, a **[road car](Roads.md)** for it, a **[diesel locomotive](Trains.md#diesel-locomotive)** and an **[airship](Balloon.md#airship)** for four.
 
 ## 3. Rocket fuel
 
