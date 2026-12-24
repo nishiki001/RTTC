@@ -206,14 +206,15 @@ public final class Moon {
         }
     }
 
-    private static void go(ServerPlayer player, ServerLevel level, Vec3 to) {
+    /** To another world, or somewhere else in this one. */
+    public static void go(ServerPlayer player, ServerLevel level, Vec3 to) {
         player.stopRiding();
         player.resetFallDistance();
         player.changeDimension(new DimensionTransition(level, to, Vec3.ZERO, player.getYRot(), player.getXRot(), DimensionTransition.PLACE_PORTAL_TICKET));
     }
 
     /** The nearest place where somebody can stand; on top of it if there is none. */
-    static Vec3 spot(ServerLevel level, BlockPos beside) {
+    public static Vec3 spot(ServerLevel level, BlockPos beside) {
         return StreamSupport.stream(BlockPos.withinManhattan(beside, NEAR, 2, NEAR).spliterator(), false).map(BlockPos::immutable)
                 .filter(pos -> isFree(level, pos) && isFree(level, pos.above()) && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP))
                 .min(Comparator.comparingDouble(pos -> pos.distSqr(beside))).map(Vec3::atBottomCenterOf).orElseGet(() -> Vec3.atBottomCenterOf(beside.above()));

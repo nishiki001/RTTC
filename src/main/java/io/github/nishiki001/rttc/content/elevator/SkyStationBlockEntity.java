@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.elevator;
 
+import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
@@ -10,6 +11,7 @@ import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import it.unimi.dsi.fastutil.HashCommon;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,15 +20,21 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -37,6 +45,10 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     /** Stacks that go at once, each way. */
     public static final int LOAD = 9;
     protected static final int SECOND = 20;
+    /** Seconds in the tunnel until somebody is lifted, and until they are gone. */
+    private static final int LIFT = 2, GO = 3;
+    /** How far up in the tunnel somebody still counts. */
+    private static final int REACH = 16;
 
     /** First what goes, then what has come. */
     final ItemStackHandler items = new ItemStackHandler(2 * LOAD) {
@@ -49,6 +61,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     private final IItemHandler inlet = new OneWay(this.sending, true), outlet = new OneWay(this.received, false);
     private final MultiblockWatch watch;
     protected boolean whole, sky;
+    private int boarding;
     @Nullable
     private GlobalPos target;
 
@@ -78,10 +91,14 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
         }
         ServerLevel level = (ServerLevel) this.level;
         BlockState state = getBlockState();
-        BlockPos middle = block().middle(state, this.worldPosition);
-        this.whole = this.watch.now(level, this.worldPosition, state.getValue(SkyStationBlock.FACING)) == MultiblockPattern.Status.FORMED;
-        this.sky = this.whole && level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) == middle.getY() + 1;
+        BlockPos middle = middle();
+        look(level);
         boolean open = run(level);
+        if (open) {
+            board(level, middle);
+        } else {
+            this.boarding = 0;
+        }
         if (this.whole && level.getBlockEntity(hatch(state.getValue(SkyStationBlock.FACING).getCounterClockWise())) instanceof ItemHatchBlockEntity hatch) {
             hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.received, inventory, LOAD) > 0);
         }
@@ -91,15 +108,78 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
         }
     }
 
+    private BlockPos middle() {
+        return block().middle(getBlockState(), this.worldPosition);
+    }
+
+    private void look(ServerLevel level) {
+        BlockPos middle = middle();
+        this.whole = this.watch.now(level, this.worldPosition, getBlockState().getValue(SkyStationBlock.FACING)) == MultiblockPattern.Status.FORMED;
+        this.sky = this.whole && level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) == middle.getY() + 1;
+    }
+
+    /** Whoever stands in the tunnel goes to the other end, all together and for the price of a load. They arrive beside it, so nobody goes back by accident. */
+    private void board(ServerLevel level, BlockPos middle) {
+        List<ServerPlayer> there = level.getEntitiesOfClass(ServerPlayer.class, new AABB(middle.above()).inflate(0.5, 0, 0.5).expandTowards(0, REACH, 0),
+                player -> player.isAlive() && !player.isSpectator());
+        if (there.isEmpty()) {
+            this.boarding = 0;
+            return;
+        }
+        SkyStationBlockEntity other = otherEnd(level);
+        SpaceElevatorBlockEntity tower = this instanceof SpaceElevatorBlockEntity here ? here : other instanceof SpaceElevatorBlockEntity far ? far : null;
+        String problem = other == null ? "gone" : !other.whole || !other.sky ? "blocked" : tower == null || tower.energy.energy() < SpaceElevatorBlockEntity.CARRY ? "weak" : null;
+        if (problem != null) {
+            this.boarding = 0;
+            there.forEach(player -> player.displayClientMessage(Component.translatable("message.rttc.sky_station." + problem), true));
+            return;
+        }
+        this.boarding++;
+        level.playSound(null, middle, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1, 0.6F + 0.2F * this.boarding);
+        if (this.boarding < GO) {
+            for (ServerPlayer player : there) {
+                player.displayClientMessage(Component.translatable("message.rttc.sky_station." + (this == tower ? "up" : "down")), true);
+                if (this.boarding == LIFT) {
+                    player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, SECOND + 5, 9, false, false));
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 5 * SECOND, 0, false, false)); // if it closes before they are gone
+                }
+            }
+            return;
+        }
+        this.boarding = 0;
+        tower.energy.use(SpaceElevatorBlockEntity.CARRY);
+        tower.setChanged();
+        flash(level);
+        ServerLevel far = (ServerLevel) other.level;
+        Vec3 to = Moon.spot(far, other.middle().relative(other.getBlockState().getValue(SkyStationBlock.FACING), other.block().radius - 1).above());
+        for (ServerPlayer player : there) {
+            player.removeEffect(MobEffects.LEVITATION);
+            player.removeEffect(MobEffects.SLOW_FALLING);
+            Moon.go(player, far, to);
+        }
+        other.flash(far);
+    }
+
+    /** Loads the place, as a portal does. Null if nothing there is linked with this one any more. */
+    @Nullable
+    private SkyStationBlockEntity otherEnd(ServerLevel level) {
+        ServerLevel far = this.target == null ? null : level.getServer().getLevel(this.target.dimension());
+        if (far == null || !(far.getBlockEntity(this.target.pos()) instanceof SkyStationBlockEntity other) || !here().equals(other.target)) {
+            return null;
+        }
+        other.look(far);
+        return other;
+    }
+
     /** One sees and hears a load go or come. */
     protected void flash(ServerLevel level) {
-        BlockPos middle = block().middle(getBlockState(), this.worldPosition);
+        BlockPos middle = middle();
         level.playSound(null, middle, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.BLOCKS, 1.5F, 1.8F);
         level.sendParticles(ParticleTypes.END_ROD, middle.getX() + 0.5, middle.getY() + 3, middle.getZ() + 0.5, 60, 0.6, 2, 0.6, 0.15);
     }
 
     private BlockPos hatch(Direction side) {
-        return block().middle(getBlockState(), this.worldPosition).relative(side, block().radius);
+        return middle().relative(side, block().radius);
     }
 
     @Nullable

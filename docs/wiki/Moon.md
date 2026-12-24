@@ -97,7 +97,7 @@ If Mission Control is gone, the capsule brings you to your bed.
 
 ![The tunnel of a space elevator reaches up into the sky](images/space_elevator.png)
 
-**A tunnel of plasma that carries items to your base on another planet and back**, without any rocket. It takes as much power as a [Fusion Reactor](Fusion.md) can spare, so it is something for the very end.
+**A tunnel of plasma that carries items and people to your base on another planet and back**, without any rocket. It takes as much power as a [Fusion Reactor](Fusion.md) can spare, so it is something for the very end.
 
 It has two ends. The **Space Elevator** at home is a tower 11 blocks wide and 22 high:
 
@@ -132,7 +132,9 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 | Opening the tunnel | 40 MJ |
 | Holding it open | 1 MW |
 | Each load, up and down together | 4 MJ |
+| Each trip with people | 4 MJ |
 
+- **Step into the tunnel** at either end, and after 3 seconds you are at the other one, with everybody else who stood in it. You come out beside the tunnel. It asks for no suit, so think of the [air](#oxygen-vent) yourself.
 - A load is up to **9 stacks each way** and goes every **5 seconds**. If there is nothing to carry, only the holding costs something.
 - With all of its 4 MW it opens after 10 seconds. If the power runs out, the tunnel collapses and has to be opened again.
 - Both ends only work while they are loaded, so give each a [World Anchor](Gear.md#world-anchor). What is on the way waits safely if one isn't.

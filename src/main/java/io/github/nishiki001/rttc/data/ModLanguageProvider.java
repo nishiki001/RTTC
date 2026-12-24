@@ -374,10 +374,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.space_elevator", "Space Elevator");
         add("block.rttc.orbital_dock", "Orbital Dock");
         add("message.rttc.linking_tool.not_fitting", "These two don't belong together");
-        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Bank Terminals in the edge of its floor.");
+        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Bank Terminals in the edge of its floor.");
         add("jei.rttc.orbital_dock", "The other end of a Space Elevator, for the Moon, Mars or the asteroid belt. Link the two with a Linking Tool. Items go in at the left and come out at the right. It needs no power, but the open sky above it.");
         add("gui.rttc.space_elevator.open", "Open Tunnel");
         add("gui.rttc.space_elevator.close", "Close Tunnel");
+        add("message.rttc.sky_station.gone", "There is no other end any more");
+        add("message.rttc.sky_station.blocked", "The other end isn't complete, or something is above it");
+        add("message.rttc.sky_station.weak", "Not enough power to carry anybody");
+        add("message.rttc.sky_station.up", "Going up. There is no air up there!");
+        add("message.rttc.sky_station.down", "Going home");
         add("message.rttc.space_elevator.incomplete", "It isn't complete");
         add("message.rttc.space_elevator.no_sky", "Something is in the way above it");
         add("message.rttc.space_elevator.not_here", "It only works at home. Up here you need an Orbital Dock");

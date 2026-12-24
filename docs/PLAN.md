@@ -453,7 +453,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Keep in stock:** the QSD orders by itself when there is less of something than the player wants.
 - [x] C. **Matter Fabricator** as a large chamber with plasma, for up to 1 MW.
 - [x] D. **Electrolysis Hall:** a bath behind glass with glowing electrodes and bubbles, instead of five small boxes for one fusion reactor. The small one stays for the start.
-- [ ] E. **People in the space elevator:** step into the tunnel, and it takes you up.
+- [x] E. **People in the space elevator:** step into the tunnel, and it takes you up.
 - [ ] F. **A blueprint at the QSD's terminal:** it lists, makes and hands out what a building takes.
 
 ## Milestones

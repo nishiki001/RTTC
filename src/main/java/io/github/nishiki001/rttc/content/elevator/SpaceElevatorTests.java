@@ -8,9 +8,12 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -80,6 +83,53 @@ public final class SpaceElevatorTests {
             GlobalPos home = dock.target();
             h.setBlock(TOWER, Blocks.AIR);
             h.assertTrue(SkyLanes.of(h.getLevel().getServer()).existing(home) == null, "the lanes go with the tower");
+            clear(h);
+        }).thenSucceed();
+    }
+
+    private static double fromMiddle(GameTestHelper h, ServerPlayer player, BlockPos middle) {
+        return player.position().distanceTo(Vec3.atBottomCenterOf(h.absolutePos(middle.above())));
+    }
+
+    private static void enter(GameTestHelper h, ServerPlayer player, BlockPos middle) {
+        Vec3 in = Vec3.atBottomCenterOf(h.absolutePos(middle.above()));
+        player.teleportTo(in.x, in.y, in.z);
+    }
+
+    /** Up and down again, for the price of a load, and only if they can arrive. They come out beside the tunnel and stay there. */
+    @GameTest(template = "empty", batch = "elevator_people", timeoutTicks = 1200)
+    public static void elevatorCarriesPeople(GameTestHelper h) {
+        ElectricTests.build(h, TOWER, ModBlocks.SPACE_ELEVATOR.get());
+        ElectricTests.build(h, DOCK, ModBlocks.ORBITAL_DOCK.get());
+        SpaceElevatorBlockEntity tower = h.getBlockEntity(TOWER);
+        OrbitalDockBlockEntity dock = h.getBlockEntity(DOCK);
+        tower.setTarget(GlobalPos.of(h.getLevel().dimension(), dock.getBlockPos()));
+        dock.setTarget(GlobalPos.of(h.getLevel().dimension(), tower.getBlockPos()));
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        enter(h, player, TOWER_MIDDLE);
+        double[] before = new double[1];
+        h.startSequence().thenIdle(100).thenExecute(() -> {
+            h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) < 0.1, "nothing happens while it is closed");
+            h.setBlock(DOCK_MIDDLE.above(20), Blocks.STONE);
+            tower.energy.set(tower.energy.capacity());
+            tower.openOrClose();
+        }).thenWaitUntil(() -> h.assertTrue(h.getBlockState(TOWER).getValue(SkyStationBlock.LIT), "should open")).thenIdle(100).thenExecute(() -> {
+            h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) < 0.1, "not to a dock with a stone above it");
+            h.setBlock(DOCK_MIDDLE.above(20), Blocks.AIR);
+            tower.energy.set(tower.energy.capacity());
+            before[0] = tower.energy.energy();
+        }).thenWaitUntil(() -> h.assertTrue(fromMiddle(h, player, DOCK_MIDDLE) < 4, "should arrive at the dock")).thenExecute(() -> {
+            double paid = before[0] - tower.energy.energy();
+            h.assertTrue(paid >= SpaceElevatorBlockEntity.CARRY && paid <= SpaceElevatorBlockEntity.CARRY + 6 * SpaceElevatorBlockEntity.HOLD, "paid " + paid);
+            h.assertTrue(fromMiddle(h, player, DOCK_MIDDLE) > 1.5 && !player.hasEffect(MobEffects.LEVITATION), "beside the tunnel, on their feet");
+            tower.energy.set(tower.energy.capacity());
+        }).thenIdle(100).thenExecute(() -> {
+            h.assertTrue(fromMiddle(h, player, DOCK_MIDDLE) < 4, "and stay there");
+            tower.energy.set(tower.energy.capacity());
+            enter(h, player, DOCK_MIDDLE);
+        }).thenWaitUntil(() -> h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) < 6, "should come home")).thenExecute(() -> {
+            h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) > 1.5, "beside the tunnel");
+            h.getLevel().getServer().getPlayerList().remove(player);
             clear(h);
         }).thenSucceed();
     }
