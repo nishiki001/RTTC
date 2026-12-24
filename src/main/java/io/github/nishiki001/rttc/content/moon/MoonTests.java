@@ -1,9 +1,13 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
+import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.machine.PanelMenu;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.minecraft.world.phys.Vec3;
@@ -38,6 +42,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import java.util.List;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -817,5 +822,33 @@ public final class MoonTests {
         }
         clearPad(h);
         h.succeed();
+    }
+
+    /** The coffee for the crew comes by pipe. The rocket takes its eight, and the ninth waits on the way and isn't lost. */
+    @GameTest(template = "empty", timeoutTicks = 800)
+    public static void coffeeReachesTheRocket(GameTestHelper h) {
+        MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
+        BlockPos end = LARGE_AT.north(), machineAt = end.west(2);
+        h.setBlock(machineAt, ModBlocks.COFFEE_MACHINE.get().defaultBlockState().setValue(CoffeeMachineBlock.FACING, Direction.EAST));
+        for (BlockPos pos : List.of(h.absolutePos(end.west()), h.absolutePos(end))) {
+            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get().defaultBlockState(), h.getLevel(), pos));
+        }
+        CoffeeMachineBlockEntity machine = h.getBlockEntity(machineAt);
+        machine.beans.insertItem(0, ModItems.ROASTED_COFFEE_BEANS.toStack(9), false);
+        machine.cups.insertItem(0, ModItems.CUP.toStack(9), false);
+        h.onEachTick(() -> machine.inlet.fill(new FluidStack(ModFluids.STEAM.get(), CoffeeMachineBlockEntity.STEAM), IFluidHandler.FluidAction.EXECUTE));
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(coffee(control) == 8 && machine.cups.stack().isEmpty(), "eight should arrive, not " + coffee(control) + ", " + machine.cups.stack().getCount() + " cups left"))
+                .thenIdle(60).thenExecute(() -> {
+                    h.assertTrue(coffee(control) == 8, "no more than it needs");
+                    h.assertItemEntityNotPresent(ModItems.COFFEE.get(), end, 3);
+                    BlockPos.betweenClosed(machineAt, end).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+                    h.assertItemEntityCountIs(ModItems.COFFEE.get(), end.west(), 3, 1);
+                    clearPad(h);
+                }).thenSucceed();
+    }
+
+    private static int coffee(MissionControlBlockEntity control) {
+        int slot = control.rocket().slotOf(ModItems.COFFEE.get());
+        return control.items.getStackInSlot(slot).getCount();
     }
 }

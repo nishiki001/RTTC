@@ -269,7 +269,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Coffee by pipe
 - **What:** cups go in by pipe, full ones come out at the front. The Large Rocket's 8 coffees no longer mean 8 clicks.
 - **How to get it:** every Coffee Machine does it.
-- **Not tried by hand:** a whole supply line up to the rocket.
+- **Tried since (in a test):** from the Coffee Machine by pipe into Mission Control. The Large Rocket takes its eight, and a ninth waits on the way.
 
 ### Space Elevator
 - **What:** a tower of 22 blocks that presses a tunnel of plasma up into the sky and sends items through it to a dock on the Moon, on Mars or in the asteroid belt, and back. It replaces the freight that rockets took home.
