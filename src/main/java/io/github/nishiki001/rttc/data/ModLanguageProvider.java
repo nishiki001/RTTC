@@ -538,6 +538,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.backpack", "Backpack");
         add("item.rttc.diving_helmet", "Diving Helmet");
         add("item.rttc.rock_drill", "Rock Drill");
+        add("item.rttc.flamethrower", "Flamethrower");
+        add("tooltip.rttc.flamethrower", "%s of %s mB diesel");
+        add("message.rttc.flamethrower.empty", "It needs diesel");
+        add("jei.rttc.flamethrower", "Hold right-click for a stream of fire, 8 blocks far. It burns creatures, clears leaves, grass, cobwebs and snow, and melts ice, but never sets the world on fire. Right-click a tank of diesel or biodiesel to fill it.");
         add("block.rttc.whistle", "Steam Whistle");
         add("tooltip.rttc.diving_helmet", "Air for %s:%s");
         add("tooltip.rttc.rock_drill", "%s of %s mB steam");

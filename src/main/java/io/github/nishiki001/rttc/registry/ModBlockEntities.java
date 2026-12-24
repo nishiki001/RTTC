@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlockEntity;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
@@ -809,8 +810,9 @@ public final class ModBlockEntities {
         }
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
-        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new RockDrillItem.Tank(stack), ModItems.ROCK_DRILL);
-        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new PoweredSuit.OxygenTank(stack, PoweredSuit.oxygenCapacity(stack)), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> RockDrillItem.tank(stack), ModItems.ROCK_DRILL);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> FlamethrowerItem.tank(stack), ModItems.FLAMETHROWER);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> PoweredSuit.oxygenTank(stack), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end

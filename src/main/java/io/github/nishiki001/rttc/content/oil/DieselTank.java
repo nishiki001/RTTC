@@ -32,8 +32,8 @@ public final class DieselTank extends FluidTank {
     }
 
     /** The other kind as well, so that nobody has to empty a tank first. */
-    private static FluidStack mixed(FluidTank tank, FluidStack more) {
-        return !isDiesel(tank.getFluid()) || !isDiesel(more) ? more : tank.getFluid().copyWithAmount(more.getAmount());
+    public static FluidStack mixed(FluidStack inside, FluidStack more) {
+        return !isDiesel(inside) || !isDiesel(more) ? more : inside.copyWithAmount(more.getAmount());
     }
 
     /** The same for a machine. */
@@ -46,14 +46,14 @@ public final class DieselTank extends FluidTank {
         return new SavedTank(owner, capacity, valid) {
             @Override
             public int fill(FluidStack resource, FluidAction action) {
-                return super.fill(mixed(this, resource), action);
+                return super.fill(mixed(getFluid(), resource), action);
             }
         };
     }
 
     @Override
     public int fill(FluidStack resource, FluidAction action) {
-        return super.fill(mixed(this, resource), action);
+        return super.fill(mixed(getFluid(), resource), action);
     }
 
     /** Every tick while it drives. */

@@ -104,6 +104,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
         tag(ModTags.WARMS_HOT_TUBS).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, ModBlocks.BOILER.get());
         tag(ModTags.PLOUGHED).addTag(BlockTags.SNOW).addTag(BlockTags.LEAVES).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.COBWEB, Blocks.VINE);
+        tag(ModTags.BURNS_AWAY).addTag(ModTags.PLOUGHED).add(Blocks.SWEET_BERRY_BUSH, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING, Blocks.GLOW_LICHEN);
         tag(ModTags.FORKLIFT).addTag(Tags.Blocks.CHESTS).addTag(Tags.Blocks.BARRELS).addTag(BlockTags.SHULKER_BOXES).addTag(BlockTags.BEEHIVES).add(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.BREWING_STAND, Blocks.HOPPER,
                 Blocks.DISPENSER, Blocks.DROPPER, Blocks.CRAFTER, Blocks.JUKEBOX, Blocks.LECTERN, Blocks.CHISELED_BOOKSHELF, Blocks.ENCHANTING_TABLE, Blocks.DECORATED_POT);
         ModBlocks.CRATES.values().forEach(crate -> tag(ModTags.FORKLIFT).add(crate.get()));

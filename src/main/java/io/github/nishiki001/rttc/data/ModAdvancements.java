@@ -300,6 +300,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("walker", "hovercraft", ModItems.WALKER, has(ModItems.WALKER), "One Small Step", "Build a walker"),
                 task("biplane", "road_car", ModItems.BIPLANE, has(ModItems.BIPLANE), "The Red Baron", "Build a biplane"),
                 task("mower", "asphalt", ModItems.MOWER, has(ModItems.MOWER), "Keep Off the Grass", "Build a ride-on mower"),
+                task("flamethrower", "asphalt", ModItems.FLAMETHROWER, has(ModItems.FLAMETHROWER), "Playing With Fire", "Make a flamethrower"),
                 task("forklift", "asphalt", ModItems.FORKLIFT, has(ModItems.FORKLIFT), "Heavy Lifting", "Build a forklift"),
                 task("trailer", "asphalt", ModItems.TRAILER, has(ModItems.TRAILER), "Moving House", "Build a trailer for your car"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),

@@ -25,6 +25,22 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 
 **Goes off under whoever steps on it.** It hurts badly, but breaks no blocks. **Sneak**, and you can walk over it. A redstone signal sets it off, too, and breaking it is safe.
 
+## Flamethrower
+
+![A flamethrower against zombies](images/flamethrower.png)
+
+| | | |
+|---|---|---|
+| Flint and Steel | Steel Plate | Steel Plate |
+| | Lever | Glass Tank |
+
+**Hold right-click for a stream of fire, 8 blocks far.** Everything in it is hurt and burns for 5 seconds. It goes on through one monster to the next, but not through blocks.
+
+- It runs on [diesel](Oil.md) or [biodiesel](Biofuel.md): right-click a tank to fill it. It holds 4 buckets, enough for **40 seconds**.
+- It clears **leaves, grass, vines, cobwebs and snow** 3 blocks wide, without drops, and melts **ice**.
+- It **never sets the world on fire**, so you can use it at home. Pets are safe, too.
+- It doesn't work under water, and creatures of the Nether laugh at it.
+
 ## Radar
 
 | | | |

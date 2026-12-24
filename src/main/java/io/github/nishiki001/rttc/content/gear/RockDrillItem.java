@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
-import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -14,9 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.Tool;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 
 /** A pickaxe and shovel in one, faster than diamond, that never breaks but runs on steam. Digs what iron can. */
 public class RockDrillItem extends PoweredToolItem {
@@ -30,25 +28,12 @@ public class RockDrillItem extends PoweredToolItem {
                 Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), properties);
     }
 
-    /** For pipes and tanks. Steam only goes in. */
-    public static final class Tank extends FluidHandlerItemStack {
-        public Tank(ItemStack drill) {
-            super(ModDataComponents.FLUID, drill, CAPACITY);
-        }
-
-        @Override
-        public boolean canFillFluidType(FluidStack fluid) {
-            return fluid.is(ModFluids.STEAM);
-        }
-
-        @Override
-        public boolean canDrainFluidType(FluidStack fluid) {
-            return false;
-        }
+    public static ItemTank tank(ItemStack drill) {
+        return new ItemTank(drill, CAPACITY, fluid -> fluid.is(ModFluids.STEAM));
     }
 
     static int steam(ItemStack stack) {
-        return stack.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY).getAmount();
+        return ItemTank.amount(stack);
     }
 
     @Override
@@ -58,7 +43,7 @@ public class RockDrillItem extends PoweredToolItem {
 
     @Override
     protected void pay(ItemStack stack) {
-        stack.set(ModDataComponents.FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.STEAM, steam(stack) - PER_BLOCK)));
+        ItemTank.use(stack, PER_BLOCK);
     }
 
     @Override
@@ -68,7 +53,7 @@ public class RockDrillItem extends PoweredToolItem {
 
     /** Straight from a boiler. */
     public static void fill(ItemStack stack, BoilerBlockEntity boiler, Player player) {
-        int got = new Tank(stack).fill(new FluidStack(ModFluids.STEAM, boiler.draw(CAPACITY - steam(stack))), IFluidHandler.FluidAction.EXECUTE);
+        int got = tank(stack).fill(new FluidStack(ModFluids.STEAM, boiler.draw(CAPACITY - steam(stack))), IFluidHandler.FluidAction.EXECUTE);
         if (got > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 1.6F);
         }

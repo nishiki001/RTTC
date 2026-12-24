@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.registry.ModArmorMaterials;
@@ -23,7 +24,6 @@ import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 
@@ -75,24 +75,12 @@ public final class PoweredSuit {
         }
     }
 
-    /** Fill-only oxygen tank on suit chestplates with an air supply. */
-    public static final class OxygenTank extends FluidHandlerItemStack {
-        public OxygenTank(ItemStack stack, int capacity) {
-            super(ModDataComponents.FLUID, stack, capacity);
-        }
-
-        @Override
-        public boolean canFillFluidType(FluidStack fluid) {
-            return fluid.is(ModFluids.OXYGEN);
-        }
-
-        @Override
-        public boolean canDrainFluidType(FluidStack fluid) {
-            return false;
-        }
-    }
-
     private PoweredSuit() {}
+
+    /** On chestplates with an air supply. */
+    public static ItemTank oxygenTank(ItemStack stack) {
+        return new ItemTank(stack, oxygenCapacity(stack), fluid -> fluid.is(ModFluids.OXYGEN));
+    }
 
     @Nullable
     public static Tier tier(ItemStack stack) {

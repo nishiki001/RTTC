@@ -98,6 +98,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SLEEPING_BAG.get());
                         out.accept(ModItems.DIVING_HELMET.get());
                         out.accept(ModItems.ROCK_DRILL.get());
+                        out.accept(ModItems.FLAMETHROWER.get());
                         out.accept(ModItems.WHISTLE.get());
                         out.accept(ModItems.CALLIOPE.get());
                         out.accept(ModItems.SPRINKLER.get());

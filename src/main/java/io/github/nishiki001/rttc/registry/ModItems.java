@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.road.Forklift;
 import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.collider.BlackHoleItem;
@@ -221,6 +222,7 @@ public final class ModItems {
     public static final DeferredItem<DivingHelmetItem> DIVING_HELMET = ModRegistries.ITEMS.registerItem("diving_helmet",
             p -> new DivingHelmetItem(ModArmorMaterials.DIVING, p.durability(ArmorItem.Type.HELMET.getDurability(15))));
     public static final DeferredItem<RockDrillItem> ROCK_DRILL = ModRegistries.ITEMS.registerItem("rock_drill", RockDrillItem::new);
+    public static final DeferredItem<FlamethrowerItem> FLAMETHROWER = ModRegistries.ITEMS.registerItem("flamethrower", FlamethrowerItem::new);
     public static final DeferredItem<BlockItem> STEAM_CANNON = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CANNON);
     public static final DeferredItem<BlockItem> CALLIOPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CALLIOPE);
     public static final DeferredItem<BlockItem> FLOOD_GATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLOOD_GATE);

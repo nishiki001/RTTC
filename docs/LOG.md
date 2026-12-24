@@ -689,3 +689,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it stacks up to three high, turns the block with you, and takes dye.
 - **How to get it:** like the mower: once you have diesel. Steel plates, a steel beam, a piston, leather.
 - **Tried in the game:** picked up a chest with 9 diamonds, drove 10 blocks, set it down and took it again. Not yet: with a running machine on a shaft or cable.
+
+### Flamethrower
+- **What:** hold right-click for a stream of fire, 8 blocks far. It burns monsters and clears leaves, grass, cobwebs and snow.
+- **Also:** it melts ice, never sets the world on fire, and leaves pets alone. The rock drill and the suits now use the same kind of tank inside.
+- **How to get it:** flint and steel, steel plates, a lever and a glass tank; diesel or biodiesel to run it.
+- **Tried in the game:** against three zombies at dusk, and through a hedge. Not yet: how others see the stream, and against other players.

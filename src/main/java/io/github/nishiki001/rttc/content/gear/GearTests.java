@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.gear;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.DeferredItem;
 import com.mojang.authlib.GameProfile;
+import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -43,6 +45,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
@@ -168,7 +171,7 @@ public final class GearTests {
         h.assertFalse(drill.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "is no diamond pickaxe");
         drill.getItem().mineBlock(drill, h.getLevel(), stone, h.absolutePos(BlockPos.ZERO), player);
         h.assertTrue(RockDrillItem.steam(drill) == RockDrillItem.CAPACITY - RockDrillItem.PER_BLOCK, "a block costs steam");
-        RockDrillItem.Tank tank = new RockDrillItem.Tank(drill);
+        ItemTank tank = RockDrillItem.tank(drill);
         h.assertTrue(tank.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty() && tank.fill(new FluidStack(Fluids.WATER, 5), IFluidHandler.FluidAction.EXECUTE) == 0,
                 "nothing comes out, and no water goes in");
         h.succeed();
@@ -1067,5 +1070,56 @@ public final class GearTests {
             h.assertFalse(player.isUsingItem(), "lets go of what is gone");
             h.succeed();
         });
+    }
+
+    /** What is in the stream burns, and what is behind a wall does not; leaves and ice go; and an empty one does nothing. */
+    @GameTest(template = EMPTY)
+    public static void flamethrowerBurns(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 0, 0, 7, 4, 7).forEach(pos -> h.setBlock(pos, pos.getX() % 7 == 0 || pos.getZ() % 7 == 0 || pos.getY() % 4 == 0 ? Blocks.STONE : Blocks.AIR));
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(1.5, 1, 2.5)));
+        ItemStack thrower = ModItems.FLAMETHROWER.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, thrower);
+        h.assertFalse(thrower.use(h.getLevel(), player, InteractionHand.MAIN_HAND).getResult().consumesAction(), "empty");
+        ItemTank tank = FlamethrowerItem.tank(thrower);
+        h.assertTrue(tank.fill(new FluidStack(Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE) == 0 && tank.fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 100
+                && tank.fill(new FluidStack(ModFluids.BIODIESEL.source, 9000), IFluidHandler.FluidAction.EXECUTE) == FlamethrowerItem.CAPACITY - 100, "takes both kinds of diesel, but no water");
+
+        Zombie near = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(4.5, 1, 2.5)), beside = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(4.5, 1, 5.5));
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, near.getBoundingBox().getCenter());
+        fire(h, player, thrower, 1);
+        h.assertTrue(near.getHealth() < near.getMaxHealth() && near.isOnFire(), "in the stream");
+        h.assertTrue(beside.getHealth() == beside.getMaxHealth(), "beside it");
+        h.assertTrue(ItemTank.amount(thrower) == FlamethrowerItem.CAPACITY - FlamethrowerItem.THIRST, "costs diesel");
+        near.discard();
+
+        BlockPos.betweenClosed(3, 1, 1, 3, 3, 6).forEach(pos -> h.setBlock(pos, Blocks.GLASS));
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, beside.getBoundingBox().getCenter());
+        fire(h, player, thrower, FlamethrowerItem.INTERVAL * 3);
+        h.assertTrue(beside.getHealth() == beside.getMaxHealth(), "behind glass");
+        beside.discard();
+
+        BlockPos leaves = new BlockPos(3, 2, 2);
+        h.setBlock(leaves, Blocks.OAK_LEAVES);
+        h.setBlock(leaves.above(), Blocks.ICE);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, h.absoluteVec(leaves.getCenter()));
+        fire(h, player, thrower, 1);
+        h.assertBlockPresent(Blocks.AIR, leaves);
+        h.assertBlockPresent(Blocks.WATER, leaves.above());
+        h.assertBlockPresent(Blocks.GLASS, leaves.below());
+
+        ItemTank.use(thrower, ItemTank.amount(thrower));
+        h.setBlock(leaves, Blocks.OAK_LEAVES);
+        fire(h, player, thrower, 1);
+        h.assertBlockPresent(Blocks.OAK_LEAVES, leaves);
+        h.getLevel().getServer().getPlayerList().remove(player);
+        h.succeed();
+    }
+
+    private static void fire(GameTestHelper h, ServerPlayer player, ItemStack thrower, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            thrower.getItem().onUseTick(h.getLevel(), player, thrower, thrower.getUseDuration(player) - i);
+        }
     }
 }

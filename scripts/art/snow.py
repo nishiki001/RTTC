@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
-COLOURS = {"k": (30, 26, 24), "i": (168, 172, 182), "I": (222, 226, 232), "g": (104, 108, 118), "s": (134, 96, 58), "S": (168, 126, 80), "d": (92, 62, 36), "r": (190, 44, 34), "R": (232, 96, 76), "w": (240, 246, 250), "b": (186, 206, 224)}
+COLOURS = {"f": (240, 120, 24), "y": (255, 216, 80), "k": (30, 26, 24), "i": (168, 172, 182), "I": (222, 226, 232), "g": (104, 108, 118), "s": (134, 96, 58), "S": (168, 126, 80), "d": (92, 62, 36), "r": (190, 44, 34), "R": (232, 96, 76), "w": (240, 246, 250), "b": (186, 206, 224)}
 SLEDGE = """
 .............ii.
 ............i..i
@@ -43,6 +43,18 @@ ggggggggggggsSs.
 .......ii....sd.
 .............dd."""
 
+FLAMETHROWER = """
+.............ff.
+............fyyf
+............fyf.
+IIIIIIIIIIIIif..
+iiiiiiiiiiiikk..
+gggg.rr..g.g....
+sSS..rRrrrrr....
+.ss..rRrrrrr....
+.sd..rrrrrrr....
+.dd...kkkkk....."""
+
 
 def draw(name, picture, top):
     im = Image.new("RGBA", (16, 16))
@@ -56,6 +68,7 @@ def draw(name, picture, top):
 draw("sledge", SLEDGE, 3)
 draw("skates", SKATES, 3)
 draw("snowball_gun", GUN, 3)
+draw("flamethrower", FLAMETHROWER, 3)
 worn = Image.new("RGBA", (64, 32))
 for y in range(25, 32):  # the legs of a model: four sides next to each other
     for x in range(16):

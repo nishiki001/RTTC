@@ -340,6 +340,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("toy_rails", "item/generated").texture("layer0", modLoc("block/toy_rails"));
         basicItem(ModItems.SKATES.get());
         handheldItem(ModItems.SNOWBALL_GUN.get());
+        handheldItem(ModItems.FLAMETHROWER.get());
         basicItem(ModItems.ZIP_ROPE.get());
         basicItem(ModItems.STEEL_ROPE.get());
         withExistingParent("garland_hook", modLoc("block/garland_hook"));
