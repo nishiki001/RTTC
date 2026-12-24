@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "tag": "minecraft:buttons"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "R": {
+      "item": "rttc:radio"
+    }
+  },
+  "pattern": [
+    "B",
+    "R",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:remote"
+  }
+}

@@ -98,9 +98,9 @@ public final class RadioTests {
         waves.send(h.getLevel(), pos, 77, 9);
         waves.send(h.getLevel(), pos.east(), 77, 4);
         RadioWaves loaded = RadioWaves.load(waves.save(new CompoundTag(), h.getLevel().registryAccess()), h.getLevel().registryAccess());
-        h.assertTrue(loaded.strength(77) == 9 && loaded.strength(78) == 0, "should be the same");
+        h.assertTrue(loaded.strength(77, 0) == 9 && loaded.strength(78, 0) == 0, "should be the same");
         loaded.send(h.getLevel(), pos, 77, 0);
-        h.assertTrue(loaded.strength(77) == 4, "the weaker one is left");
+        h.assertTrue(loaded.strength(77, 0) == 4, "the weaker one is left");
         h.succeed();
     }
 
@@ -111,14 +111,14 @@ public final class RadioTests {
         RadioBlockEntity radio = h.getBlockEntity(SENDER);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         ItemStack pager = ModItems.PAGER.toStack();
-        PagerItem.Channel here = new PagerItem.Channel(h.getLevel().dimension(), radio.frequency());
+        TunedItem.Channel here = new TunedItem.Channel(h.getLevel().dimension(), radio.frequency());
         player.setItemInHand(InteractionHand.MAIN_HAND, pager);
         h.assertTrue(PagerItem.pager(player, here).isEmpty(), "a new one listens nowhere");
         h.useBlock(SENDER, player);
         h.assertBlockProperty(SENDER, RadioBlock.SENDS, true);
         h.assertTrue(PagerItem.pager(player, here) == pager, "should listen now");
-        h.assertTrue(PagerItem.pager(player, new PagerItem.Channel(Level.NETHER, radio.frequency())).isEmpty()
-                && PagerItem.pager(player, new PagerItem.Channel(Level.OVERWORLD, radio.frequency() + 1)).isEmpty(), "nowhere else");
+        h.assertTrue(PagerItem.pager(player, new TunedItem.Channel(Level.NETHER, radio.frequency())).isEmpty()
+                && PagerItem.pager(player, new TunedItem.Channel(Level.OVERWORLD, radio.frequency() + 1)).isEmpty(), "nowhere else");
         Tag saved = pager.save(h.getLevel().registryAccess());
         h.assertTrue(ItemStack.isSameItemSameComponents(pager, ItemStack.parse(h.getLevel().registryAccess(), saved).orElseThrow()), "should remember it");
         h.succeed();
@@ -129,7 +129,7 @@ public final class RadioTests {
     public static void pagerBeeps(GameTestHelper h) {
         ServerPlayer player = h.makeMockServerPlayerInLevel();
         ItemStack pager = ModItems.PAGER.toStack();
-        pager.set(ModDataComponents.PAGER_CHANNEL, new PagerItem.Channel(h.getLevel().dimension(), 78));
+        pager.set(ModDataComponents.CHANNEL, new TunedItem.Channel(h.getLevel().dimension(), 78));
         player.getInventory().setItem(20, pager);
         RadioWaves waves = new RadioWaves();
         waves.send(h.getLevel(), h.absolutePos(SENDER), 78, 9); // must not fail with a real player
@@ -138,5 +138,26 @@ public final class RadioTests {
         player.disconnect();
         h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
+    }
+
+    /** Tuned to a receiver, one click makes it give a signal for a second, and a second click later does it again. */
+    @GameTest(template = EMPTY)
+    public static void remoteGivesAPulse(GameTestHelper h) {
+        place(h, RECEIVER, false, DyeColor.LIME);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack remote = ModItems.REMOTE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, remote);
+        remote.use(h.getLevel(), player, InteractionHand.MAIN_HAND); // tuned to nothing
+        h.useBlock(RECEIVER, player);
+        h.assertBlockProperty(RECEIVER, RadioBlock.SENDS, false);
+        for (int start = 5; start < 60; start += 40) {
+            h.runAfterDelay(start, () -> {
+                h.assertBlockProperty(RECEIVER, RadioBlock.POWER, 0);
+                remote.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+            });
+            h.runAfterDelay(start + 10, () -> h.assertBlockProperty(RECEIVER, RadioBlock.POWER, 15));
+            h.runAfterDelay(start + RadioWaves.PULSE + 5, () -> h.assertBlockProperty(RECEIVER, RadioBlock.POWER, 0));
+        }
+        h.runAfterDelay(75, h::succeed);
     }
 }

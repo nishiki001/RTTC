@@ -313,6 +313,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LAND_MINE.get());
                         out.accept(ModItems.RADIO.get());
                         out.accept(ModItems.PAGER.get());
+                        out.accept(ModItems.REMOTE.get());
                         out.accept(ModItems.CATWALK.get());
                         ModItems.FACTORY.forEach(out::accept);
                         ModItems.MASONRY.forEach(out::accept);

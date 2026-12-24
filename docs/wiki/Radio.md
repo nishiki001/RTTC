@@ -35,3 +35,19 @@ Use it to call a [train](Trains.md), to stop a [quarry](Electricity.md#quarry) f
 It beeps once when the signal begins, not when it gets stronger, and at most every 5 seconds. It has to be in your inventory; you can carry as many as you like.
 
 An alarm for anything: hang a [gauge](Gauge.md) on the machine, **sneak and right-click it** for a red mark, and put a sending radio beside it. For example 75% on a [reactor](Nuclear.md), or 100% on a tank that should be emptied.
+
+## Remote Control
+
+| |
+|---|
+| Oak Button |
+| Radio |
+| Circuit |
+
+**A button for your pocket.** Right-click a radio with it to tune it, as with the [pager](#pager). From then on, a right-click in the air makes every radio on these colours that **receives** give a **full signal for a second**, wherever you are.
+
+- Put a receiving radio beside your gate, and open it from the driver's seat.
+- Call a [train](Trains.md) to the mine, or launch the fireworks from the hill.
+- **Pagers** on the same colours beep. So it is also a bell to call your friends.
+
+Any button will do. It gives a pulse, as a button does. If something is to stay on until the next click, put a [Logic Plate](Logic.md#logic-plate) set to **Toggle** behind the radio.

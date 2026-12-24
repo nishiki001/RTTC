@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:radio",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:remote"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.remote.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:remote"
+    },
+    "title": {
+      "translate": "advancements.rttc.remote.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

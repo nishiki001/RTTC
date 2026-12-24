@@ -400,3 +400,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a right-click tells the day and when the next full moon is; with a redstone signal it runs fast.
 - **How to get it:** bronze plates, a clock, glowstone dust and wooden slabs.
 - **Not tried by hand:** watching it over real days.
+
+### Remote Control
+- **What:** a button for your pocket. Every receiving radio on its three colours gives a signal for a second: open the gate from the car, or call a train from the mine.
+- **Also:** pagers on these colours beep, so you can call your friends with it.
+- **How to get it:** a radio, a circuit and any button.
+- **Not tried by hand:** driving through a gate that opens in time.

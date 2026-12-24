@@ -14,6 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /** What is on the air in one dimension. A transmitter that isn't loaded goes on sending what it sent last, so this is saved. */
@@ -26,14 +27,42 @@ final class RadioWaves extends SavedData {
 
     /** No pager beeps more often than this for the same colours, in ticks: somebody may put a clock on it. */
     private static final int PAGE_INTERVAL = 100;
-    private final Int2LongMap pagedAt = new Int2LongOpenHashMap(); // not saved
+    /** How long a remote control sends, in ticks. */
+    static final int PULSE = 20;
+    private final Int2LongMap pagedAt = new Int2LongOpenHashMap(), pulsedAt = new Int2LongOpenHashMap(); // not saved
 
     static RadioWaves of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
     }
 
-    /** The strongest signal, from 0 to 15. */
-    int strength(int frequency) {
+    /** The strongest signal, from 0 to 15, with that of a remote control. */
+    int strength(int frequency, long time) {
+        return pulseLeft(frequency, time) > 0 ? Redstone.SIGNAL_MAX : strength(frequency);
+    }
+
+    /** Ticks until the last pulse there is over; 0 if it is. */
+    int pulseLeft(int frequency, long time) {
+        return (int) Math.clamp(this.pulsedAt.getOrDefault(frequency, time - PULSE) + PULSE - time, 0, PULSE);
+    }
+
+    /** From a remote control. The receivers themselves look again when it is over. */
+    void pulse(ServerLevel level, int frequency) {
+        long time = level.getGameTime();
+        if (strength(frequency, time) == 0 && mayPage(frequency, time)) {
+            PagerItem.page(level, frequency, Redstone.SIGNAL_MAX);
+        }
+        this.pulsedAt.put(frequency, time);
+        tellReceivers(level, frequency);
+    }
+
+    private void tellReceivers(ServerLevel level, int frequency) {
+        for (BlockPos receiver : this.receivers.getOrDefault(frequency, Set.of())) {
+            level.scheduleTick(receiver, level.getBlockState(receiver).getBlock(), 1);
+        }
+    }
+
+    /** Of the transmitters, from 0 to 15. */
+    private int strength(int frequency) {
         Long2IntMap senders = this.sent.get(frequency);
         return senders == null ? 0 : senders.values().intStream().max().orElse(0);
     }
@@ -54,9 +83,7 @@ final class RadioWaves extends SavedData {
             PagerItem.page(level, frequency, now);
         }
         if (before != now) {
-            for (BlockPos receiver : this.receivers.getOrDefault(frequency, Set.of())) {
-                level.scheduleTick(receiver, level.getBlockState(receiver).getBlock(), 1);
-            }
+            tellReceivers(level, frequency);
         }
     }
 

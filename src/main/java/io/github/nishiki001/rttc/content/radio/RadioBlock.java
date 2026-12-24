@@ -81,9 +81,13 @@ public class RadioBlock extends TurnableBlock implements EntityBlock {
             return;
         }
         boolean sends = state.getValue(SENDS);
-        int power = sends ? level.getBestNeighborSignal(pos) : RadioWaves.of(level).strength(radio.frequency());
+        int power = sends ? level.getBestNeighborSignal(pos) : RadioWaves.of(level).strength(radio.frequency(), level.getGameTime());
         if (power != state.getValue(POWER)) {
             level.setBlock(pos, state.setValue(POWER, power), sends ? Block.UPDATE_CLIENTS : Block.UPDATE_ALL);
+        }
+        int left = sends ? 0 : RadioWaves.of(level).pulseLeft(radio.frequency(), level.getGameTime());
+        if (left > 0) {
+            level.scheduleTick(pos, this, left);
         }
         if (sends) {
             RadioWaves.of(level).send(level, pos, radio.frequency(), power);
@@ -98,12 +102,12 @@ public class RadioBlock extends TurnableBlock implements EntityBlock {
         super.onRemove(state, level, pos, next, moved);
     }
 
-    /** A pager gets its colours. A dye on the front turns the knob it points at. */
+    /** A pager or a remote control gets its colours. A dye on the front turns the knob it points at. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof PagerItem && level.getBlockEntity(pos) instanceof RadioBlockEntity radio) {
+        if (stack.getItem() instanceof TunedItem && level.getBlockEntity(pos) instanceof RadioBlockEntity radio) {
             if (!level.isClientSide) {
-                PagerItem.tune(stack, player, radio);
+                TunedItem.tune(stack, player, radio);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }

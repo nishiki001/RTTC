@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.party.GarlandItem;
 import io.github.nishiki001.rttc.content.party.PresentItem;
 import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
 import io.github.nishiki001.rttc.content.radio.PagerItem;
+import io.github.nishiki001.rttc.content.radio.RemoteItem;
 import io.github.nishiki001.rttc.content.rail.ScheduleItem;
 import io.github.nishiki001.rttc.content.road.Bulldozer;
 import io.github.nishiki001.rttc.content.road.Mower;
@@ -500,7 +501,8 @@ public final class ModItems {
     public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
-    public static final DeferredItem<PagerItem> PAGER = ModRegistries.ITEMS.registerItem("pager", p -> new PagerItem(p.stacksTo(1)));
+    public static final DeferredItem<PagerItem> PAGER = ModRegistries.ITEMS.registerItem("pager", PagerItem::new);
+    public static final DeferredItem<RemoteItem> REMOTE = ModRegistries.ITEMS.registerItem("remote", RemoteItem::new);
     public static final DeferredItem<LineTesterItem> LINE_TESTER = ModRegistries.ITEMS.registerItem("line_tester", LineTesterItem::new);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
