@@ -8,7 +8,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a closed glass house of any shape, up to 8192 blocks inside. One Greenhouse Control in its wall (500 W, 100 V) makes everything in it grow three times as fast. On the Moon and Mars it needs oxygen, makes air, and plants grow at normal speed.
 - **Also:** Greenhouse Glass, and a fluid pipe, a bronze item pipe and a cable *in glass* that go through its walls without letting air out.
 - **How to get it:** Greenhouse Glass, Fertilizer, Machine Casing, Circuit.
-- **Not tried by hand:** a very large dome; living in one on Mars.
+- **Checked since:** a test builds a round dome, 31 blocks wide and 16 high inside, with 749 canes. It is one room, tells of a hole at its top, and a look around takes 2.7 ms every ten seconds.
+- **Not tried by hand:** living in one on Mars.
 
 ### Biofuel
 - **What:** renewable diesel. Seeds go through a Seed Press into plant oil, any crops and water through a Fermenter (a wooden vat, multiblock) into ethanol, and a Bio Refinery (multiblock) makes biodiesel out of both. Biodiesel works wherever diesel does: engines, cars, fuel pumps, locomotives.

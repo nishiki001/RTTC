@@ -353,7 +353,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A. Cultivator to biofuel engine for some hours: does anything fill up or run dry? Three hours at full speed, after a fix: one last seed blocked the Fermenter for ever.
 - [x] B. A long oil railway with several scheduled trains and signals, also through a portal. Fixed: fast locomotives turned round in curves, two first trains met on a long stretch, trains blocked each other at passing places (one-way signals) and in portals.
 - [x] C. The fuel supply of the fusion reactor, and the Core Laser on it: 40 minutes at 4 MW with five electrolyzers, one freezer and one air compressor. Nothing to fix.
-- [x] D. The bee family tree from wild bees to Void Bees in a Grand Apiary: twelve pairs, an hour in all. Nothing to fix; it is a test now (`familyTreeReachesVoidBees`).
+- [x] D. The bee family tree from wild bees to Void Bees in a Grand Apiary: ten pairs, 50 minutes in all. Nothing to fix; it is a test now (`familyTreeReachesVoidBees`).
 
 **R17, far out** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Asteroid belt**: a third place for the large rocket, with rocks of stone, metal, ice and crystal, wrecks, and a line that pulls back whoever falls out.

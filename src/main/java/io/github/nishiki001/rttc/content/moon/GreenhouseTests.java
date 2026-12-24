@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
@@ -23,6 +25,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GreenhouseTests {
     private static final BlockPos CONTROL = new BlockPos(3, 2, 6);
     private static final List<BlockPos> CANES = BlockPos.betweenClosedStream(2, 2, 2, 4, 2, 4).map(BlockPos::immutable).toList();
+
+    private static final int DOME = 15, STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private GreenhouseTests() {}
 
@@ -117,5 +121,52 @@ public final class GreenhouseTests {
         h.assertTrue(control.tank.getFluidAmount() < 4000, "should use oxygen");
         h.assertTrue(grown(h) <= 5, "should not grow faster than at home");
         h.succeed();
+    }
+
+    /** A round one, 31 blocks wide and 16 high inside, full of canes. With a hole at its top it stops, and one layer too many is too large. */
+    @GameTest(template = "empty", batch = "greenhouse_dome", timeoutTicks = 4000)
+    public static void largeDomeIsOneRoom(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos middle = h.absolutePos(new BlockPos(0, 40, 6200)), at = middle.south(DOME + 1), top = middle.above(DOME + 1);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(middle), 3).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        List<BlockPos> all = BlockPos.betweenClosedStream(middle.offset(-DOME - 2, -2, -DOME - 2), middle.offset(DOME + 2, DOME + 2, DOME + 2)).map(BlockPos::immutable).toList();
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    int inside = 0, canes = 0;
+                    for (BlockPos pos : all) {
+                        double far = Math.sqrt(pos.distSqr(middle));
+                        boolean room = far < DOME + 0.5 && pos.getY() >= middle.getY(), cane = room && pos.getY() == middle.getY();
+                        inside += room ? 1 : 0;
+                        canes += cane ? 1 : 0;
+                        level.setBlock(pos, (cane ? Blocks.SUGAR_CANE : room ? Blocks.AIR : pos.getY() < middle.getY() ? Blocks.STONE : far < DOME + 2 ? ModBlocks.GREENHOUSE_GLASS.get() : Blocks.AIR)
+                                .defaultBlockState(), STILL);
+                    }
+                    level.setBlock(at, ModBlocks.GREENHOUSE.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.NORTH), STILL);
+                    GreenhouseBlockEntity control = (GreenhouseBlockEntity) level.getBlockEntity(at);
+                    String runs = run(control, 1);
+                    h.assertTrue(inside > 8000 && level.getBlockState(at).getValue(OxygenVentBlock.LIT) && runs.contains(canes + " plants"), inside + " blocks and " + canes + " canes: " + runs);
+                    level.setBlock(top, Blocks.AIR.defaultBlockState(), STILL);
+                    String open = run(control, 30);
+                    h.assertTrue(!level.getBlockState(at).getValue(OxygenVentBlock.LIT) && open.contains("Open to the sky at " + top.getX() + ", "), "with a hole: " + open);
+                    level.setBlock(top, ModBlocks.GREENHOUSE_GLASS.get().defaultBlockState(), STILL);
+                    String again = run(control, 11);
+                    h.assertTrue(again.equals(runs), "closed again: " + again);
+                    all.stream().filter(pos -> pos.getY() == middle.getY() - 1 && level.getBlockState(pos.above()).is(Blocks.SUGAR_CANE)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL));
+                    String large = run(control, 30);
+                    h.assertTrue(large.contains("bigger than " + GreenhouseBlockEntity.MAX_BLOCKS), "too large: " + large);
+                    all.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                }).thenSucceed();
+    }
+
+    /** For so many seconds, with power. Returns what it says then. */
+    private static String run(GreenhouseBlockEntity control, int seconds) {
+        for (int i = 0; i < seconds; i++) {
+            control.energy.set(control.energy.capacity());
+            control.second((ServerLevel) control.getLevel(), true);
+        }
+        return control.describe().getString();
     }
 }
