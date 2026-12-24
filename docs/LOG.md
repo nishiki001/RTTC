@@ -328,3 +328,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Northern Lights
 - **What:** two nights out of three, green and violet curtains in the sky wherever it snows, also where a Terraformer has made it snow.
 - **Not tried by hand:** how they look with a shader pack.
+
+### Bumper Cars
+- **What:** they drive on a disco floor that is switched on. Run into the others and throw them back.
+- **Also:** empty ones chase whoever drives, so it is fun alone, too. Redstone ends the round.
+- **How to get it:** iron plates, leather, a copper winding and wool.
+- **Not tried by hand:** several real players at once.

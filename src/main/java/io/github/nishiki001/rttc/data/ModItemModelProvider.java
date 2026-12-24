@@ -294,6 +294,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.BULLDOZER.get());
         basicItem(ModItems.SLEDGE.get());
+        basicItem(ModItems.BUMPER_CAR.get());
         basicItem(ModItems.TOY_TRAIN.get());
         withExistingParent("toy_rails", "item/generated").texture("layer0", modLoc("block/toy_rails"));
         basicItem(ModItems.SKATES.get());

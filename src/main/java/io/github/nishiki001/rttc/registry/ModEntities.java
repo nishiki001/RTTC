@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.games.Dart;
 import io.github.nishiki001.rttc.content.games.GolfBall;
 import io.github.nishiki001.rttc.content.grapple.GrappleHook;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
+import io.github.nishiki001.rttc.content.party.BumperCar;
 import io.github.nishiki001.rttc.content.rail.PassengerCarriage;
 import io.github.nishiki001.rttc.content.road.Bulldozer;
 import io.github.nishiki001.rttc.content.road.RoadCar;
@@ -65,6 +66,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<Bulldozer>of(Bulldozer::new, MobCategory.MISC).sized(Bulldozer.WIDTH, Bulldozer.HEIGHT).clientTrackingRange(10).build("bulldozer"));
     public static final DeferredHolder<EntityType<?>, EntityType<Sledge>> SLEDGE = ModRegistries.ENTITY_TYPES.register("sledge",
             () -> EntityType.Builder.<Sledge>of(Sledge::new, MobCategory.MISC).sized(Sledge.WIDTH, Sledge.HEIGHT).clientTrackingRange(10).build("sledge"));
+    public static final DeferredHolder<EntityType<?>, EntityType<BumperCar>> BUMPER_CAR = ModRegistries.ENTITY_TYPES.register("bumper_car",
+            () -> EntityType.Builder.<BumperCar>of(BumperCar::new, MobCategory.MISC).sized(BumperCar.WIDTH, BumperCar.HEIGHT).clientTrackingRange(10).build("bumper_car"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Steamboat>> STEAMBOAT = ModRegistries.ENTITY_TYPES.register("steamboat",
             () -> EntityType.Builder.<Steamboat>of(Steamboat::new, MobCategory.MISC).sized(Steamboat.WIDTH, Steamboat.HEIGHT).clientTrackingRange(10).build("steamboat"));

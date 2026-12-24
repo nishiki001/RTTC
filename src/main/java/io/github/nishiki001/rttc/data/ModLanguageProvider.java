@@ -752,6 +752,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.bulldozer.up", "Blade up");
         add("message.rttc.bulldozer.full", "The hold is full");
         add("item.rttc.sledge", "Sledge");
+        add("item.rttc.bumper_car", "Bumper Car");
+        add("entity.rttc.bumper_car", "Bumper Car");
+        add("jei.rttc.bumper_car", "Drives on a disco floor that is switched on, and nowhere else. Run into the others and throw them back. Empty ones chase whoever drives. A redstone signal at the floor ends the round.");
+        add("message.rttc.bumper_car.bump", "Bump! %s");
+        add("message.rttc.bumper_car.no_floor", "It needs a disco floor that is switched on");
         add("entity.rttc.sledge", "Sledge");
         add("jei.rttc.sledge", "Seats two. Slides on snow, ice and the dust of the Moon and Mars. Every block downhill makes it faster, up to 24 blocks a second. Dye it in any colour.");
         add("item.rttc.skates", "Ice Skates");

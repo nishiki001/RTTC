@@ -353,6 +353,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         weatherStation();
         roadCar();
         bulldozer();
+        bumperCar();
         sledge();
         moonRocket();
         draftingTable();
@@ -1617,6 +1618,28 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(wheel, angle, "#tyre", 6, 3.2F, 6, 10, 12.8F, 10);
         }
         box(wheel, "#iron", 5.6F, 6.5F, 6.5F, 10.4F, 9.5F, 9.5F);
+    }
+
+    /** A ring of rubber around it, and a pole at the back. */
+    private void bumperCar() {
+        BlockModelBuilder car = part("bumper_car", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("rubber", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
+                .texture("light", mcLoc("block/yellow_wool"));
+        largeBox(car, "#paint", -2, 4, -3, 18, 9, 4); // the front
+        largeBox(car, "#paint", -2, 4, 4, 1, 9, 18);
+        largeBox(car, "#paint", 15, 4, 4, 18, 9, 18);
+        largeBox(car, "#paint", 1, 4, 14, 15, 11, 18);
+        largeBox(car, "#paint", 1, 2, 4, 15, 4, 14);
+        for (int i = car.getElementCount() - 1; i >= 0; i--) {
+            car.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(car, "#rubber", -3, 1, -4, 19, 4, 19);
+        box(car, "#seat", 3, 4, 8, 13, 5, 14);
+        box(car, "#seat", 3, 5, 12, 13, 14, 14);
+        box(car, "#rubber", 5, 8, 4, 11, 12, 5); // the steering wheel
+        box(car, "#iron", 7.5F, 11, 16, 8.5F, 30, 17);
+        box(car, "#light", 7, 30, 15.5F, 9, 32, 17.5F);
+        largeBox(car, "#light", 1, 5, -3.5F, 4, 7.5F, -3);
+        largeBox(car, "#light", 12, 5, -3.5F, 15, 7.5F, -3);
     }
 
     /** The wheels in its tracks are the car's. The blade is drawn 16 further ahead, where a model may not reach. */

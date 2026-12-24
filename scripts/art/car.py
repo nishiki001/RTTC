@@ -68,3 +68,24 @@ for y, row in enumerate(BULLDOZER, 2):
         if c != ".":
             im.putpixel((x, y), (*YELLOW[c], 255))
 im.save(OUT / "bulldozer.png", optimize=True)
+
+BUMPER_CAR = """
+............y...
+............i...
+............i...
+............i...
+.......k....i...
+......k..ss.i...
+.....kk..ssRi...
+.RRRRRR.sssRRR..
+RrrrrrrrrrrrrrR.
+rwwrrrrrrrrrwwr.
+rwwrrrrrrrrrwwr.
+kkkkkkkkkkkkkkk.
+gkkkkkkkkkkkkkg.""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(BUMPER_CAR, 1):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*COLOURS[c], 255))
+im.save(OUT / "bumper_car.png", optimize=True)

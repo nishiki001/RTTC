@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "rttc:copper_winding"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "ILI",
+    "INI",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:bumper_car"
+  }
+}

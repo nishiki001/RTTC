@@ -309,6 +309,23 @@ Any wool does for both. Right-click a lamp or a curtain with a dye to give it an
 
 Makes 8. It shines and changes its colours all the time, each tile in its own order. A redstone signal switches it off. Goes well with a [phonograph](#phonograph).
 
+## Bumper Cars
+
+![Bumper cars on a disco floor](images/bumper_cars.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Leather | Iron Plate |
+| Iron Plate | Copper Winding | Iron Plate |
+| White Wool | White Wool | White Wool |
+
+Any wool will do. They drive **only on a [Disco Floor](#disco-floor) that is switched on**. Lay one as large as you like, best with a wall around it, and put some cars on it.
+
+- **Run into the others**: they fly off, and you bounce back a little. Nobody gets hurt. You see how many you have hit since you got in.
+- **Alone?** The empty ones chase whoever drives within 16 blocks.
+- A **redstone signal** at the floor stops them all, so a button or a [sequencer](#sequencer) ends the round.
+- Dye them, and press **G** for the horn. Hit one a few times to pick it up.
+
 ## Trampoline
 
 ![A big trampoline and a corner of sofas](images/trampoline.png)

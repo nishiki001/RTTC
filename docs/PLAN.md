@@ -414,6 +414,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Street lamp** that turns itself on at dusk.
 - [x] E. **Lighthouse**: a beam that turns, seen from far away, and no monsters under it.
 - [x] F. **Northern lights** over snowy land.
+- [x] G. **Bumper cars** on the disco floor.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

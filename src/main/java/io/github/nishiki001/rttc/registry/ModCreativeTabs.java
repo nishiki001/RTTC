@@ -134,6 +134,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LIGHTNING_TOWER.get());
                         out.accept(ModItems.GRAPPLING_HOOK.get());
                         out.accept(ModItems.DISCO_FLOOR.get());
+                        out.accept(ModItems.BUMPER_CAR.get());
                         out.accept(ModItems.WOODWORKING_BENCH.get());
                         ModItems.WOODWORK.forEach(out::accept);
                         out.accept(ModItems.TABLE_LAMP.get());

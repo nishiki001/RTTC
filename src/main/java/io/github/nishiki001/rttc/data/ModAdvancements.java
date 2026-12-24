@@ -176,6 +176,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("zip_line", "iron", ModItems.ZIP_ROPE, has(ModItems.ZIP_ROPE), "Weeeee!", "Make a rope for a zip line"),
                 task("steamboat", "iron", ModItems.STEAMBOAT, has(ModItems.STEAMBOAT), "Full Steam Ahead", "Make a steamboat"),
                 task("sledge", "iron", ModItems.SLEDGE, has(ModItems.SLEDGE), "Cool Runnings", "Make a sledge"),
+                task("bumper_car", "iron", ModItems.BUMPER_CAR, has(ModItems.BUMPER_CAR), "Not My Fault", "Make bumper cars"),
                 task("snowball_gun", "sledge", ModItems.SNOWBALL_GUN, has(ModItems.SNOWBALL_GUN), "It Started It", "Make a snowball gun"),
                 task("hot_air_balloon", "iron", ModItems.HOT_AIR_BALLOON, has(ModItems.HOT_AIR_BALLOON), "Around the World", "Make a hot air balloon. It may take more than 80 days"),
                 task("ruin", "root", ModItems.ADOBE_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.LOOT), "Finders Keepers", "Open the chest in an old ruin"),
