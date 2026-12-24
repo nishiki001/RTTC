@@ -51,7 +51,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Why:** something to do with 4 MW of fusion power, and automatic mining after the quarry.
 - **How to get it:** a Mining Laser, titanium, niobium-tin coils and a Moon Crystal.
 - **Checked since:** a test lets it bore through natural land in the Nether and in the End, where it goes into the void, and then it finds quartz and ender pearls. 100,000 finds each at home, in the Nether and in the End agree with the numbers in the wiki.
-- **Not tried by hand:** running it from a real fusion reactor, and on the Moon and on Mars.
+- **Tried since, in the game:** on the Moon and on Mars, on natural land. It bored down to the bedrock and found what the wiki says.
+- **Checked since:** in a test a burning fusion reactor runs it at full power, 240 finds in a minute, and with it a Matter Fabricator and the Electrolysis Hall that makes the fuel.
 
 ### Export Depot
 - **What:** an open shed with large orders on its wall: hundreds of plates, or 256 buckets of oil. It pays in emerald blocks and presents that one can't make (our own records, elytra, nether stars). Five ranks, each with better orders and a trophy to put on a shelf.

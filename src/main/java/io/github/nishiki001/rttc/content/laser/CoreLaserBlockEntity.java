@@ -298,6 +298,11 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
         }
     }
 
+    /** How often it has brought something up. */
+    public int found() {
+        return this.found;
+    }
+
     /** The lowest place of the beam, on the client, too. */
     public int bottom() {
         return this.bottom;

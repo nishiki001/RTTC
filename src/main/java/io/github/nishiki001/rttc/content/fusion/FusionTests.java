@@ -6,6 +6,8 @@ import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
+import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
+import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -210,7 +212,7 @@ public final class FusionTests {
         }).thenSucceed();
     }
 
-    /** A whole plant for a minute: the hall makes more fuel than the reactor burns, and the reactor runs the hall and a matter fabricator at full power. */
+    /** A whole plant for a minute: the hall makes more fuel than the reactor burns, and the reactor runs the hall, a matter fabricator and a core laser at full power. */
     @GameTest(template = "empty", timeoutTicks = 1700, batch = "fusion_7")
     public static void reactorFeedsItself(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
@@ -222,6 +224,14 @@ public final class FusionTests {
         List<BlockPos> cable = new ArrayList<>(), pipe = new ArrayList<>();
         BlockPos.betweenClosed(copierAt.offset(1, 0, 1), hallAt.offset(-1, 0, 1)).forEach(pos -> cable.add(pos.immutable()));
         BlockPos.betweenClosed(TERMINAL.north(), TERMINAL.north(4)).forEach(pos -> cable.add(pos.immutable()));
+        BlockPos laserAt = new BlockPos(2, 33, -8), rock = laserAt.offset(0, -2, -CoreLaserBlock.TO_BEAM), chest = laserAt.west().south();
+        south(h, laserAt, ModBlocks.CORE_LASER.get());
+        h.setBlock(laserAt.east(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(laserAt.west(), ModBlocks.ITEM_HATCH.get());
+        h.setBlock(chest, Blocks.BARREL);
+        h.setBlock(rock, Blocks.BEDROCK);
+        cable.add(laserAt.offset(1, 0, 1));
+        BlockPos.betweenClosed(laserAt.offset(1, 0, 2), laserAt.offset(1, 6, 2)).forEach(pos -> cable.add(pos.immutable()));
         BankTests.cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), cable.toArray(BlockPos[]::new));
         BlockPos gas = hallAt.offset(3, 4, -2), corner = new BlockPos(gas.getX() + 1, gas.getY(), -4), down = corner.below(4), end = HATCH.north();
         h.setBlock(gas, ModBlocks.FLUID_HATCH.get());
@@ -239,16 +249,21 @@ public final class FusionTests {
             hall.bath.fill(new FluidStack(Fluids.WATER, 1000), DO);
             reactor.nitrogen.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 1000), DO);
         });
-        int[] before = new int[2];
+        CoreLaserBlockEntity laser = h.getBlockEntity(laserAt);
+        int[] before = new int[3];
         h.startSequence().thenIdle(25).thenExecute(() -> burn(reactor)).thenIdle(200).thenExecute(() -> {
             before[0] = reactor.deuterium.getFluidAmount();
             before[1] = diamonds(copier);
+            before[2] = laser.found();
         }).thenIdle(1200).thenExecute(() -> {
             String now = reactor.describe().getString() + ", " + reactor.deuterium.getFluidAmount() + " mB after " + before[0] + ", " + hall.describe().getString() + ", " + copier.describe().getString();
             h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING, "should still burn: " + now);
             h.assertTrue(reactor.deuterium.getFluidAmount() > before[0] + 1000, "should have more fuel than before: " + now);
             int made = diamonds(copier) - before[1];
             h.assertTrue(made >= 14 && made <= 15, "a diamond every 4 seconds, not " + made + ": " + now);
+            int finds = laser.found() - before[2];
+            h.assertTrue(finds >= 236 && finds <= 244, "4 finds a second, not " + finds + ": " + laser.describe().getString());
+            BlockPos.betweenClosed(laserAt.offset(-2, -2, -4), laserAt.offset(2, 6, 2)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
             BlockPos.betweenClosed(new BlockPos(-6, 40, -12), new BlockPos(13, 45, -2)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
             remove(h);
         }).thenSucceed();
