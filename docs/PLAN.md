@@ -84,7 +84,7 @@ M10, mischief and comfort:
 36. [x] **Dynamite**, industrial TNT and a **nuke**, which works through its crater bit by bit.
 37. [x] **Mining laser** with a few modes.
 38. [x] **Filler** with landmarks: fill, clear, flatten.
-39. [x] **Solar panel**. No geothermal generator (it would make coal and oil pointless) and no nano suit (jetpack and force field do that).
+39. [x] **Solar panel**. No geothermal generator (it would make coal and oil pointless; since R26 there is a geothermal well, late and large) and no nano suit (jetpack and force field do that).
 
 M11, factories (talked over with Gemini, `consult-nextbatch2`):
 40. [x] **Manual**: the wiki's own pages in the game, with search; H over an item looks it up. One with the first log.
@@ -447,6 +447,10 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] N. **Store Desk** stays as the crude version, but storage is connected by hand with cable and interfaces instead of by touching.
 - [x] O. The vanilla **crafter** goes, we have the Automatic Workbench.
 - Unsure, stay for now: raid siren, balsa glider, coffee by pipe, passenger carriage.
+
+**R27, after the review** (2026-12-24)
+- [x] A. **Tried for real:** the space elevator between home and the Moon in the game, the largest QSD in a test.
+- [ ] B. **Keep in stock:** the QSD orders by itself when there is less of something than the player wants.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

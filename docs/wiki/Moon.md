@@ -119,6 +119,8 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ![Orbital Dock](images/structures/orbital_dock.png)
 
+![A dock high above the Moon](images/orbital_dock.png)
+
 1. **Build both.** Their JEI pages show every layer. Nothing may be above the coil in their middle, all the way up to the sky.
 2. **Link them** with a [Linking Tool](Electricity.md#teleporter): right-click one, fly to the other, right-click that. Each tower has one dock.
 3. **Power** goes into the tower only, through [Bank Terminals](Lightning.md#bank-terminal) in place of casings in the edge of its floor. Superconducting cable carries the most.

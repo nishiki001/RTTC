@@ -89,6 +89,35 @@ public final class QuantumStorageTests {
         });
     }
 
+    /** The largest one, full of units, with a port in its roof. */
+    @GameTest(template = "empty", batch = "large_store")
+    public static void largestCubeHoldsMillions(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 40, 0), roof = at.offset(1, 7, 3), hatch = at.offset(-4, 2, 5), power = at.offset(4, 1, 4);
+        QuantumStorageBlock.SIZES.getLast().forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? ModBlocks.STORAGE_UNIT.get() : part.block().get()));
+        h.setBlock(at, ModBlocks.QUANTUM_STORAGE.get().defaultBlockState().setValue(QuantumStorageBlock.FACING, Direction.NORTH));
+        h.setBlock(roof, ModBlocks.EXPORT_PORT.get());
+        h.setBlock(roof.above(), Blocks.CHEST);
+        h.setBlock(hatch, ModBlocks.ITEM_HATCH.get());
+        h.setBlock(power, ModBlocks.ENERGY_HATCH.get());
+        ExportPortBlockEntity export = h.getBlockEntity(roof);
+        export.items.setStackInSlot(0, new ItemStack(Items.EMERALD));
+        EnergyHatchBlockEntity energy = h.getBlockEntity(power);
+        h.onEachTick(() -> energy.energy.set(energy.energy.capacity()));
+        QuantumStorageBlockEntity storage = h.getBlockEntity(at);
+        h.runAfterDelay(15, () -> {
+            String text = storage.describe().getString();
+            h.assertTrue(text.contains(Integer.toString(343 * QuantumStorageBlockEntity.ITEMS)), "343 units: " + text);
+            h.assertTrue(items(h, hatch).insertItem(0, new ItemStack(Items.EMERALD, 20), false).isEmpty(), "takes emeralds");
+        });
+        h.runAfterDelay(35, () -> {
+            ChestBlockEntity chest = h.getBlockEntity(roof.above());
+            h.assertTrue(chest.countItem(Items.EMERALD) == 20, "out through the roof");
+            chest.clearContent();
+            BlockPos.betweenClosed(at.offset(-4, -1, 0), at.offset(4, 8, 8)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.succeed();
+        });
+    }
+
     /** In at a hatch, out at a port what its pictures show, and both only with power. */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void portsNeedPower(GameTestHelper h) {

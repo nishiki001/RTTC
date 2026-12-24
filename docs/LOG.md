@@ -108,7 +108,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a cube of glass, 5, 7 or 9 blocks wide, with storage units inside for 8192 items and 64 kinds each. A terminal in the front shows it all, with the screen of the Store Desk. Item hatches take in, export ports send out.
 - **Also:** it has things made. A crafting port is linked with an Automatic Workbench; order something, and it sends the ingredients through your pipe and takes the result back, also over several workbenches in a row. One order at a time. Break the terminal, and everything stays in the item.
 - **How to get it:** the terminal needs titanium, a Moon Crystal, circuits, a Store Desk and an ender pearl; the units steel, glass and a circuit each.
-- **Not tried by hand:** the 5 and 9 cubes, and orders over long pipes.
+- **Not tried by hand:** orders over long pipes. (Tests have the small and the largest cube.)
 
 ### Store Desk
 - **What:** shows everything in the chests and crates that you connect to it, with a search, and hands it out. What touches the desk belongs to it; for the rest you lay Storage Cable to Storage Interfaces that touch the chests. No power, no disks.
@@ -257,7 +257,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a tower of 22 blocks that presses a tunnel of plasma up into the sky and sends items through it to a dock on the Moon, on Mars or in the asteroid belt, and back. It replaces the freight that rockets took home.
 - **Also:** 9 stacks each way every 5 seconds. It takes megawatts: 40 MJ to open and 1 MW to hold.
 - **How to get it:** titanium shells and niobium-tin coils; link both ends with a Linking Tool.
-- **Not tried by hand:** a real one between two worlds. The tests have both ends in one world.
+- **Tried in the game:** one between home and the Moon, with loads both ways. Not yet: one to Mars or the belt, and a base that lives on it.
 
 ### Megawatts over land
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
