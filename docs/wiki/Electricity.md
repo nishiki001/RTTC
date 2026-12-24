@@ -349,8 +349,16 @@ It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine 
 
 **Makes something out of nothing.** Put one thing in, and it makes copies of it for as long as it has power. The original stays.
 
-- It takes **80 kW with 1000 V**, most of what a [steam turbine](Nuclear.md#steam-turbine) makes. With less it is slower.
-- One round takes 50 seconds with full power and gives:
+![A diamond between two jets of plasma, with its copy beside it](images/matter_fabricator.png)
+
+It is a chamber of 5 x 5 x 5 blocks:
+
+![Matter Fabricator](images/structures/matter_fabricator.png)
+
+- **Machine Casings** for the edges, **Glass** or Reinforced Glass for the walls, **Reactor Casings** in floor and roof with a **Copper Winding** in the middle of both.
+- Power comes in at a [Bank Terminal](Lightning.md#bank-terminal) in place of a casing in the edge of its floor. An **Item Hatch** there hands the copies to a pipe or chest.
+- **Every round costs 4 MJ**, and more power makes it faster: 50 seconds with the 80 kW of a [steam turbine](Nuclear.md#steam-turbine), 4 seconds with **1 MW**, the most that it takes. Ordinary cables carry up to 200 kW to each terminal, superconducting cable all of it.
+- One round gives:
 
 | Copies | How many |
 |---|---|

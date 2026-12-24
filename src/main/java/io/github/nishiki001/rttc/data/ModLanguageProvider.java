@@ -212,7 +212,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ, a Lithium Cell 4 MJ and a Niobium Cell 16 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Bank Terminals in its floor.");
         add("jei.rttc.bank_terminal", "Goes into the floor of a Battery Bank in place of a casing. Up to 200 kW go in or out through ordinary cables, with 100 or 1000 V as you choose on its screen. Superconducting cables have no limit.");
         add("block.rttc.matter_fabricator", "Matter Fabricator");
-        add("jei.rttc.matter_fabricator", "Makes copies of what you put in, out of nothing but 80 kW with 1000 V. The original isn't used up. It knows ores, gems and other things from the ground, but nothing that burns.");
+        add("jei.rttc.matter_fabricator", "A chamber of glass that makes copies of what floats in it, out of nothing but electricity. The original isn't used up. A round takes 4 MJ, however long that takes: 4 seconds with 1 MW, 50 seconds with 80 kW. Power comes in at Bank Terminals in its floor. It knows ores, gems and other things from the ground, but nothing that burns.");
+        add("message.rttc.matter_fabricator.empty", "Put in what it should copy");
+        add("message.rttc.matter_fabricator.nothing", "Can't copy %s");
+        add("message.rttc.matter_fabricator.no_terminal", "Needs a Bank Terminal in its floor");
+        add("message.rttc.matter_fabricator.no_power", "Needs power");
+        add("message.rttc.matter_fabricator.running", "Copying with %s kW");
         add("death.attack.rttc.shock", "%1$s touched a live wire");
         add("death.attack.rttc.shock.player", "%1$s touched a live wire while fighting %2$s");
         add("message.rttc.electric.too_long", "Too many cables: at most %s");

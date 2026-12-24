@@ -70,7 +70,7 @@ A windmill or two is enough for a workshop. A quarry needs up to 16 kW. This is 
 
 | 1000 V | 100 V |
 |---|---|
-| Quarry, Tesla Coil, Teleporter, Force Field Projector, Matter Fabricator, Mission Control | everything else |
+| Quarry, Tesla Coil, Teleporter, Force Field Projector, Mission Control | everything else |
 
 ## 4. Over long ways
 

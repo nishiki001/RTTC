@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
 import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlockEntity;
 import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
+import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
@@ -103,7 +104,6 @@ import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LampBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
-import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerPoleBlockEntity;
@@ -676,7 +676,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACCUMULATOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(ElectricPort.CAPABILITY, CHARGING_PAD.get(), (pad, side) -> pad.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LAMP.get(), (lamp, side) -> lamp.port);
-        for (var machine : List.of(SEED_PRESS, MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, ELECTROLYZER, RECYCLER, MATTER_FABRICATOR)) {
+        for (var machine : List.of(SEED_PRESS, MACERATOR, ELECTRIC_FURNACE, PLATE_PRESS, ELECTROLYZER, RECYCLER)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, machine.get(), (processor, side) -> processor.port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.get(), SidedInvWrapper::new);
         }

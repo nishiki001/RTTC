@@ -104,6 +104,12 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Crates that Burn What Is Too Much
 - **What:** sneak and right-click a crate twice, and its number turns red. When it is full, it burns what pipes and machines bring, so cobblestone never stops a quarry.
 
+### Matter Fabricator, Now a Chamber
+- **What:** was one small block, is now a glass chamber of 5 x 5 x 5. What it copies floats between two jets of plasma, and the copy grows beside it.
+- **Also:** a round costs 4 MJ as before, but more power makes it faster: up to 1 MW, a diamond every 4 seconds. So a fusion reactor has something to do.
+- **How to get it:** the controller costs what it did (a block of diamond, reactor casings, windings); around it casings, glass, 16 reactor casings and 2 copper windings.
+- **Not tried by hand:** a megawatt from a real reactor.
+
 ### Quantum Storage Device (QSD)
 - **What:** a cube of glass, 5, 7 or 9 blocks wide, with storage units inside for 8192 items and 64 kinds each. A terminal in the front shows it all, with the screen of the Store Desk. Item hatches take in, export ports send out.
 - **Also:** it has things made. A crafting port is linked with an Automatic Workbench; order something, and it sends the ingredients through your pipe and takes the result back, also over several workbenches in a row. One order at a time. Or let it always keep so many of something. Break the terminal, and everything stays in the item.

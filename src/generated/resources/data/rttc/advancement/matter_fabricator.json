@@ -3,14 +3,9 @@
   "criteria": {
     "done": {
       "conditions": {
-        "location": [
-          {
-            "block": "rttc:matter_fabricator",
-            "condition": "minecraft:block_state_property"
-          }
-        ]
+        "controller": "rttc:matter_fabricator"
       },
-      "trigger": "minecraft:placed_block"
+      "trigger": "rttc:multiblock_finished"
     }
   },
   "display": {

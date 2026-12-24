@@ -42,6 +42,7 @@ import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlock;
 import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlock;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
+import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlock;
 import io.github.nishiki001.rttc.content.factory.SkySignBlock;
 import io.github.nishiki001.rttc.content.farming.OddCropBlock;
 import io.github.nishiki001.rttc.content.field.LightBlock;
@@ -165,7 +166,6 @@ import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlock;
 import io.github.nishiki001.rttc.content.electric.LampBlock;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
-import io.github.nishiki001.rttc.content.electric.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlock;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PowerPoleBlock;
@@ -606,8 +606,8 @@ public final class ModBlocks {
     public static final DeferredBlock<ChargingPadBlock> CHARGING_PAD = ModRegistries.BLOCKS.register("charging_pad",
             () -> new ChargingPadBlock(electricMachine().noOcclusion().lightLevel(s -> s.getValue(ChargingPadBlock.LIT) ? 7 : 0)));
 
-    public static final DeferredBlock<ElectricMachineBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
-            () -> new ElectricMachineBlock(MatterFabricatorBlockEntity::new, () -> SoundEvents.BEACON_AMBIENT, electricMachine().lightLevel(s -> s.getValue(ElectricMachineBlock.LIT) ? 10 : 0)));
+    public static final DeferredBlock<MatterFabricatorBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
+            () -> new MatterFabricatorBlock(electricMachine().lightLevel(s -> s.getValue(MatterFabricatorBlock.LIT) ? 12 : 0)));
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));

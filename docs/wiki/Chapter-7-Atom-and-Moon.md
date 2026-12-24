@@ -40,7 +40,7 @@ Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1
 
 ## 4. What to do with it
 
-- The [Matter Fabricator](Electricity.md#matter-fabricator) makes copies of diamonds, one every 50 seconds with 80 kW.
+- The [Matter Fabricator](Electricity.md#matter-fabricator) makes copies of diamonds in a chamber of plasma, one every 50 seconds with 80 kW, and faster with more.
 - The [Force Field Projector](Electricity.md#force-field-projector) keeps monsters out of your whole base, for 40 kW.
 - A [nuke](Explosives.md) makes a lake.
 

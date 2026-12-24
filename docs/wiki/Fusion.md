@@ -86,4 +86,4 @@ What is left over: 2 mB a second. Pull it out of a fluid hatch with a pump if yo
 
 ## What to Do with 4 MW
 
-A [Core Laser](Core-Laser.md) takes 2 MW and brings up ore forever. A [Matter Fabricator](Electricity.md#matter-fabricator) takes 80 kW, so there is enough for a whole row of them.
+A [Core Laser](Core-Laser.md) takes 2 MW and brings up ore forever. A [Matter Fabricator](Electricity.md#matter-fabricator) takes up to 1 MW and copies a diamond every 4 seconds with that.
