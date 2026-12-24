@@ -35,9 +35,10 @@ public class EvaporatorTests {
         h.setBlock(roof, Blocks.STONE);
         IFluidHandler in = tank(h, middle.south(EvaporatorBlock.RADIUS)), side = tank(h, middle.east(EvaporatorBlock.RADIUS)), out = tank(h, outside);
         h.assertTrue(side.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "no water into the side");
-        h.assertTrue(in.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "water goes in at the back");
         int[] before = new int[1];
-        h.startSequence().thenIdle(25).thenExecute(() -> {
+        // light is worked out on a thread of its own, and tests run faster than that
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(!h.getLevel().canSeeSky(h.absolutePos(middle.above())), "shade")).thenExecute(() -> h.assertTrue(
+                in.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "water goes in at the back")).thenIdle(25).thenExecute(() -> {
             h.assertTrue(h.getBlockState(at).getValue(EvaporatorBlock.FILLED) && !h.getBlockState(at).getValue(EvaporatorBlock.LIT) && out.getFluidInTank(0).isEmpty(), "nothing warms it");
             h.setBlock(fire, Blocks.MAGMA_BLOCK);
         }).thenWaitUntil(() -> h.assertTrue(h.getBlockState(at).getValue(EvaporatorBlock.LIT), "should run")).thenExecute(() -> {
@@ -45,7 +46,7 @@ public class EvaporatorTests {
             h.assertTrue(made.is(ModFluids.BRINE.source) && made.getAmount() == EvaporatorBlockEntity.FIRE, "a fire makes " + made.getAmount());
             before[0] = made.getAmount();
             h.setBlock(roof, Blocks.AIR);
-        }).thenExecuteAfter(20, () -> {
+        }).thenWaitUntil(() -> h.assertTrue(h.getLevel().canSeeSky(h.absolutePos(middle.above())), "sun")).thenExecute(() -> before[0] = out.getFluidInTank(0).getAmount()).thenExecuteAfter(20, () -> {
             int made = out.getFluidInTank(0).getAmount() - before[0];
             h.assertTrue(made == EvaporatorBlockEntity.FIRE + EvaporatorBlockEntity.SUN, "sun and fire make " + made);
             h.setBlock(fire, Blocks.AIR);
