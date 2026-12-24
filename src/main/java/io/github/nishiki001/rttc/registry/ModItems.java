@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.collider.BlackHoleItem;
 import io.github.nishiki001.rttc.content.news.NewspaperItem;
 import io.github.nishiki001.rttc.content.road.Bicycle;
@@ -357,6 +358,7 @@ public final class ModItems {
     public static final DeferredItem<Item> CHEESE = ModRegistries.ITEMS.registerSimpleItem("cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build()));
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
     public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<PogoStickItem> POGO_STICK = ModRegistries.ITEMS.registerItem("pogo_stick", PogoStickItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> TRAMPOLINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRAMPOLINE, DyedBlock.item());
     public static final DeferredItem<BlockItem> CAROUSEL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CAROUSEL);
     public static final DeferredItem<BlockItem> WATER_SLIDE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_SLIDE, DyedBlock.item());

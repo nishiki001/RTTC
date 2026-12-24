@@ -2073,6 +2073,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** Two halves of cloth on a frame; its middle hangs above the player. */
     private void hangGlider() {
+        BlockModelBuilder pogo = part("pogo_stick", "steel_block").texture("metal", mcLoc("block/iron_block")).texture("red", mcLoc("block/red_wool"));
+        box(pogo, "#metal", 7, 5, 7, 9, 16, 9);
+        box(pogo, "#red", 3, 14, 7, 7, 16, 9);
+        box(pogo, "#red", 9, 14, 7, 13, 16, 9);
+        box(pogo, "#red", 4, 5, 7, 7, 6, 11);
+        box(pogo, "#red", 9, 5, 7, 12, 6, 11);
+        BlockModelBuilder pogoFoot = part("pogo_stick_foot", "steel_block").texture("metal", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
+        box(pogoFoot, "#metal", 7.5F, 2, 7.5F, 8.5F, 10, 8.5F);
+        box(pogoFoot, "#dark", 7, 0, 7, 9, 2, 9);
         BlockModelBuilder glider = part("hang_glider", "hang_glider").texture("cloth", modLoc("block/hang_glider")).texture("wood", mcLoc("block/oak_planks"));
         for (int side = -1; side <= 1; side += 2) {
             int from = side < 0 ? -14 : 8;

@@ -256,10 +256,13 @@ public final class RTTCClient {
         modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
             if (e.getSkin(skin) instanceof PlayerRenderer renderer) {
                 renderer.addLayer(new HangGliderLayer(renderer));
+                renderer.addLayer(new PogoStickLayer(renderer));
             }
         }));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(HangGliderLayer.WING);
+            e.register(PogoStickLayer.STICK);
+            e.register(PogoStickLayer.FOOT);
             e.register(SwingRenderer.SEAT);
             e.register(SearchlightRenderer.LAMP);
             e.register(SearchlightRenderer.LIT);
@@ -375,6 +378,7 @@ public final class RTTCClient {
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
+        NeoForge.EVENT_BUS.addListener(PogoBounce::onPlayerTick);
         FlashPayload.clientHandler = FlashRenderer::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
         NeoForge.EVENT_BUS.addListener(FountainJetRenderer::afterWater);

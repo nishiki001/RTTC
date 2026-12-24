@@ -205,6 +205,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("bowling_ball", modLoc("block/bowling_ball"));
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
+        basicItem(ModItems.POGO_STICK.get()).transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).scale(0).end().transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).scale(0).end().end(); // a layer draws it
         basicItem(ModItems.RAW_PIZZA.get());
         basicItem(ModItems.CHEESE.get());
         simpleBlockItem(ModBlocks.LAVA_GENERATOR.get());

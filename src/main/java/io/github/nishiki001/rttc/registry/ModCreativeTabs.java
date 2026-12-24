@@ -134,6 +134,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CONFETTI.get());
                         out.accept(ModItems.FLARE.get());
                         out.accept(ModItems.HANG_GLIDER.get());
+                        out.accept(ModItems.POGO_STICK.get());
                         out.accept(ModItems.RAW_PIZZA.get());
                         out.accept(ModItems.CHEESE.get());
                         out.accept(ModItems.PIZZA.get());

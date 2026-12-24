@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.news.News;
 import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
@@ -114,6 +115,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(Moon::onTreeGrow);
         NeoForge.EVENT_BUS.addListener(Moon::onBonemeal);
         NeoForge.EVENT_BUS.addListener(HangGliderItem::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(PogoStickItem::onFall);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LightningTowers::onLightning); // only if nobody cancelled it
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Graves::onDrops);
         NeoForge.EVENT_BUS.addListener(SleepingBagBlock::onSetSpawn);

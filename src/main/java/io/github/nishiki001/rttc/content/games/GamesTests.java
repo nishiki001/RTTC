@@ -27,6 +27,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -406,5 +407,37 @@ public final class GamesTests {
             h.assertTrue(glider.isRemoved() && back.is(ModItems.BALSA_GLIDER) && back.has(DataComponents.DYED_COLOR), "should be in the pocket again");
             h.assertTrue(best >= 3 && best <= 7, "should know how far it came, " + best);
         });
+    }
+
+    /** As high as it says, higher each time with the key held and lower without; and its rider doesn't get hurt. */
+    @GameTest(template = "empty")
+    public static void pogoStickBounces(GameTestHelper h) {
+        for (double height : new double[] {1, 3, PogoStickItem.HIGHEST}) {
+            double y = 0;
+            for (double speed = PogoStickItem.speed(height); speed > 0; speed = (speed - 0.08) * 0.98) {
+                y += speed;
+            }
+            h.assertTrue(Math.abs(y - height) < 0.3, "should go " + height + " high, went " + y);
+        }
+        double height = 1.25;
+        for (int i = 0; i < 6; i++) {
+            height = PogoStickItem.height(height, true);
+        }
+        h.assertTrue(height == PogoStickItem.HIGHEST, "six bounces to the top, got " + height);
+        int bounces = 0;
+        for (; height > 0; bounces++) {
+            height = PogoStickItem.height(height, false);
+        }
+        h.assertTrue(bounces > 3 && bounces < 8 && PogoStickItem.height(0.5, true) == 0, "comes to rest after " + bounces);
+
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        LivingFallEvent without = new LivingFallEvent(player, 10, 1), with = new LivingFallEvent(player, 10, 1), deep = new LivingFallEvent(player, 30, 1);
+        PogoStickItem.onFall(without);
+        player.setItemInHand(InteractionHand.OFF_HAND, ModItems.POGO_STICK.toStack());
+        PogoStickItem.onFall(with);
+        PogoStickItem.onFall(deep);
+        h.getLevel().getServer().getPlayerList().remove(player);
+        h.assertTrue(without.getDistance() == 10 && with.getDistance() == 0 && deep.getDistance() == 18, "it catches 12 blocks of a fall");
+        h.succeed();
     }
 }

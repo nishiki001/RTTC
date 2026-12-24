@@ -671,3 +671,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the **Micro Black Hole** is for throwing. It pulls in all monsters and loose items around it for 6 seconds, crushes the monsters and leaves their drops in a heap. People, animals, bosses and blocks are safe.
 - **How to get it:** after the fusion reactor: 95 Niobium-Tin Coils and 59 Titanium Shells. Each crash costs 100 MJ.
 - **Tried in the game:** the beams at full speed, and a black hole with eight monsters and loose items around it. Not yet: with the power of a real fusion reactor, and by several players.
+
+### Pogo Stick
+- **What:** hold it and jump. With the jump key down, every bounce is higher than the last, up to 7 blocks.
+- **Also:** falls of up to 15 blocks don't hurt while you hold it, and others see you on it.
+- **How to get it:** sticks, an iron ingot and a slimeball, so from the first day.
+- **Tried in the game:** seven bounces with the key held, without a scratch. Not yet: with other players watching, or over a landscape.

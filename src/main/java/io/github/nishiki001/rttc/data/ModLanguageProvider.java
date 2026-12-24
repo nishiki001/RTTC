@@ -672,6 +672,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.raw_pizza", "Raw Pizza");
         add("item.rttc.hang_glider", "Hang Glider");
         add("tooltip.rttc.hang_glider", "Hold it while you fall");
+        add("item.rttc.pogo_stick", "Pogo Stick");
+        add("tooltip.rttc.pogo_stick", "Hold it and jump");
+        add("jei.rttc.pogo_stick", "Hold it in either hand and jump. Keep the jump key down, and every bounce is higher than the last, up to 7 blocks. Sneak to stop. Falls of up to 15 blocks don't hurt.");
         add("message.rttc.lightning_tower.calm", "Waits for a thunderstorm. Then lightning strikes about every %s seconds and brings %s MJ");
         add("message.rttc.lightning_tower.storm", "Draws lightning about every %s seconds. Each brings %s MJ");
         add("message.rttc.lightning_tower.incomplete", "Something of the tower is missing");

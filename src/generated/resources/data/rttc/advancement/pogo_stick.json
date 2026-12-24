@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:pogo_stick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.pogo_stick.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:pogo_stick"
+    },
+    "title": {
+      "translate": "advancements.rttc.pogo_stick.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

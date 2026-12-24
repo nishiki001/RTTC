@@ -493,6 +493,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] BB. **Lava Lamp:** a second lamp for a table, with wax that goes up and down.
 - [x] CC. **Printing Press:** a newspaper about what happened in your own world.
 - [x] DD. **Particle Collider:** a ring 25 blocks wide for after fusion, and the Micro Black Hole that comes out of it.
+- [x] EE. **Pogo Stick:** bounces up to 7 blocks high.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -104,6 +104,18 @@ A Crafting Table, a Leather and a String. **Right-click with it, and a crafting 
 
 **Hold it in either hand while you fall**: it stops the fall within a few blocks and carries you where you look, 9 blocks a second, while you sink slowly. From a height of 10 blocks you get about 50 blocks far. Jump off a cliff, a [balloon](Balloon.md) or a [launch pad](Factory.md#launch-pad), or let the [steam cannon](Steam.md#steam-cannon) shoot you. It never lifts you, and it doesn't work in water or [on the Moon](Moon.md), where there is no air.
 
+## Pogo Stick
+
+| | | |
+|---|---|---|
+| Stick | Stick | Stick |
+| | Iron Ingot | |
+| | Slimeball | |
+
+**Hold it in either hand and jump.** Keep the jump key down, and every bounce is higher than the last, up to **7 blocks**. Let go of it, and they get lower until you stand. Sneak to stop at once. It takes 12 blocks off every fall, so your own bounces never hurt.
+
+![Bouncing on a pogo stick](images/pogo_stick.png)
+
 ## Diving Helmet
 
 Holds air for **5 minutes** under water. It fills up in 10 seconds once your head is above water. The bar on it shows how much is left. As armour it is as good as an iron helmet.
