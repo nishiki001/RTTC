@@ -773,3 +773,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it catches whatever walks through it at night, and the monster only runs when it sees a player or a villager.
 - **How to get it:** logs, planks and a wooden shaft.
 - **Tried in the game:** a zombie and a husk in two wheels on one shaft turned a saw, running after a villager. Not yet: luring one in at night by hand, a creeper in it, and leaving and coming back.
+
+### Laser Satellite
+- **What:** launch it from your hand, then point the Target Marker at something, and a beam from the sky burns a shaft down to bedrock.
+- **Also:** 10 minutes of charging after each shot; obsidian, force fields and chests stop it; several satellites give several shots.
+- **How to get it:** titanium, a mining laser and solar panels; the marker needs a moon crystal.
+- **Tried in the game:** launched by hand, fired by hand from 15 blocks away; warning line, beam and shaft are right. Not yet: a Wither, the Moon, protected land, other players watching, and the sound.

@@ -1387,6 +1387,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.alarm", "Howls as long as it gets a redstone signal, and is heard 64 blocks away. Right-click to change the sound.");
         add("item.rttc.sunshine_rocket", "Sunshine Rocket");
         add("item.rttc.storm_rocket", "Storm Rocket");
+        add("item.rttc.laser_satellite", "Laser Satellite");
+        add("item.rttc.target_marker", "Target Marker");
+        add("entity.rttc.satellite_rocket", "Laser Satellite");
+        add("entity.rttc.satellite_beam", "Laser Satellite");
+        add("jei.rttc.laser_satellite", "Right-click the ground under the open sky, and it flies up and stays above this world. Then point a Target Marker at something. After each shot it charges in the sun for 10 minutes.");
+        add("jei.rttc.target_marker", "Point it at something up to 160 blocks away and right-click: after 2 seconds the beam of your Laser Satellite burns a hole 5 blocks wide and up to 120 deep. Nothing is left of the blocks. Obsidian, a force field and whatever has something inside stop it. Sneak and right-click to see how your satellites are doing.");
+        add("message.rttc.satellite.arrived", "Your satellite is up there, and charged");
+        add("message.rttc.satellite.none", "You have no Laser Satellite above this world");
+        add("message.rttc.satellite.ready", "%s of %s satellites charged");
+        add("message.rttc.satellite.charging", "Your satellites are charging: %s s to go");
+        add("message.rttc.satellite.protected", "A force field protects this place");
+        add("message.rttc.satellite.fire", "Stand back!");
         add("entity.rttc.weather_rocket", "Weather Rocket");
         add("jei.rttc.sunshine_rocket", "Right-click the ground under the open sky: it ends rain and storms, and the next day stays dry.");
         add("jei.rttc.storm_rocket", "Right-click the ground under the open sky: it brings a thunderstorm for ten minutes. Mind your wooden shafts!");

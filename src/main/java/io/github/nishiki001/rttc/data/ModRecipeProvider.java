@@ -584,6 +584,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.STEAM_CANNON)
                 .pattern("P P").pattern("PTP").pattern("CCC").define('P', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('C', ModItems.BRONZE_CASING)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LASER_SATELLITE).pattern("PCP").pattern("SLS").pattern("PFP").define('P', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
+                .define('S', ModBlocks.SOLAR_PANEL).define('L', ModItems.MINING_LASER).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_laser", has(ModItems.MINING_LASER)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.TARGET_MARKER).pattern("  M").pattern(" C ").pattern("P  ").define('M', ModItems.MOON_CRYSTAL).define('C', ModItems.CIRCUIT)
+                .define('P', ModTags.STEEL_PLATES).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SUNSHINE_ROCKET).pattern(" P ").pattern("GSG").pattern("GFG").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GUNPOWDERS)
                 .define('S', Tags.Items.DUSTS_GLOWSTONE).define('F', Items.FIREWORK_ROCKET).unlockedBy("has_rocket", has(Items.FIREWORK_ROCKET)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORM_ROCKET).pattern(" P ").pattern("GWG").pattern("GFG").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GUNPOWDERS)

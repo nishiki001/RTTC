@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "minecraft:firework_rocket"
+    },
+    "L": {
+      "item": "rttc:mining_laser"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "item": "rttc:solar_panel"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "SLS",
+    "PFP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:laser_satellite"
+  }
+}

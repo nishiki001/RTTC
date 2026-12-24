@@ -299,6 +299,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),
                 task("moon_ruin", "moon_landing", ModBlocks.MOON_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MOON_LOOT), "Not the First", "Find out who was on the moon before you"),
                 task("moon_boots", "moon", ModItems.MOON_BOOTS, has(ModItems.MOON_BOOTS), "One Giant Leap", "Make moon boots, and jump"),
+                goal("laser_satellite", "moon", ModItems.LASER_SATELLITE, has(ModItems.LASER_SATELLITE), "Eye in the Sky", "Make a laser satellite"),
                 task("balloon", "hot_air_balloon", ModItems.BALLOON, has(ModItems.BALLOON), "When Pigs Fly", "Fill a balloon with helium or deuterium. A pig needs three"),
                 task("airship", "hot_air_balloon", ModItems.AIRSHIP, has(ModItems.AIRSHIP), "Whole Lotta Lift", "Build an airship for you and three friends"),
                 task("road_car", "asphalt", ModItems.ROAD_CAR, has(ModItems.ROAD_CAR), "Are We There Yet?", "Build a road car"),

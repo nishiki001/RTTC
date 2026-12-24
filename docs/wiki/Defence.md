@@ -147,6 +147,38 @@ Sneak or press Esc to stop. When something hits you, you are back at once.
 - It needs 100 V and 200 W, and waits during the day. Under a roof it always shines.
 - A redstone signal turns it off.
 
+## Laser Satellite
+
+![The beam of a laser satellite](images/satellite.png)
+
+**A beam from space, wherever you point.** For after your first trip to [the Moon](Moon.md).
+
+**Laser Satellite**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Circuit | Titanium Plate |
+| Solar Panel | Mining Laser | Solar Panel |
+| Titanium Plate | Firework Rocket | Titanium Plate |
+
+**Target Marker**
+
+| | | |
+|---|---|---|
+| | | Moon Crystal |
+| | Circuit | |
+| Steel Plate | | |
+
+1. **Right-click the ground** with the satellite, under the open sky. It flies up, stays above this world and is yours alone.
+2. **Point the marker** at something up to 160 blocks away and right-click.
+3. A thin red line shows where it will hit. **You have 2 seconds to get out of there.** Then it burns for 6 seconds.
+
+- It burns a **shaft 5 blocks wide and up to 120 deep**, from the grass to the diamonds. The blocks are gone, so don't point it at ore.
+- Whatever stands in it takes **up to 240 damage**, armour or not. Three of them are enough for a Wither.
+- **Obsidian** stops it, and so do bedrock, [force fields](Electricity.md#force-field-projector) and everything with something inside, such as chests and machines. It shines through water.
+- After a shot a satellite **charges for 10 minutes**. More satellites mean more shots in a row. Sneak and right-click with the marker to see how they are doing.
+- It works wherever there is a sky, on the Moon too, but there it needs satellites of its own.
+
 ## Raid Siren
 
 | | | |

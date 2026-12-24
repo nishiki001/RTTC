@@ -2,12 +2,7 @@ package io.github.nishiki001.rttc.content.weather;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,20 +28,7 @@ public class WeatherRocketItem extends Item implements ProjectileItem {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (context.getLevel() instanceof ServerLevel level) {
-            Player player = context.getPlayer();
-            Vec3 at = context.getClickLocation().add(Vec3.atLowerCornerOf(context.getClickedFace().getNormal()).scale(0.3));
-            WeatherRocket rocket = new WeatherRocket(level, at, context.getItemInHand());
-            rocket.setOwner(player);
-            level.addFreshEntity(rocket);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.AMBIENT, 3, 0.7F);
-            context.getItemInHand().consume(1, player);
-            if (player != null) {
-                player.awardStat(Stats.ITEM_USED.get(this));
-                player.getCooldowns().addCooldown(this, COOLDOWN);
-            }
-        }
-        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+        return SkyRocket.launch(context, COOLDOWN, WeatherRocket::new);
     }
 
     @Override

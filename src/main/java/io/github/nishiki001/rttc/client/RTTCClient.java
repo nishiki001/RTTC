@@ -97,6 +97,8 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
             e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
+            e.registerEntityRenderer(ModEntities.SATELLITE_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
+            e.registerEntityRenderer(ModEntities.SATELLITE_BEAM.get(), SatelliteBeamRenderer::new);
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
             e.registerEntityRenderer(ModEntities.NUKE_BLAST.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);

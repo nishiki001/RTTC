@@ -315,6 +315,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ENDER_POUCH.get());
                         out.accept(ModItems.SUNSHINE_ROCKET.get());
                         out.accept(ModItems.STORM_ROCKET.get());
+                        out.accept(ModItems.LASER_SATELLITE.get());
+                        out.accept(ModItems.TARGET_MARKER.get());
                         out.accept(ModItems.BLACK_HOLE.get());
                         out.accept(ModItems.CABLE_CAR_STATION.get());
                         out.accept(ModItems.CABLE_PYLON.get());

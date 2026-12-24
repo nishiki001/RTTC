@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:moon_crystal"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "  M",
+    " C ",
+    "P  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:target_marker"
+  }
+}

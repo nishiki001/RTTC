@@ -376,6 +376,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SUNSHINE_ROCKET.get());
         basicItem(ModItems.BLACK_HOLE.get());
         basicItem(ModItems.STORM_ROCKET.get());
+        basicItem(ModItems.LASER_SATELLITE.get());
+        handheldItem(ModItems.TARGET_MARKER.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
         simpleBlockItem(ModBlocks.TELEGRAPH.get());
         simpleBlockItem(ModBlocks.TELEGRAPH_POLE.get());
