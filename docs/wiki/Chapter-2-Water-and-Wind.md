@@ -16,6 +16,7 @@ That is all. There are no gears and no other rules, but one: **if the machines n
 | Source | Nm | rad/s |
 |---|---|---|
 | [Water wheel](Water-Power.md) | 200 | 1 |
+| [Horse mill](Water-Power.md#horse-mill), with an animal and no river | 100 or 200 | 1 |
 | [Windmill](Wind-Power.md) | up to 600 | 2 |
 
 **Right-click any of it with an empty hand**, and it says how much is made and how much is used. Do that first whenever something stands still.

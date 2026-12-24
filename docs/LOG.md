@@ -533,3 +533,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **How to get it:** steel plates, circuits and two electric furnaces for the controller, then about 70 machine casings, fire bricks, glass and six blocks of coal.
 - **Tried in the game:** running from an accumulator, by day and by night, with its screen. Not yet: at full power from a real power plant, and with pipes.
 - **Under the hood:** it shares its frame with the Matter Fabricator and the Electrolysis Hall now, instead of a third copy of the same code.
+
+### Horse Mill
+- **What:** lead a horse, cow, sheep or pig to it and right-click, and it walks around the post and turns your shafts. For a base without a river.
+- **Also:** a horse is as strong as a water wheel, a cow half as strong. It only walks while the shafts turn. Sneak and right-click to let it go.
+- **How to get it:** logs, planks and two wooden shafts, so as early as the water wheel.
+- **Tried in the game:** a horse and a cow at their mills, the horse driving a saw. Not yet: tying one up by hand with a real lead; only the automatic tests do that.

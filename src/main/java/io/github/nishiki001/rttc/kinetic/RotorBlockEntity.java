@@ -28,7 +28,7 @@ public abstract class RotorBlockEntity extends BlockEntity implements KineticMac
     /** Finds out how much power there is. Returns false, and changes nothing, if some of the surroundings aren't loaded. */
     protected abstract boolean check(ServerLevel level);
 
-    void serverTick() {
+    public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         long time = level.getGameTime() + (this.worldPosition.hashCode() & 0xFF); // not all in the same tick
         if (!this.checked || time % this.checkInterval == 0) {

@@ -28,6 +28,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Gearbox | Connects all 6 sides: corners, splits and crossings |
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm at 1 rad/s |
+| Horse Mill | Makes 100 or 200 Nm at 1 rad/s, without water, see [below](#horse-mill) |
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
@@ -59,6 +60,26 @@ Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit t
   JEI are for 1 rad/s.
 - Water wheels and windmills **can't share shafts**: they jam each other and nothing turns. Give each its own line, or part them with an
   open clutch.
+
+## Horse Mill
+
+![A horse walks around the mill and turns a saw](images/horse_mill.png)
+
+**No river near your base?** Let an animal do it. The mill turns as fast as a water wheel, so both can share shafts.
+
+1. Place it on flat ground with **3 free blocks on every side**, so 7 x 7. The ground must be solid all around, and high enough above it for the animal.
+2. Put an animal on a **lead**, walk to the mill and right-click it. The animal starts to walk, and the mill keeps the lead.
+3. Continue with shafts **above or below** it. A gearbox takes the power around the corner, over the animal's head or under the floor.
+
+| Animal | Power |
+|---|---|
+| Horse, Donkey, Mule, Llama, Camel, or another one as wide | 200 Nm |
+| Cow, Sheep, Pig, Goat | 100 Nm |
+
+- Chickens, wolves, cats and young animals are too small.
+- **Sneak and right-click** to let the animal go. You get the lead back. You can also just take it away with another lead.
+- It only walks while the shafts turn, it never tires, and it needs no food.
+- Recipe: [Shafts and machines](Recipes.md#shafts-and-machines).
 
 ## Bellows
 

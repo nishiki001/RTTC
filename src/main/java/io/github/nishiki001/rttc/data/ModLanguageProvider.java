@@ -60,6 +60,11 @@ public class ModLanguageProvider extends LanguageProvider {
             add("block.rttc." + material.prefix + "_clutch", material.englishName + " Clutch");
         }
         add("block.rttc.water_wheel", "Water Wheel");
+        add("block.rttc.horse_mill", "Horse Mill");
+        add("jei.rttc.horse_mill", "Lead an animal to it and right-click. The animal walks around it and turns the shaft above or below the mill: a horse with 200 Nm, a cow, sheep or pig with 100 Nm. It needs 7 x 7 blocks of flat, free ground. Sneak and right-click to let it go.");
+        add("message.rttc.horse_mill.no_animal", "Lead an animal to it and right-click");
+        add("message.rttc.horse_mill.blocked", "The animal needs 7 x 7 blocks of flat, free ground");
+        add("message.rttc.horse_mill.too_small", "%s is too small for this");
         add("block.rttc.windmill", "Windmill");
         add("block.rttc.saw", "Saw");
         add("block.rttc.automatic_workbench", "Automatic Workbench");

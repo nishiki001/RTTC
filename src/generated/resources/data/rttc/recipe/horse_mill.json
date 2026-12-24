@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "rttc:wooden_shaft"
+    }
+  },
+  "pattern": [
+    "LSL",
+    " S ",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:horse_mill"
+  }
+}

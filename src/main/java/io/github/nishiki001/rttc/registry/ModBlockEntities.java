@@ -84,6 +84,7 @@ import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.FanBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.HorseMillBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
@@ -208,6 +209,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterWheelBlockEntity>> WATER_WHEEL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("water_wheel",
                     () -> BlockEntityType.Builder.of(WaterWheelBlockEntity::new, ModBlocks.WATER_WHEEL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HorseMillBlockEntity>> HORSE_MILL =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("horse_mill",
+                    () -> BlockEntityType.Builder.of(HorseMillBlockEntity::new, ModBlocks.HORSE_MILL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindmillBlockEntity>> WINDMILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("windmill",

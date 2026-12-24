@@ -72,6 +72,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("metal_chest", "plate", ModBlocks.METAL_CHESTS.get(ChestMetal.IRON), has(ModBlocks.METAL_CHESTS.values().toArray(ItemLike[]::new)),
                         "More Room", "Make a chest from metal plates"),
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
+                task("horse_mill", "iron", ModBlocks.HORSE_MILL, placed(ModBlocks.HORSE_MILL.get()), "One Horsepower", "Set up a horse mill and lead an animal to it"),
                 task("saw", "water_wheel", ModBlocks.SAW, placed(ModBlocks.SAW.get()), "Six Planks a Log", "Set up a saw and turn it with a shaft"),
                 task("dynamite", "iron", ModItems.DYNAMITE, has(ModItems.DYNAMITE), "Fire in the Hole", "Make dynamite, and mind your fingers"),
                 task("flare", "dynamite", ModItems.FLARE, has(ModItems.FLARE), "Over Here!", "Make signal flares, so that your friends find you"),

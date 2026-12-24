@@ -179,6 +179,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             clutch(material);
         }
         waterWheel();
+        horseMill();
         windmill();
         saw();
         millstone();
@@ -639,6 +640,34 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 builder.uvs(2, 16 - to, 14, 16 - from).texture("#plate");
             }
         }).end();
+    }
+
+    private void horseMill() {
+        BlockModelBuilder post = horseMillPost("horse_mill"), item = horseMillPost("horse_mill_item");
+        simpleBlock(ModBlocks.HORSE_MILL.get(), post);
+        beam(item, -4, 12);
+        beam(item, 12, 20);
+        // drawn half a block out, so that it ends where the animal's side is
+        BlockModelBuilder beam = models().withExistingParent("horse_mill_beam", mcLoc("block/block")).texture("particle", mcLoc("block/spruce_planks")).texture("beam", mcLoc("block/spruce_planks"));
+        beam(beam, -10, 6);
+        beam(beam, 6, 22);
+        beam(beam, 22, 32);
+        beam.element().from(29, 9.5F, 2).to(32, 13.5F, 14).allFaces((side, face) -> face.texture("#beam").uvs(0, 0, side.getAxis() == Direction.Axis.X ? 12 : 3, side.getAxis() == Direction.Axis.Y ? 12 : 4)).end();
+    }
+
+    /** A piece of the beam, up to 16 long. Outside the block a face has to be told which part of the texture it shows. */
+    private static void beam(BlockModelBuilder model, float from, float to) {
+        model.element().from(from, 10, 6.5F).to(to, 13, 9.5F).allFaces((side, face) -> face.texture("#beam").uvs(0, 5, side.getAxis() == Direction.Axis.X ? 3 : to - from, 8)).end();
+    }
+
+    private BlockModelBuilder horseMillPost(String name) {
+        BlockModelBuilder post = models().withExistingParent(name, mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks"))
+                .texture("post", mcLoc("block/oak_log")).texture("iron", mcLoc("block/iron_block")).texture("beam", mcLoc("block/spruce_planks"));
+        box(post, "#wood", 2, 0, 2, 14, 2, 14);
+        box(post, "#post", 5, 2, 5, 11, 16, 11);
+        box(post, "#iron", 4.5F, 13, 4.5F, 11.5F, 14, 11.5F);
+        box(post, "#iron", 4.5F, 9, 4.5F, 11.5F, 10, 11.5F);
+        return post;
     }
 
     private void waterWheel() {
