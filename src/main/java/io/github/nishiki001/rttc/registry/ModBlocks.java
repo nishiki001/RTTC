@@ -117,6 +117,7 @@ import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
+import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlock;
 import io.github.nishiki001.rttc.content.geothermal.HeatExchangerBlock;
 import io.github.nishiki001.rttc.content.geothermal.WellPipeBlock;
@@ -691,6 +692,8 @@ public final class ModBlocks {
     public static final DeferredBlock<AlarmBlock> ALARM = ModRegistries.BLOCKS.register("alarm",
             () -> new AlarmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(AlarmBlock.POWERED) ? 9 : 0)));
+    public static final DeferredBlock<TowerBellBlock> TOWER_BELL = ModRegistries.BLOCKS.register("tower_bell",
+            () -> new TowerBellBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(3, 6).sound(SoundType.ANVIL).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<StationClockBlock> STATION_CLOCK = ModRegistries.BLOCKS.register("station_clock",
             () -> new StationClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> 6)));
     public static final DeferredBlock<KeypadBlock> KEYPAD = ModRegistries.BLOCKS.register("keypad",

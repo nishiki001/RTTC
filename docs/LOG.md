@@ -520,3 +520,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** dye gives it a coloured light, and with a sequencer you can make a water show to music.
 - **How to get it:** copper plates, glowstone and redstone, four at a time.
 - **Tried in the game:** a pool with 21 of them, by day and by night. Not yet: a show with the sequencer.
+
+### Tower Bell
+- **What:** a big bronze bell that swings and is heard 160 blocks away. Nine station clocks in a square already make a big clock, so now you can build a clock tower.
+- **Also:** ring it by hand or with redstone. Sneak and right-click, and it strikes at dawn, noon, evening and midnight.
+- **How to get it:** bronze plates, treated planks and an iron ingot, so early.
+- **Tried in the game:** hung in a tower and rung by redstone. Not yet: how it sounds. I can't hear it, so please listen whether it is too loud.

@@ -154,6 +154,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.NOTICE_BOARD.get());
         simpleBlockItem(ModBlocks.ALARM.get());
         simpleBlockItem(ModBlocks.STATION_CLOCK.get());
+        withExistingParent("tower_bell", modLoc("block/tower_bell_item"));
         simpleBlockItem(ModBlocks.RACE_POST.get()).transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, -3.5F, 0).scale(0.45F).end();
         simpleBlockItem(ModBlocks.KEYPAD.get());
         basicItem(ModItems.STEEL_DOOR.get());

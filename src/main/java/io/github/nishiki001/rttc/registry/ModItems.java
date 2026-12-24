@@ -509,6 +509,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MAP_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAP_BOARD);
     public static final DeferredItem<BlockItem> NOTICE_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NOTICE_BOARD);
     public static final DeferredItem<BlockItem> ALARM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALARM);
+    public static final DeferredItem<BlockItem> TOWER_BELL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TOWER_BELL);
     public static final DeferredItem<BlockItem> STATION_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STATION_CLOCK);
     public static final DeferredItem<BlockItem> KEYPAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));

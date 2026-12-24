@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rttc:block/tower_bell"
+    },
+    "axis=z": {
+      "model": "rttc:block/tower_bell",
+      "y": 90
+    }
+  }
+}

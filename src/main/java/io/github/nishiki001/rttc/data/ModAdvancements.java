@@ -168,6 +168,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("volt_suit", "accumulator", ModItems.VOLT_CHESTPLATE, wearing(ModItems.VOLT_SUIT), "Live Wire", "Wear a whole Volt Suit"),
                 goal("eclipse_suit", "volt_suit", ModItems.ECLIPSE_CHESTPLATE, wearing(ModItems.ECLIPSE_SUIT), "Total Eclipse", "Wear a whole Eclipse Suit"),
                 task("station_clock", "steam_engine", ModItems.STATION_CLOCK, placed(ModBlocks.STATION_CLOCK.get()), "Right on Time", "Hang up a station clock"),
+                task("tower_bell", "station_clock", ModItems.TOWER_BELL, placed(ModBlocks.TOWER_BELL.get()), "For Whom It Tolls", "Hang a bell in a tower"),
                 task("canned_food", "steam_engine", ModItems.CANNED_FOOD, has(ModItems.CANNED_FOOD), "Best Before: Never", "Put food into tin cans"),
                 task("gauge", "steam_engine", ModItems.GAUGE, placed(ModBlocks.GAUGE.get()), "How Full Is It?", "Hang a gauge on something"),
                 task("steam_cannon", "steam_engine", ModItems.STEAM_CANNON, placed(ModBlocks.STEAM_CANNON.get()), "Air Mail", "Set up a steam cannon"),

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BBB",
+    "BIB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:tower_bell"
+  }
+}

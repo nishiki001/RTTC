@@ -266,4 +266,32 @@ public final class GaugeTests {
         h.assertTrue(Reading.of(h.getLevel(), h.absolutePos(pipe)).equals(new Reading(0.05, "60/m", Component.translatable("message.rttc.gauge.pipe", 60))), "60 items, not " + Reading.of(h.getLevel(), h.absolutePos(pipe)));
         h.succeed();
     }
+
+    /** Six strokes when a new quarter of the day begins, twelve at noon, and none when it has only just begun to look. */
+    @GameTest(template = "empty")
+    public static void towerBellStrikesTheHours(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 3, 3);
+        h.setBlock(pos, ModBlocks.TOWER_BELL.get().defaultBlockState().setValue(TowerBellBlock.STRIKES, true));
+        TowerBellBlockEntity bell = h.getBlockEntity(pos);
+        h.assertTrue(strokes(bell, 5) == 0, "has only just begun to look");
+        h.assertTrue(strokes(bell, 6) == 6, "dawn");
+        h.assertTrue(strokes(bell, 9) == 0, "nothing at nine");
+        h.assertTrue(strokes(bell, 12) == 12, "noon");
+        h.assertTrue(strokes(bell, 18) == 6, "evening");
+        h.assertTrue(strokes(bell, 0) == 12, "midnight");
+        bell.startOver();
+        h.assertTrue(strokes(bell, 6) == 0, "starts over");
+        h.setBlock(pos.above(), Blocks.REDSTONE_BLOCK);
+        h.assertBlockProperty(pos, TowerBellBlock.POWERED, true);
+        h.succeed();
+    }
+
+    /** After twenty looks at the same hour. */
+    private static int strokes(TowerBellBlockEntity bell, int hour) {
+        int before = bell.rung();
+        for (int i = 0; i < 20; i++) {
+            bell.look(hour);
+        }
+        return bell.rung() - before;
+    }
 }

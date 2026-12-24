@@ -130,6 +130,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.FOUNTAIN_JET.get(), context -> new FountainJetRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.TOWER_BELL.get(), context -> new TowerBellRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.LIGHTHOUSE.get(), context -> new LighthouseRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
@@ -267,6 +268,7 @@ public final class RTTCClient {
             e.register(BulldozerRenderer.BODY);
             e.register(BulldozerRenderer.BLADE);
             e.register(DrawbridgeRenderer.DECK);
+            e.register(TowerBellRenderer.BELL);
             e.register(HovercraftRenderer.BODY);
             e.register(MowerRenderer.BODY);
             e.register(TrailerRenderer.BODY);

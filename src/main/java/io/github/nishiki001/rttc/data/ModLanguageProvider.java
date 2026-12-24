@@ -519,6 +519,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("subtitles.rttc.flaps", "Board rattles");
         add("subtitles.rttc.calliope", "Calliope plays");
         add("block.rttc.calliope", "Calliope Pipe");
+        add("block.rttc.tower_bell", "Tower Bell");
+        add("message.rttc.tower_bell.strikes", "Strikes at dawn, noon, evening and midnight");
+        add("message.rttc.tower_bell.silent", "Rings only when somebody rings it");
+        add("jei.rttc.tower_bell", "Heard 160 blocks away. Right-click it or give it a redstone signal to ring it. Sneak and right-click, and it strikes at dawn, noon, evening and midnight.");
         add("block.rttc.station_clock", "Station Clock");
         add("message.rttc.station_clock", "It is %s");
         add("jei.rttc.station_clock", "Shows the time of day on a wall. Nine of them in a square, 3×3, become one big clock.");

@@ -74,6 +74,7 @@ import io.github.nishiki001.rttc.content.games.GalleryBlockEntity;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.DisplayBoardBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlockEntity;
+import io.github.nishiki001.rttc.content.gauge.TowerBellBlockEntity;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
@@ -565,6 +566,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TowerBellBlockEntity>> TOWER_BELL = ModRegistries.BLOCK_ENTITY_TYPES.register("tower_bell",
+            () -> BlockEntityType.Builder.of(TowerBellBlockEntity::new, ModBlocks.TOWER_BELL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationClockBlockEntity>> STATION_CLOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("station_clock",
             () -> BlockEntityType.Builder.of(StationClockBlockEntity::new, ModBlocks.STATION_CLOCK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KeypadBlockEntity>> KEYPAD = ModRegistries.BLOCK_ENTITY_TYPES.register("keypad",

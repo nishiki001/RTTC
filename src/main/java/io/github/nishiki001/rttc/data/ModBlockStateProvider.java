@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
+import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
@@ -381,6 +382,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         passengerTube();
         coffeeMachine();
         hologramTable();
+        towerBell();
         fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
@@ -3163,6 +3165,32 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** A tube on three legs. Its eyepiece is at the front. */
     /** The renderer draws all that moves: arms from the middle to the right, and what is at their ends from the middle. */
+    /** The beam is the block, the renderer draws the bell, and in the hand there are both. */
+    private void towerBell() {
+        BlockModelBuilder beam = part("tower_bell", "bronze_casing"), bell = part("tower_bell_bell", "bronze_casing"), item = part("tower_bell_item", "bronze_casing");
+        for (BlockModelBuilder model : List.of(beam, bell, item)) {
+            model.texture("wood", modLoc("block/treated_planks")).texture("bell", modLoc("block/tower_bell")).texture("iron", mcLoc("block/iron_block"));
+        }
+        for (BlockModelBuilder model : List.of(beam, item)) {
+            box(model, "#wood", 0, 12, 5, 16, 16, 11);
+            box(model, "#iron", 3, 11, 4, 5, 16, 12);
+            box(model, "#iron", 11, 11, 4, 13, 16, 12);
+        }
+        for (BlockModelBuilder model : List.of(bell, item)) {
+            largeBox(model, "#iron", 6, 9, 6, 10, 13, 10);
+            largeBox(model, "#bell", 3, 5, 3, 13, 9, 13);
+            largeBox(model, "#bell", 1, -5, 1, 15, 5, 15);
+            largeBox(model, "#bell", -2, -9, -2, 18, -5, 18);
+            largeBox(model, "#bell", -4, -12, -4, 20, -9, 20);
+            largeBox(model, "#iron", 6, -15, 6, 10, -12, 10);
+        }
+        item.transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 3.5F, 0).scale(0.42F).end().transform(ItemDisplayContext.GROUND).translation(0, 4, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 4, 0).scale(0.25F).end().transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).translation(0, 4, 0).scale(0.3F).end()
+                .transform(ItemDisplayContext.FIXED).translation(0, 3, 0).scale(0.4F).end().end();
+        getVariantBuilder(ModBlocks.TOWER_BELL.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(beam).rotationY(state.getValue(TowerBellBlock.AXIS) == Direction.Axis.X ? 0 : 90).build(),
+                TowerBellBlock.POWERED, TowerBellBlock.STRIKES);
+    }
+
     private void fountainJet() {
         BlockModelBuilder model = part("fountain_jet", "bronze_casing").texture("copper", mcLoc("block/copper_block"));
         box(model, "#copper", 4, 0, 4, 12, 3, 12);

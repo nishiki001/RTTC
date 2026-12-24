@@ -197,6 +197,7 @@
     "rttc:display_board",
     "rttc:notice_board",
     "rttc:map_board",
+    "rttc:tower_bell",
     "rttc:station_clock",
     "rttc:keypad",
     "rttc:radio",

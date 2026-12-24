@@ -105,6 +105,21 @@ After a wrong code it doesn't listen for a second. To change the code, break the
 
 Shows the time of day on a wall, and glows a little. **Nine of them in a square**, 3x3, become **one big clock** that you can read from far away. Right-click it for the exact time. You can sleep from about 18:30.
 
+## Tower Bell
+
+![A clock tower with a big clock and a bell](images/tower_bell.png)
+
+| | | |
+|---|---|---|
+| Treated Planks | Treated Planks | Treated Planks |
+| Bronze Plate | Bronze Plate | Bronze Plate |
+| Bronze Plate | Iron Ingot | Bronze Plate |
+
+A bronze bell, one and a half blocks wide, that **swings when it rings** and is heard **160 blocks away**. Hang it under a roof with a block of room on all sides and below. With a big [station clock](#station-clock) under it, you have a clock tower.
+
+- **Right-click it**, or give it a redstone signal, and it rings once. A [radar](Defence.md#radar) can ring it when monsters come.
+- **Sneak and right-click**, and it strikes by itself: six at dawn and in the evening, twelve at noon and at midnight. The same again stops that.
+
 ## Launch Pad
 
 **2 Launch Pads**
