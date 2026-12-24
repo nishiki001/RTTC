@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "rttc:block/sequencer_on",
+    "side": "rttc:block/sequencer_side",
+    "top": "rttc:block/sequencer_side"
+  }
+}

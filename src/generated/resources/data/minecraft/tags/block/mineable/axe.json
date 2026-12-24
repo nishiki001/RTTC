@@ -39,6 +39,7 @@
     "rttc:radio",
     "rttc:zip_post",
     "rttc:conveyor_belt",
+    "rttc:sequencer",
     "rttc:fan",
     "rttc:winch",
     "rttc:showcase",

@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
+import io.github.nishiki001.rttc.content.music.SequencerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
 import io.github.nishiki001.rttc.content.orchard.TeaBushBlock;
@@ -1370,6 +1371,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
             phonographs[record] = model;
         }
         horizontalBlock(ModBlocks.PHONOGRAPH.get(), state -> phonographs[state.getValue(PhonographBlock.HAS_RECORD) ? 1 : 0]);
+        ModelFile[] sequencers = Stream.of("sequencer", "sequencer_on").map(name -> (ModelFile) models().orientable(name, modLoc("block/sequencer_side"), modLoc("block/" + name), modLoc("block/sequencer_side"))).toArray(ModelFile[]::new);
+        horizontalBlock(ModBlocks.SEQUENCER.get(), state -> sequencers[state.getValue(SequencerBlock.LIT) ? 1 : 0]);
     }
 
     private void coffeeMachine() {

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.drinks.KegContent;
 import io.github.nishiki001.rttc.content.games.GolfRound;
+import io.github.nishiki001.rttc.content.music.Tune;
 import io.github.nishiki001.rttc.content.rail.Schedule;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
@@ -68,6 +69,10 @@ public final class ModDataComponents {
     /** What a golf ball has been through. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GolfRound>> GOLF_ROUND = ModRegistries.DATA_COMPONENTS
             .registerComponentType("golf_round", b -> b.persistent(GolfRound.CODEC).networkSynchronized(GolfRound.STREAM_CODEC));
+
+    /** What a sequencer plays. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Tune>> TUNE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("tune", b -> b.persistent(Tune.CODEC).networkSynchronized(Tune.STREAM_CODEC).cacheEncoding());
 
     private ModDataComponents() {}
 

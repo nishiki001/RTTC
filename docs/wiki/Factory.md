@@ -280,6 +280,23 @@ Click at a wall or window to hang one there, and at another curtain to hang one 
 
 Any wool does for both. Right-click a lamp or a curtain with a dye to give it another colour.
 
+## Sequencer
+
+![A sequencer that plays, and its screen](images/sequencer.png)
+
+| | | |
+|---|---|---|
+| Treated Planks | Glass Pane | Treated Planks |
+| Note Block | Circuit | Note Block |
+| Treated Planks | Redstone Dust | Treated Planks |
+
+**Write your own tune.** Right-click it, and paint notes into the 16 steps with the mouse: high ones at the top, low ones further down. It plays them again and again. **-** and **+** change the speed, in beats a minute.
+
+- The block **below** decides the instrument, as with a Note Block: wood is a bass, stone a drum, sand a snare, gold a bell.
+- The three lowest rows give a **redstone signal** to the left, the back and the right of the sequencer, as you look at its front. Put lamps, [laser projectors](#laser-projector) or a [smoke machine](#smoke-machine) there.
+- All sequencers with the same speed **play together**, no matter when you switched them on. One for the bass, one for the drums and one for the tune make a band.
+- It keeps its tune when you break it, so you can give it to a friend.
+
 ## Disco Floor
 
 ![A disco floor, smoke, neon and a phonograph](images/party.png)

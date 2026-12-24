@@ -1045,6 +1045,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.map_board", "Rail Map");
         add("message.rttc.map_board.empty", "No train has driven here yet");
         add("jei.rttc.map_board", "Shows all tracks where trains have driven, all named stations, portals, and where every train is right now. Hang up to 8 x 5 of them side by side for one big map. A right-click shows the next dimension.");
+        add("block.rttc.sequencer", "Sequencer");
+        add("gui.rttc.sequencer.play", "Play");
+        add("gui.rttc.sequencer.stop", "Stop");
+        add("gui.rttc.sequencer.clear", "Clear");
+        add("gui.rttc.sequencer.high", "High");
+        add("gui.rttc.sequencer.low", "Low");
+        add("gui.rttc.sequencer.left", "Left");
+        add("gui.rttc.sequencer.back", "Back");
+        add("gui.rttc.sequencer.right", "Right");
+        add("gui.rttc.sequencer.pace", "%s");
+        add("jei.rttc.sequencer", "Plays a tune of 16 steps again and again, with the instrument that a Note Block would have on the block below. The three lowest rows give a redstone signal to the left, the back and the right, for lights in time. All sequencers with the same speed play together.");
         add("block.rttc.alarm", "Alarm");
         add("message.rttc.alarm.0", "Siren");
         add("message.rttc.alarm.1", "Klaxon");

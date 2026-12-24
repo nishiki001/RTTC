@@ -245,6 +245,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.PHONOGRAPH.get());
+        simpleBlockItem(ModBlocks.SEQUENCER.get());
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.APIARY.get());

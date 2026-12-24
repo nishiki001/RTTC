@@ -176,3 +176,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a test that plays through the whole mod on paper, from the first tree to the last item, with only what a Classic world has.
 - **Found:** Classic worlds have no kelp, so nobody could make sodium, battery cells, Nova or Zero-G chestplates there. A Cactus now gives 1 Sodium in the Electrolyzer.
 - **Also:** all other items can be made, 641 with their blocks.
+
+### Sequencer
+- **What:** a block that plays a tune of 16 steps again and again, and switches lights in time on three sides. One paints the tune with the mouse.
+- **Also:** the block below decides the instrument, as with a Note Block. All sequencers with the same speed play together, so one can be the bass and one the drums. Broken, it keeps its tune, so one can give it to a friend.
+- **How to get it:** Treated Planks, two Note Blocks, a Circuit, a Glass Pane and Redstone.
+- **Not tried by hand:** listening to a whole band of them.
