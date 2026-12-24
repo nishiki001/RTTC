@@ -232,7 +232,7 @@ them by themselves. 16 rails from 6 Steel Ingots and Treated Planks. Much later 
 1. Lay **Maglev Rails** on the level, straight parts of a long line. Curves, slopes, stations and signals stay as they are.
 2. Put a **Maglev Feeder** right **below the track**, where the train begins, and give it **1000 V**. The train is charged as it comes over it, for **256 blocks**. Then it needs the next one.
 
-- The train speeds up over about 100 blocks, and **brakes by itself** before the Maglev Rails end. So it is worth it from about 200 blocks on.
+- The train speeds up over about 50 blocks, and **brakes by itself** over as many before the Maglev Rails end. So it is worth it from about 200 blocks on.
 - It still needs a locomotive that runs, and that burns as much fuel as elsewhere.
 - Each block takes 2 kJ. A feeder holds enough for two trains and is full again after 51 seconds with 20 kW. Right-click it to see for how far it can charge one.
 - Without power, the track is as good as steel rails.

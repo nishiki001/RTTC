@@ -19,6 +19,23 @@ What [asphalt](Oil.md#what-else) is really for.
 - **Right-click with any dye** to paint it.
 - Hit it a few times to pick it up. It keeps its colour and its diesel.
 
+## Hovercraft
+
+![Three hovercraft at a lake](images/hovercraft.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Fan | Steel Plate |
+| Iron Plate | Piston | Iron Plate |
+| Leather | Leather | Leather |
+
+It needs no road: **13 blocks a second over land and water alike.** Slower than a car on asphalt, but nearly twice as fast as one on grass.
+
+- Put it down on land or on water. It seats two, burns diesel and takes dye, all as with the car.
+- It floats on a cushion of air, so it **slides on where it was going** when you turn. Steer early.
+- It drives out of the water by itself, also up a bank one block high.
+- It turns on the spot, but it can't pull a trailer.
+
 ## Bulldozer
 
 ![A bulldozer, and the road that it leaves over a ditch and through a hill](images/bulldozer.png)

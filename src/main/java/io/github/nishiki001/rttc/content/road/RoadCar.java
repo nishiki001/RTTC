@@ -43,7 +43,8 @@ public class RoadCar extends DrivenVehicle implements Hitch.Owner {
     private static final EntityDataAccessor<Boolean> FUELLED = SynchedEntityData.defineId(RoadCar.class, EntityDataSerializers.BOOLEAN);
     /** Blocks a tick: 18 and 7 a second. */
     static final double ROAD = 0.9, ROUGH = 0.35;
-    private static final double BACKWARDS = 0.2, FASTER = 0.02, ROLL = 0.01, BRAKE = 0.05, GRAVITY = 0.08, AIR = 0.98;
+    private static final double BACKWARDS = 0.2, FASTER = 0.02, ROLL = 0.01, BRAKE = 0.05;
+    static final double GRAVITY = 0.08, AIR = 0.98;
     /** Degrees a tick, from this speed on. */
     private static final float TURN = 3.5F;
     private static final double TURN_SPEED = 0.2;

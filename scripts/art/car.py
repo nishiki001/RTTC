@@ -136,3 +136,23 @@ for y, row in enumerate(TRAILER):
         if c != ".":
             im.putpixel((x, y), (*LOADED[c], 255))
 im.save(OUT / "trailer.png", optimize=True)
+
+HOVERCRAFT = """
+...........iiii.
+..........iwwwwi
+..w.......iwggwi
+.w...ss...iwggwi
+.w...ss...iwwwwi
+.w...sss..kiiii.
+RRRRRRRRRRRkkRRR
+yrrrrrrrrrrrrrrr
+ddddddddddddddrr
+kkkkkkkkkkkkkkkk
+kgkkgkkgkkgkkgkk
+.kkkkkkkkkkkkkk.""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(HOVERCRAFT, 2):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*COLOURS[c], 255))
+im.save(OUT / "hovercraft.png", optimize=True)

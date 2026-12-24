@@ -272,6 +272,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("airship", "hot_air_balloon", ModItems.AIRSHIP, has(ModItems.AIRSHIP), "Whole Lotta Lift", "Build an airship for you and three friends"),
                 task("road_car", "asphalt", ModItems.ROAD_CAR, has(ModItems.ROAD_CAR), "Are We There Yet?", "Build a road car"),
                 task("bulldozer", "asphalt", ModItems.BULLDOZER, has(ModItems.BULLDOZER), "Can We Fix It?", "Build a bulldozer"),
+                task("hovercraft", "road_car", ModItems.HOVERCRAFT, has(ModItems.HOVERCRAFT), "Full of Eels", "Build a hovercraft"),
                 task("mower", "asphalt", ModItems.MOWER, has(ModItems.MOWER), "Keep Off the Grass", "Build a ride-on mower"),
                 task("trailer", "asphalt", ModItems.TRAILER, has(ModItems.TRAILER), "Moving House", "Build a trailer for your car"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),

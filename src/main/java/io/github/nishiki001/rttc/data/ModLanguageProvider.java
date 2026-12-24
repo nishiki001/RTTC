@@ -809,6 +809,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.bulldozer.up", "Blade up");
         add("message.rttc.bulldozer.full", "The hold is full");
         add("block.rttc.lawn", "Lawn");
+        add("item.rttc.hovercraft", "Hovercraft");
+        add("entity.rttc.hovercraft", "Hovercraft");
+        add("jei.rttc.hovercraft", "Seats two and burns diesel. 13 blocks a second over land, water and snow alike, and it slides in curves. Dye it in any colour.");
         add("item.rttc.mower", "Ride-on Mower");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");

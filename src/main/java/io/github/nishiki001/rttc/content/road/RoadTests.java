@@ -540,4 +540,65 @@ public final class RoadTests {
         front.discard();
         h.succeed();
     }
+
+    /** From land over deep water, without getting wet, and up a bank that is a block higher; as fast on one as on the other. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void hovercraftCrossesWater(GameTestHelper h) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 1, 2, 7, 2, 6)) {
+            boolean water = pos.getX() >= 2 && pos.getX() <= 5 && pos.getZ() > 2 && pos.getZ() < 6;
+            h.setBlock(pos, water ? Blocks.WATER : Blocks.STONE);
+        }
+        for (int z = 2; z <= 6; z++) {
+            h.setBlock(new BlockPos(6, 3, z), Blocks.STONE);
+            h.setBlock(new BlockPos(7, 3, z), Blocks.STONE);
+        }
+        Hovercraft craft = VehicleItem.at(ModEntities.HOVERCRAFT.get(), h.getLevel(), h.absoluteVec(new Vec3(1, 3, 4.5)), -90);
+        h.getLevel().addFreshEntity(craft);
+        craft.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        double middle = h.absolutePos(BlockPos.ZERO).getX() + 4, floor = h.absolutePos(BlockPos.ZERO).getY();
+        h.runAfterDelay(10, () -> {
+            double lowest = Double.MAX_VALUE;
+            for (int i = 0; i < 200 && craft.getX() < middle; i++) {
+                craft.drive(1, 0);
+                lowest = Math.min(lowest, craft.getY());
+                h.assertTrue(!craft.isInWater(), "should stay dry");
+            }
+            h.assertTrue(craft.getX() >= middle && lowest > floor + 2.9, "should float, was as low as " + (lowest - floor));
+            double water = speed(craft, 200);
+            h.assertTrue(Math.abs(water - Hovercraft.FAST) < 0.03, "over water " + water);
+            craft.setDeltaMovement(Vec3.ZERO);
+            for (int i = 0; i < 100; i++) {
+                craft.drive(0, 0); // nobody drives
+            }
+            h.assertTrue(Math.abs(craft.getY() - floor - 3.04) < 0.1 && craft.getDeltaMovement().length() < 0.01, "should rest on the water, is at " + (craft.getY() - floor));
+            for (int i = 0; i < 100 && craft.getX() < middle + 2; i++) {
+                craft.drive(1, 0);
+            }
+            h.assertTrue(craft.getX() >= middle + 2 && craft.getY() > floor + 3.9, "should climb the bank, is at " + craft.position().subtract(middle, floor, 0));
+            craft.discard();
+            h.succeed();
+        });
+    }
+
+    /** It goes on where it was going when it turns, unlike a car. */
+    @GameTest(template = "empty")
+    public static void hovercraftSlides(GameTestHelper h) {
+        floor(h, Blocks.GRASS_BLOCK);
+        Hovercraft craft = VehicleItem.at(ModEntities.HOVERCRAFT.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 2, 4)), 0);
+        h.getLevel().addFreshEntity(craft);
+        craft.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.runAfterDelay(5, () -> {
+            double fast = speed(craft, 200);
+            Vec3 start = craft.position();
+            for (int i = 0; i < 30; i++) {
+                craft.drive(0, 1);
+                craft.setPos(start);
+            }
+            Vec3 motion = craft.getDeltaMovement();
+            h.assertTrue(Math.abs(fast - Hovercraft.FAST) < 0.03, "on grass " + fast);
+            h.assertTrue(Math.abs(craft.getYRot()) > 80 && motion.z > 3 * Math.abs(motion.x) && motion.z > 0.15, "should point aside and slide on, but " + craft.getYRot() + " and " + motion);
+            craft.discard();
+            h.succeed();
+        });
+    }
 }

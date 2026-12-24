@@ -496,3 +496,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it brakes by itself before curves and stations, and stops behind a cart that somebody has left on the track.
 - **How to get it:** steel rails and superconducting cable, so after the Moon. A Maglev Feeder below the track, with 1000 V, charges a train for 256 blocks.
 - **Tried in the game:** a train with two carriages and two chests over a valley. Not yet: riding in it yourself.
+
+### Hovercraft
+- **What:** a car for two that floats over land and water at 13 blocks a second, and slides in curves.
+- **Also:** a big fan at the back that turns, splashes on the water, and any colour of dye.
+- **How to get it:** as soon as you have diesel: steel and iron plates, a fan, a piston and leather.
+- **Tried in the game:** from a meadow out onto a lake and a turn there. Climbing a bank is only tried in a test.

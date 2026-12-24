@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:piston"
+    },
+    "F": {
+      "item": "rttc:fan"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "SES",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:hovercraft"
+  }
+}

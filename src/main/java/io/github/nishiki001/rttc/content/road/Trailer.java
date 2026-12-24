@@ -186,7 +186,7 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
             return "off";
         }
         Vec3 bar = position().add(heading().scale(BAR));
-        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(BAR + REACH + 2), other -> other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
+        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(BAR + REACH + 2), other -> !(other instanceof Hovercraft) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
                 .filter(other -> other.isFree() && !pulls(other) && other.place().closerThan(bar, REACH)).min(Comparator.comparingDouble(other -> other.place().distanceToSqr(bar))).orElse(null);
         if (nearest == null) {
             return "none";

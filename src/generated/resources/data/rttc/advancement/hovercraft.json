@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:road_car",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:hovercraft"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.hovercraft.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:hovercraft"
+    },
+    "title": {
+      "translate": "advancements.rttc.hovercraft.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -364,6 +364,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         roadCar();
         bulldozer();
         mower();
+        hovercraft();
         trailer();
         balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
@@ -1796,6 +1797,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(first, "#metal", 1, 6, -3, 12, 15, 8);
         largeBox(second, "#metal", 3, 6, 9, 15, 17, 21);
         box(third, "#metal", 2, 15, -2, 11, 23, 7);
+    }
+
+    /** The renderer draws the propeller in its ring. */
+    private void hovercraft() {
+        BlockModelBuilder body = part("hovercraft_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));
+        largeBox(body, "#paint", -6, 5, -13, 22, 8, 29);
+        largeBox(body, "#paint", -4, 8, -11, 20, 11, -3); // the nose
+        largeBox(body, "#paint", -6, 8, -3, -4, 11, 16);
+        largeBox(body, "#paint", 20, 8, -3, 22, 11, 16);
+        largeBox(body, "#paint", 1, 11, 27, 2, 28, 31); // two rudders
+        largeBox(body, "#paint", 14, 11, 27, 15, 28, 31);
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(body, "#dark", -7, 0, -14, 23, 5, 30); // the skirt
+        box(body, "#light", -3, 8.5F, -11.5F, 0, 10.5F, -11);
+        box(body, "#light", 16, 8.5F, -11.5F, 19, 10.5F, -11);
+        box(body, "#iron", -4, 11, -4, -3, 17, -3); // the windscreen's frame
+        box(body, "#iron", 19, 11, -4, 20, 17, -3);
+        largeBox(body, "#iron", -4, 17, -4, 20, 18, -3);
+        for (int x : new int[] {-1, 9}) {
+            box(body, "#seat", x, 8, 5, x + 8, 10, 13);
+            box(body, "#seat", x, 10, 12, x + 8, 17, 14);
+        }
+        largeBox(body, "#iron", -4, 8, 22, -2, 30, 27); // the ring around the propeller
+        largeBox(body, "#iron", 18, 8, 22, 20, 30, 27);
+        largeBox(body, "#iron", -2, 28, 22, 18, 30, 27);
+        largeBox(body, "#dark", 3, 8, 17, 13, 14, 23); // the engine
+        largeBox(body, "#dark", 7, 14, 21, 9, 19, 23);
     }
 
     private void mower() {

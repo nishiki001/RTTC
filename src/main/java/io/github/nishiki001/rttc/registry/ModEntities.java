@@ -2,7 +2,9 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.GasBalloon;
+import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
 import io.github.nishiki001.rttc.content.balloon.Kite;
+import io.github.nishiki001.rttc.content.boat.Steamboat;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.SofaSeat;
 import io.github.nishiki001.rttc.content.flare.Flare;
@@ -11,25 +13,24 @@ import io.github.nishiki001.rttc.content.games.BowlingBall;
 import io.github.nishiki001.rttc.content.games.Dart;
 import io.github.nishiki001.rttc.content.games.GolfBall;
 import io.github.nishiki001.rttc.content.grapple.GrappleHook;
+import io.github.nishiki001.rttc.content.lift.LiftCage;
+import io.github.nishiki001.rttc.content.mischief.Dynamite;
+import io.github.nishiki001.rttc.content.mischief.NukeBlast;
+import io.github.nishiki001.rttc.content.mischief.PrimedCharge;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.party.BumperCar;
+import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
 import io.github.nishiki001.rttc.content.rail.PassengerCarriage;
+import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
+import io.github.nishiki001.rttc.content.rail.TankCart;
+import io.github.nishiki001.rttc.content.rail.TunnelBore;
 import io.github.nishiki001.rttc.content.road.Bulldozer;
+import io.github.nishiki001.rttc.content.road.Hovercraft;
 import io.github.nishiki001.rttc.content.road.Mower;
 import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.road.Trailer;
 import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
-import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
-import io.github.nishiki001.rttc.content.boat.Steamboat;
-import io.github.nishiki001.rttc.content.lift.LiftCage;
-import io.github.nishiki001.rttc.content.mischief.Dynamite;
-import io.github.nishiki001.rttc.content.mischief.NukeBlast;
-import io.github.nishiki001.rttc.content.mischief.PrimedCharge;
-import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
-import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
-import io.github.nishiki001.rttc.content.rail.TankCart;
-import io.github.nishiki001.rttc.content.rail.TunnelBore;
 import io.github.nishiki001.rttc.content.weather.WeatherRocket;
 import io.github.nishiki001.rttc.content.zipline.ZipSeat;
 import net.minecraft.world.entity.EntityType;
@@ -68,6 +69,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<RoadCar>of(RoadCar::new, MobCategory.MISC).sized(RoadCar.WIDTH, RoadCar.HEIGHT).clientTrackingRange(10).build("road_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<Bulldozer>> BULLDOZER = ModRegistries.ENTITY_TYPES.register("bulldozer",
             () -> EntityType.Builder.<Bulldozer>of(Bulldozer::new, MobCategory.MISC).sized(Bulldozer.WIDTH, Bulldozer.HEIGHT).clientTrackingRange(10).build("bulldozer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Hovercraft>> HOVERCRAFT = ModRegistries.ENTITY_TYPES.register("hovercraft",
+            () -> EntityType.Builder.<Hovercraft>of(Hovercraft::new, MobCategory.MISC).sized(Hovercraft.WIDTH, Hovercraft.HEIGHT).clientTrackingRange(10).build("hovercraft"));
     public static final DeferredHolder<EntityType<?>, EntityType<Mower>> MOWER = ModRegistries.ENTITY_TYPES.register("mower",
             () -> EntityType.Builder.<Mower>of(Mower::new, MobCategory.MISC).sized(Mower.WIDTH, Mower.HEIGHT).clientTrackingRange(10).build("mower"));
     public static final DeferredHolder<EntityType<?>, EntityType<Trailer>> TRAILER = ModRegistries.ENTITY_TYPES.register("trailer",
