@@ -1,16 +1,22 @@
 package io.github.nishiki001.rttc.content.cablecar;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.rope.RopeItem;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
@@ -131,6 +137,81 @@ public final class CableCarTests {
                 });
             });
         });
+    }
+
+    /** Over 30 pylons, up and down and round bends, with land loaded only around the cabin, as for somebody who rides in it. */
+    @GameTest(template = "empty", batch = "long_cable_car", timeoutTicks = 60000)
+    public static void cableCarGoesVeryFar(GameTestHelper h) {
+        int pylons = 30, span = 55, view = 5;
+        ServerLevel level = h.getLevel();
+        List<BlockPos> posts = new ArrayList<>();
+        for (int i = 0; i <= pylons + 1; i++) {
+            boolean end = i == 0 || i == pylons + 1;
+            posts.add(new BlockPos(3 + i * span, 60 + (end ? 0 : 10 + i % 4 * 7), 8000 + (end ? 0 : i % 2 * 15)));
+        }
+        Set<ChunkPos> loaded = new HashSet<>();
+        for (int i = 0; i < posts.size(); i++) {
+            BlockPos post = posts.get(i);
+            boolean end = i == 0 || i == pylons + 1;
+            if (end) {
+                BlockPos.betweenClosed(post.offset(-3, -3, -3), post.offset(3, -3, 3)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+            }
+            h.setBlock(post, end ? ModBlocks.CABLE_CAR_STATION.get() : ModBlocks.CABLE_PYLON.get());
+            if (i > 0) {
+                String tied = tie(h, posts.get(i - 1), post);
+                h.assertTrue(tied.equals("tied"), "span " + i + " should be tied, is " + tied);
+            }
+        }
+        BlockPos start = posts.getFirst(), last = posts.getLast();
+        h.setBlock(start.west(), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        look(h, loaded, h.absolutePos(start), view);
+        Cow[] cow = new Cow[1];
+        CableCar[] car = new CableCar[1];
+        long[] times = new long[2];
+        int[] alone = new int[1];
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    h.assertTrue(level.isPositionEntityTicking(h.absolutePos(start)) && h.<CableCarStationBlockEntity>getBlockEntity(start).waiting() != null, "a cabin should wait");
+                    car[0] = h.<CableCarStationBlockEntity>getBlockEntity(start).waiting();
+                    h.assertTrue(level.getEntity(car[0].getUUID()) == car[0], "known");
+                })
+                .thenExecute(() -> {
+                    cow[0] = h.spawnWithNoFreeWill(EntityType.COW, start.offset(0, -2, -2));
+                    h.assertTrue(car[0].board(cow[0]), "gets in");
+                    times[0] = h.getTick();
+                })
+                .thenWaitUntil(() -> {
+                    if (h.getTick() - times[0] < CableCar.WAIT + 20) {
+                        MotorBlockEntity motor = h.getBlockEntity(start.west());
+                        motor.energy.set(motor.energy.capacity());
+                    }
+                    if (!car[0].isRemoved()) {
+                        look(h, loaded, car[0].blockPosition(), view);
+                    }
+                    ChunkPos home = new ChunkPos(h.absolutePos(start));
+                    alone[0] += level.getChunkSource().getChunkNow(home.x, home.z) == null ? 1 : 0;
+                    h.assertTrue(car[0].isRemoved(), "still on its way at " + h.relativeVec(car[0].position()));
+                })
+                .thenExecute(() -> {
+                    Vec3 place = h.relativeVec(cow[0].position());
+                    h.assertTrue(place.distanceTo(last.below(2).getBottomCenter()) < 5 && cow[0].getHealth() == cow[0].getMaxHealth(), "should be at the other end, is at " + place);
+                    h.assertTrue(alone[0] > 500, "nobody should need the first station any more, was gone for " + alone[0]);
+                    cow[0].discard();
+                    posts.forEach(post -> h.setBlock(post, Blocks.AIR));
+                    h.setBlock(start.west(), Blocks.AIR);
+                    for (BlockPos end : List.of(start, last)) {
+                        BlockPos.betweenClosed(end.offset(-3, -3, -3), end.offset(3, -3, 3)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+                    }
+                    loaded.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                })
+                .thenSucceed();
+    }
+
+    /** Only the land around that place is loaded now. */
+    private static void look(GameTestHelper h, Set<ChunkPos> loaded, BlockPos at, int view) {
+        ChunkPos middle = new ChunkPos(at);
+        ChunkPos.rangeClosed(middle, view).filter(loaded::add).forEach(c -> h.getLevel().setChunkForced(c.x, c.z, true));
+        loaded.removeIf(c -> c.getChessboardDistance(middle) > view && h.getLevel().setChunkForced(c.x, c.z, false));
     }
 
     @GameTest(template = "empty")

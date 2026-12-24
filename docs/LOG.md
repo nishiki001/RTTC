@@ -67,7 +67,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Cable Car
 - **What:** a cabin of oak and steel for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
 - **How to get it:** steel plates, steel beams and steel shafts; 200 Nm at each station.
-- **Not tried by hand:** four real players in one cabin, and a very long line over many pylons.
+- **Checked since:** a line of 1700 blocks over 30 pylons, up and down and round bends, with land loaded only around the cabin. The ride takes two minutes, and nothing at the first station is needed any more. A test does it.
+- **Not tried by hand:** four real players in one cabin.
 
 ### Darts and Bowling
 - **What:** a dart board with rings and rounds of three darts, and a bowling lane: ten pins, a ball that rolls and comes back, strikes and spares as everywhere. Both keep a list of the best eight, and a display board can show it. Confetti for a new record.
