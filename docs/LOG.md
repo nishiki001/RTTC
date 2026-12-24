@@ -287,7 +287,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 9 stacks each way every 5 seconds. It takes megawatts: 40 MJ to open and 1 MW to hold. Step into the tunnel, and it lifts you to the other end as well.
 - **How to get it:** titanium shells and niobium-tin coils; link both ends with a Linking Tool.
 - **Power, too:** with a Bank Terminal in its floor the dock brings up to 1 MW from home, for 1.25 J each. Tried between home and the Moon.
-- **Tried in the game:** one between home and the Moon, with loads and a player both ways, and one to Mars, with loads both ways. Not yet: one to the belt, and a base that lives on it.
+- **Tried in the game:** one between home and the Moon, with loads and a player both ways, and one each to Mars and the belt, with loads both ways. Not yet: a base that lives on it.
 
 ### Megawatts over land
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
@@ -459,7 +459,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a derrick over a deep hole. It lowers pipes to a heat exchanger at the bottom of the world, pumps water down and gets steam back, up to enough for one steam turbine. A plume shows that it works.
 - **Also:** the deeper the hotter, and lava around the exchanger doubles it. A steam drill makes just the right hole. The pipes come up again at the press of a button.
 - **How to get it:** two pumps, steel and a circuit; 26 bronze casings for the exchanger, and well pipes out of steel and copper.
-- **Not tried by hand:** a whole one in a survival world, from drilling to the turbine. (A test joins it to a turbine: hot rock without lava makes about 47 kW, and the pump takes 5.)
+- **Tried since:** on a real hill, 131 pipes down through rock and caves to the turbine, which made power. The drilling itself was skipped. **Put right since:** the picture in the wiki showed the steam pipe at the wrong side of the turbine.
 
 ### Evaporator
 - **What:** a pan between mirrors in which the sun boils water down to brine. The Electrolyzer makes sodium of that, 2 out of a bucket.

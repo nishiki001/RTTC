@@ -412,7 +412,7 @@ public final class NuclearTests {
     }
 
     /** A whole power station: the best large core, five turbines on one pipe and a cooling tower for four of them. None of the steam gets lost on the way. */
-    @GameTest(template = EMPTY, timeoutTicks = 1500, batch = "power_station")
+    @GameTest(template = EMPTY, timeoutTicks = 20000, batch = "power_station")
     public static void largeReactorDrivesFiveTurbines(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int count = 5, cooled = 4, seconds = 40;
@@ -445,7 +445,8 @@ public final class NuclearTests {
                 terminals.get(i).energy.set(0);
             }
         });
-        h.startSequence().thenIdle(200).thenExecute(() -> {
+        h.startSequence().thenWaitUntil(() -> // machines stand still until the entities of their chunk are read from the disk
+                h.assertTrue(chunks.stream().allMatch(chunk -> level.areEntitiesLoaded(chunk.toLong())), "the land isn't ready")).thenIdle(200).thenExecute(() -> {
             Arrays.fill(made, 0);
             water[0] = 0;
         }).thenIdle(20 * seconds).thenExecute(() -> {
