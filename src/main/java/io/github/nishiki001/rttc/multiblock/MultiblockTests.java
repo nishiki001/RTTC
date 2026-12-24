@@ -2,7 +2,11 @@ package io.github.nishiki001.rttc.multiblock;
 
 import com.google.common.collect.Sets;
 import io.github.nishiki001.rttc.RTTC;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,8 +16,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /** The shared system, on a lopsided shape so a mirrored or wrongly turned pattern fails. */
 @GameTestHolder(RTTC.MODID)
@@ -99,6 +106,57 @@ public final class MultiblockTests {
             }
         }
         h.assertTrue(found > 0, "the bloomery should be found");
+        h.succeed();
+    }
+
+    /** The first two have no hatches, the others only look for them once they run. */
+    private static final Set<String> WITHOUT = Set.of("bloomery", "crucible", "cultivator", "export_depot");
+
+    /** What is behind each place of its walls, with a number for each inventory and tank so that they can be told apart. */
+    private static List<String> behind(GameTestHelper h, HatchedMultiblock machine, MultiblockPattern size, BlockPos at, Direction facing) {
+        List<String> all = new ArrayList<>();
+        Map<Object, Integer> numbers = new IdentityHashMap<>();
+        size.forEach(h.absolutePos(at), facing, (pos, part) -> {
+            IFluidHandler tank = machine.tankBehind(pos);
+            IItemHandler items = machine.itemsBehind(pos);
+            all.add((tank == null ? "-" : numbers.computeIfAbsent(tank, key -> numbers.size()) + ":" + tank.getTanks() + "x" + tank.getTankCapacity(0)) + " "
+                    + (items == null ? "-" : numbers.computeIfAbsent(items, key -> numbers.size()) + ":" + items.getSlots()));
+        });
+        return all;
+    }
+
+    /** Every real multiblock with hatches: each of them leads to the same inside, wherever its front looks. */
+    @GameTest(template = "empty", batch = "hatches", timeoutTicks = 400)
+    public static void hatchesTurnWithTheController(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 45, 3);
+        List<String> wrong = new ArrayList<>(), none = new ArrayList<>();
+        int found = 0;
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof MultiblockController controller) || !block.defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+                continue;
+            }
+            MultiblockPattern size = controller.multiblock();
+            List<String> north = null;
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                size.forEach(h.absolutePos(at), facing, (pos, part) -> h.getLevel().setBlock(pos, part.block() == null ? Blocks.AIR.defaultBlockState() : part.block().get().defaultBlockState(), Block.UPDATE_CLIENTS));
+                h.setBlock(at, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+                if (h.getLevel().getBlockEntity(h.absolutePos(at)) instanceof HatchedMultiblock machine) {
+                    List<String> now = behind(h, machine, size, at, facing);
+                    if (north == null) {
+                        north = now;
+                        found++;
+                        if (!WITHOUT.contains(BuiltInRegistries.BLOCK.getKey(block).getPath()) && now.stream().allMatch("- -"::equals)) {
+                            none.add(block.toString());
+                        }
+                    } else if (!now.equals(north)) {
+                        wrong.add(block + " facing " + facing);
+                    }
+                }
+                size.forEach(h.absolutePos(at), facing, (pos, part) -> h.getLevel().setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+                h.setBlock(at, Blocks.AIR);
+            }
+        }
+        h.assertTrue(wrong.isEmpty() && none.isEmpty(), "differ: " + wrong + ", nothing behind any: " + none + " of " + found);
         h.succeed();
     }
 }
