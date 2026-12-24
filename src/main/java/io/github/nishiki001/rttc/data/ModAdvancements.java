@@ -197,6 +197,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("toy_train", "root", ModItems.TOY_TRAIN, has(ModItems.TOY_TRAIN), "All Aboard, Mice", "Make a toy train"),
                 task("gallery", "root", ModItems.GALLERY, placed(ModBlocks.GALLERY.get()), "Sitting Ducks", "Open a shooting gallery"),
                 task("draughts_table", "root", ModItems.DRAUGHTS_TABLE, placed(ModBlocks.DRAUGHTS_TABLE.get()), "Your Move", "Set up a draughts table, for you and a friend or for you alone"),
+                task("telescope", "root", ModItems.TELESCOPE, placed(ModBlocks.TELESCOPE.get()), "Look Up", "Set up a telescope, and wait for a clear night"),
                 task("present", "root", ModItems.PRESENT, has(ModItems.PRESENT), "It's the Thought That Counts", "Wrap something up for a friend"),
                 task("hot_tub", "iron", ModItems.HOT_TUB, placed(ModBlocks.HOT_TUB.get()), "Bubbles", "Build a hot tub"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),

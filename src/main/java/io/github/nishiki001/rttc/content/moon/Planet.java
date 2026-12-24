@@ -6,10 +6,12 @@ import java.util.Locale;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.Structure;
 
 /** Where rockets go: no air, no wind, no weather, and everybody is lighter. */
-public enum Planet {
+public enum Planet implements StringRepresentable {
     MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000), BELT(-0.9, 40, 0.25, 18_000);
 
     public final ResourceKey<Level> level;
@@ -30,6 +32,16 @@ public enum Planet {
 
     private String id() {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    public String getSerializedName() {
+        return id();
+    }
+
+    /** What others have left there. */
+    public ResourceKey<Structure> ruin() {
+        return ResourceKey.create(Registries.STRUCTURE, RTTC.id(id() + "_ruin"));
     }
 
     /** With an article where it has one. */

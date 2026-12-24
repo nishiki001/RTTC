@@ -337,6 +337,7 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(AirshipRenderer::onTick);
         NeoForge.EVENT_BUS.addListener(NightVisionKey::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
+        NeoForge.EVENT_BUS.addListener(TelescopeScreen::onUse);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots
     }

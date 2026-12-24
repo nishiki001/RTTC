@@ -2445,6 +2445,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void gallery() {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
         draughts();
+        telescope();
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];
         for (int up = 0; up < 2; up++) {
             BlockModelBuilder duck = part(up == 1 ? "pop_up_target_up" : "pop_up_target", "rocket_hull").texture("metal", mcLoc("block/spruce_planks")).texture("duck", modLoc("block/pop_up_target")).renderType("cutout");
@@ -2861,7 +2862,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
-    /** On a string. Stands on its knot. */
+    /** A tube on three legs. Its eyepiece is at the front. */
+    private void telescope() {
+        BlockModelBuilder scope = part("telescope", "bronze_casing").texture("wood", modLoc("block/treated_planks")).texture("glass", mcLoc("block/light_blue_wool")).texture("dark", mcLoc("block/black_wool"));
+        box(scope, "#wood", 7, 0, 11, 9, 8, 13);
+        box(scope, "#wood", 3, 0, 4, 5, 8, 6);
+        box(scope, "#wood", 11, 0, 4, 13, 8, 6);
+        box(scope, "#metal", 3, 8, 4, 13, 9, 13);
+        box(scope, "#metal", 7, 9, 7, 9, 11, 9);
+        box(scope, -22.5F, "#metal", 6, 10, 2, 10, 14, 14);
+        box(scope, -22.5F, "#dark", 5.5F, 9.5F, 12, 10.5F, 14.5F, 15.5F);
+        box(scope, -22.5F, "#glass", 6.5F, 10.5F, 15.4F, 9.5F, 13.5F, 15.6F);
+        box(scope, -22.5F, "#dark", 7, 11, 0, 9, 13, 2);
+        horizontalBlock(ModBlocks.TELESCOPE.get(), state -> scope);
+    }
+
     /** A table with one leg. The pieces are as wide as a pixel and a half, on fields of two. */
     private void draughts() {
         BlockModelBuilder table = part("draughts_table", "treated_planks").texture("board", modLoc("block/draughts_board"));
@@ -2882,6 +2897,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    /** On a string. Stands on its knot. */
     private void kite() {
         BlockModelBuilder kite = models().withExistingParent("kite", mcLoc("block/block")).texture("cloth", modLoc("block/kite")).texture("frame", modLoc("block/kite_frame")).texture("particle", "#cloth");
         BlockModelBuilder bow = models().withExistingParent("kite_bow", mcLoc("block/block")).texture("cloth", modLoc("block/kite_bow")).texture("particle", "#cloth");

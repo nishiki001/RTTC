@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,target=belt": {
+      "model": "rttc:block/telescope",
+      "y": 90
+    },
+    "facing=east,target=mars": {
+      "model": "rttc:block/telescope",
+      "y": 90
+    },
+    "facing=east,target=moon": {
+      "model": "rttc:block/telescope",
+      "y": 90
+    },
+    "facing=north,target=belt": {
+      "model": "rttc:block/telescope"
+    },
+    "facing=north,target=mars": {
+      "model": "rttc:block/telescope"
+    },
+    "facing=north,target=moon": {
+      "model": "rttc:block/telescope"
+    },
+    "facing=south,target=belt": {
+      "model": "rttc:block/telescope",
+      "y": 180
+    },
+    "facing=south,target=mars": {
+      "model": "rttc:block/telescope",
+      "y": 180
+    },
+    "facing=south,target=moon": {
+      "model": "rttc:block/telescope",
+      "y": 180
+    },
+    "facing=west,target=belt": {
+      "model": "rttc:block/telescope",
+      "y": 270
+    },
+    "facing=west,target=mars": {
+      "model": "rttc:block/telescope",
+      "y": 270
+    },
+    "facing=west,target=moon": {
+      "model": "rttc:block/telescope",
+      "y": 270
+    }
+  }
+}

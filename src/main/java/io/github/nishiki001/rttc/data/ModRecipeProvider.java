@@ -1339,6 +1339,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.WRAPPING_PAPER, 4).requires(Items.PAPER, 4).requires(Tags.Items.STRINGS).requires(Tags.Items.DYES_RED)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TELESCOPE).pattern("  G").pattern("BB ").pattern("SSS").define('G', Tags.Items.GLASS_BLOCKS).define('B', ModTags.BRONZE_PLATES).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_bronze", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DRAUGHTS_TABLE).pattern("RBW").pattern("PPP").pattern(" S ").define('R', Tags.Items.DYES_RED).define('B', Tags.Items.DYES_BLACK).define('W', Tags.Items.DYES_WHITE).define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_planks", has(ItemTags.PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.POP_UP_TARGET, 3).pattern(" Y ").pattern("PPP").pattern("SRS").define('Y', Tags.Items.DYES_YELLOW).define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).define('R', Tags.Items.DUSTS_REDSTONE)

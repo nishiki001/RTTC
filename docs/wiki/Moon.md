@@ -2,6 +2,22 @@
 
 The biggest thing there is to build. It needs [steel](Coke-and-Steel.md), [rocket fuel](Oil.md#refinery), [uranium](Nuclear.md), [circuits](Electricity.md), 1000 V, canned food and [coffee](Farming.md#coffee). In return there is something from the moon.
 
+## Telescope
+
+![A telescope at night, and what it shows](images/telescope.png)
+
+| | | |
+|---|---|---|
+| | | Glass |
+| Bronze Plate | Bronze Plate | |
+| Stick | Stick | Stick |
+
+Have a look before you go. It needs **a clear night and the open sky** above it.
+
+- **Right-click** with an empty hand to look at another world. **Sneak and right-click** to turn it to the next: the Moon, [Mars](Mars.md) or the [Asteroid Belt](Asteroid-Belt.md).
+- **Right-click with a Compass**, and it will point to a [ruin](#ruins) there, with its coordinates on it. Every compass gets another ruin.
+- Rockets land at the same coordinates that they start from, so put the telescope next to your launch pad.
+
 ## Launch Pad
 
 ![Mission Control and its pad](images/structures/mission_control.png)

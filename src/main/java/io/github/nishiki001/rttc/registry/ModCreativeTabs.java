@@ -117,6 +117,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.DART_BOARD.get());
                         out.accept(ModItems.GALLERY.get());
                         out.accept(ModItems.DRAUGHTS_TABLE.get());
+                        out.accept(ModItems.TELESCOPE.get());
                         out.accept(ModItems.POP_UP_TARGET.get());
                         out.accept(ModItems.DART.get());
                         out.accept(ModItems.BOWLING_PINS.get());

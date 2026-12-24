@@ -88,6 +88,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(List.of(ModItems.CABLE_CAR_STATION.toStack(), ModItems.CABLE_PYLON.toStack(), ModItems.STEEL_ROPE.toStack()), KeyNames.translate("jei.rttc.cable_car"));
         registration.addItemStackInfo(List.of(ModItems.EMPTY_BALLOON.toStack(), ModItems.BALLOON.toStack()), KeyNames.translate("jei.rttc.balloon"));
         registration.addItemStackInfo(ModItems.KITE.toStack(), KeyNames.translate("jei.rttc.kite"));
+        registration.addItemStackInfo(ModItems.TELESCOPE.toStack(), KeyNames.translate("jei.rttc.telescope"));
         registration.addItemStackInfo(List.of(ModItems.WRAPPING_PAPER.toStack(), ModItems.PRESENT.toStack()), KeyNames.translate("jei.rttc.present"));
         registration.addItemStackInfo(ModItems.DRAUGHTS_TABLE.toStack(), KeyNames.translate("jei.rttc.draughts_table"));
         registration.addItemStackInfo(ModItems.AIRSHIP.toStack(), KeyNames.translate("jei.rttc.airship"));

@@ -302,3 +302,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** weather, colours, ground and a few plants change. What you have built or planted stays.
 - **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. 100 V.
 - **Not tried by hand:** a whole base with 64 blocks around it.
+
+### Telescope
+- **What:** at night it shows the Moon, Mars and the Asteroid Belt. A compass held to it points to a ruin there.
+- **How to get it:** 2 bronze plates, glass and 3 sticks.
+- **Not tried by hand:** following a compass on Mars.

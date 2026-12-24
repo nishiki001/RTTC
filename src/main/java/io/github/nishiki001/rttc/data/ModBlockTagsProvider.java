@@ -47,7 +47,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
         ModBlocks.TROPHIES.forEach(trophy -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(trophy.get()));
         ModBlocks.WOODWORK.forEach(work -> tag(BlockTags.MINEABLE_WITH_AXE).add(work.get()));
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.STORE_DESK.get(), ModBlocks.KEG.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.STORE_DESK.get(), ModBlocks.KEG.get(), ModBlocks.TELESCOPE.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GRAVE.get(), ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
         for (KineticMaterial material : KineticMaterial.values()) {
