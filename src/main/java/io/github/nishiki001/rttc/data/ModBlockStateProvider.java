@@ -348,6 +348,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         powerPole();
         returnCapsule();
         showcase();
+        aquarium();
         keg();
         laidTable();
         weatherStation();
@@ -1492,6 +1493,38 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private BlockModelBuilder rocketPart(String prefix, String name, String hull, String lower, String trim) {
         return part(prefix + name, hull).texture("hull", modLoc("block/" + hull)).texture("lower", modLoc("block/" + lower)).texture("trim", modLoc("block/" + trim))
                 .texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
+    }
+
+    /** Glass on the outside, gravel and plants on the ground, and a rim along every outer edge. */
+    private void aquarium() {
+        Block block = ModBlocks.AQUARIUM.get();
+        BlockModelBuilder glass = models().withExistingParent("aquarium", mcLoc("block/block")).renderType("translucent").texture("particle", "#glass").texture("glass", modLoc("block/aquarium_glass"));
+        glass.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.texture("#glass").cullface(face)).end();
+        BlockModelBuilder gravel = part("aquarium_gravel", "aquarium_glass").texture("gravel", mcLoc("block/gravel"));
+        box(gravel, "#gravel", 0.02F, 0.02F, 0.02F, 15.98F, 2, 15.98F);
+        BlockModelBuilder low = part("aquarium_rim_low", "aquarium_glass").texture("rim", mcLoc("block/iron_block")), high = part("aquarium_rim_high", "aquarium_glass").texture("rim", mcLoc("block/iron_block"));
+        box(low, "#rim", -0.25F, 0, -0.25F, 16.25F, 1, 0.75F);
+        box(high, "#rim", -0.25F, 15, -0.25F, 16.25F, 16, 0.75F);
+        MultiPartBlockStateBuilder tank = getMultipartBuilder(block).part().modelFile(glass).addModel().end().part().modelFile(gravel).addModel().condition(PipeBlock.DOWN, false).end();
+        // all three in the same layer: which one it is gets rolled again for every layer
+        ModelFile nothing = models().withExistingParent("aquarium_bare", mcLoc("block/block")).texture("particle", mcLoc("block/gravel")).renderType("cutout");
+        ModelFile grass = models().cross("aquarium_grass", mcLoc("block/seagrass")).renderType("cutout"), coral = models().cross("aquarium_coral", mcLoc("block/brain_coral")).renderType("cutout");
+        tank.part().modelFile(grass).nextModel().modelFile(coral).nextModel().modelFile(nothing).weight(2).addModel().condition(PipeBlock.DOWN, false).end();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            int y = ((int) side.toYRot() + 180) % 360;
+            tank.part().modelFile(low).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false).condition(PipeBlock.DOWN, false).end();
+            tank.part().modelFile(high).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false).condition(PipeBlock.UP, false).end();
+        }
+        BlockModelBuilder item = models().withExistingParent("aquarium_item", mcLoc("block/block")).renderType("translucent").texture("particle", "#glass").texture("glass", modLoc("block/aquarium_glass")).texture("gravel", mcLoc("block/gravel"))
+                .texture("rim", mcLoc("block/iron_block"));
+        box(item, "#gravel", 0.1F, 0.1F, 0.1F, 15.9F, 2, 15.9F);
+        for (int y : new int[] {0, 15}) {
+            box(item, "#rim", -0.25F, y, -0.25F, 16.25F, y + 1, 0.75F);
+            box(item, "#rim", -0.25F, y, 15.25F, 16.25F, y + 1, 16.25F);
+            box(item, "#rim", -0.25F, y, 0.75F, 0.75F, y + 1, 15.25F);
+            box(item, "#rim", 15.25F, y, 0.75F, 16.25F, y + 1, 15.25F);
+        }
+        box(item, "#glass", 0, 0, 0, 16, 16, 16);
     }
 
     private void showcase() {

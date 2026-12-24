@@ -283,6 +283,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MOON_PANEL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_PANEL);
     public static final DeferredItem<BlockItem> WEATHER_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WEATHER_STATION);
     public static final DeferredItem<BlockItem> SHOWCASE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHOWCASE);
+    public static final DeferredItem<BlockItem> AQUARIUM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AQUARIUM);
     public static final DeferredItem<BlockItem> FUEL_PUMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FUEL_PUMP);
     public static final DeferredItem<BlockItem> ROAD_PARKING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_PARKING);
     public static final DeferredItem<BlockItem> ROAD_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_CROSSING);

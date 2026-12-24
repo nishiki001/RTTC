@@ -415,6 +415,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **Lighthouse**: a beam that turns, seen from far away, and no monsters under it.
 - [x] F. **Northern lights** over snowy land.
 - [x] G. **Bumper cars** on the disco floor.
+- [x] H. **Aquarium**: tanks that join, with fish from a bucket.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

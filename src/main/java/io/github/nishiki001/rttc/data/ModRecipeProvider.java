@@ -1102,6 +1102,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MOON_PANEL).requires(ModBlocks.SOLAR_PANEL).requires(ModItems.MOON_ROCK, 4).unlockedBy("has_moon_rock", has(ModItems.MOON_ROCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.WEATHER_STATION).pattern("BIB").pattern(" I ").pattern("PRP").define('B', Items.BOWL).define('I', Tags.Items.INGOTS_IRON).define('P', ModTags.IRON_PLATES).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.AQUARIUM, 4).pattern("IGI").pattern("GWG").pattern("ISI").define('I', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('W', Items.WATER_BUCKET).define('S', Items.GRAVEL)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SHOWCASE).pattern("GGG").pattern("G G").pattern("TTT").define('G', Tags.Items.GLASS_PANES).define('T', ModBlocks.TREATED_PLANKS)
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FUEL_PUMP).pattern("SGS").pattern("PTP").pattern("SSS").define('S', ModTags.STEEL_PLATES).define('G', ModItems.GAUGE).define('P', ModBlocks.FLUID_PIPE).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER))

@@ -142,6 +142,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ROAD_PARKING.get());
         dropSelf(ModBlocks.FUEL_PUMP.get());
         dropSelf(ModBlocks.SHOWCASE.get());
+        dropSelf(ModBlocks.AQUARIUM.get());
         dropWith(ModBlocks.KEG.get(), ModDataComponents.KEG.get());
         dropSelf(ModBlocks.WEATHER_STATION.get());
         dropSelf(ModBlocks.MOON_PANEL.get());

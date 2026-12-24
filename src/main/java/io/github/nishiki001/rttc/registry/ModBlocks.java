@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CableCarStationBlock;
 import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
+import io.github.nishiki001.rttc.content.comfort.AquariumBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.GraveBlock;
 import io.github.nishiki001.rttc.content.comfort.HotTubBlock;
@@ -388,6 +389,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SolarPanelBlock> MOON_PANEL = ModRegistries.BLOCKS.register("moon_panel", () -> new SolarPanelBlock(true, electricMachine().noOcclusion()));
     public static final DeferredBlock<WeatherStationBlock> WEATHER_STATION = ModRegistries.BLOCKS.register("weather_station", () -> new WeatherStationBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<ShowcaseBlock> SHOWCASE = ModRegistries.BLOCKS.register("showcase", () -> new ShowcaseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.GLASS).noOcclusion().isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
+    public static final DeferredBlock<AquariumBlock> AQUARIUM = ModRegistries.BLOCKS.register("aquarium", () -> new AquariumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).strength(1).sound(SoundType.GLASS).lightLevel(s -> 11).noOcclusion().isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
     public static final DeferredBlock<FuelPumpBlock> FUEL_PUMP = ModRegistries.BLOCKS.register("fuel_pump", () -> new FuelPumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_PARKING = ModRegistries.BLOCKS.register("road_parking", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_CROSSING = ModRegistries.BLOCKS.register("road_crossing", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));

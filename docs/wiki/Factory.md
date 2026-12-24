@@ -182,6 +182,25 @@ Put hooks on walls, floors or ceilings. Click one with the lights or the flags i
 
 Shows one thing under glass, slowly turning. Right-click with it to put it in, and with an empty hand to take it out.
 
+## Aquarium
+
+![An aquarium in a wall](images/aquarium.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Glass | Iron Plate |
+| Glass | Water Bucket | Glass |
+| Iron Plate | Gravel | Iron Plate |
+
+Makes 4, already filled, and you keep the bucket. It shines, a little less than a torch.
+
+- **A fish in a bucket** goes in with a right-click. You get the bucket back with water in it. Axolotls and tadpoles are welcome as well.
+- **A water bucket** takes the last fish out again, with its name and its pattern.
+- Each tank holds **3**. Tanks that touch become one, also on top of each other, and the fish swim along the row.
+- Take the fish out before you break a tank, or they lie on the floor.
+
+They need no food, and in here they never grow up or breed.
+
 ## Paintings
 
 ![Our six paintings](images/paintings.png)

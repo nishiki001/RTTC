@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlockEntity;
+import io.github.nishiki001.rttc.content.comfort.AquariumBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
@@ -305,6 +306,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LaidTableBlockEntity::new, ModBlocks.LAID_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShowcaseBlockEntity>> SHOWCASE = ModRegistries.BLOCK_ENTITY_TYPES.register("showcase",
             () -> BlockEntityType.Builder.of(ShowcaseBlockEntity::new, ModBlocks.SHOWCASE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AquariumBlockEntity>> AQUARIUM = ModRegistries.BLOCK_ENTITY_TYPES.register("aquarium",
+            () -> BlockEntityType.Builder.of(AquariumBlockEntity::new, ModBlocks.AQUARIUM.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelPumpBlockEntity>> FUEL_PUMP = ModRegistries.BLOCK_ENTITY_TYPES.register("fuel_pump",
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LighthouseBlockEntity>> LIGHTHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("lighthouse",

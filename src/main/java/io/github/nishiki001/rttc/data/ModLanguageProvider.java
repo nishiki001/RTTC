@@ -684,6 +684,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.weather_station.rain.forever", "Rain, and it stays that way");
         add("message.rttc.weather_station.thunder.forever", "Thunderstorm, and it stays that way");
         add("block.rttc.showcase", "Showcase");
+        add("block.rttc.aquarium", "Aquarium");
+        add("jei.rttc.aquarium", "Right-click with a fish in a bucket to put it in, and with a water bucket to take one out. Up to 3 fish live in each tank. Tanks that touch become one, and the fish swim along it.");
+        add("message.rttc.aquarium.full", "This tank is full");
         add("block.rttc.fuel_pump", "Fuel Pump");
         add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars, airships and diesel locomotives that stop within 3 blocks. A pump with helium fills airships.");
         add("message.rttc.fuel_pump", "%s: %s of %s buckets");

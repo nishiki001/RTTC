@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        -0.25,
+        15,
+        -0.25
+      ],
+      "to": [
+        16.25,
+        16,
+        0.75
+      ]
+    }
+  ],
+  "textures": {
+    "metal": "rttc:block/aquarium_glass",
+    "particle": "#metal",
+    "rim": "minecraft:block/iron_block"
+  }
+}

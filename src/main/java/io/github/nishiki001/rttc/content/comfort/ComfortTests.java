@@ -7,8 +7,10 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -254,5 +256,50 @@ public final class ComfortTests {
                 });
             });
         });
+    }
+
+    /** Fish go in and come out as the same buckets, and none is won or lost. */
+    @GameTest(template = "empty")
+    public static void aquariumKeepsFish(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.AQUARIUM.get());
+        AquariumBlockEntity tank = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack named = new ItemStack(Items.TROPICAL_FISH_BUCKET);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Wanda"));
+        for (ItemStack bucket : List.of(new ItemStack(Items.COD_BUCKET), new ItemStack(Items.AXOLOTL_BUCKET), named.copy())) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
+            h.useBlock(at, player);
+            h.assertTrue(player.getMainHandItem().is(Items.WATER_BUCKET), "should get the bucket back, with water");
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SALMON_BUCKET));
+        h.useBlock(at, player);
+        h.assertTrue(player.getMainHandItem().is(Items.SALMON_BUCKET) && tank.fish().size() == AquariumBlockEntity.ROOM, "a full tank takes no more");
+        h.assertTrue(h.getEntities(EntityType.SALMON).isEmpty(), "nor should the fish land beside it");
+        AquariumBlockEntity copy = new AquariumBlockEntity(tank.getBlockPos(), tank.getBlockState());
+        copy.loadCustomOnly(tank.saveCustomOnly(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        h.assertTrue(copy.fish().size() == 3, "should be saved");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        h.useBlock(at, player);
+        h.assertTrue(ItemStack.isSameItemSameComponents(player.getMainHandItem(), named), "the last one comes out first, with its name");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
+        h.useBlock(at, player);
+        h.assertTrue(tank.fish().size() == 2, "lava is no fish");
+        h.succeed();
+    }
+
+    /** Tanks join and part again, and the fish of a broken one are set free. */
+    @GameTest(template = "empty")
+    public static void aquariumsJoin(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), next = at.east();
+        h.setBlock(at, ModBlocks.AQUARIUM.get());
+        h.setBlock(next, ModBlocks.AQUARIUM.get());
+        h.assertTrue(h.getBlockState(at).getValue(BlockStateProperties.EAST), "should join");
+        AquariumBlockEntity tank = h.getBlockEntity(next);
+        tank.add(new ItemStack(Items.COD_BUCKET));
+        h.destroyBlock(next);
+        h.assertFalse(h.getBlockState(at).getValue(BlockStateProperties.EAST), "should have a side again");
+        h.assertTrue(h.getEntities(EntityType.COD).size() == 1, "should set the fish free");
+        h.succeed();
     }
 }

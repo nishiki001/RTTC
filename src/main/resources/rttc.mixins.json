@@ -6,8 +6,10 @@
   "mixins": [
     "AbstractMinecartMixin",
     "DataMapHooksMixin",
+    "EntityAccessor",
     "LivingEntityAccessor",
     "LivingEntityMixin",
+    "MobBucketItemAccessor",
     "ServerGamePacketListenerAccessor"
   ],
   "client": [

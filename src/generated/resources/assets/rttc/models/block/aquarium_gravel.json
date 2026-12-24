@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#gravel"
+        },
+        "east": {
+          "texture": "#gravel"
+        },
+        "north": {
+          "texture": "#gravel"
+        },
+        "south": {
+          "texture": "#gravel"
+        },
+        "up": {
+          "texture": "#gravel"
+        },
+        "west": {
+          "texture": "#gravel"
+        }
+      },
+      "from": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "to": [
+        15.98,
+        2,
+        15.98
+      ]
+    }
+  ],
+  "textures": {
+    "gravel": "minecraft:block/gravel",
+    "metal": "rttc:block/aquarium_glass",
+    "particle": "#metal"
+  }
+}

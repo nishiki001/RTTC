@@ -212,6 +212,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.TERRAFORMER.get());
         simpleBlockItem(ModBlocks.GREENHOUSE_GLASS.get());
         simpleBlockItem(ModBlocks.SHOWCASE.get());
+        withExistingParent("aquarium", modLoc("block/aquarium_item"));
         simpleBlockItem(ModBlocks.KEG.get());
         simpleBlockItem(ModBlocks.RAID_SIREN.get());
         ModItems.BREWS.values().forEach(brew -> basicItem(brew.get()));

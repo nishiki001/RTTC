@@ -159,6 +159,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROAD_PARKING.get());
                         out.accept(ModItems.FUEL_PUMP.get());
                         out.accept(ModItems.SHOWCASE.get());
+                        out.accept(ModItems.AQUARIUM.get());
                         out.accept(ModItems.WEATHER_STATION.get());
                         out.accept(ModItems.MOON_PANEL.get());
                         out.accept(ModItems.MOON_CHEESE.get());

@@ -1,0 +1,112 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/aquarium"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_gravel"
+      },
+      "when": {
+        "down": "false"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rttc:block/aquarium_grass"
+        },
+        {
+          "model": "rttc:block/aquarium_coral"
+        },
+        {
+          "model": "rttc:block/aquarium_bare",
+          "weight": 2
+        }
+      ],
+      "when": {
+        "down": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_low"
+      },
+      "when": {
+        "down": "false",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_high"
+      },
+      "when": {
+        "north": "false",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_low",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_high",
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_low",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_high",
+        "y": 180
+      },
+      "when": {
+        "south": "false",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_low",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/aquarium_rim_high",
+        "y": 270
+      },
+      "when": {
+        "up": "false",
+        "west": "false"
+      }
+    }
+  ]
+}
