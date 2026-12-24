@@ -362,7 +362,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a round concrete tower. It makes cooling water, and with that a steam turbine makes a quarter more power from the same steam.
 - **Also:** one is enough for four turbines, it needs no power, and its white plume shows from far away.
 - **How to get it:** once you have steam turbines: a controller and 108 blocks of concrete.
-- **Not tried by hand:** a large reactor with eight turbines and two towers.
+- **Tried since (in a test):** a large reactor with the best core, five turbines on one pipe and a tower for four of them. No steam gets lost, and every turbine gets its share.
 
 ### Wind Turbine
 - **What:** three white blades on a mast of 12, 18 or 24 blocks. Up to 10000 Nm on a shaft without any fuel, and an alternator makes 15 kW of that.

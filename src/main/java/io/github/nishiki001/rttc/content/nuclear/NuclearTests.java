@@ -10,16 +10,21 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -398,5 +403,62 @@ public final class NuclearTests {
             made[number] = terminal.energy.energy();
             steam[number] = fill(hatch);
         });
+    }
+
+    private static void pipes(GameTestHelper h, BlockPos from, BlockPos to) {
+        for (BlockPos pos : BlockPos.betweenClosed(h.absolutePos(from), h.absolutePos(to))) {
+            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pos));
+        }
+    }
+
+    /** A whole power station: the best large core, five turbines on one pipe and a cooling tower for four of them. None of the steam gets lost on the way. */
+    @GameTest(template = EMPTY, timeoutTicks = 1500, batch = "power_station")
+    public static void largeReactorDrivesFiveTurbines(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int count = 5, cooled = 4, seconds = 40;
+        BlockPos first = new BlockPos(10, 4, 2), tower = new BlockPos(28, 4, -2), inlet = tower.south(2 * CoolingTowerBlock.RADIUS), start = new BlockPos(0, 1, -2), end = new BlockPos(31, 13, 7);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(start)), new ChunkPos(h.absolutePos(end))).toList();
+        chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, true));
+        ReactorBlockEntity reactor = reactor(h, LARGE);
+        List<PowerTerminalBlockEntity> terminals = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            BlockPos at = first.east(3 * i);
+            ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
+            h.setBlock(at, h.getBlockState(at).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
+            if (i < cooled) {
+                h.setBlock(at.west(), ModBlocks.FLUID_HATCH.get());
+            }
+            terminals.add(h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL)));
+        }
+        ElectricTests.build(h, tower, ModBlocks.COOLING_TOWER.get());
+        pipes(h, new BlockPos(3, 6, 3), new BlockPos(first.getX() + 3 * (count - 1), 6, 3));
+        pipes(h, first.offset(-1, 0, -1), new BlockPos(tower.getX() - CoolingTowerBlock.RADIUS - 1, first.getY(), first.getZ() - 1));
+
+        double[] made = new double[count];
+        int[] water = {0};
+        h.onEachTick(() -> {
+            water[0] += reactor.water.fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE);
+            tank(h, inlet).fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE);
+            for (int i = 0; i < count; i++) {
+                made[i] += terminals.get(i).energy.energy();
+                terminals.get(i).energy.set(0);
+            }
+        });
+        h.startSequence().thenIdle(200).thenExecute(() -> {
+            Arrays.fill(made, 0);
+            water[0] = 0;
+        }).thenIdle(20 * seconds).thenExecute(() -> {
+            double used = 0;
+            for (int i = 0; i < count; i++) {
+                used += made[i] / (TurbineRotor.BRONZE.watts * (i < cooled ? SteamTurbineBlockEntity.COOLED : 1)) * SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB * 20;
+            }
+            double steam = (double) water[0] * ReactorBlockEntity.STEAM;
+            String told = "steam made " + steam / seconds + " and used " + used / seconds + " mB a second, power " + Arrays.stream(made).mapToObj(energy -> String.format("%.0f kW", energy / seconds / 1000)).toList();
+            h.assertTrue(Math.abs(steam - used) < steam / 20, told);
+            h.assertTrue(steam / seconds > 4.5 * SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB * 20, "nearly enough for five: " + told);
+            h.assertTrue(Arrays.stream(made).allMatch(energy -> energy / seconds > TurbineRotor.BRONZE.watts / 2.0), "every turbine should get its share: " + told);
+            BlockPos.betweenClosed(start, end).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, false));
+        }).thenSucceed();
     }
 }
