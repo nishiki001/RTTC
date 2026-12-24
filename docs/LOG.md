@@ -575,3 +575,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** its screen has five pictures for what it should take, so several of them sort a belt.
 - **How to get it:** iron plates, copper windings, a circuit and a machine casing. 100 V.
 - **Tried in the game:** three arms that load a belt from chests. Not yet: a real sorting line.
+
+### Biplane
+- **What:** a plane for two on diesel, 25 blocks a second. It needs about 20 free blocks to take off, climbs, dives and glides, and leans into its turns.
+- **Also:** the horn's key turns on smoke in its own colour.
+- **How to get it:** wool, a fan, steel plates, a piston and leather, once you have diesel.
+- **Tried in the game:** take-off, climb, a turn and gliding. Not yet: a landing by hand, two people in it.

@@ -823,6 +823,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.hovercraft", "Hovercraft");
         add("entity.rttc.hovercraft", "Hovercraft");
         add("jei.rttc.hovercraft", "Seats two and burns diesel. 13 blocks a second over land, water and snow alike, and it slides in curves. Dye it in any colour.");
+        add("item.rttc.biplane", "Biplane");
+        add("entity.rttc.biplane", "Biplane");
+        add("jei.rttc.biplane", "Seats two and burns diesel. 25 blocks a second. It needs about 20 free blocks to take off: full speed ahead, then %1$s. In the air, %1$s climbs and %2$s dives. Too slow and it falls, but it glides without the engine. The horn's key turns on smoke in its own colour. Dye it in any colour.");
         add("item.rttc.mower", "Ride-on Mower");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");

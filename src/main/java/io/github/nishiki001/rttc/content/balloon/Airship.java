@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.balloon;
 
+import io.github.nishiki001.rttc.machine.Flyer;
 import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
@@ -45,7 +46,7 @@ import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
  * Four seats, a hold as big as a large chest, and two propellers on diesel. It stays at its height by itself. With hot air the engine has to run for that;
  * with helium, which it never loses, it costs nothing, and it is nearly twice as fast.
  */
-public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
+public class Airship extends DrivenVehicle implements Flyer, HasCustomInventoryScreen {
     public static final float WIDTH = 3.2F, HEIGHT = 5.6F;
     public static final int BUCKETS = 8, HELIUM = 8 * FluidType.BUCKET_VOLUME, SEATS = 4;
     private static final int ROWS = 6;
@@ -66,7 +67,6 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
     /** For pumps and players. */
     public final IFluidHandler tanks = SeveralTanks.of(this.diesel.inlet, TankAccess.fillOnly(this.helium));
     public final CargoHold cargo = new CargoHold(this, ROWS * 9);
-    /** The pilot's own game sets it: there is no key for it that the server hears of. */
     private boolean sinking;
     private float turning;
     /** On the client, in radians. */
@@ -89,6 +89,7 @@ public class Airship extends DrivenVehicle implements HasCustomInventoryScreen {
         return true;
     }
 
+    @Override
     public void setSinking(boolean sinking) {
         this.sinking = sinking;
     }

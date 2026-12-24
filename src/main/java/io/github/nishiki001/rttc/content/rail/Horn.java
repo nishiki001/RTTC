@@ -35,6 +35,9 @@ public record Horn() implements CustomPacketPayload {
         }
         player.setData(ModAttachments.HORN_AGAIN, now + PAUSE);
         player.level().playSound(null, vehicle, sound, SoundSource.NEUTRAL, 2, 1);
+        if (vehicle instanceof DrivenVehicle driven) {
+            driven.onHorn();
+        }
         return true;
     }
 

@@ -698,6 +698,7 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
         workVehicle(event, ModEntities.BULLDOZER.get());
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.HOVERCRAFT.get(), (craft, side) -> craft.diesel);
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.BIPLANE.get(), (plane, side) -> plane.diesel);
         workVehicle(event, ModEntities.MOWER.get());
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.TRAILER.get(), (trailer, context) -> new InvWrapper(trailer.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.TRAILER.get(), (trailer, side) -> new InvWrapper(trailer.cargo));

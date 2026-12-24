@@ -71,3 +71,22 @@ Helium comes out of the [fusion reactor](Fusion.md) and can't be carried in buck
 | Horse | 13 |
 
 There is no steering, and the way down is to burst one of them. Balloons that lose their hold drift away and burst after a minute.
+
+## Biplane
+
+![A red biplane leans into a turn](images/biplane.png)
+
+| | | |
+|---|---|---|
+| White Wool | Fan | White Wool |
+| Steel Plate | Piston | Steel Plate |
+| White Wool | Leather | White Wool |
+
+Any colour of wool will do. **The fastest way through the air: 25 blocks a second.** It seats two, burns diesel and takes dye, all as with the [car](Roads.md#road-car). It has no hold.
+
+- **Take off:** it needs about 20 free blocks. Hold forward until it is fast, then hold jump as well.
+- **Fly:** jump climbs, sprint dives, left and right turn. Otherwise it stays at its height. Climbing makes it slower, diving faster.
+- **Without the engine it glides,** some 7 blocks far for each block down. So let go of forward now and then to save diesel.
+- Too slow, and it falls until it is fast enough again. That needs room below.
+- **Land:** let go of forward, come down on a long flat place, and hold back to brake. A hard landing or a mountain stops it, but hurts nobody.
+- **The horn's key (G) turns its smoke on and off,** in the colour of the plane.

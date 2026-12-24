@@ -156,3 +156,23 @@ for y, row in enumerate(HOVERCRAFT, 2):
         if c != ".":
             im.putpixel((x, y), (*COLOURS[c], 255))
 im.save(OUT / "hovercraft.png", optimize=True)
+
+BIPLANE = """
+..RRRRRRRRRR....
+...s..k..s......
+...s.kkk.s....R.
+...s..w..s...RR.
+.kRRRkkkksRRRRw.
+kirrrrrrrrrrrrw.
+kirrrrrrrrrdd...
+.kdddddddd......
+..RRRRRRRRRR....
+...kk......i....
+..kggk..........
+...kk...........""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(BIPLANE, 2):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*COLOURS[c], 255))
+im.save(OUT / "biplane.png", optimize=True)

@@ -382,6 +382,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         bulldozer();
         mower();
         hovercraft();
+        biplane();
         trailer();
         balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
@@ -1902,6 +1903,53 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(body, "#iron", -2, 28, 22, 18, 30, 27);
         largeBox(body, "#dark", 3, 8, 17, 13, 14, 23); // the engine
         largeBox(body, "#dark", 7, 14, 21, 9, 19, 23);
+    }
+
+    private BlockModelBuilder planeModel(String name) {
+        return part(name, "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
+                .texture("wood", modLoc("block/treated_planks")).texture("white", mcLoc("block/white_wool"));
+    }
+
+    /** The renderer draws the wings on both sides and the propeller. */
+    private void biplane() {
+        BlockModelBuilder body = planeModel("biplane_body");
+        largeBox(body, "#paint", 2, 6, -12, 14, 9, 14);
+        largeBox(body, "#paint", 2, 9, -12, 14, 16, -5); // before the seats
+        largeBox(body, "#paint", 2, 9, -5, 3, 15, 14);
+        largeBox(body, "#paint", 13, 9, -5, 14, 15, 14);
+        largeBox(body, "#paint", 3, 9, 12, 13, 15, 14);
+        largeBox(body, "#paint", 4, 7, 14, 12, 14, 23);
+        largeBox(body, "#paint", 6, 9, 23, 10, 13, 32);
+        largeBox(body, "#paint", -4, 12, 25, 20, 13, 32);
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(body, "#white", 7.5F, 13, 25, 8.5F, 23, 32); // the fin
+        largeBox(body, "#dark", 3, 7, -15, 13, 16, -12); // the engine
+        largeBox(body, "#iron", 6, 9.5F, -16, 10, 13.5F, -15);
+        largeBox(body, "#iron", 4, 16, -6, 12, 19, -5.5F); // the windscreen
+        for (int z : new int[] {0, 9}) {
+            largeBox(body, "#seat", 4, 9, z - 4, 12, 10, z + 2);
+            largeBox(body, "#seat", 4, 10, z + 1, 12, 16, z + 2);
+        }
+        for (int x : new int[] {0, 14}) {
+            largeBox(body, "#dark", x, 0, -10, x + 2, 6, -4);
+            largeBox(body, "#iron", x == 0 ? 2 : 13, 2.5F, -7.5F, x == 0 ? 3 : 14, 6, -6.5F);
+        }
+        largeBox(body, "#iron", 2, 2.5F, -7.5F, 14, 3.5F, -6.5F);
+        largeBox(body, "#iron", 7.5F, 4, 29, 8.5F, 9, 30);
+        BlockModelBuilder wings = planeModel("biplane_wings"); // from the middle of the plane at -10 to the tip
+        largeBox(wings, "#paint", -10, 26, 2, 26, 27.5F, 14);
+        largeBox(wings, "#paint", -4, 7, 2, 26, 8.5F, 14);
+        for (int i = wings.getElementCount() - 1; i >= 0; i--) {
+            wings.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(wings, "#white", 26, 26, 2, 32, 27.5F, 14);
+        largeBox(wings, "#white", 26, 7, 2, 32, 8.5F, 14);
+        for (int z : new int[] {3, 12}) {
+            largeBox(wings, "#wood", 21, 8.5F, z, 22, 26, z + 1);
+        }
+        largeBox(wings, "#wood", -5, 15, 7.5F, -4, 26, 8.5F);
     }
 
     private void mower() {

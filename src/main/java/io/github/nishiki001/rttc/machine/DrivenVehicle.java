@@ -52,6 +52,9 @@ public abstract class DrivenVehicle extends VehicleEntity {
         return null;
     }
 
+    /** On the server, when G was pressed, for one that does more than sound. */
+    public void onHorn() {}
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);

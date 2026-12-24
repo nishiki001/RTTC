@@ -601,4 +601,57 @@ public final class RoadTests {
             h.succeed();
         });
     }
+
+    private static Vec3 fly(Vec3 motion, int ticks, float ahead, int climb) {
+        for (int i = 0; i < ticks; i++) {
+            motion = Biplane.next(motion, motion.x, new Vec3(1, 0, 0), false, ahead, climb);
+        }
+        return motion;
+    }
+
+    /** Level at full speed, slower uphill, faster downhill; without the engine it glides, and one that is too slow falls until it is fast enough. */
+    @GameTest(template = "empty")
+    public static void biplaneFlies(GameTestHelper h) {
+        Vec3 level = fly(new Vec3(0.6, 0, 0), 400, 1, 0), up = fly(level, 400, 1, 1), down = fly(level, 100, 1, -1), glide = fly(level, 600, 0, 0);
+        h.assertTrue(Math.abs(level.x - Biplane.FAST) < 0.01 && Math.abs(level.y) < 0.001, "level: " + level);
+        h.assertTrue(up.length() < level.length() - 0.2 && up.y > 0.3, "up: " + up);
+        h.assertTrue(down.length() > level.length() + 0.2 && down.y < -0.6, "down: " + down);
+        h.assertTrue(glide.x > Biplane.FLIES && glide.y < -0.05 && glide.y > -0.15, "without the engine: " + glide);
+        Vec3 slow = fly(new Vec3(0.1, 0, 0), 5, 0, 1), later = fly(slow, 200, 0, 0);
+        h.assertTrue(slow.y < -0.2 && later.x > Biplane.FLIES && later.y > -0.15, "too slow: " + slow + ", then " + later);
+        h.succeed();
+    }
+
+    /** It doesn't leave the ground before it is fast enough, nor without diesel, and stops on its wheels after landing. */
+    @GameTest(template = "empty")
+    public static void biplaneTakesOff(GameTestHelper h) {
+        floor(h, Blocks.GRASS_BLOCK);
+        Biplane plane = VehicleItem.at(ModEntities.BIPLANE.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 2, 4)), 0);
+        h.getLevel().addFreshEntity(plane);
+        h.runAfterDelay(5, () -> {
+            Vec3 start = plane.position();
+            for (int i = 0; i < 20; i++) {
+                plane.fly(1, 0, 1);
+            }
+            h.assertTrue(plane.position().distanceTo(start) < 0.1, "should stand there without diesel");
+            plane.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        });
+        h.runAfterDelay(8, () -> {
+            Vec3 start = plane.position();
+            double ran = 0;
+            for (int i = 0; i < 200 && plane.onGround(); i++) {
+                plane.fly(1, 0, 1);
+                ran += plane.getDeltaMovement().horizontalDistance();
+                plane.setPos(start.x, plane.getY(), start.z);
+            }
+            h.assertTrue(!plane.onGround() && ran > 10 && ran < 25, "should take off after some 20 blocks, not " + ran);
+            for (int i = 0; i < 400 && (!plane.onGround() || plane.getDeltaMovement().horizontalDistance() > 0.01); i++) {
+                plane.fly(0, 0, 0);
+                plane.setPos(start.x, plane.getY(), start.z);
+            }
+            h.assertTrue(plane.onGround() && Math.abs(plane.getY() - start.y) < 0.01, "should have landed");
+            plane.discard();
+            h.succeed();
+        });
+    }
 }

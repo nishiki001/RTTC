@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.nishiki001.rttc.machine.Flyer;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import net.minecraft.client.Minecraft;
@@ -28,11 +29,11 @@ final class AirshipRenderer extends EntityRenderer<Airship> {
         this.shadowRadius = 1.6F;
     }
 
-    /** Down is the key for sprinting, which nobody needs up there. */
+    /** For whatever flies. */
     static void onTick(ClientTickEvent.Pre event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player != null && minecraft.player.getVehicle() instanceof Airship ship) {
-            ship.setSinking(minecraft.options.keySprint.isDown());
+        if (minecraft.player != null && minecraft.player.getVehicle() instanceof Flyer flyer) {
+            flyer.setSinking(minecraft.options.keySprint.isDown());
         }
     }
 
