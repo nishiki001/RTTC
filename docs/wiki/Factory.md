@@ -39,6 +39,26 @@ A grate to walk on, high above your machines. **It gets railings by itself** whe
 
 A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. When it is open, only the roll at its top is left.
 
+## Drawbridge
+
+![A drawbridge on its way down](images/drawbridge.png)
+
+**6 Drawbridges**
+
+| | | |
+|---|---|---|
+| Treated Planks | Treated Planks | Treated Planks |
+| Iron Plate | Iron Plate | Iron Plate |
+| Chain | Redstone Dust | Chain |
+
+For the moat of your castle, or where a [road](Roads.md) crosses the way of a [steamboat](Steamboat.md).
+
+- Put the first one **against the side of the bank**, and the next ones against that. It can be **16 blocks long** and as wide as you like.
+- For a wider river, build a second one towards it **from the other bank**. Where they meet, both go up together.
+- **Right-click it, or give it a redstone signal**, and it folds up in two seconds. Click the axle at the bank to bring it down again. The signal can come from a [radio](Radio.md) in your car.
+- Whoever stands on it when it goes up **falls down**. When it comes down, it lifts up whoever is in its way.
+- Leave as much room above it as it is long. Cars are as fast on it as on asphalt, but rails would fall off.
+
 ## Steel Door
 
 **3 Steel Doors**

@@ -502,3 +502,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a big fan at the back that turns, splashes on the water, and any colour of dye.
 - **How to get it:** as soon as you have diesel: steel and iron plates, a fan, a piston and leather.
 - **Tried in the game:** from a meadow out onto a lake and a turn there. Climbing a bank is only tried in a test.
+
+### Drawbridge
+- **What:** a bridge that folds up, up to 16 blocks long and as wide as you like. Two that meet in the middle of a river go up together.
+- **Also:** by hand or with redstone, so also by radio from the car. Cars are as fast on it as on asphalt.
+- **How to get it:** treated planks, iron plates, chains and redstone, so quite early.
+- **Tried in the game:** two leaves over a canal, up and down. Not yet: driving over it, and a boat below it.

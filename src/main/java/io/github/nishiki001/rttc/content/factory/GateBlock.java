@@ -25,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Something of any size that closes an opening: all that touch each other in one plane open together, by hand or by a signal at any of them. */
 public abstract class GateBlock extends Block {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN, POWERED = BlockStateProperties.POWERED;
-    /** Whether none is above it, so that the roll is here. */
+    /** Whether it is the last one on the side where the gate stays, so that the roll is here. */
     public static final BooleanProperty TOP = BooleanProperty.create("top");
     private static final int MOST = 1024;
 
@@ -39,6 +39,20 @@ public abstract class GateBlock extends Block {
 
     /** Whether both lie in the same plane, if one is beside the other. */
     protected abstract boolean goesWith(BlockState state, BlockState next);
+
+    /** The side where the gate stays when it is open. */
+    protected Direction rollSide(BlockState state) {
+        return Direction.UP;
+    }
+
+    /** The state after it has been opened or closed. */
+    protected BlockState moved(BlockState state, boolean open) {
+        return state.setValue(OPEN, open);
+    }
+
+    private boolean isLast(BlockState state, BlockState next) {
+        return !belongs(state, next, rollSide(state)) || rollSide(next) != rollSide(state);
+    }
 
     /** The state of a new one, however open it is. */
     protected abstract BlockState facing(BlockPlaceContext context);
@@ -55,7 +69,7 @@ public abstract class GateBlock extends Block {
             BlockState next = level.getBlockState(pos.relative(side));
             open |= belongs(state, next, side) && next.getValue(OPEN);
         }
-        return state.setValue(OPEN, open).setValue(TOP, !belongs(state, level.getBlockState(pos.above()), Direction.UP));
+        return state.setValue(OPEN, open).setValue(TOP, isLast(state, level.getBlockState(pos.relative(rollSide(state)))));
     }
 
     protected final boolean belongs(BlockState state, BlockState next, Direction side) {
@@ -64,7 +78,7 @@ public abstract class GateBlock extends Block {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos next) {
-        return side == Direction.UP ? state.setValue(TOP, !belongs(state, neighbour, side)) : state;
+        return side == rollSide(state) ? state.setValue(TOP, isLast(state, neighbour)) : state;
     }
 
     @Override
@@ -138,7 +152,7 @@ public abstract class GateBlock extends Block {
         for (BlockPos part : gate) {
             BlockState state = level.getBlockState(part);
             if (state.getValue(OPEN) != open) {
-                level.setBlock(part, state.setValue(OPEN, open), Block.UPDATE_CLIENTS);
+                level.setBlock(part, moved(state, open), Block.UPDATE_CLIENTS);
                 moved = true;
             }
         }

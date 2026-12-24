@@ -1443,6 +1443,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.gauge.no_mark", "Gives as much signal as it shows");
         add("jei.rttc.gauge", "Hang it on a machine, boiler, tank, chest, shaft or cable to see how full or busy it is. Sneak and right-click to set a mark; then it gives a redstone signal only from there on.");
         add("block.rttc.catwalk", "Catwalk");
+        add("block.rttc.drawbridge", "Drawbridge");
+        add("message.rttc.drawbridge.long", "A drawbridge can be %s blocks long at most. Build another one towards it from the other side.");
+        add("jei.rttc.drawbridge", "Build it out from the bank, up to 16 blocks long and as wide as you like. It folds up by hand or with a redstone signal, and two that meet in the middle go together.");
         add("block.rttc.roller_shutter", "Roller Shutter");
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");

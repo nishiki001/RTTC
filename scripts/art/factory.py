@@ -274,3 +274,16 @@ draw("road_arrow", marking(lambda x, y: y <= 7 and abs(x - 7.5) <= y - 1 or 7 < 
 draw("road_crossing", marking(lambda x, y: x % 4 in (1, 2)))
 draw("road_parking", marking(lambda x, y: 1 <= y <= 14 and 1 <= x <= 14 and P[(y - 1) // 2][(x - 1) // 2] == "#"))
 draw("car_paint", lambda x, y: (CAR, 0.95 if y == 0 or x == 0 else 0.35 if y == 15 or x == 15 else 0.75))
+
+
+def drawbridge():
+    """Treated planks with two iron bands along the way."""
+    image = Image.open(OUT / "treated_planks.png").convert("RGBA")
+    for y in range(16):
+        for x, grey in ((2, 176), (3, 128), (12, 176), (13, 128)):
+            grey = 70 if y % 8 == 3 and x in (2, 12) else grey
+            image.putpixel((x, y), (grey, grey, grey, 255))
+    image.save(OUT / "drawbridge.png", optimize=True)
+
+
+drawbridge()

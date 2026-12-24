@@ -46,6 +46,7 @@
     "rttc:block_breaker",
     "rttc:block_placer",
     "rttc:roller_shutter",
+    "rttc:drawbridge",
     "rttc:mechanical_actuator",
     "rttc:cultivator",
     "rttc:nuclear_reactor",

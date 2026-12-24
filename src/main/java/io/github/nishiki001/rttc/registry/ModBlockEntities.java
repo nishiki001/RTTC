@@ -54,6 +54,7 @@ import io.github.nishiki001.rttc.content.ender.EnderChannels;
 import io.github.nishiki001.rttc.content.experience.ExperienceDrainBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
+import io.github.nishiki001.rttc.content.factory.DrawbridgeBlockEntity;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
@@ -254,6 +255,8 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FloodGateBlockEntity>> FLOOD_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("flood_gate",
             () -> BlockEntityType.Builder.of(FloodGateBlockEntity::new, ModBlocks.FLOOD_GATE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawbridgeBlockEntity>> DRAWBRIDGE = ModRegistries.BLOCK_ENTITY_TYPES.register("drawbridge",
+            () -> BlockEntityType.Builder.of(DrawbridgeBlockEntity::new, ModBlocks.DRAWBRIDGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LevelCrossingBlockEntity>> LEVEL_CROSSING = ModRegistries.BLOCK_ENTITY_TYPES.register("level_crossing",
             () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",

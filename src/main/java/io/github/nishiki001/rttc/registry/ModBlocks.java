@@ -82,6 +82,7 @@ import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
+import io.github.nishiki001.rttc.content.factory.DrawbridgeBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
@@ -701,6 +702,9 @@ public final class ModBlocks {
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<ShutterBlock> SHUTTER = ModRegistries.BLOCKS.register("roller_shutter",
             () -> new ShutterBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
+    /** As fast as the road that leads to it. */
+    public static final DeferredBlock<DrawbridgeBlock> DRAWBRIDGE = ModRegistries.BLOCKS.register("drawbridge",
+            () -> new DrawbridgeBlock(treatedWood().noOcclusion().speedFactor(1.25F).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<IronBarsBlock> CHAIN_LINK_FENCE = ModRegistries.BLOCKS.register("chain_link_fence", () -> new IronBarsBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<TransparentBlock> FACTORY_WINDOW = ModRegistries.BLOCKS.register("factory_window",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 3)));

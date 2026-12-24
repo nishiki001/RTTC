@@ -519,7 +519,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** The other factory blocks. */
     public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(
-            Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.COPPER_SCAFFOLDING, ModBlocks.SHUTTER, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
+            Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.COPPER_SCAFFOLDING, ModBlocks.SHUTTER, ModBlocks.DRAWBRIDGE, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
             ModBlocks.SHEETS.stream().flatMap(sheet -> Stream.of(sheet.block(), sheet.stairs(), sheet.slab()))).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     public static final DeferredItem<Item> BRONZE_ROTOR = ModRegistries.ITEMS.registerSimpleItem("bronze_rotor", new Item.Properties().stacksTo(1));

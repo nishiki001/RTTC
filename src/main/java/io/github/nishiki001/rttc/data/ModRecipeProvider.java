@@ -1434,6 +1434,8 @@ public class ModRecipeProvider extends RecipeProvider {
         building(ModBlocks.COPPER_SCAFFOLDING, 16).pattern("P P").pattern(" P ").pattern("P P").define('P', ModTags.COPPER_PLATES).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
         building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        building(ModBlocks.DRAWBRIDGE, 6).pattern("PPP").pattern("III").pattern("CRC").define('P', ModBlocks.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('C', Items.CHAIN).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         building(ModBlocks.SHUTTER, 6).pattern("CCC").pattern("CCC").pattern(" R ").define('C', corrugated).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_sheet", has(corrugated)).save(output);
         building(ModBlocks.CHAIN_LINK_FENCE, 8).pattern("N N").pattern(" N ").pattern("N N").define('N', Tags.Items.NUGGETS_IRON).unlockedBy("has_nugget", has(Tags.Items.NUGGETS_IRON)).save(output);
         building(ModBlocks.FACTORY_WINDOW, 8).pattern("PGP").pattern("GGG").pattern("PGP").define('P', ModTags.STEEL_PLATES).define('G', Items.GLASS).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
