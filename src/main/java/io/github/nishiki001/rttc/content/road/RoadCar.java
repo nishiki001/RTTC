@@ -136,12 +136,22 @@ public class RoadCar extends DrivenVehicle implements Hitch.Owner {
     /** The server sees which keys the driver holds. */
     private void burn() {
         LivingEntity driver = getControllingPassenger();
-        if (driver != null && !isInWater() && Math.abs(driver.zza) > 0.01F) {
+        if (driver != null && (runsUnderWater() || !isInWater()) && (Math.abs(driver.zza) > 0.01F || Math.abs(driver.xxa) > 0.01F && runsUnderWater())) {
             for (int i = 0; i < thirst(); i++) {
                 this.tank.burn();
             }
         }
         this.entityData.set(FUELLED, !this.tank.isEmpty());
+    }
+
+    /** Whether the engine doesn't mind water. Such a one also drives to the side. */
+    protected boolean runsUnderWater() {
+        return false;
+    }
+
+    /** Where its smoke comes out: to the left, up and ahead of its middle. */
+    protected Vec3 exhaust() {
+        return new Vec3(0, 0.3, -1.3);
     }
 
     /** How many cars would burn as much. */
@@ -173,7 +183,7 @@ public class RoadCar extends DrivenVehicle implements Hitch.Owner {
             level().playLocalSound(this, SoundEvents.PISTON_CONTRACT, SoundSource.NEUTRAL, 0.05F, (float) (0.6 + Math.min(1, Math.abs(moved))));
         }
         if (this.random.nextInt(4) == 0) {
-            Vec3 exhaust = position().add(heading().scale(-1.3)).add(0, 0.3, 0);
+            Vec3 exhaust = position().add(exhaust().yRot(-getYRot() * Mth.DEG_TO_RAD));
             level().addParticle(ParticleTypes.SMOKE, exhaust.x, exhaust.y, exhaust.z, 0, 0.02, 0);
         }
     }

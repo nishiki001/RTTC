@@ -165,6 +165,11 @@ public class Excavator extends EarthMover {
         return super.hasRoom(drops);
     }
 
+    @Override
+    protected Vec3 exhaust() {
+        return new Vec3(-0.85, 5.3, -2.35).yRot(-angle() * Mth.DEG_TO_RAD);
+    }
+
     /** It drinks as much as three cars. */
     @Override
     protected int thirst() {

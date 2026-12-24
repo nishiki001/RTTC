@@ -838,6 +838,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.hovercraft", "Hovercraft");
         add("entity.rttc.hovercraft", "Hovercraft");
         add("jei.rttc.hovercraft", "Seats two and burns diesel. 13 blocks a second over land, water and snow alike, and it slides in curves. Dye it in any colour.");
+        add("item.rttc.walker", "Walker");
+        add("entity.rttc.walker", "Walker");
+        add("jei.rttc.walker", "A machine on two legs, for one. It walks where you look, steps over two blocks, jumps, and walks on the ground of the sea. Falls don't hurt you, but monsters where it lands. The horn key is its fist. Burns diesel, and takes dye.");
         add("item.rttc.biplane", "Biplane");
         add("entity.rttc.biplane", "Biplane");
         add("jei.rttc.biplane", "Seats two and burns diesel. 25 blocks a second. It needs about 20 free blocks to take off: full speed ahead, then %1$s. In the air, %1$s climbs and %2$s dives. Too slow and it falls, but it glides without the engine. The horn's key turns on smoke in its own colour. Dye it in any colour.");

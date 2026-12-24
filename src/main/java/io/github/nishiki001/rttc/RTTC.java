@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.road.Walker;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
@@ -130,6 +131,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(CableCar::onDismount);
         NeoForge.EVENT_BUS.addListener(LiftCage::onLogout);
         NeoForge.EVENT_BUS.addListener(Carrier::onLogout);
+        NeoForge.EVENT_BUS.addListener(Walker::onHurt);
         NeoForge.EVENT_BUS.addListener(CrateBlock::onLeftClick);
         NeoForge.EVENT_BUS.addListener(Trains::onJoin);
         NeoForge.EVENT_BUS.addListener(Trains::onLeave);

@@ -10,6 +10,9 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -349,6 +352,66 @@ public final class RoadTests {
         driver.disconnect();
         level.getServer().getPlayerList().remove(driver);
         h.succeed();
+    }
+
+    private static Walker walker(GameTestHelper h, Vec3 at) {
+        Walker walker = VehicleItem.at(ModEntities.WALKER.get(), h.getLevel(), h.absoluteVec(at), 0); // looks south
+        walker.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.getLevel().addFreshEntity(walker);
+        return walker;
+    }
+
+    /** Over a step of two blocks but not of three, and up in the air. */
+    @GameTest(template = "empty", batch = "walker")
+    public static void walkerClimbsAndJumps(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 0, 0, 7, 0, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        Walker walker = walker(h, new Vec3(3.5, 1, 1.5));
+        h.startSequence().thenIdle(3).thenExecute(() -> {
+            BlockPos.betweenClosed(0, 1, 4, 7, 2, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+            double floor = h.absolutePos(new BlockPos(0, 1, 0)).getY(), highest = 0;
+            for (int i = 0; i < 40; i++) {
+                walker.walk(1, 0, false);
+            }
+            h.assertTrue(walker.getY() == floor + 2, "should step up two blocks, is " + (walker.getY() - floor) + " up");
+            walker.walk(0, 0, true);
+            for (int i = 0; i < 60; i++) {
+                walker.walk(0, 0, false);
+                highest = Math.max(highest, walker.getY());
+            }
+            h.assertTrue(highest > floor + 5, "should jump more than three blocks, not " + (highest - floor - 2));
+            h.assertTrue(walker.getY() == floor + 2, "should land again");
+        }).thenSucceed();
+    }
+
+    /** Monsters around it are hurt when it lands. The fist hits what is in front but no pets, and the cab shields its driver. */
+    @GameTest(template = "empty", batch = "walker_fights")
+    public static void walkerFights(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 0, 0, 7, 0, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        Walker walker = walker(h, new Vec3(3.5, 1, 2));
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        driver.setPos(walker.position());
+        h.startSequence().thenIdle(3).thenExecute(() -> {
+            driver.startRiding(walker);
+            Vec3 ahead = Vec3.directionFromRotation(0, walker.getYRot());
+            var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new Vec3(3.5, 1, 5));
+            husk.setPos(walker.position().add(ahead.scale(2.5)));
+            var wolf = h.spawnWithNoFreeWill(EntityType.WOLF, new Vec3(3.5, 1, 5));
+            wolf.setPos(husk.position());
+            wolf.tame(driver);
+            h.assertTrue(walker.punch(h.getLevel(), driver) == 1, "should hit only the monster");
+            h.assertTrue(husk.getHealth() < husk.getMaxHealth() - 8 && wolf.getHealth() == wolf.getMaxHealth(), "should hurt only the monster");
+            var other = h.spawnWithNoFreeWill(EntityType.HUSK, new Vec3(3.5, 1, 5));
+            other.setPos(walker.position().subtract(ahead.scale(2)));
+            walker.causeFallDamage(1, 1, h.getLevel().damageSources().fall());
+            h.assertTrue(other.getHealth() == other.getMaxHealth(), "a step is no stomp");
+            walker.causeFallDamage(4, 1, h.getLevel().damageSources().fall());
+            h.assertTrue(other.getHealth() < other.getMaxHealth(), "should hurt what is around it");
+            LivingIncomingDamageEvent event = new LivingIncomingDamageEvent(driver, new DamageContainer(h.getLevel().damageSources().mobAttack(other), 8));
+            Walker.onHurt(event);
+            h.assertTrue(event.getAmount() == 2, "should shield its driver, lets through " + event.getAmount());
+            driver.disconnect();
+            h.getLevel().getServer().getPlayerList().remove(driver);
+        }).thenSucceed();
     }
 
     /** On at night, off by day, and it goes on looking. */

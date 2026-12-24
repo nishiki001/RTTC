@@ -197,3 +197,27 @@ for y, row in enumerate(EXCAVATOR, 2):
         if c != ".":
             im.putpixel((x, y), (*YELLOW[c], 255))
 im.save(OUT / "excavator.png", optimize=True)
+
+WALKER = """
+...yyyyyyyyyy...
+...i........i...
+...i........i...
+...i..kkkk..i...
+.y.yyyyyyyyyy.y.
+yyyyYYYYYYYYyyyy
+yy.ywyiiiiywy.yy
+gg.yyyiiiiyyy.gg
+ii..iikkkkii..ii
+ii..yy....yy..ii
+....yy....yy....
+....ii....ii....
+....gg....gg....
+...yyyy..yyyy...
+...kkkk..kkkk...""".strip("\n").split("\n")
+ORANGE = {**COLOURS, "y": (206, 96, 30), "Y": (240, 146, 66)}
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(WALKER, 1):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*ORANGE[c], 255))
+im.save(OUT / "walker.png", optimize=True)

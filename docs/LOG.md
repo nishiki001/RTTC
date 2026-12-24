@@ -611,3 +611,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it leaves alone what you have built, fills holes in its way, and never stops for stone: when the hold is full, that is ground to dust and only the good things stay.
 - **How to get it:** a bulldozer, two diesel engines, four blocks of steel, a block of diamond and a circuit.
 - **Tried in the game:** driving it into a hill for half a minute. Not yet: a real mountain, driving down a step, several people watching.
+
+### Walker
+- **What:** a two-legged machine that you sit in. It walks where you look, steps over two blocks, jumps four blocks high and walks along the sea floor, where you have air.
+- **Also:** monsters are hurt where it lands, and the horn key is its fist. The cab takes most of what is meant for you.
+- **How to get it:** two robot arms, a diesel engine, a circuit and steel plates.
+- **Tried in the game:** walking, climbing, jumping, a punch at a husk, and under water. Not yet: a real fight at night, on the Moon.

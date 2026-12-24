@@ -36,6 +36,26 @@ It needs no road: **13 blocks a second over land and water alike.** Slower than 
 - It drives out of the water by itself, also up a bank one block high.
 - It turns on the spot, but it can't pull a trailer.
 
+## Walker
+
+![Two walkers](images/walker.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Robot Arm | Diesel Engine | Robot Arm |
+| Steel Plate | | Steel Plate |
+
+**For where there is no road.** It seats one, burns twice as much diesel as a car and takes dye.
+
+- It **walks where you look**, 7 blocks a second, and also to the side. Steps of **two blocks** are no obstacle.
+- **Jump** goes 4 blocks up. Falls hurt neither it nor you, but **monsters within 4 blocks of where it lands**, if it was a deep one.
+- The **horn key** (G) is its **fist**: it hits everything in front of it hard and throws it back. It leaves other players and tamed animals alone.
+- The cab keeps **three quarters of the damage** away from you.
+- It sinks like a stone and **walks on along the ground of the sea**. You have air in there as long as there is diesel.
+
+![At the wheel](images/walker_front.png)
+
 ## Bulldozer
 
 ![A bulldozer, and the road that it leaves over a ditch and through a hill](images/bulldozer.png)
