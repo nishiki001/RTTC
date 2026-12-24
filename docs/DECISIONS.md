@@ -650,3 +650,4 @@
 - 2026-12-24: **The vat seals itself** only if told to: somebody who fills it by hand decides when it is full.
 - 2026-12-24: **Embers**: every hearth can light itself again for a minute after it has run out of something. Longer would make the fire starter pointless, and none at all is a click for every load.
 - 2026-12-24: **Kite**: works like a fishing rod (the item stays in the hand, the entity is never saved), so nothing gets lost. Balloon and kite share `OnString`. It shows the height part of the wind formula only; the windmill itself tells the rest.
+- 2026-12-24: **Draughts** are played by clicking the fields of the block, without a screen, so that others can watch. The table never ticks: it asks for one tick when it has to think, four moves ahead. English rules, because they are the shortest.

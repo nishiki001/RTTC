@@ -43,6 +43,7 @@ import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlock;
 import io.github.nishiki001.rttc.content.games.DartBoardBlock;
+import io.github.nishiki001.rttc.content.games.DraughtsTableBlock;
 import io.github.nishiki001.rttc.content.games.GalleryBlock;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlock;
 import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
@@ -410,6 +411,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
     public static final DeferredBlock<DartBoardBlock> DART_BOARD = ModRegistries.BLOCKS.register("dart_board", () -> new DartBoardBlock(treatedWood().strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GalleryBlock> GALLERY = ModRegistries.BLOCKS.register("gallery", () -> new GalleryBlock(treatedWood().strength(1)));
+    public static final DeferredBlock<DraughtsTableBlock> DRAUGHTS_TABLE = ModRegistries.BLOCKS.register("draughts_table", () -> new DraughtsTableBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<PopUpTargetBlock> POP_UP_TARGET = ModRegistries.BLOCKS.register("pop_up_target", () -> new PopUpTargetBlock(treatedWood().strength(0.5F).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> GOLF_GREEN = ModRegistries.BLOCKS.registerSimpleBlock("golf_green", BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS));
     public static final DeferredBlock<GolfHoleBlock> GOLF_HOLE = ModRegistries.BLOCKS.registerBlock("golf_hole", GolfHoleBlock::new,

@@ -112,6 +112,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.MISSION_CONTROL.get(), MoonRocketRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LAID_TABLE.get(), LaidTableRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TOY_TRAIN.get(), ToyTrainRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.DRAUGHTS_TABLE.get(), DraughtsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SHOWCASE.get(), ShowcaseRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
@@ -232,6 +233,9 @@ public final class RTTCClient {
             e.register(SledgeRenderer.MODEL);
             e.register(ToyTrainRenderer.ENGINE);
             e.register(ToyTrainRenderer.WAGON);
+            e.register(DraughtsRenderer.MAN);
+            e.register(DraughtsRenderer.KING);
+            e.register(DraughtsRenderer.MARK);
             e.register(WeatherStationRenderer.CUPS);
             e.register(HotAirBalloonRenderer.CLOTH);
             e.register(HotAirBalloonRenderer.FLAME);

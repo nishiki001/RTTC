@@ -439,6 +439,7 @@ public final class ModItems {
     public static final DeferredItem<DartItem> DART = ModRegistries.ITEMS.registerItem("dart", DartItem::new);
     public static final DeferredItem<BlockItem> GOLF_GREEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GOLF_GREEN), GOLF_HOLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GOLF_HOLE, DyedBlock.item());
     public static final DeferredItem<GolfBallItem> GOLF_BALL = ModRegistries.ITEMS.registerItem("golf_ball", p -> new GolfBallItem(p.stacksTo(1)));
+    public static final DeferredItem<BlockItem> DRAUGHTS_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRAUGHTS_TABLE);
     public static final DeferredItem<GolfClubItem> GOLF_CLUB = ModRegistries.ITEMS.registerItem("golf_club", p -> new GolfClubItem(p.stacksTo(1)));
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);

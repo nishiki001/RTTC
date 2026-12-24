@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:root",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:draughts_table",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.draughts_table.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:draughts_table"
+    },
+    "title": {
+      "translate": "advancements.rttc.draughts_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

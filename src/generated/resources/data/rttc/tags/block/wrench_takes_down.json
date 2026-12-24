@@ -69,6 +69,7 @@
     "rttc:lava_generator",
     "rttc:dart_board",
     "rttc:gallery",
+    "rttc:draughts_table",
     "rttc:golf_hole",
     "rttc:bowling_pins",
     "rttc:laser_projector",

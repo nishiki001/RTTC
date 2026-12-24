@@ -458,6 +458,24 @@ Put as many ducks as you like within **16 blocks** of the gallery, high and low.
 - Sneak and right-click for the best eight rounds. A [display board](Control-Room.md#display-board) shows them as well.
 - Right-click a duck to stand it up yourself.
 
+## Draughts Table
+
+![A game of draughts between two sofas](images/draughts.png)
+
+| | | |
+|---|---|---|
+| Red Dye | Black Dye | White Dye |
+| Oak Planks | Oak Planks | Oak Planks |
+| | Stick | |
+
+Draughts, also called checkers, right on the table: **click a piece, then a field.** Green dots show where it can go. Red begins and sits where you stood when you put the table down.
+
+- **Whoever clicks a piece plays its colour.** If nobody plays the other one, the table does, and it isn't bad at it. A friend can take over at any time with a click on one of its pieces.
+- Men go forward, diagonally. **Who can jump has to**, and goes on with the same piece as long as it can.
+- A man that reaches the other side becomes a **king** and goes backwards, too.
+- Who can't move has lost. After 40 moves each with kings only and nothing taken, nobody wins.
+- The game stays as it is when you leave. **Sneak and right-click** for a new one.
+
 ## Toy Railway
 
 ![A toy train on a table, and two on the floor](images/toy_railway.png)

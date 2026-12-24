@@ -279,3 +279,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** in a thunderstorm it draws lightning, which hurts and charges your batteries.
 - **How to get it:** 3 paper, a stick and string.
 - **Not tried by hand:** running with it over hills, several kites in one meadow.
+
+### Draughts Table
+- **What:** a table with a real game of draughts on it. You click the pieces. Alone you play against the table.
+- **Also:** friends can watch, take over a side, or go on tomorrow.
+- **How to get it:** planks, a stick, and red, black and white dye.
+- **Not tried by hand:** two real people at one table.

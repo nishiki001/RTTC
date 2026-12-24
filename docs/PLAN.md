@@ -402,6 +402,10 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Embers**: a bloomery that has just finished lights again by itself.
 - [x] D. **Kite**: a toy that shows what a windmill would make up there.
 
+**R24, a second look** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [ ] A. The older systems read once more as strictly as the new ones: pipes, trains, shafts, cables.
+- [x] B. **Draughts table**: real rules, played on the block itself, also against the table.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

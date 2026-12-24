@@ -2431,6 +2431,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void gallery() {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
+        draughts();
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];
         for (int up = 0; up < 2; up++) {
             BlockModelBuilder duck = part(up == 1 ? "pop_up_target_up" : "pop_up_target", "rocket_hull").texture("metal", mcLoc("block/spruce_planks")).texture("duck", modLoc("block/pop_up_target")).renderType("cutout");
@@ -2848,6 +2849,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** On a string. Stands on its knot. */
+    /** A table with one leg. The pieces are as wide as a pixel and a half, on fields of two. */
+    private void draughts() {
+        BlockModelBuilder table = part("draughts_table", "treated_planks").texture("board", modLoc("block/draughts_board"));
+        box(table, "#metal", 6, 0, 6, 10, 13, 10);
+        table.element().from(0, 13, 0).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#board" : "#metal")).end();
+        horizontalBlock(ModBlocks.DRAUGHTS_TABLE.get(), table);
+        for (String name : List.of("man", "king", "mark")) {
+            BlockModelBuilder piece = part("draughts_" + name, "treated_planks").texture("metal", mcLoc("block/white_wool"));
+            if (name.equals("mark")) {
+                box(piece, "#metal", 7.6F, 0, 7.6F, 8.4F, 0.1F, 8.4F);
+            } else {
+                box(piece, "#metal", 7.3F, 0, 7.3F, 8.7F, 0.5F, 8.7F);
+            }
+            if (name.equals("king")) {
+                box(piece, "#metal", 7.5F, 0.6F, 7.5F, 8.5F, 1.1F, 8.5F);
+            }
+            tint(piece);
+        }
+    }
+
     private void kite() {
         BlockModelBuilder kite = models().withExistingParent("kite", mcLoc("block/block")).texture("cloth", modLoc("block/kite")).texture("frame", modLoc("block/kite_frame")).texture("particle", "#cloth");
         BlockModelBuilder bow = models().withExistingParent("kite_bow", mcLoc("block/block")).texture("cloth", modLoc("block/kite_bow")).texture("particle", "#cloth");

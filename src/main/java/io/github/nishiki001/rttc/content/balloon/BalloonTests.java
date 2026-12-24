@@ -312,7 +312,7 @@ public final class BalloonTests {
     private static ServerPlayer flier(GameTestHelper h) {
         ServerPlayer player = h.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.CREATIVE);
-        player.moveTo(h.absoluteVec(new Vec3(4, 2, 4)));
+        player.moveTo(h.absoluteVec(new Vec3(4, 12, 4))); // over the ceilings of other tests
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.KITE.toStack());
         return player;
     }
