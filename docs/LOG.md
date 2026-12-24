@@ -264,7 +264,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** nine blue slots on its screen. A mixed train leaves coal here, iron there and diesel at the last stop.
 - **Also:** any other machine can have such a filter now, the screen is shared.
 - **How to get it:** every Loading Station has it.
-- **Not tried by hand:** a mixed train on a real line with several stops.
+- **Tried since (in a test):** a mixed train that serves three stops on a timetable, twice round. Put the Station Rail right under the crane, or a train that comes back tail first stops beside it.
 
 ### Coffee by pipe
 - **What:** cups go in by pipe, full ones come out at the front. The Large Rocket's 8 coffees no longer mean 8 clicks.

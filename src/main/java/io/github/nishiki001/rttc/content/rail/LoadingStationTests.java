@@ -1,9 +1,5 @@
 package io.github.nishiki001.rttc.content.rail;
 
-import static io.github.nishiki001.rttc.content.rail.TrainTests.cart;
-import static io.github.nishiki001.rttc.content.rail.TrainTests.couple;
-import static io.github.nishiki001.rttc.content.rail.TrainTests.line;
-
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.machine.PanelMenu;
@@ -16,15 +12,24 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestSequence;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.MinecartChest;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -34,12 +39,20 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
+import java.util.List;
+import java.util.stream.Stream;
+
+import static io.github.nishiki001.rttc.content.rail.TrainTests.cart;
+import static io.github.nishiki001.rttc.content.rail.TrainTests.couple;
+import static io.github.nishiki001.rttc.content.rail.TrainTests.line;
+
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class LoadingStationTests {
     private static final IFluidHandler.FluidAction DO = IFluidHandler.FluidAction.EXECUTE;
     /** Its rails run where those of {@link TrainTests#line} are. */
     private static final BlockPos AT = new BlockPos(4, 2, 1), ITEMS = AT.west(), FLUIDS = AT.east();
+    private static final int HIGH = 40;
 
     private LoadingStationTests() {}
 
@@ -149,5 +162,80 @@ public final class LoadingStationTests {
                     h.assertTrue(hatch.insertItem(8, new ItemStack(Items.COAL), true).getCount() == 1 && hatch.insertItem(8, new ItemStack(Items.IRON_INGOT), true).isEmpty(), "the same for loading");
                 })
                 .thenSucceed();
+    }
+
+    /** High above the arena, because it needs more room. The station rail lies right under it, so that the train may come from both sides. */
+    private static LoadingStationBlockEntity stop(GameTestHelper h, int x, String name) {
+        BlockPos at = new BlockPos(x, HIGH, 1);
+        ElectricTests.build(h, at, ModBlocks.LOADING_STATION.get());
+        h.setBlock(at.west(), ModBlocks.ITEM_HATCH.get());
+        h.setBlock(at.east(), ModBlocks.FLUID_HATCH.get());
+        BlockPos rail = h.absolutePos(new BlockPos(x, HIGH, 3));
+        h.getLevel().setBlock(rail, ModBlocks.STATION_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        Stations.name(h.getLevel(), rail, name);
+        return h.getBlockEntity(at);
+    }
+
+    /** What a mixed train is for: iron and diesel leave it at two different stops, copper rides along (coal would go into the locomotive), and the second round is like the first. */
+    @GameTest(template = "empty", timeoutTicks = 6000, batch = "goods_line")
+    public static void mixedTrainServesSeveralStops(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int length = 40, rounds = 2;
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(BlockPos.ZERO)), new ChunkPos(h.absolutePos(new BlockPos(length, 0, 8)))).toList();
+        chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, true));
+        for (int x = 0; x < length; x++) {
+            BlockPos pos = new BlockPos(x, HIGH, 3);
+            h.setBlock(pos.below(), Blocks.STONE);
+            level.setBlock(h.absolutePos(pos), Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        LoadingStationBlockEntity mine = stop(h, 6, "goods mine"), works = stop(h, 20, "goods works"), port = stop(h, 34, "goods port");
+        works.setUnloads(true);
+        works.wanted.setStackInSlot(0, new ItemStack(Items.IRON_INGOT));
+        port.setUnloads(true);
+        port.wanted.setStackInSlot(0, ModFluids.DIESEL.bucket.toStack());
+        h.setBlock(new BlockPos(18, HIGH, 1), Blocks.CHEST);
+
+        SteamLocomotive locomotive = up(h, ModEntities.LOCOMOTIVE.get(), 4.5);
+        locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 20), false);
+        locomotive.water.fill(new FluidStack(Fluids.WATER, 4000), DO);
+        MinecartChest chest = up(h, EntityType.CHEST_MINECART, 2.9);
+        couple(h, chest);
+        TankCart oil = up(h, ModEntities.TANK_CART.get(), 1.3);
+        couple(h, oil);
+        ItemStack schedule = new ItemStack(ModItems.TRAIN_SCHEDULE.get());
+        schedule.set(ModDataComponents.SCHEDULE, new Schedule(Stream.of("goods mine", "goods works", "goods port").map(name -> new Schedule.Stop(name, Schedule.Leave.DONE)).toList()));
+        locomotive.exchange(schedule);
+
+        IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(new BlockPos(5, HIGH, 1)), Direction.UP);
+        IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(new BlockPos(7, HIGH, 1)), Direction.UP);
+        GameTestSequence sequence = h.startSequence().thenIdle(5);
+        for (int round = 1; round <= rounds; round++) {
+            int now = round;
+            sequence.thenExecute(() -> {
+                boolean fits = items.insertItem(0, new ItemStack(Items.IRON_INGOT, 40), false).isEmpty() && items.insertItem(1, new ItemStack(Items.COPPER_INGOT, 10), false).isEmpty();
+                h.assertTrue(fits && tank.fill(new FluidStack(ModFluids.DIESEL.source, 6000), DO) == 6000, "the mine should have room in round " + now);
+                if (now == 1) {
+                    locomotive.start(-90);
+                }
+            }).thenWaitUntil(() -> {
+                ChestBlockEntity there = h.getBlockEntity(new BlockPos(18, HIGH, 1));
+                h.assertTrue(there.countItem(Items.IRON_INGOT) == 40 * now && port.tank.getFluidAmount() == 6000 * now, "round " + now + ": " + there.countItem(Items.IRON_INGOT) + " iron at the works, "
+                        + port.tank.getFluidAmount() + " mB in the port, train at " + (locomotive.getX() - h.absolutePos(BlockPos.ZERO).getX()) + " to " + locomotive.nextStop().station());
+                h.assertTrue(there.countItem(Items.COPPER_INGOT) == 0 && chest.countItem(Items.COPPER_INGOT) == 10 * now && chest.countItem(Items.IRON_INGOT) == 0 && oil.tank.isEmpty() && works.tank.isEmpty(), "only the copper should stay on the train, but it has "
+                        + chest.countItem(Items.COPPER_INGOT) + " copper, " + chest.countItem(Items.IRON_INGOT) + " iron and " + oil.tank.getFluidAmount() + " mB in round " + now + ", the works " + there.countItem(Items.COPPER_INGOT) + " copper and " + works.tank.getFluidAmount() + " mB");
+            });
+        }
+        sequence.thenExecute(() -> {
+            List.of(locomotive, chest, oil).forEach(Entity::discard);
+            BlockPos.betweenClosed(new BlockPos(0, HIGH - 1, 0), new BlockPos(length, HIGH + 5, 6)).forEach(pos -> level.setBlock(h.absolutePos(pos), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+            chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, false));
+        }).thenSucceed();
+    }
+
+    private static <T extends AbstractMinecart> T up(GameTestHelper h, EntityType<T> type, double x) {
+        T cart = type.create(h.getLevel());
+        cart.setPos(h.absoluteVec(new Vec3(x, HIGH + 0.0625, 3.5)));
+        h.getLevel().addFreshEntity(cart);
+        return cart;
     }
 }
