@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
 import net.minecraft.client.renderer.LightTexture;
@@ -12,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** The basket, and above it the cloth, which glows from inside while the burner is on. */
 public class HotAirBalloonRenderer extends EntityRenderer<HotAirBalloon> {
@@ -32,10 +30,7 @@ public class HotAirBalloonRenderer extends EntityRenderer<HotAirBalloon> {
     @Override
     public void render(HotAirBalloon balloon, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
-        float hurt = balloon.getHurtTime() - partialTick;
-        if (hurt > 0) {
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, balloon.getDamage() - partialTick) / 40 * balloon.getHurtDir()));
-        }
+        MovingPartRenderer.wobble(balloon, partialTick, 40, pose);
         pose.translate(0, 0.5, 0);
         MovingPartRenderer.draw(BASKET, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         if (balloon.isBurning()) { // no particles: they would stay behind, in the pilot's face

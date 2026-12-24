@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 final class RoadCarRenderer extends EntityRenderer<RoadCar> {
     static final ModelResourceLocation BODY = ModelResourceLocation.standalone(RTTC.id("block/road_car_body")), WHEEL = ModelResourceLocation.standalone(RTTC.id("block/road_car_wheel"));
@@ -26,10 +25,7 @@ final class RoadCarRenderer extends EntityRenderer<RoadCar> {
     public void render(RoadCar car, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
-        float hurt = car.getHurtTime() - partialTick;
-        if (hurt > 0) {
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, car.getDamage() - partialTick) / 10 * car.getHurtDir()));
-        }
+        MovingPartRenderer.wobble(car, partialTick, 10, pose);
         pose.pushPose();
         pose.translate(0, 0.5, 0);
         MovingPartRenderer.draw(BODY, car.colour().getTextureDiffuseColor(), pose, buffers, light, OverlayTexture.NO_OVERLAY);

@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Horn;
 import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
+import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.machine.PanelPayload;
 import net.neoforged.bus.api.EventPriority;
@@ -86,6 +87,7 @@ public final class RTTC {
         modBus.addListener(PanelPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);
+        NeoForge.EVENT_BUS.addListener(SkatesItem::onEquipmentChange);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);
         NeoForge.EVENT_BUS.addListener(Engineer::onTrades);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStopped);

@@ -99,6 +99,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CONVEYOR_BELT.get(), ModBlocks.SEQUENCER.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.SHOWCASE.get(), ModBlocks.DRAFTING_TABLE.get(), ModBlocks.PARCEL_OFFICE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.WILD_NEST.get(), ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.CENTRIFUGE.get());
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
+        tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
         tag(BlockTags.SLABS).add(ModBlocks.ASPHALT_SLAB.get());

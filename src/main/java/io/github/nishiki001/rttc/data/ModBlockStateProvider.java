@@ -344,6 +344,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         laidTable();
         weatherStation();
         roadCar();
+        sledge();
         moonRocket();
         draftingTable();
         neonSign();
@@ -1531,6 +1532,28 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Its front to the north, its wheels on their own. */
+    private void sledge() {
+        BlockModelBuilder sledge = part("sledge", "rocket_hull").texture("wood", mcLoc("block/spruce_planks")).texture("iron", mcLoc("block/iron_block")).texture("rope", mcLoc("block/coal_block")).texture("seat", mcLoc("block/white_wool"));
+        largeBox(sledge, "#seat", 3, 5, -1, 13, 6.5F, 21); // the cushion
+        for (int i = sledge.getElementCount() - 1; i >= 0; i--) {
+            sledge.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        for (int x : new int[] {2, 12}) {
+            largeBox(sledge, "#iron", x, 0, -5, x + 2, 1, 23); // runners, bent up in front
+            box(sledge, "#iron", x, 0, -7, x + 2, 3, -5);
+            box(sledge, "#iron", x, 2, -8.8F, x + 2, 6, -7);
+            for (int z : new int[] {0, 17}) {
+                box(sledge, "#wood", x, 1, z, x + 2, 4, z + 2);
+            }
+        }
+        for (int x : new int[] {1, 6, 11}) {
+            largeBox(sledge, "#wood", x, 4, -3, x + 4, 5, 23); // slats
+        }
+        box(sledge, "#wood", 1, 6, -9, 15, 7.5F, -7.5F);
+        box(sledge, "#rope", 4, 7, -7.5F, 5, 8, -1);
+        box(sledge, "#rope", 11, 7, -7.5F, 12, 8, -1);
+    }
+
     private void roadCar() {
         BlockModelBuilder body = part("road_car_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
                 .texture("light", mcLoc("block/yellow_wool")).texture("red", mcLoc("block/red_wool"));

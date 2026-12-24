@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** The hull with everything on it, and a paddle wheel at each side. The models look north. */
 public class SteamboatRenderer extends EntityRenderer<Steamboat> {
@@ -28,10 +27,7 @@ public class SteamboatRenderer extends EntityRenderer<Steamboat> {
     public void render(Steamboat boat, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
-        float hurt = boat.getHurtTime() - partialTick;
-        if (hurt > 0) {
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, boat.getDamage() - partialTick) / 10 * boat.getHurtDir()));
-        }
+        MovingPartRenderer.wobble(boat, partialTick, 10, pose);
         pose.pushPose();
         pose.translate(0, 0.5, 0);
         MovingPartRenderer.draw(HULL, pose, buffers, light, OverlayTexture.NO_OVERLAY);

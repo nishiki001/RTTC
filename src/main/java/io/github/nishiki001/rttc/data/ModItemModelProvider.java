@@ -277,6 +277,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
+        basicItem(ModItems.SLEDGE.get());
+        basicItem(ModItems.SKATES.get());
+        handheldItem(ModItems.SNOWBALL_GUN.get());
         basicItem(ModItems.ZIP_ROPE.get());
         basicItem(ModItems.STEEL_ROPE.get());
         withExistingParent("garland_hook", modLoc("block/garland_hook"));

@@ -47,7 +47,7 @@ public class RoadCar extends DrivenVehicle {
     /** Degrees a tick, from this speed on. */
     private static final float TURN = 3.5F;
     private static final double TURN_SPEED = 0.2;
-    private static final int KNOCK_INTERVAL = 4, REST_INTERVAL = 8;
+    private static final int KNOCK_INTERVAL = 4;
     private static final double SEAT = 0.5, SIDE = 0.28, BACK = -0.25, RADIUS = 0.3, BESIDE = 1.3;
 
     private final DieselTank tank = new DieselTank(BUCKETS);
@@ -78,7 +78,7 @@ public class RoadCar extends DrivenVehicle {
 
     @Override
     protected void drive(@Nullable Player driver) {
-        if (driver != null || !onGround() || getDeltaMovement().horizontalDistanceSqr() > 1e-6 || (this.tickCount + getId()) % REST_INTERVAL == 0) {
+        if (driver != null || !isAtRest()) {
             drive(driver == null ? 0 : driver.zza, driver == null ? 0 : driver.xxa);
         }
     }

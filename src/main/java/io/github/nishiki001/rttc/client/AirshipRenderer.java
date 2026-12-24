@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /** The gondola, the hull out of two equal halves with fins on the back one, and the propellers. */
@@ -42,10 +41,7 @@ final class AirshipRenderer extends EntityRenderer<Airship> {
         int colour = ship.colour().getTextureDiffuseColor();
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
-        float hurt = ship.getHurtTime() - partialTick;
-        if (hurt > 0) {
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, ship.getDamage() - partialTick) / 40 * ship.getHurtDir()));
-        }
+        MovingPartRenderer.wobble(ship, partialTick, 40, pose);
         pose.pushPose();
         pose.translate(0, 0.5, 0);
         MovingPartRenderer.draw(GONDOLA, pose, buffers, light, OverlayTexture.NO_OVERLAY);

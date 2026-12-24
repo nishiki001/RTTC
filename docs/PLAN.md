@@ -372,7 +372,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R19, no dead ends** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Reachable**: a test that starts with nothing, follows all recipes and drops, and proves that every item can be made in a Classic world, which has less than a normal one.
 - [x] B. **Sequencer**: 16 steps that play notes and switch lights in time, for the disco.
-- [ ] C. **Snow**: a sledge for two, ice skates, a snowball gun.
+- [x] C. **Snow**: a sledge for two, ice skates, a snowball gun.
 - [ ] D. **Notice board** that one can read from across the room, and copies of blueprints for friends.
 - [ ] E. **Easier to read**: colours also as words, the real keys in the hints, a few switches for whoever runs a server.
 - Not: a fish farm (one farm too many, and Classic worlds have no cod), a switchboard for the whole power network (every machine would need a switch).

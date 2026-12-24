@@ -694,6 +694,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.road_car", "Road Car");
         add("entity.rttc.road_car", "Road Car");
         add("jei.rttc.road_car", "Seats two and burns diesel. 18 blocks a second on asphalt, 7 elsewhere. Climbs single blocks. Dye it in any colour.");
+        add("item.rttc.sledge", "Sledge");
+        add("entity.rttc.sledge", "Sledge");
+        add("jei.rttc.sledge", "Seats two. Slides on snow, ice and the dust of the Moon and Mars. Every block downhill makes it faster, up to 24 blocks a second. Dye it in any colour.");
+        add("item.rttc.skates", "Ice Skates");
+        add("jei.rttc.skates", "Twice as fast on ice, but a quarter slower everywhere else.");
+        add("item.rttc.snowball_gun", "Snowball Gun");
+        add("jei.rttc.snowball_gun", "Hold right-click to throw the snowballs that you carry, almost 7 a second. It also makes 4 of each Snow Block.");
         add("message.rttc.road_car.fuel", "Diesel: %s of %s buckets");
         add("message.rttc.road_car.empty", "No diesel. It takes up to %2$s buckets");
         add("block.rttc.mission_control", "Mission Control");

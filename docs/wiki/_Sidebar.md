@@ -63,6 +63,7 @@
 - [Balloons and Airship](Balloon.md)
 - [Steamboat](Steamboat.md)
 - [Roads](Roads.md)
+- [Snow and Ice](Snow.md)
 - [Passenger Tube](Passenger-Tube.md)
 - [To the Moon](Moon.md)
 - [Mars](Mars.md)

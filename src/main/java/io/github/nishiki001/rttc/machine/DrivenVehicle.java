@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 /** Something with a colour that the first player in it steers. As with vanilla's boats the driver's own game moves it, and everybody else sees it glide after. */
 public abstract class DrivenVehicle extends VehicleEntity {
     private static final EntityDataAccessor<Integer> COLOUR = SynchedEntityData.defineId(DrivenVehicle.class, EntityDataSerializers.INT);
+    private static final int REST_INTERVAL = 8;
     /** Degrees in this tick; whoever sits in it turns with it. */
     protected float turned;
     private int lerpSteps;
@@ -39,6 +40,11 @@ public abstract class DrivenVehicle extends VehicleEntity {
 
     /** Moves it for one tick, only where that is decided. */
     protected abstract void drive(@Nullable Player driver);
+
+    /** Without a driver it only looks now and then whether the ground is still there. */
+    protected final boolean isAtRest() {
+        return onGround() && getDeltaMovement().horizontalDistanceSqr() <= 1e-6 && (this.tickCount + getId()) % REST_INTERVAL != 0;
+    }
 
     /** What G sounds like, or null. */
     @Nullable

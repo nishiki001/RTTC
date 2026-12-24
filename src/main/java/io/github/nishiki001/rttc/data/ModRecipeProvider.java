@@ -1102,6 +1102,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.EMPTY_BALLOON, 4).requires(Tags.Items.SLIMEBALLS).requires(Tags.Items.STRINGS).unlockedBy("has_slime", has(Tags.Items.SLIMEBALLS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.AIRSHIP).pattern("WWW").pattern("SBS").pattern("PCP").define('W', ItemTags.WOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.HOT_AIR_BALLOON)
                 .define('P', Items.PISTON).define('C', Tags.Items.CHESTS_WOODEN).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.SLEDGE).pattern("W S").pattern("PPP").pattern("III").define('W', ItemTags.WOOL).define('S', Items.STRING).define('P', ItemTags.PLANKS).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_snowball", has(Items.SNOWBALL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SKATES).pattern("B").pattern("P").define('B', Items.LEATHER_BOOTS).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SNOWBALL_GUN).pattern("IIP").pattern(" LW").define('I', ModTags.IRON_PLATES).define('P', Items.PISTON).define('L', Items.LEVER).define('W', ItemTags.PLANKS)
+                .unlockedBy("has_snowball", has(Items.SNOWBALL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)
                 .define('E', Items.PISTON).define('C', Items.COAL_BLOCK).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.FINISH_LINE, 6).pattern("WBW").pattern("BWB").define('W', Tags.Items.DYES_WHITE).define('B', Tags.Items.DYES_BLACK).unlockedBy("has_dye", has(Tags.Items.DYES_BLACK)).save(output);

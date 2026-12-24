@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:sledge",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:snowball_gun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.snowball_gun.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:snowball_gun"
+    },
+    "title": {
+      "translate": "advancements.rttc.snowball_gun.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

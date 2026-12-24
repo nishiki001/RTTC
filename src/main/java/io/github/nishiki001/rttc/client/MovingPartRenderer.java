@@ -11,6 +11,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -45,5 +47,13 @@ abstract class MovingPartRenderer<T extends BlockEntity> implements BlockEntityR
                 minecraft.getModelManager().getModel(part), FastColor.ARGB32.red(color) / 255F, FastColor.ARGB32.green(color) / 255F,
                 FastColor.ARGB32.blue(color) / 255F, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
+    }
+
+    /** What has been hit rocks, the less the higher the divisor. */
+    static void wobble(VehicleEntity vehicle, float partialTick, float divisor, PoseStack pose) {
+        float hurt = vehicle.getHurtTime() - partialTick;
+        if (hurt > 0) {
+            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurt) * hurt * Math.max(0, vehicle.getDamage() - partialTick) / divisor * vehicle.getHurtDir()));
+        }
     }
 }

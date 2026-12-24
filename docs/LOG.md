@@ -182,3 +182,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the block below decides the instrument, as with a Note Block. All sequencers with the same speed play together, so one can be the bass and one the drums. Broken, it keeps its tune, so one can give it to a friend.
 - **How to get it:** Treated Planks, two Note Blocks, a Circuit, a Glass Pane and Redstone.
 - **Not tried by hand:** listening to a whole band of them.
+
+### Snow and Ice
+- **What:** a sledge for two that gets faster downhill, up to 24 blocks a second; ice skates, twice as fast on ice; and a snowball gun that throws as long as you hold the button.
+- **Also:** the sledge comes in all colours and slides on the dust of the Moon and Mars, too.
+- **How to get it:** iron, planks and wool; no machine is needed but the hammer for the plates.
+- **Not tried by hand:** two real players on one sledge, a snowball fight, a natural mountain.
