@@ -677,3 +677,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** falls of up to 15 blocks don't hurt while you hold it, and others see you on it.
 - **How to get it:** sticks, an iron ingot and a slimeball, so from the first day.
 - **Tried in the game:** seven bounces with the key held, without a scratch. Not yet: with other players watching, or over a landscape.
+
+### Wind Chimes
+- **What:** copper pipes to hang under a roof. They swing and play softly in the wind, more in rain and a lot in a storm.
+- **Also:** a click or an arrow rings them. Every note fits every other.
+- **How to get it:** string, planks and two copper ingots.
+- **Tried in the game:** three of them on a porch, in sunshine and in a storm. Not yet: how they sound to a person.

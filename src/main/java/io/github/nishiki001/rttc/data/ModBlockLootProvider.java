@@ -136,6 +136,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.LAWN.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         dyed(ModBlocks.TABLE_LAMP.get());
         dyed(ModBlocks.LAVA_LAMP.get());
+        dropSelf(ModBlocks.WIND_CHIMES.get());
         add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)
                 .apply(CopyBlockState.copyState(block).copy(DyedBlock.COLOUR))
                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(DataComponents.LORE).include(DataComponents.CONTAINER))))));

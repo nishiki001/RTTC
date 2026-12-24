@@ -570,6 +570,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STORE_DESK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORE_DESK);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> LAVA_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_LAMP, DyedBlock.item());
+    public static final DeferredItem<BlockItem> WIND_CHIMES = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WIND_CHIMES);
     public static final DeferredItem<PresentItem> PRESENT = ModRegistries.ITEMS.register("present", () -> new PresentItem(ModBlocks.PRESENT.get(), DyedBlock.item().stacksTo(1)));
     public static final DeferredItem<WrappingPaperItem> WRAPPING_PAPER = ModRegistries.ITEMS.registerItem("wrapping_paper", WrappingPaperItem::new);
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());

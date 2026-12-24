@@ -1425,6 +1425,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    /** The board that the pipes hang on, and the clapper in their middle. */
+    private BlockModelBuilder chimesTop(String name) {
+        BlockModelBuilder top = part(name, "steel_block").texture("metal", mcLoc("block/copper_block")).texture("string", mcLoc("block/white_wool")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"));
+        box(top, "#wood", 4, 13, 4, 12, 14, 12);
+        box(top, "#string", 7.75F, 6, 7.75F, 8.25F, 16, 8.25F);
+        box(top, "#log", 7, 6, 7, 9, 7, 9);
+        return top;
+    }
+
+    private void chimesPipe(BlockModelBuilder model, float x, float bottom, float z) {
+        box(model, "#string", x + 0.25F, 12, z + 0.25F, x + 0.75F, 13, z + 0.75F);
+        box(model, "#metal", x, bottom, z, x + 1, 12, z + 1);
+    }
+
     private BlockModelBuilder centrifuge(String name) {
         BlockModelBuilder centrifuge = hiveModel(name).texture("glass", mcLoc("block/glass")).texture("tap", modLoc("block/centrifuge_tap")).texture("log", mcLoc("block/oak_log")).renderType("cutout");
         box(centrifuge, "#oak", 0, 0, 0, 16, 4, 16);
@@ -2073,6 +2087,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** Two halves of cloth on a frame; its middle hangs above the player. */
     private void hangGlider() {
+        BlockModelBuilder chimes = chimesTop("wind_chimes"), whole = chimesTop("wind_chimes_whole"); // an item has no renderer
+        simpleBlock(ModBlocks.WIND_CHIMES.get(), chimes);
+        int[][] pipes = {{7, 10, 2}, {10, 9, 3}, {10, 6, 4}, {7, 5, 5}, {5, 6, 6}, {5, 9, 7}};
+        for (int[] pipe : pipes) {
+            chimesPipe(whole, pipe[0], pipe[2], pipe[1]);
+        }
+        chimesPipe(part("wind_chimes_pipe", "steel_block").texture("metal", mcLoc("block/copper_block")).texture("string", mcLoc("block/white_wool")), 7.5F, 2, 7.5F);
         BlockModelBuilder pogo = part("pogo_stick", "steel_block").texture("metal", mcLoc("block/iron_block")).texture("red", mcLoc("block/red_wool"));
         box(pogo, "#metal", 7, 5, 7, 9, 16, 9);
         box(pogo, "#red", 3, 14, 7, 7, 16, 9);

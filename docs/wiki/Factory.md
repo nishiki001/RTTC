@@ -496,6 +496,18 @@ Makes 8, and you keep the bucket. **Step into its beginning, and you slide down 
 - A ring of flat parts never ends: a lazy river. Sneak to get off anywhere.
 - Animals slide too. Dye it in any colour.
 
+## Wind Chimes
+
+| | | |
+|---|---|---|
+| | String | |
+| Oak Planks | Oak Planks | Oak Planks |
+| Copper Ingot | String | Copper Ingot |
+
+![Wind chimes under the roof of a porch](images/wind_chimes.png)
+
+Any planks will do. **Hang them under a roof, a fence or a branch, with open sky beside them.** They play softly in the same [wind](Wind-Power.md) that turns your windmill: more in rain, a lot in a thunderstorm, and not at all indoors or on the Moon. All their notes sound well together, so hang up as many as you like. A click or an arrow rings them, too.
+
 ## Swing
 
 ![Three swings under a beam](images/swing.png)

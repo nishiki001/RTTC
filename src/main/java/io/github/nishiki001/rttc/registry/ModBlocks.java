@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.comfort.WindChimesBlock;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlock;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlock;
 import io.github.nishiki001.rttc.content.comfort.LavaLampBlock;
@@ -818,6 +819,8 @@ public final class ModBlocks {
             () -> new LaidTableBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     /** Everything that the woodworking bench makes, in the order of its buttons. */
     public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
+    public static final DeferredBlock<WindChimesBlock> WIND_CHIMES = ModRegistries.BLOCKS.register("wind_chimes",
+            () -> new WindChimesBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.CHAIN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<LavaLampBlock> LAVA_LAMP = ModRegistries.BLOCKS.register("lava_lamp", () -> new LavaLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.GLASS)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 9 : 0).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)

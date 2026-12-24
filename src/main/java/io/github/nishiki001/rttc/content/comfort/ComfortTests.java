@@ -327,4 +327,18 @@ public final class ComfortTests {
         h.assertTrue(h.getEntities(EntityType.COD).size() == 1, "should set the fish free");
         h.succeed();
     }
+
+    /** They need something to hang on, and sky beside them for the wind. */
+    @GameTest(template = "empty")
+    public static void windChimesHang(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 3);
+        h.assertFalse(ModBlocks.WIND_CHIMES.get().defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(at)), "nothing to hang on");
+        h.setBlock(at.above(), Blocks.OAK_FENCE);
+        h.setBlock(at, ModBlocks.WIND_CHIMES.get());
+        h.assertTrue(WindChimesBlock.wind(h.getLevel(), h.absolutePos(at)) >= 0.7, "should feel the wind");
+        h.useBlock(at);
+        h.setBlock(at.above(), Blocks.AIR);
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.succeed();
+    }
 }

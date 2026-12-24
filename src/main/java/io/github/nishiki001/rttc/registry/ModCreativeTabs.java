@@ -150,6 +150,7 @@ public final class ModCreativeTabs {
                         ModItems.WOODWORK.forEach(out::accept);
                         out.accept(ModItems.TABLE_LAMP.get());
                         out.accept(ModItems.LAVA_LAMP.get());
+                        out.accept(ModItems.WIND_CHIMES.get());
                         out.accept(ModItems.WRAPPING_PAPER.get());
                         out.accept(ModItems.PRESENT.get());
                         out.accept(ModItems.CURTAIN.get());

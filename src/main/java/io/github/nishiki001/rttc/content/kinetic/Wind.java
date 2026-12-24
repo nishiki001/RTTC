@@ -21,6 +21,11 @@ public final class Wind {
         return level.dimensionType().hasSkyLight() && Planet.of(level) == null;
     }
 
+    /** Without anything that depends on the place: from 0.7 to 1 in clear weather, up to 2 in a storm. */
+    public static double now(Level level) {
+        return blows(level) ? weather(level.isRaining(), level.isThundering()) * gusts(level.getGameTime()) : 0;
+    }
+
     /** The most that a windmill at this height makes in clear weather, in Nm. */
     public static int usual(int y) {
         return power(height(y), 1, 1, 1, 1);

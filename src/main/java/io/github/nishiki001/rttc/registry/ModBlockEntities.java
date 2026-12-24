@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlockEntity;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.WarpGateBlockEntity;
@@ -291,6 +292,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrintingPressBlockEntity>> PRINTING_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("printing_press",
             () -> BlockEntityType.Builder.of(PrintingPressBlockEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindChimesBlockEntity>> WIND_CHIMES = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_chimes",
+            () -> BlockEntityType.Builder.of(WindChimesBlockEntity::new, ModBlocks.WIND_CHIMES.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = ModRegistries.BLOCK_ENTITY_TYPES.register("centrifuge",
             () -> BlockEntityType.Builder.of(CentrifugeBlockEntity::new, ModBlocks.CENTRIFUGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShearerBlockEntity>> SHEARER = ModRegistries.BLOCK_ENTITY_TYPES.register("shearer",
