@@ -260,7 +260,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** use a Blueprint on the main block of any large machine and it draws all of it. The Builder puts it up from your chests: 641 blocks for a large Lightning Tower without a single click.
 - **Also:** used again, it takes the next size, and it lists all you need.
 - **How to get it:** Blueprint and Builder as before.
-- **Not tried by hand:** a whole fusion reactor from the Builder.
+- **Checked since:** a test has the Builder put up every large machine in every size (62, with the fusion reactor), from exactly what the blueprint lists. All are whole.
 
 ### Loading Station with a filter
 - **What:** nine blue slots on its screen. A mixed train leaves coal here, iron there and diesel at the last stop.

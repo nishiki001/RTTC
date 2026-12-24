@@ -1,54 +1,59 @@
 package io.github.nishiki001.rttc.content.builder;
 
-import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
-import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
-import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.core.registries.BuiltInRegistries;
-import io.github.nishiki001.rttc.content.radio.RadioBlock;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.logic.LogicMode;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.block.VineBlock;
-import net.minecraft.world.level.block.BedBlock;
-import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
+import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
+import io.github.nishiki001.rttc.content.radio.RadioBlock;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -58,6 +63,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BuilderTests {
     private static final String EMPTY = "empty";
+    private static final int STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final BlockPos CORNER = new BlockPos(0, 2, 0), BUILDER = new BlockPos(5, 2, 3), CHEST = BUILDER.north();
 
     private BuilderTests() {}
@@ -356,6 +362,74 @@ public final class BuilderTests {
             BlockPos oven = BlockPos.betweenClosedStream(0, 2, 4, 7, 5, 7).filter(pos -> h.getBlockState(pos).is(ModBlocks.COKE_OVEN.get())).findFirst().orElseThrow().immutable();
             h.assertTrue(pattern.status(h.getLevel(), h.absolutePos(oven), Direction.NORTH) == MultiblockPattern.Status.FORMED, "whole, and it looks at the builder");
         });
+    }
+
+    /** Every large machine in every size, from the materials that its blueprint lists, towards all sides. */
+    @GameTest(template = EMPTY, batch = "builder_all", timeoutTicks = 1000)
+    public static void builderBuildsEveryMultiblock(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(0, 40, 4000));
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(at), 4).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    int far = 40;
+                    BlockPos.betweenClosed(at.offset(-far, -1, -far), at.offset(far, -1, far)).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), STILL));
+                    List<String> wrong = new ArrayList<>();
+                    int count = 0;
+                    for (Block block : BuiltInRegistries.BLOCK) {
+                        if (block instanceof MultiblockController controller) {
+                            for (MultiblockPattern pattern : controller.sizes()) {
+                                String problem = buildFromBlueprint(level, at, block, pattern, Direction.from2DDataValue(count++));
+                                if (problem != null) {
+                                    wrong.add(BuiltInRegistries.BLOCK.getKey(block).getPath() + " " + controller.sizes().indexOf(pattern) + ": " + problem);
+                                }
+                            }
+                        }
+                    }
+                    BlockPos.betweenClosed(at.offset(-far, -1, -far), at.offset(far, -1, far)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                    h.assertTrue(wrong.isEmpty() && count > 25, wrong.size() + " of " + count + ": " + wrong);
+                }).thenSucceed();
+    }
+
+    /** Without waiting for its ticks. Returns what is wrong, or null, and leaves nothing behind. */
+    @Nullable
+    private static String buildFromBlueprint(ServerLevel level, BlockPos at, Block controller, MultiblockPattern pattern, Direction facing) {
+        List<ItemStack> materials = new ArrayList<>(List.of(new ItemStack(controller)));
+        pattern.materials().forEach((block, count) -> {
+            for (int left = count; left > 0; left -= block.asItem().getDefaultMaxStackSize()) {
+                materials.add(new ItemStack(block, Math.min(left, block.asItem().getDefaultMaxStackSize())));
+            }
+        });
+        List<BaseContainerBlockEntity> stores = new ArrayList<>();
+        for (Direction side : Direction.values()) {
+            if (side != Direction.DOWN && side != facing.getOpposite()) {
+                level.setBlock(at.relative(side), Blocks.BARREL.defaultBlockState(), STILL);
+                stores.add((BaseContainerBlockEntity) level.getBlockEntity(at.relative(side)));
+            }
+        }
+        for (int i = 0; i < materials.size(); i++) {
+            stores.get(i / 27).setItem(i % 27, materials.get(i));
+        }
+        level.setBlock(at, ModBlocks.BUILDER.get().defaultBlockState().setValue(BuilderBlock.FACING, facing), STILL);
+        BuilderBlockEntity builder = (BuilderBlockEntity) level.getBlockEntity(at);
+        ItemStack blueprint = new ItemStack(ModItems.BLUEPRINT.get());
+        blueprint.set(ModDataComponents.BLUEPRINT, Plan.of(controller, pattern).write(level.getServer()));
+        builder.insert(blueprint);
+        for (int i = 0; i < 20000 && !builder.isDone(); i++) {
+            builder.energy.set(builder.energy.capacity());
+            builder.serverTick();
+        }
+        BoundingBox area = builder.area();
+        BlockPos front = BlockPos.betweenClosedStream(area).filter(pos -> level.getBlockState(pos).is(controller)).findFirst().map(BlockPos::immutable).orElse(null);
+        String problem = !builder.isDone() ? builder.describe().getString() : !stores.stream().allMatch(BaseContainerBlockEntity::isEmpty) ? "something is left over"
+                : front == null ? "no controller" : pattern.status(level, front, facing) != MultiblockPattern.Status.FORMED ? "not whole" : null;
+        BlockPos.betweenClosedStream(area).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+        stores.forEach(BaseContainerBlockEntity::clearContent);
+        BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 1, 1)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+        return problem;
     }
 
     private static ItemStack draw(GameTestHelper h, Player player, BlockPos controller) {
