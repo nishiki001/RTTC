@@ -59,9 +59,12 @@ public final class ToyLine {
         Step start = new Step(pos.immutable(), track.one, track.other);
         Deque<Step> steps = new ArrayDeque<>();
         steps.add(start);
-        for (Step next = next(level, start); next != null && steps.size() < LONGEST; next = next(level, next)) {
+        for (Step next = next(level, start); next != null; next = next(level, next)) {
             if (next.equals(start)) {
                 return new ToyLine(new ArrayList<>(steps), true);
+            }
+            if (steps.size() == LONGEST) {
+                break;
             }
             steps.addLast(next);
         }

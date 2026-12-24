@@ -243,7 +243,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** small rails for tables and floors, and a train with two wagons that drives on them, round and round or up and down.
 - **Also:** curves and crossings by themselves, 16 colours, a whistle, redstone stops it.
 - **How to get it:** sticks, iron nuggets, planks, coal and red dye; possible on the first day.
-- **Not tried by hand:** a line of hundreds of rails.
+- **Put right since:** a ring of exactly 256 rails was not seen as one, and on a long line the train vanished when it was more than 48 blocks from its red plate, also right beside you.
 
 ### Shooting Gallery
 - **What:** ducks that stand up and lie down for half a minute, and points for every one you knock over with snowballs, arrows or darts.

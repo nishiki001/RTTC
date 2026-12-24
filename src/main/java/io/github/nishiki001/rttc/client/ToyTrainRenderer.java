@@ -23,9 +23,11 @@ final class ToyTrainRenderer extends MovingPartRenderer<ToyTrainBlockEntity> {
 
     ToyTrainRenderer(BlockEntityRendererProvider.Context context) {}
 
+    /** What counts is where it is now, not where it was put down. */
     @Override
-    public int getViewDistance() {
-        return NEAR;
+    public boolean shouldRender(ToyTrainBlockEntity train, Vec3 camera) {
+        ToyLine line = train.line();
+        return line != null && line.at(train.driven(0), 0, ToyTrainBlockEntity.LENGTH).closerThan(camera, NEAR);
     }
 
     /** It may be far from where it was put down. */

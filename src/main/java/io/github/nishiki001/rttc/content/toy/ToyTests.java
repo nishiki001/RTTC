@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -65,6 +67,34 @@ public final class ToyTests {
             last = now;
         }
         h.assertTrue(line.at(1, 0, 1.5).distanceTo(line.at(1 + line.length(), 0, 1.5)) < 1.0E-6, "round and round");
+        h.succeed();
+    }
+
+    /** As many rails as a line can have, and two more. */
+    @GameTest(template = EMPTY, batch = "toy_long", timeoutTicks = 400)
+    public static void longestToyRing(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos corner = h.absolutePos(new BlockPos(0, 30, 3600));
+        for (int wide : new int[] {65, 66}) { // of 64 x 64 blocks around, and of one more
+            int high = 65;
+            for (boolean lays : new boolean[] {true, false}) {
+                for (int x = 0; x < wide; x++) {
+                    for (int z = 0; z < high; z++) {
+                        if (x > 0 && x < wide - 1 && z > 0 && z < high - 1) {
+                            continue;
+                        }
+                        Track track = z == 0 ? x == 0 ? Track.SOUTH_EAST : x == wide - 1 ? Track.SOUTH_WEST : Track.EAST_WEST
+                                : z == high - 1 ? x == 0 ? Track.NORTH_EAST : x == wide - 1 ? Track.NORTH_WEST : Track.EAST_WEST : Track.NORTH_SOUTH;
+                        level.setBlock(corner.offset(x, 0, z), lays ? ModBlocks.TOY_RAILS.get().defaultBlockState().setValue(ToyRailsBlock.TRACK, track) : Blocks.AIR.defaultBlockState(),
+                                Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    }
+                }
+                if (lays) {
+                    ToyLine line = ToyLine.from(level, corner);
+                    h.assertTrue(line.isRing() == (wide == 65) && line.rails() == ToyLine.LONGEST, wide + ": ring " + line.isRing() + ", rails " + line.rails());
+                }
+            }
+        }
         h.succeed();
     }
 
