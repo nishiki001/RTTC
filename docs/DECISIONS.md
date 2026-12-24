@@ -748,3 +748,5 @@
 - 2026-12-25: **Flamethrower:** places no fire blocks, so nobody loses a house to it; what it clears is in the block tag `rttc:burns_away`. The drill, the suits and it share one tank for things one carries, `machine/ItemTank`.
 - 2026-12-25: **Water Tower:** only for locomotives, so that a tank train that comes for oil doesn't leave with water. Which train stands somewhere is now decided once, in `Trains.standing`.
 - 2026-12-25: **Scarecrow:** found through the game's points of interest, as a villager finds a workplace, and only when somebody would trample a field. So hundreds of them cost nothing.
+- 2026-12-25: **Rope Bridge:** made of ordinary blocks in eight heights, so that everybody, animals too, can walk on it, and it costs nothing. Its curve is `RopeLine`, as for all other ropes.
+- 2026-12-25: No **semaphore signal**: a Signal Rail only works out whether the line is free when a train asks, so its arm could only repeat the red rail, or would have to search the line all the time.

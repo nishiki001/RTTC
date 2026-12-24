@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
@@ -349,6 +350,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         tableLamp();
         chandelier();
         scarecrow();
+        ropeBridge();
         lavaLamp();
         present();
         curtain();
@@ -1228,6 +1230,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
             lamps[lit] = lamp;
         }
         getVariantBuilder(ModBlocks.TABLE_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
+    }
+
+    /** Along x: three boards with gaps, and for each side a rope with a post. */
+    private void ropeBridge() {
+        MultiPartBlockStateBuilder bridge = getMultipartBuilder(ModBlocks.ROPE_BRIDGE.get());
+        for (int height = 0; height < RopeBridgeBlock.STEPS; height++) {
+            int top = 2 * (height + 1), rope = top + RopeBridgeBlock.ROPE;
+            BlockModelBuilder boards = part("rope_bridge_" + height, "treated_planks").texture("metal", mcLoc("block/oak_planks")).texture("rope", mcLoc("block/hay_block_side"));
+            for (int board = 0; board < 3; board++) {
+                box(boards, "#metal", 0.5F + 5.5F * board, top - 1.5F, 0.5F, 4.5F + 5.5F * board, top, 15.5F);
+            }
+            box(boards, "#rope", 0, top - 2, 2, 16, top - 1.5F, 3);
+            box(boards, "#rope", 0, top - 2, 13, 16, top - 1.5F, 14);
+            BlockModelBuilder near = part("rope_bridge_rope_" + height, "treated_planks").texture("metal", mcLoc("block/hay_block_side")).texture("wood", mcLoc("block/oak_log"));
+            largeBox(near, "#metal", 0, rope - 1, 0, 16, rope, 1);
+            largeBox(near, "#metal", 0, top + 5, 0.25F, 16, top + 5.5F, 0.75F);
+            largeBox(near, "#wood", 7.5F, top - 2, 0, 8.5F, rope + 1, 1);
+            for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
+                int turn = axis == Direction.Axis.X ? 0 : 90;
+                bridge.part().modelFile(boards).rotationY(turn).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height);
+                // turned once, north becomes east
+                bridge.part().modelFile(near).rotationY(turn).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height).condition(turn == 0 ? RopeBridgeBlock.NEAR : RopeBridgeBlock.FAR, true);
+                bridge.part().modelFile(near).rotationY(turn + 180).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height).condition(turn == 0 ? RopeBridgeBlock.FAR : RopeBridgeBlock.NEAR, true);
+            }
+        }
     }
 
     /** All of it in the lower half. */

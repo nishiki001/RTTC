@@ -176,6 +176,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("hot_tub", modLoc("block/hot_tub"));
         ModBlocks.TROPHIES.forEach(trophy -> simpleBlockItem(trophy.get()));
         withExistingParent("table_lamp", modLoc("block/table_lamp_on"));
+        basicItem(ModItems.ROPE_BRIDGE.get());
         withExistingParent("scarecrow", modLoc("block/scarecrow")).transforms().transform(ItemDisplayContext.GUI).rotation(20, 200, 0).translation(0, -3.5F, 0).scale(0.48F).end()
                 .transform(ItemDisplayContext.GROUND).scale(0.3F).end().transform(ItemDisplayContext.FIXED).rotation(0, 180, 0).translation(0, -4, 0).scale(0.5F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 200, 0).translation(0, -1, 0).scale(0.22F).end().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 180, 0).scale(0.35F).end();

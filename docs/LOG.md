@@ -713,3 +713,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** rabbits keep away from the carrots, and dye gives it another shirt.
 - **How to get it:** a pumpkin, sticks, wool and a hay bale.
 - **Tried in the game:** one in red and one in white, in a field of wheat and carrots; jumping on the field is only tested by the machine. Not yet: with rabbits over a longer time.
+
+### Rope Bridge
+- **What:** click one edge of a ravine, then the other, and a bridge hangs in between, up to 48 blocks long.
+- **Also:** it sags in the middle, can go up or down, and two beside each other become one wide bridge.
+- **How to get it:** planks and string, right from the start.
+- **Tried in the game:** two side by side over 18 blocks of water, three blocks up, hung from one side and walked over. Not yet: with animals and monsters on it.
