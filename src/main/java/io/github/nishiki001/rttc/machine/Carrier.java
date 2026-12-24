@@ -48,15 +48,6 @@ public abstract class Carrier extends Entity {
         }
     }
 
-    /** At once, not with the next tick: until then a player would pick up everything between here and where they stood. */
-    @Override
-    protected void addPassenger(Entity passenger) {
-        super.addPassenger(passenger);
-        if (!level().isClientSide) {
-            positionRider(passenger);
-        }
-    }
-
     /** Before the player is saved. */
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity().getVehicle() instanceof Carrier carrier) {

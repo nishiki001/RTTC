@@ -209,7 +209,7 @@ public final class MoonTests {
         MissionControlBlockEntity control = pad(h);
         parts(h, control);
         supplies(h, control);
-        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL);
+        Player first = traveller(h), second = traveller(h);
         h.runAfterDelay(20, () -> {
             h.assertFalse(control.board(h.getLevel(), first), "not before the countdown");
             control.launch(h.getLevel());
@@ -225,13 +225,20 @@ public final class MoonTests {
         });
     }
 
+    /** Already here, or for one tick they reach from the middle of the world to the rocket and pick up everything in between, in other tests as well. Real players are seated at once. */
+    private static Player traveller(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(AT.above().getCenter()));
+        return player;
+    }
+
     /** It goes up with the rocket. There is no moon in the test world, so they are brought back. */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void travellerRisesWithTheRocket(GameTestHelper h) {
         MissionControlBlockEntity control = pad(h);
         parts(h, control);
         supplies(h, control);
-        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        Player player = traveller(h);
         h.runAfterDelay(20, () -> {
             control.launch(h.getLevel());
             control.board(h.getLevel(), player);
@@ -668,8 +675,7 @@ public final class MoonTests {
     public static void friendsFlyAndOneLeaves(GameTestHelper h) {
         MissionControlBlockEntity control = buildPad(h, LARGE_AT, Rocket.LARGE);
         fillRocket(h, control, Rocket.LARGE);
-        Player first = h.makeMockPlayer(GameType.SURVIVAL), second = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL), fourth = h.makeMockPlayer(GameType.SURVIVAL),
-                fifth = h.makeMockPlayer(GameType.SURVIVAL);
+        Player first = traveller(h), second = traveller(h), third = traveller(h), fourth = traveller(h), fifth = traveller(h);
 
         h.runAfterDelay(20, () -> {
             control.launch(h.getLevel());
