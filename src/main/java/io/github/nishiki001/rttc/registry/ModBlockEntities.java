@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.teleport.WarpGateBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlockEntity;
@@ -336,6 +337,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ArcFurnaceBlockEntity::new, ModBlocks.ARC_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
             () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("warp_gate",
+            () -> BlockEntityType.Builder.of(WarpGateBlockEntity::new, ModBlocks.WARP_GATE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",
             () -> BlockEntityType.Builder.of(CoreLaserBlockEntity::new, ModBlocks.CORE_LASER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

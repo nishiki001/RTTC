@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:space_elevator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:warp_gate"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.warp_gate.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:warp_gate"
+    },
+    "title": {
+      "translate": "advancements.rttc.warp_gate.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

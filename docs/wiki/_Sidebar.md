@@ -32,6 +32,7 @@
 - [Nuclear Power](Nuclear.md)
 - [Fusion Reactor](Fusion.md)
 - [Core Laser](Core-Laser.md)
+- [Warp Gate](Warp-Gate.md)
 
 ## Moving things
 

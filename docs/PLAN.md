@@ -488,6 +488,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] W. **Pinball:** the fourth game of the arcade machine. Not: a marble run (the water slide and the dominoes once more).
 - [x] X. **Smokestack:** a tall brick chimney for anything with a fire; its draught saves a boiler up to a fifth of its coal.
 - [x] Y. **Handcar:** pumped by hand, by one or two, for the time before the first locomotive.
+- [x] Z. **Warp Gate:** a ring as high as a house; two of them are one door that cars drive through, also to other planets. Not: trains through it (rails would have to go on in another world, as portals already do).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

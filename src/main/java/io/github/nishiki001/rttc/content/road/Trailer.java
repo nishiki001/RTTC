@@ -35,7 +35,8 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     private static final EntityDataAccessor<Integer> LOAD = SynchedEntityData.defineId(Trailer.class, EntityDataSerializers.INT);
     private static final int SLOTS = 54, NONE = -1;
     /** From its middle to the hook that pulls it, and to its own; from how far away it can be hitched, and when the hitch gives way. */
-    private static final double BAR = 1.5, BACK = 1, REACH = 2.5, LOST = 4;
+    static final double BAR = 1.5;
+    private static final double BACK = 1, REACH = 2.5, LOST = 4;
     /** Degrees that it folds at most, so that one can drive backwards. */
     private static final float FOLD = 70;
     private static final double GRAVITY = 0.08, AIR = 0.98, ROLL = 0.8, RADIUS = 0.3;
@@ -179,7 +180,7 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     }
 
     /** What has happened, as the end of a message. */
-    String toggle() {
+    public String toggle() {
         if (tower() != null) {
             setTower(null);
             playSound(SoundEvents.CHAIN_BREAK, 1, 1);

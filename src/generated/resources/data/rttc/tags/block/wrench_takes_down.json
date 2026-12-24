@@ -192,6 +192,7 @@
     "rttc:cryostat",
     "rttc:electrolyzer",
     "rttc:battery_bank",
+    "rttc:warp_gate",
     "rttc:core_laser",
     "rttc:space_elevator",
     "rttc:orbital_dock",

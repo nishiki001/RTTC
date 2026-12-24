@@ -641,3 +641,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 5 blocks a second alone, 8 with a friend. It pushes or pulls a chest cart or two, and takes dye.
 - **How to get it:** a minecart, a lever, sticks and planks: the first train you can have.
 - **Tried in the game:** pumping it alone along a straight line. Not yet: with two people, or uphill.
+
+### Warp Gate
+- **What:** a ring 13 blocks wide and 11 high. Two of them are one door: walk, ride or drive in at one end and come out at the other, also on another planet. A car takes its trailers along.
+- **Also:** it opens by itself while somebody is near, takes 500 kW then, and only one of the two needs power. **Fixed on the way:** the Linking Tool opened the teleporter's screen instead of linking it, unless you sneaked.
+- **How to get it:** very late: a teleporter, Star Crystals from the asteroid belt, and 113 Titanium Shells and 21 Niobium-Tin Coils for each ring.
+- **Tried in the game:** driving through with a trailer. The tests also send a pig to the Nether. Not yet: a car to the Moon and back, or with two people.

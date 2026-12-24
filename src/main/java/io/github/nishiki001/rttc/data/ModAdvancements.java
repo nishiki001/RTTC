@@ -277,6 +277,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("core_laser", "niobium", ModBlocks.CORE_LASER, MultiblockTrigger.finished(ModBlocks.CORE_LASER.get()), "To the Core", "Build a core laser, and keep out of its light"),
                 goal("fusion", "fusion_reactor", ModBlocks.FUSION_COIL, ModTriggers.FUSION.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "A Star Is Born", "Be there when a fusion reactor ignites"),
                 goal("space_elevator", "fusion_reactor", ModBlocks.SPACE_ELEVATOR, MultiblockTrigger.finished(ModBlocks.SPACE_ELEVATOR.get()), "Going Up", "Build a whole space elevator"),
+                goal("warp_gate", "space_elevator", ModBlocks.WARP_GATE, MultiblockTrigger.finished(ModBlocks.WARP_GATE.get()), "Mind the Gap", "Build a whole Warp Gate. Now you only need another one"),
                 goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 goal("zero_g", "nova_suit", ModItems.ZERO_G_CHESTPLATE, wearing(List.of(ModItems.NOVA_HELMET, ModItems.ZERO_G_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS)), "Gravity Is Optional", "Wear a Zero-G Chestplate with the rest of the Nova Suit"),
                 task("tractor_beam", "belt_landing", ModItems.TRACTOR_BEAM, has(ModItems.TRACTOR_BEAM), "Not the Droids", "Make a tractor beam out of star crystals"),

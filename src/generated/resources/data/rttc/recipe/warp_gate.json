@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "S": {
+      "item": "rttc:titanium_shell"
+    },
+    "T": {
+      "item": "rttc:teleporter"
+    },
+    "X": {
+      "item": "rttc:star_crystal"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "CTC",
+    "SXS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:warp_gate"
+  }
+}

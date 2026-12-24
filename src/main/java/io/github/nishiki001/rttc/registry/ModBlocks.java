@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.teleport.WarpGateBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlock;
@@ -692,6 +693,8 @@ public final class ModBlocks {
     /** Niobium and tin, as in real ones. */
     public static final DeferredBlock<RotatedPillarBlock> FUSION_COIL = ModRegistries.BLOCKS.register("fusion_coil", () -> new RotatedPillarBlock(electricMachine().sound(SoundType.COPPER)));
     public static final DeferredBlock<LaserLensBlock> LASER_LENS = ModRegistries.BLOCKS.register("laser_lens", () -> new LaserLensBlock(electricMachine().noOcclusion()));
+    public static final DeferredBlock<WarpGateBlock> WARP_GATE = ModRegistries.BLOCKS.register("warp_gate",
+            () -> new WarpGateBlock(electricMachine().lightLevel(state -> state.getValue(WarpGateBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<CoreLaserBlock> CORE_LASER = ModRegistries.BLOCKS.register("core_laser",
             () -> new CoreLaserBlock(electricMachine().lightLevel(state -> state.getValue(CoreLaserBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SpaceElevatorBlock> SPACE_ELEVATOR = ModRegistries.BLOCKS.register("space_elevator",

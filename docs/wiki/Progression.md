@@ -37,7 +37,7 @@ Every step can be reached from the one before it.
 15. A [mixing tank](Titanium.md) and an [electrolyzer](Electricity.md#machines): titanium. The [large rocket](Moon.md#the-large-rocket).
 16. [Mars](Mars.md), for niobium.
 17. A cold cable and a [battery bank](Lightning.md#battery-bank).
-18. The [fusion reactor](Fusion.md), and a [Core Laser](Core-Laser.md) to use it.
+18. The [fusion reactor](Fusion.md), and a [Core Laser](Core-Laser.md) and a [Warp Gate](Warp-Gate.md) to use it.
 
 ## Whenever you like
 

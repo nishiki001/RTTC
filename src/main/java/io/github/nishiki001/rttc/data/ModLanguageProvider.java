@@ -389,6 +389,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");
         add("block.rttc.space_elevator", "Space Elevator");
+        add("block.rttc.warp_gate", "Warp Gate");
+        add("jei.rttc.warp_gate", "A ring as high as a house. Link two of them with a Linking Tool, and they are one door, also to another planet: walk, ride or drive in at one end, and come out at the other. It opens while somebody is within 16 blocks of either end, and takes 500 kW then, from whichever of the two has power.");
+        add("message.rttc.warp_gate.not_linked", "Link it with another one, with a Linking Tool");
+        add("message.rttc.warp_gate.open", "Open, to %s, %s, %s");
+        add("message.rttc.warp_gate.no_power", "Leads to %s, %s, %s. Needs 2 MJ in one of the two, through a Bank Terminal");
+        add("message.rttc.warp_gate.waits", "Leads to %s, %s, %s. Opens when somebody comes near, if both are complete");
+        add("message.rttc.warp_gate.blocked", "Something is in the way at the other end");
         add("block.rttc.orbital_dock", "Orbital Dock");
         add("message.rttc.linking_tool.not_fitting", "These two don't belong together");
         add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Bank Terminals in the edge of its floor.");

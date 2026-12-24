@@ -1,11 +1,17 @@
 package io.github.nishiki001.rttc.content.road;
 
 import io.github.nishiki001.rttc.machine.DrivenVehicle;
+import java.util.ArrayList;
+import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /** The hook at the back of a car or of a trailer. */
-final class Hitch {
+public final class Hitch {
+    /** behind: from the middle of what pulls it to its own. */
+    public record Towed(Trailer trailer, double behind) {}
+
     /** What has one. */
     interface Owner {
         Hitch hitch();
@@ -25,6 +31,15 @@ final class Hitch {
 
     Vec3 place() {
         return this.vehicle.position().subtract(Vec3.directionFromRotation(0, this.vehicle.getYRot()).scale(this.back));
+    }
+
+    /** All trailers behind it, the first one first. */
+    public static List<Towed> towedBy(Entity vehicle) {
+        List<Towed> trailers = new ArrayList<>();
+        for (Entity at = vehicle; at instanceof Owner owner && !owner.hitch().isFree(); at = owner.hitch().trailer) {
+            trailers.add(new Towed(owner.hitch().trailer, owner.hitch().back + Trailer.BAR));
+        }
+        return trailers;
     }
 
     boolean isFree() {

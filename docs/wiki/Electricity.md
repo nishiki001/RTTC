@@ -319,6 +319,7 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [F
 - A jump takes **50 kJ, and 5 kJ more for every 100 blocks**, but never more than 500 kJ. To another dimension it is always 500 kJ. Only the one you leave from pays.
 - It takes 1000 V and charges with up to 50 kW, so the longest jump needs 10 seconds. It is lit when it has enough. Right-click it to see where it leads.
 - Every player, animal and item on it goes along for the same price. With a redstone signal it also sends animals and items without you.
+- Much later a [Warp Gate](Warp-Gate.md) takes you with your car, and without a countdown.
 - Get off your horse or out of the boat first. Step off before you want to go back. The other one needs two free blocks above it.
 
 ### Force Field Projector

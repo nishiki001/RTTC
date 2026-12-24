@@ -23,13 +23,14 @@ public class LinkingToolItem extends Item {
         super(properties.stacksTo(1));
     }
 
+    /** First, because the block would open its screen. */
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof Linkable clicked)) {
             return InteractionResult.PASS;
         }
         if (context.getLevel() instanceof ServerLevel level) {
-            String message = link(level, context.getItemInHand(), here(level, context.getClickedPos()), clicked);
+            String message = link(level, stack, here(level, context.getClickedPos()), clicked);
             Player player = context.getPlayer();
             if (player != null) {
                 player.displayClientMessage(Component.translatable(message), true);

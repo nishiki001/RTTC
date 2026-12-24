@@ -1684,6 +1684,20 @@ def core(lit):
     return pixel
 
 
+def warp_gate(lit):
+    """The ring, seen from its front, with what glows inside."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        far = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5
+        if y >= 12 or far > 5.6:
+            return shade(TITANIUM, 0.35) if y >= 12 else (22, 20, 28)
+        if far > 4.2:
+            return shade(TITANIUM, 0.95 if y < 8 else 0.6)
+        return ((210, 244, 255) if far < 1.5 else (90, 190, 255) if int(far * 1.6 + x * 0.3) % 2 else (40, 120, 235)) if lit else (34, 38, 54)
+    return pixel
+
+
 def terraformer(lit):
     """A window: snow, meadow and desert next to each other, under the sun."""
     def pixel(x, y):
@@ -1834,6 +1848,8 @@ for y in range(16):
         lamp = 3 <= x <= 12 and y in (4, 7, 10) and (x - 3) % 3 < 2
         unit.putpixel((x, y), (*(shade(STEEL, 0.35) if edge == 0 else shade(STEEL, 0.6) if edge == 1 else (CYAN if (x // 3 + y) % 4 else CYAN_DARK) if lamp else NIGHT), 255))
 save(unit, "storage_unit")
+front("warp_gate_front", warp_gate(False))
+front("warp_gate_front_on", warp_gate(True))
 front("core_laser_front", core(False))
 front("core_laser_front_on", core(True))
 glass = Image.new("RGBA", (16, 16))
