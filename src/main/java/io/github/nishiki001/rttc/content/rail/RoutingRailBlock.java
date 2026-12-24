@@ -1,10 +1,14 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.machine.Described;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
@@ -25,7 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Gives a redstone signal if the last train over it was one of those it looks for: with a locomotive of its colour, or, without a colour,
  * with something in its carts. The signal stays until another train comes, so it can hold a vanilla junction.
  */
-public class RoutingRailBlock extends StraightRailBlock {
+public class RoutingRailBlock extends StraightRailBlock implements Described.ByPlace {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     /** 0 is none, then as in {@link DyeColor}. */
     public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 16);
@@ -58,6 +62,24 @@ public class RoutingRailBlock extends StraightRailBlock {
             stack.consume(1, player);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public Component describe(ServerLevel level, BlockPos pos) {
+        int color = level.getBlockState(pos).getValue(COLOR);
+        return color == 0 ? Component.translatable("message.rttc.routing_rail.loaded")
+                : Component.translatable("message.rttc.routing_rail.color", Component.translatable("color.minecraft." + DyeColor.byId(color - 1).getName()));
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS; // a cart, for example
+        }
+        if (level instanceof ServerLevel server) {
+            player.displayClientMessage(describe(server, pos), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /** Called every tick for every cart on it; only the first one of a train counts. */

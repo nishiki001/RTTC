@@ -1,8 +1,12 @@
 package io.github.nishiki001.rttc.content.ender;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.paint.DyedBlock;
+import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -15,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
@@ -78,6 +83,22 @@ public final class EnderTests {
             h.assertTrue(EnderBlock.colour(drop) == colour && ItemStack.isSameItemSameComponents(drop, state.getBlock().getCloneItemStack(h.getLevel(), h.absolutePos(at), state)), "should be " + colour);
             h.assertTrue(ItemStack.isSameItemSameComponents(drop, ModItems.ENDER_TANK.toStack()) == (colour == DyeColor.WHITE), "should stack only if white");
         }
+        h.succeed();
+    }
+
+    /** What has a colour says so in words, for whoever can't tell them apart. */
+    @GameTest(template = "empty")
+    public static void coloursAreNamed(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        for (Block block : List.of(ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get())) {
+            h.setBlock(pos, block.defaultBlockState().setValue(DyedBlock.COLOUR, DyeColor.LIGHT_BLUE));
+            h.assertTrue(Described.of(h.getLevel(), h.absolutePos(pos)).getString().contains("Light Blue"), "should name its colour");
+        }
+        h.setBlock(pos, ModBlocks.RADIO.get());
+        h.assertTrue(Described.of(h.getLevel(), h.absolutePos(pos)).getString().contains("White, White, White"), "should name its colours");
+        h.setBlock(pos.below(), Blocks.STONE);
+        h.setBlock(pos, ModBlocks.ROUTING_RAIL.get().defaultBlockState().setValue(RoutingRailBlock.COLOR, DyeColor.RED.getId() + 1));
+        h.assertTrue(Described.of(h.getLevel(), h.absolutePos(pos)).getString().contains("Red"), "should name its colour");
         h.succeed();
     }
 }

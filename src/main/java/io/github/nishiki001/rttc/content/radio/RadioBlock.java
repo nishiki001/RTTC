@@ -4,7 +4,6 @@ import io.github.nishiki001.rttc.machine.TurnableBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -142,11 +141,7 @@ public class RadioBlock extends TurnableBlock implements EntityBlock {
             radio.join(server);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, state.getValue(SENDS) ? 0.8F : 1.2F);
         }
-        Component[] colours = new Component[KNOBS];
-        for (int i = 0; i < KNOBS; i++) {
-            colours[i] = Component.translatable("color.minecraft." + radio.colour(i).getName());
-        }
-        player.displayClientMessage(Component.translatable(state.getValue(SENDS) ? "message.rttc.radio.sends" : "message.rttc.radio.receives", (Object[]) colours), true);
+        player.displayClientMessage(radio.describe(), true);
         return InteractionResult.CONSUME;
     }
 

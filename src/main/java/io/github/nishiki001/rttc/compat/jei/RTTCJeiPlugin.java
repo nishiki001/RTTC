@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
 import io.github.nishiki001.rttc.client.CrucibleScreen;
+import io.github.nishiki001.rttc.client.KeyNames;
 import io.github.nishiki001.rttc.client.StoreDeskScreen;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
@@ -35,7 +36,6 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.runtime.IClickableIngredient;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -79,45 +79,45 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addRecipes(CokingCategory.type(), CokingCategory.recipes());
-        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), Component.translatable("jei.rttc.fluid_pipe"));
-        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_EXTRACTOR_PIPE.get()), Component.translatable("jei.rttc.wooden_fluid_pipe"));
-        ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), Component.translatable("jei.rttc." + pipe.getId().getPath())));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.DRILL.get()), Component.translatable("jei.rttc.drill"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.BEAM_ENGINE.get()), Component.translatable("jei.rttc.beam_engine"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.FAN.get()), Component.translatable("jei.rttc.fan"));
-        registration.addItemStackInfo(List.of(ModItems.CABLE_CAR_STATION.toStack(), ModItems.CABLE_PYLON.toStack(), ModItems.STEEL_ROPE.toStack()), Component.translatable("jei.rttc.cable_car"));
-        registration.addItemStackInfo(List.of(ModItems.EMPTY_BALLOON.toStack(), ModItems.BALLOON.toStack()), Component.translatable("jei.rttc.balloon"));
-        registration.addItemStackInfo(ModItems.AIRSHIP.toStack(), Component.translatable("jei.rttc.airship"));
-        registration.addItemStackInfo(List.of(ModItems.DART_BOARD.toStack(), ModItems.DART.toStack()), Component.translatable("jei.rttc.dart_board"));
-        registration.addItemStackInfo(List.of(ModItems.GOLF_CLUB.toStack(), ModItems.GOLF_BALL.toStack(), ModItems.GOLF_HOLE.toStack(), ModItems.GOLF_GREEN.toStack()), Component.translatable("jei.rttc.golf"));
-        registration.addItemStackInfo(List.of(ModItems.BOWLING_PINS.toStack(), ModItems.BOWLING_BALL.toStack()), Component.translatable("jei.rttc.bowling"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.WINCH.get()), Component.translatable("jei.rttc.winch"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), Component.translatable("jei.rttc.conveyor_belt"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), Component.translatable("jei.rttc.trip_hammer"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), Component.translatable("jei.rttc.stamp_mill"));
-        registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), Component.translatable("jei.rttc.mechanical_actuator"));
+        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), KeyNames.translate("jei.rttc.fluid_pipe"));
+        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_EXTRACTOR_PIPE.get()), KeyNames.translate("jei.rttc.wooden_fluid_pipe"));
+        ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), KeyNames.translate("jei.rttc." + pipe.getId().getPath())));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.DRILL.get()), KeyNames.translate("jei.rttc.drill"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.BEAM_ENGINE.get()), KeyNames.translate("jei.rttc.beam_engine"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.FAN.get()), KeyNames.translate("jei.rttc.fan"));
+        registration.addItemStackInfo(List.of(ModItems.CABLE_CAR_STATION.toStack(), ModItems.CABLE_PYLON.toStack(), ModItems.STEEL_ROPE.toStack()), KeyNames.translate("jei.rttc.cable_car"));
+        registration.addItemStackInfo(List.of(ModItems.EMPTY_BALLOON.toStack(), ModItems.BALLOON.toStack()), KeyNames.translate("jei.rttc.balloon"));
+        registration.addItemStackInfo(ModItems.AIRSHIP.toStack(), KeyNames.translate("jei.rttc.airship"));
+        registration.addItemStackInfo(List.of(ModItems.DART_BOARD.toStack(), ModItems.DART.toStack()), KeyNames.translate("jei.rttc.dart_board"));
+        registration.addItemStackInfo(List.of(ModItems.GOLF_CLUB.toStack(), ModItems.GOLF_BALL.toStack(), ModItems.GOLF_HOLE.toStack(), ModItems.GOLF_GREEN.toStack()), KeyNames.translate("jei.rttc.golf"));
+        registration.addItemStackInfo(List.of(ModItems.BOWLING_PINS.toStack(), ModItems.BOWLING_BALL.toStack()), KeyNames.translate("jei.rttc.bowling"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.WINCH.get()), KeyNames.translate("jei.rttc.winch"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), KeyNames.translate("jei.rttc.conveyor_belt"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), KeyNames.translate("jei.rttc.trip_hammer"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.STAMP_MILL.get()), KeyNames.translate("jei.rttc.stamp_mill"));
+        registration.addItemStackInfo(new ItemStack(ModBlocks.ACTUATOR.get()), KeyNames.translate("jei.rttc.mechanical_actuator"));
         for (DeferredHolder<?, ? extends ItemLike> item : List.<DeferredHolder<?, ? extends ItemLike>>of(ModItems.BACKPACK, ModItems.DIVING_HELMET, ModItems.ROCK_DRILL, ModItems.WHISTLE, ModItems.PASSENGER_CARRIAGE, ModItems.LOCOMOTIVE, ModItems.TANK_CART, ModItems.TUNNEL_BORE,
                 ModItems.TITANIUM_PILE, ModItems.NEODYMIUM_PILE, ModItems.TITANIUM_DUST, ModItems.TITANIUM_ROTOR, ModItems.RAW_NIOBIUM, ModItems.STAR_CRYSTAL, ModBlocks.LIGHT_BRIDGE, ModBlocks.AIR_CURTAIN, ModItems.TRACTOR_BEAM, ModBlocks.MIXING_TANK, ModItems.BATTERY, ModItems.BLUEPRINT, ModBlocks.BUILDER, ModBlocks.SENTRY_GUN, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.COPPER_CABLE, ModItems.INSULATED_COPPER_CABLE, ModItems.ACCUMULATOR, ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModItems.COBALT_DUST, ModItems.NEODYMIUM_DUST, ModBlocks.SOLAR_PANEL, ModBlocks.FILLER, ModBlocks.LAMP, ModBlocks.SWITCH, ModBlocks.TRANSFORMER, ModBlocks.POWER_TERMINAL, ModBlocks.INVERTER, ModBlocks.ALTERNATOR, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModItems.BRONZE_ROTOR, ModItems.STEEL_ROTOR, ModBlocks.TESLA_COIL, ModBlocks.MOTOR, ModBlocks.QUARRY, ModBlocks.LANDMARK,
                 ModItems.MANUAL, ModItems.MAP_BOARD, ModItems.NOTICE_BOARD, ModItems.SEQUENCER, ModItems.SLEDGE, ModItems.SKATES, ModItems.SNOWBALL_GUN, ModBlocks.WATER_TURBINE, ModItems.POWER_LINE, ModItems.SUPERCONDUCTING_CABLE, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.LINE_TRANSFORMER, ModItems.SMOKE_MACHINE, ModItems.BUILDERS_WAND, ModItems.POCKET_WORKBENCH, ModItems.RECALL_DEVICE, ModItems.WRENCH, ModItems.MISSION_CONTROL, ModItems.PIZZA, ModItems.LAVA_GENERATOR, ModItems.LIGHTNING_TOWER, ModItems.HANG_GLIDER, ModItems.STRING_LIGHTS, ModItems.LASER_PROJECTOR, ModItems.ARCADE_MACHINE, ModItems.FINISH_LINE, ModItems.TREE_TAP, ModItems.TRAMPOLINE, ModItems.SOFA, ModItems.SLEEPING_BAG, ModItems.CONFETTI, ModItems.BUNTING, ModItems.ZERO_G_CHESTPLATE, ModItems.DISCO_FLOOR, ModItems.GRAPPLING_HOOK, ModItems.ENDER_CRATE, ModItems.ENDER_TANK, ModItems.MOON_FIELD, ModItems.LIFE_SUPPORT, ModItems.OXYGEN_VENT, ModItems.ROAD_CAR, ModItems.FUEL_PUMP, ModItems.WEATHER_STATION, ModItems.MOON_PANEL, ModItems.DRAFTING_TABLE, ModItems.PARCEL_OFFICE, ModItems.COLLECTOR, ModItems.NEON_SIGN, ModItems.EXPERIENCE_DRAIN, ModItems.MONSTER_MACHINE, ModItems.FREEZER, ModItems.PASSENGER_TUBE, ModItems.CULTIVATOR, ModBlocks.DIFFUSER, ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR, ModBlocks.CULTIVATOR_MOTOR, ModItems.COFFEE_BEANS, ModItems.TEA_LEAVES, ModItems.TEA, ModItems.LEMON, ModItems.MANGO, ModItems.COFFEE_MACHINE, ModItems.COFFEE, ModItems.RADAR, ModItems.PHONOGRAPH, ModItems.PAINT_SPRAYER, ModItems.SHEARER, ModItems.FEEDING_TROUGH, ModItems.FLOOD_GATE, ModItems.LEVEL_CROSSING, ModItems.LAUNCH_PAD, ModItems.STATION_CLOCK, ModItems.STEEL_DOOR, ModItems.STEEL_TRAPDOOR, ModItems.KEYPAD, ModItems.CANNED_FOOD, ModItems.CALLIOPE, ModItems.SPRINKLER, ModItems.STEAMBOAT, ModBlocks.BLOCK_BREAKER, ModBlocks.BLOCK_PLACER, ModItems.GAUGE, ModItems.MAGNET, ModItems.ENDER_POUCH, ModItems.DISPLAY_BOARD, ModItems.ALARM, ModItems.SUNSHINE_ROCKET, ModItems.STORM_ROCKET, ModBlocks.RECYCLER, ModItems.SCRAP_BOX, ModBlocks.CHARGING_PAD, ModItems.BARBED_WIRE, ModItems.LAND_MINE, ModItems.LOGIC_PLATE, ModItems.ZIP_ROPE, ModBlocks.MATTER_FABRICATOR, ModItems.HOT_AIR_BALLOON, ModItems.STEAM_CANNON, ModItems.RADIO, ModItems.CATWALK, ModBlocks.SHUTTER, ModItems.DYNAMITE, ModItems.STICKY_DYNAMITE, ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE, ModBlocks.PUMP, ModFluids.OIL.bucket, ModFluids.DIESEL.bucket, ModFluids.TAR.bucket, ModFluids.KEROSENE.bucket, ModFluids.ROCKET_FUEL.bucket, ModBlocks.ASPHALT, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModItems.DIESEL_LOCOMOTIVE, ModBlocks.WORLD_ANCHOR, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.WORKBENCH, ModItems.LINKING_TOOL, ModBlocks.REACTOR, ModBlocks.STEAM_TURBINE, ModItems.FUEL_ROD, ModItems.COOLANT_CHANNEL, ModItems.NEUTRON_REFLECTOR,
                 ModBlocks.GREENHOUSE, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModItems.RAPESEED, ModItems.KEG, ModItems.FIRE_PEPPER, ModItems.MOONBELL, ModItems.SLIME_BULB, ModItems.MARS_POTATO, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModFluids.ETHANOL.bucket, ModFluids.PLANT_OIL.bucket, ModFluids.BIODIESEL.bucket,
                 ModItems.STATION_RAIL, ModItems.LOADING_STATION, ModItems.WOODWORKING_BENCH, ModItems.STORE_DESK, ModItems.RAID_SIREN, ModItems.GRAND_APIARY, ModBlocks.CHAIR, ModBlocks.TABLE, ModBlocks.CUPBOARD, ModItems.TABLE_LAMP, ModItems.CURTAIN, ModItems.TRAIN_SCHEDULE, ModItems.SIGNAL_RAIL, ModItems.ROUTING_RAIL, ModItems.STEEL_RAIL)) {
-            registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable("jei.rttc." + item.getId().getPath()));
+            registration.addItemStackInfo(new ItemStack(item.get()), KeyNames.translate("jei.rttc." + item.getId().getPath()));
         }
-        registration.addItemStackInfo(ModItems.VOLT_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.volt_suit"));
-        registration.addItemStackInfo(ModItems.ECLIPSE_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.eclipse_suit"));
-        registration.addItemStackInfo(ModItems.NOVA_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), Component.translatable("jei.rttc.nova_suit"));
-        registration.addItemStackInfo(ModItems.NEON_TUBES.stream().map(t -> new ItemStack(t.get())).toList(), Component.translatable("jei.rttc.neon_tube"));
-        registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.redstone_cable"));
-        registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), Component.translatable("jei.rttc.crate"));
-        registration.addItemStackInfo(ModItems.SWARMS.values().stream().map(s -> new ItemStack(s.get())).toList(), Component.translatable("jei.rttc.swarm"));
-        registration.addItemStackInfo(ModItems.TROPHIES.stream().map(trophy -> trophy.toStack()).toList(), Component.translatable("jei.rttc.trophy"));
-        registration.addItemStackInfo(List.of(ModItems.BEEHOUSE.toStack(), ModItems.APIARY.toStack(), ModItems.BEE_TOWER.toStack()), Component.translatable("jei.rttc.hive"));
-        registration.addItemStackInfo(ModItems.FRAMES.stream().map(f -> new ItemStack(f.get())).toList(), Component.translatable("jei.rttc.frame"));
-        registration.addItemStackInfo(ModItems.POLLEN.toStack(), Component.translatable("jei.rttc.pollen"));
-        registration.addItemStackInfo(ModItems.BEE_SMOKER.toStack(), Component.translatable("jei.rttc.bee_smoker"));
-        registration.addItemStackInfo(ModItems.ROYAL_JELLY.toStack(), Component.translatable("jei.rttc.royal_jelly"));
-        registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), Component.translatable("jei.rttc.flax"));
-        registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), Component.translatable("jei.rttc.rice"));
+        registration.addItemStackInfo(ModItems.VOLT_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), KeyNames.translate("jei.rttc.volt_suit"));
+        registration.addItemStackInfo(ModItems.ECLIPSE_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), KeyNames.translate("jei.rttc.eclipse_suit"));
+        registration.addItemStackInfo(ModItems.NOVA_SUIT.stream().map(p -> new ItemStack(p.get())).toList(), KeyNames.translate("jei.rttc.nova_suit"));
+        registration.addItemStackInfo(ModItems.NEON_TUBES.stream().map(t -> new ItemStack(t.get())).toList(), KeyNames.translate("jei.rttc.neon_tube"));
+        registration.addItemStackInfo(ModItems.REDSTONE_CABLES.stream().map(c -> new ItemStack(c.get())).toList(), KeyNames.translate("jei.rttc.redstone_cable"));
+        registration.addItemStackInfo(ModItems.CRATES.stream().map(c -> new ItemStack(c.get())).toList(), KeyNames.translate("jei.rttc.crate"));
+        registration.addItemStackInfo(ModItems.SWARMS.values().stream().map(s -> new ItemStack(s.get())).toList(), KeyNames.translate("jei.rttc.swarm"));
+        registration.addItemStackInfo(ModItems.TROPHIES.stream().map(trophy -> trophy.toStack()).toList(), KeyNames.translate("jei.rttc.trophy"));
+        registration.addItemStackInfo(List.of(ModItems.BEEHOUSE.toStack(), ModItems.APIARY.toStack(), ModItems.BEE_TOWER.toStack()), KeyNames.translate("jei.rttc.hive"));
+        registration.addItemStackInfo(ModItems.FRAMES.stream().map(f -> new ItemStack(f.get())).toList(), KeyNames.translate("jei.rttc.frame"));
+        registration.addItemStackInfo(ModItems.POLLEN.toStack(), KeyNames.translate("jei.rttc.pollen"));
+        registration.addItemStackInfo(ModItems.BEE_SMOKER.toStack(), KeyNames.translate("jei.rttc.bee_smoker"));
+        registration.addItemStackInfo(ModItems.ROYAL_JELLY.toStack(), KeyNames.translate("jei.rttc.royal_jelly"));
+        registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), KeyNames.translate("jei.rttc.flax"));
+        registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), KeyNames.translate("jei.rttc.rice"));
         MACHINES.forEach(m -> m.addRecipes(registration));
     }
 

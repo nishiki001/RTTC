@@ -41,10 +41,15 @@ public class EnderTankBlock extends EnderBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
-            FluidTank tank = EnderChannels.of(server).fluid(state.getValue(COLOUR));
-            player.displayClientMessage(tank.isEmpty() ? Component.translatable("message.rttc.ender_tank.empty")
-                    : Component.translatable("message.rttc.ender_tank", tank.getFluid().getHoverName(), tank.getFluidAmount() / 1000, EnderChannels.BUCKETS), true);
+            player.displayClientMessage(describe(server, pos), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public Component describe(ServerLevel level, BlockPos pos) {
+        FluidTank tank = EnderChannels.of(level).fluid(level.getBlockState(pos).getValue(COLOUR));
+        return super.describe(level, pos).copy().append(". ").append(tank.isEmpty() ? Component.translatable("message.rttc.ender_tank.empty")
+                : Component.translatable("message.rttc.ender_tank", tank.getFluid().getHoverName(), tank.getFluidAmount() / 1000, EnderChannels.BUCKETS));
     }
 }

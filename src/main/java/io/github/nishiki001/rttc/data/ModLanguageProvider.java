@@ -148,6 +148,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.routing_rail", "Routing Rail");
         add("block.rttc.signal_rail", "Signal Rail");
         add("jei.rttc.signal_rail", "A train waits here while another train is on the rails ahead, up to the next signal rail. While it waits, the rail gives a redstone signal. Right-click it with a Wrench to let trains go only the way you are looking.");
+        add("message.rttc.routing_rail.color", "Looks for trains with a locomotive in %s");
+        add("message.rttc.routing_rail.loaded", "Looks for loaded trains. A dye makes it look for a colour");
         add("jei.rttc.routing_rail", "Right-click it with a dye: it gives a redstone signal if the last train had a locomotive painted in that colour. Without a colour it gives a signal if the last train was loaded. Put it before a junction to send trains different ways.");
         add("item.rttc.copper_coil", "Copper Coil");
         add("item.rttc.circuit", "Circuit");
@@ -225,7 +227,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.chainsaw", "Chainsaw");
         add("item.rttc.jetpack", "Jetpack");
         add("item.rttc.goggles", "Night Vision Goggles");
-        add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. A key switches them off and on (N). Charge them in an accumulator, with a battery or on a charging pad.");
+        add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. %3$s switches them off and on. Charge them in an accumulator, with a battery or on a charging pad.");
         add("item.rttc.electric_leggings", "Electric Leggings");
         add("jei.rttc.electric_leggings", "A third faster while they are charged. They only use energy while you sprint.");
         add("item.rttc.spring_boots", "Spring Boots");
@@ -247,10 +249,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.nova_leggings", "Nova Leggings");
         add("item.rttc.nova_boots", "Nova Boots");
         add("item.rttc.zero_g_chestplate", "Zero-G Chestplate");
-        add("tooltip.rttc.zero_g", "Flies like in creative mode: press jump twice");
+        add("tooltip.rttc.zero_g", "Flies like in creative mode: press %s twice");
         add("message.rttc.zero_g.low", "Zero-G: %s seconds of flight left");
         add("message.rttc.zero_g.empty", "Zero-G is out of power");
-        add("jei.rttc.zero_g_chestplate", "A Nova Chestplate that flies. Press jump twice while it has charge, and fly like in creative mode for up to 33 minutes. It warns before it is empty, and then lets you sink down slowly. Protects and gives air like the Nova Chestplate, so wear it with the other three pieces.");
+        add("jei.rttc.zero_g_chestplate", "A Nova Chestplate that flies. Press %1$s twice while it has charge, and fly like in creative mode for up to 33 minutes. It warns before it is empty, and then lets you sink down slowly. Protects and gives air like the Nova Chestplate, so wear it with the other three pieces.");
         add("tooltip.rttc.suit_gear.helmet", "Sees in the dark");
         add("tooltip.rttc.suit_gear.leggings", "Runs a third faster");
         add("tooltip.rttc.suit_gear.boots", "Jumps two blocks high and catches falls");
@@ -261,7 +263,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");
-        add("jei.rttc.jetpack", "Hold jump to fly for up to 100 seconds. It also stops a fall, but it needs a moment. Charge it in an accumulator or with a battery.");
+        add("jei.rttc.jetpack", "Hold %1$s to fly for up to 100 seconds. It also stops a fall, but it needs a moment. Charge it in an accumulator or with a battery.");
         add("gui.rttc.electric.idle", "Nothing to do. It uses %s W while it works");
         add("gui.rttc.electric.no_power", "No electricity: it needs %s W");
         add("gui.rttc.electric.power", "Gets %s of %s W. %s%% was lost on the way");
@@ -312,6 +314,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.reinforced_glass", "Reinforced Glass");
         add("block.rttc.hardened_glass", "Hardened Glass");
         add("block.rttc.world_anchor", "World Anchor");
+        add("message.rttc.world_anchor.forbidden", "World Anchors are switched off on this server");
         add("message.rttc.world_anchor.empty", "It needs an ender pearl for every 4 hours");
         add("message.rttc.world_anchor.on", "Keeps 3x3 chunks loaded for %s h %s min, and there are %s more pearls");
         add("message.rttc.world_anchor.off", "Turned off by redstone. Still %s h %s min and %s more pearls");
@@ -1016,7 +1019,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.manual.goals", "Done: %s of %s");
         add("gui.rttc.manual.back", "< Back");
         add("gui.rttc.manual.found", "Everything about \"%s\"");
-        add("jei.rttc.manual", "Everything about RTTC. You get one with your first log. Without it, press H; over an item in your inventory that looks it up.");
+        add("jei.rttc.manual", "Everything about RTTC. You get one with your first log. Without it, press %4$s; over an item in your inventory that looks it up.");
         add("item.rttc.dynamite", "Dynamite");
         add("item.rttc.sticky_dynamite", "Sticky Dynamite");
         add("entity.rttc.dynamite", "Dynamite");
@@ -1213,7 +1216,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.steamboat", "Steamboat");
         add("item.rttc.steamboat", "Steamboat");
         add("jei.rttc.steamboat", "A boat with a chest. While there is coal in the chest it goes twice as fast as other boats, and one piece lasts for 80 seconds. Sneak and right-click, or open your inventory on board, for the chest.");
-        add("message.rttc.balloon.fuel", "Hold jump to rise. Coal for %s:%s min");
+        add("message.rttc.balloon.fuel", "Hold %3$s to rise. Coal for %1$s:%2$s min");
         add("message.rttc.balloon.no_coal", "Out of coal");
         add("message.rttc.vehicle.no_room", "It needs a place %s blocks wide and %s high");
         add("item.rttc.empty_balloon", "Empty Balloon");
@@ -1224,8 +1227,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.airship", "Airship");
         add("message.rttc.airship.hot_air", "Diesel: %s of %s buckets. Helium: %s of %s. Jump rises, sprint sinks");
         add("message.rttc.airship.light", "Diesel: %s of %s buckets. Full of helium. Jump rises, sprint sinks");
-        add("jei.rttc.airship", "Four seats and the hold of a large chest, on diesel. It stays at its height by itself; jump rises, the key for sprinting sinks. Sneak and right-click, or open your inventory on board, for the hold. 8 buckets of helium make it nearly twice as fast, and it needs no more diesel to stay up.");
-        add("jei.rttc.hot_air_balloon", "Carries two. Hold jump to rise, let go to sink, and steer as you walk. It burns coal from the burner or from the pilot's pockets. A dye changes its colour.");
+        add("jei.rttc.airship", "Four seats and the hold of a large chest, on diesel. It stays at its height by itself; %1$s rises, %2$s sinks. Sneak and right-click, or open your inventory on board, for the hold. 8 buckets of helium make it nearly twice as fast, and it needs no more diesel to stay up.");
+        add("jei.rttc.hot_air_balloon", "Carries two. Hold %1$s to rise, let go to sink, and steer as you walk. It burns coal from the burner or from the pilot's pockets. A dye changes its colour.");
         add("block.rttc.steam_cannon", "Steam Cannon");
         add("message.rttc.steam_cannon.aim", "Aims %s° up");
         add("message.rttc.steam_cannon.no_steam", "Not enough steam: put it on a boiler that is more than half full, or on a pipe, and wait a moment");

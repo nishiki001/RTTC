@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.mischief;
 
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -42,7 +43,8 @@ public final class Explosives {
 
     /** Everything it breaks drops. */
     static void mine(Entity charge, float power) {
-        charge.level().explode(charge, Explosion.getDefaultDamageSource(charge.level(), charge), MINING, charge.getX(), charge.getY(0.5), charge.getZ(), power, false, Level.ExplosionInteraction.TNT);
+        charge.level().explode(charge, Explosion.getDefaultDamageSource(charge.level(), charge), MINING, charge.getX(), charge.getY(0.5), charge.getZ(), power, false,
+                ServerSettings.BLASTS_BREAK_BLOCKS.get() ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
     }
 
     /** One of these, lit and in the world, or null if it isn't an explosive. The stack stays as it is. */

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.nuclear;
 
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
@@ -247,10 +248,11 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         BlockPos middle = ReactorBlock.middle(getBlockState(), this.worldPosition, this.width);
         float blast = BLAST * this.width;
         int around = this.width / 2 + 1;
+        boolean breaks = ServerSettings.BLASTS_BREAK_BLOCKS.get();
         clearContent();
         level.removeBlock(this.worldPosition, false);
-        level.explode(null, middle.getX() + 0.5, middle.getY() + 0.5, middle.getZ() + 0.5, blast, true, Level.ExplosionInteraction.BLOCK);
-        for (int i = 0; i < LAVA * this.width; i++) {
+        level.explode(null, middle.getX() + 0.5, middle.getY() + 0.5, middle.getZ() + 0.5, blast, breaks, breaks ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
+        for (int i = 0; breaks && i < LAVA * this.width; i++) {
             BlockPos.MutableBlockPos pos = middle.offset(level.random.nextIntBetweenInclusive(-around, around), 0, level.random.nextIntBetweenInclusive(-around, around)).mutable();
             while (level.isEmptyBlock(pos.below()) && pos.getY() > middle.getY() - blast * 2 && !level.isOutsideBuildHeight(pos.below())) {
                 pos.move(Direction.DOWN);

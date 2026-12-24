@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.anchor;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
@@ -67,5 +68,27 @@ public final class WorldAnchorTests {
         h.assertBlockPresent(ModBlocks.REINFORCED_GLASS.get(), glass);
         h.assertBlockPresent(Blocks.AIR, dirt);
         h.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void anchorCanBeForbidden(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.WORLD_ANCHOR.get());
+        WorldAnchorBlockEntity anchor = h.getBlockEntity(AT);
+        anchor.pearls.insertItem(0, new ItemStack(Items.ENDER_PEARL, 2), false);
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(held(h) == 9, "holds");
+            ServerSettings.WORLD_ANCHORS.set(false);
+            try {
+                anchor.serverTick();
+                h.assertTrue(held(h) == 0 && !h.getBlockState(AT).getValue(WorldAnchorBlock.LIT), "should let go");
+            } finally {
+                ServerSettings.WORLD_ANCHORS.set(true);
+            }
+            h.runAfterDelay(3, () -> {
+                h.assertTrue(held(h) == 9 && anchor.pearls.getStackInSlot(0).getCount() == 1, "goes on with the same pearl");
+                h.setBlock(AT, Blocks.AIR);
+                h.succeed();
+            });
+        });
     }
 }

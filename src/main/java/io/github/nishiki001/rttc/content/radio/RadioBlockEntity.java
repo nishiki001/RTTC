@@ -1,10 +1,12 @@
 package io.github.nishiki001.rttc.content.radio;
 
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Remembers the frequency: three dyes, as four bits each. Never ticks. */
-public class RadioBlockEntity extends BlockEntity {
+public class RadioBlockEntity extends BlockEntity implements Described {
     private static final int BITS = 4, MASK = 15;
 
     private int frequency;
@@ -99,5 +101,14 @@ public class RadioBlockEntity extends BlockEntity {
     public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
         super.onDataPacket(connection, packet, registries);
         this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
+    }
+
+    @Override
+    public Component describe() {
+        Component[] colours = new Component[RadioBlock.KNOBS];
+        for (int i = 0; i < colours.length; i++) {
+            colours[i] = Component.translatable("color.minecraft." + colour(i).getName());
+        }
+        return Component.translatable(getBlockState().getValue(RadioBlock.SENDS) ? "message.rttc.radio.sends" : "message.rttc.radio.receives", (Object[]) colours);
     }
 }

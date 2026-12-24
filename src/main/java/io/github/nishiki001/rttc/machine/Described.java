@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.machine;
 
-import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
@@ -26,6 +25,11 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 public interface Described {
     /** Only asked on the server. Must not change anything: it may be asked again and again. */
     Component describe();
+
+    /** The same for a block without a block entity. */
+    interface ByPlace {
+        Component describe(ServerLevel level, BlockPos pos);
+    }
 
     /** For useWithoutItem. That is also called with an item in hand, and must then let the player place blocks. */
     static InteractionResult use(Level level, BlockPos pos, Player player) {
@@ -64,8 +68,8 @@ public interface Described {
         if (entity instanceof KineticMachine || KineticNetworks.at(level, pos) != null) {
             return KineticStatus.describe(level, pos);
         }
-        if (state.getBlock() instanceof SolarPanelBlock panel) {
-            return panel.describe(level, pos);
+        if (state.getBlock() instanceof Described.ByPlace block) {
+            return block.describe(level, pos);
         }
         ElectricNetwork cables = ElectricNetworks.at(level, pos);
         return cables == null ? null : cables.describe();

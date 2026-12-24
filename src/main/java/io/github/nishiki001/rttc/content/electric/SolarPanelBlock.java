@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.content.moon.Planet;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A little electricity for nothing, as long as the sun shines on it. Part of a {@link SolarField}, which an inverter connects to the cables. */
-public class SolarPanelBlock extends Block {
+public class SolarPanelBlock extends Block implements Described.ByPlace {
     public static final int HEIGHT = 6;
     /** At noon, and under a full moon; without clouds. */
     public static final int WATTS = 200, MOON_WATTS = 400;
@@ -67,6 +68,7 @@ public class SolarPanelBlock extends Block {
     }
 
     /** For the player. */
+    @Override
     public Component describe(ServerLevel level, BlockPos pos) {
         long watts = Math.round(watts(level, pos));
         SolarField field = SolarFields.at(level, pos);

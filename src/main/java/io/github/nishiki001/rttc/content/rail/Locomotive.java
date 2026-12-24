@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
@@ -154,7 +155,7 @@ public abstract class Locomotive extends PaintedCart {
                 }
             }
             this.entityData.set(PULLING, isPulling());
-            keepLoaded(level, isRunning() && hasFuel() ? chunkPosition() : null);
+            keepLoaded(level, isRunning() && hasFuel() && ServerSettings.TRAINS_LOAD_CHUNKS.get() ? chunkPosition() : null);
         } else if (this.entityData.get(PULLING)) {
             puff();
         }

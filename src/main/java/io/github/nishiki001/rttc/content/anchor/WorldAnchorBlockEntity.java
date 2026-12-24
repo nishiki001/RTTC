@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.anchor;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -48,7 +49,7 @@ public class WorldAnchorBlockEntity extends BlockEntity implements Panelled, Des
 
     void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
-        boolean lit = getBlockState().getValue(WorldAnchorBlock.LIT), on = !level.hasNeighborSignal(this.worldPosition);
+        boolean lit = getBlockState().getValue(WorldAnchorBlock.LIT), on = ServerSettings.WORLD_ANCHORS.get() && !level.hasNeighborSignal(this.worldPosition);
         if (on && this.left == 0 && !this.pearls.extractItem(0, 1, false).isEmpty()) {
             this.left = PEARL;
         }
@@ -69,6 +70,9 @@ public class WorldAnchorBlockEntity extends BlockEntity implements Panelled, Des
 
     @Override
     public Component describe() {
+        if (!ServerSettings.WORLD_ANCHORS.get()) {
+            return Component.translatable("message.rttc.world_anchor.forbidden");
+        }
         int minutes = this.left / MINUTE;
         return this.left == 0 ? Component.translatable("message.rttc.world_anchor.empty")
                 : Component.translatable("message.rttc.world_anchor." + (getBlockState().getValue(WorldAnchorBlock.LIT) ? "on" : "off"), minutes / 60, minutes % 60, this.pearls.getStackInSlot(0).getCount());

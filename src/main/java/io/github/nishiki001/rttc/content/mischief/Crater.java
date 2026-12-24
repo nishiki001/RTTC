@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.mischief;
 
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -63,7 +64,7 @@ final class Crater {
         this.allowed = !EventHooks.onExplosionStart(level, this.explosion);
         RandomSource random = level.random;
         for (int i = 0; i < RAYS; i++) {
-            this.strength[i] = strength * (1 - UNEVEN * random.nextFloat());
+            this.strength[i] = ServerSettings.BLASTS_BREAK_BLOCKS.get() ? strength * (1 - UNEVEN * random.nextFloat()) : 0;
             this.last[i] = BlockPos.containing(middle).asLong();
         }
     }

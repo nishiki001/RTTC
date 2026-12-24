@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.mischief;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -204,5 +205,26 @@ public final class MischiefTests {
             h.assertTrue(h.<DispenserBlockEntity>getBlockEntity(one).isEmpty(), "should use it up");
             h.succeed();
         });
+    }
+
+    /** All in one tick, so that no other test notices the switch. */
+    @GameTest(template = EMPTY, batch = "blasts_off")
+    public static void blastsCanBeHarmless(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos middle = new BlockPos(3, 2, 3);
+        BlockPos.betweenClosed(1, 1, 1, 5, 3, 5).forEach(pos -> h.setBlock(pos, Blocks.DIRT));
+        h.setBlock(middle, Blocks.AIR);
+        ServerSettings.BLASTS_BREAK_BLOCKS.set(false);
+        try {
+            Crater crater = new Crater(level, null, Vec3.atCenterOf(h.absolutePos(middle)), 10);
+            for (int i = 0; i < 200 && crater.step(); i++) {}
+            Explosives.mine(h.spawnItem(Items.STICK, middle), 4);
+        } finally {
+            ServerSettings.BLASTS_BREAK_BLOCKS.set(true);
+        }
+        for (Direction side : Direction.values()) {
+            h.assertBlockPresent(Blocks.DIRT, middle.relative(side));
+        }
+        h.succeed();
     }
 }

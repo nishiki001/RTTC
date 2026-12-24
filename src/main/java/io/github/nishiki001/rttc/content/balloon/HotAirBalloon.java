@@ -154,7 +154,7 @@ public class HotAirBalloon extends DrivenVehicle {
     }
 
     private void tellFuel(Player player) {
-        player.displayClientMessage(Component.translatable("message.rttc.balloon.fuel", this.fuel / 20 / 60, String.format("%02d", this.fuel / 20 % 60)), true);
+        player.displayClientMessage(Component.translatable("message.rttc.balloon.fuel", this.fuel / 20 / 60, String.format("%02d", this.fuel / 20 % 60), Component.keybind("key.jump")), true);
     }
 
     @Override

@@ -82,3 +82,4 @@
 
 - [Classic World](Classic-World.md)
 - [Ruins](Ruins.md)
+- [Server Settings](Server-Settings.md)

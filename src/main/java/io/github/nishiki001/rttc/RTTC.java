@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.content.village.Engineer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import io.github.nishiki001.rttc.machine.Carrier;
@@ -67,6 +68,7 @@ public final class RTTC {
 
     public RTTC(IEventBus modBus, ModContainer container) {
         ModRegistries.register(modBus);
+        container.registerConfig(ModConfig.Type.SERVER, ServerSettings.SPEC);
         modBus.addListener(RTTCDataGen::gather);
         modBus.addListener(Explosives::onSetup);
         modBus.addListener(ScrapBoxItem::onSetup);

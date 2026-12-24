@@ -374,7 +374,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Sequencer**: 16 steps that play notes and switch lights in time, for the disco.
 - [x] C. **Snow**: a sledge for two, ice skates, a snowball gun.
 - [x] D. **Notice board** that one can read from across the room, and copies of blueprints for friends.
-- [ ] E. **Easier to read**: colours also as words, the real keys in the hints, a few switches for whoever runs a server.
+- [x] E. **Easier to read**: colours also as words, the real keys in the hints, a few switches for whoever runs a server.
 - Not: a fish farm (one farm too many, and Classic worlds have no cod), a switchboard for the whole power network (every machine would need a switch).
 
 ## Milestones

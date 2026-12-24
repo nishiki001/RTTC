@@ -35,7 +35,7 @@ public class EnderCrateBlock extends EnderBlock {
                 public boolean stillValid(Player user) {
                     return stillValid(ContainerLevelAccess.create(server, pos), user, EnderCrateBlock.this) && server.getBlockState(pos) == state;
                 }
-            }, getName()));
+            }, getName().append(" - ").append(describe(server, pos))));
             level.playSound(null, pos, SoundEvents.ENDER_CHEST_OPEN, SoundSource.BLOCKS, 0.5F, 1.2F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

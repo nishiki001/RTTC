@@ -198,3 +198,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Raiders without Riders (a bug)
 - **Found:** one raid spider in a hundred had an invisible skeleton on its back that steered it, so it didn't go for the siren and stayed after the raid. Rare test failures gave it away.
 - **Now:** raiders come without riders, and a test watches that.
+
+### Easier to Read
+- **What:** Ender Crates and Tanks, Radios and Routing Rails name their colours in words, also in Jade. Hints show the keys that you have set yourself.
+- **Also:** three switches for the owner of a server: explosions that break nothing, trains that don't keep land loaded, no World Anchors.

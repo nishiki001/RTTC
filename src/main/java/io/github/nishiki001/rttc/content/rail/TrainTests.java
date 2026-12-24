@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import io.github.nishiki001.rttc.ServerSettings;
 import java.util.stream.Stream;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -796,5 +797,24 @@ public final class TrainTests {
                 })
                 .thenExecuteAfter(1, () -> h.assertItemEntityPresent(ModItems.PASSENGER_CARRIAGE.get()))
                 .thenSucceed();
+    }
+
+    @GameTest(template = EMPTY, batch = "locomotive_chunks_off")
+    public static void trainsCanBeForbiddenToLoadChunks(GameTestHelper h) {
+        line(h);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
+        locomotive.start(EAST);
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(keepsLoaded(h), "while it drives");
+            ServerSettings.TRAINS_LOAD_CHUNKS.set(false);
+            try {
+                locomotive.tick();
+                h.assertFalse(keepsLoaded(h), "not when the server forbids it");
+            } finally {
+                ServerSettings.TRAINS_LOAD_CHUNKS.set(true);
+            }
+            locomotive.kill();
+            h.succeed();
+        });
     }
 }
