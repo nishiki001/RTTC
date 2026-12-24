@@ -247,6 +247,7 @@ public final class ModItems {
     /** In the order in which the export depot, the only place that has them, begins to give them. */
     public static final List<DeferredItem<Item>> RECORDS = Stream.of("waltz", "last_train", "night_shift", "assembly_line", "deep_shaft", "harvest", "moonlight", "overdrive").map(name -> ModRegistries.ITEMS.registerSimpleItem("record_" + name,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, RTTC.id(name))))).toList();
+    public static final DeferredItem<BlockItem> HOLOGRAM_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HOLOGRAM_TABLE);
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
     public static final DeferredItem<BlockItem> COFFEE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COFFEE_MACHINE);
     public static final DeferredItem<ItemNameBlockItem> COFFEE_BEANS = ModRegistries.ITEMS.register("coffee_beans", () -> new ItemNameBlockItem(ModBlocks.COFFEE_PLANT.get(), new Item.Properties()));

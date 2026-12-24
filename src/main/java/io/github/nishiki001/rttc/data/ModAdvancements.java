@@ -218,6 +218,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("present", "root", ModItems.PRESENT, has(ModItems.PRESENT), "It's the Thought That Counts", "Wrap something up for a friend"),
                 task("hot_tub", "iron", ModItems.HOT_TUB, placed(ModBlocks.HOT_TUB.get()), "Bubbles", "Build a hot tub"),
                 task("radar", "accumulator", ModItems.RADAR, placed(ModBlocks.RADAR.get()), "Contact!", "Put up a radar"),
+                task("hologram_table", "radar", ModItems.HOLOGRAM_TABLE, placed(ModBlocks.HOLOGRAM_TABLE.get()), "You're My Only Hope", "Set up a hologram table"),
                 task("coffee", "steam_engine", ModItems.COFFEE, has(ModItems.COFFEE), "But First, Coffee", "Fill a cup at a coffee machine"),
                 task("keg", "farming", ModItems.KEG, has(ModItems.BREWS.values().toArray(ItemLike[]::new)), "Last Orders", "Fill a cup from a keg"),
                 task("cheers", "keg", ModItems.CUP, ModTriggers.CHEERS.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "Cheers!", "Empty your cup together with a friend"),

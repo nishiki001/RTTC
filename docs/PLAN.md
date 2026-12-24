@@ -466,6 +466,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A. **Maglev:** rails and feeders on which every train does 40 blocks a second.
 - [x] B. **Hovercraft:** 13 blocks a second over land and water, and it slides in curves.
 - [x] C. **Drawbridge:** up to 16 blocks long from each bank, by hand or by redstone.
+- [x] D. **Hologram Table:** the land around the base as a model of light, with everybody who moves on it.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

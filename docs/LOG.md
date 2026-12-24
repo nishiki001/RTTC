@@ -508,3 +508,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** by hand or with redstone, so also by radio from the car. Cars are as fast on it as on asphalt.
 - **How to get it:** treated planks, iron plates, chains and redstone, so quite early.
 - **Tried in the game:** two leaves over a canal, up and down. Not yet: driving over it, and a boat below it.
+
+### Hologram Table
+- **What:** the land around your base as a small model made of light, with players, trains, cars and boats moving on it.
+- **Also:** right-click it to see 48, 96 or 192 blocks. It costs the server nothing.
+- **How to get it:** a radar, a laser projector, circuits and steel, so in the electric age.
+- **Tried in the game:** in a room with hills, woods and lakes around it. Not yet: with your shader.

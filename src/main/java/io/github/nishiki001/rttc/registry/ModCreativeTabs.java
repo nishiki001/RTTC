@@ -213,6 +213,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FRUIT_SALAD.get());
                         out.accept(ModItems.FERTILIZER.get());
                         out.accept(ModItems.RADAR.get());
+                        out.accept(ModItems.HOLOGRAM_TABLE.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
                         out.accept(ModItems.SPEAKER.get());

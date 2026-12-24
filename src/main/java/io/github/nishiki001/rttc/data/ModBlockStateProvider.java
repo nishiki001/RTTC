@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
+import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
@@ -379,6 +380,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         neonSign();
         passengerTube();
         coffeeMachine();
+        hologramTable();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
         raidSiren();
@@ -3160,6 +3162,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** A tube on three legs. Its eyepiece is at the front. */
     /** The renderer draws all that moves: arms from the middle to the right, and what is at their ends from the middle. */
+    private void hologramTable() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder model = part(lit == 0 ? "hologram_table" : "hologram_table_on", "machine_casing").texture("top", modLoc(lit == 0 ? "block/hologram_table_top" : "block/hologram_table_top_on"))
+                    .texture("dark", mcLoc("block/coal_block"));
+            box(model, "#metal", 2, 0, 2, 14, 2, 14);
+            box(model, "#dark", 5, 2, 5, 11, 9, 11);
+            model.element().from(0, 9, 0).to(16, 13, 16).allFaces((side, face) -> {
+                if (side.getAxis().isVertical()) {
+                    face.uvs(0, 0, 16, 16).texture(side == Direction.UP ? "#top" : "#metal");
+                } else {
+                    face.uvs(0, 0, 16, 4).texture("#metal");
+                }
+            }).end();
+            models[lit] = model;
+        }
+        getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
     private void orrery() {
         BlockModelBuilder base = orreryBase("orrery"), item = orreryBase("orrery_item").texture("sun", modLoc("block/orrery_sun")).texture("earth", modLoc("block/orrery_earth")).texture("mars", modLoc("block/mars_stone"));
         box(item, "#sun", 5.5F, 11, 5.5F, 10.5F, 16, 10.5F);

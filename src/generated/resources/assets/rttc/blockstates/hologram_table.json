@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/hologram_table"
+    },
+    "lit=true": {
+      "model": "rttc:block/hologram_table_on"
+    }
+  }
+}

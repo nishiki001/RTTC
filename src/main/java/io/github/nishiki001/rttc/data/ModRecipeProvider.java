@@ -1069,6 +1069,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PHONOGRAPH).pattern("C C").pattern(" C ").pattern("PSP").define('C', ModTags.COPPER_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.HOLOGRAM_TABLE).pattern("GLG").pattern("CMC").pattern("SRS").define('G', Items.GLOWSTONE_DUST).define('L', ModBlocks.LASER_PROJECTOR).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('R', ModItems.RADAR).unlockedBy("has_radar", has(ModItems.RADAR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADAR).pattern(" K ").pattern("CMC").pattern(" G ").define('K', Items.COMPASS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('G', Tags.Items.GLASS_PANES)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.COFFEE_MACHINE).pattern("PIP").pattern("PCP").pattern("PBP").define('P', ModTags.BRONZE_PLATES).define('I', Items.IRON_BARS).define('C', ModItems.CUP).define('B', ModItems.BRONZE_CASING)
