@@ -1436,6 +1436,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.sleeping_bag", "Sleeping Bag");
         add("jei.rttc.sleeping_bag", "Sleep through the night anywhere: you still come back to your bed at home when you die. Sneak and right-click with an empty hand to roll it up.");
         add("message.rttc.sleeping_bag.not_here", "You can't sleep here");
+        add("block.rttc.hammock", "Hammock");
+        add("jei.rttc.hammock", "Sleep through the day in it, and wake up in the evening. You still come back to your bed at home when you die. Sneak and right-click with an empty hand to take it down.");
+        add("message.rttc.hammock.not_now", "A hammock is only for the day, when there is no thunderstorm");
         add("block.rttc.grave", "Grave");
         add("message.rttc.grave", "Your things are in a grave at %s, %s, %s");
         add("message.rttc.grave.of", "Grave of %s, with %s stacks");

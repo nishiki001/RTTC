@@ -147,6 +147,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(DataComponents.LORE).include(DataComponents.CONTAINER))))));
         dyed(ModBlocks.CURTAIN.get());
         add(ModBlocks.SLEEPING_BAG.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
+        add(ModBlocks.HAMMOCK.get(), block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD));
         dyed(ModBlocks.LASER_PROJECTOR.get());
         dyed(ModBlocks.FOUNTAIN_JET.get());
         dyed(ModBlocks.LIGHTHOUSE.get());

@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.comfort;
 
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +27,10 @@ public class SleepingBagBlock extends BedBlock {
 
     public SleepingBagBlock(Properties properties) {
         super(DyeColor.GREEN, properties);
+    }
+
+    public double lying() {
+        return LYING;
     }
 
     @Override
@@ -79,7 +82,7 @@ public class SleepingBagBlock extends BedBlock {
 
     public static void onSetSpawn(PlayerSetSpawnEvent event) {
         if (event.getNewSpawn() != null && !event.isForced() && event.getEntity() instanceof ServerPlayer player && player.level().dimension() == event.getSpawnLevel()
-                && player.level().getBlockState(event.getNewSpawn()).is(ModBlocks.SLEEPING_BAG)) {
+                && player.level().getBlockState(event.getNewSpawn()).getBlock() instanceof SleepingBagBlock) {
             event.setCanceled(true);
         }
     }

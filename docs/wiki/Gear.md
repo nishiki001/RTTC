@@ -16,6 +16,22 @@ Right-click it to open: room for **18 stacks**, which stay in it wherever it goe
 
 Any wool will do. **Sleep anywhere without losing your bed at home**: when you die, you still come back there. Put it on the ground, right-click it at night, and in the morning **sneak and right-click** it with an empty hand to roll it up. It is as safe as a bed: no monsters may be near.
 
+## Hammock
+
+![Two hammocks on the beach](images/hammock.png)
+
+| | | |
+|---|---|---|
+| String | | String |
+| White Wool | White Wool | White Wool |
+| Stick | | Stick |
+
+Any wool will do. **Sleep through the day, and wake up in the evening**: for the [telescope](Moon.md#telescope), for a light show, or to hunt monsters. It takes two blocks and stands on its own posts.
+
+- It only works by day, and not in a thunderstorm. At night you need a bed or a sleeping bag.
+- With several players, as many must sleep as at night.
+- As with the sleeping bag, you still come back to your bed at home when you die. **Sneak and right-click** it with an empty hand to take it down.
+
 ## Graves
 
 When you die, your things wait for you in a **grave** right there, and the chat tells you where. They don't burn or disappear, however long you take. If you fell into the void, it stands above the hole.

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc;
 
 import com.mojang.logging.LogUtils;
+import io.github.nishiki001.rttc.content.comfort.HammockBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.news.News;
@@ -120,6 +121,9 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LightningTowers::onLightning); // only if nobody cancelled it
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Graves::onDrops);
         NeoForge.EVENT_BUS.addListener(SleepingBagBlock::onSetSpawn);
+        NeoForge.EVENT_BUS.addListener(HammockBlock::onSleep);
+        NeoForge.EVENT_BUS.addListener(HammockBlock::onSleepOn);
+        NeoForge.EVENT_BUS.addListener(HammockBlock::onSlept);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);
         NeoForge.EVENT_BUS.addListener(PoweredSuit::onAttributes);

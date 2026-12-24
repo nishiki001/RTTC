@@ -719,3 +719,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it sags in the middle, can go up or down, and two beside each other become one wide bridge.
 - **How to get it:** planks and string, right from the start.
 - **Tried in the game:** two side by side over 18 blocks of water, three blocks up, hung from one side and walked over. Not yet: with animals and monsters on it.
+
+### Hammock
+- **What:** sleep in it by day, and you wake up in the evening.
+- **Also:** it keeps your bed at home, like the sleeping bag. Sneak and right-click to take it down.
+- **How to get it:** wool, string and sticks, right from the start.
+- **Tried in the game:** lay down in it at noon. Waking up in the evening is only checked by the automatic test, because time stands still in my scenes. Not yet: with several players.

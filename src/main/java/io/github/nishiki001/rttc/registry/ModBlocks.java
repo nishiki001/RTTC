@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.comfort.HammockBlock;
 import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlock;
@@ -481,6 +482,7 @@ public final class ModBlocks {
             () -> new SwingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noCollission().noOcclusion()));
     public static final DeferredBlock<TrampolineBlock> TRAMPOLINE = ModRegistries.BLOCKS.register("trampoline", () -> new TrampolineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
     public static final DeferredBlock<SleepingBagBlock> SLEEPING_BAG = ModRegistries.BLOCKS.register("sleeping_bag", () -> new SleepingBagBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<HammockBlock> HAMMOCK = ModRegistries.BLOCKS.register("hammock", () -> new HammockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GraveBlock> GRAVE = ModRegistries.BLOCKS.register("grave", () -> new GraveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 3_600_000).sound(SoundType.STONE).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<SofaBlock> SOFA = ModRegistries.BLOCKS.register("sofa", () -> new SofaBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(SofaBlock.COLOUR).getMapColor()).strength(0.8F).sound(SoundType.WOOL).ignitedByLava().noOcclusion()));
     public static final DeferredBlock<HotTubBlock> HOT_TUB = ModRegistries.BLOCKS.register("hot_tub", () -> new HotTubBlock(treatedWood().strength(1).noOcclusion()));

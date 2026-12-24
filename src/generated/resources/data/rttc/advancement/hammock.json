@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:sleeping_bag",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:hammock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.hammock.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:hammock"
+    },
+    "title": {
+      "translate": "advancements.rttc.hammock.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

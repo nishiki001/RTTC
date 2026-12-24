@@ -260,6 +260,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         golf();
         sofa();
         sleepingBag();
+        hammock();
         BlockModelBuilder grave = part("grave", "grave").texture("stone", mcLoc("block/stone"));
         box(grave, "#stone", 1, 0, 1, 15, 2, 15);
         box(grave, "#metal", 2, 2, 9, 14, 13, 12);
@@ -2383,6 +2384,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(head, "#pillow", 1, 3, 9, 15, 3.5F, 11); // turned down
         getVariantBuilder(ModBlocks.SLEEPING_BAG.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(state.getValue(BedBlock.PART) == BedPart.HEAD ? head : foot)
                 .rotationY(((int) state.getValue(BedBlock.FACING).toYRot() + 180) % 360).build(), BedBlock.OCCUPIED);
+    }
+
+    /** Striped, and lower in the middle. The head is in the north. */
+    private void hammock() {
+        BlockModelBuilder foot = hammockHalf("hammock_foot", false), head = hammockHalf("hammock_head", true);
+        box(head, "#white", 3, 8, 4.5F, 13, 9.5F, 8);
+        getVariantBuilder(ModBlocks.HAMMOCK.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(state.getValue(BedBlock.PART) == BedPart.HEAD ? head : foot)
+                .rotationY(((int) state.getValue(BedBlock.FACING).toYRot() + 180) % 360).build(), BedBlock.OCCUPIED);
+    }
+
+    private BlockModelBuilder hammockHalf(String name, boolean north) {
+        BlockModelBuilder model = cloth(name, "minecraft:block/red_wool").texture("white", mcLoc("block/white_wool")).texture("wood", mcLoc("block/oak_log")).texture("rope", mcLoc("block/hay_block_side"));
+        float[][] pieces = {{3, 5, 8}, {5, 9, 7}, {9, 16, 6}}; // from the end to the middle: from, to, height
+        for (float[] piece : pieces) {
+            for (int stripe = 0; stripe < 7; stripe++) {
+                hammockBox(model, stripe % 2 == 0 ? "#cloth" : "#white", 1 + 2 * stripe, piece[2] - 1, piece[0], 3 + 2 * stripe, piece[2], piece[1], north);
+            }
+        }
+        hammockBox(model, "#wood", 0.5F, 7, 2.5F, 15.5F, 8.5F, 3.5F, north);
+        hammockBox(model, "#wood", 7, 0, 0, 9, 12, 1.5F, north);
+        hammockBox(model, "#wood", 3, 0, 0, 13, 1, 2, north);
+        for (int side : new int[] {-1, 1}) {
+            hammockBox(model, "#rope", 8 + side * 3 - 3.5F, 8.5F, 2, 8 + side * 3 + 3.5F, 9, 2.5F, north);
+        }
+        hammockBox(model, "#rope", 7.5F, 8.5F, 1.5F, 8.5F, 10.5F, 2.5F, north);
+        return model;
+    }
+
+    /** Its end is in the north or in the south. */
+    private static void hammockBox(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2, boolean north) {
+        box(model, texture, x1, y1, north ? z1 : 16 - z2, x2, y2, north ? z2 : 16 - z1);
     }
 
     /** Whoever sits on it looks north. */

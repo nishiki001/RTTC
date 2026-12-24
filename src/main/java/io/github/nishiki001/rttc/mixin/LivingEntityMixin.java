@@ -14,8 +14,8 @@ public abstract class LivingEntityMixin {
     @Inject(method = "setPosToBed", at = @At("TAIL"))
     private void rttc$lieInSleepingBag(BlockPos pos, CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (self.level().getBlockState(pos).getBlock() instanceof SleepingBagBlock) {
-            self.setPos(self.getX(), pos.getY() + SleepingBagBlock.LYING, self.getZ());
+        if (self.level().getBlockState(pos).getBlock() instanceof SleepingBagBlock bag) {
+            self.setPos(self.getX(), pos.getY() + bag.lying(), self.getZ());
         }
     }
 }

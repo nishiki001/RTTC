@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -340,5 +341,42 @@ public final class ComfortTests {
         h.setBlock(at.above(), Blocks.AIR);
         h.assertBlockPresent(Blocks.AIR, at);
         h.succeed();
+    }
+
+    /** One sleeps in it by day until the evening, and not at night. A bed is still for the night. */
+    @GameTest(template = EMPTY, batch = "hammock", timeoutTicks = 200)
+    public static void hammockIsForTheDay(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        long before = level.getDayTime(), noon = 3 * 24000 + 6000;
+        BlockState foot = ModBlocks.HAMMOCK.get().defaultBlockState().setValue(BedBlock.FACING, Direction.EAST);
+        h.setBlock(AT, foot);
+        h.setBlock(AT.east(), foot.setValue(BedBlock.PART, BedPart.HEAD));
+        BlockPos head = h.absolutePos(AT.east()), home = head.above(50);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(Vec3.atBottomCenterOf(head.south()));
+        player.setRespawnPosition(level.dimension(), home, 0, false, false);
+        level.setDayTime(18000);
+        h.startSequence().thenIdle(2).thenExecute(() -> {
+            h.assertTrue(player.startSleepInBed(head).left().isPresent() && !player.isSleeping(), "not at night");
+            level.setDayTime(noon);
+        }).thenIdle(2).thenExecute(() -> {
+            h.assertTrue(player.startSleepInBed(head).right().isPresent() && player.isSleeping(), "at noon");
+            h.assertTrue(home.equals(player.getRespawnPosition()), "the bed at home stays");
+            for (int i = 0; i < 50; i++) {
+                player.doTick();
+            }
+            h.assertTrue(player.isSleeping(), "still asleep in the sun");
+            for (int i = 0; i < 60; i++) {
+                player.doTick();
+            }
+        }).thenIdle(3).thenExecute(() -> {
+            long now = level.getDayTime();
+            boolean awake = !player.isSleeping();
+            level.setDayTime(before);
+            leave(h, player);
+            h.assertTrue(awake, "should be awake");
+            h.assertTrue(now >= noon - 6000 + HammockBlock.EVENING && now < noon - 6000 + HammockBlock.EVENING + 10, "the same evening, not " + now);
+        }).thenSucceed();
     }
 }

@@ -191,6 +191,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.WRAPPING_PAPER.get());
         withExistingParent("curtain", modLoc("block/curtain"));
         basicItem(ModItems.SLEEPING_BAG.get());
+        basicItem(ModItems.HAMMOCK.get());
         basicItem(ModItems.TRAIN_SCHEDULE.get());
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         simpleBlockItem(ModBlocks.FOUNTAIN_JET.get());

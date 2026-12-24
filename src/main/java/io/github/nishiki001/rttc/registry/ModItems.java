@@ -368,6 +368,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WATER_SLIDE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_SLIDE, DyedBlock.item());
     public static final DeferredItem<BlockItem> SWING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SWING);
     public static final DeferredItem<BedItem> SLEEPING_BAG = ModRegistries.ITEMS.register("sleeping_bag", () -> new BedItem(ModBlocks.SLEEPING_BAG.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BedItem> HAMMOCK = ModRegistries.ITEMS.register("hammock", () -> new BedItem(ModBlocks.HAMMOCK.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> SOFA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOFA, DyedBlock.item());
     public static final DeferredItem<BlockItem> DOMINO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DOMINO, DyedBlock.item());
     public static final DeferredItem<BlockItem> HOT_TUB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HOT_TUB);

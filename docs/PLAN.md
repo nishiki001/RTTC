@@ -501,6 +501,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] JJ. **Water Tower:** collects rain for steam locomotives.
 - [x] KK. **Scarecrow:** nobody tramples the field around it.
 - [x] LL. **Rope Bridge:** hangs over a ravine after two clicks.
+- [x] MM. **Hammock:** sleep through the day and wake up in the evening.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -1334,6 +1334,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BUILDERS_WAND).pattern(" PD").pattern(" SP").pattern("S  ").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_steel_plate", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SLEEPING_BAG).pattern("LWW").define('L', Tags.Items.LEATHERS).define('W', ItemTags.WOOL).unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.HAMMOCK).pattern("S S").pattern("WWW").pattern("I I").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL).define('I', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SWING).pattern("S S").pattern("S S").pattern("SPS").define('S', Tags.Items.STRINGS).define('P', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WATER_SLIDE, 8).pattern("P P").pattern("PBP").define('P', ModTags.IRON_PLATES).define('B', Items.WATER_BUCKET).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
