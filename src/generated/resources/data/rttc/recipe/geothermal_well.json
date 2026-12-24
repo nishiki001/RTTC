@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:well_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "U": {
+      "item": "rttc:pump"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "UMU",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:geothermal_well"
+  }
+}

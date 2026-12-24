@@ -262,7 +262,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -418,6 +418,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         alarm();
         speaker();
         simpleBlock(ModBlocks.MIRROR.get());
+        ModelFile exchanger = models().cubeBottomTop("heat_exchanger", modLoc("block/heat_exchanger"), modLoc("block/bronze_casing"), modLoc("block/heat_exchanger_top"));
+        horizontalBlock(ModBlocks.HEAT_EXCHANGER.get(), state -> exchanger);
+        BlockModelBuilder wellPipe = part("well_pipe", "well_pipe");
+        box(wellPipe, "#metal", 5, 0, 5, 11, 16, 11);
+        box(wellPipe, "#metal", 4, 0, 4, 12, 3, 12);
+        simpleBlock(ModBlocks.WELL_PIPE.get(), wellPipe);
         skySign();
         radio();
         hotAirBalloon();

@@ -97,6 +97,39 @@ DULL = {**COLOURS, "y": (150, 132, 84), "Y": (176, 156, 98), "d": (92, 122, 132)
 for name, colours in (("evaporator_front", DULL), ("evaporator_front_on", {**DULL, "y": (244, 190, 50), "Y": (255, 236, 130), "d": (116, 186, 200), "w": (244, 250, 250)})):
     save(draw(EVAPORATOR, CASING, colours), name)
 
+GEOTHERMAL_WELL = """
+................
+.......kk.......
+......kssk......
+.....ks..sk.....
+.....k.ww.k.....
+....ks.ww.sk....
+....k..ww..k....
+...ks..ww..sk...
+...k...ww...k...
+..kkkkkwwkkkkk..
+..kbbbbwwbbbbk..
+..kbBbbwwbBbbk..
+..kbbbbwwbbbbk..
+..krrRyYYyRrrk..
+..kkkkkkkkkkkk..
+................"""
+for name, colours in (("geothermal_well_front", {**COLOURS, "r": (70, 40, 34), "R": (92, 52, 40), "y": (112, 66, 46), "Y": (128, 78, 52)}), ("geothermal_well_front_on", COLOURS)):
+    save(draw(GEOTHERMAL_WELL, CASING, colours), name)
+
+fins, lid, pipe = (Image.new("RGBA", (16, 16)) for _ in range(3))
+for y in range(16):
+    for x in range(16):
+        edge = min(x, y, 15 - x, 15 - y)
+        fins.putpixel((x, y), (*(shade(COPPER, 0.3) if edge == 0 else shade(COPPER, (0.9, 0.65, 0.2)[y % 3])), 255))
+        hole = max(abs(x - 7.5), abs(y - 7.5))
+        lid.putpixel((x, y), (*(BLACK if hole < 3 else shade(STEEL, 0.8) if hole < 4 else fins.getpixel((x, y))[:3]), 255))
+        round_ = 1 - abs(x - 6) / 11
+        pipe.putpixel((x, y), (*(shade(COPPER, 0.4 + 0.4 * round_) if y % 8 in (3, 4) else shade(STEEL, 0.15 + 0.75 * round_)), 255))
+save(fins, "heat_exchanger")
+save(lid, "heat_exchanger_top")
+save(pipe, "well_pipe")
+
 mirror = Image.new("RGBA", (16, 16))
 for y in range(16):
     for x in range(16):

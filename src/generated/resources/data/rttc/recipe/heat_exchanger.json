@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "rttc:bronze_casing"
+    },
+    "C": {
+      "item": "rttc:copper_plate"
+    },
+    "P": {
+      "item": "rttc:well_pipe"
+    }
+  },
+  "pattern": [
+    "CPC",
+    "CBC",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:heat_exchanger"
+  }
+}

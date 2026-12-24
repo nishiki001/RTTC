@@ -32,6 +32,7 @@ import io.github.nishiki001.rttc.content.games.DartBoardBlockEntity;
 import io.github.nishiki001.rttc.content.games.DraughtsTableBlockEntity;
 import io.github.nishiki001.rttc.content.games.GalleryBlockEntity;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
+import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
@@ -553,6 +554,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SteamTurbineBlockEntity::new, ModBlocks.STEAM_TURBINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoolingTowerBlockEntity>> COOLING_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("cooling_tower",
             () -> BlockEntityType.Builder.of(CoolingTowerBlockEntity::new, ModBlocks.COOLING_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeothermalWellBlockEntity>> GEOTHERMAL_WELL = ModRegistries.BLOCK_ENTITY_TYPES.register("geothermal_well",
+            () -> BlockEntityType.Builder.of(GeothermalWellBlockEntity::new, ModBlocks.GEOTHERMAL_WELL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EvaporatorBlockEntity>> EVAPORATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("evaporator",
             () -> BlockEntityType.Builder.of(EvaporatorBlockEntity::new, ModBlocks.EVAPORATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",

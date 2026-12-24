@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:steam_turbine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:geothermal_well"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.geothermal_well.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:geothermal_well"
+    },
+    "title": {
+      "translate": "advancements.rttc.geothermal_well.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

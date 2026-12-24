@@ -99,3 +99,59 @@ It only works as much as the turbines need. You see the plume from far away whil
 ![A cooling tower at work beside a turbine](images/cooling_tower_plume.png)
 
 Use pipes of their own for cooling water, or it ends up where the steam should go.
+
+## Geothermal Well
+
+![A derrick with its plume](images/geothermal.png)
+
+**Steam out of the heat of the world, forever and without fuel.** Water goes down a pipe to the hot rock and comes back up as steam: up to **1600 mB a second**, just what one [steam turbine](#steam-turbine) takes. It takes a deep hole and a lot of metal.
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Pump | Machine Casing | Pump |
+| Steel Plate | Well Pipe | Steel Plate |
+
+**16 Well Pipes**
+
+| | | |
+|---|---|---|
+| Steel Plate | Copper Plate | Steel Plate |
+| Steel Plate | Copper Plate | Steel Plate |
+| Steel Plate | Copper Plate | Steel Plate |
+
+**Heat Exchanger**
+
+| | | |
+|---|---|---|
+| Copper Plate | Well Pipe | Copper Plate |
+| Copper Plate | Bronze Casing | Copper Plate |
+| Copper Plate | Copper Plate | Copper Plate |
+
+1. **Drill a hole.** A [Steam Drill](Steam.md#steam-drill) makes one down to bedrock, exactly wide enough, and brings you ore on the way. When it is done, take it down.
+2. **Go down and build the Heat Exchanger** at the end of the hole: a cube of 26 Bronze Casings, 3 blocks wide, with the Heat Exchanger in the middle of the top, right below the hole.
+3. **Build the derrick over the hole.** The Geothermal Well stands in the middle of one side. Its JEI page shows every layer. The pipe in its middle must be over the hole.
+4. **Put Well Pipes into its slot.** It lowers two a second by itself, also through water and lava, until they reach the exchanger. If something is in the way, it says at which height.
+5. **Water** goes in at the Fluid Hatch on the left, **steam** comes out on the right. Its pump takes **5 kW with 100 V**, from a cable at the Energy Hatch at the back.
+
+![Derrick](images/structures/geothermal_well.png)
+
+![Heat Exchanger](images/structures/heat_exchanger.png)
+
+![A cut through the rock: the exchanger in a lava lake](images/geothermal_lava.png)
+
+**How hot it is** depends on two things. Right-click the Heat Exchanger to see it:
+
+- **Depth:** the lowest 16 blocks of the world give 100%. Every block above costs 2%, so more than 65 blocks above the bottom there is nothing.
+- **Lava** around the exchanger gives up to as much again. 53 blocks can touch it, and each block of lava counts. Build it in a lava lake, or fill up the cave around it.
+
+| | Heat | Steam | With a bronze rotor |
+|---|---|---|---|
+| Deep down, no lava | 100% | 800 mB | 48 kW |
+| Half in a lava lake | 150% | 1200 mB | 72 kW |
+| Lava on all sides | 200% | 1600 mB | 96 kW |
+
+- 100% needs 27 mB of water a second. The lava isn't used up.
+- It works in the Overworld and the Nether. The Moon, Mars and the asteroids are cold inside.
+- When nobody takes the steam, it rests and needs no power.
+- To move it, press **Raise Pipes**: they come back up into the slot.

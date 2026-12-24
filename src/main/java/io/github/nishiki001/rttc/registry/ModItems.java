@@ -430,6 +430,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SUPERCONDUCTING_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SUPERCONDUCTING_CABLE);
     /** For battery cells. */
     public static final DeferredItem<Item> SODIUM = ModRegistries.ITEMS.registerSimpleItem("sodium"), LITHIUM = ModRegistries.ITEMS.registerSimpleItem("lithium");
+    public static final DeferredItem<BlockItem> GEOTHERMAL_WELL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GEOTHERMAL_WELL), HEAT_EXCHANGER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HEAT_EXCHANGER),
+            WELL_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WELL_PIPE);
     public static final DeferredItem<BlockItem> EVAPORATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EVAPORATOR), MIRROR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MIRROR);
     public static final DeferredItem<Item> COBALT_DUST = ModRegistries.ITEMS.registerSimpleItem("cobalt_dust");
     public static final DeferredItem<Item> NEODYMIUM_DUST = ModRegistries.ITEMS.registerSimpleItem("neodymium_dust");

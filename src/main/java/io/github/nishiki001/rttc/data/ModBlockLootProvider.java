@@ -165,6 +165,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PARCEL_OFFICE.get());
         dropSelf(ModBlocks.COLLECTOR.get());
         dropSelf(ModBlocks.NEON_SIGN.get());
+        dropSelf(ModBlocks.GEOTHERMAL_WELL.get());
+        dropSelf(ModBlocks.HEAT_EXCHANGER.get());
+        dropSelf(ModBlocks.WELL_PIPE.get());
         dropSelf(ModBlocks.EVAPORATOR.get());
         dropSelf(ModBlocks.MIRROR.get());
         dropSelf(ModBlocks.SKY_SIGN.get());

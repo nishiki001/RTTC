@@ -411,6 +411,12 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **How to get it:** steel plates, two chests, an iron plate and two blocks of coal.
 - **Not tried by hand:** a long drive with several trailers, driving backwards, and with other players on a server.
 
+### Geothermal Well
+- **What:** a derrick over a deep hole. It lowers pipes to a heat exchanger at the bottom of the world, pumps water down and gets steam back, up to enough for one steam turbine. A plume shows that it works.
+- **Also:** the deeper the hotter, and lava around the exchanger doubles it. A steam drill makes just the right hole. The pipes come up again at the press of a button.
+- **How to get it:** two pumps, steel and a circuit; 26 bronze casings for the exchanger, and well pipes out of steel and copper.
+- **Not tried by hand:** a whole one in a survival world, from drilling to the turbine.
+
 ### Evaporator
 - **What:** a pan between mirrors in which the sun boils water down to brine. The Electrolyzer makes sodium of that, 2 out of a bucket.
 - **Also:** works at night over a fire. It needs no power. Cactus and kelp no longer give sodium.

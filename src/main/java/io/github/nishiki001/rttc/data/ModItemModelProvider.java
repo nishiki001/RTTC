@@ -93,6 +93,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModFluids.ROCKET_FUEL.bucket.get());
         basicItem(ModFluids.LUNAR_SOLUTION.bucket.get());
         basicItem(ModFluids.BRINE.bucket.get());
+        simpleBlockItem(ModBlocks.GEOTHERMAL_WELL.get());
+        simpleBlockItem(ModBlocks.HEAT_EXCHANGER.get());
+        simpleBlockItem(ModBlocks.WELL_PIPE.get());
         simpleBlockItem(ModBlocks.EVAPORATOR.get());
         simpleBlockItem(ModBlocks.MIRROR.get());
         withExistingParent("paint_sprayer", mcLoc("item/generated")).texture("layer0", modLoc("item/paint_sprayer")).texture("layer1", modLoc("item/paint_sprayer_paint"));

@@ -877,6 +877,12 @@ public class ModRecipeProvider extends RecipeProvider {
         output.accept(RTTC.id("electrolyzing/sodium"), new ElectrolyzingRecipe(new FluidStack(ModFluids.BRINE.source, FluidType.BUCKET_VOLUME), ModItems.SODIUM.toStack(2), List.of(), 0), null);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MIRROR, 4).pattern("GG").pattern("PP").define('G', Tags.Items.GLASS_BLOCKS).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WELL_PIPE, 16).pattern("PCP").pattern("PCP").pattern("PCP").define('P', ModTags.STEEL_PLATES).define('C', ModItems.COPPER_PLATE)
+                .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HEAT_EXCHANGER).pattern("CPC").pattern("CBC").pattern("CCC").define('C', ModItems.COPPER_PLATE).define('P', ModItems.WELL_PIPE).define('B', ModItems.BRONZE_CASING)
+                .unlockedBy("has_pipe", has(ModItems.WELL_PIPE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GEOTHERMAL_WELL).pattern("SCS").pattern("UMU").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('U', ModBlocks.PUMP)
+                .define('M', ModItems.MACHINE_CASING).define('P', ModItems.WELL_PIPE).unlockedBy("has_pipe", has(ModItems.WELL_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EVAPORATOR).pattern("RRR").pattern("PMP").pattern("AAA").define('R', ModItems.MIRROR).define('P', ModItems.COPPER_PLATE).define('M', ModItems.MACHINE_CASING)
                 .define('A', ModItems.ADOBE_BRICKS).unlockedBy("has_mirror", has(ModItems.MIRROR)).save(output);
         output.accept(RTTC.id("electrolyzing/titanium_pile"), new ElectrolyzingRecipe(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME),

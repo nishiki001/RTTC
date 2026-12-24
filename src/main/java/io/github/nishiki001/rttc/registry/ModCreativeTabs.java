@@ -255,6 +255,9 @@ public final class ModCreativeTabs {
                         ModItems.ELECTRIC.forEach(out::accept);
                         ModItems.MAGNETS.forEach(out::accept);
                         out.accept(ModItems.SODIUM.get());
+                        out.accept(ModItems.GEOTHERMAL_WELL.get());
+                        out.accept(ModItems.WELL_PIPE.get());
+                        out.accept(ModItems.HEAT_EXCHANGER.get());
                         out.accept(ModItems.EVAPORATOR.get());
                         out.accept(ModItems.MIRROR.get());
                         out.accept(ModItems.LITHIUM.get());
