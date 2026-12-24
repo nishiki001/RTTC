@@ -188,6 +188,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("sleeping_bag", "root", ModItems.SLEEPING_BAG, has(ModItems.SLEEPING_BAG), "Under the Stars", "Make a sleeping bag for the way"),
                 goal("train_schedule", "steel", ModItems.TRAIN_SCHEDULE, has(ModItems.TRAIN_SCHEDULE), "Look, No Driver", "Make a schedule for a train"),
                 goal("loading_station", "steel", ModBlocks.LOADING_STATION, MultiblockTrigger.finished(ModBlocks.LOADING_STATION.get()), "Freight Expectations", "Build a loading station over your rails"),
+                goal("water_tower", "steel", ModBlocks.WATER_TOWER, MultiblockTrigger.finished(ModBlocks.WATER_TOWER.get()), "Watering Hole", "Build a water tower beside your rails"),
                 task("woodworking_bench", "iron", ModBlocks.WOODWORKING_BENCH, placed(ModBlocks.WOODWORKING_BENCH.get()), "Mind the Splinters", "Set up a woodworking bench and mix your planks"),
                 task("bowling", "iron", ModItems.BOWLING_BALL, has(ModItems.BOWLING_BALL), "The Dude Abides", "Make a bowling ball"),
                 task("domino", ROOT, ModItems.DOMINO, placed(ModBlocks.DOMINO.get()), "Domino Effect", "Put up a domino"),

@@ -1742,6 +1742,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.inlaid_parquet", "Inlaid Parquet");
         add("block.rttc.pinwheel_parquet", "Pinwheel Parquet");
         add("block.rttc.loading_station", "Loading Station");
+        add("block.rttc.water_tower", "Water Tower");
+        add("jei.rttc.water_tower", "A big wooden tank on legs. It collects rain, 3 buckets a minute, and fills the steam locomotives of a train that stands under its spout. Fluid Hatches in its floor connect it to pipes. It holds 64 buckets.");
+        add("message.rttc.water_tower.pours", "Fills a locomotive");
+        add("message.rttc.water_tower.rains", "Collects rain");
+        add("message.rttc.water_tower.empty", "Empty: waits for rain or a pipe");
+        add("message.rttc.water_tower.waits", "Waits for a steam locomotive");
         add("jei.rttc.loading_station", "A gantry over the rails. It fills or empties all carts of a train that stands under it, with items and liquids, 8 stacks and 8 buckets a second. Hatches in its lowest layer connect it to pipes and chests. Put a Station Rail where the first cart should stop.");
         add("gui.rttc.loading_station.load", "Loads trains");
         add("gui.rttc.loading_station.unload", "Unloads trains");

@@ -49,8 +49,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     static final int FLUID = 4 * FluidType.BUCKET_VOLUME, STACKS = 4;
     /** While nobody around takes what it has unloaded, it asks again only after this many ticks. */
     private static final int REST = 40;
-    /** Slower than this is standing. */
-    private static final double STANDS = 0.01;
     private static final int ARM_TICKS = 12;
 
     public final FluidTank tank = new SavedTank(this, CAPACITY, f -> true);
@@ -99,7 +97,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         if ((level.getGameTime() + (this.worldPosition.hashCode() & 0xFF)) % INTERVAL != 0) {
             return;
         }
-        List<AbstractMinecart> train = standing(level);
+        List<AbstractMinecart> train = Trains.standing(level, new AABB(this.worldPosition.relative(facing().getOpposite(), LoadingStationBlock.TO_RAILS)));
         boolean pushes = this.unloads && level.getGameTime() >= this.nextPush && !isEmpty();
         boolean whole = (pushes || !train.isEmpty()) && LoadingStationBlock.PATTERN.status(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
         this.carts = whole ? train.size() : 0;
@@ -112,18 +110,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
             level.playSound(null, this.worldPosition.above(2), moved ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.4F, 0.8F);
         }
-    }
-
-    /** The carts of the train under it, or a single one, or none while they roll. */
-    private List<AbstractMinecart> standing(ServerLevel level) {
-        BlockPos rails = this.worldPosition.relative(facing().getOpposite(), LoadingStationBlock.TO_RAILS);
-        List<AbstractMinecart> here = level.getEntitiesOfClass(AbstractMinecart.class, new AABB(rails));
-        if (here.isEmpty()) {
-            return here;
-        }
-        List<AbstractMinecart> train = Trains.trainOf(here.getFirst());
-        List<AbstractMinecart> carts = train.isEmpty() ? here : train;
-        return carts.stream().allMatch(cart -> cart.getDeltaMovement().horizontalDistance() < STANDS) ? carts : List.of();
     }
 
     private boolean isWanted(ItemStack stack) {

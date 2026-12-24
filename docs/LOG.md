@@ -701,3 +701,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** switched by hand or redstone like the table lamp, and dye colours the candles.
 - **How to get it:** a chain, three gold ingots and three candles.
 - **Tried in the game:** five of them in a hall at night, with white, red and unlit blue candles. Not yet: in a shader.
+
+### Water Tower
+- **What:** a big wooden tank on legs beside the rails. It collects rain, and its spout comes down over a steam locomotive that stops there.
+- **Also:** 64 buckets, and a hatch in the floor for a pipe. One sees how full it is from above.
+- **How to get it:** oak logs, treated planks, iron plates and a bucket, as soon as there are rails.
+- **Tried in the game:** a locomotive took 8 buckets in four seconds, and rain filled the tank slowly. Not yet: with a schedule on a real line.

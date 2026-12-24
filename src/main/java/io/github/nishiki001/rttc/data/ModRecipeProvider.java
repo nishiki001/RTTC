@@ -1244,6 +1244,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.CRAFTING_TABLE).define('P', ItemTags.PLANKS).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.WOODWORKING_BENCH).pattern(" I ").pattern("PCP").pattern("PPP").define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('C', Items.CRAFTING_TABLE)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WATER_TOWER).pattern("PIP").pattern("PBI").pattern("PIP").define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('B', Items.BUCKET)
+                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOADING_STATION).pattern("SHS").pattern("ACA").pattern("SHS").define('S', ModTags.STEEL_PLATES).define('H', Items.HOPPER).define('A', ModBlocks.ACTUATOR)
                 .define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_actuator", has(ModBlocks.ACTUATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TITANIUM_SHELL, 16).pattern(" T ").pattern("TMT").pattern(" T ").define('T', ModTags.TITANIUM_PLATES).define('M', ModBlocks.MACHINE_CASING)

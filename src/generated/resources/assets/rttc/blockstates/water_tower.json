@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/water_tower",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/water_tower"
+    },
+    "facing=south": {
+      "model": "rttc:block/water_tower",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/water_tower",
+      "y": 270
+    }
+  }
+}

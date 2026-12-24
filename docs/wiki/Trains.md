@@ -43,6 +43,26 @@ Or get in: **forward** drives the way you look, **back** stops. Get out and it g
 - A **powered rail without power is a stop**: the whole train waits there. Give the rail power and it goes on.
 - If a part of the train is in a place that isn't loaded, the rest waits for it.
 
+## Water Tower
+
+![A steam locomotive under the spout of a water tower](images/water_tower.png)
+
+**Fills steam locomotives, and itself.** Its tank is open, and collects 3 buckets of water in every minute of rain. As soon as a train stands with one cart under the spout, all its steam locomotives get as much as they can hold, 2 buckets a second.
+
+![Water Tower](images/structures/water_tower.png)
+
+Four legs of 4 **Oak Logs**, a floor of 20 **Treated Planks** without its corners, and 3 rows of 12 more on its edge. The **Water Tower** itself is in the front of the floor. The rails run 2 blocks in front of it, on the height of the legs' feet.
+
+| | | |
+|---|---|---|
+| Treated Planks | Iron Plate | Treated Planks |
+| Treated Planks | Bucket | Iron Plate |
+| Treated Planks | Iron Plate | Treated Planks |
+
+- It holds **64 buckets**, enough for 50,000 blocks of track.
+- Where it seldom rains, put a **Fluid Hatch** into the middle of the floor and a pipe under it. Water can come out there again, too.
+- Put a **Station Rail** under the spout, so that the train stops in the right place.
+
 ## Diesel Locomotive
 
 Works like the steam locomotive, but takes only [diesel](Oil.md#distillation-tower): 16 buckets, and each lasts for 2400 blocks. It drives **12 blocks per second**, and 19 on steel rails. Build it from 2 Pistons, 2 Steel Plates, a Copper Tank

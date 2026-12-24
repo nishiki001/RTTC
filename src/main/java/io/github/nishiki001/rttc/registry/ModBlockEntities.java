@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.rail.WaterTowerBlockEntity;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlockEntity;
@@ -328,6 +329,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CupboardBlockEntity>> CUPBOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("cupboard",
             () -> BlockEntityType.Builder.of(CupboardBlockEntity::new, ModBlocks.CUPBOARD.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTowerBlockEntity>> WATER_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("water_tower",
+            () -> BlockEntityType.Builder.of(WaterTowerBlockEntity::new, ModBlocks.WATER_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> LOADING_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("loading_station",
             () -> BlockEntityType.Builder.of(LoadingStationBlockEntity::new, ModBlocks.LOADING_STATION.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

@@ -353,6 +353,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.WOODWORKING_BENCH.get(), models().cubeBottomTop("woodworking_bench", modLoc("block/woodworking_bench_side"), mcLoc("block/spruce_planks"), modLoc("block/woodworking_bench_top")));
         ModelFile loading = models().orientable("loading_station", modLoc("block/bronze_casing"), modLoc("block/loading_station_front"), modLoc("block/bronze_casing"));
         horizontalBlock(ModBlocks.LOADING_STATION.get(), state -> loading);
+        ModelFile tower = models().orientable("water_tower", modLoc("block/treated_planks"), modLoc("block/water_tower_front"), modLoc("block/treated_planks"));
+        horizontalBlock(ModBlocks.WATER_TOWER.get(), state -> tower);
+        BlockModelBuilder hoop = part("water_tower_hoop", "steel_block"); // a quarter, and the middle of the tank is at -9
+        largeBox(hoop, "#metal", -9, 7, 31, 15.5F, 9, 31.5F);
+        largeBox(hoop, "#metal", 15, 7, 15.5F, 15.5F, 9, 31.5F);
+        largeBox(hoop, "#metal", 15.5F, 7, 15, 31.5F, 9, 15.5F);
+        largeBox(hoop, "#metal", 31, 7, -9, 31.5F, 9, 15.5F);
+        BlockModelBuilder spout = part("water_tower_spout", "steel_block").texture("iron", mcLoc("block/iron_block"));
+        largeBox(spout, "#iron", 6, 6, -16, 10, 7, 16); // a gutter with a hood at its end
+        largeBox(spout, "#metal", 5, 6, -16, 6, 10, 16);
+        largeBox(spout, "#metal", 10, 6, -16, 11, 10, 16);
+        largeBox(spout, "#metal", 4, 4, -16, 5, 11, -11);
+        largeBox(spout, "#metal", 11, 4, -16, 12, 11, -11);
+        largeBox(spout, "#metal", 5, 4, -16, 11, 11, -15);
         box(part("loading_station_pipe", "steel_block"), "#metal", 6, 0, 6, 10, 16, 10);
         BlockModelBuilder nozzle = part("loading_station_nozzle", "steel_block");
         box(nozzle, "#metal", 4, 0, 4, 12, 3, 12);

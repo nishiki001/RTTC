@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.world.chunk.TicketHelper;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -42,6 +43,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** All trains in a level: found when a coupled cart or a locomotive comes, and found again when one goes. Single vanilla carts cost nothing. */
 public final class Trains {
+    /** Slower than this is standing. */
+    private static final double STANDS = 0.01;
     /** How close carts must be to couple them. */
     private static final double REACH = 2.5;
     /** Ticks until a cart that can't be found is given up. */
@@ -68,6 +71,16 @@ public final class Trains {
 
     private static Trains of(ServerLevel level) {
         return level.getData(ModAttachments.TRAINS);
+    }
+
+    /** All carts of the train that has one in here, or a single one, or none while they roll. */
+    static List<AbstractMinecart> standing(ServerLevel level, AABB place) {
+        List<AbstractMinecart> here = level.getEntitiesOfClass(AbstractMinecart.class, place);
+        if (here.isEmpty()) {
+            return here;
+        }
+        List<AbstractMinecart> train = trainOf(here.getFirst()), carts = train.isEmpty() ? here : train;
+        return carts.stream().allMatch(cart -> cart.getDeltaMovement().horizontalDistance() < STANDS) ? carts : List.of();
     }
 
     /** Carts of one train don't push or block each other. */

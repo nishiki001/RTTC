@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.rail.WaterTowerBlock;
 import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlock;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlock;
@@ -603,6 +604,7 @@ public final class ModBlocks {
     public static final DeferredBlock<ElectricMachineBlock> SEED_PRESS = ModRegistries.BLOCKS.register("seed_press",
             () -> new ElectricMachineBlock(SeedPressBlockEntity::new, () -> SoundEvents.HONEY_BLOCK_SLIDE, electricMachine()));
     public static final DeferredBlock<LoadingStationBlock> LOADING_STATION = ModRegistries.BLOCKS.register("loading_station", () -> new LoadingStationBlock(steamMachine()));
+    public static final DeferredBlock<WaterTowerBlock> WATER_TOWER = ModRegistries.BLOCKS.register("water_tower", () -> new WaterTowerBlock(treatedWood()));
     public static final DeferredBlock<FermenterBlock> FERMENTER = ModRegistries.BLOCKS.register("fermenter", () -> new FermenterBlock(electricMachine()));
     public static final DeferredBlock<BioRefineryBlock> BIO_REFINERY = ModRegistries.BLOCKS.register("bio_refinery", () -> new BioRefineryBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> COMBUSTION_GENERATOR = ModRegistries.BLOCKS.register("combustion_generator",

@@ -498,6 +498,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] GG. **Forklift:** carries a chest or a small machine with everything in it.
 - [x] HH. **Flamethrower:** a stream of burning diesel.
 - [x] II. **Chandelier:** three blocks wide, with coloured candles.
+- [x] JJ. **Water Tower:** collects rain for steam locomotives.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

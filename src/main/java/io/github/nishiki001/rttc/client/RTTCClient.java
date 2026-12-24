@@ -183,6 +183,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.raw, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.WATER_TOWER.get(), WaterTowerRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
@@ -283,6 +284,8 @@ public final class RTTCClient {
             e.register(BellowsRenderer.LEATHER);
             e.register(BellowsRenderer.BOARD);
             e.register(AgitatedVatRenderer.PROPELLER);
+            e.register(WaterTowerRenderer.SPOUT);
+            e.register(WaterTowerRenderer.HOOP);
             e.register(LoadingStationRenderer.PIPE);
             e.register(LoadingStationRenderer.NOZZLE);
             e.register(SteamRenderers.FLYWHEEL);

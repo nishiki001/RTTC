@@ -335,6 +335,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.TROPHIES.forEach(trophy -> dropSelf(trophy.get()));
         dropSelf(ModBlocks.LASER_LENS.get());
         dropSelf(ModBlocks.LOADING_STATION.get());
+        dropSelf(ModBlocks.WATER_TOWER.get());
         dropSelf(ModBlocks.GRAND_APIARY.get());
         dropSelf(ModBlocks.WOODWORKING_BENCH.get());
         ModBlocks.WOODWORK.forEach(work -> add(work.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
