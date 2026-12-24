@@ -312,6 +312,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Trains, looked at once more
 - **What:** signals see single carts and the tail of a train far away. Trains look at the other side of a portal before they go through, also when nobody has been there for a while.
 - **Also:** a stopped train gives up its platform; a train without fuel no longer searches for its way again and again; no chunks stay loaded after a crash.
+- **Put right since:** on a stretch of more than 1024 rails a signal did not see a cart far away, even where everything was loaded. Now it looks at all of it (tested with 3000 rails).
 - **Not tried by hand:** a real line with a forgotten cart.
 
 ### Terraformer

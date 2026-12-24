@@ -37,10 +37,10 @@ import org.jetbrains.annotations.Nullable;
 final class Signals extends SavedData {
     private static final String FILE = "rttc_signals";
     private static final Factory<Signals> FACTORY = new Factory<>(Signals::new, Signals::load);
-    /** At once, and when it looks at a long stretch for the first time. */
-    private static final int MOST_RAILS = 1024, MOST_EXPLORED = 20000;
-    /** In ticks, until a train asks again. */
-    private static final int BUSY = 20, EXPLORING = 1;
+    /** In one dimension. Nobody builds a longer stretch without a signal. */
+    private static final int MOST_RAILS = 20000;
+    /** In ticks, until a train asks again. Looking takes about 1 ms for 1000 rails, so it asks later when there are many. */
+    private static final int BUSY = 20, EXPLORING = 1, RAILS_A_TICK = 50;
 
     /** One end of a stretch: a signal or the last rail before a portal, and the side of it on which the stretch is. */
     record End(BlockPos signal, Direction side) {
@@ -78,7 +78,7 @@ final class Signals extends SavedData {
             return EXPLORING;
         }
         if (!parts.stream().allMatch(part -> of(part.level).isFree(part.level, train, part.stretch))) {
-            return BUSY;
+            return BUSY + parts.stream().mapToInt(part -> part.stretch.rails.size()).sum() / RAILS_A_TICK;
         }
         train.forEach(c -> this.entered.remove(c.getUUID()));
         this.entered.put(train.getFirst().getUUID(), end);
@@ -143,7 +143,7 @@ final class Signals extends SavedData {
     /** Goes over all of it once, as fast as its chunks can be loaded, and remembers its ends. Returns whether it is done. */
     private boolean explore(ServerLevel level, End end) {
         Stretch stretch = this.explored.computeIfAbsent(end, Stretch::new);
-        if (!stretch.look(level, MOST_EXPLORED, true) && stretch.rails.size() < MOST_EXPLORED) {
+        if (!stretch.look(level, MOST_RAILS, true) && stretch.rails.size() < MOST_RAILS) {
             return false;
         }
         this.explored.remove(end);

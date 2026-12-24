@@ -856,6 +856,42 @@ public final class TrainTests {
                 }).thenSucceed();
     }
 
+    /** Somebody has left a cart in the middle of a very long stretch, all of which is loaded. */
+    @GameTest(template = EMPTY, timeoutTicks = 1200, batch = "long_loaded")
+    public static void signalSeesCartInTheMiddle(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int rails = 3000;
+        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 240), east = west.east(rails);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(west), new ChunkPos(east)).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        AbstractMinecart[] carts = new AbstractMinecart[2];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    for (int x = 0; x <= rails; x++) {
+                        BlockPos rail = west.east(x);
+                        level.setBlock(rail.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                        level.setBlock(rail, x == 0 || x == rails ? ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(BlockStateProperties.RAIL_SHAPE_STRAIGHT, RailShape.EAST_WEST)
+                                : Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    }
+                    for (int i = 0; i < 2; i++) {
+                        carts[i] = EntityType.CHEST_MINECART.create(level);
+                        carts[i].setPos(Vec3.atBottomCenterOf(west.east(i == 0 ? 0 : rails / 2)).add(0, 0.0625, 0));
+                        level.addFreshEntity(carts[i]);
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(level.getEntity(carts[1].getUUID()) != null, "is there"))
+                .thenExecuteAfter(5, () -> {
+                    Signals signals = Signals.of(level);
+                    List<AbstractMinecart> train = List.of(carts[0]);
+                    h.assertTrue(signals.enter(level, train, west, Direction.EAST) == 20 + (rails - 1) / 50, "should see the cart, and not ask too often");
+                    carts[1].discard();
+                    h.assertTrue(signals.enter(level, train, west, Direction.EAST) == 0, "free without it");
+                    carts[0].discard();
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                }).thenSucceed();
+    }
+
     /** One that was left behind holds others up. Pushed away, it doesn't, although it was the one that had entered. */
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void signalSeesLoneCart(GameTestHelper h) {

@@ -708,3 +708,4 @@
 - 2026-12-24: **Called from afar:** `MultiblockPattern.load` loads what a multiblock stands in, for a flare or for somebody who steps into the elevator. Before, a dock across a chunk border that nobody held loaded turned people away as blocked.
 - 2026-12-24: **The rail map of a huge network** (28,000 squares, 454 stations, 8 x 5 boards): 3.8 ms to draw every 10 s with somebody near, 44 KB to each player when a line changes. No need to draw it in parts.
 - 2026-12-24: **The Terraformer freezes the water beside sugar cane**, and the cane breaks. Leaving that water alone would not help, because vanilla's own weather freezes it soon after. Light of 10 or more prevents both, so the wiki names the torch.
+- 2026-12-24: **Signals look at a whole stretch**, up to 20000 rails, no longer only at the first 1024: a cart behind those was not seen, and the train was let in. 3000 rails take 3 ms, so a waiting train asks again after 1 s and 1 tick more for every 50 rails.
