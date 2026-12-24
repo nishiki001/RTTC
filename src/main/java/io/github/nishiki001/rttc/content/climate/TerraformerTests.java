@@ -2,8 +2,8 @@ package io.github.nishiki001.rttc.content.climate;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.ServerSettings;
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -104,7 +104,7 @@ public final class TerraformerTests {
         h.succeed();
     }
 
-    /** All around it, once, with power from its hatch. Then it takes no more, also when it is told the same again. */
+    /** All around it, once, with power through its terminal. Then it takes no more, also when it is told the same again. */
     @GameTest(template = "empty", batch = "terraformer", timeoutTicks = 4000)
     public static void terraformerGoesOverTheLand(GameTestHelper h) {
         ServerLevel level = h.getLevel();
@@ -113,36 +113,37 @@ public final class TerraformerTests {
         chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
         Holder<Biome> before = biome(level, far);
         TerraformerBlockEntity[] machine = new TerraformerBlockEntity[1];
-        EnergyHatchBlockEntity[] hatch = new EnergyHatchBlockEntity[1];
+        BankTerminalBlockEntity[] terminal = new BankTerminalBlockEntity[1];
         double[] left = new double[1];
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
                 .thenExecute(() -> {
                     BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, -1, 4)).forEach(pos -> h.setBlock(pos, Blocks.GRASS_BLOCK));
                     ElectricTests.build(h, at, ModBlocks.TERRAFORMER.get());
-                    h.setBlock(at.east(), ModBlocks.ENERGY_HATCH.get());
+                    h.setBlock(at.east(), ModBlocks.BANK_TERMINAL.get());
                     machine[0] = h.getBlockEntity(at);
-                    hatch[0] = h.getBlockEntity(at.east());
-                    hatch[0].energy.add(hatch[0].energy.capacity());
+                    terminal[0] = h.getBlockEntity(at.east());
+                    machine[0].energy.add(machine[0].energy.capacity());
                     machine[0].set(LandClimate.SNOW, 16);
                 })
-                .thenExecuteAfter(60, () -> h.assertTrue(hatch[0].energy.energy() == hatch[0].energy.capacity(), "not at once"))
+                .thenExecuteAfter(60, () -> h.assertTrue(machine[0].energy.energy() == machine[0].energy.capacity(), "not at once"))
                 .thenWaitUntil(() -> h.assertBlockProperty(at, BlockStateProperties.LIT, true))
                 .thenWaitUntil(() -> {
-                    hatch[0].energy.add(hatch[0].energy.capacity() - hatch[0].energy.energy());
+                    machine[0].energy.add(machine[0].energy.capacity() - machine[0].energy.energy());
                     h.assertTrue(machine[0].isFinished(), "should finish: " + machine[0].describe().getString());
                 })
                 .thenExecuteAfter(2, () -> {
                     h.assertBlockProperty(at, BlockStateProperties.LIT, false);
+                    h.assertTrue(machine[0].terminals() == 1 && machine[0].terminalStore() == machine[0].energy && terminal[0].superPort() != null, "its terminal should lead to it");
                     h.assertTrue(biome(level, near).is(Biomes.SNOWY_PLAINS), "should be snowy, not " + biome(level, near));
                     h.assertTrue(biome(level, far).equals(before), "too far away");
                     h.assertBlockPresent(Blocks.SNOW, at.offset(2, 0, 1));
                     machine[0].set(LandClimate.SNOW, 16);
-                    left[0] = machine[0].energy.energy() + hatch[0].energy.energy();
+                    left[0] = machine[0].energy.energy();
                 })
                 .thenWaitUntil(() -> h.assertTrue(machine[0].isFinished(), "should finish again"))
                 .thenExecute(() -> {
-                    h.assertTrue(machine[0].energy.energy() + hatch[0].energy.energy() == left[0], "costs nothing when nothing changes");
+                    h.assertTrue(machine[0].energy.energy() == left[0], "costs nothing when nothing changes");
                     ServerSettings.TERRAFORMERS.set(false);
                     try {
                         machine[0].set(LandClimate.DESERT, 16);

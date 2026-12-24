@@ -683,3 +683,5 @@
 - 2026-12-24: **Trailer:** it follows a `Hitch` and is not a passenger. Server and clients each work out its place from the car, so it doesn't lag behind the driver; the server alone says what is hitched. Whichever of the two ticks first, the trailer moves after the car.
 - 2026-12-24: **Taken back after Anton's review:** cheaper adobe and unfired blocks, the vat that seals itself and its 5 minutes (10 again). The first evenings are meant to take their time. No Totems of Undying as rewards: Classic worlds have no mansions.
 - 2026-12-24: **Grand Apiary** has two sliders (Anton): warmth as before, and air. The right air only makes bees faster, so that the family tree stays as easy to breed; other hives don't know humidity. The hexagons are drawn with two pixels along and one down.
+- 2026-12-24: **Terraformer** takes 1 MJ for each place (was 5 kJ) through Bank Terminals (Anton: work for the lightning tower or the fusion reactor), at most 4 MW.
+- 2026-12-24: Vanilla's **crafter** can't be made any more (Anton): the Automatic Workbench does that. The block still exists, only its recipe is gone.

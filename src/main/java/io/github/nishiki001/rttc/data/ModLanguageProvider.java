@@ -1542,7 +1542,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.export_depot.full", "Complete! Make room for the reward");
         add("message.rttc.export_depot.wanted", "Rank %s. %s%% is here, worth %s emeralds");
         add("block.rttc.terraformer", "Terraformer");
-        add("jei.rttc.terraformer", "Gives the land around it another climate: the biome, with its rain or snow, and the natural ground. What you have built or planted stays. It takes 5 kJ for each 4 x 4 blocks, through Energy Hatches in its lowest layer, and is done when it has been everywhere once.");
+        add("jei.rttc.terraformer", "Gives the land around it another climate: the biome, with its rain or snow, and the natural ground. What you have built or planted stays. It takes 1 MJ for each 4 x 4 blocks, through Bank Terminals in its lowest layer, and is done when it has been everywhere once.");
         add("gui.rttc.terraformer.off", "Off");
         add("gui.rttc.terraformer.meadow", "Meadow");
         add("gui.rttc.terraformer.forest", "Forest");
@@ -1557,7 +1557,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terraformer.finished", "%s: done");
         add("message.rttc.terraformer.soon", "%s: begins in a few seconds");
         add("message.rttc.terraformer.waits", "Waits for land that isn't loaded, near %s, %s");
-        add("message.rttc.terraformer.no_power", "Needs power through an Energy Hatch");
+        add("message.rttc.terraformer.no_power", "Needs a lot of power through a Bank Terminal");
         add("message.rttc.terraformer.works", "%s: %s%% done");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");

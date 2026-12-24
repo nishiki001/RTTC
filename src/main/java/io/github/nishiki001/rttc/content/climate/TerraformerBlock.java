@@ -38,7 +38,7 @@ public class TerraformerBlock extends FacingElectricBlock implements MultiblockC
             .layer("  S  ", "  S  ", "SSSSS", "  S  ", "  S  ")
             .layer(" NNN ", "N   N", "N G N", "N   N", " NNN ")
             .controller('C').block('S', ModBlocks.STEEL_BEAM).block('N', ModBlocks.WINDING).block('G', ModBlocks.HARDENED_GLASS)
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL))
             .build();
 
     public TerraformerBlock(Properties properties) {

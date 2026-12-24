@@ -18,7 +18,7 @@ Any sapling will do.
 
 It also takes 7 Machine Casings, 14 Steel Beams, 12 Copper Windings and one Hardened Glass. The Terraformer block is in the middle of the lowest layer at one side, with its front outside. Right-click it, and it shows what is missing. JEI has the plan.
 
-Put an **Energy Hatch** in place of one of the casings. That takes 100 V.
+Put a **[Bank Terminal](Lightning.md#bank-terminal)** in place of one of the casings. It takes up to 200 kW from an ordinary cable, or everything at once from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: right-click it for 1000 V.
 
 ## Using It
 
@@ -26,7 +26,16 @@ Put an **Energy Hatch** in place of one of the casings. That takes 100 V.
 2. Choose with the second how far it reaches: 16, 32, 48 or 64 blocks.
 3. It begins **5 seconds** after the last press, so you can go through the list first. It works from the middle outwards and stops when it has been everywhere once.
 
-It takes **5 kJ for every 4 x 4 blocks**, and with 10 kW it does two of them in a second: 16 blocks far takes half a minute, 64 blocks far 7 minutes. With less power it takes longer. What is already right costs nothing.
+**It takes a lot of power: 1 MJ for every 4 x 4 blocks.** What is already right costs nothing.
+
+| Reach | Energy | With 200 kW | With 4 MW |
+|---|---|---|---|
+| 16 blocks | 50 MJ | 4 minutes | 13 seconds |
+| 32 blocks | 200 MJ | 17 minutes | 50 seconds |
+| 48 blocks | 450 MJ | 38 minutes | 2 minutes |
+| 64 blocks | 800 MJ | 67 minutes | 3 minutes |
+
+So it is work for a [battery bank](Lightning.md#battery-bank) full of lightning or for a [fusion reactor](Fusion.md). 4 MW is the most that it can use.
 
 ## What Changes
 

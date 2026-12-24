@@ -292,7 +292,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Terraformer
 - **What:** a mast that gives the land up to 64 blocks around it another climate: meadow, forest, jungle, desert, snow, or as it was.
 - **Also:** weather, colours, ground and a few plants change. What you have built or planted stays.
-- **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. 100 V.
+- **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. It needs 50 to 800 MJ through a Bank Terminal.
 - **Not tried by hand:** a whole base with 64 blocks around it.
 
 ### Telescope

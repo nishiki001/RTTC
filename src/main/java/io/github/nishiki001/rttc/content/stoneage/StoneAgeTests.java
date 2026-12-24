@@ -277,7 +277,7 @@ public final class StoneAgeTests {
     }
 
     /**
-     * Wooden tools and furnace iron are disabled; flint tools and the M3 blocks are craftable.
+     * Wooden tools, furnace iron and the crafter are disabled; flint tools and the M3 blocks are craftable.
      * Our neoforge:false copies must be the top-most copy: NeoForge ships its own versions of some vanilla recipes
      * (wooden tools), so RTTC is ordered AFTER neoforge in neoforge.mods.toml.
      */
@@ -287,7 +287,7 @@ public final class StoneAgeTests {
         RecipeManager recipes = h.getLevel().getRecipeManager();
         for (String gone : new String[] {"wooden_pickaxe", "wooden_axe", "wooden_shovel", "wooden_hoe", "wooden_sword",
                 "iron_ingot_from_smelting_raw_iron", "iron_ingot_from_smelting_iron_ore", "iron_ingot_from_smelting_deepslate_iron_ore",
-                "iron_ingot_from_blasting_raw_iron", "iron_ingot_from_blasting_iron_ore", "iron_ingot_from_blasting_deepslate_iron_ore"}) {
+                "iron_ingot_from_blasting_raw_iron", "iron_ingot_from_blasting_iron_ore", "iron_ingot_from_blasting_deepslate_iron_ore", "crafter"}) {
             List<Resource> stack = server.getResourceManager()
                     .getResourceStack(ResourceLocation.withDefaultNamespace("recipe/" + gone + ".json"));
             h.assertTrue(stack.stream().anyMatch(StoneAgeTests::readsFalseCondition), "no neoforge:false override shipped for " + gone);

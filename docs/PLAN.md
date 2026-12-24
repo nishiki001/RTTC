@@ -433,7 +433,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R26, Anton's review of everything since Christmas** (2026-12-24)
 - [x] A. **Taken back:** cheaper adobe, the vat that seals itself, leather in 5 minutes, totems as rewards.
 - [x] B. **Small looks:** cable car cabin of oak and metal instead of red; the comb slots of the bee machines are too narrow (flatter honeycomb: 2 pixels along, 1 down); the hot tub's healing is easier to notice; the greenhouse doesn't show or need ordinary bricks (adobe instead) and its pictures show the pipes in glass.
-- [ ] C. **Terraformer** takes a lot of power, work for a lightning tower or a fusion reactor.
+- [x] C. **Terraformer** takes a lot of power, work for a lightning tower or a fusion reactor.
 - [ ] D. **Sodium from salt:** an evaporator (sun, mirrors or heat) turns water into brine and salt, electrolysis makes sodium of it. The cactus recipe goes.
 - [ ] E. **Our own discs** for the phonograph, only from the Export Depot. "Jetstream!" by Dimrain47 only with the artist's permission (its page: "Please contact me if you would like to use this in a project").
 - [ ] F. **Display board** as a split-flap board: white letters on black plastic that flip over. **Rail map** as a plain graphic screen: black, coloured lines, zoom.
@@ -445,7 +445,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [ ] L. **Space elevator** instead of freight by return capsule: huge, a lot of energy, a plasma tunnel up into space that carries items.
 - [ ] M. **Quantum Storage Device (QSD):** a glass-walled cube with storage units inside, a terminal, and input and output ports flush in the walls. Automatic crafting: it sends ingredients through a chosen pipe to an Automatic Workbench and takes the result back.
 - [ ] N. **Store Desk** stays as the crude version, but storage is connected by hand with cable and interfaces instead of by touching.
-- [ ] O. The vanilla **crafter** goes, we have the Automatic Workbench.
+- [x] O. The vanilla **crafter** goes, we have the Automatic Workbench.
 - Unsure, stay for now: raid siren, balsa glider, coffee by pipe, passenger carriage.
 
 ## Milestones

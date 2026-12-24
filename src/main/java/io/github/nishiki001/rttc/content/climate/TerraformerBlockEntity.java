@@ -1,8 +1,10 @@
 package io.github.nishiki001.rttc.content.climate;
 
 import io.github.nishiki001.rttc.ServerSettings;
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.bank.TerminalOwner;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -33,14 +35,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Goes over the land around it once, chunk by chunk from the middle, one place of 4 x 4 blocks at a time. Places that are as they should be cost nothing, so after a
  * restart it just begins again. It loads no chunks: those that aren't there come last, and it waits for them.
  */
-public class TerraformerBlockEntity extends ElectricBlockEntity implements Described {
-    /** For one place, and how often it can do one. */
-    public static final int JOULES = 5000, INTERVAL = 10;
+public class TerraformerBlockEntity extends ElectricBlockEntity implements Described, TerminalOwner {
+    /** For one place, and how often it can do one: 4 MW at most. */
+    public static final int JOULES = 1_000_000, INTERVAL = 5;
     /** So that somebody can go through the climates without changing anything. */
     private static final int BEFORE_START = 100;
     private static final int SMALLEST = 16, LARGEST = 64, PLACES = 16, HUM = 80;
 
-    private final MultiblockWatch watch = new MultiblockWatch(TerraformerBlock.PATTERN);
+    private final MultiblockWatch watch = new MultiblockWatch(TerraformerBlock.PATTERN, this::findTerminals);
+    private boolean whole;
+    private int terminals;
     /** Null if it is off. */
     @Nullable
     private LandClimate climate;
@@ -56,7 +60,7 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     private boolean waits;
 
     public TerraformerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.TERRAFORMER.get(), pos, state, new EnergyStore(2 * JOULES, 2 * JOULES));
+        super(ModBlockEntities.TERRAFORMER.get(), pos, state, new EnergyStore(2 * JOULES, (double) JOULES / INTERVAL));
     }
 
     private void nextClimate() {
@@ -96,11 +100,8 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
         if (time % INTERVAL != 0 || level.getGameTime() < this.startsAt) {
             return;
         }
-        boolean whole = this.watch.now(level, this.worldPosition, getBlockState().getValue(TerraformerBlock.FACING)) == MultiblockPattern.Status.FORMED;
-        if (whole) {
-            collect(level);
-        }
-        boolean works = whole && this.energy.energy() >= JOULES;
+        this.whole = this.watch.now(level, this.worldPosition, getBlockState().getValue(TerraformerBlock.FACING)) == MultiblockPattern.Status.FORMED;
+        boolean works = this.whole && this.energy.energy() >= JOULES;
         if (works) {
             work(level);
         }
@@ -121,12 +122,35 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
         }
     }
 
-    private void collect(ServerLevel level) {
+    private void findTerminals() {
+        this.terminals = 0;
         TerraformerBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(TerraformerBlock.FACING), (pos, part) -> {
-            if (part.optional() && level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity hatch) {
-                hatch.empty(this.energy);
+            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+                terminal.connect(this);
+                this.terminals++;
             }
         });
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore terminalStore() {
+        return this.whole && !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role terminalRole() {
+        return ElectricPort.Role.MACHINE;
+    }
+
+    @Override
+    public int terminals() {
+        return this.terminals;
+    }
+
+    @Override
+    public double mostThroughTerminals() {
+        return (double) JOULES / INTERVAL;
     }
 
     /** One place that needs it, or the rest of a chunk where nothing does. */
