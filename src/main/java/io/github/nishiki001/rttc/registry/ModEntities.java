@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.SofaSeat;
 import io.github.nishiki001.rttc.content.games.BowlingBall;
 import io.github.nishiki001.rttc.content.games.Dart;
+import io.github.nishiki001.rttc.content.games.GolfBall;
 import io.github.nishiki001.rttc.content.grapple.GrappleHook;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.rail.PassengerCarriage;
@@ -75,6 +76,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<CableCar>of(CableCar::new, MobCategory.MISC).sized((float) CableCar.WIDTH, (float) CableCar.HEIGHT).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1).build("cable_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<Dart>> DART = ModRegistries.ENTITY_TYPES.register("dart",
             () -> EntityType.Builder.<Dart>of(Dart::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(20).build("dart"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GolfBall>> GOLF_BALL = ModRegistries.ENTITY_TYPES.register("golf_ball",
+            () -> EntityType.Builder.<GolfBall>of(GolfBall::new, MobCategory.MISC).sized(GolfBall.SIZE, GolfBall.SIZE).noSummon().fireImmune().clientTrackingRange(6).updateInterval(2).build("golf_ball"));
     public static final DeferredHolder<EntityType<?>, EntityType<BowlingBall>> BOWLING_BALL = ModRegistries.ENTITY_TYPES.register("bowling_ball",
             () -> EntityType.Builder.<BowlingBall>of(BowlingBall::new, MobCategory.MISC).sized(BowlingBall.SIZE, BowlingBall.SIZE).noSummon().fireImmune().clientTrackingRange(6).updateInterval(2).build("bowling_ball"));
     public static final DeferredHolder<EntityType<?>, EntityType<ZipSeat>> ZIP_SEAT = ModRegistries.ENTITY_TYPES.register("zip_seat",

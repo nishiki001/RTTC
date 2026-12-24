@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.games;
 
+import io.github.nishiki001.rttc.content.party.BestList;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +32,7 @@ public class DartBoardBlockEntity extends GameBlockEntity {
     private final Map<UUID, Round> rounds = new HashMap<>();
 
     public DartBoardBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.DART_BOARD.get(), pos, state);
+        super(ModBlockEntities.DART_BOARD.get(), pos, state, BestList.mostPoints());
     }
 
     /** At this place, from the middle of the block. */

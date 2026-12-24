@@ -141,3 +141,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the chime and the name of the next station reach everybody on board, not only one in each cart.
 - **How to get it:** iron plates, iron bars, wooden stairs and a minecart. It is under Trains in the manual.
 - **Not tried by hand:** four real players in it, and a ride through a portal with all of them.
+
+### Mini Golf
+- **What:** a club, a ball in any colour, greens, and holes with a flag. Hold the club longer for a harder stroke, sneak to chip.
+- **Also:** slow balls drop, fast ones jump over the hole, water costs a stroke, sand stops the ball. The ball remembers your round, and each hole its best eight players.
+- **How to get it:** leather, string, iron, dirt and green dye. It is under Factory in the manual, next to bowling.
+- **Not tried by hand:** a whole course with several real players.

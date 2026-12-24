@@ -53,7 +53,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
     }
 
     private final Map<UUID, Lap> laps = new HashMap<>();
-    private final BestList best = BestList.shortestTime();
+    private final BestList best = BestList.fewest();
 
     public FinishLineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FINISH_LINE.get(), pos, state);

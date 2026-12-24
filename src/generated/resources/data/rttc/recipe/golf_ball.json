@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "LSL",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:golf_ball"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:golf_club"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.golf.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:golf_club"
+    },
+    "title": {
+      "translate": "advancements.rttc.golf.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -15,6 +15,8 @@ import io.github.nishiki001.rttc.content.drinks.Brew;
 import io.github.nishiki001.rttc.content.drinks.BrewItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
+import io.github.nishiki001.rttc.content.games.GolfBallItem;
+import io.github.nishiki001.rttc.content.games.GolfClubItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
 import io.github.nishiki001.rttc.content.gear.TractorBeamItem;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -424,6 +426,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LASER_PROJECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LASER_PROJECTOR, DyedBlock.item());
     public static final DeferredItem<BlockItem> DART_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DART_BOARD), BOWLING_PINS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOWLING_PINS);
     public static final DeferredItem<DartItem> DART = ModRegistries.ITEMS.registerItem("dart", DartItem::new);
+    public static final DeferredItem<BlockItem> GOLF_GREEN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GOLF_GREEN), GOLF_HOLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GOLF_HOLE, DyedBlock.item());
+    public static final DeferredItem<GolfBallItem> GOLF_BALL = ModRegistries.ITEMS.registerItem("golf_ball", p -> new GolfBallItem(p.stacksTo(1)));
+    public static final DeferredItem<GolfClubItem> GOLF_CLUB = ModRegistries.ITEMS.registerItem("golf_club", p -> new GolfClubItem(p.stacksTo(1)));
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);

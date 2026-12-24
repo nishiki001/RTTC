@@ -37,7 +37,7 @@ public final class BestList {
         return new BestList(Comparator.comparingInt(Entry::score).reversed());
     }
 
-    public static BestList shortestTime() {
+    public static BestList fewest() {
         return new BestList(Comparator.comparingInt(Entry::score));
     }
 

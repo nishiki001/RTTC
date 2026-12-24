@@ -89,6 +89,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(List.of(ModItems.EMPTY_BALLOON.toStack(), ModItems.BALLOON.toStack()), Component.translatable("jei.rttc.balloon"));
         registration.addItemStackInfo(ModItems.AIRSHIP.toStack(), Component.translatable("jei.rttc.airship"));
         registration.addItemStackInfo(List.of(ModItems.DART_BOARD.toStack(), ModItems.DART.toStack()), Component.translatable("jei.rttc.dart_board"));
+        registration.addItemStackInfo(List.of(ModItems.GOLF_CLUB.toStack(), ModItems.GOLF_BALL.toStack(), ModItems.GOLF_HOLE.toStack(), ModItems.GOLF_GREEN.toStack()), Component.translatable("jei.rttc.golf"));
         registration.addItemStackInfo(List.of(ModItems.BOWLING_PINS.toStack(), ModItems.BOWLING_BALL.toStack()), Component.translatable("jei.rttc.bowling"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.WINCH.get()), Component.translatable("jei.rttc.winch"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), Component.translatable("jei.rttc.conveyor_belt"));

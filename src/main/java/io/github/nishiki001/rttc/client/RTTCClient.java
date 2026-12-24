@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
+import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -90,6 +91,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.AIRSHIP.get(), AirshipRenderer::new);
             e.registerEntityRenderer(ModEntities.CABLE_CAR.get(), CableCarRenderer::new);
             e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
+            e.registerEntityRenderer(ModEntities.GOLF_BALL.get(), GolfBallRenderer::new);
             e.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ROCKET_SEAT.get(), NoopRenderer::new);
@@ -222,6 +224,7 @@ public final class RTTCClient {
             e.register(HotAirBalloonRenderer.CLOTH);
             e.register(HotAirBalloonRenderer.FLAME);
             e.register(LiftCageRenderer.CAGE);
+            e.register(GolfBallRenderer.BALL);
             e.register(BowlingBallRenderer.BALL);
             e.register(BowlingPinsRenderer.PIN);
             e.register(LaidTableRenderer.CUP);
@@ -285,8 +288,8 @@ public final class RTTCClient {
             int color = state.getValue(RoutingRailBlock.COLOR);
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.CURTAIN.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.CURTAIN));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof RadioBlockEntity radio ? radio.colour(knob).getTextureDiffuseColor() : -1, ModBlocks.RADIO.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));
@@ -294,6 +297,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedItemColor.getOrDefault(stack, GolfBallItem.WHITE), ModItems.GOLF_BALL));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? PaintSprayerItem.tint(stack) : -1, ModItems.PAINT_SPRAYER));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? -1 : GarlandItem.colour(stack, layer - 1), ModItems.STRING_LIGHTS, ModItems.BUNTING));
         modBus.addListener(ClassicTextures::onAddPackFinders);

@@ -593,6 +593,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ball", has(ModItems.BOWLING_BALL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_BALL).pattern(" C ").pattern("CDC").pattern(" C ").define('C', ItemTags.COALS).define('D', Tags.Items.DYES_BLUE)
                 .unlockedBy("has_coal", has(ItemTags.COALS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_CLUB).pattern("  L").pattern(" S ").pattern("II ").define('L', Tags.Items.LEATHERS).define('S', Tags.Items.RODS_WOODEN).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_BALL).pattern("SLS").pattern("LSL").pattern("SLS").define('L', Tags.Items.LEATHERS).define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_GREEN, 8).pattern("DDD").pattern("DGD").pattern("DDD").define('D', Items.DIRT).define('G', Tags.Items.DYES_GREEN)
+                .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_HOLE).pattern("W").pattern("S").pattern("G").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN).define('G', ModItems.GOLF_GREEN)
+                .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ARCADE_MACHINE).pattern("PLP").pattern("PGP").pattern("BCB").define('P', ModTags.IRON_PLATES).define('L', Items.REDSTONE_LAMP).define('G', Tags.Items.GLASS_BLOCKS)
                 .define('B', Items.STONE_BUTTON).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CONFETTI, 8).requires(Items.PAPER).requires(Tags.Items.GUNPOWDERS).requires(Tags.Items.DYES_RED).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLUE)

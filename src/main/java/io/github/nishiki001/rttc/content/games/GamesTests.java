@@ -2,17 +2,21 @@ package io.github.nishiki001.rttc.content.games;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -142,6 +146,116 @@ public final class GamesTests {
             h.assertTrue(deck.saveWithoutMetadata(h.getLevel().registryAccess()).getUUID("turn").equals(other.getUUID()), "the next player, also when the first one has gone in the middle of a frame");
             deck.loadWithComponents(saved, h.getLevel().registryAccess());
             h.assertTrue(deck.standing() == before, "remembers the pins");
+            h.succeed();
+        });
+    }
+
+    private static final BlockPos HOLE = new BlockPos(4, 1, 6);
+
+    /** A green with a hole, and a ball five blocks away from it. */
+    private static GolfBall course(GameTestHelper h, Player player) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, ModBlocks.GOLF_GREEN.get()));
+        h.setBlock(HOLE, ModBlocks.GOLF_HOLE.get());
+        GolfBall ball = new GolfBall(h.getLevel(), player, h.absoluteVec(new Vec3(4.5, 2, 1.5)), ModItems.GOLF_BALL.toStack());
+        player.setPos(ball.position().add(-0.8, 0, 0));
+        h.getLevel().addFreshEntity(ball);
+        return ball;
+    }
+
+    /** With the right speed it falls in, comes back, and counts. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void puttFallsIntoTheHole(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        GolfBall ball = course(h, player);
+        GolfHoleBlockEntity hole = h.getBlockEntity(HOLE);
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(ball.isStill(), "should lie still");
+            h.assertTrue(GolfBall.of(player, GolfClubItem.REACH) == ball && GolfBall.of(h.makeMockPlayer(GameType.SURVIVAL), 64) == null, "only its owner's");
+            ball.hit(new Vec3(0, 0, 0.16));
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(ball.isRemoved(), "should be in, is at " + h.relativeVec(ball.position()) + " with " + ball.getDeltaMovement());
+            h.assertTrue(hole.best().entries().getFirst().score() == 1, "a hole in one");
+            ItemStack back = player.getInventory().items.stream().filter(s -> s.is(ModItems.GOLF_BALL)).findFirst().orElseThrow(() -> new GameTestAssertException("should be back"));
+            h.assertTrue(new GolfRound(1, 1).equals(back.get(ModDataComponents.GOLF_ROUND)), "should remember it, not " + back.get(ModDataComponents.GOLF_ROUND));
+        });
+    }
+
+    /** Too hard, and it jumps over the hole and comes back from the wall. From too close nothing counts. Fewer strokes are better. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void hardPuttJumpsOverTheHole(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        GolfBall ball = course(h, player);
+        GolfHoleBlockEntity hole = h.getBlockEntity(HOLE);
+        h.setBlock(new BlockPos(4, 2, 7), Blocks.STONE);
+        double[] farthest = {0};
+        boolean[] bounced = {false};
+        h.runAfterDelay(3, () -> ball.hit(new Vec3(0, 0, 0.6)));
+        h.onEachTick(() -> {
+            farthest[0] = Math.max(farthest[0], h.relativeVec(ball.position()).z);
+            bounced[0] |= ball.getDeltaMovement().z < -0.1;
+        });
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(farthest[0] > 6.85 && bounced[0], "should bounce off the wall, got to " + farthest[0]);
+            ball.discard();
+            GolfBall near = new GolfBall(h.getLevel(), player, h.absoluteVec(new Vec3(4.5, 2, 5)), ModItems.GOLF_BALL.toStack());
+            h.getLevel().addFreshEntity(near);
+            near.hit(new Vec3(0, 0, 0.09));
+            h.runAfterDelay(60, () -> {
+                h.assertTrue(near.isRemoved() && hole.best().entries().isEmpty(), "too close doesn't count, is at " + h.relativeVec(near.position()));
+                hole.sink(player, 3, new GolfRound(1, 3));
+                hole.sink(player, 2, new GolfRound(1, 2));
+                hole.sink(player, 5, new GolfRound(1, 5));
+                h.assertTrue(hole.best().entries().getFirst().score() == 2, "fewest strokes");
+                h.succeed();
+            });
+        });
+    }
+
+    /** In water it is lost: it lies where it was, for one more stroke. All of that is saved with it. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void golfBallComesOutOfTheWater(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        GolfBall ball = course(h, player);
+        BlockPos pond = new BlockPos(4, 1, 3);
+        h.setBlock(pond, Blocks.WATER);
+        Vec3 start = ball.position();
+        h.runAfterDelay(3, () -> ball.hit(new Vec3(0, 0, 0.06)));
+        h.runAfterDelay(70, () -> {
+            h.assertTrue(ball.isStill() && ball.position().closerThan(start, 0.05) && ball.strokes() == 2, "should lie where it was after " + ball.strokes() + " strokes, is at " + h.relativeVec(ball.position()));
+            GolfBall loaded = ModEntities.GOLF_BALL.get().create(h.getLevel());
+            loaded.load(ball.saveWithoutId(new CompoundTag()));
+            h.assertTrue(loaded.strokes() == 2 && loaded.item().is(ModItems.GOLF_BALL), "should be saved");
+            ball.interact(player, InteractionHand.MAIN_HAND);
+            h.assertTrue(ball.isRemoved() && player.getInventory().contains(ModItems.GOLF_BALL.toStack()), "an empty hand picks it up");
+            h.succeed();
+        });
+    }
+
+    /** The whole of it with items: lay it down, hold the club, and let go. Sneaking lifts it over a wall. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void clubHitsTheBall(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        course(h, player).discard();
+        h.setBlock(new BlockPos(4, 2, 4), Blocks.STONE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.GOLF_BALL.toStack());
+        Vec3 at = h.absoluteVec(new Vec3(4.5, 2, 1.5));
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(at, Direction.UP, h.absolutePos(new BlockPos(4, 1, 1)), false)));
+        GolfBall ball = GolfBall.of(player, GolfClubItem.REACH);
+        h.assertTrue(ball != null && player.getMainHandItem().isEmpty(), "should lie there");
+        ItemStack club = ModItems.GOLF_CLUB.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, club);
+        player.setYRot(0);
+        player.setShiftKeyDown(true);
+        h.runAfterDelay(3, () -> {
+            club.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+            h.assertTrue(player.isUsingItem(), "should aim");
+            club.releaseUsing(h.getLevel(), player, club.getUseDuration(player) - GolfClubItem.FULL);
+            h.assertTrue(ball.strokes() == 1 && ball.getDeltaMovement().y > 0.2 && Math.abs(ball.getDeltaMovement().x) < 0.01, "should fly ahead, not " + ball.getDeltaMovement());
+        });
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(h.relativeVec(ball.position()).z > 5, "should be behind the wall, is at " + h.relativeVec(ball.position()));
+            ball.discard();
             h.succeed();
         });
     }

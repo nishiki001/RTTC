@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.DartBoardBlockEntity;
+import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
@@ -470,6 +471,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DartBoardBlockEntity>> DART_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("dart_board",
             () -> BlockEntityType.Builder.of(DartBoardBlockEntity::new, ModBlocks.DART_BOARD.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GolfHoleBlockEntity>> GOLF_HOLE = ModRegistries.BLOCK_ENTITY_TYPES.register("golf_hole",
+            () -> BlockEntityType.Builder.of(GolfHoleBlockEntity::new, ModBlocks.GOLF_HOLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BowlingPinsBlockEntity>> BOWLING_PINS = ModRegistries.BLOCK_ENTITY_TYPES.register("bowling_pins",
             () -> BlockEntityType.Builder.of(BowlingPinsBlockEntity::new, ModBlocks.BOWLING_PINS.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

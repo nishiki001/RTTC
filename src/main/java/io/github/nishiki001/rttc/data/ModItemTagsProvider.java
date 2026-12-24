@@ -115,7 +115,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS).addTag(ModTags.TITANIUM_INGOTS).addTag(ModTags.NIOBIUM_INGOTS);
         tag(ModTags.BORE_FILLING).addTag(Tags.Items.COBBLESTONES).addTag(Tags.Items.STONES).addTag(ItemTags.DIRT);
         copy(BlockTags.RAILS, ItemTags.RAILS);
-        tag(ItemTags.DYEABLE).add(ModItems.BACKPACK.get());
+        tag(ItemTags.DYEABLE).add(ModItems.GOLF_BALL.get(), ModItems.BACKPACK.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get(), ModItems.GOGGLES.get(), ModItems.VOLT_HELMET.get(), ModItems.ECLIPSE_HELMET.get(), ModItems.NOVA_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get(), ModItems.VOLT_CHESTPLATE.get(), ModItems.ECLIPSE_CHESTPLATE.get(), ModItems.NOVA_CHESTPLATE.get(), ModItems.ZERO_G_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get(), ModItems.VOLT_LEGGINGS.get(), ModItems.ECLIPSE_LEGGINGS.get(), ModItems.NOVA_LEGGINGS.get());

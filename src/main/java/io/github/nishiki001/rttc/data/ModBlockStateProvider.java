@@ -227,6 +227,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         lights();
         trampoline();
         games();
+        golf();
         sofa();
         sleepingBag();
         BlockModelBuilder grave = part("grave", "grave").texture("stone", mcLoc("block/stone"));
@@ -1644,6 +1645,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(ball, "#metal", 4, 5, 5, 12, 11, 11);
         box(ball, "#metal", 5, 4, 5, 11, 12, 11);
         box(ball, "#metal", 5, 5, 4, 11, 11, 12);
+    }
+
+    /** A green, and one with a cup and a flag. */
+    private void golf() {
+        simpleBlockWithItem(ModBlocks.GOLF_GREEN.get(), models().cubeBottomTop("golf_green", mcLoc("block/dirt"), mcLoc("block/dirt"), modLoc("block/golf_green")));
+        ModelFile hole = golfHole("golf_hole", 32), item = golfHole("golf_hole_item", 28);
+        getVariantBuilder(ModBlocks.GOLF_HOLE.get()).partialState().setModels(new ConfiguredModel(hole));
+        BlockModelBuilder ball = part("golf_ball", "golf_cup").texture("metal", mcLoc("block/white_wool"));
+        box(ball, "#metal", 6.8F, 6.4F, 6.8F, 9.2F, 9.6F, 9.2F);
+        box(ball, "#metal", 6.4F, 6.8F, 6.8F, 9.6F, 9.2F, 9.2F);
+        box(ball, "#metal", 6.8F, 6.8F, 6.4F, 9.2F, 9.2F, 9.6F);
+        tint(ball);
+    }
+
+    /** With a flag that ends here. */
+    private BlockModelBuilder golfHole(String name, float top) {
+        BlockModelBuilder hole = part(name, "golf_green").ao(false).texture("dirt", mcLoc("block/dirt")).texture("cup", modLoc("block/golf_cup")).texture("pole", mcLoc("block/iron_block")).texture("flag", mcLoc("block/white_wool"));
+        hole.element().from(0, 0, 0).to(16, 8, 16).allFaces((face, builder) -> builder.texture(face == Direction.UP ? "#cup" : "#dirt")).end();
+        for (int[] side : new int[][] {{0, 0, 16, 4}, {0, 12, 16, 16}, {0, 4, 4, 12}, {12, 4, 16, 12}}) {
+            hole.element().from(side[0], 8, side[1]).to(side[2], 16, side[3]).allFaces((face, builder) -> {
+                boolean outside = switch (face) {
+                    case NORTH -> side[1] == 0;
+                    case SOUTH -> side[3] == 16;
+                    case WEST -> side[0] == 0;
+                    case EAST -> side[2] == 16;
+                    default -> false;
+                };
+                builder.texture(face == Direction.UP ? "#metal" : outside || face == Direction.DOWN ? "#dirt" : "#cup");
+                if (face.getAxis().isHorizontal() && !outside) {
+                    builder.uvs(0, 0, 8, 8);
+                }
+            }).end();
+        }
+        largeBox(hole, "#pole", 7.5F, 8, 7.5F, 8.5F, top, 8.5F);
+        hole.element().from(8.5F, top - 6, 7.8F).to(15.5F, top, 8.2F).allFaces((face, builder) -> builder.uvs(0, 0, 7, 6).texture("#flag").tintindex(0)).end();
+        return hole;
     }
 
     /** Standing here, 9 pixels high. */

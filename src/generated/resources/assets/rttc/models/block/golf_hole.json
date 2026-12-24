@@ -1,0 +1,364 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#dirt"
+        },
+        "east": {
+          "texture": "#dirt"
+        },
+        "north": {
+          "texture": "#dirt"
+        },
+        "south": {
+          "texture": "#dirt"
+        },
+        "up": {
+          "texture": "#cup"
+        },
+        "west": {
+          "texture": "#dirt"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dirt"
+        },
+        "east": {
+          "texture": "#dirt"
+        },
+        "north": {
+          "texture": "#dirt"
+        },
+        "south": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#dirt"
+        }
+      },
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dirt"
+        },
+        "east": {
+          "texture": "#dirt"
+        },
+        "north": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#dirt"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#dirt"
+        }
+      },
+      "from": [
+        0,
+        8,
+        12
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dirt"
+        },
+        "east": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#dirt"
+        }
+      },
+      "from": [
+        0,
+        8,
+        4
+      ],
+      "to": [
+        4,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dirt"
+        },
+        "east": {
+          "texture": "#dirt"
+        },
+        "north": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#cup",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        12,
+        8,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        8,
+        7.5
+      ],
+      "to": [
+        8.5,
+        32,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#flag",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        8.5,
+        26,
+        7.8
+      ],
+      "to": [
+        15.5,
+        32,
+        8.2
+      ]
+    }
+  ],
+  "textures": {
+    "cup": "rttc:block/golf_cup",
+    "dirt": "minecraft:block/dirt",
+    "flag": "minecraft:block/white_wool",
+    "metal": "rttc:block/golf_green",
+    "particle": "#metal",
+    "pole": "minecraft:block/iron_block"
+  }
+}

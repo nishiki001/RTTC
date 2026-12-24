@@ -395,6 +395,52 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
 
+## Mini Golf
+
+![Two holes: one around a corner, one over a pond](images/golf.png)
+
+**Golf Club**
+
+| | | |
+|---|---|---|
+| | | Leather |
+| | Stick | |
+| Iron Ingot | Iron Ingot | |
+
+**Golf Ball**
+
+| | | |
+|---|---|---|
+| String | Leather | String |
+| Leather | String | Leather |
+| String | Leather | String |
+
+**Golf Green** (8)
+
+| | | |
+|---|---|---|
+| Dirt | Dirt | Dirt |
+| Dirt | Green Dye | Dirt |
+| Dirt | Dirt | Dirt |
+
+**Golf Hole**
+
+| |
+|---|
+| White Wool |
+| Stick |
+| Golf Green |
+
+1. Build a course out of whatever you like, with a wall around it and the hole flush with the ground. The ball rolls far on a **Golf Green** and on ice, less far on other blocks, and gets stuck in **sand**.
+2. Right-click the ground with the ball to lay it down, **at least 4 blocks from the hole**.
+3. Stand next to it and **hold right-click with the club**. Dots show where it will go, and a bar how hard. Let go to hit. **Sneak** while you let go to lift the ball over something.
+4. It bounces off walls. In water or lava it is lost: it lies where it was, for one more stroke.
+5. **A slow ball falls into the hole, a fast one jumps over it.** When it is in, it comes back to you.
+
+The ball counts your round: how many holes, and all strokes for them. Hold the mouse over it to see that. For a new round sneak and right-click into the air with it. Everybody only hits their own ball, so all of you can play at once: **craft yours with a dye** to tell them apart. To pick it up, right-click it with an empty hand.
+
+Right-click the hole with an empty hand for the eight players with the fewest strokes; a [display board](Control-Room.md#display-board) shows them as well. A dye colours the flag.
+
 ## Arcade Machine
 
 ![Playing Moon Buggy on an arcade machine](images/arcade.png)

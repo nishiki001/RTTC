@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.drinks.KegContent;
+import io.github.nishiki001.rttc.content.games.GolfRound;
 import io.github.nishiki001.rttc.content.rail.Schedule;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
@@ -63,6 +64,10 @@ public final class ModDataComponents {
     /** What a builder should build. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Blueprint>> BLUEPRINT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("blueprint", b -> b.persistent(Blueprint.CODEC).networkSynchronized(Blueprint.STREAM_CODEC).cacheEncoding());
+
+    /** What a golf ball has been through. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GolfRound>> GOLF_ROUND = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("golf_round", b -> b.persistent(GolfRound.CODEC).networkSynchronized(GolfRound.STREAM_CODEC));
 
     private ModDataComponents() {}
 

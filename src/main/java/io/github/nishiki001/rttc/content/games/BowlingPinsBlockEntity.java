@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.games;
 
+import io.github.nishiki001.rttc.content.party.BestList;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.HashMap;
 import java.util.Map;
@@ -40,7 +41,7 @@ public class BowlingPinsBlockEntity extends GameBlockEntity {
     private long fell;
 
     public BowlingPinsBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.BOWLING_PINS.get(), pos, state);
+        super(ModBlockEntities.BOWLING_PINS.get(), pos, state, BestList.mostPoints());
     }
 
     /** To the side of the middle, in blocks. */

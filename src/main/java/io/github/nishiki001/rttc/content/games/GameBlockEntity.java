@@ -17,10 +17,11 @@ import net.minecraft.world.phys.Vec3;
 
 /** Something to play with that remembers its best players. */
 public abstract class GameBlockEntity extends BlockEntity implements Reading.Source {
-    private final BestList best = BestList.mostPoints();
+    private final BestList best;
 
-    protected GameBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    protected GameBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, BestList best) {
         super(type, pos, state);
+        this.best = best;
     }
 
     BestList best() {
