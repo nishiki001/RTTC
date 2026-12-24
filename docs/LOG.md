@@ -335,6 +335,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** put several on top of each other, and they are a post with a lamp at the top. It turns itself on at dusk and off in the morning.
 - **How to get it:** 4 iron plates and glowstone make 8.
 - **Not tried by hand:** a road with hundreds of them.
+- **Tried since:** a street with 100 lit lamps in the game. No difference in the frame time.
 
 ### Lighthouse
 - **What:** a lamp for the top of a tower. At night its beam turns, and one sees it flash from far away.
@@ -429,6 +430,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a name tag writes on it, dye colours the airship, 12 to 48 blocks of rope, and a redstone signal pulls it down.
 - **How to get it:** wool, a steel rope, treated planks and an iron plate.
 - **Not tried by hand:** a whole town of them; with a shader pack.
+- **Tried since:** 40 signs in view at once cost 0.5 ms a frame.
 
 ### Trailer
 - **What:** a trailer for the road car, the bulldozer, the mower or another trailer. It holds 54 stacks and looks fuller the more is in it.
@@ -459,6 +461,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** several boards side by side become one large one, with larger letters. That makes a real departure board for a station.
 - **How to get it:** as before. Link one, hang it up, and put more beside it.
 - **Not tried by hand:** a very large one (8 x 5) with a full list.
+- **Tried since:** 8 x 5 boards as one timetable of ten trains cost 0.05 ms a frame, also while the flaps turn.
 
 ### Rail Map, Drawn Again
 - **What:** black, with thin coloured lines, white stations and soft corners, like the map of an underground. A right-click opens it on the whole screen, to drag and zoom.
