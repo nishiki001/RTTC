@@ -140,6 +140,8 @@ A redstone signal at the station rail always sends it on. All other stations it 
 2. Go through yourself and lay rails on the other side, also from right next to the portal. A train comes out on the side it was going to; if there are no rails, it takes those on the other one.
 3. Drive a train through **once**. From then on all trains know where the portal leads, and schedules can have stations in both dimensions.
 
+Build a tunnel of stone around the rails in the Nether, above all where trains wait: lava from the ceiling burns a locomotive like any other minecart.
+
 If there are no rails on the other side, or a cart stands on the first one, the train waits before the portal. Right-click the locomotive to see why. A single minecart without a chain goes through as in vanilla.
 
 ## Signal Rail

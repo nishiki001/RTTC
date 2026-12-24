@@ -288,6 +288,8 @@ public final class ScheduleTests {
                     carts(nether, there).forEach(Entity::discard);
                 })
                 .thenWaitUntil(() -> h.assertTrue(locomotive.isRemoved(), "should go through now"))
+                .thenExecute(() -> keep(nether, there, true))
+                .thenWaitUntil(() -> h.assertTrue(carts(nether, there).stream().anyMatch(cart -> cart instanceof Locomotive), "should arrive")) // or it would come back later
                 .thenExecute(() -> {
                     carts(nether, there).forEach(Entity::discard);
                     leave(h, nether, there);
@@ -407,12 +409,14 @@ public final class ScheduleTests {
         ChunkPos.rangeClosed(new ChunkPos(there.offset(-2, 0, 0)), new ChunkPos(there.offset(WAY + 2, 0, 0))).forEach(c -> nether.setChunkForced(c.x, c.z, loaded));
     }
 
-    /** Also takes down the portal here, or the next train would come home through it. */
+    /** Also takes down both portals: the next train would come home through this one, and whatever goes into the other one alone makes the game build a new one here. */
     private static void leave(GameTestHelper h, ServerLevel nether, BlockPos there) {
         keep(nether, there, false);
         for (int y = 0; y < 3; y++) {
             h.setBlock(new BlockPos(6, Y + y, 3), Blocks.AIR);
             h.setBlock(new BlockPos(6, Y + y, 4), Blocks.AIR);
+            nether.setBlockAndUpdate(there.above(y), Blocks.AIR.defaultBlockState());
+            nether.setBlockAndUpdate(there.above(y).south(), Blocks.AIR.defaultBlockState());
         }
     }
 
