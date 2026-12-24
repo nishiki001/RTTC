@@ -47,6 +47,7 @@ import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
+import io.github.nishiki001.rttc.content.road.WorkVehicle;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlockEntity;
@@ -161,6 +162,7 @@ import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -616,9 +618,8 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.AIRSHIP.get(), (ship, context) -> new InvWrapper(ship.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.AIRSHIP.get(), (ship, side) -> new InvWrapper(ship.cargo));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.BULLDOZER.get(), (dozer, side) -> dozer.diesel);
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.BULLDOZER.get(), (dozer, context) -> new InvWrapper(dozer.cargo));
-        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.BULLDOZER.get(), (dozer, side) -> new InvWrapper(dozer.cargo));
+        workVehicle(event, ModEntities.BULLDOZER.get());
+        workVehicle(event, ModEntities.MOWER.get());
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTHOUSE.get(), (lamp, side) -> lamp.port);
         for (Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>> type : List.<Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>>>of(OXYGEN_VENT, GREENHOUSE)) {
@@ -715,4 +716,10 @@ public final class ModBlockEntities {
     private ModBlockEntities() {}
 
     static void init() {}
+
+    private static <T extends WorkVehicle> void workVehicle(RegisterCapabilitiesEvent event, EntityType<T> type) {
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, type, (vehicle, side) -> vehicle.diesel);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, type, (vehicle, context) -> new InvWrapper(vehicle.cargo));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, type, (vehicle, side) -> new InvWrapper(vehicle.cargo));
+    }
 }

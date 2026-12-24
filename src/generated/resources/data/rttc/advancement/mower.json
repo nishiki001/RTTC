@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:asphalt",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:mower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.mower.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:mower"
+    },
+    "title": {
+      "translate": "advancements.rttc.mower.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

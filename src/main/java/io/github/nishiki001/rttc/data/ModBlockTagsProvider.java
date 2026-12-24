@@ -68,7 +68,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.STATION_CLOCK.get(), ModBlocks.RACE_POST.get(), ModBlocks.KEYPAD.get(), ModBlocks.STEEL_DOOR.get(), ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.UNFIRED_ADOBE_BRICKS.get(), ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.UNFIRED_ADOBE_BRICKS.get(), ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get(), ModBlocks.LAWN.get());
+        tag(BlockTags.DIRT).add(ModBlocks.LAWN.get());
+        tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(ModBlocks.LAWN.get());
+        tag(ModTags.MOWN).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.DART_BOARD.get(), ModBlocks.HOT_TUB.get(), ModBlocks.GALLERY.get(), ModBlocks.DRAUGHTS_TABLE.get(), ModBlocks.POP_UP_TARGET.get(), ModBlocks.BOWLING_PINS.get(), ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
         ModItems.FACTORY.forEach(item -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock()));
         ModBlocks.SHEETS.forEach(sheet -> {

@@ -8,17 +8,21 @@ import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -377,6 +381,82 @@ public final class RoadTests {
             packed = item.getItem().is(ModItems.BULLDOZER) ? item.getItem() : packed;
         }
         h.assertTrue(dirt == 100 && !packed.isEmpty() && !packed.toString().contains("dirt") && packed.get(net.minecraft.core.component.DataComponents.ENTITY_DATA).copyTag().getList("Items", 10).isEmpty(), "100 dirt and an empty bulldozer, not " + dirt);
+        h.succeed();
+    }
+
+    private static Mower mower(GameTestHelper h, ServerPlayer driver, Direction way) {
+        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.GRASS_BLOCK));
+        Mower mower = VehicleItem.at(ModEntities.MOWER.get(), h.getLevel(), h.absoluteVec(new Vec3(3.5, 2, 3.5)), way.toYRot());
+        h.getLevel().addFreshEntity(mower);
+        driver.setPos(mower.position());
+        driver.startRiding(mower);
+        return mower;
+    }
+
+    /** What grows on it goes into the hold, but not the flowers, and the way back has another shade. */
+    @GameTest(template = "empty")
+    public static void mowerMakesStripes(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Mower mower = mower(h, driver, Direction.EAST);
+        h.setBlock(3, 2, 3, Blocks.SHORT_GRASS);
+        h.setBlock(3, 2, 4, Blocks.TALL_GRASS);
+        h.setBlock(3, 3, 4, Blocks.TALL_GRASS.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+        h.setBlock(3, 2, 2, Blocks.POPPY);
+        h.setBlock(6, 2, 6, Blocks.SHORT_GRASS);
+        mower.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.AIR, 3, 2, 3);
+        h.assertBlockPresent(Blocks.AIR, 3, 2, 4);
+        h.assertBlockPresent(Blocks.AIR, 3, 3, 4);
+        h.assertBlockPresent(Blocks.POPPY, 3, 2, 2);
+        h.assertBlockPresent(Blocks.SHORT_GRASS, 6, 2, 6);
+        h.assertBlockPresent(Blocks.GRASS_BLOCK, 6, 1, 6);
+        h.assertTrue(mower.cargo.countItem(Items.SHORT_GRASS) == 3, "should keep one and two of them, has " + mower.cargo.countItem(Items.SHORT_GRASS));
+        for (int side = 2; side <= 4; side++) { // the arena may be turned, but the middle and what is beside it are the same
+            h.assertBlockPresent(ModBlocks.LAWN.get(), 3, 1, side);
+        }
+        boolean dark = h.getBlockState(new BlockPos(3, 1, 3)).getValue(LawnBlock.DARK);
+        mower.setYRot(mower.getYRot() + 180);
+        mower.work(h.getLevel(), driver);
+        h.assertBlockProperty(new BlockPos(3, 1, 3), LawnBlock.DARK, !dark);
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
+    /** With a full hold it still cuts, and drops nothing on the lawn. */
+    @GameTest(template = "empty")
+    public static void fullMowerStillMows(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Mower mower = mower(h, driver, Direction.EAST);
+        for (int slot = 0; slot < mower.cargo.getContainerSize(); slot++) {
+            mower.cargo.setItem(slot, new ItemStack(Items.STICK));
+        }
+        h.setBlock(3, 2, 3, Blocks.SHORT_GRASS);
+        mower.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.AIR, 3, 2, 3);
+        h.assertItemEntityCountIs(Items.SHORT_GRASS, new BlockPos(3, 2, 3), 5, 0);
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
+    /** Bone meal lets it grow, a hoe makes farmland, and plants stand on it. */
+    @GameTest(template = "empty")
+    public static void lawnIsStillGrass(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 3);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.setBlock(at, ModBlocks.LAWN.get());
+        h.setBlock(at.above(), Blocks.OAK_SAPLING);
+        h.setBlock(at.above().north(), Blocks.STONE);
+        h.setBlock(at.above().north(), Blocks.AIR);
+        h.assertBlockPresent(Blocks.OAK_SAPLING, at.above());
+        h.setBlock(at.above(), Blocks.AIR);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
+        h.placeAt(player, player.getMainHandItem(), at.below(), Direction.UP);
+        h.assertBlockPresent(Blocks.FARMLAND, at);
+        h.setBlock(at, ModBlocks.LAWN.get());
+        h.assertTrue(BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), h.getLevel(), h.absolutePos(at), player), "should take bone meal");
+        h.assertBlockPresent(Blocks.GRASS_BLOCK, at);
         h.succeed();
     }
 }

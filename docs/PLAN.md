@@ -419,6 +419,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] I. **Cooling tower**: cooling water for steam turbines, and a plume over the power plant.
 - [x] J. **Wind turbine**: three blades on a tall mast, in the same wind as the windmill.
 - [x] K. **Electricity meter**: counts what goes through a cable, and cuts off after so many kWh.
+- [x] L. **Ride-on mower**: stripes in the lawn, and grass for the fermenter.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

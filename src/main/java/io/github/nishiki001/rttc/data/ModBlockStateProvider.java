@@ -28,6 +28,7 @@ import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
+import io.github.nishiki001.rttc.content.road.LawnBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -354,6 +355,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         weatherStation();
         roadCar();
         bulldozer();
+        mower();
+        ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
+        ModelFile darkLawn = models().withExistingParent("lawn_dark", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_dark"));
+        getVariantBuilder(ModBlocks.LAWN.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LawnBlock.DARK) ? darkLawn : lawn).build());
+        simpleBlockItem(ModBlocks.LAWN.get(), lawn);
         bumperCar();
         sledge();
         moonRocket();
@@ -1736,6 +1742,33 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(blade, "#iron", -13, 0, -6, 29, 2, -4); // its edge
         largeBox(blade, "#iron", -12, 5, -3, -10, 7, 22); // arms
         largeBox(blade, "#iron", 26, 5, -3, 28, 7, 22);
+    }
+
+    /** The wheels are the car's, and the deck goes up and down. */
+    private void mower() {
+        BlockModelBuilder body = part("mower_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));
+        largeBox(body, "#paint", 3, 6, -8, 13, 13, 3); // the engine
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        box(body, "#iron", 5, 7, -8.5F, 11, 11, -8); // the grille
+        box(body, "#light", 3.5F, 11, -8.5F, 5.5F, 12.5F, -8);
+        box(body, "#light", 10.5F, 11, -8.5F, 12.5F, 12.5F, -8);
+        largeBox(body, "#dark", 2, 6, 3, 14, 7, 18);
+        box(body, "#dark", 7, 7, 3, 9, 14, 4); // the wheel
+        box(body, "#dark", 5, 14, 2, 11, 15, 6);
+        largeBox(body, "#seat", 4, 7, 11, 12, 10, 18);
+        largeBox(body, "#seat", 4, 10, 17, 12, 17, 19);
+        largeBox(body, "#dark", 0, 6, 20, 16, 16, 30); // what it has cut
+        largeBox(body, "#iron", 0, 16, 19.5F, 16, 17, 30.5F);
+        largeBox(body, "#iron", 6, 7, 18, 10, 9, 20);
+        BlockModelBuilder deck = part("mower_deck", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block"));
+        largeBox(deck, "#paint", -6, 2, 1, 22, 5, 13);
+        for (int i = deck.getElementCount() - 1; i >= 0; i--) {
+            deck.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(deck, "#iron", -6.5F, 1, 0.5F, 22.5F, 2, 13.5F);
     }
 
     /** One box for each slice, in the order of the shapes in PizzaBlock. */

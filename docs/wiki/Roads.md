@@ -38,6 +38,23 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 - The hold has 27 slots. The key for your inventory opens it, or **sneak and right-click**. Hoppers can empty it. When it is full, the blade takes nothing more.
 - It can be dyed and picked up like the car.
 
+## Ride-on Mower
+
+![A lawn with stripes, and the mower on it](images/mower.png)
+
+| | | |
+|---|---|---|
+| | Leather | Green Dye |
+| Steel Plate | Piston | Steel Plate |
+| Iron Plate | Shears | Iron Plate |
+
+For everything around the house. It seats one and burns diesel like the car.
+
+- **Jump** to lower the deck, and again to raise it. While it is down, the mower cuts **grass and ferns 3 blocks wide**, at 4.4 blocks a second. Flowers stay.
+- The ground becomes a **Lawn**. Drive **there and back** for light and dark stripes. It stays short for good; **bone meal** makes ordinary grass of it again. With silk touch you can take it along, and put it down by hand: the stripe depends on where you look.
+- It keeps up to 27 stacks of cut grass. A [Fermenter](Biofuel.md#fermenter) makes **ethanol** of that, so mowing pays for its own fuel. The hold opens as the bulldozer's does, and when it is full, the rest just stays on the lawn.
+- A [golf ball](Factory.md#mini-golf) rolls further on a lawn than on other ground, but not as far as on a Golf Green.
+
 ## Fuel Pump
 
 | | | |
@@ -46,7 +63,7 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 | Fluid Pipe | Copper Tank | Fluid Pipe |
 | Steel Plate | Steel Plate | Steel Plate |
 
-Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, bulldozer, [airship](Balloon.md#airship) and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
+Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, bulldozer, mower, [airship](Balloon.md#airship) and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.
 
 ## Race Track
 

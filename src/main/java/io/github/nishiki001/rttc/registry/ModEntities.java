@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.party.BumperCar;
 import io.github.nishiki001.rttc.content.rail.PassengerCarriage;
 import io.github.nishiki001.rttc.content.road.Bulldozer;
+import io.github.nishiki001.rttc.content.road.Mower;
 import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
@@ -64,6 +65,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<RoadCar>of(RoadCar::new, MobCategory.MISC).sized(RoadCar.WIDTH, RoadCar.HEIGHT).clientTrackingRange(10).build("road_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<Bulldozer>> BULLDOZER = ModRegistries.ENTITY_TYPES.register("bulldozer",
             () -> EntityType.Builder.<Bulldozer>of(Bulldozer::new, MobCategory.MISC).sized(Bulldozer.WIDTH, Bulldozer.HEIGHT).clientTrackingRange(10).build("bulldozer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Mower>> MOWER = ModRegistries.ENTITY_TYPES.register("mower",
+            () -> EntityType.Builder.<Mower>of(Mower::new, MobCategory.MISC).sized(Mower.WIDTH, Mower.HEIGHT).clientTrackingRange(10).build("mower"));
     public static final DeferredHolder<EntityType<?>, EntityType<Sledge>> SLEDGE = ModRegistries.ENTITY_TYPES.register("sledge",
             () -> EntityType.Builder.<Sledge>of(Sledge::new, MobCategory.MISC).sized(Sledge.WIDTH, Sledge.HEIGHT).clientTrackingRange(10).build("sledge"));
     public static final DeferredHolder<EntityType<?>, EntityType<BumperCar>> BUMPER_CAR = ModRegistries.ENTITY_TYPES.register("bumper_car",

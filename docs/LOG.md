@@ -358,3 +358,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 100 V or 1000 V, up to 100 kW. It can cut the power off after 1 to 500 kWh, until somebody resets it. Gauges and display boards read it.
 - **How to get it:** with the first electricity: a gauge, a machine casing, two insulated cables, a copper coil.
 - **Not tried by hand:** a server where friends really pay each other for power.
+
+### Ride-on Mower
+- **What:** a small tractor that cuts the grass 3 blocks wide. There and back leaves light and dark stripes.
+- **Also:** it keeps the cut grass, which makes ethanol in a fermenter. Golf balls roll further on a lawn. Bone meal lets it grow again.
+- **How to get it:** with diesel, like the car: steel and iron plates, a piston, shears, leather, green dye.
+- **Not tried by hand:** a really large park.

@@ -31,7 +31,7 @@ final class BulldozerRenderer extends EntityRenderer<Bulldozer> {
         pose.translate(0, 0.5, 0);
         int colour = dozer.colour().getTextureDiffuseColor();
         MovingPartRenderer.draw(BODY, colour, pose, buffers, light, OverlayTexture.NO_OVERLAY);
-        pose.translate(0, LIFT * (1 - dozer.blade(partialTick)), -1); // its model begins there
+        pose.translate(0, LIFT * (1 - dozer.tool(partialTick)), -1); // its model begins there
         MovingPartRenderer.draw(BLADE, colour, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
         for (int side = -1; side <= 1; side += 2) {

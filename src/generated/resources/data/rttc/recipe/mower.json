@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:dyes/green"
+    },
+    "E": {
+      "item": "minecraft:piston"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "minecraft:shears"
+    }
+  },
+  "pattern": [
+    " LD",
+    "PEP",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mower"
+  }
+}

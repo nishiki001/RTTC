@@ -589,7 +589,7 @@ Right-click the rails with the train, and it drives off. **In a ring** it goes r
 | Stick |
 | Golf Green |
 
-1. Build a course out of whatever you like, with a wall around it and the hole flush with the ground. The ball rolls far on a **Golf Green** and on ice, less far on other blocks, and gets stuck in **sand**.
+1. Build a course out of whatever you like, with a wall around it and the hole flush with the ground. The ball rolls far on a **Golf Green** and on ice, less far on a [lawn](Roads.md#ride-on-mower), still less on other blocks, and gets stuck in **sand**.
 2. Right-click the ground with the ball to lay it down, **at least 4 blocks from the hole**.
 3. Stand next to it and **hold right-click with the club**. Dots show where it will go, and a bar how hard. Let go to hit. **Sneak** while you let go to lift the ball over something.
 4. It bounces off walls. In water or lava it is lost: it lies where it was, for one more stroke.

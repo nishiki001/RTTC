@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "textures": {
+    "top": "rttc:block/lawn_light"
+  }
+}

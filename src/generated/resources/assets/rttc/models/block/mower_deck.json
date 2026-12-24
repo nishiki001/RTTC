@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            12.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#paint",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            12.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        -6,
+        2,
+        1
+      ],
+      "to": [
+        22,
+        5,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            13.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            0.0,
+            0.0,
+            13.0,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        -6.5,
+        1,
+        0.5
+      ],
+      "to": [
+        22.5,
+        2,
+        13.5
+      ]
+    }
+  ],
+  "textures": {
+    "iron": "minecraft:block/iron_block",
+    "metal": "rttc:block/rocket_hull",
+    "paint": "rttc:block/car_paint",
+    "particle": "#metal"
+  }
+}

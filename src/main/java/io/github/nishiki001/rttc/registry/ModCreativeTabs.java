@@ -122,7 +122,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.DART.get());
                         out.accept(ModItems.BOWLING_PINS.get());
                         out.accept(ModItems.BOWLING_BALL.get());
-                        List.of(ModItems.GOLF_CLUB, ModItems.GOLF_BALL, ModItems.GOLF_HOLE, ModItems.GOLF_GREEN).forEach(out::accept);
+                        List.of(ModItems.GOLF_CLUB, ModItems.GOLF_BALL, ModItems.GOLF_HOLE, ModItems.GOLF_GREEN, ModItems.LAWN).forEach(out::accept);
                         out.accept(ModItems.CONFETTI.get());
                         out.accept(ModItems.HANG_GLIDER.get());
                         out.accept(ModItems.RAW_PIZZA.get());
@@ -283,6 +283,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEAMBOAT.get());
                         out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.BULLDOZER.get());
+                        out.accept(ModItems.MOWER.get());
                         out.accept(ModItems.STREET_LAMP.get());
                         out.accept(ModItems.LIGHTHOUSE.get());
                         List.of(ModItems.SLEDGE, ModItems.SKATES, ModItems.SNOWBALL_GUN).forEach(out::accept);

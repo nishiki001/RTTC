@@ -774,6 +774,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.bulldozer.deeper", "One block deeper");
         add("message.rttc.bulldozer.up", "Blade up");
         add("message.rttc.bulldozer.full", "The hold is full");
+        add("block.rttc.lawn", "Lawn");
+        add("item.rttc.mower", "Ride-on Mower");
+        add("entity.rttc.mower", "Ride-on Mower");
+        add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");
+        add("message.rttc.mower.down", "Mowing");
+        add("message.rttc.mower.up", "Deck up");
         add("item.rttc.sledge", "Sledge");
         add("item.rttc.bumper_car", "Bumper Car");
         add("entity.rttc.bumper_car", "Bumper Car");

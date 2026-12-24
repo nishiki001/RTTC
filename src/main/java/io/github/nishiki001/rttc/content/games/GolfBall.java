@@ -33,7 +33,7 @@ public class GolfBall extends PlayersBall {
     /** Blocks from the hole to where one has to begin. */
     static final double SHORTEST = 4;
     /** What is left of its speed after each tick on a green, on ice, in sand, anywhere else, and in the air. */
-    private static final double GREEN = 0.98, ICE = 0.99, SAND = 0.8, GROUND = 0.96, AIR = 0.99;
+    private static final double GREEN = 0.98, LAWN = 0.97, ICE = 0.99, SAND = 0.8, GROUND = 0.96, AIR = 0.99;
     private static final double SLIPPERY = 0.9, SLOWEST = 0.008;
     /** What is left when it hits a wall or the ground, and how fast it must fall to jump. */
     private static final double WALL = 0.75, FLOOR = 0.4, JUMPS = 0.15;
@@ -129,7 +129,7 @@ public class GolfBall extends PlayersBall {
     }
 
     private static double roll(BlockState ground) {
-        return ground.is(ModBlocks.GOLF_GREEN) || ground.is(ModBlocks.GOLF_HOLE) ? GREEN : ground.is(BlockTags.SAND) ? SAND : ground.getBlock().getFriction() > SLIPPERY ? ICE : GROUND;
+        return ground.is(ModBlocks.GOLF_GREEN) || ground.is(ModBlocks.GOLF_HOLE) ? GREEN : ground.is(ModBlocks.LAWN) ? LAWN : ground.is(BlockTags.SAND) ? SAND : ground.getBlock().getFriction() > SLIPPERY ? ICE : GROUND;
     }
 
     /** It is lost, so it lies where it was, for one more stroke. */

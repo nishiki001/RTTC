@@ -41,6 +41,8 @@
         1.073
       ],
       "textures": [
+        "rttc:block/lawn_light",
+        "rttc:block/lawn_dark",
         "minecraft:block/grass_block_top",
         "minecraft:block/grass_block_side_overlay",
         "minecraft:block/short_grass",

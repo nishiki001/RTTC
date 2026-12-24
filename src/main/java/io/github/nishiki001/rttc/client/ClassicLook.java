@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,8 +38,8 @@ public final class ClassicLook {
      * grass_color, whose blue is high enough that the lightest shades don't run out of it and turn yellow. Leaves: the brightest pixel (187, spruce 154) becomes white.
      */
     public static final List<BrightenedTextures> BRIGHTENED = List.of(
-            new BrightenedTextures(BrightenedTextures.blockTextures("grass_block_top", "grass_block_side_overlay", "short_grass",
-                    "tall_grass_top", "tall_grass_bottom", "fern", "large_fern_top", "large_fern_bottom"),
+            new BrightenedTextures(Stream.concat(Stream.of(RTTC.id("block/lawn_light"), RTTC.id("block/lawn_dark")), BrightenedTextures.blockTextures("grass_block_top", "grass_block_side_overlay", "short_grass",
+                    "tall_grass_top", "tall_grass_bottom", "fern", "large_fern_top", "large_fern_bottom").stream()).toList(),
                     List.of(1.316F, 1.35F, 1.073F), List.of(1.26F, 0.76F, 1.97F)),
             BrightenedTextures.even(1.364F, "oak_leaves", "birch_leaves", "jungle_leaves", "acacia_leaves", "dark_oak_leaves", "vine"),
             BrightenedTextures.even(1.656F, "spruce_leaves"));
@@ -73,8 +74,8 @@ public final class ClassicLook {
                 .forEach(id -> bright.put(id, event.getTextureGetter().apply(
                         new Material(TextureAtlas.LOCATION_BLOCKS, BrightenedTextures.brightId(id)))));
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
-        for (Block block : BLOCKS) {
-            boolean flatLit = block instanceof LeavesBlock || block == Blocks.GRASS_BLOCK;
+        for (Block block : Stream.concat(BLOCKS.stream(), Stream.of(ModBlocks.LAWN.get())).toList()) {
+            boolean flatLit = block instanceof LeavesBlock || block == Blocks.GRASS_BLOCK || block == ModBlocks.LAWN.get();
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (id, m) -> new ClassicLookModel(m, bright, flatLit));
             }
@@ -87,6 +88,7 @@ public final class ClassicLook {
     }
 
     static void blockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), ModBlocks.LAWN.get());
         // vanilla hardcodes these two; in Classic they follow the biome, shifted a little so the trees stay distinct
         event.register((state, level, pos, tint) -> active && level != null && pos != null
                 ? birch(BiomeColors.getAverageFoliageColor(level, pos)) : FoliageColor.getBirchColor(), Blocks.BIRCH_LEAVES);
@@ -96,7 +98,7 @@ public final class ClassicLook {
 
     static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> FastColor.ARGB32.opaque(active ? GRASS : GrassColor.getDefaultColor()),
-                Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.TALL_GRASS, Blocks.LARGE_FERN);
+                Blocks.GRASS_BLOCK, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.TALL_GRASS, Blocks.LARGE_FERN, ModBlocks.LAWN.get());
         event.register((stack, tint) -> FastColor.ARGB32.opaque(active ? FOLIAGE : FoliageColor.getDefaultColor()),
                 Blocks.OAK_LEAVES, Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES, Blocks.DARK_OAK_LEAVES, Blocks.VINE);
         event.register((stack, tint) -> FastColor.ARGB32.opaque(active ? birch(FOLIAGE) : FoliageColor.getBirchColor()), Blocks.BIRCH_LEAVES);

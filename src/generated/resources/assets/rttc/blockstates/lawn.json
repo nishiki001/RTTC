@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "dark=false": {
+      "model": "rttc:block/lawn"
+    },
+    "dark=true": {
+      "model": "rttc:block/lawn_dark"
+    }
+  }
+}
