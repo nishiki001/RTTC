@@ -28,6 +28,11 @@ public interface KineticMachine {
         return 0;
     }
 
+    /** For a machine that is content with less: how much it takes, in Nm, of what the others leave. It never stops the shafts. */
+    default int takes() {
+        return 0;
+    }
+
     /** What to tell the player instead of the power on the shafts, or null. */
     @Nullable
     default Component details() {

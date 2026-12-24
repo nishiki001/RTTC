@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
@@ -9,6 +10,7 @@ import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -689,14 +691,39 @@ public final class ElectricTests {
         h.runAfterDelay(30, () -> {
             var network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
             h.assertTrue(alternator.store() == terminal.energy, "should find its terminal");
-            h.assertTrue(network.demand() == AlternatorBlockEntity.POWER, "should want 16000 Nm, wants " + network.demand());
+            h.assertTrue(alternator.takes() == AlternatorBlockEntity.POWER && network.demand() == 0, "should want 16000 Nm, but not hold anything up");
             terminal.energy.set(terminal.energy.capacity());
             h.runAfterDelay(5, () -> {
-                h.assertTrue(alternator.demand() == 0, "should rest when it is full");
+                h.assertTrue(alternator.takes() == 0, "should rest when it is full");
                 terminal.energy.set(0);
                 h.setBlock(at.above(), Blocks.AIR);
                 h.runAfterDelay(25, () -> {
-                    h.assertTrue(alternator.demand() == 0 && alternator.store() == null, "should stop when something is missing");
+                    h.assertTrue(alternator.takes() == 0 && alternator.store() == null, "should stop when something is missing");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** A single steam engine is an eighth of what it wants, and a saw on the same shaft comes first. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void alternatorMakesDoWithLess(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 2), gearbox = at.north();
+        build(h, at, ModBlocks.ALTERNATOR.get());
+        h.setBlock(gearbox, ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+        h.setBlock(gearbox.above(), ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        h.setBlock(gearbox.above(2), ModBlocks.GEARBOXES.get(KineticMaterial.IRON).get());
+        TestPower.turn(h, gearbox.above(2));
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(AlternatorBlock.TERMINAL));
+        h.runAfterDelay(40, () -> {
+            double before = terminal.energy.energy();
+            h.runAfterDelay(10, () -> {
+                near(h, terminal.energy.energy() - before, AlternatorBlockEntity.WATTS * 4 / 8 / 2.0, "an eighth of its power for half a second");
+                h.setBlock(gearbox.west(), ModBlocks.SAW.get());
+                h.runAfterDelay(5, () -> {
+                    var network = KineticNetworks.at(h.getLevel(), h.absolutePos(gearbox));
+                    int left = 2000 - SawBlockEntity.POWER;
+                    h.assertTrue(network.isTurning() && network.demand() == 2000 && Math.abs(network.share() * AlternatorBlockEntity.POWER - left) < 1, "the saw comes first: " + network.share());
                     h.succeed();
                 });
             });

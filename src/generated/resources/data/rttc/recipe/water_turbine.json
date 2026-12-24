@@ -15,7 +15,7 @@
       "tag": "c:plates/steel"
     },
     "W": {
-      "item": "rttc:copper_winding"
+      "item": "rttc:steel_shaft"
     }
   },
   "pattern": [

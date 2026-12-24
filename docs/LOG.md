@@ -167,10 +167,10 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** a very large network over thousands of blocks.
 
 ### Dam and Water Turbine
-- **What:** a multiblock at the foot of a dam that makes up to 20 kW without fuel. The larger the lake and the higher the water, the more.
-- **Also:** a runner turns behind the glass, and the water shoots out in front. Several turbines share a lake.
-- **How to get it:** two Water Wheels, a Machine Casing, a Copper Winding, a Circuit and Steel Plates; the rest are casings, Iron Bars and Hardened Glass.
-- **Not tried by hand:** a natural lake or the sea behind it.
+- **What:** a steel wheel, 9 blocks across, in front of a dam. Water runs out of the lake through a flume, pours over the wheel and falls into the pool with spray and mist. Up to 16000 Nm on its shaft, for one alternator (24 kW with copper coils). The larger the lake and the higher the water, the more.
+- **Also:** the dam can be on either side of the bearing. An alternator now makes do with less than 16000 Nm.
+- **How to get it:** two water wheels, steel and a circuit, plus casings and stone bricks.
+- **Not tried by hand:** listening to it, and two wheels side by side at one lake.
 
 ### No Dead Ends
 - **What:** a test that plays through the whole mod on paper, from the first tree to the last item, with only what a Classic world has.
@@ -340,9 +340,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** a large reactor with eight turbines and two towers.
 
 ### Wind Turbine
-- **What:** three white blades on a mast of 12, 18 or 24 blocks. Up to 15 kW without any fuel.
+- **What:** three white blades on a mast of 12, 18 or 24 blocks. Up to 10000 Nm on a shaft without any fuel, and an alternator makes 15 kW of that.
 - **Also:** the same wind as for windmills, so height, free air and distance to others count. It brakes in a thunderstorm.
-- **How to get it:** with electricity: two windmills, steel plates, a circuit and a copper winding, and white concrete for the mast.
+- **How to get it:** with electricity: two windmills, steel plates, a circuit and a steel shaft, and white concrete for the mast.
 - **Not tried by hand:** a whole wind farm on a mountain ridge.
 
 ### Electricity Meter

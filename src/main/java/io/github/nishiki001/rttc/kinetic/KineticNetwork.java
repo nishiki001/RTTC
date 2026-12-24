@@ -30,6 +30,7 @@ public final class KineticNetwork extends BlockNetwork {
 
     private long updated = Long.MIN_VALUE;
     private int supply, demand, speed, shownSpeed;
+    private double share;
     private boolean stuck, mismatched, turning, reversedX, reversedZ;
     private boolean shown; // whether the blocks have been told how they turn
     @Nullable
@@ -89,6 +90,11 @@ public final class KineticNetwork extends BlockNetwork {
         return this.demand;
     }
 
+    /** Which part, from 0 to 1, the machines that are content with less get of what they {@link KineticMachine#takes take}. */
+    public double share() {
+        return this.share;
+    }
+
     /** What the weakest part takes, in Nm. */
     public int limit() {
         return this.limit;
@@ -111,7 +117,7 @@ public final class KineticNetwork extends BlockNetwork {
             return;
         }
         this.updated = now;
-        int made = 0, alongX = 0, alongZ = 0, needed = this.load, speed = 0;
+        int made = 0, alongX = 0, alongZ = 0, needed = this.load, wanted = 0, speed = 0;
         boolean pushed = false, mismatched = false;
         for (BlockPos pos : this.machines) {
             LevelChunk chunk = KineticNetworks.loadedChunk(this.level, pos);
@@ -135,11 +141,14 @@ public final class KineticNetwork extends BlockNetwork {
                     alongZ += direction * power;
                 }
                 needed += machine.demand();
+                wanted += machine.takes();
             }
         }
         made += Math.abs(alongX) + Math.abs(alongZ);
         this.supply = isTooLong() || mismatched ? 0 : made;
-        this.demand = needed;
+        int left = Math.clamp(this.supply - needed, 0, wanted);
+        this.demand = needed + left;
+        this.share = wanted == 0 ? 0 : (double) left / wanted;
         this.stuck = pushed && made == 0;
         this.mismatched = mismatched;
         this.speed = mismatched ? 0 : speed;

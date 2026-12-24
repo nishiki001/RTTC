@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.electric;
 
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -33,6 +34,22 @@ public class AlternatorBlockEntity extends GeneratorBlockEntity implements Panel
     @Override
     int watts() {
         return this.coils;
+    }
+
+    /** Wind and water don't always bring all of it, so it makes do with what there is. */
+    @Override
+    public int demand() {
+        return 0;
+    }
+
+    @Override
+    public int takes() {
+        return wants();
+    }
+
+    @Override
+    double share(KineticNetwork network) {
+        return network.share();
     }
 
     @Nullable

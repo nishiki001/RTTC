@@ -43,20 +43,22 @@ Some heights with everything else perfect:
 |---|---|---|
 | Steel Plate | Circuit | Steel Plate |
 | Windmill | Machine Casing | Windmill |
-| Steel Plate | Copper Winding | Steel Plate |
+| Steel Plate | Steel Shaft | Steel Plate |
 
-**Up to 15 kW out of nothing but wind**, with 1000 V and without a shaft. The mast is **12, 18 or 24 blocks** of white concrete on a foot of machine casing, with one more casing on the top. The blades come by themselves when it is whole, 13 blocks across, right above the front block.
+**A windmill for a whole factory: up to 10000 Nm at 2 rad/s.** The mast is **12, 18 or 24 blocks** of white concrete on a foot of 8 machine casings, with one more casing on the top. The blades come by themselves when it is whole, 13 blocks across, right above the front block. The shaft comes out of the front block, too.
+
+An [alternator](Electricity.md#alternator) makes **15 kW** of that with copper coils, and 19.6 kW with the best ones. Use steel shafts: bronze breaks at 8000 Nm.
 
 ![Wind turbines on a hill](images/wind_turbines.png)
 
-It uses [the formula above](#the-formula) with 15 kW instead of 600 Nm, and these differences:
+It uses [the formula above](#the-formula) with 10000 Nm instead of 600, and these differences:
 
-- What counts is the height of the **blades**, 13, 19 or 25 blocks above the front block. On flat land at y = 64 with the highest mast that is 7 to 10 kW, depending on the gusts, and on a mountain more.
+- What counts is the height of the **blades**, 13, 19 or 25 blocks above the front block. On flat land at y = 64 with the highest mast that is 4500 to 6400 Nm, depending on the gusts, and on a mountain more.
 - It looks for free air 5 blocks left, right and above its middle. The mast doesn't disturb it.
 - In a **thunderstorm it brakes** and makes nothing. Nothing breaks.
-- Windmills and wind turbines take each other's wind, so keep them 32 blocks apart.
+- Windmills and wind turbines take each other's wind, so keep them 32 blocks apart. They can share a shaft, because they turn at the same speed.
 
-Gusts come and go: put an [accumulator](Electricity.md#accumulator) behind a transformer. The cable connects to the **Power Terminal** at the back of the foot. Right-click the front block to see every part of the formula.
+Gusts come and go. The alternator doesn't mind and makes less for a while, but other machines on the shaft stop if they get too little. Right-click the front block to see every part of the formula.
 
 ## Kite
 

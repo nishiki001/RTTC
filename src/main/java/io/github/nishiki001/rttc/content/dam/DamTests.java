@@ -1,11 +1,14 @@
 package io.github.nishiki001.rttc.content.dam;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.electric.ElectricTests;
-import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.electric.AlternatorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.KineticNetwork;
+import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
@@ -16,82 +19,88 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class DamTests {
     private static final String EMPTY = "empty";
-    /** The controller, which faces north, and the first block of water at its foot. */
-    private static final BlockPos AT = new BlockPos(3, 3, 1), WATER = new BlockPos(3, 2, 4);
+    /** The bearing, which faces north, so the wheel is south of it. High above the other tests, because it is larger than their rooms. */
+    private static final BlockPos AT = new BlockPos(3, 30, 1);
+    /** The first block of water behind the grates, from the bearing with the dam in the east. */
+    private static final BlockPos WATER = new BlockPos(6, 5, 2);
 
     private DamTests() {}
 
+    /** A wheel with the dam in the east or, as its other size, in the west. */
+    private static WaterTurbineBlockEntity wheel(GameTestHelper h, int size) {
+        WaterTurbineBlock.SIZES.get(size).forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(AT, ModBlocks.WATER_TURBINE.get());
+        return h.getBlockEntity(AT);
+    }
+
     /** A shaft of water, one block wide and so many high, in stone. */
-    private static void lake(GameTestHelper h, int high) {
-        for (int x = 2; x <= 4; x++) {
-            for (int y = 1; y <= 5; y++) {
-                for (int z = 4; z <= 5; z++) {
-                    BlockPos pos = new BlockPos(x, y, z);
-                    boolean water = x == 3 && z == 4 && y >= 2 && y < 2 + high;
-                    h.setBlock(pos, water ? Blocks.WATER : Blocks.STONE);
-                }
+    private static void lake(GameTestHelper h, int size, int high) {
+        BlockPos middle = AT.offset(size == 0 ? WATER.getX() : -WATER.getX(), WATER.getY(), WATER.getZ());
+        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-1, -1, -1), middle.offset(1, 4, 1))) {
+            boolean water = pos.getX() == middle.getX() && pos.getZ() == middle.getZ() && pos.getY() >= middle.getY() && pos.getY() < middle.getY() + high;
+            if (pos.getY() > middle.getY() || pos.getX() != middle.getX() + (size == 0 ? -1 : 1)) { // where the grates are
+                h.setBlock(pos, water ? Blocks.WATER : Blocks.STONE);
             }
         }
     }
 
-    private static int watts(int height) {
-        return WaterTurbineBlockEntity.WATTS * height / (WaterRights.MOST * WaterRights.HIGHEST);
+    private static void remove(GameTestHelper h) {
+        BlockPos.betweenClosed(AT.offset(-8, -5, 0), AT.offset(8, 10, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
     }
 
-    /** Every block counts by its height. It stops when nobody needs power, and when a part is missing. */
-    @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void turbineRunsOnALake(GameTestHelper h) {
-        lake(h, 4);
-        ElectricTests.build(h, AT, ModBlocks.WATER_TURBINE.get());
-        PowerTerminalBlockEntity terminal = h.getBlockEntity(WaterTurbineBlock.terminal(h.getBlockState(AT), AT));
-        h.runAfterDelay(20, () -> {
-            double before = terminal.energy.energy();
-            h.runAfterDelay(20, () -> {
-                double made = terminal.energy.energy() - before;
-                h.assertTrue(Math.abs(made - watts(1 + 2 + 3 + 4)) < 1, "should make " + watts(10) + " W, not " + made);
-                h.assertTrue(h.getBlockState(AT).getValue(WaterTurbineBlock.LIT), "and turn");
-                terminal.energy.set(terminal.energy.capacity());
-                h.runAfterDelay(3, () -> {
-                    h.assertTrue(!h.getBlockState(AT).getValue(WaterTurbineBlock.LIT), "stands still when it is full");
-                    terminal.energy.set(0);
-                    h.setBlock(AT.south(2), Blocks.STONE);
-                    h.runAfterDelay(25, () -> {
-                        double energy = terminal.energy.energy();
-                        h.runAfterDelay(10, () -> {
-                            h.assertTrue(terminal.energy.energy() == energy, "stands still without a grate");
-                            h.succeed();
-                        });
-                    });
-                });
-            });
-        });
-    }
-
-    @GameTest(template = EMPTY)
-    public static void turbineNeedsWaterAndAWayOut(GameTestHelper h) {
-        lake(h, 0);
-        ElectricTests.build(h, AT, ModBlocks.WATER_TURBINE.get());
-        PowerTerminalBlockEntity terminal = h.getBlockEntity(WaterTurbineBlock.terminal(h.getBlockState(AT), AT));
-        h.runAfterDelay(10, () -> {
-            h.assertTrue(terminal.energy.energy() == 0, "nothing without water");
-            lake(h, 4);
-            h.setBlock(WaterTurbineBlock.outlet(h.getBlockState(AT), AT), Blocks.STONE);
-            h.setBlock(AT, Blocks.AIR); // a new one looks at once
-            ElectricTests.build(h, AT, ModBlocks.WATER_TURBINE.get());
-            PowerTerminalBlockEntity other = h.getBlockEntity(WaterTurbineBlock.terminal(h.getBlockState(AT), AT));
-            h.runAfterDelay(10, () -> {
-                h.assertTrue(other.energy.energy() == 0, "nothing while the water can't run off");
+    /** Every block counts by its height above the foot, 11 for the lowest that reaches the grates. */
+    @GameTest(template = EMPTY, batch = "dam_left", timeoutTicks = 200)
+    public static void wheelTurnsUnderALake(GameTestHelper h) {
+        lake(h, 0, 4);
+        WaterTurbineBlockEntity wheel = wheel(h, 0);
+        int all = WaterTurbineBlockEntity.power(11 + 12 + 13 + 14);
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(wheel.supply() == all && wheel.size() == 0 && wheel.problem() == null, "should make " + all + " Nm, not " + wheel.supply());
+            KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(AT));
+            h.assertTrue(network.speed() == 2 && h.getBlockState(AT).getValue(KineticPart.TURNING), "and turn at 2 rad/s");
+            WaterTurbineBlockEntity loaded = new WaterTurbineBlockEntity(wheel.getBlockPos(), wheel.getBlockState());
+            loaded.loadCustomOnly(wheel.saveCustomOnly(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.assertTrue(loaded.supply() == all, "should still turn after loading");
+            h.setBlock(AT.offset(-3, 0, 2), Blocks.STONE);
+            h.runAfterDelay(35, () -> {
+                h.assertTrue(wheel.supply() == 0 && !wheel.isWhole() && !h.getBlockState(AT).getValue(KineticPart.TURNING), "stands still with something in its way");
+                remove(h);
                 h.succeed();
             });
         });
     }
 
+    /** The mirror image is just as good. Without water it says so. */
+    @GameTest(template = EMPTY, batch = "dam_right", timeoutTicks = 200)
+    public static void wheelTurnsTheOtherWayRound(GameTestHelper h) {
+        lake(h, 1, 0);
+        WaterTurbineBlockEntity wheel = wheel(h, 1);
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(wheel.isWhole() && wheel.size() == 1, "should know on which side the dam is");
+            h.assertTrue(wheel.supply() == 0 && wheel.problem() != null, "nothing without water");
+            lake(h, 1, 2);
+            wheel.lookAround(h.getLevel());
+            h.assertTrue(wheel.supply() == WaterTurbineBlockEntity.power(11 + 12) && wheel.problem() == null, "should have found the water, makes " + wheel.supply());
+            remove(h);
+            h.succeed();
+        });
+    }
+
+    /** As much as an alternator takes, from the largest lake. */
+    @GameTest(template = EMPTY)
+    public static void largestLakeFillsAnAlternator(GameTestHelper h) {
+        h.assertTrue(WaterTurbineBlockEntity.power(WaterRights.MOST * WaterRights.HIGHEST) == AlternatorBlockEntity.POWER, "should be exactly enough");
+        h.succeed();
+    }
+
     /** Each block of water works for one turbine only, and for another one when that is gone. */
     @GameTest(template = EMPTY)
     public static void turbinesShareALake(GameTestHelper h) {
-        lake(h, 3);
+        for (BlockPos pos : BlockPos.betweenClosed(2, 1, 3, 4, 5, 5)) {
+            h.setBlock(pos, pos.getX() == 3 && pos.getZ() == 4 && pos.getY() >= 2 && pos.getY() <= 4 ? Blocks.WATER : Blocks.STONE);
+        }
         WaterRights rights = WaterRights.of(h.getLevel());
-        BlockPos water = h.absolutePos(WATER), one = h.absolutePos(AT), other = one.east();
+        BlockPos water = h.absolutePos(new BlockPos(3, 2, 4)), one = h.absolutePos(new BlockPos(3, 3, 1)), other = one.east();
         WaterRights.Lake all = new WaterRights.Lake(3, 6, true), nothing = new WaterRights.Lake(0, 0, true);
         h.runAfterDelay(2, () -> {
             h.assertTrue(rights.take(h.getLevel(), one, water.getY(), List.of(water)).equals(all), "the first takes all");

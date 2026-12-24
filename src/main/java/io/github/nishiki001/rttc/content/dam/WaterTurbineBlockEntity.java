@@ -1,85 +1,53 @@
 package io.github.nishiki001.rttc.content.dam;
 
-import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricBlock;
-import io.github.nishiki001.rttc.kinetic.Spin;
-import io.github.nishiki001.rttc.machine.Described;
-import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.machine.Panelled;
-import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
+import io.github.nishiki001.rttc.kinetic.LargeRotorBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 
-/** Makes the more the larger the lake is and the higher it stands. The water stays where it is. While nobody needs power it doesn't even look. */
-public class WaterTurbineBlockEntity extends BlockEntity implements Panelled, ElectricBlock.Ticking, Described {
-    /** With {@link WaterRights#MOST} blocks of water, all of them {@link WaterRights#HIGHEST} above it. */
-    public static final int WATTS = 20_000;
-    private static final int LOOK = 200;
+/** Makes the more the larger the lake is and the higher it stands. The water stays where it is. */
+public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
+    /** In Nm, with {@link WaterRights#MOST} blocks of water, all of them {@link WaterRights#HIGHEST} above its foot: as much as an alternator takes. */
+    public static final int POWER = 16_000;
+    private static final int SPEED = 2, LAKE_INTERVAL = 200, ROAR_INTERVAL = 30;
 
-    private final MultiblockWatch watch = new MultiblockWatch(WaterTurbineBlock.PATTERN);
-    /** On the client. */
-    public final Spin spin = new Spin(12);
-    private int watts, blocks;
-    private boolean charging = true, blocked;
-    private long nextLook;
+    private int blocks;
 
     public WaterTurbineBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.WATER_TURBINE.get(), pos, state);
+        super(ModBlockEntities.WATER_TURBINE.get(), pos, state, SPEED, LAKE_INTERVAL, 1.5F);
     }
 
     @Override
-    public void serverTick() {
-        ServerLevel level = (ServerLevel) this.level;
-        PowerTerminalBlockEntity terminal = terminal();
-        boolean lit = false;
-        if (terminal != null) {
-            this.charging = terminal.energy.needsMore(this.charging);
-            if (this.charging) {
-                if (level.getGameTime() >= this.nextLook) {
-                    this.nextLook = level.getGameTime() + LOOK;
-                    look(level);
-                }
-                if (this.watts > 0 && !this.blocked) {
-                    terminal.energy.add(this.watts / 20.0);
-                    level.blockEntityChanged(terminal.getBlockPos());
-                    lit = true;
-                }
-            }
+    protected int look(ServerLevel level) {
+        WaterRights.Lake lake = WaterRights.of(level).take(level, this.worldPosition, WaterTurbineBlock.bottom(this.worldPosition),
+                WaterTurbineBlock.intakes(getBlockState(), this.worldPosition, size()));
+        int power = power(lake.height());
+        if (!lake.whole() && power <= supply()) {
+            return -1; // what it knew before still holds
         }
-        if (getBlockState().getValue(WaterTurbineBlock.LIT) != lit) {
-            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(WaterTurbineBlock.LIT, lit));
-        }
+        this.blocks = lake.blocks();
+        return power;
     }
 
-    private PowerTerminalBlockEntity terminal() {
-        return PowerTerminalBlockEntity.of(this.level, this.watch, this.worldPosition, getBlockState().getValue(WaterTurbineBlock.FACING), WaterTurbineBlock.terminal(getBlockState(), this.worldPosition));
-    }
-
-    private void look(ServerLevel level) {
-        BlockPos outlet = WaterTurbineBlock.outlet(getBlockState(), this.worldPosition);
-        BlockState out = level.getBlockState(outlet);
-        this.blocked = level.isLoaded(outlet) && (out.isCollisionShapeFullBlock(level, outlet) || out.getFluidState().isSourceOfType(Fluids.WATER));
-        WaterRights.Lake lake = WaterRights.of(level).take(level, this.worldPosition, this.worldPosition.getY() - 1, WaterTurbineBlock.intakes(getBlockState(), this.worldPosition));
-        int watts = (int) ((long) WATTS * lake.height() / (WaterRights.MOST * WaterRights.HIGHEST));
-        if (lake.whole() || watts > this.watts) { // or what it knew before still holds
-            this.watts = watts;
-            this.blocks = lake.blocks();
-            setChanged();
-        }
+    static int power(int height) {
+        return (int) ((long) POWER * height / (WaterRights.MOST * WaterRights.HIGHEST));
     }
 
     @Override
-    public Component describe() {
-        return this.blocked ? Component.translatable("message.rttc.water_turbine.blocked")
-                : this.watts == 0 ? Component.translatable("message.rttc.water_turbine.no_water")
-                : Component.translatable("message.rttc.water_turbine." + (this.charging ? "running" : "idle"), this.watts, this.blocks);
+    protected void shapeChanged(ServerLevel level) {
+        if (!isWhole()) {
+            WaterRights.of(level).release(this.worldPosition);
+        }
     }
 
     @Override
@@ -90,22 +58,46 @@ public class WaterTurbineBlockEntity extends BlockEntity implements Panelled, El
         }
     }
 
+    @Nullable
+    @Override
+    public Component problem() {
+        return isWhole() && supply() == 0 ? Component.translatable("message.rttc.water_turbine.no_water") : null;
+    }
+
+    @Nullable
+    @Override
+    public Component details() {
+        return supply() == 0 ? null : Component.translatable("message.rttc.water_turbine.running", supply(), this.blocks);
+    }
+
+    /** Spray along the edge of the wheel, and mist where the water comes down. */
+    @Override
+    protected void turning() {
+        RandomSource random = this.level.random;
+        Direction away = WaterTurbineBlock.toDam(getBlockState(), size()).getOpposite(), across = away.getClockWise();
+        double x = hub().getX() + 0.5, y = hub().getY() + 0.5, z = hub().getZ() + 0.5;
+        for (int i = 0; i < 10; i++) {
+            double out = 4 + 1.6 * random.nextDouble(), aside = 4 * (random.nextDouble() - 0.5);
+            this.level.addAlwaysVisibleParticle(i < 4 ? ParticleTypes.CLOUD : ParticleTypes.SPLASH, x + away.getStepX() * out + across.getStepX() * aside, y - 5.3 + 0.6 * random.nextDouble(),
+                    z + away.getStepZ() * out + across.getStepZ() * aside, away.getStepX() * 0.06, 0.03 + 0.05 * random.nextDouble(), away.getStepZ() * 0.06);
+        }
+        double angle = random.nextDouble() * Math.PI / 2, out = 4.5 * Math.sin(angle), aside = 2.8 * (random.nextDouble() - 0.5);
+        this.level.addParticle(ParticleTypes.SPLASH, x + away.getStepX() * out + across.getStepX() * aside, y + 4.6 * Math.cos(angle), z + away.getStepZ() * out + across.getStepZ() * aside,
+                away.getStepX() * 0.1, 0.1, away.getStepZ() * 0.1);
+        if (Math.floorMod(this.level.getGameTime() + this.worldPosition.hashCode(), ROAR_INTERVAL) == 0) {
+            this.level.playLocalSound(x + away.getStepX() * 4, y - 4, z + away.getStepZ() * 4, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, 2, 0.6F + 0.15F * random.nextFloat(), false);
+        }
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("watts", this.watts);
         tag.putInt("blocks", this.blocks);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.watts = tag.getInt("watts");
         this.blocks = tag.getInt("blocks");
-    }
-
-    @Override
-    public void panel(Panel panel) {
-        panel.energy(() -> this.level.getBlockEntity(WaterTurbineBlock.terminal(getBlockState(), this.worldPosition)) instanceof PowerTerminalBlockEntity terminal ? terminal.energy : null);
     }
 }

@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.windpower.WindTurbineBlock;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlockEntity;
 import java.util.List;
 import java.util.stream.Stream;
@@ -11,8 +10,6 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Three blades in front of the top of the mast. Only a whole one has them. */
@@ -28,16 +25,11 @@ final class WindTurbineRenderer extends MovingPartRenderer<WindTurbineBlockEntit
     }
 
     @Override
-    protected Direction facing(BlockState state) {
-        return state.getValue(WindTurbineBlock.FACING);
-    }
-
-    @Override
     public void render(WindTurbineBlockEntity turbine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (!turbine.isWhole()) {
             return;
         }
-        BlockPos hub = WindTurbineBlock.hub(turbine.getBlockPos(), turbine.size());
+        BlockPos hub = turbine.hub();
         int bright = LevelRenderer.getLightColor(turbine.getLevel(), hub);
         pose.pushPose();
         pose.translate(0, hub.getY() - turbine.getBlockPos().getY(), 0);
@@ -70,6 +62,6 @@ final class WindTurbineRenderer extends MovingPartRenderer<WindTurbineBlockEntit
 
     @Override
     public AABB getRenderBoundingBox(WindTurbineBlockEntity turbine) {
-        return new AABB(WindTurbineBlock.hub(turbine.getBlockPos(), turbine.size())).inflate(8);
+        return new AABB(turbine.hub()).inflate(8);
     }
 }

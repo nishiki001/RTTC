@@ -233,6 +233,8 @@ the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1
 | Bottom | Casing, **Terminal**, Casing | Winding, Block of Steel, Winding | Casing, **Alternator**, Casing |
 | Top | 3 Casings | 3 Windings | 3 Casings |
 
+**With less than 16000 Nm it makes less**, instead of stopping like other machines. So a [wind turbine](Wind-Power.md#wind-turbine) or a [water turbine](#water-turbine) can turn it, too. What else is on the shaft comes first, and the alternator gets the rest.
+
 **Better coils** make more out of the same shaft. They go in the places of the Copper Windings, and each one counts for itself, so you can replace them one by one:
 
 | All five | Makes | Of the power it keeps |
@@ -311,30 +313,36 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [F
 
 ## Water Turbine
 
-![A dam with two turbines](images/dam.png)
-
-![Water Turbine](images/structures/water_turbine.png)
+![A dam with its wheel](images/dam.png)
 
 | | | |
 |---|---|---|
 | Steel Plate | Circuit | Steel Plate |
 | Water Wheel | Machine Casing | Water Wheel |
-| Steel Plate | Copper Winding | Steel Plate |
+| Steel Plate | Steel Shaft | Steel Plate |
 
-**Build a dam, and it makes up to 20 kW with 1000 V, forever and without fuel.** It is a multiblock 3 blocks wide, high and deep, which stands at the foot of the dam. You also need 18 Machine Casings, 3 Iron Bars, 2 [Hardened Glass](Factory.md#hardened-glass) and a Power Terminal.
+**Build a dam, and the lake turns a steel wheel, 9 blocks across, forever and without fuel.** Its shaft gives up to **16000 Nm at 2 rad/s**, just what one [alternator](#alternator) takes: up to 24 kW with copper coils, 31 kW with the best ones.
 
-- The two **Iron Bars at the back** must touch the water, so leave a hole in the dam for them. The one below the front block lets the water out: keep the place in front of it free.
-- The cable connects to the **Power Terminal** in the middle of the top.
-- **Every block of still water counts by how high it is above the bottom of the turbine**, up to 20 blocks high. The highest 1024 blocks count. The water isn't used up.
+![Water Turbine](images/structures/water_turbine.png)
 
-| Lake | How high the water stands | Makes about |
-|---|---|---|
-| 10 x 10 | 5 blocks | 1.5 kW |
-| 20 x 20 | 10 blocks | 9 kW |
-| 32 x 32 | 20 blocks | 20 kW |
+It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine itself is the **bearing** at the end of the axle: the shaft comes out of its front, the wheel is behind it, and the dam may be on its left or its right.
+
+- **Two piers of stone bricks**, 5 high, carry the axle. The wheel itself appears when everything is there.
+- The **flume** on the top is made of casings and begins with the three **Iron Bars**, 11 blocks above the ground. They must touch the water, so leave a hole in the dam there.
+- The place of the wheel and of the falling water must be free. A pool below it is fine, if it isn't higher than the feet of the piers.
+- Take a **steel** shaft: bronze breaks at 8000 Nm. Lead it to the front of an alternator.
+
+**Every block of still water counts by how high it is above the feet of the piers**, up to 20 blocks high. The highest 1024 blocks count. The water isn't used up.
+
+| Lake | How high the water stands | Makes about | With copper coils |
+|---|---|---|---|
+| 10 x 10 | 11 blocks | 5100 Nm | 7.6 kW |
+| 20 x 20 | 11 blocks | 8100 Nm | 12 kW |
+| 32 x 32 | 20 blocks | 16000 Nm | 24 kW |
 
 - Each block of water works for **one turbine only**. Two of them need a lake twice as large to make twice as much.
-- It looks at the lake every 10 seconds. Right-click the front block to see what it makes.
+- It looks at the lake every 10 seconds. Right-click the bearing to see what it makes.
+- It turns as fast as a [wind turbine](Wind-Power.md#wind-turbine), so they can share a shaft, as long as it isn't more than 20000 Nm together.
 - A [Flood Gate](Steam.md#flood-gate) fills a lake for you.
 
 ## Matter Fabricator

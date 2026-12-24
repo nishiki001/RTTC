@@ -305,7 +305,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.tesla_coil.off", "Turned off by redstone");
         add("message.rttc.tesla_coil.empty", "Not charged. It needs 1000 V");
         add("message.rttc.tesla_coil.ready", "Ready to strike");
-        add("jei.rttc.alternator", "Makes 48 kW with 1000 V from a beam engine or a diesel engine: it needs 16000 Nm at its front. Better coils make more of it, up to 62.7 kW. The cable connects to the Power Terminal at the back. Machines for 100 V blow up with 1000 V, so put a Transformer in between.");
+        add("jei.rttc.alternator", "Makes 48 kW with 1000 V from a beam engine or a diesel engine, with 16000 Nm at its front. With less, for example from a wind or water turbine, it makes less. Better coils make more of it, up to 62.7 kW. The cable connects to the Power Terminal at the back. Machines for 100 V blow up with 1000 V, so put a Transformer in between.");
         add("jei.rttc.power_terminal", "The place on an Alternator where the cable connects. It gives 1000 V.");
         add("jei.rttc.transformer", "Changes 1000 V at the marked side into 100 V at all others, up to 10 kW. With a redstone signal it makes 1000 V from 100 V. Cables lose only a tenth as much with 1000 V.");
         add("jei.rttc.power_switch", "Right-click it to cut the cable or connect it again. A redstone signal cuts it, too.");
@@ -334,15 +334,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("block.rttc.water_turbine", "Water Turbine");
         add("block.rttc.wind_turbine", "Wind Turbine");
-        add("message.rttc.wind_turbine.factors", "%s W: height %s%%, space %s%%, neighbours %s%%, weather %s%%, gusts %s%%");
         add("message.rttc.wind_turbine.storm", "Its brakes are on until the storm is over");
-        add("message.rttc.wind_turbine.looking", "Looking for the wind");
-        add("jei.rttc.wind_turbine", "Makes up to 15 kW with 1000 V, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. The cable connects to the Power Terminal at the back of its foot.");
+        add("jei.rttc.wind_turbine", "Up to 10000 Nm at 2 rad/s, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. A steel shaft leads from its front to an Alternator.");
         add("message.rttc.water_turbine.no_water", "There is no water behind the grates, or it works for another turbine");
-        add("message.rttc.water_turbine.blocked", "The water can't run off: clear the place in front of the lower grate");
-        add("message.rttc.water_turbine.running", "Makes %s W out of %s blocks of water");
-        add("message.rttc.water_turbine.idle", "Nobody needs power. It could make %s W out of %s blocks of water");
-        add("jei.rttc.water_turbine", "Stands at the foot of a dam, with the grates at its back in the water. It makes up to 20 kW with 1000 V: the more the larger the lake is, and the higher the water stands above it. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. The cable connects to the Power Terminal on the top.");
+        add("message.rttc.water_turbine.running", "%s Nm out of %s blocks of water");
+        add("jei.rttc.water_turbine", "A steel wheel 9 blocks across, in front of a dam: the lake must stand at the grates, 11 blocks above the ground. Up to 16000 Nm at 2 rad/s: the more the larger the lake is, and the higher it stands. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. This block is the bearing, with the wheel behind it and the dam on the left or right. A steel shaft leads from it to an Alternator.");
         add("gui.rttc.reactor.heat", "Heat: %s%%");
         add("gui.rttc.reactor.water", "Water: %s%%");
         add("gui.rttc.reactor.steam", "%s mB/s of steam: %s turbines");

@@ -457,6 +457,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
         ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
+        BlockModelBuilder bucket = part("water_turbine_bucket", "steel_block").texture("blade", mcLoc("block/iron_block")); // one of 16, with its piece of the wheel
+        for (int z : new int[] {-14, 28}) {
+            largeBox(bucket, "#metal", -3, -2, z, 19, 9, z + 2);
+            largeBox(bucket, "#metal", -5.5F, 9, z, 21.5F, 21, z + 2);
+        }
+        largeBox(bucket, "#metal", -1.5F, -2, -12, 17.5F, 0, 28);
+        largeBox(bucket, "#blade", 7, 0, -12, 9, 20, 28);
+        largeBox(bucket, "#blade", 9, 18, -12, 14, 20, 28);
+        BlockModelBuilder spokes = part("water_turbine_spokes", "steel_block"); // on both sides
+        largeBox(spokes, "#metal", 5, -14, -13, 11, 28, -10);
+        largeBox(spokes, "#metal", 5, -14, 26, 11, 28, 29);
+        largeBox(part("water_turbine_axle", "steel_block"), "#metal", 2, 2, -16, 14, 14, 32);
         windTurbine();
         for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
             box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);

@@ -37,6 +37,11 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
         return new EnergyStore(watts * TOP_SPEED * 2, watts * TOP_SPEED / 20.0);
     }
 
+    /** Which part of its power it gets while everything turns. */
+    double share(KineticNetwork network) {
+        return 1;
+    }
+
     /** What it fills now, or null while it can't work. */
     @Nullable
     abstract EnergyStore store();
@@ -46,6 +51,11 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
 
     @Override
     public int demand() {
+        return wants();
+    }
+
+    /** Its power while there is room, in Nm. */
+    final int wants() {
         return this.charging && this.level != null && this.level.getGameTime() - this.lastTick <= 1 ? this.power : 0;
     }
 
@@ -54,7 +64,7 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
     public Component details() {
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
         return network == null || network.speed() == 0 ? null
-                : this.charging ? Component.translatable("message.rttc.dynamo.running", watts() * network.speed()) : Component.translatable("message.rttc.dynamo.idle");
+                : this.charging ? Component.translatable("message.rttc.dynamo.running", (int) (watts() * network.speed() * share(network))) : Component.translatable("message.rttc.dynamo.idle");
     }
 
     void serverTick() {
@@ -68,7 +78,7 @@ abstract class GeneratorBlockEntity extends BlockEntity implements KineticMachin
             KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
             int speed = network == null ? 0 : network.speed();
             if (speed > 0) {
-                store.add(watts() * speed / 20.0);
+                store.add(watts() * speed * share(network) / 20.0);
                 level.blockEntityChanged(storePos());
             }
         }

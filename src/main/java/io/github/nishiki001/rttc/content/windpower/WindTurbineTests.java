@@ -1,15 +1,14 @@
 package io.github.nishiki001.rttc.content.windpower;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.Wind;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -30,43 +29,40 @@ public final class WindTurbineTests {
         BlockPos at = new BlockPos(4, Wind.BEST_HEIGHT - 13 - ground, 3), hub = at.above(13);
         build(h, at, 0, false);
         WindTurbineBlockEntity turbine = h.getBlockEntity(at);
-        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(WindTurbineBlock.TERMINAL));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(terminal.energy.energy() > 0, "should make power")).thenExecute(() -> {
-            BlockState state = h.getBlockState(at);
-            h.assertTrue(state.getValue(WindTurbineBlock.LIT), "should turn");
-            turbine.lookAtWind(h.getLevel());
-            int most = turbine.watts();
-            h.assertTrue(most >= WindTurbineBlockEntity.WATTS * 0.69 && most <= WindTurbineBlockEntity.WATTS, "between the weakest and the strongest gust, made " + most);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(turbine.supply() > 0 && h.getBlockState(at).getValue(KineticPart.TURNING), "should turn")).thenExecute(() -> {
+            turbine.lookAround(h.getLevel());
+            int most = turbine.supply();
+            h.assertTrue(most >= WindTurbineBlockEntity.POWER * 0.69 && most <= WindTurbineBlockEntity.POWER, "between the weakest and the strongest gust, made " + most);
 
             h.setBlock(hub.offset(5, 0, -3), Blocks.STONE); // in one of six lines, with 2 of 16 blocks before it
-            turbine.lookAtWind(h.getLevel());
-            h.assertTrue(turbine.watts() < most * 0.8 && turbine.watts() > most * 0.6, "should miss what a wall takes, made " + turbine.watts() + " of " + most);
+            turbine.lookAround(h.getLevel());
+            h.assertTrue(turbine.supply() < most * 0.8 && turbine.supply() > most * 0.6, "should miss what a wall takes, made " + turbine.supply() + " of " + most);
             h.setBlock(hub.offset(5, 0, -3), Blocks.AIR);
             h.setBlock(hub.above(6), Blocks.STONE);
-            turbine.lookAtWind(h.getLevel());
-            h.assertTrue(turbine.watts() == 0, "something is in the way of the blades");
+            turbine.lookAround(h.getLevel());
+            h.assertTrue(turbine.supply() == 0, "something is in the way of the blades");
             h.setBlock(hub.above(6), Blocks.AIR);
 
             h.setBlock(hub.above(10), ModBlocks.WINDMILL.get()); // across, and its sails come down to the blades
         }).thenIdle(2).thenExecute(() -> {
-            turbine.lookAtWind(h.getLevel());
-            h.assertTrue(turbine.watts() == 0, "should hit the sails of a windmill");
+            turbine.lookAround(h.getLevel());
+            h.assertTrue(turbine.supply() == 0, "should hit the sails of a windmill");
             h.setBlock(hub.above(10), Blocks.AIR);
-            turbine.lookAtWind(h.getLevel());
-            int most = turbine.watts();
+            turbine.lookAround(h.getLevel());
+            int most = turbine.supply();
             h.getLevel().setRainLevel(1);
             h.getLevel().setThunderLevel(1);
-            turbine.lookAtWind(h.getLevel());
-            int storm = turbine.watts();
+            turbine.lookAround(h.getLevel());
+            int storm = turbine.supply();
             h.getLevel().setThunderLevel(0);
-            turbine.lookAtWind(h.getLevel());
-            int rain = turbine.watts();
+            turbine.lookAround(h.getLevel());
+            int rain = turbine.supply();
             h.getLevel().setRainLevel(0);
             h.assertTrue(storm == 0 && Math.abs(rain - most * 1.3) <= 20, "should brake in a storm and make more in the rain, made " + storm + " and " + rain);
 
             h.setBlock(at.south().above(5), Blocks.AIR);
         }).thenIdle(25).thenExecute(() -> {
-            h.assertTrue(!h.getBlockState(at).getValue(WindTurbineBlock.LIT) && !turbine.isWhole(), "should stand still with a hole in its mast");
+            h.assertTrue(!h.getBlockState(at).getValue(KineticPart.TURNING) && !turbine.isWhole(), "should stand still with a hole in its mast");
             build(h, at, 0, true);
         }).thenSucceed();
     }
