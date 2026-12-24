@@ -771,7 +771,7 @@ public final class KineticTests {
 
         BlockPos wall = hub.above(3).east(5);
         h.setBlock(wall, Blocks.STONE); // 4 of 16 blocks left on one of 8 lines
-        makes(h, mill, Wind.space(WindmillBlockEntity.ALL_SPACE - 12, WindmillBlockEntity.ALL_SPACE), 1);
+        makes(h, mill, Wind.space(mill.rotor().allSpace() - 12, mill.rotor().allSpace()), 1);
         h.setBlock(wall, Blocks.AIR);
 
         BlockPos touching = hub.above(8), crossing = hub.offset(2, 0, 2), near = hub.above(16);

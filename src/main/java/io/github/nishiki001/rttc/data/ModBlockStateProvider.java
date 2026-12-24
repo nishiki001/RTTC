@@ -447,6 +447,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
         ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
+        windTurbine();
         for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
             box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);
         }
@@ -634,6 +635,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(sail, 0, "#frame", 7, y, 9, 9, y + 1, 22);
         }
         rotorItem(item);
+    }
+
+    /** The hub, and one blade in three pieces, which the renderer draws one above the other. */
+    private void windTurbine() {
+        ModelFile foot = electricMachine("wind_turbine", "wind_turbine_front");
+        horizontalBlock(ModBlocks.WIND_TURBINE.get(), state -> foot);
+        BlockModelBuilder hub = blade("wind_turbine_hub");
+        box(hub, "#blade", 4, 4, 5, 12, 12, 16);
+        box(hub, "#blade", 5, 5, 3, 11, 11, 5);
+        BlockModelBuilder root = blade("wind_turbine_root"), middle = blade("wind_turbine_middle"), tip = blade("wind_turbine_tip");
+        largeBox(root, "#blade", 6.5F, -8, 8, 9.5F, 2, 11);
+        largeBox(root, "#blade", 4, 2, 9, 12, 24, 10);
+        largeBox(middle, "#blade", 5, -8, 9, 12, 24, 10);
+        largeBox(tip, "#blade", 6, -8, 9, 11, 14, 10);
+        box(tip, "#end", 6, 14, 9, 11, 22, 10);
+        box(tip, "#blade", 7, 22, 9, 10, 24, 10);
+    }
+
+    private BlockModelBuilder blade(String name) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#blade").texture("blade", mcLoc("block/white_concrete")).texture("end", mcLoc("block/red_concrete"));
     }
 
     private BlockModelBuilder windmillModel(String name) {

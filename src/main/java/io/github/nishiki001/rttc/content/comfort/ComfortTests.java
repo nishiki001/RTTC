@@ -285,6 +285,11 @@ public final class ComfortTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
         h.useBlock(at, player);
         h.assertTrue(tank.fish().size() == 2, "lava is no fish");
+        Player creative = h.makeMockPlayer(GameType.CREATIVE);
+        creative.getAbilities().instabuild = true;
+        creative.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COD_BUCKET));
+        h.useBlock(at, creative);
+        h.assertTrue(tank.fish().size() == 3 && creative.getMainHandItem().is(Items.COD_BUCKET) && creative.getInventory().countItem(Items.WATER_BUCKET) == 0, "in creative mode nobody gets buckets for it");
         h.succeed();
     }
 

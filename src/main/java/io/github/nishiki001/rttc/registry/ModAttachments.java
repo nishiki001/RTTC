@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.dam.WaterRights;
 import io.github.nishiki001.rttc.content.electric.SolarFields;
+import io.github.nishiki001.rttc.content.kinetic.WindRotor;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
 import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Timetable;
@@ -12,7 +13,9 @@ import io.github.nishiki001.rttc.content.redstone.SignalNetworks;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -50,9 +53,9 @@ public final class ModAttachments {
             ModRegistries.ATTACHMENT_TYPES.register("signal_networks",
                     () -> AttachmentType.builder(level -> new SignalNetworks((ServerLevel) level)).build());
 
-    /** Server levels only: every loaded windmill, because they take each other's wind. Not saved, they add themselves. */
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> WINDMILLS =
-            ModRegistries.ATTACHMENT_TYPES.register("windmills", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+    /** Server levels only: the hub of every loaded windmill and wind turbine, because they take each other's wind. Not saved, they add themselves. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<BlockPos, WindRotor>>> WIND_ROTORS =
+            ModRegistries.ATTACHMENT_TYPES.register("wind_rotors", () -> AttachmentType.<Map<BlockPos, WindRotor>>builder(() -> new HashMap<>()).build());
 
     /** Server levels only: every projector with a force field. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> FORCE_FIELDS =

@@ -346,3 +346,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** one is enough for four turbines, it needs no power, and its white plume shows from far away.
 - **How to get it:** once you have steam turbines: a controller and 108 blocks of concrete.
 - **Not tried by hand:** a large reactor with eight turbines and two towers.
+
+### Wind Turbine
+- **What:** three white blades on a mast of 12, 18 or 24 blocks. Up to 15 kW without any fuel.
+- **Also:** the same wind as for windmills, so height, free air and distance to others count. It brakes in a thunderstorm.
+- **How to get it:** with electricity: two windmills, steel plates, a circuit and a copper winding, and white concrete for the mast.
+- **Not tried by hand:** a whole wind farm on a mountain ridge.

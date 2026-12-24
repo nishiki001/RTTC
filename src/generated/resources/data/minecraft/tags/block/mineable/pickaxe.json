@@ -1,5 +1,6 @@
 {
   "values": [
+    "rttc:wind_turbine",
     "rttc:cooling_tower",
     "rttc:aquarium",
     "rttc:street_lamp",

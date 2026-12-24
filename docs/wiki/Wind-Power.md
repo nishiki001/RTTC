@@ -23,7 +23,7 @@ In clear weather a windmill makes up to **600 Nm**, three times a water wheel, b
 |---|---|
 | Height | 1 − ((y − 137) / 90)², where y is the height of the axle, and never below 0. Then × 0.9, except at y = 137 and every 7th level from there (130, 123, 144, ...) |
 | Space | (free blocks / 128)². It looks from 3 blocks above, below, left and right of the axle, 16 blocks to the front and 16 to the back. The first solid block or liquid ends each line |
-| Neighbours | 1 / (1 + S). Each other windmill closer than 32 blocks adds 1 − distance / 32 to S |
+| Neighbours | 1 / (1 + S). Each other windmill or [wind turbine](#wind-turbine) closer than 32 blocks adds 1 − distance / 32 to S |
 | Weather | 1 when clear, 1.3 in rain, 2 in a thunderstorm |
 | Gusts | 0.85 + 0.15 × sin(360° × t / 7000), with the world's age t in ticks. A slow wave between 0.7 and 1, about 6 minutes long |
 
@@ -34,6 +34,29 @@ Some heights with everything else perfect:
 | y | 64 | 74 | 88 | 102 | 116 | 130 | **137** | 144 |
 |---|---|---|---|---|---|---|---|---|
 | Nm | 180 | 310 | 420 | 510 | 570 | 600 | **600** | 600 |
+
+## Wind Turbine
+
+![Wind Turbine](images/structures/wind_turbine.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Windmill | Machine Casing | Windmill |
+| Steel Plate | Copper Winding | Steel Plate |
+
+**Up to 15 kW out of nothing but wind**, with 1000 V and without a shaft. The mast is **12, 18 or 24 blocks** of white concrete on a foot of machine casing, with one more casing on the top. The blades come by themselves when it is whole, 13 blocks across, right above the front block.
+
+![Wind turbines on a hill](images/wind_turbines.png)
+
+It uses [the formula above](#the-formula) with 15 kW instead of 600 Nm, and these differences:
+
+- What counts is the height of the **blades**, 13, 19 or 25 blocks above the front block. On flat land at y = 64 with the highest mast that is 7 to 10 kW, depending on the gusts, and on a mountain more.
+- It looks for free air 5 blocks left, right and above its middle. The mast doesn't disturb it.
+- In a **thunderstorm it brakes** and makes nothing. Nothing breaks.
+- Windmills and wind turbines take each other's wind, so keep them 32 blocks apart.
+
+Gusts come and go: put an [accumulator](Electricity.md#accumulator) behind a transformer. The cable connects to the **Power Terminal** at the back of the foot. Right-click the front block to see every part of the formula.
 
 ## Kite
 

@@ -34,6 +34,7 @@ public class CoolingTowerBlockEntity extends BlockEntity implements Panelled, Ha
 
     private final SavedTank water = new SavedTank(this, CAPACITY, f -> f.is(FluidTags.WATER));
     private final SavedTank cooled = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.COOLING_WATER));
+    private boolean leftFirst;
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.cooled);
 
     public CoolingTowerBlockEntity(BlockPos pos, BlockState state) {
@@ -47,23 +48,32 @@ public class CoolingTowerBlockEntity extends BlockEntity implements Panelled, Ha
         }
         ServerLevel level = (ServerLevel) this.level;
         BlockState state = getBlockState();
-        int made = 0;
-        if (CoolingTowerBlock.PATTERN.status(level, this.worldPosition, state.getValue(CoolingTowerBlock.FACING)) == MultiblockPattern.Status.FORMED) {
-            made = this.water.drain(Math.min(RATE, this.cooled.getSpace()), IFluidHandler.FluidAction.EXECUTE).getAmount();
+        boolean works = false;
+        boolean busy = !this.water.isEmpty() || !this.cooled.isEmpty();
+        if (busy && CoolingTowerBlock.PATTERN.status(level, this.worldPosition, state.getValue(CoolingTowerBlock.FACING)) == MultiblockPattern.Status.FORMED) {
+            int made = this.water.drain(Math.min(RATE, this.cooled.getSpace()), IFluidHandler.FluidAction.EXECUTE).getAmount();
             if (made > 0) {
                 this.cooled.fill(new FluidStack(ModFluids.COOLING_WATER, made), IFluidHandler.FluidAction.EXECUTE);
             }
-            Direction side = state.getValue(CoolingTowerBlock.FACING).getClockWise();
-            BlockPos middle = CoolingTowerBlock.middle(state, this.worldPosition);
-            for (int way : new int[] {-CoolingTowerBlock.RADIUS, CoolingTowerBlock.RADIUS}) {
-                if (!this.cooled.isEmpty() && level.getBlockEntity(middle.relative(side, way)) instanceof FluidHatchBlockEntity hatch) {
-                    hatch.push(level, this.cooled);
-                }
+            works = made > 0 | push(level, state);
+        }
+        if (state.getValue(CoolingTowerBlock.LIT) != works) {
+            level.setBlockAndUpdate(this.worldPosition, state.setValue(CoolingTowerBlock.LIT, works));
+        }
+    }
+
+    /** Returns whether anybody took some. Each side is the first one every other time. */
+    private boolean push(ServerLevel level, BlockState state) {
+        this.leftFirst = !this.leftFirst;
+        Direction first = this.leftFirst ? state.getValue(CoolingTowerBlock.FACING).getClockWise() : state.getValue(CoolingTowerBlock.FACING).getCounterClockWise();
+        BlockPos middle = CoolingTowerBlock.middle(state, this.worldPosition);
+        boolean taken = false;
+        for (Direction side : new Direction[] {first, first.getOpposite()}) {
+            if (!this.cooled.isEmpty() && level.getBlockEntity(middle.relative(side, CoolingTowerBlock.RADIUS)) instanceof FluidHatchBlockEntity hatch) {
+                taken |= hatch.push(level, this.cooled);
             }
         }
-        if (state.getValue(CoolingTowerBlock.LIT) != made > 0) {
-            level.setBlockAndUpdate(this.worldPosition, state.setValue(CoolingTowerBlock.LIT, made > 0));
-        }
+        return taken;
     }
 
     @Override

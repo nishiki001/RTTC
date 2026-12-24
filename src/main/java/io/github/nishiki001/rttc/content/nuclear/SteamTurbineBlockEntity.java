@@ -57,7 +57,10 @@ public class SteamTurbineBlockEntity extends BlockEntity implements Panelled, Ha
         if (terminal != null) {
             this.charging = terminal.energy.needsMore(this.charging);
             if (this.charging && this.steam.use(USERS)) {
-                this.cooled = this.cooling.drain(COOLING, IFluidHandler.FluidAction.EXECUTE).getAmount() == COOLING;
+                this.cooled = this.cooling.getFluidAmount() >= COOLING;
+                if (this.cooled) {
+                    this.cooling.drain(COOLING, IFluidHandler.FluidAction.EXECUTE);
+                }
                 terminal.energy.add(watts(rotor) / 20.0);
                 level.blockEntityChanged(terminal.getBlockPos());
                 lit = true;

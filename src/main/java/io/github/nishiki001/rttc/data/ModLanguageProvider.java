@@ -324,6 +324,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuclear_reactor", "Nuclear Reactor");
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("block.rttc.water_turbine", "Water Turbine");
+        add("block.rttc.wind_turbine", "Wind Turbine");
+        add("message.rttc.wind_turbine.factors", "%s W: height %s%%, space %s%%, neighbours %s%%, weather %s%%, gusts %s%%");
+        add("message.rttc.wind_turbine.storm", "Its brakes are on until the storm is over");
+        add("message.rttc.wind_turbine.looking", "Looking for the wind");
+        add("jei.rttc.wind_turbine", "Makes up to 15 kW with 1000 V, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. The cable connects to the Power Terminal at the back of its foot.");
         add("message.rttc.water_turbine.no_water", "There is no water behind the grates, or it works for another turbine");
         add("message.rttc.water_turbine.blocked", "The water can't run off: clear the place in front of the lower grate");
         add("message.rttc.water_turbine.running", "Makes %s W out of %s blocks of water");

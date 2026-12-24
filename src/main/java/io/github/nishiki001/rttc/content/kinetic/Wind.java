@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
  */
 public final class Wind {
     static final int BASE = 600;
-    static final int BEST_HEIGHT = 137;
+    public static final int BEST_HEIGHT = 137;
     /** How many blocks away a windmill still takes wind from another. */
     static final int REACH = 32;
 

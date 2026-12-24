@@ -77,6 +77,19 @@ public final class BumperCarTests {
         }).thenSucceed();
     }
 
+    /** Who drives away from another one, or stands beside it, doesn't bump. */
+    @GameTest(template = "empty")
+    public static void bumperCarsPassEachOther(GameTestHelper h) {
+        floor(h, true);
+        BumperCar car = car(h, 2.5, 2, false), behind = car(h, 2.5, 0.55, false);
+        h.onEachTick(() -> car.drive(1, 0));
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(z(h, car) > 4, "should have driven off, is at " + z(h, car));
+            h.assertTrue(car.bumps() == 0 && behind.bumps() == 0, "nobody ran into anybody");
+            h.succeed();
+        });
+    }
+
     /** An empty one waits until somebody drives, and then it comes. */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void emptyBumperCarsChase(GameTestHelper h) {

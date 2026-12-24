@@ -160,6 +160,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DIESEL_ENGINE.get(), OilRenderers.Engine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), WaterTurbineRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SORTING_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.EXTRACTOR_PIPE.get(), ItemPipeRenderer::new);
@@ -215,6 +216,8 @@ public final class RTTCClient {
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(RotorRenderer.Windmill.HUB);
             e.register(RotorRenderer.Windmill.SAIL);
+            e.register(WindTurbineRenderer.HUB);
+            WindTurbineRenderer.BLADE.forEach(e::register);
             e.register(BellowsRenderer.LEATHER);
             e.register(BellowsRenderer.BOARD);
             e.register(AgitatedVatRenderer.PROPELLER);

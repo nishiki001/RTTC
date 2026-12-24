@@ -286,7 +286,7 @@ public final class NuclearTests {
         FluidStack cold = new FluidStack(ModFluids.COOLING_WATER, 200);
         h.assertTrue(steam.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 0, "not where the steam goes in");
         h.assertTrue(front.fill(new FluidStack(Fluids.WATER, 200), IFluidHandler.FluidAction.EXECUTE) == 0, "warm water is no use");
-        h.assertTrue(front.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 200 && back.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 200, "both corners should lead to the tank");
+        h.assertTrue(front.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 200 && back.fill(cold.copyWithAmount(203), IFluidHandler.FluidAction.EXECUTE) == 203, "both corners should lead to the tank");
         boolean[] measures = {false};
         h.onEachTick(() -> {
             steam.fill(new FluidStack(ModFluids.STEAM, 10_000), IFluidHandler.FluidAction.EXECUTE);
@@ -305,6 +305,7 @@ public final class NuclearTests {
             terminal.energy.set(0);
             measures[0] = true;
             h.runAfterDelay(10, () -> {
+                h.assertTrue(front.fill(new FluidStack(ModFluids.COOLING_WATER, 1000), IFluidHandler.FluidAction.SIMULATE) == 997, "what isn't enough for a tick should stay");
                 h.assertTrue(Math.abs(terminal.energy.energy() - 10 * tick) < tick / 10, "and as much as before when it is used up, made " + terminal.energy.energy() / tick / 10);
                 h.succeed();
             });

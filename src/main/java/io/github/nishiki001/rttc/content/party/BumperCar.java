@@ -12,6 +12,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -37,13 +38,13 @@ public class BumperCar extends DrivenVehicle {
     private static final float TURN = 5;
     private static final double SEAT = 0.3, BACK = -0.2;
     /** From this speed on it is a bump. The other one gets the speed and something on top, and this one a part of that back. */
-    private static final double BUMP_SPEED = 0.1, KICK = 0.25, RECOIL = 0.5, TOUCH = 0.15, KEPT = 0.8;
+    private static final double BUMP_SPEED = 0.1, FASTEST = 0.5, KICK = 0.25, RECOIL = 0.5, TOUCH = 0.15, KEPT = 0.8;
     private static final int BUMP_PAUSE = 10;
     /** For the empty ones: blocks that they see, ticks between two looks, and ticks that they go back when something is in the way. */
     private static final int SIGHT = 16, LOOK_INTERVAL = 20, BACK_TICKS = 12;
 
-    /** The most of the last ticks: on the server, since a car stands still by the time that it touches something. */
-    private double fast;
+    /** How it moved, a little of the last ticks too: on the server, since a car stands still by the time that it touches something. */
+    private Vec3 moved = Vec3.ZERO;
     /** Where it was a tick ago. Not xo: what a driver sends moves it before its tick begins. */
     @Nullable
     private Vec3 last;
@@ -59,27 +60,34 @@ public class BumperCar extends DrivenVehicle {
     public void tick() {
         super.tick();
         if (level() instanceof ServerLevel level) {
-            this.fast = Math.max(this.last == null ? 0 : position().subtract(this.last).horizontalDistance(), this.fast * KEPT);
+            Vec3 now = this.last == null ? Vec3.ZERO : position().subtract(this.last).multiply(1, 0, 1), before = this.moved.scale(KEPT);
             this.last = position();
+            this.moved = now.lengthSqr() > before.lengthSqr() ? now : before;
             if (this.pause > 0) {
                 this.pause--;
-            } else if (this.fast > BUMP_SPEED) {
-                level.getEntitiesOfClass(BumperCar.class, getBoundingBox().inflate(TOUCH), other -> other != this).stream().findFirst().ifPresent(other -> bump(level, other));
+            } else if (this.moved.length() > BUMP_SPEED) {
+                for (BumperCar other : level.getEntitiesOfClass(BumperCar.class, getBoundingBox().inflate(TOUCH), other -> other != this && other.pause == 0)) {
+                    if (speedTowards(other) > BUMP_SPEED && speedTowards(other) >= other.speedTowards(this)) { // or it is the other one's turn
+                        bump(level, other);
+                        break;
+                    }
+                }
             }
         }
     }
 
-    /** Only if this one drives towards the other. */
-    void bump(ServerLevel level, BumperCar other) {
+    /** Never more than a car can do: after a hiccup of the server it may have moved far in one tick. */
+    private double speedTowards(BumperCar other) {
+        return Math.min(FASTEST, this.moved.dot(other.position().subtract(position()).multiply(1, 0, 1).normalize()));
+    }
+
+    private void bump(ServerLevel level, BumperCar other) {
         Vec3 way = other.position().subtract(position()).multiply(1, 0, 1).normalize();
-        if (other.fast > this.fast && other.pause == 0) {
-            return; // that was the other one
-        }
+        double force = speedTowards(other) + KICK;
         this.pause = other.pause = BUMP_PAUSE;
-        double force = this.fast + KICK;
-        other.push(level, way.scale(force));
-        push(level, way.scale(-force * RECOIL));
-        this.fast = other.fast = 0;
+        other.kick(way.scale(force));
+        kick(way.scale(-force * RECOIL));
+        this.moved = other.moved = Vec3.ZERO;
         Vec3 touch = position().lerp(other.position(), 0.5);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, touch.x, touch.y + 0.4, touch.z, 12, 0.2, 0.2, 0.2, 0.2);
         level.playSound(null, touch.x, touch.y, touch.z, SoundEvents.SLIME_BLOCK_FALL, SoundSource.NEUTRAL, 1, 0.7F);
@@ -90,11 +98,11 @@ public class BumperCar extends DrivenVehicle {
     }
 
     /** The driver's own game moves it, so that has to hear of it. */
-    private void push(ServerLevel level, Vec3 motion) {
-        if (getControllingPassenger() == null) {
-            setDeltaMovement(motion);
+    private void kick(Vec3 motion) {
+        if (getControllingPassenger() instanceof ServerPlayer driver) {
+            driver.connection.send(new ClientboundSetEntityMotionPacket(getId(), motion));
         } else {
-            level.getChunkSource().broadcastAndSend(this, new ClientboundSetEntityMotionPacket(getId(), motion));
+            setDeltaMovement(motion);
         }
     }
 

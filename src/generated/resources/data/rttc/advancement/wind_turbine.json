@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:alternator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:wind_turbine"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.wind_turbine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:wind_turbine"
+    },
+    "title": {
+      "translate": "advancements.rttc.wind_turbine.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -117,6 +117,7 @@
     "rttc:steam_turbine",
     "rttc:cooling_tower",
     "rttc:water_turbine",
+    "rttc:wind_turbine",
     "rttc:distillation_tower",
     "rttc:mixing_tank",
     "rttc:seed_press",

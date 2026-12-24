@@ -93,7 +93,7 @@ public class AquariumBlock extends BaseEntityBlock {
             if (tank.add(caught ? AquariumBlockEntity.inBucket(stack, level.random) : stack)) {
                 if (caught) {
                     stack.consume(1, player);
-                } else {
+                } else if (!player.hasInfiniteMaterials()) {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.WATER_BUCKET), false));
                 }
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1, 1);
