@@ -35,7 +35,7 @@ public class WindTurbineBlockEntity extends BlockEntity implements Panelled, Ele
     @Nullable
     private WindRotor.Factors factors; // null until it has looked
     private int watts;
-    private boolean whole, storm;
+    private boolean whole, storm, looked;
     /** Where its rotor is known to the level, or null. */
     @Nullable
     private BlockPos joined;
@@ -61,7 +61,7 @@ public class WindTurbineBlockEntity extends BlockEntity implements Panelled, Ele
         if (Math.floorMod(time, SHAPE_INTERVAL) == 0) {
             lookAtShape(level);
         }
-        if (this.whole && (this.factors == null && Math.floorMod(time, SHAPE_INTERVAL) == 0 || Math.floorMod(time, WIND_INTERVAL) == 0)) {
+        if (this.whole && (!this.looked && Math.floorMod(time, SHAPE_INTERVAL) == 0 || Math.floorMod(time, WIND_INTERVAL) == 0)) {
             lookAtWind(level);
         }
         boolean lit = this.whole && this.watts > 0;
@@ -84,6 +84,8 @@ public class WindTurbineBlockEntity extends BlockEntity implements Panelled, Ele
         if (size() != before || this.whole != whole) {
             this.whole = whole;
             this.factors = null;
+            this.looked = false;
+            this.watts = 0;
             setChanged();
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
@@ -104,11 +106,12 @@ public class WindTurbineBlockEntity extends BlockEntity implements Panelled, Ele
     void lookAtWind(ServerLevel level) {
         WindRotor.Found found = rotor().look(level, WindTurbineBlock.hub(this.worldPosition, size()));
         if (found != null) {
+            this.looked = true;
             this.state = found.state();
             this.factors = found.factors();
             this.storm = level.isThundering();
             this.watts = this.factors == null || this.storm ? 0 : (int) Math.round(WATTS * this.factors.all() / 10) * 10;
-            setChanged();
+            level.blockEntityChanged(this.worldPosition); // only to be saved
         }
     }
 

@@ -281,6 +281,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.electricity_meter.counting", "%s kWh since day %s, %s W now");
         add("message.rttc.electricity_meter.stopped", "Cut off after %s kWh");
         add("message.rttc.electricity_meter.bypassed", "The same cable is on both sides");
+        add("message.rttc.electricity_meter.voltage", "The cable behind it has more volts");
         add("gui.rttc.electricity_meter.graph", "The last %s minutes, up to %s W");
         add("gui.rttc.electricity_meter.no_limit", "No limit");
         add("gui.rttc.electricity_meter.limit", "Limit: %s kWh");

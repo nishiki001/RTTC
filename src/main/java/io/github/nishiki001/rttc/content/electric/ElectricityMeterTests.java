@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -100,10 +101,38 @@ public final class ElectricityMeterTests {
         ElectricityMeterBlockEntity meter = meter(h, Direction.SOUTH);
         h.runAfterDelay(60, () -> {
             h.assertBlockPresent(ModBlocks.ELECTRICITY_METER.get(), METER);
-            h.assertTrue(ElectricNetworks.at(h.getLevel(), h.absolutePos(METER.east())).voltage() == Voltage.HIGH, "should have 1000 V behind it");
+            h.assertTrue(voltageBehind(h) == Voltage.HIGH, "should have 1000 V behind it");
             h.assertTrue(meter.counted() > 900, "the transformer should get its power, counted " + meter.counted());
             h.succeed();
         });
+    }
+
+    /** 100 V before it and 1000 V behind it: it doesn't blow up, and it is no free transformer. Without a cable before it nothing is left of its 1000 V. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void meterSurvivesOtherVoltages(GameTestHelper h) {
+        place(h, TO, ModBlocks.POWER_TERMINAL.get().defaultBlockState());
+        accumulator(h, FROM, 100_000);
+        ElectricityMeterBlockEntity meter = meter(h, Direction.SOUTH);
+        h.runAfterDelay(30, () -> {
+            h.assertBlockPresent(ModBlocks.ELECTRICITY_METER.get(), METER);
+            double counted = meter.counted();
+            h.setBlock(FROM, Blocks.AIR);
+            h.setBlock(TO, Blocks.AIR);
+            place(h, FROM, ModBlocks.POWER_TERMINAL.get().defaultBlockState());
+            h.<PowerTerminalBlockEntity>getBlockEntity(FROM).energy.set(1000);
+            h.runAfterDelay(10, () -> {
+                h.assertTrue(counted == 0 && voltageBehind(h) == Voltage.HIGH, "should have counted nothing, counted " + counted + ", and have 1000 V now");
+                h.setBlock(METER.west(), Blocks.AIR);
+                h.runAfterDelay(5, () -> {
+                    h.assertTrue(voltageBehind(h) == Voltage.LOW, "nothing gives it 1000 V any more");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    private static Voltage voltageBehind(GameTestHelper h) {
+        return ElectricNetworks.at(h.getLevel(), h.absolutePos(METER.east())).voltage();
     }
 
     /** With a cable around it, the power would go in circles and be counted again and again. */

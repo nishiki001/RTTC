@@ -73,7 +73,7 @@ public class Mower extends WorkVehicle {
             } else if (state.is(Blocks.GRASS_BLOCK) && !state.getValue(SnowyDirtBlock.SNOWY) || state.is(ModBlocks.LAWN) && state != lawn) {
                 Digging.place(level, pos, lawn, driver);
                 return;
-            } else if (!state.getCollisionShape(level, pos).isEmpty()) {
+            } else if (!state.getCollisionShape(level, pos).isEmpty() || !state.getFluidState().isEmpty()) {
                 return;
             }
         }

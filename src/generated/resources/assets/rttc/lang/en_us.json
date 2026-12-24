@@ -1856,6 +1856,7 @@
   "message.rttc.electricity_meter.bypassed": "The same cable is on both sides",
   "message.rttc.electricity_meter.counting": "%s kWh since day %s, %s W now",
   "message.rttc.electricity_meter.stopped": "Cut off after %s kWh",
+  "message.rttc.electricity_meter.voltage": "The cable behind it has more volts",
   "message.rttc.ender_tank": "%s, %s of %s buckets",
   "message.rttc.ender_tank.empty": "Empty",
   "message.rttc.experience_drain": "%s of %s points",

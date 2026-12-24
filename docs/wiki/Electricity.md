@@ -97,7 +97,7 @@ A single windmill can fill it at night for a whole workshop in the morning.
 - **Limit**: after 1, 5, 10, 50, 100 or 500 kWh it cuts the power off, until somebody presses **Reset**.
 - A [gauge](Gauge.md) on it shows how much of the limit is used. Without a limit its needle goes around once for each kWh. A [display board](Control-Room.md#display-board) shows the number.
 
-There must be no other cable around it. If the same cable is on both sides, it lets nothing through and says so.
+There must be no other cable around it. If the same cable is on both sides, it lets nothing through and says so. The same if the cable behind it has 1000 V and the one before it only 100 V.
 
 ## Lava Generator
 

@@ -33,7 +33,7 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
     static final double KILOWATT_HOUR = 3_600_000;
     /** In kWh; 0 is none. */
     private static final int[] LIMITS = {0, 1, 5, 10, 50, 100, 500};
-    private static final int LOOK_INTERVAL = 20, SAMPLE = 100, GREEN = 0x48C850;
+    private static final int SAMPLE = 100, GREEN = 0x48C850;
     /** In W: the graph is never lower than that, or a single lamp would look like a lot. */
     private static final int LOWEST_TOP = 100;
 
@@ -53,8 +53,12 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
 
         @Override
         public double available() {
-            return Math.min(super.available(), ElectricityMeterBlockEntity.this.bypassed ? 0 : left());
+            return ElectricityMeterBlockEntity.this.problem == null ? Math.min(super.available(), left()) : 0;
         }
+
+        /** Nothing: with more volts behind it than before it, it just gives nothing. */
+        @Override
+        public void overvoltage() {}
 
         @Override
         public void take(double joules) {
@@ -69,8 +73,9 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
     private int limit;
     /** The day it began to count, or -1 before it knows. */
     private long since = -1;
-    /** Whether the same cable is at both sides, so that the power would only go around. */
-    private boolean bypassed;
+    /** Why it lets nothing through: the same cable at both sides, so that the power would only go around, or more volts behind it. Otherwise null. */
+    @Nullable
+    private String problem;
     /** In W, each over some seconds, and what comes next. Not saved. */
     private final double[] samples = new double[Panel.SAMPLES];
     private int next;
@@ -105,10 +110,8 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
         if (this.since < 0) {
             this.since = day();
         }
-        if (now % LOOK_INTERVAL == 0) {
-            lookAtCables();
-        }
-        this.energy.setOpen(!this.bypassed && left() > 0);
+        lookAtCables();
+        this.energy.setOpen(this.problem == null && left() > 0);
         this.outlets.run();
         if (now % SAMPLE == 0) {
             this.samples[this.next] = this.sampled * 20 / SAMPLE;
@@ -117,14 +120,16 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
         }
     }
 
+    /** Every tick, since a change of the voltage must not wait. Both are only looked up. */
     private void lookAtCables() {
-        ElectricNetwork from = cable(inSide());
-        this.bypassed = from != null && from == cable(inSide().getOpposite());
-        if (from != null && !this.bypassed && from.voltage() != this.voltage) {
-            this.voltage = from.voltage();
+        ElectricNetwork from = cable(inSide()), to = cable(inSide().getOpposite());
+        Voltage voltage = from == null || from == to ? Voltage.LOW : from.voltage();
+        if (voltage != this.voltage) {
+            this.voltage = voltage;
             setChanged();
             this.level.invalidateCapabilities(this.worldPosition); // the cable behind it asks again
         }
+        this.problem = from != null && from == to ? "bypassed" : to != null && to.voltage().compareTo(voltage) > 0 ? "voltage" : null;
     }
 
     private long day() {
@@ -161,7 +166,7 @@ public class ElectricityMeterBlockEntity extends ElectricBlockEntity implements 
 
     @Override
     public Component describe() {
-        return this.bypassed ? Component.translatable("message.rttc.electricity_meter.bypassed")
+        return this.problem != null ? Component.translatable("message.rttc.electricity_meter." + this.problem)
                 : left() <= 0 ? Component.translatable("message.rttc.electricity_meter.stopped", kilowattHours())
                 : Component.translatable("message.rttc.electricity_meter.counting", kilowattHours(), Math.max(1, this.since), watts());
     }
