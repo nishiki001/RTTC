@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlock;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlock;
@@ -371,6 +372,7 @@ public final class ModBlocks {
             () -> new LargeBoilerBlock(BoilerTier.BRONZE, steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<LargeBoilerBlock> STEEL_BOILER = ModRegistries.BLOCKS.register("steel_boiler",
             () -> new LargeBoilerBlock(BoilerTier.STEEL, electricMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));

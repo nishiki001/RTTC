@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "band": "minecraft:block/iron_block",
+    "brick": "minecraft:block/bricks",
+    "metal": "rttc:block/bronze_casing",
+    "particle": "minecraft:block/bricks",
+    "soot": "minecraft:block/coal_block"
+  }
+}

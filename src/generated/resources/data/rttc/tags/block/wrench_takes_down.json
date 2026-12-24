@@ -32,6 +32,7 @@
     "rttc:boiler",
     "rttc:large_boiler",
     "rttc:steel_boiler",
+    "rttc:smokestack",
     "rttc:steam_engine",
     "rttc:beam_engine",
     "rttc:chain_lift_rail",

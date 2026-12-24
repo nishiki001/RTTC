@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "B B",
+    "BPB",
+    "B B"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:smokestack"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "rttc:block/smokestack"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/smokestack_foot"
+      },
+      "when": {
+        "foot": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/smokestack_top"
+      },
+      "when": {
+        "top": "true"
+      }
+    }
+  ]
+}

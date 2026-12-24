@@ -629,3 +629,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** hit all six targets, and everything is worth more from then on, up to five times. The game buttons are now as wide as their names need.
 - **How to get it:** it is on every arcade machine.
 - **Tried in the game:** three shots by script, and the tests play 60 whole games. Not yet: a person at the flippers, so its speed may need a change.
+
+### Smokestack
+- **What:** a square brick chimney, up to 32 blocks high, with a plume that one sees from far away. It stands on or beside a furnace, boiler, bloomery, crucible, coke oven, blast furnace, combustion generator or arc furnace.
+- **Also:** a boiler burns 2% less coal for each block, up to 20%. Right-click it with more of them, and they go on top.
+- **How to get it:** six bricks and a bronze plate for four.
+- **Tried in the game:** beside a small boiler and behind a large one. Not yet: the bigger ones at night.

@@ -537,6 +537,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.tower_bell.strikes", "Strikes at dawn, noon, evening and midnight");
         add("message.rttc.tower_bell.silent", "Rings only when somebody rings it");
         add("jei.rttc.tower_bell", "Heard 160 blocks away. Right-click it or give it a redstone signal to ring it. Sneak and right-click, and it strikes at dawn, noon, evening and midnight.");
+        add("block.rttc.smokestack", "Smokestack");
+        add("message.rttc.smokestack.draws", "%1$s blocks high. A boiler burns %2$s%% less coal");
+        add("message.rttc.smokestack.cold", "%1$s blocks high. No fire burns below it or beside it");
+        add("jei.rttc.smokestack", "Stands on or beside something with a fire, or against the wall of a big machine, and smokes. Right-click it with more of them to make it higher. A boiler burns 2% less coal for each block, up to 20%.");
         add("block.rttc.station_clock", "Station Clock");
         add("message.rttc.station_clock", "It is %s");
         add("jei.rttc.station_clock", "Shows the time of day on a wall. Nine of them in a square, 3×3, become one big clock.");

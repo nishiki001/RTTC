@@ -632,6 +632,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKESTACK));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));

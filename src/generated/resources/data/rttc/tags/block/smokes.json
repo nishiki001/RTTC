@@ -1,0 +1,18 @@
+{
+  "values": [
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
+    "rttc:boiler",
+    "rttc:large_boiler",
+    "rttc:steel_boiler",
+    "rttc:bloomery",
+    "rttc:crucible",
+    "rttc:steam_bloomery",
+    "rttc:steam_crucible",
+    "rttc:coke_oven",
+    "rttc:blast_furnace",
+    "rttc:combustion_generator",
+    "rttc:arc_furnace"
+  ]
+}

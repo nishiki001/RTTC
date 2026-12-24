@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.steam.SmokestackBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
 import io.github.nishiki001.rttc.content.carousel.CarouselBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
@@ -243,6 +244,8 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("agitated_vat",
                     () -> BlockEntityType.Builder.of(AgitatedVatBlockEntity::new, ModBlocks.AGITATED_VAT.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmokestackBlockEntity>> SMOKESTACK = ModRegistries.BLOCK_ENTITY_TYPES.register("smokestack",
+            () -> BlockEntityType.Builder.of(SmokestackBlockEntity::new, ModBlocks.SMOKESTACK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("boiler",
                     () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, ModBlocks.BOILER.get()).build(null));

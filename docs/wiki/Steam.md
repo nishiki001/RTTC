@@ -52,6 +52,26 @@ A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and
 - **Steam** comes out of the hatch on top, into a [fluid pipe](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
 - When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing, or how far it has heated up.
 
+## Smokestack
+
+![Smokestacks of a small and a large boiler](images/smokestack.png)
+
+**Smokestack**, gives 4
+
+| | | |
+|---|---|---|
+| Brick | | Brick |
+| Brick | Bronze Plate | Brick |
+| Brick | | Brick |
+
+**A chimney for anything with a fire**, and one that saves coal.
+
+- Put the first one **on or beside** a furnace, a boiler, a bloomery, a crucible, a coke oven, a blast furnace, a combustion generator or an arc furnace. With a big machine any of its walls will do, on the outside.
+- **Right-click it with more of them**, and they go on top, up to 32 blocks high.
+- A **boiler burns 2% less coal for each block**, and gas as well, up to 20% with ten blocks. A second one at the same boiler adds nothing.
+- It smokes while the fire burns. Leave the top open.
+- Right-click it with an empty hand to see how much it saves.
+
 ## Steam Engine
 
 ![Boiler, engine, shafts and a saw](images/steam.png)

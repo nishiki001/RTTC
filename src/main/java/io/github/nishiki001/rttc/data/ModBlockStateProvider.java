@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
@@ -262,6 +263,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(grave, "#stone", 3, 13, 9, 13, 14, 12);
         horizontalBlock(ModBlocks.GRAVE.get(), grave);
         arcadeMachine();
+        smokestack();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
         pizza();
@@ -3318,6 +3320,30 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** A tube on three legs. Its eyepiece is at the front. */
     /** The renderer draws all that moves: arms from the middle to the right, and what is at their ends from the middle. */
     /** The beam is the block, the renderer draws the bell, and in the hand there are both. */
+    /** Square, with a rim at the top; inside it is black. */
+    private void smokestack() {
+        BlockModelBuilder shaft = part("smokestack", "bronze_casing"), plinth = part("smokestack_foot", "bronze_casing"), rim = part("smokestack_top", "bronze_casing"), item = part("smokestack_item", "bronze_casing");
+        for (BlockModelBuilder model : List.of(shaft, plinth, rim, item)) {
+            model.texture("particle", mcLoc("block/bricks")).texture("brick", mcLoc("block/bricks")).texture("soot", mcLoc("block/coal_block")).texture("band", mcLoc("block/iron_block"));
+        }
+        for (BlockModelBuilder model : List.of(shaft, item)) {
+            box(model, "#brick", 2, 0, 2, 14, 16, 14);
+        }
+        box(plinth, "#brick", 0, 0, 0, 16, 5, 16);
+        box(plinth, "#band", 1, 5, 1, 15, 6, 15);
+        for (BlockModelBuilder model : List.of(rim, item)) {
+            box(model, "#band", 1.5F, 10, 1.5F, 14.5F, 11, 14.5F);
+            box(model, "#brick", 1, 12, 1, 15, 16, 4);
+            box(model, "#brick", 1, 12, 12, 15, 16, 15);
+            box(model, "#brick", 1, 12, 4, 4, 16, 12);
+            box(model, "#brick", 12, 12, 4, 15, 16, 12);
+        }
+        getMultipartBuilder(ModBlocks.SMOKESTACK.get()).part().modelFile(shaft).addModel().end()
+                .part().modelFile(plinth).addModel().condition(SmokestackBlock.FOOT, true).end()
+                .part().modelFile(rim).addModel().condition(SmokestackBlock.TOP, true).end();
+        simpleBlockItem(ModBlocks.SMOKESTACK.get(), item);
+    }
+
     private void towerBell() {
         BlockModelBuilder beam = part("tower_bell", "bronze_casing"), bell = part("tower_bell_bell", "bronze_casing"), item = part("tower_bell_item", "bronze_casing");
         for (BlockModelBuilder model : List.of(beam, bell, item)) {

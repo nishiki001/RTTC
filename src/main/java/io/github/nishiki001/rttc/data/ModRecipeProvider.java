@@ -248,6 +248,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('C', ModItems.BRONZE_CASING).define('B', ModBlocks.BOILER)
                 .unlockedBy("has_boiler", has(ModBlocks.BOILER))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SMOKESTACK, 4)
+                .pattern("B B").pattern("BPB").pattern("B B").define('B', Items.BRICK).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEEL_BOILER)
                 .pattern(" C ").pattern("CBC").pattern(" C ")
                 .define('C', ModItems.MACHINE_CASING).define('B', ModBlocks.BOILER)
