@@ -99,6 +99,8 @@ Oil is rarely where you live. A train brings it home, and nobody has to be there
 5. **The [schedule](#schedules):** *Well*, until full. *Home*, until empty.
 6. **Fuel:** put a [Diesel Locomotive](#diesel-locomotive) in front and a [Mechanical Actuator](Pipes.md) with diesel beside it at home, where you make it.
 
+**Faster:** at a dead end the locomotive turns round and then **pushes** its carts, at only 8 blocks a second. Let the track end in a **loop** instead, with the station in it, and put a one-way [Signal Rail](#signal-rail) behind the station, where the train leaves the loop. Then it always drives round, and the locomotive stays in front.
+
 **More trains:** a train with four Tank Carts brings about 40 buckets a minute over 600 blocks. For three of them build two platforms with the same name at each end, a Signal Rail where each one begins, and a place [to pass each other](#signal-rail) in the middle: 110 buckets a minute.
 
 The pump at the well needs its chunks loaded, too: a [World Anchor](Gear.md#world-anchor) does that. The tank then fills up while you are far away.

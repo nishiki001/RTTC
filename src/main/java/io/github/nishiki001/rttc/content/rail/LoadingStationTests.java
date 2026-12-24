@@ -39,6 +39,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -52,7 +53,7 @@ public final class LoadingStationTests {
     private static final IFluidHandler.FluidAction DO = IFluidHandler.FluidAction.EXECUTE;
     /** Its rails run where those of {@link TrainTests#line} are. */
     private static final BlockPos AT = new BlockPos(4, 2, 1), ITEMS = AT.west(), FLUIDS = AT.east();
-    private static final int HIGH = 40;
+    private static final int HIGH = 40, STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private LoadingStationTests() {}
 
@@ -166,11 +167,14 @@ public final class LoadingStationTests {
 
     /** High above the arena, because it needs more room. The station rail lies right under it, so that the train may come from both sides. */
     private static LoadingStationBlockEntity stop(GameTestHelper h, int x, String name) {
-        BlockPos at = new BlockPos(x, HIGH, 1);
+        return stop(h, new BlockPos(x, HIGH, 1), name);
+    }
+
+    private static LoadingStationBlockEntity stop(GameTestHelper h, BlockPos at, String name) {
         ElectricTests.build(h, at, ModBlocks.LOADING_STATION.get());
         h.setBlock(at.west(), ModBlocks.ITEM_HATCH.get());
         h.setBlock(at.east(), ModBlocks.FLUID_HATCH.get());
-        BlockPos rail = h.absolutePos(new BlockPos(x, HIGH, 3));
+        BlockPos rail = h.absolutePos(at.south(2));
         h.getLevel().setBlock(rail, ModBlocks.STATION_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         Stations.name(h.getLevel(), rail, name);
         return h.getBlockEntity(at);
@@ -230,6 +234,70 @@ public final class LoadingStationTests {
             BlockPos.betweenClosed(new BlockPos(0, HIGH - 1, 0), new BlockPos(length, HIGH + 5, 6)).forEach(pos -> level.setBlock(h.absolutePos(pos), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
             chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, false));
         }).thenSucceed();
+    }
+
+    /** Four tank carts fetch diesel from far away. Nobody is near, and nothing is loaded but what the train loads itself. */
+    @GameTest(template = "empty", batch = "far_line", timeoutTicks = 60000)
+    public static void trainFetchesOilFromFarAway(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int length = 1000;
+        BlockPos start = new BlockPos(0, HIGH, 7000), home = start.offset(20, 0, -2), well = start.offset(length - 20, 0, -2);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(start.north(8))), new ChunkPos(h.absolutePos(start.offset(length, 0, 8)))).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        List<AbstractMinecart> train = new ArrayList<>();
+        int[] brought = new int[1], unloaded = new int[1];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    for (int x = 0; x < length; x++) {
+                        BlockPos pos = h.absolutePos(start.east(x));
+                        level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), STILL);
+                        level.setBlock(pos, Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), STILL);
+                    }
+                    stop(h, home, "far home").setUnloads(true);
+                    stop(h, well, "far well");
+                    for (int i = 0; i < 5; i++) {
+                        AbstractMinecart cart = i == 0 ? ModEntities.DIESEL_LOCOMOTIVE.get().create(level) : ModEntities.TANK_CART.get().create(level);
+                        cart.setPos(h.absoluteVec(new Vec3(20.5 - 1.6 * i, HIGH + 0.0625, start.getZ() + 0.5)));
+                        level.addFreshEntity(cart);
+                        train.add(cart);
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(train.stream().allMatch(cart -> level.getEntity(cart.getUUID()) == cart), "all are there"))
+                .thenExecute(() -> {
+                    train.subList(1, 5).reversed().forEach(cart -> couple(h, cart));
+                    DieselLocomotive engine = (DieselLocomotive) train.getFirst();
+                    engine.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 16_000), DO);
+                    ItemStack schedule = new ItemStack(ModItems.TRAIN_SCHEDULE.get());
+                    schedule.set(ModDataComponents.SCHEDULE, new Schedule(List.of(new Schedule.Stop("far well", Schedule.Leave.FULL), new Schedule.Stop("far home", Schedule.Leave.EMPTY))));
+                    engine.exchange(schedule);
+                    engine.start(-90);
+                })
+                .thenExecuteAfter(5, () -> chunks.forEach(c -> level.setChunkForced(c.x, c.z, false)))
+                .thenWaitUntil(() -> {
+                    BlockPos a = h.absolutePos(well), b = h.absolutePos(home);
+                    if (level.getChunkSource().getChunkNow(a.getX() >> 4, a.getZ() >> 4) != null && level.getBlockEntity(a) instanceof LoadingStationBlockEntity there) {
+                        there.tank.setFluid(new FluidStack(ModFluids.DIESEL.source, there.tank.getCapacity()));
+                    } else {
+                        unloaded[0]++;
+                    }
+                    if (level.getChunkSource().getChunkNow(b.getX() >> 4, b.getZ() >> 4) != null && level.getBlockEntity(b) instanceof LoadingStationBlockEntity there && !there.tank.isEmpty()) {
+                        brought[0] += there.tank.getFluidAmount();
+                        there.tank.setFluid(FluidStack.EMPTY);
+                    }
+                    h.assertTrue(brought[0] == 128_000, "should bring all four carts, has " + brought[0] + " mB, is at " + train.getFirst().blockPosition().subtract(h.absolutePos(start)).toShortString());
+                })
+                .thenExecute(() -> {
+                    h.assertTrue(unloaded[0] > 500, "the well should be left alone most of the time, was for " + unloaded[0] + " ticks");
+                    train.forEach(Entity::discard);
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+                })
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads again"))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(h.absolutePos(start.offset(0, -1, -4)), h.absolutePos(start.offset(length, 6, 4))).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                })
+                .thenSucceed();
     }
 
     private static <T extends AbstractMinecart> T up(GameTestHelper h, EntityType<T> type, double x) {

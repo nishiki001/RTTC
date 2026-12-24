@@ -27,7 +27,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Loading Station
 - **What:** a gantry over the rails. When a train stands under it, it fills or empties all carts at once, with liquids and items, and an arm comes down. With train schedules this ships oil home from any distance; the wiki has a guide for it (Trains, "Oil from Far Away").
 - **How to get it:** steel plates, hoppers, two Mechanical Actuators; 15 bronze casings and 8 steel beams.
-- **Not tried by hand:** a whole oil line over thousands of blocks.
+- **Tried since:** a diesel train with four tank carts over 3000 blocks, with nobody near and only 12 to 20 chunks loaded at a time. It brought all 128 buckets home and set off again. A test does it over 1000 blocks.
+- **Found:** when it pushes its carts home, it is a third slower. A loop at each end keeps the locomotive in front; the wiki says how, and a test drives it.
 
 ### Woodworking Bench and Parquet
 - **What:** a bench that mixes two kinds of planks in one of 12 patterns (herringbone, pinwheel, framed, diamond, ...). All vanilla woods, walnut, maple and Treated Planks: over 2000 different blocks.
