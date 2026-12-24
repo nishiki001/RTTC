@@ -80,6 +80,8 @@ Put **any food** into a crafting grid together with Tin Cans: **one can for ever
 
 You keep the cup. **Another coffee before the first one is over** makes it last longer, but you get dizzy. Hoppers and item pipes can bring the beans.
 
+**For a whole crew:** put Cups into the machine, by hand or by pipe, and it fills **one a second** and puts it into the chest or pipe in **front** of it. So the coffee for a [rocket](Moon.md) brews itself.
+
 ## Tea
 
 **The calm one.** It cures dizziness (from too much coffee), slowness, weakness and tired arms, and **phantoms leave you alone** as if you had slept.

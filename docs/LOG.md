@@ -241,3 +241,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** any other machine can have such a filter now, the screen is shared.
 - **How to get it:** every Loading Station has it.
 - **Not tried by hand:** a mixed train on a real line with several stops.
+
+### Coffee by pipe
+- **What:** cups go in by pipe, full ones come out at the front. The Large Rocket's 8 coffees no longer mean 8 clicks.
+- **How to get it:** every Coffee Machine does it.
+- **Not tried by hand:** a whole supply line up to the rocket.

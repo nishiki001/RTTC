@@ -1360,7 +1360,7 @@
   "jei.rttc.cobalt_dynamo": "A dynamo with stronger magnets. It needs 1000 Nm and makes 800 W for each rad/s: 3200 W on a steam engine, which can turn two of them. 100 V.",
   "jei.rttc.coffee": "Run and dig faster for 3 minutes. Another cup before that is over makes you dizzy.",
   "jei.rttc.coffee_beans": "Sometimes fall out of jungle leaves when you break them. Plant them like wheat, and roast them in a furnace.",
-  "jei.rttc.coffee_machine": "Right-click it with a cup. It needs Roasted Coffee Beans or Dried Tea, and steam from a boiler below it or a pipe.",
+  "jei.rttc.coffee_machine": "Right-click it with a cup. It needs Roasted Coffee Beans or Dried Tea, and steam from a boiler below it or a pipe. Hoppers and pipes can bring cups as well: it fills one a second and hands it out at the front.",
   "jei.rttc.coking": "%s s each, needs no fuel",
   "jei.rttc.collector": "Puts everything that lies within 6 blocks into the chests and pipes that touch it. Needs 100 V. A redstone signal stops it.",
   "jei.rttc.combustion_generator": "Makes 2 kW with 100 V. A bucket of diesel, biodiesel or kerosene lasts 5 minutes, one of ethanol or plant oil half as long. Only runs when somebody needs power.",

@@ -874,7 +874,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.coffee_machine.no_steam", "Needs steam. Enough for %s cups");
         add("message.rttc.coffee_machine.ready", "Ready. Enough for %s cups");
         add("jei.rttc.coffee_beans", "Sometimes fall out of jungle leaves when you break them. Plant them like wheat, and roast them in a furnace.");
-        add("jei.rttc.coffee_machine", "Right-click it with a cup. It needs Roasted Coffee Beans or Dried Tea, and steam from a boiler below it or a pipe.");
+        add("jei.rttc.coffee_machine", "Right-click it with a cup. It needs Roasted Coffee Beans or Dried Tea, and steam from a boiler below it or a pipe. Hoppers and pipes can bring cups as well: it fills one a second and hands it out at the front.");
         add("jei.rttc.coffee", "Run and dig faster for 3 minutes. Another cup before that is over makes you dizzy.");
         add("block.rttc.radar", "Radar");
         add("message.rttc.radar.no_power", "No power");

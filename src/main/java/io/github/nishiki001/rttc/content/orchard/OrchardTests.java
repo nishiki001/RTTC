@@ -25,14 +25,17 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -212,5 +215,34 @@ public final class OrchardTests {
             h.assertTrue(crafted.value().getResultItem(h.getLevel().registryAccess()).is(parts.planks().asItem()), "planks from the log");
         });
         h.succeed();
+    }
+
+    /** Cups that a pipe has brought are filled one by one into the chest in front. It waits for steam and for room, and loses nothing. */
+    @GameTest(template = EMPTY, timeoutTicks = 600)
+    public static void coffeeMachineFillsManyCups(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.COFFEE_MACHINE.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        h.setBlock(AT.north(), Blocks.CHEST);
+        CoffeeMachineBlockEntity machine = h.getBlockEntity(AT);
+        ChestBlockEntity chest = h.getBlockEntity(AT.north());
+        for (int i = 0; i < chest.getContainerSize(); i++) {
+            chest.setItem(i, new ItemStack(Items.STICK));
+        }
+        ItemStack beans = ModItems.ROASTED_COFFEE_BEANS.toStack(8), cups = ModItems.CUP.toStack(5);
+        h.assertTrue(ItemHandlerHelper.insertItemStacked(machine.items, beans, false).isEmpty() && ItemHandlerHelper.insertItemStacked(machine.items, cups, false).isEmpty(), "takes both");
+        h.startSequence()
+                .thenExecuteAfter(30, () -> h.assertTrue(machine.cups.stack().getCount() == 5, "no steam"))
+                .thenExecute(() -> steam(machine, 2))
+                .thenExecuteAfter(90, () -> h.assertTrue(machine.cups.stack().getCount() == 4 && chest.countItem(ModItems.COFFEE.get()) == 0, "one waits for room"))
+                .thenExecute(() -> chest.setItem(3, ItemStack.EMPTY))
+                .thenWaitUntil(() -> h.assertTrue(chest.countItem(ModItems.COFFEE.get()) == 2, "two cups for two cups of steam"))
+                .thenExecuteAfter(40, () -> h.assertTrue(chest.countItem(ModItems.COFFEE.get()) == 2 && machine.cups.stack().getCount() == 3 && machine.beans.stack().getCount() == 6, "and no more"))
+                .thenExecute(() -> steam(machine, 4))
+                .thenWaitUntil(() -> h.assertTrue(chest.countItem(ModItems.COFFEE.get()) == 5 && machine.cups.stack().isEmpty(), "all of them"))
+                .thenExecuteAfter(30, () -> h.assertFalse(h.getLevel().getBlockTicks().hasScheduledTick(h.absolutePos(AT), ModBlocks.COFFEE_MACHINE.get()), "rests without cups"))
+                .thenSucceed();
+    }
+
+    private static void steam(CoffeeMachineBlockEntity machine, int cups) {
+        machine.inlet.fill(new FluidStack(ModFluids.STEAM.get(), cups * CoffeeMachineBlockEntity.STEAM), IFluidHandler.FluidAction.EXECUTE);
     }
 }

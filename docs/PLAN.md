@@ -392,7 +392,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 **R22, less clicking, more reasons to come back** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Large machines from a blueprint**: draw any multiblock from its controller, and the Builder puts it up.
 - [x] B. **Loading Station with a filter**, so that a mixed train can stop at several places.
-- [ ] C. **Coffee machine on pipes**: cups in, coffee out.
+- [x] C. **Coffee machine on pipes**: cups in, coffee out.
 - [ ] D. **Freight from the colonies**: rockets bring home what your bases on the Moon and Mars have made.
 - [ ] E. **Megawatts over land**: line transformers that take superconducting cable.
 

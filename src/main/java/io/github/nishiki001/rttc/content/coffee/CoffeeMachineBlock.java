@@ -11,7 +11,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Containers;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -87,9 +87,16 @@ public class CoffeeMachineBlock extends TurnableBlock implements EntityBlock {
     }
 
     @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof CoffeeMachineBlockEntity machine) {
+            machine.work(level);
+        }
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CoffeeMachineBlockEntity machine) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), machine.beans.takeAll());
+            machine.drop();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
