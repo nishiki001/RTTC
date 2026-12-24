@@ -38,6 +38,20 @@ Don't want graves on your server? `/gamerule rttcGraves false`. With `keepInvent
 
 It doesn't turn the fronts of big machines that are built out of blocks, doors, chests, or what hangs on a wall. Take them down and place them again.
 
+## Line Tester
+
+| |
+|---|
+| Redstone Torch |
+| Iron Plate |
+| Redstone Dust |
+
+![The line behind the wall](images/line_tester.png)
+
+Where does this pipe go? **Right-click a cable, fluid pipe, shaft or redstone cable** with it. For 10 seconds the **whole line lights up, also through walls**, and every machine on it gets an orange frame. A machine without a frame isn't connected.
+
+Above the hotbar it tells how many blocks and machines there are and how the line is doing. It also warns you if the line is too long (more than 512 blocks), or goes on where nothing is loaded.
+
 ## Pocket Workbench
 
 A Crafting Table, a Leather and a String. **Right-click with it, and a crafting table opens**, wherever you are.

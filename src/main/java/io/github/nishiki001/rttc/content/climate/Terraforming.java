@@ -101,7 +101,7 @@ final class Terraforming {
             return false;
         }
         boolean changed = false;
-        if (above.is(Blocks.SNOW) ? !biome.coldEnoughToSnow(pos.above()) : ground == LandClimate.Ground.SAND && !above.isAir() && !above.is(Blocks.DEAD_BUSH)) {
+        if (above.is(Blocks.SNOW) ? !biome.coldEnoughToSnow(pos.above()) : !above.isAir() && above.is(Blocks.DEAD_BUSH) != (ground == LandClimate.Ground.SAND)) { // each weed on its own ground
             changed = level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
         changed |= ground == LandClimate.Ground.SAND ? sand(level, pos) : green(level, pos, state);

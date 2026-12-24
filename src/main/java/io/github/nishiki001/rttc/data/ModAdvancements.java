@@ -67,6 +67,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("bloomery", "adobe_brick", ModItems.BLOOMERY, MultiblockTrigger.finished(ModBlocks.BLOOMERY.get()), "Brick by Brick", "Build a whole bloomery and look inside"),
                 goal("iron", "bloomery", Items.IRON_INGOT, has(Items.IRON_INGOT), "The Iron Age", "Smelt raw iron with charcoal in the bloomery"),
                 task("plate", "iron", ModItems.IRON_PLATE, has(ModTags.IRON_PLATES), "Flat Out", "Hammer 2 iron ingots into a plate"),
+                task("line_tester", "plate", ModItems.LINE_TESTER, has(ModItems.LINE_TESTER), "Follow the Line", "Make a line tester, and find out where that pipe goes"),
                 task("crate", "root", ModBlocks.CRATES.get(CrateMaterial.WOOD), has(ModBlocks.CRATES.values().toArray(ItemLike[]::new)), "Boxed In", "Make a crate for all that cobblestone"),
                 task("metal_chest", "plate", ModBlocks.METAL_CHESTS.get(ChestMetal.IRON), has(ModBlocks.METAL_CHESTS.values().toArray(ItemLike[]::new)),
                         "More Room", "Make a chest from metal plates"),

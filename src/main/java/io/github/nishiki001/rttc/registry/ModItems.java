@@ -41,6 +41,7 @@ import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.snow.SnowballGunItem;
 import io.github.nishiki001.rttc.content.teleport.RecallDeviceItem;
 import io.github.nishiki001.rttc.content.wood.TwoWoodsItem;
+import io.github.nishiki001.rttc.network.LineTesterItem;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.item.BedItem;
@@ -495,6 +496,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<PagerItem> PAGER = ModRegistries.ITEMS.registerItem("pager", p -> new PagerItem(p.stacksTo(1)));
+    public static final DeferredItem<LineTesterItem> LINE_TESTER = ModRegistries.ITEMS.registerItem("line_tester", LineTesterItem::new);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
     public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** The other factory blocks. */

@@ -376,3 +376,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** give it a name in an anvil ("Reactor"), and it says that. Right-click tells whether it is still going on.
 - **How to get it:** a radio, a circuit and an iron plate.
 - **Not tried by hand:** a base with ten alarms and ten pagers.
+
+### Line Tester
+- **What:** right-click a cable, pipe or shaft, and the whole line lights up through walls for 10 seconds, with the machines on it.
+- **Also:** it tells how long the line is, how it is doing, and whether it goes on where nothing is loaded.
+- **How to get it:** a redstone torch, an iron plate and redstone.
+- **Not tried by hand:** with a shader pack; a line of 500 blocks.

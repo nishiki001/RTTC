@@ -3,7 +3,9 @@ package io.github.nishiki001.rttc.network;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -125,6 +127,29 @@ public abstract class BlockNetwork {
     /** Whether none of it may lie in chunks that aren't loaded. */
     public final boolean isComplete() {
         return this.unloadedChunks.isEmpty();
+    }
+
+    /** Where its parts are. */
+    final List<BlockPos> places() {
+        return this.parts.longStream().mapToObj(BlockPos::of).toList();
+    }
+
+    /** Where it connects to something with a block entity that isn't a part, at most as many as it may have parts. Looks at all of it. */
+    final List<BlockPos> machines() {
+        Set<BlockPos> found = new LinkedHashSet<>();
+        for (BlockPos pos : places()) {
+            BlockState part = loadedState(pos);
+            for (Direction side : Direction.values()) {
+                if (part != null && connects(part, side)) {
+                    BlockPos next = pos.relative(side);
+                    BlockState there = loadedState(next);
+                    if (there != null && there.hasBlockEntity() && !this.owner.isPart(there) && found.size() < MAX_PARTS) {
+                        found.add(next);
+                    }
+                }
+            }
+        }
+        return List.copyOf(found);
     }
 
     public final int size() {

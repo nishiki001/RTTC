@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.machine.PanelPayload;
+import io.github.nishiki001.rttc.network.LinePayload;
 import net.neoforged.bus.api.EventPriority;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
 import io.github.nishiki001.rttc.content.moon.Moon;
@@ -87,6 +88,7 @@ public final class RTTC {
         modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);
+        modBus.addListener(LinePayload::register);
         modBus.addListener(PanelPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);
         modBus.addListener(ClassicWorldPayload::addTask);

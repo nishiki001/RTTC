@@ -72,6 +72,7 @@ public final class TerraformerTests {
         is(h, pipe.below(), Blocks.GLASS);
         h.assertTrue(turn(level, corner, LandClimate.DESERT) == Terraforming.Change.NONE, "nothing the second time");
 
+        level.setBlockAndUpdate(open.above(), Blocks.DEAD_BUSH.defaultBlockState()); // now and then one grows there, or a cactus
         turn(level, corner, LandClimate.SNOW);
         is(h, open, Blocks.GRASS_BLOCK);
         is(h, open.above(), Blocks.SNOW);

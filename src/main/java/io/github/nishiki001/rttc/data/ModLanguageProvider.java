@@ -1345,6 +1345,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.pager.quiet", "%s: quiet");
         add("message.rttc.pager.beeps", "%s: signal %s");
         add("jei.rttc.pager", "Right-click a radio with it to tune it to the same colours. From then on it beeps in your pocket when somebody begins to send there, wherever you are, also in another dimension. Give it a name in an anvil, and it says that.");
+        add("item.rttc.line_tester", "Line Tester");
+        add("message.rttc.line_tester.size", "%s blocks, %s machines.");
+        add("message.rttc.line_tester.too_long", "Too long!");
+        add("message.rttc.line_tester.unloaded", "It goes on where nothing is loaded.");
+        add("jei.rttc.line_tester", "Right-click a cable, pipe, shaft or redstone cable with it. For 10 seconds the whole line lights up, also through walls, and so do the machines on it. Above the hotbar it tells how the line is doing.");
         add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");

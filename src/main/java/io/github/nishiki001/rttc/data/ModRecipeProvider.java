@@ -1198,6 +1198,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.RECALL_DEVICE).pattern("XEX").pattern("CLC").pattern("SBS").define('X', ModItems.MOON_CRYSTAL).define('E', Items.ENDER_EYE).define('C', ModItems.CIRCUIT)
                 .define('L', ModItems.LINKING_TOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WRENCH).pattern("P P").pattern(" P ").pattern(" P ").define('P', ModTags.IRON_PLATES).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LINE_TESTER).pattern("T").pattern("P").pattern("R").define('T', Items.REDSTONE_TORCH).define('P', ModTags.IRON_PLATES).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MOON_FIELD).pattern("SXS").pattern("CMC").pattern("SWS").define('X', ModItems.MOON_CRYSTAL).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING)
                 .define('S', ModTags.STEEL_PLATES).define('W', ModBlocks.WINDING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_LAMP, 4).pattern(" G ").pattern("GXG").pattern(" G ").define('G', Tags.Items.GLASS_BLOCKS).define('X', ModItems.MOON_CRYSTAL)

@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
+import io.github.nishiki001.rttc.network.LinePayload;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
@@ -312,6 +313,8 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
         FlashPayload.clientHandler = FlashRenderer::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
+        LinePayload.clientHandler = LineRenderer::show;
+        NeoForge.EVENT_BUS.addListener(LineRenderer::render);
         modBus.addListener(ClassicLook::wrapModels);
         modBus.addListener(TwoWoodsItemModel::wrapModels);
         modBus.addListener(ClassicLook::blockColors);
