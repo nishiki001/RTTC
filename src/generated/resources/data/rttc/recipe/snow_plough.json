@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:snow_plough"
+  }
+}

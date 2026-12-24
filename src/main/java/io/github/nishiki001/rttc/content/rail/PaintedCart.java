@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -94,6 +95,17 @@ public abstract class PaintedCart extends RailCart {
     /** Goes on the other way. */
     final void turnAround() {
         turn(this.entityData.get(HEADING) + 180);
+    }
+
+    /** For carts that nobody drives. */
+    protected final InteractionResult turnWithWrench(Player player, InteractionHand hand) {
+        if (!player.getItemInHand(hand).is(ModItems.WRENCH)) {
+            return InteractionResult.PASS;
+        }
+        if (!this.level().isClientSide) {
+            turnAround();
+        }
+        return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
     /** Dye in the hand paints it. */

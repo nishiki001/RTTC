@@ -218,6 +218,22 @@ Stairs of any wood will do.
 - Only players get in. Animals and villagers ride in vanilla's minecarts, which you can chain to the same train.
 - On a train with a [schedule](#schedules) everybody on board hears the chime and reads which station is next.
 
+## Snow Plough
+
+![A snow plough at work](images/snow_plough.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | | |
+| Iron Plate | Iron Plate | |
+| Iron Plate | Iron Plate | Minecart |
+
+**Chain it to the front of a train, and nothing stays on the track.** While it rolls forwards it clears snow, leaves, tall grass and cobwebs, 3 blocks wide and 3 high. Animals and monsters that stand in the way are thrown aside, unhurt.
+
+- It has no engine: the train pushes it. A [handcar](#handcar) is enough.
+- It leaves everything else alone, also crops and flowers beside the rails.
+- A wrench turns it around, and **dye** paints it.
+
 ## Steel Rail
 
 For long ways: carts can go **16 blocks per second** on it, twice as fast as on other rails. It only goes straight, up and down, so use normal rails for the corners; trains slow down for

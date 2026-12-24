@@ -647,3 +647,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it opens by itself while somebody is near, takes 500 kW then, and only one of the two needs power. **Fixed on the way:** the Linking Tool opened the teleporter's screen instead of linking it, unless you sneaked.
 - **How to get it:** very late: a teleporter, Star Crystals from the asteroid belt, and 113 Titanium Shells and 21 Niobium-Tin Coils for each ring.
 - **Tried in the game:** driving through with a trailer. The tests also send a pig to the Nether. Not yet: a car to the Moon and back, or with two people.
+
+### Snow Plough
+- **What:** a cart with a big blade for the front of a train. It throws snow, leaves, tall grass and cobwebs off the track, 3 blocks wide and 3 high.
+- **Also:** animals and monsters on the rails fly aside, unhurt. A handcar is strong enough to push it, and it takes dye.
+- **How to get it:** a minecart and six iron plates.
+- **Tried in the game:** with a handcar through a field of snow, past a sheep. Not yet: with a locomotive at full speed.

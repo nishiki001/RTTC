@@ -201,3 +201,24 @@ xrrrrrrrrrrrrrrx
 ...xx......xx...
 """.split()
 drawn(HANDCAR).save(OUT / "item/handcar.png", optimize=True)
+
+COLOURS |= {"m": shade(DARK, 0.95), "n": (198, 198, 198), "N": (232, 232, 232), "u": (143, 111, 66), "U": (176, 141, 87)}
+SNOW_PLOUGH = """
+................
+........oo......
+.......xxxxxxxx.
+..xx...xUUUUUUx.
+..xNx..xUkkUUUx.
+..xNNx.xUkkUUUx.
+..xNnNxxuuuuuux.
+..xNnnNxUUUUUUx.
+.xNNnnnxUUUUUUx.
+.xNnnnnxuuuuuux.
+xNNnnnnxUUUUUUx.
+xNnnnnnxxxxxxxxx
+xnnnnnnnxkxxxkx.
+xxxxxxxxxkkxkkx.
+.......xkIkxkIkx
+........xkx.xkx.
+""".split()
+drawn(SNOW_PLOUGH).save(OUT / "item/snow_plough.png", optimize=True)

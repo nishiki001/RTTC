@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:handcar",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:snow_plough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.snow_plough.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:snow_plough"
+    },
+    "title": {
+      "translate": "advancements.rttc.snow_plough.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

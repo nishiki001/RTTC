@@ -303,6 +303,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         dieselLocomotive();
         passengerCarriage();
         handcar();
+        snowPlough();
         tunnelBoreHead();
         tunnelBore();
         straightRail(ModBlocks.STATION_RAIL.get(), "station_rail");
@@ -2442,6 +2443,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder painted = part("passenger_carriage_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
         carriageBody(painted);
         tint(painted);
+    }
+
+    /** A hut full of ballast behind a blade like a ship's bow. */
+    private void snowPlough() {
+        BlockModelBuilder model = part("snow_plough", "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("gold", mcLoc("block/gold_block")).texture("wood", mcLoc("block/oak_planks"));
+        cartFrame(model);
+        largeBox(model, "#wood", 1, 3, 2, 15, 15, 18);
+        largeBox(model, "#dark", 0.5F, 15, 1.5F, 15.5F, 16, 18.5F);
+        largeBox(model, "#gold", 6.5F, 16, 2, 9.5F, 19, 5); // the lamp
+        largeBox(model, "#dark", 6, 19, 1.5F, 10, 20, 5.5F);
+        for (float x : new float[] {0.5F, 14.5F}) {
+            largeBox(model, "#dark", x, 8, 8, x + 1, 12, 13); // windows
+        }
+        snowPloughBody(part("snow_plough_body", "carriage_paint"));
+        BlockModelBuilder painted = part("snow_plough_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
+        snowPloughBody(painted);
+        tint(painted);
+    }
+
+    /** Wider and higher from one slice to the next. */
+    private static void snowPloughBody(BlockModelBuilder model) {
+        for (int i = 0; i < 9; i++) {
+            largeBox(model, "#metal", 7 - i, 0.5F, -12 + 1.5F * i, 9 + i, 9 + 0.8F * i, -10.5F + 1.5F * i);
+        }
     }
 
     /** A platform with a stool at each end, and a stand in the middle for the lever. */

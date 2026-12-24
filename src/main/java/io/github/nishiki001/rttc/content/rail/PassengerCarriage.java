@@ -36,11 +36,8 @@ public class PassengerCarriage extends PaintedCart {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         InteractionResult result = super.interact(player, hand);
-        if (!result.consumesAction() && player.getItemInHand(hand).is(ModItems.WRENCH)) {
-            if (!this.level().isClientSide) {
-                turnAround();
-            }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        if (!result.consumesAction()) {
+            result = turnWithWrench(player, hand);
         }
         if (result.consumesAction() || player.isSecondaryUseActive() || !canAddPassenger(player)) {
             return result;

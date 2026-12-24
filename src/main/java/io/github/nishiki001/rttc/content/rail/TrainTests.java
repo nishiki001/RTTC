@@ -824,6 +824,32 @@ public final class TrainTests {
                 .thenExecute(() -> h.getLevel().getServer().getPlayerList().remove(player)).thenSucceed();
     }
 
+    /** Pushed by another cart, it clears the track in front, and nothing else; backwards it does nothing. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void snowPloughClearsTheTrack(GameTestHelper h) {
+        line(h);
+        BlockPos snow = new BlockPos(5, Y, 2), leaves = new BlockPos(5, Y + 2, 3), stone = new BlockPos(5, Y, 4), behind = new BlockPos(0, Y, 2);
+        h.setBlock(snow, Blocks.SNOW_BLOCK);
+        h.setBlock(leaves, Blocks.OAK_LEAVES);
+        h.setBlock(stone, Blocks.STONE);
+        h.setBlock(behind, Blocks.SNOW_BLOCK);
+        SnowPlough plough = cart(h, ModEntities.SNOW_PLOUGH.get(), 2, 3);
+        plough.turn(new Vec3(1, 0, 0));
+        var sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, new Vec3(3.3, Y, 3.6));
+        float health = sheep.getHealth();
+        h.startSequence().thenIdle(3).thenExecute(() -> {
+            h.assertBlockPresent(Blocks.SNOW_BLOCK, snow); // while it stands
+            plough.setDeltaMovement(0.35, 0, 0);
+        }).thenWaitUntil(() -> {
+            h.assertBlockPresent(Blocks.AIR, snow);
+            h.assertBlockPresent(Blocks.AIR, leaves);
+        }).thenExecute(() -> {
+            h.assertBlockPresent(Blocks.STONE, stone);
+            h.assertBlockPresent(Blocks.SNOW_BLOCK, behind);
+            h.assertTrue(sheep.getHealth() == health && Math.abs(sheep.getZ() - plough.getZ()) > 0.8, "the sheep should be beside the track, unhurt, is " + (sheep.getZ() - plough.getZ()) + " from it");
+        }).thenSucceed();
+    }
+
     /** Alone it is a cart like others, and turns by itself in a curve. Broken, it is an item. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
     public static void carriageRollsAlone(GameTestHelper h) {
