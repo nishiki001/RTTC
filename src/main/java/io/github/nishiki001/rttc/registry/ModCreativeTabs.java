@@ -211,6 +211,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.RADAR.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
+                        out.accept(ModItems.SPEAKER.get());
                         out.accept(ModItems.SEQUENCER.get());
                         out.accept(ModItems.TOY_RAILS.get());
                         out.accept(ModItems.TOY_TRAIN.get());

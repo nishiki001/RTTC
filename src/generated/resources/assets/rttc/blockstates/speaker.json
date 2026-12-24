@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "rttc:block/speaker",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "rttc:block/speaker",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/speaker"
+    },
+    "facing=south": {
+      "model": "rttc:block/speaker",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "rttc:block/speaker",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "rttc:block/speaker",
+      "y": 270
+    }
+  }
+}

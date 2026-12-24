@@ -382,3 +382,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it tells how long the line is, how it is doing, and whether it goes on where nothing is loaded.
 - **How to get it:** a redstone torch, an iron plate and redstone.
 - **Not tried by hand:** with a shader pack; a line of 500 blocks.
+
+### Speakers
+- **What:** hang them up all over the house, and they play what a phonograph or a sequencer plays.
+- **Also:** up to 16 for each, up to 128 blocks away. No cable: click the phonograph with them first.
+- **How to get it:** treated planks, paper and a copper coil make 4.
+- **Not tried by hand:** listening to it with real loudspeakers; whether 16 in one hall are too loud.

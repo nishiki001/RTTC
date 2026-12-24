@@ -416,6 +416,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         board(ModBlocks.NOTICE_BOARD.get(), "notice_board", mcLoc("block/oak_planks"));
         chargingPad();
         alarm();
+        speaker();
         radio();
         hotAirBalloon();
         airship();
@@ -2705,6 +2706,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[i] = model;
         }
         directional(ModBlocks.KEYPAD.get(), state -> models[state.getValue(KeypadBlock.POWERED) ? 1 : 0]);
+    }
+
+    private void speaker() {
+        BlockModelBuilder model = part("speaker", "treated_planks").texture("front", modLoc("block/speaker"));
+        model.element().from(2, 2, 11).to(14, 14, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
+        directional(ModBlocks.SPEAKER.get(), state -> model);
     }
 
     private void alarm() {

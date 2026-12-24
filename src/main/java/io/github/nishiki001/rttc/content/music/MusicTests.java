@@ -4,8 +4,11 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -13,9 +16,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -116,5 +122,79 @@ public final class MusicTests {
         loaded.loadWithComponents(saved, h.getLevel().registryAccess());
         h.assertTrue(loaded.tune().equals(tune), "and after loading");
         h.succeed();
+    }
+
+    /** Tuned with a click that puts nothing on the phonograph, hung up, and heard from the beginning. A broken one is forgotten, and so are too many. */
+    @GameTest(template = "empty")
+    public static void speakerJoins(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3), wall = new BlockPos(5, 2, 3), speaker = wall.above();
+        h.setBlock(pos, ModBlocks.PHONOGRAPH.get());
+        h.setBlock(wall, Blocks.STONE);
+        PhonographBlockEntity phonograph = h.getBlockEntity(pos);
+        phonograph.setTheItem(ModItems.RECORDS.getLast().toStack());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack stack = ModItems.SPEAKER.toStack(4);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos at = h.absolutePos(pos);
+        stack.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+        h.assertTrue(stack.has(ModDataComponents.LINK) && stack.getCount() == 4, "should be tuned");
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(phonograph.isPlaying(), "should play");
+            h.placeAt(player, stack, wall, Direction.UP);
+            h.assertBlockPresent(ModBlocks.SPEAKER.get(), speaker);
+            h.assertTrue(phonograph.speakers().size() == 1 && !phonograph.isPlaying(), "should know it, and begin again");
+        });
+        h.runAfterDelay(6, () -> {
+            h.assertTrue(phonograph.isPlaying(), "should play again");
+            Speakers copy = new Speakers(at);
+            CompoundTag tag = phonograph.saveWithoutMetadata(h.getLevel().registryAccess());
+            copy.load(tag);
+            List<BlockPos> heard = new ArrayList<>();
+            copy.forEach(h.getLevel(), heard::add);
+            h.assertTrue(heard.equals(List.of(h.absolutePos(speaker))), "should remember where it is");
+            h.assertTrue(!copy.add(h.getLevel(), at.above(Speakers.RANGE)), "too far away");
+            h.setBlock(speaker, Blocks.AIR);
+            phonograph.speakers().forEach(h.getLevel(), gone -> h.fail("there is none any more"));
+            h.assertTrue(phonograph.speakers().size() == 0, "should forget it");
+            h.succeed();
+        });
+    }
+
+    /** Without anything to play it hangs there all the same. */
+    @GameTest(template = "empty")
+    public static void speakerAlone(GameTestHelper h) {
+        BlockPos wall = new BlockPos(3, 2, 3);
+        h.setBlock(wall, Blocks.STONE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack stack = ModItems.SPEAKER.toStack(2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        h.placeAt(player, stack, wall, Direction.UP);
+        h.assertBlockPresent(ModBlocks.SPEAKER.get(), wall.above());
+        stack.set(ModDataComponents.LINK, GlobalPos.of(h.getLevel().dimension(), h.absolutePos(wall))); // it was there once
+        h.setBlock(wall.above(), Blocks.AIR);
+        h.placeAt(player, stack, wall, Direction.UP);
+        h.assertBlockPresent(ModBlocks.SPEAKER.get(), wall.above());
+        h.succeed();
+    }
+
+    /** A sequencer plays on with a speaker, also after that is broken. */
+    @GameTest(template = "empty")
+    public static void speakerOnSequencer(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3), speaker = new BlockPos(5, 2, 3);
+        SequencerBlockEntity sequencer = sequencer(h, pos);
+        h.setBlock(speaker, ModBlocks.SPEAKER.get().defaultBlockState().setValue(SpeakerBlock.FACING, Direction.UP));
+        h.assertTrue(sequencer.speakers().add(h.getLevel(), h.absolutePos(speaker)), "should fit");
+        Tune tune = Tune.EMPTY.at(Tune.FASTEST);
+        for (int step = 0; step < Tune.STEPS; step++) {
+            tune = tune.with(0, step);
+        }
+        sequencer.setTune(tune);
+        sequencer.turnOn(h.getLevel(), true);
+        h.runAfterDelay(15, () -> h.assertTrue(sequencer.speakers().size() == 1, "should still know it"));
+        h.runAfterDelay(16, () -> h.setBlock(speaker, Blocks.AIR));
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(sequencer.speakers().size() == 0 && sequencer.isPlaying(), "should forget it and play on");
+            h.succeed();
+        });
     }
 }

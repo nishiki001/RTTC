@@ -1350,6 +1350,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.line_tester.too_long", "Too long!");
         add("message.rttc.line_tester.unloaded", "It goes on where nothing is loaded.");
         add("jei.rttc.line_tester", "Right-click a cable, pipe, shaft or redstone cable with it. For 10 seconds the whole line lights up, also through walls, and so do the machines on it. Above the hotbar it tells how the line is doing.");
+        add("block.rttc.speaker", "Speaker");
+        add("message.rttc.speaker.tuned", "Will play what this %s plays");
+        add("message.rttc.speaker.connected", "Connected");
+        add("message.rttc.speaker.alone", "Right-click a phonograph or a sequencer with it first");
+        add("message.rttc.speaker.gone", "What it should play isn't there");
+        add("message.rttc.speaker.full", "Too far away, or there are 16 already");
+        add("jei.rttc.speaker", "Right-click a phonograph or a sequencer with speakers in your hand, then hang them up. They play the same, up to 128 blocks away and 16 for each.");
         add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");

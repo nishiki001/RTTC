@@ -55,6 +55,7 @@ import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
+import io.github.nishiki001.rttc.content.music.SpeakerBlock;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlock;
 import io.github.nishiki001.rttc.content.nuclear.CoolingTowerBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
@@ -362,6 +363,7 @@ public final class ModBlocks {
             () -> new CentrifugeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ShearerBlock> SHEARER = ModRegistries.BLOCKS.register("shearer", () -> new ShearerBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<PhonographBlock> PHONOGRAPH = ModRegistries.BLOCKS.register("phonograph", () -> new PhonographBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<SpeakerBlock> SPEAKER = ModRegistries.BLOCKS.register("speaker", () -> new SpeakerBlock(treatedWood().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<SequencerBlock> SEQUENCER = ModRegistries.BLOCKS.register("sequencer", () -> new SequencerBlock(treatedWood()));
     public static final DeferredBlock<ToyRailsBlock> TOY_RAILS = ModRegistries.BLOCKS.register("toy_rails",
             () -> new ToyRailsBlock(BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOD).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));

@@ -423,6 +423,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] M. **Balsa glider**: a toy that flies by itself, and knows its longest flight.
 - [x] N. **Pager**: beeps in the pocket when a radio begins to send, across all worlds.
 - [x] O. **Line tester**: lights up a whole line of cables, pipes or shafts through walls.
+- [x] P. **Speakers**: play what a phonograph or a sequencer plays, all over the house.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

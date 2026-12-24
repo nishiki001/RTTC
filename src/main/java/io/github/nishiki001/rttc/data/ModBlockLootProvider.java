@@ -186,6 +186,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.TEA_BUSH.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.TEA_LEAVES))));
         dropSelf(ModBlocks.RADAR.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
+        dropSelf(ModBlocks.SPEAKER.get());
         dropWith(ModBlocks.SEQUENCER.get(), ModDataComponents.TUNE.get());
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());

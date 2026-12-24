@@ -202,6 +202,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("royal_jelly", "bee_tower", ModItems.ROYAL_JELLY, has(ModItems.ROYAL_JELLY), "Your Majesty", "Breed Royal Bees and taste what they make"),
                 task("paint_sprayer", "iron", ModItems.PAINT_SPRAYER, has(ModItems.PAINT_SPRAYER), "Fresh Coat", "Make a paint sprayer"),
                 task("phonograph", "coke_oven", ModItems.PHONOGRAPH, placed(ModBlocks.PHONOGRAPH.get()), "Music While You Work", "Put up a phonograph"),
+                task("speaker", "phonograph", ModItems.SPEAKER, placed(ModBlocks.SPEAKER.get()), "Surround Sound", "Put up a speaker. Click the phonograph with it first"),
                 task("sequencer", "phonograph", ModItems.SEQUENCER, placed(ModBlocks.SEQUENCER.get()), "Four on the Floor", "Put up a sequencer and write a tune"),
                 task("toy_train", "root", ModItems.TOY_TRAIN, has(ModItems.TOY_TRAIN), "All Aboard, Mice", "Make a toy train"),
                 task("gallery", "root", ModItems.GALLERY, placed(ModBlocks.GALLERY.get()), "Sitting Ducks", "Open a shooting gallery"),

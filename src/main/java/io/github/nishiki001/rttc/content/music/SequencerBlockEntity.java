@@ -21,15 +21,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 /** Keeps its tune, also as an item, so one can give it to friends. */
-public class SequencerBlockEntity extends BlockEntity implements MenuProvider {
+public class SequencerBlockEntity extends BlockEntity implements MenuProvider, Speakers.Player {
     private static final float VOLUME = 2;
 
+    private final Speakers speakers = new Speakers(getBlockPos());
     private Tune tune = Tune.EMPTY;
     /** The step whose lights are on, or -1. */
     private int step = -1;
 
     public SequencerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SEQUENCER.get(), pos, state);
+    }
+
+    @Override
+    public Speakers speakers() {
+        return this.speakers;
     }
 
     Tune tune() {
@@ -78,7 +84,10 @@ public class SequencerBlockEntity extends BlockEntity implements MenuProvider {
         for (int tone = 0; tone < Tune.TONES; tone++) {
             if (this.tune.isOn(tone, this.step)) {
                 sound = sound == null ? instrument(level).getSoundEvent().value() : sound;
-                level.playSound(null, this.worldPosition, sound, SoundSource.RECORDS, VOLUME, Tune.pitch(tone));
+                SoundEvent note = sound;
+                float pitch = Tune.pitch(tone);
+                level.playSound(null, this.worldPosition, note, SoundSource.RECORDS, VOLUME, pitch);
+                this.speakers.forEach(level, pos -> level.playSound(null, pos, note, SoundSource.RECORDS, VOLUME, pitch));
             }
         }
         if (sound != null) {
@@ -126,11 +135,13 @@ public class SequencerBlockEntity extends BlockEntity implements MenuProvider {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("tune", Tune.CODEC.encodeStart(NbtOps.INSTANCE, this.tune).getOrThrow());
+        this.speakers.save(tag);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.tune = Tune.CODEC.parse(NbtOps.INSTANCE, tag.get("tune")).result().orElse(Tune.EMPTY);
+        this.speakers.load(tag);
     }
 }

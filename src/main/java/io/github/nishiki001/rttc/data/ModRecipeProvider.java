@@ -1046,6 +1046,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SEQUENCER).pattern("PGP").pattern("NCN").pattern("PRP").define('P', ModItems.TREATED_PLANKS).define('G', Tags.Items.GLASS_PANES).define('N', Items.NOTE_BLOCK).define('C', ModItems.CIRCUIT).define('R', Items.REDSTONE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SPEAKER, 4).pattern("TWT").pattern("WCW").pattern("TWT").define('T', ModItems.TREATED_PLANKS).define('W', Items.PAPER).define('C', ModItems.COPPER_COIL)
+                .unlockedBy("has_coil", has(ModItems.COPPER_COIL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PHONOGRAPH).pattern("C C").pattern(" C ").pattern("PSP").define('C', ModTags.COPPER_PLATES).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         List<TagKey<Item>> labels = List.of(Tags.Items.DYES_ORANGE, Tags.Items.DYES_BLUE, Tags.Items.DYES_RED);

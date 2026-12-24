@@ -119,6 +119,22 @@ The game's own discs fit, and there are four of **our own records**, which also 
 | Record of the Night Shift | Tar Bucket, Paper, Blue Dye |
 | Record of the Assembly Line | Tar Bucket, Paper, Red Dye |
 
+## Speaker
+
+| | | |
+|---|---|---|
+| Treated Planks | Paper | Treated Planks |
+| Paper | Copper Coil | Paper |
+| Treated Planks | Paper | Treated Planks |
+
+![Speakers around a phonograph](images/speaker.png)
+
+Makes 4. **Music in the whole house:** right-click a phonograph or a [sequencer](#sequencer) with speakers in your hand, then hang them on walls, floors or ceilings. They play the same, at the same time.
+
+- Up to **16 speakers** for each, up to **128 blocks** away. They need neither a cable nor power.
+- A record begins again when you put up another speaker, so that all of them are together.
+- To let it play something else, take it down, click that with it, and put it up again. To hang one on the phonograph itself, sneak.
+
 ## Neon Tubes
 
 **8 Neon Tubes** in any of the 16 colours

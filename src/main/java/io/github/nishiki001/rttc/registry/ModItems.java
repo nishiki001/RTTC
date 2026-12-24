@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.games.GolfClubItem;
 import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
 import io.github.nishiki001.rttc.content.gear.TractorBeamItem;
+import io.github.nishiki001.rttc.content.music.SpeakerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -235,6 +236,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SHEARER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHEARER);
     public static final DeferredItem<PaintSprayerItem> PAINT_SPRAYER = ModRegistries.ITEMS.registerItem("paint_sprayer", PaintSprayerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> PHONOGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PHONOGRAPH);
+    public static final DeferredItem<SpeakerBlock.Item> SPEAKER = ModRegistries.ITEMS.registerItem("speaker", p -> new SpeakerBlock.Item(ModBlocks.SPEAKER.get(), p));
     public static final DeferredItem<BlockItem> SEQUENCER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SEQUENCER);
     public static final DeferredItem<BlockItem> TOY_RAILS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TOY_RAILS);
     public static final DeferredItem<Item> TOY_TRAIN = ModRegistries.ITEMS.registerSimpleItem("toy_train", new Item.Properties().stacksTo(1));
