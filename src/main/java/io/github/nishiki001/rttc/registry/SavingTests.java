@@ -7,12 +7,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
@@ -20,6 +22,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -30,12 +34,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 
-/** Every block and entity of ours, also ones added later: what is in it is still there after a reload, and comes out when it is broken. */
+/** Every block and entity of ours, also ones added later: what is in it is still there after a reload, comes out when it is broken, and it loads no chunks. */
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class SavingTests {
@@ -180,5 +186,39 @@ public final class SavingTests {
         });
         h.assertTrue(wrong.isEmpty(), String.join("\n", wrong));
         h.succeed();
+    }
+
+    /** All of them, charged and filled, at the edge of a lonely piece of land. World Anchors are there to hold more. */
+    @GameTest(template = "empty", batch = "saving_loads", timeoutTicks = 900)
+    public static void noBlockLoadsChunks(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ChunkPos home = new ChunkPos((h.absolutePos(AT).getX() >> 4) + 200, h.absolutePos(AT).getZ() >> 4);
+        level.setChunkForced(home.x, home.z, true);
+        List<Block> machines = machines().stream().filter(block -> block != ModBlocks.WORLD_ANCHOR.get()).toList();
+        List<BlockPos> places = new ArrayList<>();
+        Set<ChunkPos> loaded = new HashSet<>();
+        Consumer<ChunkEvent.Load> watch = event -> loaded.add(event.getChunk().getPos());
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(ChunkPos.rangeClosed(home, 2).allMatch(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null), "should be there")).thenIdle(20).thenExecute(() -> {
+            // the chunk beside the forced one still ticks, and the one behind that is the last
+            BlockPos corner = new ChunkPos(home.x + 1, home.z).getBlockAt(0, 0, 0);
+            for (int i = 0; i < machines.size(); i++) {
+                BlockPos pos = corner.offset(15 - i % 4 * 4, 3 * (i / 20), 4 * (i / 4 % 5) - (i / 4 % 5 == 4 ? 1 : 0));
+                places.add(pos);
+                level.setBlockAndUpdate(pos, machines.get(i).defaultBlockState());
+                if (level.getBlockEntity(pos) instanceof BlockEntity machine) {
+                    try {
+                        contents(machine, true);
+                    } catch (IllegalAccessException problem) {
+                        throw new IllegalStateException(problem);
+                    }
+                }
+            }
+            NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, watch);
+        }).thenIdle(600).thenExecute(() -> {
+            NeoForge.EVENT_BUS.unregister(watch);
+            places.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS));
+            level.setChunkForced(home.x, home.z, false);
+            h.assertTrue(loaded.isEmpty(), "home is " + home + ", but loaded " + loaded);
+        }).thenSucceed();
     }
 }
