@@ -26,21 +26,6 @@
             }
           ],
           "name": "minecraft:shulker_shell"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:totem_of_undying"
         }
       ],
       "rolls": 2.0

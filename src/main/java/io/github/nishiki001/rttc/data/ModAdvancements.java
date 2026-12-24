@@ -85,7 +85,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("world_anchor", "iron", ModBlocks.WORLD_ANCHOR, placed(ModBlocks.WORLD_ANCHOR.get()), "Don't Go Away", "Keep a place loaded with a world anchor"),
                 task("store_desk", "crate", ModBlocks.STORE_DESK, placed(ModBlocks.STORE_DESK.get()), "It Must Be Here Somewhere", "Put a store desk next to your chests"),
                 task("raid", "plate", ModItems.RAID_SIREN, ModTriggers.RAID.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "They Started It", "Hold off a raid that you have called with a raid siren"),
-                task("last_raid", "raid", Items.TOTEM_OF_UNDYING, ModTriggers.LAST_RAID.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "Is That All?", "Hold off a raid of level 10"),
+                task("last_raid", "raid", Items.WITHER_SKELETON_SKULL, ModTriggers.LAST_RAID.get().createCriterion(new PlayerTrigger.TriggerInstance(Optional.empty())), "Is That All?", "Hold off a raid of level 10"),
                 task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),

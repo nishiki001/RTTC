@@ -306,11 +306,6 @@ public final class StoneAgeTests {
         ItemStack block = recipes.getRecipeFor(RecipeType.CRAFTING, four, h.getLevel())
                 .orElseThrow().value().assemble(four, h.getLevel().registryAccess());
         h.assertTrue(block.is(ModItems.ADOBE_BRICKS.get()) && block.getCount() == 1, "4 adobe bricks make " + block);
-        // Or four at once: the same block for a quarter of the time.
-        CraftingInput damp = CraftingInput.of(2, 2, Collections.nCopies(4, ModItems.ADOBE.toStack()));
-        ItemStack unfired = recipes.getRecipeFor(RecipeType.CRAFTING, damp, h.getLevel()).orElseThrow().value().assemble(damp, h.getLevel().registryAccess());
-        ItemStack fired = recipes.getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(unfired), h.getLevel()).orElseThrow().value().getResultItem(h.getLevel().registryAccess());
-        h.assertTrue(unfired.getCount() == 1 && fired.is(ModItems.ADOBE_BRICKS.get()) && fired.getCount() == 1, unfired + " smelts into " + fired);
         h.succeed();
     }
 

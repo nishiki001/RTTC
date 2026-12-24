@@ -40,7 +40,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());
-        simpleBlockItem(ModBlocks.UNFIRED_ADOBE_BRICKS.get());
         basicItem(ModItems.SIDING.get());
         basicItem(ModItems.FLOUR.get());
         basicItem(ModItems.BRICK_DUST.get());

@@ -50,13 +50,11 @@ bit. It lasts 8 tries.
 
 | Make | From |
 |---|---|
-| 4 Adobe | 2 Clay Balls + 2 Sand (or red sand), anywhere in the grid |
-| 1 Unfired Adobe Bricks (block) | 4 Adobe in a 2x2 square |
-| 1 Adobe Bricks (block) | Smelt 1 Unfired Adobe Bricks in a furnace |
+| 2 Adobe | 2 Clay Balls + 2 Sand (or red sand), anywhere in the grid |
 | 1 Adobe Brick | Smelt 1 Adobe in a furnace |
 | 1 Adobe Bricks (block) | 4 single Adobe Brick items in a 2x2 square |
 
-Fire whole blocks: that takes a quarter of the time and of the fuel. Single bricks work like vanilla ones, four of them make a block.
+It works like vanilla bricks: single bricks are items, and four of them make a block you can build with.
 
 ## Bloomery
 

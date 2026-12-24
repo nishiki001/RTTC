@@ -10,10 +10,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:totem_of_undying"
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,

@@ -68,7 +68,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.STATION_CLOCK.get(), ModBlocks.RACE_POST.get(), ModBlocks.KEYPAD.get(), ModBlocks.STEEL_DOOR.get(), ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.UNFIRED_ADOBE_BRICKS.get(), ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get(), ModBlocks.LAWN.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get(), ModBlocks.LAWN.get());
         tag(BlockTags.DIRT).add(ModBlocks.LAWN.get());
         tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(ModBlocks.LAWN.get());
         tag(ModTags.MOWN).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);

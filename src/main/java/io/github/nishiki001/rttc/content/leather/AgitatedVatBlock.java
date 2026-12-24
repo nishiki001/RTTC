@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -107,13 +106,6 @@ public class AgitatedVatBlock extends KineticBlock implements EntityBlock {
             } else if (rest.getCount() != item.getItem().getCount()) {
                 item.setItem(rest);
             }
-        }
-    }
-
-    @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof AgitatedVatBlockEntity vat) {
-            vat.sealByItself();
         }
     }
 

@@ -41,18 +41,14 @@ import org.jetbrains.annotations.Nullable;
  */
 public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, KineticMachine {
     public static final int POWER = 200;
-    public static final int TICKS = 6000; // 5 min at 1 rad/s
+    public static final int TICKS = 12000; // 10 min at 1 rad/s
     public static final int BUCKETS = 4;
     public static final int AGENT = 0, HIDES = 1, RESULT = 2, SLOTS = 3;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, TanningRecipe> recipes = RecipeManager.createCheck(ModRecipes.TANNING.get());
-    /** After the first of them has come in, so that a hopper can bring the rest. */
-    private static final int WAITS = 100;
 
     private int progress;
     private long lastTick;
-    /** Whether it closes its lid without being told. */
-    private boolean automatic;
     private final Spin propeller = new Spin(14);
 
     /** For buckets, pumps and pipes; closed while sealed. */
@@ -108,26 +104,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         setChanged();
         if (this.level != null && !this.level.isClientSide) {
             this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-            wake();
-        }
-    }
-
-    private void wake() {
-        if (this.automatic && !isSealed() && canSeal()) {
-            this.level.scheduleTick(this.worldPosition, getBlockState().getBlock(), WAITS); // only one at a time
-        }
-    }
-
-    void setAutomatic(boolean automatic) {
-        this.automatic = automatic;
-        setChanged();
-        wake();
-    }
-
-    /** What came in some seconds ago is still there, and perhaps more. */
-    void sealByItself() {
-        if (this.automatic && !isSealed() && canSeal()) {
-            setSealed(true);
         }
     }
 
@@ -250,7 +226,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         tag.put("items", this.items.serializeNBT(registries));
         this.tank.writeToNBT(registries, tag);
         tag.putInt("progress", this.progress);
-        tag.putBoolean("automatic", this.automatic);
     }
 
     @Override
@@ -259,7 +234,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         this.items.deserializeNBT(registries, tag.getCompound("items"));
         this.tank.readFromNBT(registries, tag);
         this.progress = tag.getInt("progress");
-        this.automatic = tag.getBoolean("automatic");
     }
 
     @Override
@@ -281,6 +255,5 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
                 setSealed(!isSealed());
             }
         });
-        panel.button(() -> Component.translatable(this.automatic ? "gui.rttc.panel.seals_itself" : "gui.rttc.panel.sealed_by_hand"), player -> setAutomatic(!this.automatic));
     }
 }

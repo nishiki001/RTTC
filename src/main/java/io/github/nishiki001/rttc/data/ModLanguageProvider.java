@@ -40,7 +40,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.adobe", "Adobe");
         add("item.rttc.adobe_brick", "Adobe Brick");
         add("block.rttc.adobe_bricks", "Adobe Bricks");
-        add("block.rttc.unfired_adobe_bricks", "Unfired Adobe Bricks");
         add("message.rttc.multiblock.missing", "Missing: %s. Green sparkles show where.");
         add("message.rttc.multiblock.count", "%s %s");
         add("message.rttc.multiblock.blocked", "Something is in the way. Smoke shows where.");
@@ -1723,7 +1722,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
         for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},
                 {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"}, {"kelvin", "Temperature of the cable, from %s to %s K. From the dashed line at %s K on it isn't superconducting"}, {"current", "Carries %s A. Blue is how much it could: %s A"}, {"volts", "Cables: %s V"}, {"coils", "Its coils keep %s%% of a strike"},
-                {"open", "Open"}, {"seal", "Seal"}, {"seals_itself", "Seals itself"}, {"sealed_by_hand", "Seal by hand"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
+                {"open", "Open"}, {"seal", "Seal"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
                 {"refuse", "Refuse"}, {"store_level", "Store a level"}, {"take_level", "Take a level"}}) {
             add("gui.rttc.panel." + text[0], text[1]);
         }

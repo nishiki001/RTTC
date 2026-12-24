@@ -85,7 +85,7 @@ The more orders you finish, the higher your rank, and the better the orders and 
 |---|---|---|---|---|
 | 1 | 0 | 2 | music discs, golden apples, name tags | Bronze |
 | 2 | 2 | 3 | tridents, sponges, nautilus shells | Gold |
-| 3 | 5 | 3 | totems, a heart of the sea, echo shards | Titanium |
+| 3 | 5 | 3 | a heart of the sea, echo shards | Titanium |
 | 4 | 10 | 4 | enchanted golden apples, shulker shells | Niobium |
 | 5 | 18 | 4 | nether stars, elytra, a heavy core | Diamond, after 30 orders |
 

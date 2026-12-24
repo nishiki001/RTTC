@@ -112,7 +112,7 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 |---|---|---|---|
 | 1 to 3 | 3 | Zombies; Spiders and Skeletons from 2; Husks from 3 | Golden Apples, Name Tags, Saddles, Ender Pearls |
 | 4 to 7 | 3 or 4 | Strays from 4, Cave Spiders from 5, Pillagers from 6, Vindicators from 7 | Diamonds, Emeralds, Blaze Rods, Crossbows |
-| 8 to 10 | 5 | Witches | Totems of Undying, Tridents, Enchanted Golden Apples, Wither Skeleton Skulls |
+| 8 to 10 | 5 | Witches | Tridents, Enchanted Golden Apples, Wither Skeleton Skulls |
 
 From level 3 on the last wave brings **a giant Husk** with 70 health and more. More players mean more monsters. **One sentry gun is enough for level 1, but not for level 3**, and level 10 takes about five and 500 Bullets, or you and your friends.
 

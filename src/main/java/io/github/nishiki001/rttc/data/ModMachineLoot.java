@@ -52,8 +52,8 @@ record ModMachineLoot(HolderLookup.Provider registries) implements LootTableSubP
         switch (rank) {
             case 1 -> pool.add(TagEntry.expandTag(ItemTags.CREEPER_DROP_MUSIC_DISCS));
             case 2 -> pool.add(TagEntry.expandTag(ItemTags.CREEPER_DROP_MUSIC_DISCS)).add(item(Items.NAUTILUS_SHELL, 2, 5)).add(item(Items.SPONGE, 4, 8)).add(item(Items.TRIDENT, 1, 1));
-            case 3 -> pool.add(item(Items.HEART_OF_THE_SEA, 1, 1)).add(item(Items.TOTEM_OF_UNDYING, 1, 1)).add(item(Items.ECHO_SHARD, 3, 6)).add(item(Items.TRIDENT, 1, 1));
-            case 4 -> pool.add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1)).add(item(Items.WITHER_SKELETON_SKULL, 1, 1)).add(item(Items.SHULKER_SHELL, 2, 4)).add(item(Items.TOTEM_OF_UNDYING, 1, 2));
+            case 3 -> pool.add(item(Items.HEART_OF_THE_SEA, 1, 1)).add(item(Items.ECHO_SHARD, 3, 6)).add(item(Items.TRIDENT, 1, 1));
+            case 4 -> pool.add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1)).add(item(Items.WITHER_SKELETON_SKULL, 1, 1)).add(item(Items.SHULKER_SHELL, 2, 4));
             default -> pool.add(item(Items.NETHER_STAR, 1, 1)).add(item(Items.ELYTRA, 1, 1)).add(item(Items.DRAGON_HEAD, 1, 1)).add(item(Items.ENCHANTED_GOLDEN_APPLE, 2, 4)).add(item(Items.HEAVY_CORE, 1, 1));
         }
         if (rank <= 2) {
@@ -68,7 +68,7 @@ record ModMachineLoot(HolderLookup.Provider registries) implements LootTableSubP
         switch (tier) {
             case 1 -> pool.add(item(Items.GOLDEN_APPLE, 1, 2)).add(item(Items.NAME_TAG, 1, 2)).add(item(Items.SADDLE, 1, 1)).add(item(Items.IRON_INGOT, 6, 14)).add(item(Items.ENDER_PEARL, 1, 3));
             case 2 -> pool.add(item(Items.DIAMOND, 1, 3)).add(item(Items.GOLDEN_APPLE, 2, 4)).add(item(Items.BLAZE_ROD, 2, 5)).add(item(Items.ENDER_PEARL, 3, 6)).add(item(Items.CROSSBOW, 1, 1)).add(item(Items.EMERALD, 4, 9));
-            default -> pool.add(item(Items.TOTEM_OF_UNDYING, 1, 1)).add(item(Items.DIAMOND, 3, 7)).add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1)).add(item(Items.WITHER_SKELETON_SKULL, 1, 1)).add(item(Items.TRIDENT, 1, 1));
+            default -> pool.add(item(Items.DIAMOND, 3, 7)).add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1)).add(item(Items.WITHER_SKELETON_SKULL, 1, 1)).add(item(Items.TRIDENT, 1, 1));
         }
         return LootTable.lootTable().withPool(pool).withPool(LootPool.lootPool().add(item(ModItems.BULLET, 8 * tier, 16 * tier))).withPool(LootPool.lootPool().add(item(Items.EXPERIENCE_BOTTLE, 4 * tier, 8 * tier)));
     }

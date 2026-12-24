@@ -58,7 +58,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** a whole order by train, and all the way to the last trophy.
 
 ### Fewer Chores
-- **What:** the Agitated Vat makes leather in 5 minutes instead of 10, and waits when the power stops instead of starting over. The Large Rocket has four seats instead of two, and brings Moon Dust home by itself: 6 to 8 titanium a flight.
+- **What:** the Agitated Vat waits when the power stops instead of starting over. The Large Rocket has four seats instead of two, and brings Moon Dust home by itself: 6 to 8 titanium a flight.
 
 ### Cable Car
 - **What:** a red cabin for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
@@ -258,16 +258,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **How to get it:** the best windings at both ends, and a Cryostat for the cables.
 - **Not tried by hand:** a real line from a burning reactor to a second base.
 
-### Adobe without the grind
-- **What:** the bloomery takes 72 clay instead of 144, and you fire whole blocks of adobe: 6 minutes in one furnace instead of 24.
-- **How to get it:** right at the start.
-- **Not tried by hand:** a fresh world up to the first iron with a clock.
-
-### A vat that seals itself
-- **What:** a button on the Agitated Vat. With hoppers it makes one batch of leather after the other without you.
-- **Also:** written blueprints can't be overwritten by accident any more, and filters know gases.
-- **How to get it:** every vat has it.
-- **Not tried by hand:** a whole leather line with a millstone.
+### Safer blueprints and filters
+- **What:** written blueprints can't be overwritten by accident any more, and filters know gases.
 
 ### Embers
 - **What:** a bloomery, a crucible or a blast furnace that has just run out lights again by itself if you refill it within a minute.
