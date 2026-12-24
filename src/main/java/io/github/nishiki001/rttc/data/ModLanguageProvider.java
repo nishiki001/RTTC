@@ -1602,6 +1602,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.lunar_solution", "Lunar Solution");
         add("item.rttc.lunar_solution_bucket", "Lunar Solution Bucket");
         add("jei.rttc.lunar_solution_bucket", "Made of Moon Dust and water in a Mixing Tank. An Electrolyzer gets titanium and a little neodymium out of it.");
+        add("block.rttc.brine", "Brine");
+        add("fluid_type.rttc.brine", "Brine");
+        add("item.rttc.brine_bucket", "Brine Bucket");
+        add("jei.rttc.brine_bucket", "Very salty water out of an Evaporator. An Electrolyzer makes 2 sodium of a bucket.");
+        add("block.rttc.mirror", "Mirror");
+        add("block.rttc.evaporator", "Evaporator");
+        add("jei.rttc.evaporator", "A pan between mirrors that boils water down to brine, 2 buckets to 1: 50 mB a second in the sun, and 25 with fire, lava or magma under it. Water goes in at the back, brine comes out at the sides. It needs no power.");
+        add("message.rttc.evaporator.running", "Making %s mB of brine a second");
+        add("message.rttc.evaporator.full", "No room for more brine");
+        add("message.rttc.evaporator.no_water", "Needs water, at its back");
+        add("message.rttc.evaporator.cold", "Too cold: needs the sun above it or a fire below");
         add("block.rttc.mixing_tank", "Mixing Tank");
         add("jei.rttc.mixing_tank", "Dissolves Moon Dust in water into Lunar Solution: 100 mB a second with 2 kW at 100 V. One Moon Dust makes 250 mB. Water goes in and Lunar Solution comes out through Fluid Hatches, Moon Dust goes in by hand or through an Item Hatch. Hatches may replace any casing in the bottom or top layer except the middle of the bottom.");
         add("message.rttc.mixing_tank.running", "Making Lunar Solution");

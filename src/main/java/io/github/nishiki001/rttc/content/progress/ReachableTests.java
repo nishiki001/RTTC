@@ -136,6 +136,7 @@ public final class ReachableTests {
         fluid(ModFluids.ETHANOL, built(ModBlocks.FERMENTER.get()), Items.WHEAT, Fluids.WATER);
         fluid(ModFluids.BIODIESEL, built(ModBlocks.BIO_REFINERY.get()), ModFluids.PLANT_OIL.source.get(), ModFluids.ETHANOL.source.get());
         fluid(ModFluids.LUNAR_SOLUTION, built(ModBlocks.MIXING_TANK.get()), ModItems.MOON_DUST, Fluids.WATER);
+        fluid(ModFluids.BRINE, built(ModBlocks.EVAPORATOR.get()), Fluids.WATER);
         fluid(ModFluids.EXPERIENCE, ModBlocks.EXPERIENCE_DRAIN);
         step(List.of(ModBlocks.AIR_COMPRESSOR), ModFluids.COMPRESSED_AIR.get());
         step(List.of(ModBlocks.FREEZER, ModFluids.COMPRESSED_AIR.get()), ModFluids.LIQUID_NITROGEN.get());

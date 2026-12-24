@@ -233,9 +233,20 @@ public final class ElectricTests {
         makes(h, ModBlocks.PLATE_PRESS.get(), ModItems.STEEL_INGOT.get(), ModItems.STEEL_PLATE.get(), 1);
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 260)
+    /** Out of a bucket of brine, and out of nothing less. */
+    @GameTest(template = EMPTY)
     public static void electrolyzerMakesSodium(GameTestHelper h) {
-        makes(h, ModBlocks.ELECTROLYZER.get(), Items.DRIED_KELP_BLOCK, ModItems.SODIUM.get(), 2);
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.ELECTROLYZER.get());
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(at);
+        electrolyzer.fluids.fill(new FluidStack(ModFluids.BRINE.source, FluidType.BUCKET_VOLUME / 2), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer);
+        h.assertTrue(electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME / 2, "half a bucket should wait");
+        electrolyzer.fluids.fill(new FluidStack(ModFluids.BRINE.source, FluidType.BUCKET_VOLUME / 2), IFluidHandler.FluidAction.EXECUTE);
+        runElectrolyzer(electrolyzer);
+        ItemStack made = electrolyzer.getItem(OUTPUT);
+        h.assertTrue(made.is(ModItems.SODIUM) && made.getCount() == 2 && electrolyzer.liquid.isEmpty(), "a bucket should make 2 sodium, has " + made);
+        h.succeed();
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 260)
@@ -369,9 +380,9 @@ public final class ElectricTests {
         int half = ElectrolyzerBlockEntity.TICKS / 2;
 
         electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
-        electrolyzer.setItem(INPUT, new ItemStack(Items.DRIED_KELP_BLOCK));
+        electrolyzer.setItem(INPUT, new ItemStack(Items.CLAY));
         runElectrolyzer(electrolyzer);
-        h.assertTrue(electrolyzer.getItem(INPUT).isEmpty() && electrolyzer.getItem(OUTPUT).is(ModItems.SODIUM) && electrolyzer.getItem(OUTPUT).getCount() == 2, "item runs first");
+        h.assertTrue(electrolyzer.getItem(INPUT).isEmpty() && electrolyzer.getItem(OUTPUT).is(ModItems.LITHIUM) && electrolyzer.getItem(OUTPUT).getCount() == 1, "item runs first");
         h.assertTrue(electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME && electrolyzer.tank.isEmpty(), "water waited");
         runElectrolyzer(electrolyzer);
         h.assertTrue(electrolyzer.liquid.isEmpty() && electrolyzer.tank.getFluidAmount() == FluidType.BUCKET_VOLUME, "then water runs");
@@ -380,11 +391,11 @@ public final class ElectricTests {
         electrolyzer.tank.setFluid(FluidStack.EMPTY);
         electrolyzer.fluids.fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
         runElectrolyzer(electrolyzer, half);
-        electrolyzer.setItem(INPUT, new ItemStack(Items.DRIED_KELP_BLOCK));
+        electrolyzer.setItem(INPUT, new ItemStack(Items.CLAY));
         runElectrolyzer(electrolyzer, half);
-        h.assertTrue(electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.getItem(INPUT).is(Items.DRIED_KELP_BLOCK), "liquid progress must not carry over to item");
+        h.assertTrue(electrolyzer.getItem(OUTPUT).isEmpty() && electrolyzer.getItem(INPUT).is(Items.CLAY), "liquid progress must not carry over to item");
         runElectrolyzer(electrolyzer, ElectrolyzerBlockEntity.TICKS - half);
-        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.SODIUM) && electrolyzer.getItem(INPUT).isEmpty(), "item finishes after a full cycle");
+        h.assertTrue(electrolyzer.getItem(OUTPUT).is(ModItems.LITHIUM) && electrolyzer.getItem(INPUT).isEmpty(), "item finishes after a full cycle");
 
         runElectrolyzer(electrolyzer, half);
         electrolyzer.liquid.drain(500, IFluidHandler.FluidAction.EXECUTE);
@@ -451,7 +462,7 @@ public final class ElectricTests {
         h.assertTrue(solution.consumesAction() && player.getMainHandItem().is(Items.BUCKET)
                 && electrolyzer.liquid.getFluid().is(ModFluids.LUNAR_SOLUTION.source) && electrolyzer.liquid.getFluidAmount() == FluidType.BUCKET_VOLUME, "lunar solution bucket fills");
 
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DRIED_KELP_BLOCK));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CLAY));
         ItemInteractionResult kelp = h.getLevel().getBlockState(abs).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
         h.assertTrue(kelp == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION, "other items fall through to open the screen");
         h.succeed();

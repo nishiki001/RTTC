@@ -257,12 +257,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
         simpleBlock(ModFluids.TAR.block.get(), models().getBuilder("tar").texture("particle", modLoc("block/tar_still")));
-        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL, ModFluids.LUNAR_SOLUTION)) {
+        for (Liquid liquid : List.of(ModFluids.DIESEL, ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL, ModFluids.KEROSENE, ModFluids.ROCKET_FUEL, ModFluids.LUNAR_SOLUTION, ModFluids.BRINE)) {
             simpleBlock(liquid.block.get(), models().getBuilder(liquid.block.getId().getPath()).texture("particle", mcLoc("block/water_still")));
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -417,6 +417,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         chargingPad();
         alarm();
         speaker();
+        simpleBlock(ModBlocks.MIRROR.get());
         skySign();
         radio();
         hotAirBalloon();

@@ -164,7 +164,35 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | Titanium Plate | Lithium Cell | Titanium Plate |
 | | Niobium Plate | |
 
-Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a Dried Kelp Block gives 2 **Sodium** and a Cactus 1 (there is no kelp in [Classic worlds](Classic-World.md)), a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full. With the button on its screen it keeps the **deuterium** in the water instead, 20 mB out of a bucket, for the [fusion reactor](Fusion.md).
+Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a bucket of **brine** gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full. With the button on its screen it keeps the **deuterium** in the water instead, 20 mB out of a bucket, for the [fusion reactor](Fusion.md).
+
+### Evaporator
+
+![Evaporator](images/structures/evaporator.png)
+
+**Brine** is water with a lot of salt in it. The Evaporator boils it down, 2 buckets of water to 1 of brine, **without any power**.
+
+| | | |
+|---|---|---|
+| Mirror | Mirror | Mirror |
+| Copper Plate | Machine Casing | Copper Plate |
+| Adobe Bricks | Adobe Bricks | Adobe Bricks |
+
+**4 Mirrors**
+
+| | |
+|---|---|
+| Glass | Glass |
+| Iron Plate | Iron Plate |
+
+It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of one side, a Fluid Hatch in the middle of the opposite side for the water, and one or two at the other sides for the brine. On top of its edge goes a rim of 16 Mirrors. Right-click it, and it shows what is missing.
+
+- **The sun** makes **50 mB** of brine a second, by day, under the open sky and when it doesn't rain.
+- **Fire, lava, magma or a lit campfire under the middle** of the floor makes **25 mB** a second at any time. Both together make 75.
+
+So a day of sun is enough for about 30 buckets, or 60 sodium.
+
+### The Electrolyzer
 
 **Electrolyzer**
 

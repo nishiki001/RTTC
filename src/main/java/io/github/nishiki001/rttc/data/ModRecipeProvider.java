@@ -870,12 +870,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
-        electrolyzing(output, ModItems.SODIUM, 2, Items.DRIED_KELP_BLOCK, 0);
-        electrolyzing(output, ModItems.SODIUM, 1, Items.CACTUS, 0); // there is no kelp in Classic worlds
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
         electrolyzing(output, ModItems.LITHIUM, 1, ModItems.MARS_POTATO, 0);
         electrolyzing(output, ModItems.MOON_ROCK, 1, ModBlocks.MOON_DUST, 250);
         output.accept(RTTC.id("electrolyzing/oxygen"), new ElectrolyzingRecipe(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), ItemStack.EMPTY, List.of(), FluidType.BUCKET_VOLUME), null);
+        output.accept(RTTC.id("electrolyzing/sodium"), new ElectrolyzingRecipe(new FluidStack(ModFluids.BRINE.source, FluidType.BUCKET_VOLUME), ModItems.SODIUM.toStack(2), List.of(), 0), null);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MIRROR, 4).pattern("GG").pattern("PP").define('G', Tags.Items.GLASS_BLOCKS).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EVAPORATOR).pattern("RRR").pattern("PMP").pattern("AAA").define('R', ModItems.MIRROR).define('P', ModItems.COPPER_PLATE).define('M', ModItems.MACHINE_CASING)
+                .define('A', ModItems.ADOBE_BRICKS).unlockedBy("has_mirror", has(ModItems.MIRROR)).save(output);
         output.accept(RTTC.id("electrolyzing/titanium_pile"), new ElectrolyzingRecipe(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME),
                 ModItems.TITANIUM_PILE.toStack(2), List.of(new ProcessingRecipe.Extra(ModItems.NEODYMIUM_PILE.toStack(), 0.25F)), 0), null);
         pressing(output, ModItems.IRON_PLATE, Tags.Items.INGOTS_IRON);

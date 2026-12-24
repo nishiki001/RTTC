@@ -127,7 +127,7 @@ public class HotTubBlock extends Block implements Seat {
         return tub;
     }
 
-    private static boolean warms(BlockState below) {
+    public static boolean warms(BlockState below) {
         return below.is(ModTags.WARMS_HOT_TUBS) && below.getOptionalValue(BlockStateProperties.LIT).orElse(true);
     }
 

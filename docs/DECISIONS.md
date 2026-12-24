@@ -685,3 +685,4 @@
 - 2026-12-24: **Grand Apiary** has two sliders (Anton): warmth as before, and air. The right air only makes bees faster, so that the family tree stays as easy to breed; other hives don't know humidity. The hexagons are drawn with two pixels along and one down.
 - 2026-12-24: **Terraformer** takes 1 MJ for each place (was 5 kJ) through Bank Terminals (Anton: work for the lightning tower or the fusion reactor), at most 4 MW.
 - 2026-12-24: Vanilla's **crafter** can't be made any more (Anton): the Automatic Workbench does that. The block still exists, only its recipe is gone.
+- 2026-12-24: **Sodium** comes only from brine (Anton: like Mekanism does it, no cactus); kelp went, too, so that there is one way in every world. Salt itself is no item: nothing else would need it.

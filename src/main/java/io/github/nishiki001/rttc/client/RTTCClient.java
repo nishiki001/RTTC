@@ -168,6 +168,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), WaterTurbineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.EVAPORATOR.get(), context -> new EvaporatorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.SKY_SIGN.get(), SkySignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ORRERY.get(), context -> new OrreryRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
@@ -196,6 +197,7 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.tinted(0xFF9CC82C), ModFluids.BIODIESEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFFE0402C), ModFluids.ROCKET_FUEL.type);
             e.registerFluidType(LiquidLook.tinted(0xFF9AA0A8), ModFluids.LUNAR_SOLUTION.type);
+            e.registerFluidType(LiquidLook.tinted(0xFFB4DCD6), ModFluids.BRINE.type);
             e.registerFluidType(LiquidLook.gas(0xFFE8A050), ModFluids.PETROLEUM_GAS.get().getFluidType());
             e.registerFluidType(LiquidLook.gas(0xFFB8DCF4), ModFluids.OXYGEN.get().getFluidType());
             e.registerFluidType(LiquidLook.gas(0xFFF08CC8), ModFluids.DEUTERIUM.get().getFluidType());

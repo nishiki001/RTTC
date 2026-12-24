@@ -75,6 +75,7 @@ public final class ModCreativeTabs {
                         out.accept(ModFluids.KEROSENE.bucket.get());
                         out.accept(ModFluids.ROCKET_FUEL.bucket.get());
                         out.accept(ModFluids.LUNAR_SOLUTION.bucket.get());
+                        out.accept(ModFluids.BRINE.bucket.get());
                         out.accept(ModFluids.EXPERIENCE.bucket.get());
                         out.accept(ModItems.ASPHALT.get());
                         out.accept(ModItems.ASPHALT_SLAB.get());
@@ -254,6 +255,8 @@ public final class ModCreativeTabs {
                         ModItems.ELECTRIC.forEach(out::accept);
                         ModItems.MAGNETS.forEach(out::accept);
                         out.accept(ModItems.SODIUM.get());
+                        out.accept(ModItems.EVAPORATOR.get());
+                        out.accept(ModItems.MIRROR.get());
                         out.accept(ModItems.LITHIUM.get());
                         out.accept(ModItems.SCRAP.get());
                         out.accept(ModItems.SCRAP_BOX.get());

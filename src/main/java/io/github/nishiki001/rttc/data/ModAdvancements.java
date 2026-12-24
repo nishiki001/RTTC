@@ -238,6 +238,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MOON.level)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
                 task("electrolyzer", "macerator", ModBlocks.ELECTROLYZER, placed(ModBlocks.ELECTROLYZER.get()), "Splitting Hairs", "Put up an electrolyzer: oxygen, lithium, and later titanium"),
+                task("evaporator", "electrolyzer", ModBlocks.EVAPORATOR, MultiblockTrigger.finished(ModBlocks.EVAPORATOR.get()), "Worth Its Salt", "Build a whole evaporator, for sodium"),
                 task("mixing_tank", "moon_landing", ModBlocks.MIXING_TANK, MultiblockTrigger.finished(ModBlocks.MIXING_TANK.get()), "Moon Soup", "Build a whole mixing tank"),
                 goal("titanium", "mixing_tank", ModItems.TITANIUM_INGOT, has(ModTags.TITANIUM_INGOTS), "Lighter than Steel", "Make a titanium ingot"),
                 goal("big_rocket", "titanium", ModItems.TITANIUM_PLATE, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get(), Rocket.LARGE.ordinal()), "We're Gonna Need a Bigger Pad", "Build the large rocket"),

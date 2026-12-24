@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:adobe_bricks"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:copper_plate"
+    },
+    "R": {
+      "item": "rttc:mirror"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "PMP",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:evaporator"
+  }
+}

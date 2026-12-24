@@ -120,6 +120,7 @@
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
     "rttc:cooling_tower",
+    "rttc:evaporator",
     "rttc:water_turbine",
     "rttc:wind_turbine",
     "rttc:distillation_tower",

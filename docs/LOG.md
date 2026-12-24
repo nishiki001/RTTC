@@ -174,7 +174,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 
 ### No Dead Ends
 - **What:** a test that plays through the whole mod on paper, from the first tree to the last item, with only what a Classic world has.
-- **Found:** Classic worlds have no kelp, so nobody could make sodium, battery cells, Nova or Zero-G chestplates there. A Cactus now gives 1 Sodium in the Electrolyzer.
+- **Found:** Classic worlds have no kelp, so nobody could make sodium, battery cells, Nova or Zero-G chestplates there. Now it comes from brine (see Evaporator).
 - **Also:** all other items can be made, 641 with their blocks.
 
 ### Sequencer
@@ -410,3 +410,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** sneak and right-click hitches and unhitches it; hoppers work with it; dye colours it.
 - **How to get it:** steel plates, two chests, an iron plate and two blocks of coal.
 - **Not tried by hand:** a long drive with several trailers, driving backwards, and with other players on a server.
+
+### Evaporator
+- **What:** a pan between mirrors in which the sun boils water down to brine. The Electrolyzer makes sodium of that, 2 out of a bucket.
+- **Also:** works at night over a fire. It needs no power. Cactus and kelp no longer give sodium.
+- **How to get it:** mirrors of glass and iron plates, copper plates, a machine casing and adobe bricks.
+- **Not tried by hand:** a whole line from the pump to a battery bank.

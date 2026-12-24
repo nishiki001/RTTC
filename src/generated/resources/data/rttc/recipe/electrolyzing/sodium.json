@@ -1,10 +1,11 @@
 {
   "type": "rttc:electrolyzing",
-  "ingredient": {
-    "item": "minecraft:cactus"
+  "fluid": {
+    "amount": 1000,
+    "id": "rttc:brine"
   },
   "result": {
-    "count": 1,
+    "count": 2,
     "id": "rttc:sodium"
   }
 }
