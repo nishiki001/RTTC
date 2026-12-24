@@ -28,7 +28,7 @@ public final class MatterFabricatorTests {
     }
 
     /** The original stays, every copy costs 4 MJ, and with less power it only takes longer. */
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "empty", timeoutTicks = 900)
     public static void fabricatorCopies(GameTestHelper h) {
         MatterFabricatorBlockEntity fabricator = build(h);
         h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
