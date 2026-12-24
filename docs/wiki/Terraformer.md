@@ -45,6 +45,8 @@ So it is work for a [battery bank](Lightning.md#battery-bank) full of lightning 
 
 **What you have built or planted stays**, also what lies just under the grass. So do trees. Only short grass, ferns and thin snow go.
 
+**Sugar cane is the exception:** in the snow the water beside it freezes, and then it breaks, as in any other snowy land. A torch right beside the water keeps it open.
+
 ## Good to Know
 
 - *As it was* brings back the climate that the land had when the world was made. Saplings that have grown since stay.

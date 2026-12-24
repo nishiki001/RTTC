@@ -5,14 +5,20 @@ import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -102,6 +108,77 @@ public final class TerraformerTests {
         is(h, lake, Blocks.WATER);
         is(h, edge, Blocks.ICE);
         h.succeed();
+    }
+
+    /** Every block of the game on the grass beside a pond, in the ground, just under it and below everything, through all climates. */
+    @GameTest(template = "empty", batch = "terraform_blocks", timeoutTicks = 400)
+    public static void everythingBuiltStays(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos corner = island(h, 460);
+        List<BlockPos> places = List.of(corner.offset(1, 1, 1), corner.offset(0, 0, 3), corner.offset(3, -1, 0), corner.offset(3, -4, 3));
+        Set<Block> land = Set.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.SAND, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.DEAD_BUSH, Blocks.SNOW, Blocks.WATER, Blocks.ICE);
+        Set<String> wrong = new TreeSet<>();
+        int tried = 0;
+        for (Block block : BuiltInRegistries.BLOCK) {
+            BlockState state = block.defaultBlockState();
+            if (state.isAir() || land.contains(block) || block == Blocks.SUGAR_CANE) { // that has a test of its own
+                continue;
+            }
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(0, -4, 0), corner.offset(3, 9, 3))) {
+                Block there = pos.getY() > corner.getY() || pos.getY() < corner.getY() - 3 ? Blocks.AIR : pos.getY() < corner.getY() ? Blocks.DIRT : Blocks.GRASS_BLOCK;
+                level.setBlock(pos, there.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+            level.setBlock(corner.offset(2, 0, 1), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+            places.forEach(pos -> level.setBlock(pos, state, Block.UPDATE_CLIENTS));
+            places.forEach(pos -> level.setBlock(pos, Block.updateFromNeighbourShapes(level.getBlockState(pos), level, pos), Block.UPDATE_CLIENTS)); // fences join up
+            places.forEach(pos -> level.neighborChanged(pos, Blocks.AIR, pos)); // and what starts by itself is on
+            List<BlockPos> stands = places.stream().filter(pos -> stands(level, pos, block)).toList();
+            Map<BlockPos, BlockState> before = new HashMap<>();
+            stands.forEach(pos -> before.put(pos, level.getBlockState(pos)));
+            tried += stands.size();
+            for (LandClimate climate : LandClimate.values()) {
+                turn(level, corner, climate);
+                for (BlockPos pos : stands) {
+                    if (!stands(level, pos, block) || !level.getBlockState(pos).equals(before.get(pos))) {
+                        wrong.add(BuiltInRegistries.BLOCK.getKey(block) + " " + pos.subtract(corner).toShortString() + " " + climate + ": " + level.getBlockState(pos));
+                    }
+                }
+            }
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(corner.offset(0, -4, 0), corner.offset(3, 9, 3))) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        h.assertTrue(tried > 3000, "has looked at only " + tried);
+        h.assertTrue(wrong.isEmpty(), wrong.size() + " of " + tried + " are not left alone: " + wrong);
+        h.succeed();
+    }
+
+    /** Vanilla's weather freezes a pond in the snow, too, and the cane beside it breaks. Not where there is light. */
+    @GameTest(template = "empty", batch = "terraform_ground", timeoutTicks = 400)
+    public static void lightKeepsWaterForSugarCane(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos dark = island(h, 500), bright = island(h, 540);
+        for (BlockPos corner : List.of(dark, bright)) {
+            level.setBlockAndUpdate(corner.offset(2, 0, 1), Blocks.WATER.defaultBlockState());
+            level.setBlockAndUpdate(corner.offset(1, 1, 1), Blocks.SUGAR_CANE.defaultBlockState());
+        }
+        level.setBlockAndUpdate(bright.offset(3, 1, 1), Blocks.TORCH.defaultBlockState());
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(level.getBrightness(LightLayer.BLOCK, bright.offset(2, 0, 1)) >= 10, "no light yet"))
+                .thenExecute(() -> {
+                    turn(level, dark, LandClimate.SNOW);
+                    turn(level, bright, LandClimate.SNOW);
+                    is(h, dark.offset(2, 0, 1), Blocks.ICE);
+                    h.assertFalse(stands(level, dark.offset(1, 1, 1), Blocks.SUGAR_CANE), "breaks with its next tick");
+                    is(h, bright.offset(2, 0, 1), Blocks.WATER);
+                    h.assertTrue(stands(level, bright.offset(1, 1, 1), Blocks.SUGAR_CANE), "should stay by the light");
+                })
+                .thenSucceed();
+    }
+
+    private static boolean stands(ServerLevel level, BlockPos pos, Block block) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(block) && state.canSurvive(level, pos) && Block.updateFromNeighbourShapes(state, level, pos).is(block);
     }
 
     /** All around it, once, with power through its terminal. Then it takes no more, also when it is told the same again. */

@@ -318,7 +318,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a mast that gives the land up to 64 blocks around it another climate: meadow, forest, jungle, desert, snow, or as it was.
 - **Also:** weather, colours, ground and a few plants change. What you have built or planted stays.
 - **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. It needs 50 to 800 MJ through a Bank Terminal.
-- **Not tried by hand:** a whole base with 64 blocks around it.
+- **Checked since:** a test puts every block of the game on, in and under the ground and sends it through all climates. Everything stays but sugar cane at water that freezes: a torch helps, and the wiki says so.
+- **Not tried by hand:** a real base with 64 blocks around it.
 
 ### Telescope
 - **What:** at night it shows the Moon, Mars and the Asteroid Belt. A compass held to it points to a ruin there.
