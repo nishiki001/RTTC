@@ -53,6 +53,7 @@ import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -287,7 +288,10 @@ public final class ScheduleTests {
                     carts(nether, there).forEach(Entity::discard);
                 })
                 .thenWaitUntil(() -> h.assertTrue(locomotive.isRemoved(), "should go through now"))
-                .thenExecute(() -> carts(nether, there).forEach(Entity::discard))
+                .thenExecute(() -> {
+                    carts(nether, there).forEach(Entity::discard);
+                    leave(h, nether, there);
+                })
                 .thenSucceed();
     }
 
@@ -403,12 +407,21 @@ public final class ScheduleTests {
         ChunkPos.rangeClosed(new ChunkPos(there.offset(-2, 0, 0)), new ChunkPos(there.offset(WAY + 2, 0, 0))).forEach(c -> nether.setChunkForced(c.x, c.z, loaded));
     }
 
-    /** The nether's side of a test, where vanilla looks for a portal. Air all around first. */
+    /** Also takes down the portal here, or the next train would come home through it. */
+    private static void leave(GameTestHelper h, ServerLevel nether, BlockPos there) {
+        keep(nether, there, false);
+        for (int y = 0; y < 3; y++) {
+            h.setBlock(new BlockPos(6, Y + y, 3), Blocks.AIR);
+            h.setBlock(new BlockPos(6, Y + y, 4), Blocks.AIR);
+        }
+    }
+
+    /** The nether's side of a test, where vanilla looks for a portal. A closed room of stone around it, because lava may be in the rock above and burn a waiting locomotive. */
     private static BlockPos nether(GameTestHelper h, ServerLevel nether) {
         BlockPos here = h.absolutePos(new BlockPos(6, Y, 3)), there = new BlockPos(here.getX() / 8, 100, here.getZ() / 8);
-        for (BlockPos pos : BlockPos.betweenClosed(there.offset(-2, -1, -3), there.offset(WAY + 2, 4, 4))) {
-            nether.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-        }
+        nether.getEntities((Entity) null, new AABB(there).inflate(3 * WAY), entity -> !(entity instanceof Player)).forEach(Entity::discard); // the test before was hardly two blocks away
+        BoundingBox room = BoundingBox.fromCorners(there.offset(-2 * WAY, -3, -2 * WAY), there.offset(2 * WAY, 6, 2 * WAY)), inside = room.inflatedBy(-1);
+        BlockPos.betweenClosedStream(room).forEach(pos -> nether.setBlock(pos, (inside.isInside(pos) ? Blocks.AIR : Blocks.STONE).defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
         portal(nether, there);
         keep(nether, there, true);
         ChunkPos.rangeClosed(new ChunkPos(there.offset(-2, 0, 0)), new ChunkPos(there.offset(WAY + 2, 0, 0))).flatMap(c -> ChunkPos.rangeClosed(c, 2)).distinct()
@@ -462,7 +475,7 @@ public final class ScheduleTests {
                 .thenExecute(() -> {
                     h.getLevel().getServer().getPlayerList().remove(player);
                     carts(nether, there).forEach(Entity::discard);
-                    keep(nether, there, false);
+                    leave(h, nether, there);
                     Stations.name(nether, stop, "");
                 })
                 .thenSucceed();
@@ -497,7 +510,7 @@ public final class ScheduleTests {
                 .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 1, "should go through now, is at " + where(h, second[0])))
                 .thenExecute(() -> {
                     carts(nether, there).forEach(Entity::discard);
-                    keep(nether, there, false);
+                    leave(h, nether, there);
                 })
                 .thenSucceed();
     }
@@ -531,7 +544,7 @@ public final class ScheduleTests {
                 .thenWaitUntil(() -> h.assertTrue(carts(nether, there).size() == 2, "should go through now"))
                 .thenExecute(() -> {
                     carts(nether, there).forEach(Entity::discard);
-                    keep(nether, there, false);
+                    leave(h, nether, there);
                 })
                 .thenSucceed();
     }
@@ -721,7 +734,7 @@ public final class ScheduleTests {
                     boolean same = seated.equals(players.stream().map(Entity::getUUID).toList());
                     players.forEach(player -> h.getLevel().getServer().getPlayerList().remove(player));
                     carts(nether, there).forEach(Entity::discard);
-                    keep(nether, there, false);
+                    leave(h, nether, there);
                     h.assertTrue(same, "all four in their seats, but " + seated.size());
                 })
                 .thenSucceed();
