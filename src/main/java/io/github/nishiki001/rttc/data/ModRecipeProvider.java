@@ -1167,6 +1167,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CURTAIN, 6).pattern("SSS").pattern("W W").pattern("W W").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.QUANTUM_STORAGE).pattern("TXT").pattern("CDC").pattern("TET").define('T', ModTags.TITANIUM_PLATES).define('X', ModItems.MOON_CRYSTAL)
+                .define('C', ModItems.CIRCUIT).define('D', ModBlocks.STORE_DESK).define('E', Items.ENDER_PEARL).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_UNIT).pattern("SGS").pattern("GCG").pattern("SGS").define('S', ModTags.STEEL_PLATES).define('G', Tags.Items.GLASS_BLOCKS)
+                .define('C', ModItems.CIRCUIT).unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.EXPORT_PORT).requires(ModBlocks.ITEM_HATCH).requires(ModItems.CIRCUIT)
+                .unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.CRAFTING_PORT).requires(ModBlocks.EXPORT_PORT).requires(Items.CRAFTING_TABLE)
+                .unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_CABLE, 12).pattern("LLL").pattern("CCC").pattern("LLL").define('L', Items.LEATHER).define('C', ModItems.COPPER_PLATE)
                 .unlockedBy("has_desk", has(ModBlocks.STORE_DESK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_INTERFACE, 2).pattern("PIP").pattern("ICI").pattern("PIP").define('P', ItemTags.PLANKS).define('I', ModTags.IRON_PLATES).define('C', ModBlocks.STORAGE_CABLE)

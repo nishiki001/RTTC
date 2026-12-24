@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.content.games.GolfRound;
 import io.github.nishiki001.rttc.content.music.Tune;
 import io.github.nishiki001.rttc.content.radio.TunedItem;
 import io.github.nishiki001.rttc.content.rail.Schedule;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
 import io.github.nishiki001.rttc.content.paint.Paint;
@@ -47,7 +49,11 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BURNT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("burnt", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    /** The first of two teleporters that a linking tool was used on. */
+    /** Which contents belong to a quantum storage terminal. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> QUANTUM_STORE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("quantum_store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
+    /** The first of two things that a linking tool was used on. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
             .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 

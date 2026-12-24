@@ -12,11 +12,13 @@ import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -33,7 +35,11 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
     private static final int BAR_X = DeskMenu.STOCK_X + COLUMNS * CELL + 1, BAR_WIDTH = 6, HANDLE = 15;
     private static final int LIGHT = 0xFFDEBE82, DARK = 0xFF34260F;
 
+    /** What there is to say about an order, below the grid. */
+    private static final int NOTE_Y = 122, NOTE_WIDTH = 72, NOTE_HEIGHT = 82, GREEN = 0xFF55FF55;
+
     private EditBox search;
+    private Button cancel;
     private List<Integer> shown = List.of();
     private int row, updates = -1;
     private boolean dragging;
@@ -63,6 +69,8 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
         ImageButton button = new ImageButton(this.leftPos + 9, this.topPos + 87, 12, 12, CLEAR, b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, DeskMenu.CLEAR), clear);
         button.setTooltip(Tooltip.create(clear));
         addRenderableWidget(button);
+        this.cancel = Button.builder(CommonComponents.GUI_CANCEL, b -> order(0, 0)).bounds(this.leftPos + 6, this.topPos + NOTE_Y + NOTE_HEIGHT - 20, NOTE_WIDTH - 12, 16).build();
+        addRenderableWidget(this.cancel);
         list();
     }
 
@@ -77,7 +85,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
     private void list() {
         this.updates = this.menu.updates();
         String wanted = this.search.getValue().toLowerCase(Locale.ROOT).trim();
-        this.shown = IntStream.range(0, this.menu.kinds()).filter(id -> this.menu.count(id) > 0).boxed().filter(id -> name(id).toLowerCase(Locale.ROOT).contains(wanted))
+        this.shown = IntStream.range(0, this.menu.kinds()).filter(id -> this.menu.count(id) > 0 || this.menu.isOrderable(id)).boxed().filter(id -> name(id).toLowerCase(Locale.ROOT).contains(wanted))
                 .sorted(Comparator.comparing(this::name).thenComparing(id -> id)).toList();
         this.row = Mth.clamp(this.row, 0, lastRow());
     }
@@ -99,6 +107,9 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             ItemStack kind = this.menu.kind(id);
             List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(kind));
             lines.add(Component.translatable("gui.rttc.store_desk.count", this.menu.count(id)).withStyle(ChatFormatting.GRAY));
+            if (this.menu.isOrderable(id)) {
+                lines.add(Component.translatable("gui.rttc.order.hint").withStyle(ChatFormatting.GREEN));
+            }
             g.renderTooltip(this.font, lines, kind.getTooltipImage(), kind, mouseX, mouseY);
         }
     }
@@ -112,10 +123,23 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             g.renderFakeItem(this.menu.kind(id), x, y);
             g.renderItemDecorations(this.font, this.menu.kind(id), x, y, "");
             count(g, this.menu.count(id), x, y);
+            if (this.menu.isOrderable(id)) {
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                g.drawString(this.font, "+", x, y - 1, GREEN);
+                g.pose().popPose();
+            }
         }
         if (this.menu.kinds() == 0) {
             g.drawWordWrap(this.font, Component.translatable("gui.rttc.store_desk.empty"), left + 4, top + 4, COLUMNS * CELL - 8, 0xFFFFFFFF);
         }
+        if (this.menu.orderText() != null) {
+            int x = this.leftPos, y = this.topPos + NOTE_Y;
+            g.fill(x, y, x + NOTE_WIDTH, y + NOTE_HEIGHT, DARK);
+            g.fill(x + 1, y + 1, x + NOTE_WIDTH - 1, y + NOTE_HEIGHT - 1, LIGHT);
+            g.drawWordWrap(this.font, this.menu.orderText(), x + 4, y + 4, NOTE_WIDTH - 6, DARK);
+        }
+        this.cancel.visible = this.menu.isOrderRunning();
         int handle = this.topPos + DeskMenu.STOCK_Y + (lastRow() == 0 ? 0 : this.row * (ROWS * CELL - 2 - HANDLE) / lastRow());
         g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH, handle + HANDLE, DARK);
         g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH - 1, handle + HANDLE - 1, LIGHT);
@@ -127,7 +151,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
 
     /** Small, or five digits wouldn't fit. */
     private void count(GuiGraphics g, int count, int x, int y) {
-        if (count == 1) {
+        if (count <= 1) {
             return;
         }
         String text = count < 10_000 ? Integer.toString(count) : count < 1_000_000 ? count / 1000 + "k" : count / 1_000_000 + "M";
@@ -174,6 +198,11 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             drag(mouseY);
             return true;
         }
+        int over = kindAt(mouseX, mouseY);
+        if (over >= 0 && this.menu.isOrderable(over) && this.menu.getCarried().isEmpty() && (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE || this.menu.count(over) == 0)) {
+            this.minecraft.setScreen(new OrderScreen(this, this.menu.kind(over), amount -> order(over, amount)));
+            return true;
+        }
         if (cellAt(mouseX, mouseY) >= 0 && button <= GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
             setFocused(null);
             boolean right = button == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
@@ -189,6 +218,10 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             setFocused(null);
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private void order(int id, int amount) {
+        PacketDistributor.sendToServer(new DeskPayloads.Order(this.menu.containerId, id, amount));
     }
 
     private void send(int id, DeskPayloads.Action action) {

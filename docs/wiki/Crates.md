@@ -72,6 +72,57 @@ It takes chests of all metals, barrels, crates and shulker boxes, but no machine
 - **The crafting grid at the left fills itself again** out of the store. Shift-click the result for a stack of it. With JEI, the + button of a recipe lays it out.
 - When you close it, what is left in the grid goes back.
 
+## Quantum Storage Device
+
+![A cube of glass full of storage units, with a workbench at its side](images/qsd.png)
+
+The **QSD** is the big store for late in the game: a cube of glass with racks of storage units inside, that also has things made for you. Its screen is the one of the Store Desk.
+
+![What to build](images/structures/quantum_storage.png)
+
+- The cube is **5, 7 or 9 blocks** along each edge. Its **edges are Machine Casing**, its walls glass, Reinforced Glass or Machine Casing. The **Quantum Storage Terminal** goes into the middle of the front, one above the bottom.
+- Inside, put as many **Storage Units** as you like, anywhere. Each has room for **8192 items and 64 kinds**. The small cube holds up to 27 of them, the middle one 125, the large one 343.
+- Hatches and ports go anywhere into the walls, but not into the edges.
+- Putting things in and taking them out by hand needs no power. The hatches and ports need **5 kW with 100 V**, through an [Energy Hatch](Electricity.md).
+
+**Quantum Storage Terminal**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Moon Crystal | Titanium Plate |
+| Circuit | Store Desk | Circuit |
+| Titanium Plate | Ender Pearl | Titanium Plate |
+
+**Storage Unit**
+
+| | | |
+|---|---|---|
+| Steel Plate | Glass | Steel Plate |
+| Glass | Circuit | Glass |
+| Steel Plate | Glass | Steel Plate |
+
+**In and out**
+
+- An **Item Hatch** takes in whatever pipes bring.
+- An **Export Port** (Item Hatch and Circuit) sends things out, into the pipe or chest in front of it. Right-click it and put pictures of what you want into its slots; it goes on as long as there is some.
+
+**Having things made**
+
+![31 planks are on order](images/qsd_order.png)
+
+1. Put a **Crafting Port** (Export Port and Crafting Table) into the wall.
+2. Set up an [Automatic Workbench](Water-Power.md#automatic-workbench) with the recipe, and turn it.
+3. Click the port and the workbench with a **Linking Tool**.
+4. Lead a pipe from the port to the workbench, and another one from the front of the workbench to an Item Hatch of the cube. Right next to the port, the workbench needs no pipe.
+5. What it makes now has a **green +** in the terminal. **Middle-click** it, say how many, and press Make.
+
+- One port is for one workbench. If a recipe needs something that another port can make, that is made first, so chests can start with logs.
+- It takes **one order at a time**, and tells you what is missing. Below the grid you see how far it is, and can cancel it. What is already on its way still comes back.
+- Only exactly the things that you laid out count: a recipe with oak planks doesn't take birch.
+- Tools that stay in the workbench, like the hammer, you put in yourself.
+
+**If you break the terminal, everything stays in it**, also as an item. It can't be blown up or burn. If you take out Storage Units, nothing gets lost either, but nothing new goes in until there is room again. Without a whole cube it stays closed.
+
 ## Ender Crate
 
 | | | |

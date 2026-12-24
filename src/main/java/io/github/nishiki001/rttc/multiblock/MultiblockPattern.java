@@ -42,10 +42,7 @@ public final class MultiblockPattern {
      */
     public record Part(@Nullable Supplier<? extends Block> block, List<Supplier<? extends Block>> instead, boolean optional) {
         boolean matches(BlockState state) {
-            if (this.block == null) {
-                return state.canBeReplaced() && state.getFluidState().isEmpty();
-            }
-            if (state.is(this.block.get())) {
+            if (this.block == null ? state.canBeReplaced() && state.getFluidState().isEmpty() : state.is(this.block.get())) {
                 return true;
             }
             for (Supplier<? extends Block> other : this.instead) {
@@ -219,7 +216,12 @@ public final class MultiblockPattern {
         }
 
         public Builder clear(char symbol) {
-            this.parts.put(symbol, new Part(null, List.of(), false));
+            return clear(symbol, List.of());
+        }
+
+        /** A place for nothing, or for one of these that add something. */
+        public Builder clear(char symbol, List<Supplier<? extends Block>> options) {
+            this.parts.put(symbol, new Part(null, List.copyOf(options), !options.isEmpty()));
             return this;
         }
 

@@ -1,0 +1,59 @@
+package io.github.nishiki001.rttc.content.desk;
+
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.List;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+
+/** What a {@link DeskMenu} shows and hands out, whatever it is kept in. Only for one tick. */
+public interface Stock {
+    /** A block with such a screen. */
+    interface Keeper {
+        Stock stock(ServerLevel level, BlockPos pos);
+    }
+
+    /** Of each kind that there is. A kind has a count of 1. */
+    Object2IntMap<ItemStack> counts();
+
+    /** Up to a stack, or what is really there. */
+    ItemStack take(ItemStack kind, int most);
+
+    /** Returns what is left; the stack stays as it is. */
+    ItemStack put(ItemStack stack);
+
+    /** The kind there is most of, among those that fit, or nothing. */
+    default ItemStack most(Predicate<ItemStack> fits) {
+        ItemStack best = ItemStack.EMPTY;
+        int most = 0;
+        for (Object2IntMap.Entry<ItemStack> entry : counts().object2IntEntrySet()) {
+            if (entry.getIntValue() > most && fits.test(entry.getKey())) {
+                best = entry.getKey();
+                most = entry.getIntValue();
+            }
+        }
+        return best;
+    }
+
+    /** Kinds that it can have made. */
+    default List<ItemStack> orderable() {
+        return List.of();
+    }
+
+    /** Has so many made, or says why it can't. */
+    @Nullable
+    default Component order(ItemStack kind, int amount) {
+        return null;
+    }
+
+    default void cancelOrder() {}
+
+    /** How the order is doing, or null if there is none. */
+    @Nullable
+    default Component order() {
+        return null;
+    }
+}

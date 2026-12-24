@@ -104,6 +104,12 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Crates that Burn What Is Too Much
 - **What:** sneak and right-click a crate twice, and its number turns red. When it is full, it burns what pipes and machines bring, so cobblestone never stops a quarry.
 
+### Quantum Storage Device (QSD)
+- **What:** a cube of glass, 5, 7 or 9 blocks wide, with storage units inside for 8192 items and 64 kinds each. A terminal in the front shows it all, with the screen of the Store Desk. Item hatches take in, export ports send out.
+- **Also:** it has things made. A crafting port is linked with an Automatic Workbench; order something, and it sends the ingredients through your pipe and takes the result back, also over several workbenches in a row. One order at a time. Break the terminal, and everything stays in the item.
+- **How to get it:** the terminal needs titanium, a Moon Crystal, circuits, a Store Desk and an ender pearl; the units steel, glass and a circuit each.
+- **Not tried by hand:** the 5 and 9 cubes, and orders over long pipes.
+
 ### Store Desk
 - **What:** shows everything in the chests and crates that you connect to it, with a search, and hands it out. What touches the desk belongs to it; for the rest you lay Storage Cable to Storage Interfaces that touch the chests. No power, no disks.
 - **Also:** its crafting grid fills itself again out of the chests, and JEI's + button lays a recipe out.

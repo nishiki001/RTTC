@@ -12,7 +12,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +30,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * The chests and crates that touch a desk or one of the {@link StorageInterfaceBlock interfaces} that hang on its {@link StorageCableBlock cables}, and what is in them at
  * this moment. Only for one tick: whoever needs it later looks again.
  */
-final class Stores {
+final class Stores implements Stock {
     /** Chests and crates, and pieces of cable with their interfaces. */
     static final int MOST = 128, LONGEST = 512;
 
@@ -108,30 +107,13 @@ final class Stores {
         this.counts.mergeInt(stack, count, Integer::sum);
     }
 
-    boolean isEmpty() {
-        return this.all.isEmpty();
-    }
-
-    /** Of each kind that there is. A kind has a count of 1. */
-    Object2IntMap<ItemStack> counts() {
+    @Override
+    public Object2IntMap<ItemStack> counts() {
         return this.counts;
     }
 
-    /** The kind there is most of, among those that fit, or nothing. */
-    ItemStack most(Predicate<ItemStack> fits) {
-        ItemStack best = ItemStack.EMPTY;
-        int most = 0;
-        for (Object2IntMap.Entry<ItemStack> entry : this.counts.object2IntEntrySet()) {
-            if (entry.getIntValue() > most && fits.test(entry.getKey())) {
-                best = entry.getKey();
-                most = entry.getIntValue();
-            }
-        }
-        return best;
-    }
-
-    /** Up to a stack, or what is really there. */
-    ItemStack take(ItemStack kind, int most) {
+    @Override
+    public ItemStack take(ItemStack kind, int most) {
         int wanted = Math.min(most, kind.getMaxStackSize()), taken = 0;
         for (Store store : this.holding.getOrDefault(kind, List.of())) {
             for (int i = 0; i < store.items.getSlots() && taken < wanted; i++) {
@@ -146,8 +128,9 @@ final class Stores {
         return taken == 0 ? ItemStack.EMPTY : kind.copyWithCount(taken);
     }
 
-    /** First to its own kind, then where there is room, but never into a crate that has no kind yet. Returns what is left; the stack stays as it is. */
-    ItemStack put(ItemStack stack) {
+    /** First to its own kind, then where there is room, but never into a crate that has no kind yet. */
+    @Override
+    public ItemStack put(ItemStack stack) {
         ItemStack left = stack.copy();
         for (Store store : List.copyOf(this.holding.getOrDefault(stack, List.of()))) {
             left = put(store, left);

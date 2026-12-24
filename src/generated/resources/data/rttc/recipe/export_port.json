@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:item_hatch"
+    },
+    {
+      "item": "rttc:circuit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:export_port"
+  }
+}

@@ -334,6 +334,10 @@ public final class ModCreativeTabs {
                         ModItems.CRATES.forEach(out::accept);
                         out.accept(ModItems.STORE_DESK.get());
                         out.accept(ModItems.STORAGE_CABLE.get());
+                        out.accept(ModItems.QUANTUM_STORAGE.get());
+                        out.accept(ModItems.STORAGE_UNIT.get());
+                        out.accept(ModItems.EXPORT_PORT.get());
+                        out.accept(ModItems.CRAFTING_PORT.get());
                         out.accept(ModItems.STORAGE_INTERFACE.get());
                     })
                     .build());

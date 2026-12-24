@@ -77,6 +77,10 @@ import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.party.PresentBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
+import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.PortBlock;
+import io.github.nishiki001.rttc.content.qsd.QuantumStorageBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
@@ -747,6 +751,12 @@ public final class ModBlocks {
             () -> new WoodworkingBenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<StorageCableBlock> STORAGE_CABLE = ModRegistries.BLOCKS.register("storage_cable", () -> new StorageCableBlock(cable().sound(SoundType.COPPER)));
     public static final DeferredBlock<StorageInterfaceBlock> STORAGE_INTERFACE = ModRegistries.BLOCKS.register("storage_interface", () -> new StorageInterfaceBlock(treatedWood()));
+    /** With all that is in it, so nothing may blow it up. */
+    public static final DeferredBlock<QuantumStorageBlock> QUANTUM_STORAGE = ModRegistries.BLOCKS.register("quantum_storage",
+            () -> new QuantumStorageBlock(electricMachine().explosionResistance(1200).lightLevel(state -> state.getValue(QuantumStorageBlock.LIT) ? 7 : 0)));
+    public static final DeferredBlock<Block> STORAGE_UNIT = ModRegistries.BLOCKS.register("storage_unit", () -> new Block(electricMachine().lightLevel(state -> 5)));
+    public static final DeferredBlock<PortBlock> CRAFTING_PORT = ModRegistries.BLOCKS.register("crafting_port", () -> new PortBlock(CraftingPortBlockEntity::new, electricMachine()));
+    public static final DeferredBlock<PortBlock> EXPORT_PORT = ModRegistries.BLOCKS.register("export_port", () -> new PortBlock(ExportPortBlockEntity::new, electricMachine()));
     public static final DeferredBlock<StoreDeskBlock> STORE_DESK = ModRegistries.BLOCKS.register("store_desk", () -> new StoreDeskBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)));
     public static final DeferredBlock<LeavesBlock> MAPLE_LEAVES = ModRegistries.BLOCKS.register("maple_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));
     private static final TreeGrower MAPLE = new TreeGrower(RTTC.MODID + "_maple", Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, RTTC.id("maple_tree"))), Optional.empty());

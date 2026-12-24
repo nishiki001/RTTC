@@ -1,0 +1,199 @@
+package io.github.nishiki001.rttc.content.qsd;
+
+import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.desk.Stock;
+import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+
+@GameTestHolder(RTTC.MODID)
+@PrefixGameTestTemplate(false)
+public final class QuantumStorageTests {
+    /** The cube goes from 1 to 5 in all directions. */
+    private static final BlockPos AT = new BlockPos(3, 2, 1), POWER = new BlockPos(3, 3, 5), HATCH = new BlockPos(5, 3, 3), UNIT = new BlockPos(3, 3, 3);
+
+    private QuantumStorageTests() {}
+
+    private static QuantumStorageBlockEntity build(GameTestHelper h) {
+        ElectricTests.build(h, AT, ModBlocks.QUANTUM_STORAGE.get());
+        h.setBlock(UNIT, ModBlocks.STORAGE_UNIT.get());
+        h.setBlock(POWER, ModBlocks.ENERGY_HATCH.get());
+        h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
+        return h.getBlockEntity(AT);
+    }
+
+    private static void power(GameTestHelper h) {
+        EnergyHatchBlockEntity hatch = h.getBlockEntity(POWER);
+        h.onEachTick(() -> hatch.energy.set(hatch.energy.capacity()));
+    }
+
+    private static IItemHandler items(GameTestHelper h, BlockPos pos) {
+        return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), null);
+    }
+
+    /** As much as its units have room for, and it all stays with the terminal when that is broken. */
+    @GameTest(template = "empty")
+    public static void terminalKeepsItsContents(GameTestHelper h) {
+        QuantumStorageBlockEntity storage = build(h);
+        Stock stock = storage.stock(h.getLevel());
+        ItemStack stone = new ItemStack(Items.STONE), sword = new ItemStack(Items.IRON_SWORD);
+        for (int i = 0; i < 128; i++) {
+            h.assertTrue(stock.put(stone.copyWithCount(64)).isEmpty() == i < 128, "8192 fit into a unit");
+        }
+        h.assertTrue(stock.put(sword).getCount() == 1, "it is full");
+        h.assertTrue(stock.take(stone, Integer.MAX_VALUE).getCount() == 64 && stock.put(sword).isEmpty() && stock.counts().getInt(sword) == 1, "a stack out, a sword in");
+        List<ItemStack> drops = Block.getDrops(h.getBlockState(AT), h.getLevel(), h.absolutePos(AT), storage);
+        h.assertTrue(drops.size() == 1 && drops.getFirst().has(ModDataComponents.QUANTUM_STORE), "the item knows its contents");
+        ItemStack item = drops.getFirst();
+        h.setBlock(AT, Blocks.AIR);
+        h.setBlock(AT, ModBlocks.QUANTUM_STORAGE.get());
+        QuantumStorageBlockEntity again = h.getBlockEntity(AT);
+        h.assertTrue(again.stock(h.getLevel()).counts().isEmpty(), "a new one is empty");
+        again.applyComponentsFromItemStack(item);
+        h.assertTrue(again.stock(h.getLevel()).counts().getInt(stone) == 8128, "placed again it has all of it");
+        BlockPos other = new BlockPos(7, 1, 7);
+        h.setBlock(other, ModBlocks.QUANTUM_STORAGE.get());
+        QuantumStorageBlockEntity copy = h.getBlockEntity(other);
+        copy.applyComponentsFromItemStack(item);
+        h.assertTrue(copy.store(h.getLevel()) == null, "a copy gets nothing while the first one stands");
+        h.setBlock(UNIT, Blocks.AIR);
+        h.runAfterDelay(45, () -> {
+            Stock now = again.stock(h.getLevel());
+            h.assertTrue(now.put(stone).getCount() == 1 && now.take(stone, 5).getCount() == 5, "without its unit nothing gets lost, but nothing new goes in");
+            h.setBlock(AT.above(), Blocks.AIR);
+            h.runAfterDelay(45, () -> {
+                h.assertTrue(again.stock(h.getLevel()) == QuantumStorageBlockEntity.NOTHING, "a cube with a hole is closed");
+                h.succeed();
+            });
+        });
+    }
+
+    /** In at a hatch, out at a port what its pictures show, and both only with power. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void portsNeedPower(GameTestHelper h) {
+        QuantumStorageBlockEntity storage = build(h);
+        BlockPos port = new BlockPos(5, 2, 3);
+        h.setBlock(port, ModBlocks.EXPORT_PORT.get());
+        h.setBlock(port.east(), Blocks.CHEST);
+        ExportPortBlockEntity export = h.getBlockEntity(port);
+        export.items.setStackInSlot(4, new ItemStack(Items.DIAMOND));
+        ItemStack diamonds = new ItemStack(Items.DIAMOND, 70), dirt = new ItemStack(Items.DIRT, 9);
+        EnergyHatchBlockEntity hatch = h.getBlockEntity(POWER);
+        boolean[] on = {false};
+        h.onEachTick(() -> hatch.energy.set(on[0] ? hatch.energy.capacity() : 0));
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(items(h, HATCH).insertItem(0, dirt, false).getCount() == 9, "no power");
+            on[0] = true;
+        });
+        h.runAfterDelay(70, () -> {
+            h.assertTrue(items(h, HATCH).insertItem(0, dirt, false).isEmpty() && items(h, HATCH).insertItem(0, diamonds, true).isEmpty(), "takes all kinds");
+            items(h, HATCH).insertItem(0, diamonds, false);
+            h.assertTrue(items(h, HATCH).extractItem(0, 64, false).isEmpty(), "gives nothing");
+        });
+        h.runAfterDelay(110, () -> {
+            Stock stock = storage.stock(h.getLevel());
+            ChestBlockEntity chest = h.getBlockEntity(port.east());
+            h.assertTrue(chest.countItem(Items.DIAMOND) == 70, "only " + chest.countItem(Items.DIAMOND) + " came out, " + stock.counts());
+            h.assertTrue(stock.counts().size() == 1 && stock.counts().getInt(dirt) == 9, "the dirt stays");
+            h.succeed();
+        });
+    }
+
+    /** A workbench beside a port, with a motor behind it. What it makes goes through a pipe into a hatch. */
+    private static CraftingPortBlockEntity crafter(GameTestHelper h, BlockPos port, Direction out, BlockPos hatch, int... slots) {
+        BlockPos at = port.relative(out);
+        h.setBlock(port, ModBlocks.CRAFTING_PORT.get());
+        h.setBlock(hatch, ModBlocks.ITEM_HATCH.get());
+        h.setBlock(at, ModBlocks.WORKBENCH.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        h.setBlock(at.north(), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        h.setBlock(at.south(), ModBlocks.ITEM_PIPES.get(PipeMaterial.values()[0]).get());
+        h.getLevel().setBlockAndUpdate(h.absolutePos(at.south()), Block.updateFromNeighbourShapes(h.getBlockState(at.south()), h.getLevel(), h.absolutePos(at.south())));
+        MotorBlockEntity motor = h.getBlockEntity(at.north());
+        h.onEachTick(() -> motor.energy.set(motor.energy.capacity()));
+        CraftingPortBlockEntity entity = h.getBlockEntity(port);
+        WorkbenchBlockEntity workbench = h.getBlockEntity(at);
+        h.assertTrue(entity.fits(workbench) && workbench.fits(entity), "a linking tool may join them");
+        entity.setTarget(GlobalPos.of(h.getLevel().dimension(), workbench.getBlockPos()));
+        return entity;
+    }
+
+    /** Three chests out of logs: planks first, at one workbench, and then the chests at another. */
+    @GameTest(template = "empty", timeoutTicks = 1500)
+    public static void ordersGoFromWorkbenchToWorkbench(GameTestHelper h) {
+        QuantumStorageBlockEntity storage = build(h);
+        CraftingPortBlockEntity planks = crafter(h, new BlockPos(5, 3, 2), Direction.EAST, HATCH), chests = crafter(h, new BlockPos(1, 3, 2), Direction.WEST, new BlockPos(1, 3, 3));
+        WorkbenchBlockEntity first = h.getBlockEntity(new BlockPos(6, 3, 2)), second = h.getBlockEntity(new BlockPos(0, 3, 2));
+        first.grid.setItem(4, new ItemStack(Items.OAK_LOG));
+        first.grid.setItem(4, ItemStack.EMPTY);
+        for (int slot = 0; slot < 9; slot++) {
+            if (slot != 4) {
+                second.grid.setItem(slot, new ItemStack(Items.OAK_PLANKS));
+                second.grid.setItem(slot, ItemStack.EMPTY);
+            }
+        }
+        power(h);
+        ItemStack chest = new ItemStack(Items.CHEST), log = new ItemStack(Items.OAK_LOG);
+        h.startSequence().thenIdle(60).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            stock.put(log.copyWithCount(7));
+            h.assertTrue(stock.orderable().size() == 2, "planks and chests");
+            Component missing = stock.order(chest, 4);
+            h.assertTrue(missing != null && missing.getString().contains("1 Oak Log") && storage.job() == null, "eight logs would be needed: " + missing);
+            h.assertTrue(stock.order(chest, 3) == null && stock.order(chest, 1) != null, "three are fine, but only one order at a time");
+            h.assertTrue(storage.job().steps.getFirst().port.equals(planks.getBlockPos()) && storage.job().steps.getFirst().crafts == 6 && storage.job().steps.getLast().port.equals(chests.getBlockPos())
+                    && storage.job().steps.getLast().crafts == 3, "six times planks, then three chests");
+        }).thenWaitUntil(() -> h.assertTrue(storage.job() == null, "still at it: " + storage.stock(h.getLevel()).order())).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            h.assertTrue(stock.counts().getInt(chest) == 3 && stock.counts().getInt(log) == 1 && stock.counts().getInt(new ItemStack(Items.OAK_PLANKS)) == 0, "three chests, one log: " + stock.counts());
+            h.setBlock(new BlockPos(6, 3, 2), Blocks.STONE);
+            h.assertTrue(stock.orderable().size() == 1, "without its workbench a port makes nothing");
+        }).thenSucceed();
+    }
+
+    /** What has left comes home as something nobody ordered; what hasn't goes back at once. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void ordersCanBeCancelled(GameTestHelper h) {
+        QuantumStorageBlockEntity storage = build(h);
+        CraftingPortBlockEntity port = crafter(h, new BlockPos(5, 3, 2), Direction.EAST, HATCH);
+        WorkbenchBlockEntity workbench = h.getBlockEntity(new BlockPos(6, 3, 2));
+        workbench.grid.setItem(4, new ItemStack(Items.OAK_LOG, 64)); // so that nothing more fits in
+        power(h);
+        ItemStack log = new ItemStack(Items.OAK_LOG);
+        h.startSequence().thenIdle(45).thenExecute(() -> {
+            workbench.grid.setItem(4, new ItemStack(Items.OAK_LOG, 64));
+            storage.stock(h.getLevel()).put(log.copyWithCount(20));
+            h.assertTrue(storage.stock(h.getLevel()).order(new ItemStack(Items.OAK_PLANKS), 80) == null, "there is enough");
+        }).thenWaitUntil(() -> h.assertTrue(storage.stock(h.getLevel()).counts().getInt(log) < 20, "should begin")).thenExecute(() -> {
+            CraftingJob loaded = CraftingJob.load(storage.job().save(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.assertTrue(loaded.amount == 80 && loaded.steps.size() == 1 && loaded.steps.getFirst().sent == storage.job().steps.getFirst().sent, "an order is saved");
+            int waiting = 0;
+            for (int slot = 0; slot < PortBlockEntity.SLOTS; slot++) {
+                waiting += port.items.getStackInSlot(slot).getCount();
+            }
+            int before = storage.stock(h.getLevel()).counts().getInt(log);
+            storage.stock(h.getLevel()).cancelOrder();
+            h.assertTrue(storage.job() == null && port.isEmpty() && storage.stock(h.getLevel()).counts().getInt(log) == before + waiting, "they should be back");
+        }).thenSucceed();
+    }
+}

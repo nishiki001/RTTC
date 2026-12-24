@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.machine.TurnableBlock;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Shows what is in all the chests and crates that touch it or an interface on its cables. Holds nothing itself. */
-public class StoreDeskBlock extends TurnableBlock {
+public class StoreDeskBlock extends TurnableBlock implements Stock.Keeper {
     public StoreDeskBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
@@ -40,6 +41,11 @@ public class StoreDeskBlock extends TurnableBlock {
             player.openMenu(state.getMenuProvider(level, pos));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public Stock stock(ServerLevel level, BlockPos pos) {
+        return new Stores(level, pos);
     }
 
     @Nullable

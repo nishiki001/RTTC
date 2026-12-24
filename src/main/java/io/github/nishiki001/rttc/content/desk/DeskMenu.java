@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.desk;
 
 import io.github.nishiki001.rttc.machine.MachineMenu;
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModMenus;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -9,8 +8,10 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +34,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** What is in the {@link Stores} around a desk, and a crafting grid that they fill again. Only looks while somebody has it open. */
+/** What is in a {@link Stock}, and a crafting grid that it fills again. Only looks while somebody has it open. */
 public class DeskMenu extends MachineMenu {
     /** The button that empties the grid. */
     public static final int CLEAR = 0;
@@ -42,6 +43,8 @@ public class DeskMenu extends MachineMenu {
     /** Ticks from one look at the stores to the next. */
     private static final int LOOKS = 10;
     private static final int IN_ONE_MESSAGE = 200;
+    /** As in vanilla, blocks further than one can click. */
+    private static final double REACH = 4;
 
     private final ContainerLevelAccess access;
     private final Player player;
@@ -56,6 +59,10 @@ public class DeskMenu extends MachineMenu {
     private final List<ItemStack> kinds = new ArrayList<>();
     private final IntList counts = new IntArrayList();
     private final Object2IntMap<ItemStack> ids = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
+    private DeskPayloads.Orders orders = new DeskPayloads.Orders(0, List.of(), Optional.empty(), false);
+    /** Why the last order couldn't be taken. */
+    @Nullable
+    private Component refusal;
     private int untilLook;
     private int updates;
 
@@ -90,7 +97,7 @@ public class DeskMenu extends MachineMenu {
         }
     }
 
-    private void refill(Stores stores, List<ItemStack> before) {
+    private void refill(Stock stores, List<ItemStack> before) {
         for (int i = 0; i < GRID; i++) {
             ItemStack now = this.grid.getItem(i), was = before.get(i);
             if (!was.isEmpty() && !now.isEmpty() && !now.is(was.getItem())) { // an empty bucket
@@ -115,10 +122,10 @@ public class DeskMenu extends MachineMenu {
     }
 
     /** On the server, and only if somebody may use them. What is done to them is shown at once. */
-    private void withStores(Consumer<Stores> use) {
+    private void withStores(Consumer<Stock> use) {
         this.access.execute((level, pos) -> {
-            if (level instanceof ServerLevel server) {
-                use.accept(new Stores(server, pos));
+            if (level instanceof ServerLevel server && level.getBlockState(pos).getBlock() instanceof Stock.Keeper keeper) {
+                use.accept(keeper.stock(server, pos));
                 this.untilLook = 0;
             }
         });
@@ -146,34 +153,57 @@ public class DeskMenu extends MachineMenu {
         super.broadcastChanges();
         if (--this.untilLook < 0) {
             this.access.execute((level, pos) -> {
-                if (level instanceof ServerLevel server && this.player instanceof ServerPlayer user) {
-                    show(new Stores(server, pos), user);
+                if (level instanceof ServerLevel server && level.getBlockState(pos).getBlock() instanceof Stock.Keeper keeper && this.player instanceof ServerPlayer user) {
+                    show(keeper.stock(server, pos), user);
                 }
             });
             this.untilLook = LOOKS;
         }
     }
 
-    private void show(Stores stores, ServerPlayer user) {
+    private void show(Stock stores, ServerPlayer user) {
         List<DeskPayloads.Entry> changed = new ArrayList<>();
         for (Object2IntMap.Entry<ItemStack> entry : stores.counts().object2IntEntrySet()) {
-            if (!this.ids.containsKey(entry.getKey())) {
-                this.ids.put(entry.getKey(), this.kinds.size());
-                this.kinds.add(entry.getKey());
-                this.counts.add(0);
-            }
-            changeTo(this.ids.getInt(entry.getKey()), entry.getIntValue(), changed);
+            changeTo(id(entry.getKey()), entry.getIntValue(), changed);
         }
         for (int id = 0; id < this.kinds.size(); id++) {
             if (this.counts.getInt(id) > 0 && !stores.counts().containsKey(this.kinds.get(id))) {
                 changeTo(id, 0, changed);
             }
         }
+        boolean orders = lookAtOrders(stores, changed);
         if (!user.isFakePlayer() && user.connection.hasChannel(DeskPayloads.Stock.TYPE)) {
             for (int i = 0; i < changed.size(); i += IN_ONE_MESSAGE) {
                 PacketDistributor.sendToPlayer(user, new DeskPayloads.Stock(this.containerId, List.copyOf(changed.subList(i, Math.min(changed.size(), i + IN_ONE_MESSAGE)))));
             }
+            if (orders) {
+                PacketDistributor.sendToPlayer(user, this.orders);
+            }
         }
+    }
+
+    private int id(ItemStack kind) {
+        if (!this.ids.containsKey(kind)) {
+            this.ids.put(kind, this.kinds.size());
+            this.kinds.add(kind);
+            this.counts.add(0);
+        }
+        return this.ids.getInt(kind);
+    }
+
+    /** Which kinds can be ordered, and how the order is doing. Returns whether that is something else than before. */
+    private boolean lookAtOrders(Stock stores, List<DeskPayloads.Entry> changed) {
+        List<Integer> orderable = new ArrayList<>();
+        for (ItemStack kind : stores.orderable()) {
+            if (!this.ids.containsKey(kind)) {
+                changed.add(new DeskPayloads.Entry(id(kind), kind, 0)); // the client doesn't know it yet
+            }
+            orderable.add(id(kind));
+        }
+        Component running = stores.order();
+        DeskPayloads.Orders before = this.orders;
+        this.orders = new DeskPayloads.Orders(this.containerId, orderable, Optional.ofNullable(running != null ? running : this.refusal), running != null);
+        return !this.orders.equals(before);
     }
 
     private void changeTo(int id, int count, List<DeskPayloads.Entry> changed) {
@@ -194,6 +224,40 @@ public class DeskMenu extends MachineMenu {
             }
         }
         this.updates++;
+    }
+
+    void update(DeskPayloads.Orders orders) {
+        this.orders = orders;
+        this.updates++;
+    }
+
+    public boolean isOrderable(int id) {
+        return this.orders.orderable().contains(id);
+    }
+
+    /** About the order that is running or was refused; null if there is nothing to say. */
+    @Nullable
+    public Component orderText() {
+        return this.orders.text().orElse(null);
+    }
+
+    public boolean isOrderRunning() {
+        return this.orders.running();
+    }
+
+    /** On the server. With 0 it cancels what is running, whatever the kind. */
+    void order(int id, int amount) {
+        if (this.player.isSpectator() || !stillValid(this.player) || amount < 0 || amount > 0 && (id < 0 || id >= this.kinds.size())) {
+            return;
+        }
+        withStores(stores -> {
+            if (amount == 0) {
+                this.refusal = null;
+                stores.cancelOrder();
+            } else {
+                this.refusal = stores.order(this.kinds.get(id), amount);
+            }
+        });
     }
 
     /** Goes up whenever the stock changes, for the screen. */
@@ -247,14 +311,14 @@ public class DeskMenu extends MachineMenu {
     }
 
     /** To the stores, or else to the player. Nothing gets lost. */
-    private void giveBack(Stores stores, ItemStack stack) {
+    private void giveBack(Stock stores, ItemStack stack) {
         ItemStack left = stores.put(stack);
         if (!left.isEmpty()) {
             this.player.getInventory().placeItemBackInInventory(left);
         }
     }
 
-    private void emptyGrid(Stores stores) {
+    private void emptyGrid(Stock stores) {
         for (int i = 0; i < GRID; i++) {
             giveBack(stores, this.grid.removeItemNoUpdate(i));
         }
@@ -279,7 +343,7 @@ public class DeskMenu extends MachineMenu {
         }));
     }
 
-    private ItemStack one(Stores stores, Ingredient ingredient) {
+    private ItemStack one(Stock stores, Ingredient ingredient) {
         ItemStack kind = stores.most(ingredient);
         ItemStack taken = kind.isEmpty() ? ItemStack.EMPTY : stores.take(kind, 1);
         if (taken.isEmpty()) {
@@ -357,6 +421,6 @@ public class DeskMenu extends MachineMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(this.access, player, ModBlocks.STORE_DESK.get());
+        return this.access.evaluate((level, pos) -> level.getBlockState(pos).getBlock() instanceof Stock.Keeper && player.canInteractWithBlock(pos, REACH), true);
     }
 }

@@ -47,6 +47,9 @@ import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.party.PresentBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
+import io.github.nishiki001.rttc.content.qsd.QuantumStorageBlockEntity;
 import io.github.nishiki001.rttc.content.race.RacePostBlockEntity;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
@@ -290,6 +293,12 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SpaceElevatorBlockEntity::new, ModBlocks.SPACE_ELEVATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrbitalDockBlockEntity>> ORBITAL_DOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("orbital_dock",
             () -> BlockEntityType.Builder.of(OrbitalDockBlockEntity::new, ModBlocks.ORBITAL_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuantumStorageBlockEntity>> QUANTUM_STORAGE = ModRegistries.BLOCK_ENTITY_TYPES.register("quantum_storage",
+            () -> BlockEntityType.Builder.of(QuantumStorageBlockEntity::new, ModBlocks.QUANTUM_STORAGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPortBlockEntity>> CRAFTING_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("crafting_port",
+            () -> BlockEntityType.Builder.of(CraftingPortBlockEntity::new, ModBlocks.CRAFTING_PORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportPortBlockEntity>> EXPORT_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("export_port",
+            () -> BlockEntityType.Builder.of(ExportPortBlockEntity::new, ModBlocks.EXPORT_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",
             () -> BlockEntityType.Builder.of(CoreLaserBlockEntity::new, ModBlocks.CORE_LASER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

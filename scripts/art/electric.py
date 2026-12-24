@@ -1682,6 +1682,50 @@ def tunnel(lit, tower):
 for name, tower in (("space_elevator", True), ("orbital_dock", False)):
     front(name + "_front", tunnel(False, tower))
     front(name + "_front_on", tunnel(True, tower))
+CYAN, CYAN_DARK, NIGHT = (96, 232, 226), (30, 116, 128), (14, 22, 34)
+
+
+def terminal(lit):
+    """A screen full of small items."""
+    kinds = [(214, 90, 70), (236, 200, 80), (120, 200, 90), (226, 226, 226), (110, 160, 240), (190, 130, 80), (200, 110, 220)]
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if x in (2, 13) or y in (2, 13):
+            return CYAN if lit else CYAN_DARK
+        if (x - 3) % 3 < 2 and (y - 3) % 3 < 2 and y < 12:
+            colour = kinds[((x - 3) // 3 * 3 + (y - 3) // 3 * 5) % 7]
+            return colour if lit else tuple(c // 3 for c in colour)
+        return NIGHT
+    return pixel
+
+
+def port(crafting):
+    """An arrow out of a dark hole; for crafting out of a grid."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if x in (2, 13) or y in (2, 13):
+            return CYAN_DARK
+        if crafting:
+            if 3 <= x <= 8 and 5 <= y <= 10:
+                return (198, 156, 96) if (x - 3) % 2 == 0 and (y - 5) % 2 == 0 else (96, 66, 34)
+            return CYAN if y in (7, 8) and x >= 9 or x == 11 and 5 <= y <= 10 else NIGHT
+        return CYAN if y in (7, 8) and x >= 4 or x == 10 and 4 <= y <= 11 or x == 11 and 5 <= y <= 10 or x == 9 and 3 <= y <= 12 and y not in (5, 6, 9, 10) else NIGHT
+    return pixel
+
+
+front("quantum_storage_front", terminal(False))
+front("quantum_storage_front_on", terminal(True))
+front("export_port", port(False))
+front("crafting_port", port(True))
+unit = Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(16):
+        edge = min(x, y, 15 - x, 15 - y)
+        lamp = 3 <= x <= 12 and y in (4, 7, 10) and (x - 3) % 3 < 2
+        unit.putpixel((x, y), (*(shade(STEEL, 0.35) if edge == 0 else shade(STEEL, 0.6) if edge == 1 else (CYAN if (x // 3 + y) % 4 else CYAN_DARK) if lamp else NIGHT), 255))
+save(unit, "storage_unit")
 front("core_laser_front", core(False))
 front("core_laser_front_on", core(True))
 glass = Image.new("RGBA", (16, 16))
