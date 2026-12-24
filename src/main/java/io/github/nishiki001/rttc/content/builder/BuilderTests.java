@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.builder;
 
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Rotation;
@@ -266,6 +268,23 @@ public final class BuilderTests {
                 Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
                 h.assertTrue(state.rotate(h.getLevel(), h.absolutePos(BlockPos.ZERO), Rotation.CLOCKWISE_90).getValue(BlockStateProperties.HORIZONTAL_FACING) == facing.getClockWise(), block + " should turn");
             }
+        }
+        h.succeed();
+    }
+
+    /** One written and two blank ones make two, and the original stays; two different ones make nothing. */
+    @GameTest(template = "empty")
+    public static void blueprintIsCopied(GameTestHelper h) {
+        ItemStack blank = ModItems.BLUEPRINT.toStack(), written = ModItems.BLUEPRINT.toStack(), other = ModItems.BLUEPRINT.toStack();
+        written.set(ModDataComponents.BLUEPRINT, new Blueprint("a", 1, 2, 3, List.of(), 0));
+        other.set(ModDataComponents.BLUEPRINT, new Blueprint("b", 1, 2, 3, List.of(), 0));
+        CraftingInput input = CraftingInput.of(3, 1, List.of(blank, written, blank));
+        var recipe = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).orElseThrow().value();
+        h.assertTrue(ItemStack.matches(recipe.assemble(input, h.getLevel().registryAccess()), written.copyWithCount(2)), "two copies");
+        List<ItemStack> left = recipe.getRemainingItems(input);
+        h.assertTrue(left.get(0).isEmpty() && ItemStack.matches(left.get(1), written) && left.get(2).isEmpty(), "the original stays");
+        for (List<ItemStack> wrong : List.of(List.of(blank, written, other), List.of(blank, blank, blank), List.of(blank, written, new ItemStack(Items.PAPER)))) {
+            h.assertTrue(!recipe.matches(CraftingInput.of(3, 1, wrong), h.getLevel()), "nothing to copy");
         }
         h.succeed();
     }

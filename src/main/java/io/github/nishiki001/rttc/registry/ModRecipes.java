@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.builder.BlueprintCopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzingRecipe;
@@ -44,6 +45,8 @@ public final class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<UpgradeRecipe>> UPGRADE_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("upgrade", UpgradeRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BlueprintCopyingRecipe>> BLUEPRINT_COPYING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("blueprint_copying", () -> new SimpleCraftingRecipeSerializer<>(BlueprintCopyingRecipe::new));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CanningRecipe>> CANNING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("canning", () -> new SimpleCraftingRecipeSerializer<>(CanningRecipe::new));
 

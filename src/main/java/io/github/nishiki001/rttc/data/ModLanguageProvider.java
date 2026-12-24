@@ -1052,6 +1052,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.map_board", "Rail Map");
         add("message.rttc.map_board.empty", "No train has driven here yet");
         add("jei.rttc.map_board", "Shows all tracks where trains have driven, all named stations, portals, and where every train is right now. Hang up to 8 x 5 of them side by side for one big map. A right-click shows the next dimension.");
+        add("block.rttc.notice_board", "Notice Board");
+        add("jei.rttc.notice_board", "Right-click it with a Book and Quill or a written book, and it shows a page in letters as large as the board. Several side by side and above each other are one big board, up to 8 x 5. Right-click for the next page, sneak and right-click to take the book back. A dye changes the colour of the chalk.");
         add("block.rttc.sequencer", "Sequencer");
         add("gui.rttc.sequencer.play", "Play");
         add("gui.rttc.sequencer.stop", "Stop");

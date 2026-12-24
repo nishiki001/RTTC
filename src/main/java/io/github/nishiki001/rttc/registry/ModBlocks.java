@@ -47,6 +47,7 @@ import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
 import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
+import io.github.nishiki001.rttc.content.notice.NoticeBoardBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -599,6 +600,8 @@ public final class ModBlocks {
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
     public static final DeferredBlock<DisplayBoardBlock> DISPLAY_BOARD = ModRegistries.BLOCKS.register("display_board",
             () -> new DisplayBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<NoticeBoardBlock> NOTICE_BOARD = ModRegistries.BLOCKS.register("notice_board",
+            () -> new NoticeBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<MapBoardBlock> MAP_BOARD = ModRegistries.BLOCKS.register("map_board",
             () -> new MapBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AlarmBlock> ALARM = ModRegistries.BLOCKS.register("alarm",

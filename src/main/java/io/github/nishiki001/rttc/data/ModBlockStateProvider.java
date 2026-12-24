@@ -395,6 +395,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         gauge();
         board(ModBlocks.DISPLAY_BOARD.get(), "display_board");
         board(ModBlocks.MAP_BOARD.get(), "map_board");
+        board(ModBlocks.NOTICE_BOARD.get(), "notice_board", mcLoc("block/oak_planks"));
         chargingPad();
         alarm();
         radio();
@@ -2390,7 +2391,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void board(HangingBlock block, String name) {
-        BlockModelBuilder model = part(name, "machine_casing").texture("front", modLoc("block/" + name));
+        board(block, name, modLoc("block/machine_casing"));
+    }
+
+    private void board(HangingBlock block, String name, ResourceLocation sides) {
+        BlockModelBuilder model = part(name, "machine_casing").texture("metal", sides).texture("front", modLoc("block/" + name));
         model.element().from(0, 0, 14).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
         directional(block, model);
     }

@@ -54,3 +54,19 @@ Your whole railway on the wall. Hang several side by side and above each other, 
 **Howls as long as it gets a redstone signal**, and everybody within 64 blocks hears it. **Right-click** it for another sound: siren, klaxon, beeper or two-tone.
 
 A [gauge](Gauge.md) with its mark at 75% on a [reactor](Nuclear.md), a [redstone cable](Logic.md#redstone-cable) and an alarm in your living room: that is how to sleep well next to a reactor.
+
+## Notice Board
+
+![Notice boards on a wall](images/notice_board.png)
+
+| | | |
+|---|---|---|
+| Oak Planks | Oak Planks | Oak Planks |
+| Oak Planks | Black Dye | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+
+Makes 4. **Right-click it with a Book and Quill** or a written book, and it shows a page of it in chalk, in letters as large as they fit.
+
+- Boards side by side and above each other are **one big board**, up to 8 wide and 5 high.
+- Right-click with an empty hand for the next page, sneak and right-click to take the book back.
+- A dye changes the colour of the chalk.

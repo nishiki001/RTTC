@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.rail;
 
+import io.github.nishiki001.rttc.machine.WallBoardBlock;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public class MapBoardBlockEntity extends BlockEntity {
     @Nullable
     private ResourceKey<Level> shown;
     @Nullable
-    private MapBoardBlock.Size size;
+    private WallBoardBlock.Size size;
     private Chart chart = Chart.NONE;
     private List<Dot> trains = List.of();
     /** Of the chart: the first block in the northwest, and the side of a cell in blocks. */
@@ -66,7 +67,7 @@ public class MapBoardBlockEntity extends BlockEntity {
 
     /** Null if it draws nothing. */
     @Nullable
-    public MapBoardBlock.Size size() {
+    public WallBoardBlock.Size size() {
         return this.size;
     }
 
@@ -80,7 +81,7 @@ public class MapBoardBlockEntity extends BlockEntity {
 
     /** Whether it is the one that draws, and so has to look again. */
     boolean look(ServerLevel level) {
-        MapBoardBlock.Size size = MapBoardBlock.size(level, this.worldPosition, getBlockState());
+        WallBoardBlock.Size size = WallBoardBlock.size(level, this.worldPosition, getBlockState());
         boolean other = this.size == null ? size != null : !this.size.equals(size);
         this.size = size;
         if (size == null) {
@@ -140,7 +141,7 @@ public class MapBoardBlockEntity extends BlockEntity {
     }
 
     /** All lines, stations and portals of a level, in cells that are as small as fits. If there are too many stations, those far away have no name. */
-    private Chart draw(ServerLevel level, MapBoardBlock.Size size) {
+    private Chart draw(ServerLevel level, WallBoardBlock.Size size) {
         LongArrayList squares = new LongArrayList();
         Tracks.of(level).forEach(level.getGameTime(), squares::add);
         List<BlockPos> portals = RailMap.of(level.getServer()).portals(level.dimension());
@@ -263,7 +264,7 @@ public class MapBoardBlockEntity extends BlockEntity {
         }
         if (tag.contains("size")) {
             int[] size = tag.getIntArray("size"), lines = tag.getIntArray("lines");
-            this.size = size.length == 2 ? new MapBoardBlock.Size(size[0], size[1]) : null;
+            this.size = size.length == 2 ? new WallBoardBlock.Size(size[0], size[1]) : null;
             List<Line> list = new ArrayList<>(lines.length / 3);
             for (int i = 0; i + 2 < lines.length; i += 3) {
                 list.add(new Line(lines[i], lines[i + 1], lines[i + 2]));

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
+import io.github.nishiki001.rttc.content.builder.BlueprintCopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzingRecipe;
@@ -548,6 +549,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.DISPLAY_BOARD, 2).pattern("SPS").pattern("LGL").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('G', ModItems.GAUGE).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.NOTICE_BOARD, 4).pattern("PPP").pattern("PDP").pattern("PPP").define('P', ItemTags.PLANKS).define('D', Tags.Items.DYES_BLACK)
+                .unlockedBy("has_black_dye", has(Tags.Items.DYES_BLACK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAP_BOARD, 4).pattern("SPS").pattern("LML").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('M', Items.MAP).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
@@ -1330,6 +1333,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.TIN_CAN, 8).pattern("T T").pattern(" T ").define('T', ModTags.TIN_INGOTS).unlockedBy("has_tin", has(ModTags.TIN_INGOTS)).save(output);
         SpecialRecipeBuilder.special(CanningRecipe::new).save(output, RTTC.id("canning"));
+        SpecialRecipeBuilder.special(BlueprintCopyingRecipe::new).save(output, RTTC.id("blueprint_copying"));
         building(ModBlocks.COPPER_SCAFFOLDING, 16).pattern("P P").pattern(" P ").pattern("P P").define('P', ModTags.COPPER_PLATES).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
         building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);

@@ -140,6 +140,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.RADIO.get());
         simpleBlockItem(ModBlocks.DISPLAY_BOARD.get());
         simpleBlockItem(ModBlocks.MAP_BOARD.get());
+        simpleBlockItem(ModBlocks.NOTICE_BOARD.get());
         simpleBlockItem(ModBlocks.ALARM.get());
         simpleBlockItem(ModBlocks.STATION_CLOCK.get());
         simpleBlockItem(ModBlocks.KEYPAD.get());

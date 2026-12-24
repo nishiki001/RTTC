@@ -188,3 +188,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the sledge comes in all colours and slides on the dust of the Moon and Mars, too.
 - **How to get it:** iron, planks and wool; no machine is needed but the hammer for the plates.
 - **Not tried by hand:** two real players on one sledge, a snowball fight, a natural mountain.
+
+### Notice Board and Blueprint Copies
+- **What:** a chalk board for the wall that shows a page of a book in letters you can read from across the room. Several boards make one, up to 8 x 5. And a written Blueprint can be copied for friends.
+- **Also:** right-click turns the page, a dye changes the chalk.
+- **How to get it:** planks and a black dye make 4 boards; blank Blueprints and a written one in the crafting grid make copies.
+- **Not tried by hand:** very long books, several players who turn pages at once.

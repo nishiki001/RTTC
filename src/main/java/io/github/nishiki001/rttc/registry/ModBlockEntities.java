@@ -29,6 +29,7 @@ import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.music.SequencerBlockEntity;
+import io.github.nishiki001.rttc.content.notice.NoticeBoardBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
@@ -491,6 +492,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(KeypadBlockEntity::new, ModBlocks.KEYPAD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DisplayBoardBlockEntity>> DISPLAY_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("display_board",
             () -> BlockEntityType.Builder.of(DisplayBoardBlockEntity::new, ModBlocks.DISPLAY_BOARD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NoticeBoardBlockEntity>> NOTICE_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("notice_board",
+            () -> BlockEntityType.Builder.of(NoticeBoardBlockEntity::new, ModBlocks.NOTICE_BOARD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MapBoardBlockEntity>> MAP_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("map_board",
             () -> BlockEntityType.Builder.of(MapBoardBlockEntity::new, ModBlocks.MAP_BOARD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO = ModRegistries.BLOCK_ENTITY_TYPES.register("radio",

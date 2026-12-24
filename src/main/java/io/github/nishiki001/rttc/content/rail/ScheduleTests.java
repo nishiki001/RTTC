@@ -10,6 +10,7 @@ import static io.github.nishiki001.rttc.content.rail.TrainTests.x;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.gauge.Reading;
+import io.github.nishiki001.rttc.machine.WallBoardBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -561,11 +562,11 @@ public final class ScheduleTests {
     public static void mapBoardsAreOneMap(GameTestHelper h) {
         MapBoardBlockEntity first = mapWall(h, 3, 2);
         h.runAfterDelay(5, () -> {
-            h.assertTrue(new MapBoardBlock.Size(3, 2).equals(first.size()), "3 x 2, not " + first.size());
+            h.assertTrue(new WallBoardBlock.Size(3, 2).equals(first.size()), "3 x 2, not " + first.size());
             h.assertTrue(h.<MapBoardBlockEntity>getBlockEntity(new BlockPos(2, Y + 1, 1)).size() == null, "only one draws");
             h.setBlock(new BlockPos(1, Y, 1), Blocks.AIR);
             h.runAfterDelay(5, () -> {
-                h.assertTrue(new MapBoardBlock.Size(2, 2).equals(h.<MapBoardBlockEntity>getBlockEntity(new BlockPos(2, Y, 1)).size()), "the rest without what sticks out");
+                h.assertTrue(new WallBoardBlock.Size(2, 2).equals(h.<MapBoardBlockEntity>getBlockEntity(new BlockPos(2, Y, 1)).size()), "the rest without what sticks out");
                 h.succeed();
             });
         });

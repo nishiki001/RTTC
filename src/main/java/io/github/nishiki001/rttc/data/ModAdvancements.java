@@ -123,6 +123,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("keypad", "accumulator", ModItems.KEYPAD, placed(ModBlocks.KEYPAD.get()), "1234", "Protect something with a keypad"),
                 task("display_board", "accumulator", ModItems.DISPLAY_BOARD, placed(ModBlocks.DISPLAY_BOARD.get()), "Control Room", "Hang up a display board"),
                 task("map_board", "display_board", ModItems.MAP_BOARD, placed(ModBlocks.MAP_BOARD.get()), "Fat Controller", "Hang up a rail map, and see where all your trains are"),
+                task("notice_board", "root", ModItems.NOTICE_BOARD, placed(ModBlocks.NOTICE_BOARD.get()), "Writing on the Wall", "Hang up a notice board"),
                 task("scrap_box", "dynamo", ModItems.SCRAP_BOX, has(ModItems.SCRAP_BOX), "One Man's Trash", "Make a scrap box from what a recycler leaves"),
                 task("charging_pad", "accumulator", ModBlocks.CHARGING_PAD, placed(ModBlocks.CHARGING_PAD.get()), "Standing Charge", "Put down a charging pad"),
                 task("magnet", "accumulator", ModItems.MAGNET, has(ModItems.MAGNET), "Attractive Personality", "Make a magnet"),

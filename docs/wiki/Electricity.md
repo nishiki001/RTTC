@@ -139,6 +139,7 @@ them from every side.
 - What is already there **stays**. Clear the ground with a [Filler](#filler) first.
 - What is inside of chests and machines isn't copied. Neither are water, vines, plants in pots and paintings. Crops begin as seeds.
 - A redstone signal stops it. Right-click to see what it still needs, and to take the Blueprint out.
+- **Copies for friends:** craft a written Blueprint together with blank ones. You keep the original.
 
 ### Recycler and Scrap Boxes
 
