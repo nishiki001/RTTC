@@ -252,3 +252,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** 9 stacks with the small rocket, 27 with the large one, on top of the usual cargo.
 - **How to get it:** every Return Capsule has a hold; sneak and right-click it.
 - **Not tried by hand:** a mining base on Mars that supplies itself.
+
+### Megawatts over land
+- **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
+- **How to get it:** the best windings at both ends, and a Cryostat for the cables.
+- **Not tried by hand:** a real line from a burning reactor to a second base.

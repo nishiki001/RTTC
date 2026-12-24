@@ -276,7 +276,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.alternator", "Alternator");
         add("block.rttc.transformer", "Transformer");
         add("block.rttc.line_transformer", "Line Transformer");
-        add("jei.rttc.line_transformer", "One goes at each end of a power line. The insulator stands on top of it, and cables with 1000 V go to its front or back. The one that sends needs a redstone signal, the one at the other end none. 200 kW get through. Copper coils lose 5% of it, gold ones 3% and superconducting ones 0.5%, and each counts for itself.");
+        add("jei.rttc.line_transformer", "One goes at each end of a power line. The insulator stands on top of it, and cables with 1000 V go to its front or back. The one that sends needs a redstone signal, the one at the other end none. 200 kW get through. Copper coils lose 5% of it, gold ones 3% and superconducting ones 0.5%, and each counts for itself. With three superconducting ones, a cold superconducting cable gets 2 MW through.");
         add("message.rttc.line_transformer.up", "Sends %s W into the line, its coils lose %s%%");
         add("message.rttc.line_transformer.down", "Takes %s W out of the line, its coils lose %s%%");
         add("block.rttc.power_switch", "Power Switch");

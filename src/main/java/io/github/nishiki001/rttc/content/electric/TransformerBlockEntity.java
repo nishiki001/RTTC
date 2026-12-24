@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 public class TransformerBlockEntity extends ElectricBlockEntity implements Described {
     public static final int WATTS = 10_000;
 
-    private final EnergyStore input;
+    protected final EnergyStore input;
     private final StorePort highIn, lowOut, lowIn, highOut;
     private final Outlets outlets = new Outlets(this);
 
@@ -32,10 +32,26 @@ public class TransformerBlockEntity extends ElectricBlockEntity implements Descr
     protected TransformerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Voltage low, Voltage high, int watts) {
         super(type, pos, state, new EnergyStore(watts / 10.0, watts / 20.0));
         this.input = new EnergyStore(watts / 10.0, watts / 20.0);
-        this.highIn = new StorePort(this, ElectricPort.Role.MACHINE, high, this.input, true);
+        this.highIn = new HighPort(ElectricPort.Role.MACHINE, high, this.input);
         this.lowOut = new StorePort(this, ElectricPort.Role.SOURCE, low, this.energy, true);
         this.lowIn = new StorePort(this, ElectricPort.Role.MACHINE, low, this.input, true);
-        this.highOut = new StorePort(this, ElectricPort.Role.SOURCE, high, this.energy, true);
+        this.highOut = new HighPort(ElectricPort.Role.SOURCE, high, this.energy);
+    }
+
+    private final class HighPort extends StorePort {
+        HighPort(Role role, Voltage voltage, EnergyStore store) {
+            super(TransformerBlockEntity.this, role, voltage, store, true);
+        }
+
+        @Override
+        protected double rate() {
+            return highRate();
+        }
+    }
+
+    /** What gets through the side with the high voltage, in J a tick. */
+    protected double highRate() {
+        return this.input.rate;
     }
 
     /** With a redstone signal. */
@@ -54,7 +70,7 @@ public class TransformerBlockEntity extends ElectricBlockEntity implements Descr
     }
 
     /** What comes in, in W. */
-    protected final int received() {
+    protected int received() {
         return (stepsUp() ? this.lowIn : this.highIn).received();
     }
 

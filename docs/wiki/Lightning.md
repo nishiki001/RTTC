@@ -64,7 +64,7 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 | Neodymium Dust | Moon Crystal | Neodymium Dust |
 | Hardened Glass | Hardened Glass | Hardened Glass |
 
-**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, Bank Terminals and Cryostats, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
+**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, Bank Terminals, Cryostats and [Line Transformers](Electricity.md#line-transformer) with the best coils, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
 
 It is kept cold by **liquid nitrogen**, which is made out of air:
 

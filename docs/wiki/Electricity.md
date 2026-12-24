@@ -242,6 +242,8 @@ A core of 5 Blocks of Iron holds **three coils**, the same as in an [alternator]
 | **Gold Winding** | 3% | 6% |
 | **Superconducting Winding** | 0.5% | 1% |
 
+**Megawatts across the land:** with **three Superconducting Windings** at both ends, a cold [superconducting cable](Lightning.md#superconducting-cable) can go to the front or back, and **2 MW** get through instead of 200 kW. So one [fusion reactor](Fusion.md) can feed the [battery banks](Lightning.md#battery-bank) of a whole neighbourhood. Common cables still carry 200 kW from it.
+
 ![The end that sends, with a lever, and an insulator on top](images/line_transformer.png)
 
 ### Tesla Coil

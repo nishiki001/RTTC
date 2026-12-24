@@ -1305,4 +1305,49 @@ public final class ElectricTests {
             });
         });
     }
+
+    /** With the best coils and cold superconducting cable, 2 MW get from one end to the other. One lesser coil, or a common cable, and it is 200 kW as ever. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void strongLineCarriesMegawatts(GameTestHelper h) {
+        BlockPos up = new BlockPos(1, 3, 3), down = up.east(5);
+        for (BlockPos end : new BlockPos[] {up, down}) {
+            build(h, end, ModBlocks.LINE_TRANSFORMER.get());
+            for (int x = -1; x <= 1; x++) {
+                h.setBlock(end.offset(x, -1, 0), ModBlocks.SUPERCONDUCTING_WINDING.get());
+            }
+            place(h, end.above(), ModBlocks.POWER_POLE.get());
+        }
+        h.setBlock(up.north(), Blocks.REDSTONE_BLOCK);
+        h.<PowerPoleBlockEntity>getBlockEntity(up.above()).tie(h.getBlockEntity(down.above()), ModItems.POWER_LINE.toStack());
+        LineTransformerBlockEntity sends = h.getBlockEntity(up), gets = h.getBlockEntity(down);
+        ElectricPort in = sends.superPort(Direction.SOUTH), out = gets.superPort(Direction.SOUTH);
+        h.assertTrue(sends.superPort(Direction.UP) == null && in.role() == ElectricPort.Role.MACHINE && out.role() == ElectricPort.Role.SOURCE, "at the sides, in at one end and out at the other");
+        double[] sent = {0}, got = {0};
+        h.onEachTick(() -> {
+            if (h.getTick() > 40 && h.getTick() <= 60) {
+                double joules = in.wanted();
+                in.give(joules, 0);
+                sent[0] += joules;
+                joules = out.available();
+                out.take(joules);
+                got[0] += joules;
+            }
+        });
+        h.runAfterDelay(61, () -> {
+            h.assertTrue(sent[0] > 1_800_000 && sent[0] < 2_200_000 && got[0] > 1_600_000, "2 MW for a second, but " + sent[0] + " and " + got[0]);
+            sends.energy.set(sends.energy.capacity());
+            double full = sends.energy.energy();
+            CompoundTag tag = sends.saveWithoutMetadata(h.getLevel().registryAccess());
+            LineTransformerBlockEntity loaded = new LineTransformerBlockEntity(sends.getBlockPos(), sends.getBlockState());
+            loaded.loadWithComponents(tag, h.getLevel().registryAccess());
+            h.assertTrue(loaded.energy.energy() == full && full == LineTransformerBlockEntity.STRONG_WATTS / 10.0, "keeps what is in it");
+            ElectricPort common = sends.port(Direction.SOUTH, false);
+            h.assertTrue(common.wanted() <= LineTransformerBlockEntity.WATTS / 20.0, "a common cable brings no more than before");
+            h.setBlock(up.below(), ModBlocks.GOLD_WINDING.get());
+        });
+        h.runAfterDelay(90, () -> {
+            h.assertTrue(in.wanted() == 0 && sends.energy.capacity() == LineTransformerBlockEntity.WATTS / 10.0, "one of them is gold");
+            h.succeed();
+        });
+    }
 }

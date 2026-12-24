@@ -394,7 +394,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Loading Station with a filter**, so that a mixed train can stop at several places.
 - [x] C. **Coffee machine on pipes**: cups in, coffee out.
 - [x] D. **Freight from the colonies**: rockets bring home what your bases on the Moon and Mars have made.
-- [ ] E. **Megawatts over land**: line transformers that take superconducting cable.
+- [x] E. **Megawatts over land**: line transformers that take superconducting cable.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -572,6 +572,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, TRANSFORMER.get(), TransformerBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, false));
         event.registerBlockEntity(ElectricPort.LINE, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.port(side, true));
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LINE_TRANSFORMER.get(), (transformer, side) -> transformer.superPort(side));
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.STEAMBOAT.get(), (boat, context) -> new InvWrapper(boat)); // as for vanilla's boat with a chest
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.STEAMBOAT.get(), (boat, side) -> new InvWrapper(boat));
         event.registerBlockEntity(ElectricPort.CAPABILITY, TESLA_COIL.get(), (coil, side) -> coil.port);
