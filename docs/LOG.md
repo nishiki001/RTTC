@@ -120,7 +120,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** put a Builder in front of an Export Port of the QSD, and it takes its blocks from there. What is missing it has made by the workbenches at the QSD.
 - **Also:** with a Blueprint of a large machine, that is a whole fusion reactor without carrying a single block.
 - **How to get it:** nothing new, just put the two next to each other.
-- **Not tried by hand:** a really large one with dozens of kinds.
+- **Tried in the game:** half an Electrolysis Hall out of the storage. Not yet: something really large with dozens of kinds.
 
 ### Quantum Storage Device (QSD)
 - **What:** a cube of glass, 5, 7 or 9 blocks wide, with storage units inside for 8192 items and 64 kinds each. A terminal in the front shows it all, with the screen of the Store Desk. Item hatches take in, export ports send out.
