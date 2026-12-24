@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,lamp=green": {
+      "model": "rttc:block/race_post_green",
+      "y": 90
+    },
+    "facing=east,lamp=off": {
+      "model": "rttc:block/race_post",
+      "y": 90
+    },
+    "facing=east,lamp=red": {
+      "model": "rttc:block/race_post_red",
+      "y": 90
+    },
+    "facing=north,lamp=green": {
+      "model": "rttc:block/race_post_green"
+    },
+    "facing=north,lamp=off": {
+      "model": "rttc:block/race_post"
+    },
+    "facing=north,lamp=red": {
+      "model": "rttc:block/race_post_red"
+    },
+    "facing=south,lamp=green": {
+      "model": "rttc:block/race_post_green",
+      "y": 180
+    },
+    "facing=south,lamp=off": {
+      "model": "rttc:block/race_post",
+      "y": 180
+    },
+    "facing=south,lamp=red": {
+      "model": "rttc:block/race_post_red",
+      "y": 180
+    },
+    "facing=west,lamp=green": {
+      "model": "rttc:block/race_post_green",
+      "y": 270
+    },
+    "facing=west,lamp=off": {
+      "model": "rttc:block/race_post",
+      "y": 270
+    },
+    "facing=west,lamp=red": {
+      "model": "rttc:block/race_post_red",
+      "y": 270
+    }
+  }
+}

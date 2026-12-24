@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.stream.Stream;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -22,11 +23,15 @@ import net.minecraft.world.level.block.AbstractChestBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /** The items on their way through a pipe, and the last bit of its arm to a chest, which is smaller than a block. */
 public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlockEntity> {
     private static final float SCALE = 0.5F;
+    /** From further away nobody sees what is in a pipe. */
+    private static final int NEAR = 32;
     private final ItemRenderer items;
+    private final BlockEntityRenderDispatcher dispatcher;
 
     /** In the look of the arm at that side: some pipes have different ones. */
     private static ModelResourceLocation sleeve(BlockState pipe, Direction side) {
@@ -53,15 +58,19 @@ public final class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlock
 
     public ItemPipeRenderer(BlockEntityRendererProvider.Context context) {
         this.items = context.getItemRenderer();
+        this.dispatcher = context.getBlockEntityRenderDispatcher();
     }
 
     @Override
     public void render(ItemPipeBlockEntity pipe, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        BlockState state = pipe.getBlockState();
         for (Direction side : Direction.values()) {
-            BlockState state = pipe.getBlockState();
             if (state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side)) && pipe.getLevel().getBlockState(pipe.getBlockPos().relative(side)).getBlock() instanceof AbstractChestBlock) {
                 sleeve(state, side, pose, buffers, light, overlay);
             }
+        }
+        if (pipe.items().isEmpty() || !Vec3.atCenterOf(pipe.getBlockPos()).closerThan(this.dispatcher.camera.getPosition(), NEAR)) {
+            return;
         }
         int speed = pipe.speed();
         for (PipeItem item : pipe.items()) {

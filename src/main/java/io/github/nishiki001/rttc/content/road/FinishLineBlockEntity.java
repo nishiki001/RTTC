@@ -22,14 +22,16 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /** The laps that are being driven and the best of those that were. Only the first block of a line has any. */
 public class FinishLineBlockEntity extends BlockEntity implements Reading.Source {
     /** A lap must lead so many blocks away from the line. */
-    static final int AWAY = 16;
+    protected static final int AWAY = 16;
     /** Ticks after which it isn't a lap any more. */
     static final int GIVE_UP = 20 * 60 * 15;
     /** It looks every tick while somebody is as near as this, or else twice a second. */
@@ -56,14 +58,18 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
     private final BestList best = BestList.fewest();
 
     public FinishLineBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.FINISH_LINE.get(), pos, state);
+        this(ModBlockEntities.FINISH_LINE.get(), pos, state);
+    }
+
+    protected FinishLineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     public static String time(int ticks) {
         return ticks / 1200 + ":" + String.format(Locale.ROOT, "%05.2f", ticks % 1200 / 20.0);
     }
 
-    List<BestList.Entry> best() {
+    public final List<BestList.Entry> best() {
         return this.best.entries();
     }
 
@@ -79,12 +85,17 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
         start(player);
     }
 
-    private void start(ServerPlayer player) {
+    protected final void start(ServerPlayer player) {
         if (this.laps.isEmpty()) {
             this.level.scheduleTick(this.worldPosition, getBlockState().getBlock(), 1);
         }
         this.laps.put(player.getUUID(), new Lap(this.level.getGameTime(), false, player.position()));
         setChanged();
+    }
+
+    /** What comes after a lap. */
+    protected void next(ServerPlayer player) {
+        start(player);
     }
 
     private void finish(ServerPlayer player, Lap lap) {
@@ -105,12 +116,37 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
         }
     }
 
-    private BlockPos last() {
+    /** The other end. */
+    protected BlockPos last() {
         return getBlockState().getBlock() instanceof FinishLineBlock line ? line.last(this.level, this.worldPosition, getBlockState()) : this.worldPosition;
     }
 
+    /** What one has to go through. */
+    protected AABB line() {
+        return AABB.encapsulatingFullBlocks(this.worldPosition, last()).expandTowards(0, HIGH - 1, 0);
+    }
+
+    /** The one that has the times of the whole line. */
+    @Nullable
+    protected FinishLineBlockEntity keeper() {
+        return getBlockState().getBlock() instanceof FinishLineBlock line ? line.first(this.level, this.worldPosition, getBlockState()) : null;
+    }
+
+    protected final boolean isOnLap(UUID player) {
+        return this.laps.containsKey(player);
+    }
+
+    protected final boolean isAnybodyOnLap() {
+        return !this.laps.isEmpty();
+    }
+
+    protected final void stopLaps() {
+        this.laps.clear();
+        setChanged();
+    }
+
     /** Runs only while somebody is on a lap. */
-    void watch(ServerLevel level) {
+    protected final void watch(ServerLevel level) {
         long now = level.getGameTime();
         AABB line = null;
         boolean near = false;
@@ -123,7 +159,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
             }
             Vec3 at = player.position(), before = lap.last;
             lap.last = at;
-            line = line == null ? AABB.encapsulatingFullBlocks(this.worldPosition, last()).expandTowards(0, HIGH - 1, 0) : line;
+            line = line == null ? line() : line;
             double away = line.distanceToSqr(at);
             near |= away < NEAR * NEAR;
             if (!lap.away && away > AWAY * AWAY) {
@@ -131,7 +167,8 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
                 setChanged();
             } else if (lap.away && at.closerThan(before, FASTEST) && line.clip(before, at).isPresent()) {
                 finish(player, lap);
-                start(player);
+                this.laps.remove(id);
+                next(player);
             }
         }
         if (!this.laps.isEmpty()) {
@@ -139,7 +176,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
         }
     }
 
-    void takeFrom(FinishLineBlockEntity other) {
+    protected final void takeFrom(FinishLineBlockEntity other) {
         this.best.takeFrom(other.best);
         if (this.laps.isEmpty() && !other.laps.isEmpty()) {
             this.level.scheduleTick(this.worldPosition, getBlockState().getBlock(), 1);
@@ -150,7 +187,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
         other.setChanged();
     }
 
-    void tell(Player player) {
+    protected final void tell(Player player) {
         List<BestList.Entry> best = best();
         if (best.isEmpty()) {
             player.displayClientMessage(Component.translatable("message.rttc.finish_line.nobody"), true);
@@ -161,7 +198,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
 
     @Override
     public Reading reading() {
-        FinishLineBlockEntity first = getBlockState().getBlock() instanceof FinishLineBlock line ? line.first(this.level, this.worldPosition, getBlockState()) : null;
+        FinishLineBlockEntity first = keeper();
         if (first == null || first.best().isEmpty()) {
             return new Reading(0, "--", Component.translatable("message.rttc.finish_line.nobody"));
         }

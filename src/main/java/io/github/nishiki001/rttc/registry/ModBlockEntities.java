@@ -34,6 +34,7 @@ import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.race.RacePostBlockEntity;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlockEntity;
@@ -467,6 +468,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerPoleBlockEntity>> POWER_POLE = ModRegistries.BLOCK_ENTITY_TYPES.register("power_pole",
             () -> BlockEntityType.Builder.of(PowerPoleBlockEntity::new, ModBlocks.POWER_POLE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RacePostBlockEntity>> RACE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("race_post",
+            () -> BlockEntityType.Builder.of(RacePostBlockEntity::new, ModBlocks.RACE_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FinishLineBlockEntity>> FINISH_LINE = ModRegistries.BLOCK_ENTITY_TYPES.register("finish_line",
             () -> BlockEntityType.Builder.of(FinishLineBlockEntity::new, ModBlocks.FINISH_LINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaserProjectorBlockEntity>> LASER_PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("laser_projector",

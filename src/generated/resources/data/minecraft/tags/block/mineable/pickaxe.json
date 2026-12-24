@@ -155,6 +155,7 @@
     "rttc:alarm",
     "rttc:power_pole",
     "rttc:station_clock",
+    "rttc:race_post",
     "rttc:keypad",
     "rttc:steel_door",
     "rttc:steel_trapdoor",

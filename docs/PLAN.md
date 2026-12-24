@@ -377,6 +377,12 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **Easier to read**: colours also as words, the real keys in the hints, a few switches for whoever runs a server.
 - Not: a fish farm (one farm too many, and Classic worlds have no cod), a switchboard for the whole power network (every machine would need a switch).
 
+**R20, race day** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [x] A. **Frame rate of a very large base**, measured: 800 full tanks 0.4 ms a frame, 800 full fluid pipes 0.8 ms, 1600 items in pipes 2 ms. All of it cheaper now.
+- [x] B. **Race gate**: two posts with a start light, over roads, water, rails or snow, for several rounds and several friends.
+- [ ] C. What `docs/LOG.md` lists as not tried by hand and a test can do: two at one Store Desk, a whole game of bowling, passengers through a portal, the Core Laser in other dimensions, lightning into the fusion reactor.
+- Not: a firework mortar (a dispenser does it), a snow cannon (its snow would stay in a desert for ever, and lie on rails and fields).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

@@ -280,6 +280,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ROAD_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_CROSSING);
     public static final DeferredItem<BlockItem> ROAD_ARROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_ARROW);
     public static final DeferredItem<BlockItem> FINISH_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FINISH_LINE);
+    public static final DeferredItem<BlockItem> RACE_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RACE_POST);
     public static final DeferredItem<BlockItem> ROAD_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_LINE);
     public static final DeferredItem<BlockItem> LIFE_SUPPORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIFE_SUPPORT);
     /** The control first, then the glass and what goes through it. */

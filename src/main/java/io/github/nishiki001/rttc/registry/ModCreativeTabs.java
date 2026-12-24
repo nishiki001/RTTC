@@ -142,6 +142,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MOON_LAMP.get());
                         out.accept(ModItems.ROAD_LINE.get());
                         out.accept(ModItems.FINISH_LINE.get());
+                        out.accept(ModItems.RACE_POST.get());
                         out.accept(ModItems.ROAD_ARROW.get());
                         out.accept(ModItems.ROAD_CROSSING.get());
                         out.accept(ModItems.ROAD_PARKING.get());

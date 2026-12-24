@@ -36,10 +36,17 @@ public final class FluidPipeRenderer implements BlockEntityRenderer<FluidPipeBlo
             return;
         }
         BlockState state = pipe.getBlockState();
-        TankRenderer.draw(fluid, DENSITY, MIDDLE, side -> !FluidPipeBlock.isConnected(state, side), pose, buffers, light);
-        for (Direction arm : Direction.values()) {
-            if (FluidPipeBlock.isConnected(state, arm)) {
-                TankRenderer.draw(fluid, DENSITY, ARMS.get(arm), side -> side.getAxis() != arm.getAxis(), pose, buffers, light);
+        TankRenderer.Paint paint = TankRenderer.Paint.of(fluid, DENSITY, buffers, light);
+        for (Direction side : Direction.values()) {
+            if (!FluidPipeBlock.isConnected(state, side)) {
+                paint.face(pose.last(), side, MIDDLE);
+                continue;
+            }
+            AABB arm = ARMS.get(side);
+            for (Direction face : Direction.values()) {
+                if (face.getAxis() != side.getAxis()) {
+                    paint.face(pose.last(), face, arm);
+                }
             }
         }
     }

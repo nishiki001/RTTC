@@ -58,6 +58,7 @@ import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
+import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlock;
@@ -377,6 +378,8 @@ public final class ModBlocks {
     public static final DeferredBlock<RoadMarkingBlock> ROAD_CROSSING = ModRegistries.BLOCKS.register("road_crossing", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_ARROW = ModRegistries.BLOCKS.register("road_arrow", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<FinishLineBlock> FINISH_LINE = ModRegistries.BLOCKS.register("finish_line", () -> new FinishLineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<RacePostBlock> RACE_POST = ModRegistries.BLOCKS.register("race_post",
+            () -> new RacePostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.5F).noOcclusion().lightLevel(state -> state.getValue(RacePostBlock.LAMP) == RacePostBlock.Lamp.OFF ? 0 : 10)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AuraBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AuraBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
     public static final DeferredBlock<GreenhouseBlock> GREENHOUSE = ModRegistries.BLOCKS.register("greenhouse_control", () -> new GreenhouseBlock(electricMachine()));

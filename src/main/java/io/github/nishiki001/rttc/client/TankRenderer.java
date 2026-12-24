@@ -43,36 +43,50 @@ public final class TankRenderer implements BlockEntityRenderer<TankBlockEntity> 
 
     /** A box of fluid in the block with some of its faces. A gas is as thick as density says, from 0 to 1. */
     static void draw(FluidStack fluid, float density, AABB box, Predicate<Direction> faces, PoseStack pose, MultiBufferSource buffers, int light) {
-        IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid.getFluid());
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(look.getStillTexture(fluid));
-        boolean gas = fluid.getFluidType().isLighterThanAir();
-        int color = look.getTintColor(fluid);
-        if (gas) {
-            color = FastColor.ARGB32.color((int) (FastColor.ARGB32.alpha(color) * (0.25F + 0.75F * density)), color);
-        }
-        int glow = Math.max(fluid.getFluidType().getLightLevel(fluid), light >> 4 & 15) << 4 | light & 0xF00000;
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS));
+        Paint paint = Paint.of(fluid, density, buffers, light);
         for (Direction side : Direction.values()) {
             if (faces.test(side)) {
-                face(pose.last(), buffer, sprite, side, box, color, glow);
+                paint.face(pose.last(), side, box);
             }
         }
     }
 
-    private static void face(PoseStack.Pose pose, VertexConsumer buffer, TextureAtlasSprite sprite, Direction side, AABB box, int color, int light) {
-        float x1 = (float) box.minX, y1 = (float) box.minY, z1 = (float) box.minZ, x2 = (float) box.maxX, y2 = (float) box.maxY, z2 = (float) box.maxZ;
-        float[][] corners = switch (side) {
-            case DOWN -> new float[][] {{x1, y1, z2}, {x1, y1, z1}, {x2, y1, z1}, {x2, y1, z2}};
-            case UP -> new float[][] {{x1, y2, z1}, {x1, y2, z2}, {x2, y2, z2}, {x2, y2, z1}};
-            case NORTH -> new float[][] {{x2, y2, z1}, {x2, y1, z1}, {x1, y1, z1}, {x1, y2, z1}};
-            case SOUTH -> new float[][] {{x1, y2, z2}, {x1, y1, z2}, {x2, y1, z2}, {x2, y2, z2}};
-            case WEST -> new float[][] {{x1, y2, z1}, {x1, y1, z1}, {x1, y1, z2}, {x1, y2, z2}};
-            case EAST -> new float[][] {{x2, y2, z2}, {x2, y1, z2}, {x2, y1, z1}, {x2, y2, z1}};
-        };
-        for (float[] c : corners) {
-            float u = side.getAxis() == Direction.Axis.X ? c[2] : c[0], v = side.getAxis() == Direction.Axis.Y ? c[2] : 1 - c[1];
-            buffer.addVertex(pose, c[0], c[1], c[2]).setColor(color).setUv(sprite.getU(u), sprite.getV(v)).setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(light).setNormal(pose, side.getStepX(), side.getStepY(), side.getStepZ());
+    /** How a fluid looks: looked up once for all the faces of a block. */
+    record Paint(VertexConsumer buffer, TextureAtlasSprite sprite, int color, int light) {
+        static Paint of(FluidStack fluid, float density, MultiBufferSource buffers, int light) {
+            IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid.getFluid());
+            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(look.getStillTexture(fluid));
+            int color = look.getTintColor(fluid);
+            if (fluid.getFluidType().isLighterThanAir()) {
+                color = FastColor.ARGB32.color((int) (FastColor.ARGB32.alpha(color) * (0.25F + 0.75F * density)), color);
+            }
+            int glow = Math.max(fluid.getFluidType().getLightLevel(fluid), light >> 4 & 15) << 4 | light & 0xF00000;
+            return new Paint(buffers.getBuffer(RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS)), sprite, color, glow);
+        }
+
+        void face(PoseStack.Pose pose, Direction side, AABB box) {
+            float x1 = (float) box.minX, y1 = (float) box.minY, z1 = (float) box.minZ, x2 = (float) box.maxX, y2 = (float) box.maxY, z2 = (float) box.maxZ;
+            switch (side) {
+                case DOWN -> face(pose, side, x1, y1, z2, x1, y1, z1, x2, y1, z1, x2, y1, z2);
+                case UP -> face(pose, side, x1, y2, z1, x1, y2, z2, x2, y2, z2, x2, y2, z1);
+                case NORTH -> face(pose, side, x2, y2, z1, x2, y1, z1, x1, y1, z1, x1, y2, z1);
+                case SOUTH -> face(pose, side, x1, y2, z2, x1, y1, z2, x2, y1, z2, x2, y2, z2);
+                case WEST -> face(pose, side, x1, y2, z1, x1, y1, z1, x1, y1, z2, x1, y2, z2);
+                case EAST -> face(pose, side, x2, y2, z2, x2, y1, z2, x2, y1, z1, x2, y2, z1);
+            }
+        }
+
+        private void face(PoseStack.Pose pose, Direction side, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz) {
+            corner(pose, side, ax, ay, az);
+            corner(pose, side, bx, by, bz);
+            corner(pose, side, cx, cy, cz);
+            corner(pose, side, dx, dy, dz);
+        }
+
+        private void corner(PoseStack.Pose pose, Direction side, float x, float y, float z) {
+            float u = side.getAxis() == Direction.Axis.X ? z : x, v = side.getAxis() == Direction.Axis.Y ? z : 1 - y;
+            this.buffer.addVertex(pose, x, y, z).setColor(this.color).setUv(this.sprite.getU(u), this.sprite.getV(v)).setOverlay(OverlayTexture.NO_OVERLAY)
+                    .setLight(this.light).setNormal(pose, side.getStepX(), side.getStepY(), side.getStepZ());
         }
     }
 }

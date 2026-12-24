@@ -65,7 +65,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ACCUMULATOR.get(), ModBlocks.DYNAMO.get(), ModBlocks.COBALT_DYNAMO.get(), ModBlocks.NEODYMIUM_DYNAMO.get(), ModBlocks.LAMP.get(), ModBlocks.FILLER.get(), ModBlocks.BUILDER.get(), ModBlocks.SOLAR_PANEL.get(), ModBlocks.INVERTER.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.PLATE_PRESS.get(), ModBlocks.ELECTROLYZER.get(), ModBlocks.AIR_COMPRESSOR.get(), ModBlocks.CRYOSTAT.get(), ModBlocks.BATTERY_BANK.get(), ModBlocks.BANK_TERMINAL.get(), ModBlocks.SODIUM_CELL.get(), ModBlocks.LITHIUM_CELL.get(), ModBlocks.NIOBIUM_CELL.get(), ModBlocks.RECYCLER.get(), ModBlocks.CHARGING_PAD.get(), ModBlocks.MATTER_FABRICATOR.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CATWALK.get(), ModBlocks.STEAM_CANNON.get(), ModBlocks.GAUGE.get(), ModBlocks.BARBED_WIRE.get(), ModBlocks.DISPLAY_BOARD.get(), ModBlocks.MAP_BOARD.get(), ModBlocks.ALARM.get(), ModBlocks.POWER_POLE.get(),
-                ModBlocks.STATION_CLOCK.get(), ModBlocks.KEYPAD.get(), ModBlocks.STEEL_DOOR.get(), ModBlocks.STEEL_TRAPDOOR.get());
+                ModBlocks.STATION_CLOCK.get(), ModBlocks.RACE_POST.get(), ModBlocks.KEYPAD.get(), ModBlocks.STEEL_DOOR.get(), ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get());

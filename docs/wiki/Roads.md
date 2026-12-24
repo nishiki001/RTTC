@@ -48,6 +48,25 @@ Put them **side by side across the track**, up to 32. Then cross the line, on fo
 - **Right-click** the line for the best eight. Hang up a [display board](Control-Room.md#display-board) that is linked to it, and everybody can see the best five.
 - To begin with an empty list, take up the whole line.
 
+## Race Gate
+
+![Two race posts at a river, with the light on green](images/race_gate.png)
+
+**2 Race Posts**
+
+| | | |
+|---|---|---|
+| | Redstone Lamp | |
+| Black Dye | Iron Plate | White Dye |
+| | Iron Plate | |
+
+For races against each other, and for tracks where no paint holds: **water, rails, snow, dirt**. Put one post on each side of the track, turned the same way, up to 32 blocks apart.
+
+- **Right-click** a post, or give it a redstone pulse. Three red lights, a green one, and everybody within 15 blocks races.
+- **Sneak and right-click** for more rounds, up to 9.
+- Each round must lead at least 16 blocks away from the gate.
+- Whoever comes home hears the place and the time. The gate keeps the best eight rounds, and a linked [display board](Control-Room.md#display-board) shows them.
+
 ## Road Markings
 
 Made of White Dye, and turned the way you look when you put them down. You walk and drive on them as if they weren't there.

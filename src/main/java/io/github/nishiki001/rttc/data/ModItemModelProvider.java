@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -143,6 +144,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.NOTICE_BOARD.get());
         simpleBlockItem(ModBlocks.ALARM.get());
         simpleBlockItem(ModBlocks.STATION_CLOCK.get());
+        simpleBlockItem(ModBlocks.RACE_POST.get()).transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, -3.5F, 0).scale(0.45F).end();
         simpleBlockItem(ModBlocks.KEYPAD.get());
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));

@@ -70,7 +70,7 @@ public final class WorldAnchorTests {
         h.succeed();
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest(template = EMPTY, batch = "anchor_forbidden")
     public static void anchorCanBeForbidden(GameTestHelper h) {
         h.setBlock(AT, ModBlocks.WORLD_ANCHOR.get());
         WorldAnchorBlockEntity anchor = h.getBlockEntity(AT);

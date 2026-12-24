@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -65,7 +66,7 @@ final class CouplingRenderer {
                     .filter(other -> other != null && cart.getId() < other.getId() && event.getFrustum().isVisible(cart.getBoundingBox().minmax(other.getBoundingBox())))
                     .forEach(other -> draw(event.getPoseStack(), buffers, camera, cart.getPosition(partialTick), other.getPosition(partialTick), cart));
         }
-        buffers.endBatch();
+        buffers.endBatch(ItemBlockRenderTypes.getRenderType(Blocks.CHAIN.defaultBlockState(), false));
     }
 
     private static void draw(PoseStack pose, MultiBufferSource buffers, Vec3 camera, Vec3 from, Vec3 to, AbstractMinecart cart) {

@@ -682,6 +682,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars, airships and diesel locomotives that stop within 3 blocks. A pump with helium fills airships.");
         add("message.rttc.fuel_pump", "%s: %s of %s buckets");
         add("block.rttc.finish_line", "Finish Line");
+        add("block.rttc.race_post", "Race Post");
+        add("message.rttc.race.alone", "Put a second post on the other side, turned the same way, up to 32 blocks away");
+        add("message.rttc.race.gate", "A race gate, %s wide. Right-click to start a race");
+        add("message.rttc.race.running", "The race is running");
+        add("message.rttc.race.rounds", "Rounds: %s");
+        add("message.rttc.race.go", "Go!");
+        add("message.rttc.race.home", "%s. %s, %s");
+        add("jei.rttc.race_post", "Two of them on the two sides of a road, a river, a railway or a slope are a race gate, up to 32 blocks wide. Right-click one or give it a redstone pulse: three red lights, a green one, and everybody within 15 blocks races. Sneak and right-click for more rounds. The best eight laps are kept, and a display board shows them.");
         add("message.rttc.finish_line.go", "The clock runs. Come back here after a lap");
         add("message.rttc.finish_line.lap", "Lap: %s  Best: %s");
         add("message.rttc.finish_line.record", "%s holds the record with %s!");

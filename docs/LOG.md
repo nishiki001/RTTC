@@ -202,3 +202,13 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Easier to Read
 - **What:** Ender Crates and Tanks, Radios and Routing Rails name their colours in words, also in Jade. Hints show the keys that you have set yourself.
 - **Also:** three switches for the owner of a server: explosions that break nothing, trains that don't keep land loaded, no World Anchors.
+
+### Race Gate
+- **What:** two posts beside a track, a river, a railway or a slope. Right-click: three red lights, a green one, and everybody there races, for up to 9 rounds.
+- **Also:** starts by redstone; tells everybody who came home when; a display board shows the best rounds.
+- **How to get it:** iron plates, a redstone lamp, black and white dye.
+- **Not tried by hand:** a race with several real players.
+
+### Faster Drawing
+- **What:** full pipes and tanks and items in pipes take less time to draw. Measured with 800 of each in view.
+- **Fixed:** when two machines burst one after the other, the second bang destroyed what the first one had dropped.

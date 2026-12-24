@@ -23,6 +23,7 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
@@ -404,6 +405,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         balloon();
         steamboat();
         stationClock();
+        racePost();
         keypad();
         doorBlockWithRenderType(ModBlocks.STEEL_DOOR.get(), modLoc("block/steel_door_bottom"), modLoc("block/steel_door_top"), "cutout");
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
@@ -2401,6 +2403,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A small one, and nine parts of a big one. */
+    /** Two blocks tall, though only the lower one is there. */
+    private void racePost() {
+        ModelFile[] models = new ModelFile[RacePostBlock.Lamp.values().length];
+        for (RacePostBlock.Lamp lamp : RacePostBlock.Lamp.values()) {
+            BlockModelBuilder model = part("race_post" + (lamp == RacePostBlock.Lamp.OFF ? "" : "_" + lamp.getSerializedName()), "machine_casing").texture("chequer", modLoc("block/race_post")).texture("lamp", modLoc("block/race_lamp_" + lamp.getSerializedName()));
+            largeBox(model, "#metal", 4, 0, 4, 12, 2, 12);
+            largeBox(model, "#chequer", 6, 2, 6, 10, 18, 10);
+            largeBox(model, "#chequer", 6, 18, 6, 10, 20, 10);
+            largeBox(model, "#lamp", 3, 20, 3, 13, 30, 13);
+            largeBox(model, "#metal", 2, 30, 2, 14, 32, 14);
+            models[lamp.ordinal()] = model;
+        }
+        horizontalBlock(ModBlocks.RACE_POST.get(), state -> models[state.getValue(RacePostBlock.LAMP).ordinal()]);
+    }
+
     private void stationClock() {
         ModelFile[] parts = new ModelFile[10];
         for (int i = 0; i < parts.length; i++) {

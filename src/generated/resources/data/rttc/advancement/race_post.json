@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:finish_line",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:race_post",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.race_post.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:race_post"
+    },
+    "title": {
+      "translate": "advancements.rttc.race_post.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

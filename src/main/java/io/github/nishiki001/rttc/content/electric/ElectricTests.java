@@ -653,8 +653,10 @@ public final class ElectricTests {
         slots(h, macerator).setItem(INPUT, new ItemStack(Items.RAW_IRON, 7));
         place(h, lamp, ModBlocks.LAMP.get());
         h.setBlock(lamp.above(), Blocks.DIRT);
+        h.spawnItem(Items.DIAMOND, macerator.above());
         cables(h, ModBlocks.INSULATED_COPPER_CABLE.get(), terminal.east(), 1);
         h.runAfterDelay(40, () -> {
+            h.assertItemEntityCountIs(Items.DIAMOND, macerator, 6, 1);
             h.assertBlockPresent(Blocks.AIR, macerator);
             h.assertBlockPresent(Blocks.AIR, lamp);
             h.assertBlockPresent(Blocks.DIRT, lamp.above());

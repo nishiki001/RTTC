@@ -3,7 +3,11 @@ package io.github.nishiki001.rttc.electric;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -12,6 +16,13 @@ import org.jetbrains.annotations.Nullable;
 /** Between the cables and what a block entity has stored. */
 public class StorePort implements ElectricPort {
     private static final float BANG = 1.5F;
+    /** Leaves alone what lies around: it may be from the machine next to it, which went a tick earlier. */
+    private static final ExplosionDamageCalculator SPARES_ITEMS = new ExplosionDamageCalculator() {
+        @Override
+        public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
+            return !(entity instanceof ItemEntity);
+        }
+    };
 
     private final BlockEntity owner;
     private final Role role;
@@ -118,7 +129,7 @@ public class StorePort implements ElectricPort {
     public void overvoltage() {
         ServerLevel level = (ServerLevel) this.owner.getLevel();
         BlockPos pos = this.owner.getBlockPos();
-        level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, BANG, false, Level.ExplosionInteraction.NONE);
+        level.explode(null, null, SPARES_ITEMS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, BANG, false, Level.ExplosionInteraction.NONE);
         level.destroyBlock(pos, false);
         if (this.casing) {
             Block.popResource(level, pos, new ItemStack(ModItems.MACHINE_CASING.get()));
