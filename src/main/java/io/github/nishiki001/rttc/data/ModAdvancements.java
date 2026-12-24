@@ -118,6 +118,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("dynamo", "steel", ModBlocks.DYNAMO, placed(ModBlocks.DYNAMO.get()), "It's Alive", "Put a dynamo on a shaft"),
                 task("macerator", "dynamo", ModBlocks.MACERATOR, has(ModBlocks.MACERATOR), "Two for One", "Build a macerator, which makes two crushed ores of every raw one"),
                 task("radio", "dynamo", ModItems.RADIO, placed(ModBlocks.RADIO.get()), "On the Air", "Set up a radio. It is lonely without a second one"),
+                task("pager", "radio", ModItems.PAGER, has(ModItems.PAGER), "Always on Call", "Make a pager and tune it to a radio"),
                 task("accumulator", "dynamo", ModItems.ACCUMULATOR, has(ModItems.ACCUMULATOR), "Fully Charged", "Build an accumulator"),
                 task("lighthouse", "dynamo", ModItems.LIGHTHOUSE, placed(ModBlocks.LIGHTHOUSE.get()), "Way Home", "Put a lamp on a lighthouse"),
                 goal("alternator", "dynamo", ModBlocks.ALTERNATOR, MultiblockTrigger.finished(ModBlocks.ALTERNATOR.get()), "High Voltage", "Build a whole alternator, and mind the 1000 V"),

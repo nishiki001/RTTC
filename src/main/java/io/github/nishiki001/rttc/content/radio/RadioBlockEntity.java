@@ -25,7 +25,20 @@ public class RadioBlockEntity extends BlockEntity implements Described {
     }
 
     public DyeColor colour(int knob) {
-        return DyeColor.byId(this.frequency >> BITS * knob & MASK);
+        return colour(this.frequency, knob);
+    }
+
+    private static DyeColor colour(int frequency, int knob) {
+        return DyeColor.byId(frequency >> BITS * knob & MASK);
+    }
+
+    /** The names of all three. */
+    static Component[] colours(int frequency) {
+        Component[] colours = new Component[RadioBlock.KNOBS];
+        for (int i = 0; i < colours.length; i++) {
+            colours[i] = Component.translatable("color.minecraft." + colour(frequency, i).getName());
+        }
+        return colours;
     }
 
     int frequency() {
@@ -105,10 +118,6 @@ public class RadioBlockEntity extends BlockEntity implements Described {
 
     @Override
     public Component describe() {
-        Component[] colours = new Component[RadioBlock.KNOBS];
-        for (int i = 0; i < colours.length; i++) {
-            colours[i] = Component.translatable("color.minecraft." + colour(i).getName());
-        }
-        return Component.translatable(getBlockState().getValue(RadioBlock.SENDS) ? "message.rttc.radio.sends" : "message.rttc.radio.receives", (Object[]) colours);
+        return Component.translatable(getBlockState().getValue(RadioBlock.SENDS) ? "message.rttc.radio.sends" : "message.rttc.radio.receives", (Object[]) colours(this.frequency));
     }
 }

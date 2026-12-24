@@ -2,17 +2,22 @@ package io.github.nishiki001.rttc.content.radio;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -96,6 +101,42 @@ public final class RadioTests {
         h.assertTrue(loaded.strength(77) == 9 && loaded.strength(78) == 0, "should be the same");
         loaded.send(h.getLevel(), pos, 77, 0);
         h.assertTrue(loaded.strength(77) == 4, "the weaker one is left");
+        h.succeed();
+    }
+
+    /** Tuned with a click on the radio, which doesn't switch over, it listens to those colours in that dimension only. */
+    @GameTest(template = EMPTY)
+    public static void pagerListens(GameTestHelper h) {
+        place(h, SENDER, true, DyeColor.CYAN);
+        RadioBlockEntity radio = h.getBlockEntity(SENDER);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack pager = ModItems.PAGER.toStack();
+        PagerItem.Channel here = new PagerItem.Channel(h.getLevel().dimension(), radio.frequency());
+        player.setItemInHand(InteractionHand.MAIN_HAND, pager);
+        h.assertTrue(PagerItem.pager(player, here).isEmpty(), "a new one listens nowhere");
+        h.useBlock(SENDER, player);
+        h.assertBlockProperty(SENDER, RadioBlock.SENDS, true);
+        h.assertTrue(PagerItem.pager(player, here) == pager, "should listen now");
+        h.assertTrue(PagerItem.pager(player, new PagerItem.Channel(Level.NETHER, radio.frequency())).isEmpty()
+                && PagerItem.pager(player, new PagerItem.Channel(Level.OVERWORLD, radio.frequency() + 1)).isEmpty(), "nowhere else");
+        Tag saved = pager.save(h.getLevel().registryAccess());
+        h.assertTrue(ItemStack.isSameItemSameComponents(pager, ItemStack.parse(h.getLevel().registryAccess(), saved).orElseThrow()), "should remember it");
+        h.succeed();
+    }
+
+    /** Once when it begins, not for a stronger signal, and a clock doesn't make it beep all the time. */
+    @GameTest(template = EMPTY)
+    public static void pagerBeeps(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        ItemStack pager = ModItems.PAGER.toStack();
+        pager.set(ModDataComponents.PAGER_CHANNEL, new PagerItem.Channel(h.getLevel().dimension(), 78));
+        player.getInventory().setItem(20, pager);
+        RadioWaves waves = new RadioWaves();
+        waves.send(h.getLevel(), h.absolutePos(SENDER), 78, 9); // must not fail with a real player
+        long now = h.getLevel().getGameTime();
+        h.assertTrue(!waves.mayPage(78, now + 50) && waves.mayPage(79, now + 50) && waves.mayPage(78, now + 100), "not more often than every 5 seconds for the same colours");
+        player.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
     }
 }

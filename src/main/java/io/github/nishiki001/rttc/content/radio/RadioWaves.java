@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.radio;
 
+import it.unimi.dsi.fastutil.ints.Int2LongMap;
+import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
@@ -22,6 +24,10 @@ final class RadioWaves extends SavedData {
     private final Int2ObjectMap<Long2IntMap> sent = new Int2ObjectOpenHashMap<>(); // the strength of each transmitter, without those at 0
     private final Int2ObjectMap<Set<BlockPos>> receivers = new Int2ObjectOpenHashMap<>(); // only the loaded ones; not saved, they add themselves
 
+    /** No pager beeps more often than this for the same colours, in ticks: somebody may put a clock on it. */
+    private static final int PAGE_INTERVAL = 100;
+    private final Int2LongMap pagedAt = new Int2LongOpenHashMap(); // not saved
+
     static RadioWaves of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
     }
@@ -43,11 +49,24 @@ final class RadioWaves extends SavedData {
         if (old != strength) {
             setDirty();
         }
-        if (before != strength(frequency)) {
+        int now = strength(frequency);
+        if (before == 0 && now > 0 && mayPage(frequency, level.getGameTime())) {
+            PagerItem.page(level, frequency, now);
+        }
+        if (before != now) {
             for (BlockPos receiver : this.receivers.getOrDefault(frequency, Set.of())) {
                 level.scheduleTick(receiver, level.getBlockState(receiver).getBlock(), 1);
             }
         }
+    }
+
+    /** And if so, not again for a while. */
+    boolean mayPage(int frequency, long time) {
+        if (this.pagedAt.containsKey(frequency) && time - this.pagedAt.get(frequency) < PAGE_INTERVAL) {
+            return false;
+        }
+        this.pagedAt.put(frequency, time);
+        return true;
     }
 
     /** Off the air, whatever it was sending. */

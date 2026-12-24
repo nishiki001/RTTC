@@ -421,6 +421,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] K. **Electricity meter**: counts what goes through a cable, and cuts off after so many kWh.
 - [x] L. **Ride-on mower**: stripes in the lawn, and grass for the fermenter.
 - [x] M. **Balsa glider**: a toy that flies by itself, and knows its longest flight.
+- [x] N. **Pager**: beeps in the pocket when a radio begins to send, across all worlds.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

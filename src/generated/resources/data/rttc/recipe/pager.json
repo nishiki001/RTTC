@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "item": "rttc:radio"
+    }
+  },
+  "pattern": [
+    "I",
+    "R",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:pager"
+  }
+}

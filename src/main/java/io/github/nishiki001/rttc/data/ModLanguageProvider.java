@@ -1339,6 +1339,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.radio", "Radio");
         add("message.rttc.radio.sends", "Sends on %s, %s, %s");
         add("message.rttc.radio.receives", "Receives on %s, %s, %s");
+        add("item.rttc.pager", "Pager");
+        add("message.rttc.pager.tuned", "Listens to %s, %s, %s");
+        add("message.rttc.pager.not_tuned", "Right-click a radio to tune it");
+        add("message.rttc.pager.quiet", "%s: quiet");
+        add("message.rttc.pager.beeps", "%s: signal %s");
+        add("jei.rttc.pager", "Right-click a radio with it to tune it to the same colours. From then on it beeps in your pocket when somebody begins to send there, wherever you are, also in another dimension. Give it a name in an anvil, and it says that.");
         add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");

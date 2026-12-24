@@ -98,9 +98,15 @@ public class RadioBlock extends TurnableBlock implements EntityBlock {
         super.onRemove(state, level, pos, next, moved);
     }
 
-    /** A dye on the front turns the knob it points at. */
+    /** A pager gets its colours. A dye on the front turns the knob it points at. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof PagerItem && level.getBlockEntity(pos) instanceof RadioBlockEntity radio) {
+            if (!level.isClientSide) {
+                PagerItem.tune(stack, player, radio);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         DyeColor colour = DyeColor.getColor(stack);
         Direction front = state.getValue(FACING);
         if (colour == null || hit.getDirection() != front || !(level.getBlockEntity(pos) instanceof RadioBlockEntity radio)) {

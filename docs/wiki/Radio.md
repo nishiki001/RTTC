@@ -17,3 +17,21 @@ Redstone without the dust. One radio **sends** the signal it gets, and every rad
 If several radios send on the same colours, the strongest signal counts. A radio that is too far away to be loaded **goes on sending what it sent last**, so a lever at home still opens the gate of your mine.
 
 Use it to call a [train](Trains.md), to stop a [quarry](Electricity.md#quarry) from your bed, or with a [gauge](Gauge.md) to learn that the reactor gets hot.
+
+## Pager
+
+| |
+|---|
+| Iron Plate |
+| Radio |
+| Circuit |
+
+**Beeps in your pocket when a radio begins to send**, and writes it into the chat. It works **everywhere, also in another dimension**: so you learn on Mars that the reactor at home gets hot.
+
+1. **Right-click a radio** with it. Now it listens to the same three colours, in the dimension of that radio.
+2. Give it a **name in an anvil**, for example "Reactor". Then it says `Reactor: signal 15`.
+3. Right-click with it in the air to ask whether somebody is sending right now.
+
+It beeps once when the signal begins, not when it gets stronger, and at most every 5 seconds. It has to be in your inventory; you can carry as many as you like.
+
+An alarm for anything: hang a [gauge](Gauge.md) on the machine, **sneak and right-click it** for a red mark, and put a sending radio beside it. For example 75% on a [reactor](Nuclear.md), or 100% on a tank that should be emptied.

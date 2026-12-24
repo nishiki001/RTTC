@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.registry;
 import io.github.nishiki001.rttc.content.drinks.KegContent;
 import io.github.nishiki001.rttc.content.games.GolfRound;
 import io.github.nishiki001.rttc.content.music.Tune;
+import io.github.nishiki001.rttc.content.radio.PagerItem;
 import io.github.nishiki001.rttc.content.rail.Schedule;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
@@ -49,6 +50,10 @@ public final class ModDataComponents {
     /** The first of two teleporters that a linking tool was used on. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
             .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    /** Where a pager listens. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PagerItem.Channel>> PAGER_CHANNEL = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("pager_channel", b -> b.persistent(PagerItem.Channel.CODEC).networkSynchronized(PagerItem.Channel.STREAM_CODEC));
 
     /** The colour in a paint sprayer. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Paint>> PAINT = ModRegistries.DATA_COMPONENTS

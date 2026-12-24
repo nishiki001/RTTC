@@ -370,3 +370,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it tells how far it flew and remembers its best. Dye colours the wing tips. On the Moon it falls like a stone.
 - **How to get it:** right at the start: two wooden slabs, a stick, paper.
 - **Not tried by hand:** a contest from a very high tower.
+
+### Pager
+- **What:** beeps in your pocket when a radio on its three colours begins to send, wherever you are, also on Mars.
+- **Also:** give it a name in an anvil ("Reactor"), and it says that. Right-click tells whether it is still going on.
+- **How to get it:** a radio, a circuit and an iron plate.
+- **Not tried by hand:** a base with ten alarms and ten pagers.
