@@ -1032,7 +1032,7 @@ public final class TrainTests {
         SteamLocomotive locomotive = locomotive(h, 4.4, 3);
         PassengerCarriage carriage = cart(h, ModEntities.PASSENGER_CARRIAGE.get(), 2.8, 3);
         DiningCar car = cart(h, ModEntities.DINING_CAR.get(), 1.2, 3);
-        couple(h, carriage);
+        couple(h, locomotive); // not the one in the middle: it is as close to one as to the other
         couple(h, car);
         ServerPlayer hungry = h.makeMockServerPlayerInLevel(), full = h.makeMockServerPlayerInLevel(), starving = h.makeMockServerPlayerInLevel();
         for (ServerPlayer player : List.of(hungry, full, starving)) {

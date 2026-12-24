@@ -506,6 +506,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] OO. **Maize and Popcorn Machine:** a new crop, and a steam cart for the fair.
 - [x] PP. **Dining Car:** serves everybody on the train who gets hungry.
 - [x] QQ. **Claw Machine:** stop the claw over a prize and win it.
+- [x] RR. **Helicopter:** hovers, and lifts animals, boats and cars on a hook.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

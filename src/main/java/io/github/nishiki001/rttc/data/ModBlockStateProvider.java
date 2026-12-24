@@ -416,6 +416,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         mower();
         hovercraft();
         biplane();
+        helicopter();
         trailer();
         balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
@@ -2140,6 +2141,50 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private BlockModelBuilder planeModel(String name) {
         return part(name, "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
                 .texture("wood", modLoc("block/treated_planks")).texture("white", mcLoc("block/white_wool"));
+    }
+
+    /** The renderer turns the rotor, a big one on top and a small one at the tail. */
+    private void helicopter() {
+        BlockModelBuilder body = planeModel("helicopter_body").texture("glass", mcLoc("block/glass"));
+        largeBox(body, "#paint", 0, 3, -12, 16, 5, 13);
+        largeBox(body, "#paint", 1, 5, -14, 15, 8, -10);
+        largeBox(body, "#paint", 1, 5, 6, 15, 22, 14);
+        largeBox(body, "#paint", 0, 22, -7, 16, 24, 13);
+        largeBox(body, "#paint", 6, 13, 14, 10, 17, 32);
+        largeBox(body, "#paint", 1, 14, 24, 15, 15, 28);
+        for (int i = body.getElementCount() - 1; i >= 0; i--) {
+            body.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(body, "#white", 7.5F, 17, 27, 8.5F, 24, 32); // the fin
+        largeBox(body, "#white", 6.5F, 4, -14.2F, 9.5F, 7, -14); // the light
+        largeBox(body, "#glass", 1, 8, -11.5F, 15, 22, -11);
+        for (int x : new int[] {0, 15}) {
+            largeBox(body, "#iron", x, 5, -12, x + 1, 24, -11);
+            largeBox(body, "#iron", x, 5, 5, x + 1, 22, 6);
+        }
+        largeBox(body, "#iron", 1, 22, -12, 15, 24, -11);
+        largeBox(body, "#glass", 1, 23, -11, 15, 23.5F, -7);
+        largeBox(body, "#dark", 3, 8, -10, 13, 11, -8); // the instruments
+        for (int x : new int[] {1, 9}) {
+            box(body, "#seat", x, 5, 0, x + 6, 7, 5);
+            box(body, "#seat", x, 7, 4, x + 6, 15, 6);
+        }
+        for (int x : new int[] {-2, 16}) {
+            largeBox(body, "#iron", x, 0, -13, x + 2, 1.5F, 13); // the skids
+            for (int z : new int[] {-7, 7}) {
+                largeBox(body, "#iron", x < 0 ? -1.5F : 15, 1, z, x < 0 ? 1 : 17.5F, 4, z + 1);
+            }
+        }
+        largeBox(body, "#dark", 4, 24, 0, 12, 26, 10); // the engine
+        largeBox(body, "#iron", 7, 26, 2, 9, 28, 4);
+        BlockModelBuilder rotor = planeModel("helicopter_rotor").texture("tip", mcLoc("block/yellow_wool"));
+        box(rotor, "#iron", 6.5F, 7, 6.5F, 9.5F, 9.5F, 9.5F);
+        largeBox(rotor, "#dark", -14, 8, 7, 30, 8.6F, 9);
+        largeBox(rotor, "#dark", 7, 8.1F, -14, 9, 8.7F, 30);
+        for (int end : new int[] {-16, 30}) {
+            largeBox(rotor, "#tip", end, 8, 7, end + 2, 8.6F, 9);
+            largeBox(rotor, "#tip", 7, 8.1F, end, 9, 8.7F, end + 2);
+        }
     }
 
     /** The renderer draws the wings on both sides and the propeller. */

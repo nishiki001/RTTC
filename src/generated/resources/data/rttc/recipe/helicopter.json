@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "D": {
+      "item": "rttc:diesel_engine"
+    },
+    "F": {
+      "item": "rttc:fan"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " F ",
+    "GDF",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:helicopter"
+  }
+}

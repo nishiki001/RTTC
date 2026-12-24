@@ -333,6 +333,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.HOVERCRAFT.get());
                         out.accept(ModItems.WALKER.get());
                         out.accept(ModItems.BIPLANE.get());
+                        out.accept(ModItems.HELICOPTER.get());
                         out.accept(ModItems.MOWER.get());
                         out.accept(ModItems.FORKLIFT.get());
                         out.accept(ModItems.TRAILER.get());

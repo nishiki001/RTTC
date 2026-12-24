@@ -90,3 +90,21 @@ Any colour of wool will do. **The fastest way through the air: 25 blocks a secon
 - Too slow, and it falls until it is fast enough again. That needs room below.
 - **Land:** let go of forward, come down on a long flat place, and hold back to brake. A hard landing or a mountain stops it, but hurts nobody.
 - **The horn's key (G) turns its smoke on and off,** in the colour of the plane.
+
+## Helicopter
+
+![A helicopter carries a car over the hills](images/helicopter.png)
+
+| | | |
+|---|---|---|
+| | Fan | |
+| Glass | Diesel Engine | Fan |
+| Steel Plate | Chain | Steel Plate |
+
+**Stands still in the air, and carries things on a hook.** It seats two and does 15 blocks a second. It burns [diesel](Oil.md) as long as it is off the ground, also while it hovers. Dye it in any colour.
+
+- **Fly:** jump climbs, sprint goes down. Forward and back move it, left and right turn it. Let go of everything and it stays where it is, so it needs no runway.
+- **The hook:** hover right above an animal, a villager, a boat or a car, at most 12 blocks, and press the horn's key (G). Press it again to let go. **Set it down first:** what falls from high up gets hurt.
+- With something on the hook it is slower. The load bumps into walls and trees, so fly high enough.
+- It doesn't lift anything with a player in it, minecarts, or a car with a trailer.
+- **Without diesel, or without a pilot,** it comes down slowly and hurts nobody.

@@ -86,12 +86,17 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
     /** The server sees which keys the driver holds. */
     private void burn() {
         LivingEntity driver = getControllingPassenger();
-        if (driver != null && (runsUnderWater() || !isInWater()) && (Math.abs(driver.zza) > 0.01F || Math.abs(driver.xxa) > 0.01F && runsUnderWater())) {
+        if (driver != null && (runsUnderWater() || !isInWater()) && works(driver)) {
             for (int i = 0; i < thirst(); i++) {
                 this.tank.burn();
             }
         }
         this.entityData.set(FUELLED, !this.tank.isEmpty());
+    }
+
+    /** Whether the engine has something to do. */
+    protected boolean works(LivingEntity driver) {
+        return Math.abs(driver.zza) > 0.01F || Math.abs(driver.xxa) > 0.01F && runsUnderWater();
     }
 
     /** Whether the engine doesn't mind water. Such a one also drives to the side. */

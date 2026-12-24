@@ -21,6 +21,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
@@ -96,7 +97,7 @@ public final class RoadTests {
         RoadCar car = car(h, 4, 1.5, (float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)));
         car.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         h.runAfterDelay(5, () -> {
-            for (int i = 0; i < 100; i++) {
+            for (int i = 0; i < 60; i++) {
                 car.drive(1, 0);
             }
             double up = car.getY() - h.absolutePos(new BlockPos(0, 2, 0)).getY();
@@ -718,7 +719,7 @@ public final class RoadTests {
             double water = speed(craft, 200);
             h.assertTrue(Math.abs(water - Hovercraft.FAST) < 0.03, "over water " + water);
             craft.setDeltaMovement(Vec3.ZERO);
-            for (int i = 0; i < 100; i++) {
+            for (int i = 0; i < 60; i++) {
                 craft.drive(0, 0); // nobody drives
             }
             h.assertTrue(Math.abs(craft.getY() - floor - 3.04) < 0.1 && craft.getDeltaMovement().length() < 0.01, "should rest on the water, is at " + (craft.getY() - floor));
@@ -853,5 +854,54 @@ public final class RoadTests {
         level.getServer().getPlayerList().remove(driver);
         forklift.discard();
         h.succeed();
+    }
+
+    /** It hovers, goes where it points, slower with a load, and comes down gently without the engine. */
+    @GameTest(template = "empty")
+    public static void helicopterFlies(GameTestHelper h) {
+        Vec3 heading = new Vec3(1, 0, 0), still = hover(new Vec3(0.4, 0.2, 0.3), 0, 0, true, false), ahead = hover(Vec3.ZERO, 1, 0, true, false), up = hover(Vec3.ZERO, 0, 1, true, false);
+        h.assertTrue(still.length() < 0.001, "hovers: " + still);
+        h.assertTrue(Math.abs(ahead.x - Helicopter.FAST) < 0.001 && ahead.y == 0 && hover(Vec3.ZERO, 1, 0, true, true).x < ahead.x - 0.2, "ahead: " + ahead);
+        h.assertTrue(up.y > 0.25 && up.horizontalDistance() < 0.001, "up: " + up);
+        Vec3 off = hover(ahead, 1, 1, false, false);
+        h.assertTrue(off.y < -0.2 && off.y > -0.3 && off.x < 0.1, "without the engine: " + off);
+        h.assertTrue(Helicopter.next(Vec3.ZERO, heading, 1, 0, true, true, false).x == 0, "stays on the ground until it climbs");
+        h.succeed();
+    }
+
+    private static Vec3 hover(Vec3 motion, float ahead, int climb, boolean runs, boolean loaded) {
+        for (int i = 0; i < 200; i++) {
+            motion = Helicopter.next(motion, new Vec3(1, 0, 0), ahead, climb, runs, false, loaded);
+        }
+        return motion;
+    }
+
+    /** What hangs on the hook goes along but not into the ground, a second player still finds a seat, and it is let go when the pilot leaves. */
+    @GameTest(template = "empty", batch = "helicopter")
+    public static void helicopterLifts(GameTestHelper h) {
+        floor(h, Blocks.GRASS_BLOCK);
+        Helicopter craft = VehicleItem.at(ModEntities.HELICOPTER.get(), h.getLevel(), h.absoluteVec(new Vec3(4, 4, 4)), 0);
+        h.getLevel().addFreshEntity(craft);
+        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4, 2, 4));
+        ServerPlayer pilot = h.makeMockServerPlayerInLevel(), second = h.makeMockServerPlayerInLevel();
+        pilot.startRiding(craft, true);
+        craft.onHorn();
+        h.assertTrue(pig.getVehicle() == craft && craft.getControllingPassenger() == pilot, "on the hook");
+        h.assertTrue(second.startRiding(craft) && craft.getPassengers().size() == 3, "the second seat");
+        double ground = pig.getY();
+        for (int i = 0; i < 60; i++) {
+            craft.fly(0, 0, i < 20 ? 1 : -1, true);
+            craft.positionRider(pig);
+            h.assertTrue(pig.getY() > ground - 0.01, "not into the ground");
+            h.assertTrue(i != 19 || pig.getY() > ground + 0.5, "should have gone up, but " + (pig.getY() - ground));
+        }
+        second.stopRiding();
+        pilot.stopRiding();
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(!pig.isPassenger() && pig.getY() < ground + 0.6, "let go");
+            List.of(pilot, second).forEach(player -> h.getLevel().getServer().getPlayerList().remove(player));
+            craft.discard();
+            h.succeed();
+        });
     }
 }

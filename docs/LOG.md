@@ -749,3 +749,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** you fill it yourself with up to 9 kinds of prizes. Only timing counts, no luck.
 - **How to get it:** glass, a chain, a redstone lamp, iron plates and a chest.
 - **Tried in the game:** won a clock with three presses. Not yet: over a slow connection, and with others watching.
+
+### Helicopter
+- **What:** a helicopter for two that stands still in the air. No runway needed.
+- **Also:** the horn's key lowers a hook that lifts animals, villagers, boats and cars, and sets them down somewhere else.
+- **How to get it:** two fans, a diesel engine, glass, steel plates and a chain.
+- **Tried in the game:** flown by hand, hovered, lifted a car and carried it up a hill. Not yet: with a second player, over a slow connection, and with a load through a long flight.

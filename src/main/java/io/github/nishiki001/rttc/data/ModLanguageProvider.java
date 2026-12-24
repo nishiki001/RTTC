@@ -877,6 +877,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.biplane", "Biplane");
         add("entity.rttc.biplane", "Biplane");
         add("jei.rttc.biplane", "Seats two and burns diesel. 25 blocks a second. It needs about 20 free blocks to take off: full speed ahead, then %1$s. In the air, %1$s climbs and %2$s dives. Too slow and it falls, but it glides without the engine. The horn's key turns on smoke in its own colour. Dye it in any colour.");
+        add("item.rttc.helicopter", "Helicopter");
+        add("entity.rttc.helicopter", "Helicopter");
+        add("jei.rttc.helicopter", "Seats two and burns diesel, also while it hovers. %1$s climbs and %2$s goes down. Hover above an animal, a boat or a car and press the horn's key to lift it on the hook, and again to let it go. Without the engine it comes down slowly. Dye it in any colour.");
+        add("message.rttc.helicopter.hooked", "On the hook: %s");
+        add("message.rttc.helicopter.nothing", "Nothing to lift down there. Hover right above it");
         add("item.rttc.mower", "Ride-on Mower");
         add("item.rttc.forklift", "Forklift");
         add("entity.rttc.forklift", "Forklift");

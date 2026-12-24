@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.road;
 
 import io.github.nishiki001.rttc.machine.CargoHold;
 import io.github.nishiki001.rttc.machine.DrivenVehicle;
+import io.github.nishiki001.rttc.machine.Flyer;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.Comparator;
 import java.util.UUID;
@@ -187,7 +188,7 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
             return "off";
         }
         Vec3 bar = position().add(heading().scale(BAR));
-        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(BAR + REACH + 2), other -> !(other instanceof Hovercraft || other instanceof Biplane) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
+        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(BAR + REACH + 2), other -> !(other instanceof Hovercraft || other instanceof Flyer) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
                 .filter(other -> other.isFree() && !pulls(other) && other.place().closerThan(bar, REACH)).min(Comparator.comparingDouble(other -> other.place().distanceToSqr(bar))).orElse(null);
         if (nearest == null) {
             return "none";
