@@ -7,24 +7,30 @@ import io.github.nishiki001.rttc.content.builder.BuilderTests;
 import io.github.nishiki001.rttc.content.desk.Stock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -200,6 +206,59 @@ public final class QuantumStorageTests {
             h.assertTrue(stock.counts().getInt(chest) == 3 && stock.counts().getInt(log) == 1 && stock.counts().getInt(new ItemStack(Items.OAK_PLANKS)) == 0, "three chests, one log: " + stock.counts());
             h.setBlock(new BlockPos(6, 3, 2), Blocks.STONE);
             h.assertTrue(stock.orderable().size() == 1, "without its workbench a port makes nothing");
+        }).thenSucceed();
+    }
+
+    /** Pistons of four ingredients, at a workbench that is 60 blocks of pipe away, and as far back. Up in the air, where nothing is in the way. */
+    @GameTest(template = "empty", timeoutTicks = 20000)
+    public static void ordersGoOverLongPipes(GameTestHelper h) {
+        int far = 60, amount = 40;
+        ServerLevel level = h.getLevel();
+        QuantumStorageBlockEntity storage = build(h);
+        BlockPos port = new BlockPos(5, 3, 2), there = port.east(), back = HATCH.east(), bench = there.above(far);
+        Map<BlockPos, BlockState> before = new HashMap<>();
+        BlockPos.betweenClosed(there.north(), bench.south()).forEach(pos -> before.put(pos.immutable(), h.getBlockState(pos)));
+        h.setBlock(port, ModBlocks.CRAFTING_PORT.get());
+        h.setBlock(bench, ModBlocks.WORKBENCH.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        h.setBlock(bench.north(), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.SOUTH));
+        for (int y = 0; y <= far; y++) {
+            h.setBlock(back.above(y), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get());
+            if (y < far) {
+                h.setBlock(there.above(y), ModBlocks.ITEM_PIPES.get(PipeMaterial.STONE).get());
+            }
+        }
+        before.keySet().stream().filter(pos -> h.getBlockState(pos).getBlock() instanceof ItemPipeBlock)
+                .forEach(pos -> level.setBlockAndUpdate(h.absolutePos(pos), Block.updateFromNeighbourShapes(h.getBlockState(pos), level, h.absolutePos(pos))));
+        WorkbenchBlockEntity workbench = h.getBlockEntity(bench);
+        Item[] recipe = {Items.OAK_PLANKS, Items.OAK_PLANKS, Items.OAK_PLANKS, Items.COBBLESTONE, Items.IRON_INGOT, Items.COBBLESTONE, Items.COBBLESTONE, Items.REDSTONE, Items.COBBLESTONE};
+        for (int slot = 0; slot < recipe.length; slot++) {
+            workbench.grid.setItem(slot, new ItemStack(recipe[slot]));
+            workbench.grid.setItem(slot, ItemStack.EMPTY);
+        }
+        CraftingPortBlockEntity crafting = h.getBlockEntity(port);
+        crafting.setTarget(GlobalPos.of(level.dimension(), workbench.getBlockPos()));
+        MotorBlockEntity motor = h.getBlockEntity(bench.north());
+        h.onEachTick(() -> motor.energy.set(motor.energy.capacity()));
+        power(h);
+        ItemStack piston = new ItemStack(Items.PISTON);
+        h.startSequence().thenIdle(60).thenExecute(() -> {
+            Stock stock = storage.stock(level);
+            stock.put(new ItemStack(Items.OAK_PLANKS, 64));
+            stock.put(new ItemStack(Items.OAK_PLANKS, 56));
+            stock.put(new ItemStack(Items.COBBLESTONE, 64));
+            stock.put(new ItemStack(Items.COBBLESTONE, 64));
+            stock.put(new ItemStack(Items.COBBLESTONE, 32));
+            stock.put(new ItemStack(Items.IRON_INGOT, 40));
+            stock.put(new ItemStack(Items.REDSTONE, 40));
+            Component problem = stock.order(piston, amount);
+            h.assertTrue(problem == null, "exactly enough, but " + problem);
+        }).thenWaitUntil(() -> {
+            h.assertTrue(storage.job() == null, "still at it: " + storage.stock(level).order());
+        }).thenExecute(() -> {
+            Stock stock = storage.stock(level);
+            h.assertTrue(stock.counts().getInt(piston) == amount && stock.counts().size() == 1, "all pistons and nothing left over: " + stock.counts());
+            h.assertTrue(workbench.grid.isEmpty(), "nothing stays in the workbench");
+            before.forEach((pos, state) -> level.setBlock(h.absolutePos(pos), state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
         }).thenSucceed();
     }
 

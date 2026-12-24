@@ -130,6 +130,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it has things made. A crafting port is linked with an Automatic Workbench; order something, and it sends the ingredients through your pipe and takes the result back, also over several workbenches in a row. One order at a time. Or let it always keep so many of something. Break the terminal, and everything stays in the item.
 - **How to get it:** the terminal needs titanium, a Moon Crystal, circuits, a Store Desk and an ender pearl; the units steel, glass and a circuit each.
 - **Not tried by hand:** orders over long pipes. (Tests have the small and the largest cube.)
+- **Checked since:** 40 pistons, ordered at a workbench 60 blocks of pipe away, and as far back. All 40 came, and nothing was lost or left over. It took four and a half minutes, most of it on the way through stone pipe. A test does it.
 
 ### Store Desk
 - **What:** shows everything in the chests and crates that you connect to it, with a search, and hands it out. What touches the desk belongs to it; for the rest you lay Storage Cable to Storage Interfaces that touch the chests. No power, no disks.

@@ -117,7 +117,7 @@ The **QSD** is the big store for late in the game: a cube of glass with racks of
 1. Put a **Crafting Port** (Export Port and Crafting Table) into the wall.
 2. Set up an [Automatic Workbench](Water-Power.md#automatic-workbench) with the recipe, and turn it.
 3. Click the port and the workbench with a **Linking Tool**.
-4. Lead a pipe from the port to the workbench, and another one from the front of the workbench to an Item Hatch of the cube. Right next to the port, the workbench needs no pipe.
+4. Lead a pipe from the port to the workbench, and another one from the front of the workbench to an Item Hatch of the cube. Right next to the port, the workbench needs no pipe. For a long way take golden pipes: they are five times as fast as stone ones, and the cube sends the ingredients for at most 16 crafts ahead.
 5. What it makes now has a **green +** in the terminal. **Middle-click** it, say how many, and press Make.
 
 ![Make some, or always keep that many](images/qsd_keep.png)
