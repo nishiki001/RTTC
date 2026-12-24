@@ -31,6 +31,7 @@ import io.github.nishiki001.rttc.content.mischief.PrimedCharge;
 import io.github.nishiki001.rttc.content.moon.RocketSeat;
 import io.github.nishiki001.rttc.content.party.BumperCar;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
+import io.github.nishiki001.rttc.content.rail.DiningCar;
 import io.github.nishiki001.rttc.content.rail.PassengerCarriage;
 import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
 import io.github.nishiki001.rttc.content.rail.TankCart;
@@ -65,6 +66,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<SnowPlough>of(SnowPlough::new, MobCategory.MISC).sized(0.98F, 0.9F).clientTrackingRange(8).build("snow_plough"));
     public static final DeferredHolder<EntityType<?>, EntityType<PassengerCarriage>> PASSENGER_CARRIAGE = ModRegistries.ENTITY_TYPES.register("passenger_carriage",
             () -> EntityType.Builder.<PassengerCarriage>of(PassengerCarriage::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("passenger_carriage"));
+    public static final DeferredHolder<EntityType<?>, EntityType<DiningCar>> DINING_CAR = ModRegistries.ENTITY_TYPES.register("dining_car",
+            () -> EntityType.Builder.<DiningCar>of(DiningCar::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("dining_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<TankCart>> TANK_CART = ModRegistries.ENTITY_TYPES.register("tank_cart",
             () -> EntityType.Builder.<TankCart>of(TankCart::new, MobCategory.MISC).sized(0.98F, 0.7F).clientTrackingRange(8).build("tank_cart"));
 

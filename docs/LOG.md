@@ -737,3 +737,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** hoppers and pipes work, one bag a second. Maize gives plant oil and feeds chickens.
 - **How to get it:** maize from grass; the machine needs bronze and a boiler.
 - **Tried in the game:** filled a bag by hand and looked at the crop in all stages. Not yet: heard it pop.
+
+### Dining Car
+- **What:** a carriage with a larder. Whoever gets hungry anywhere on its train is served a meal.
+- **Also:** four seats, a laid table and a striped awning. Dye paints it, and hoppers fill it.
+- **How to get it:** a Passenger Carriage, a Smoker and a Chest.
+- **Tried in the game:** opened the larder, got in hungry and was served one steak. Not yet: a full train with several players.

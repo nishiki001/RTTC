@@ -1024,4 +1024,38 @@ public final class TrainTests {
         h.assertTrue("incomplete".equals(problem), "should not couple, but " + problem);
         h.succeed();
     }
+
+    /** It serves everybody on its train who is hungry, not more than they need, and keeps the bowl. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void diningCarServes(GameTestHelper h) {
+        line(h);
+        SteamLocomotive locomotive = locomotive(h, 4.4, 3);
+        PassengerCarriage carriage = cart(h, ModEntities.PASSENGER_CARRIAGE.get(), 2.8, 3);
+        DiningCar car = cart(h, ModEntities.DINING_CAR.get(), 1.2, 3);
+        couple(h, carriage);
+        couple(h, car);
+        ServerPlayer hungry = h.makeMockServerPlayerInLevel(), full = h.makeMockServerPlayerInLevel(), starving = h.makeMockServerPlayerInLevel();
+        for (ServerPlayer player : List.of(hungry, full, starving)) {
+            player.setGameMode(GameType.SURVIVAL);
+        }
+        h.assertTrue(car.items.insertItem(0, new ItemStack(Items.STONE), true).getCount() == 1, "stones aren't food");
+        h.assertTrue(car.items.insertItem(0, new ItemStack(Items.COOKED_BEEF, 5), false).isEmpty() && car.items.insertItem(1, new ItemStack(Items.MUSHROOM_STEW), false).isEmpty(), "food is");
+        carriage.interact(hungry, InteractionHand.MAIN_HAND);
+        carriage.interact(full, InteractionHand.MAIN_HAND);
+        car.interact(starving, InteractionHand.MAIN_HAND);
+        hungry.getFoodData().setFoodLevel(14); // too little room for a steak, but for the stew
+        starving.getFoodData().setFoodLevel(3);
+        h.startSequence().thenIdle(DiningCar.ROUND + 5).thenExecute(() -> {
+            h.assertTrue(hungry.getFoodData().getFoodLevel() == 20 && full.getFoodData().getFoodLevel() == 20, "the stew");
+            h.assertTrue(starving.getFoodData().getFoodLevel() >= 11, "a steak, not " + starving.getFoodData().getFoodLevel());
+            h.assertTrue(car.items.getStackInSlot(0).getCount() == 4 || car.items.getStackInSlot(0).getCount() == 3, "steaks left: " + car.items.getStackInSlot(0));
+            h.assertTrue(car.items.getStackInSlot(1).is(Items.BOWL), "the bowl stays, not " + car.items.getStackInSlot(1));
+            DiningCar copy = ModEntities.DINING_CAR.get().create(h.getLevel());
+            copy.load(car.saveWithoutId(new CompoundTag()));
+            h.assertTrue(copy.items.getStackInSlot(1).is(Items.BOWL), "it is saved");
+            List.of(hungry, full, starving).forEach(player -> h.getLevel().getServer().getPlayerList().remove(player));
+            car.kill();
+            h.assertItemEntityPresent(Items.BOWL, new BlockPos(1, Y, 3), 3);
+        }).thenSucceed();
+    }
 }

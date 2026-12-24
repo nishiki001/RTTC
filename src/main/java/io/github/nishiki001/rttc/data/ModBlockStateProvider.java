@@ -2717,9 +2717,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
         paintedCart("diesel_locomotive_painted", "machine_casing");
     }
 
-    /** An open carriage: two benches that look to the front, and a roof on four posts. */
     private void passengerCarriage() {
-        BlockModelBuilder model = part("passenger_carriage", "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+        carriage("passenger_carriage");
+        BlockModelBuilder dining = carriage("dining_car").texture("cloth", mcLoc("block/white_wool")).texture("stripe", mcLoc("block/red_wool")).texture("food", mcLoc("block/hay_block_side"));
+        largeBox(dining, "#cloth", 1.5F, 8.5F, -2.5F, 14.5F, 9, 2.5F); // a laid table in front
+        largeBox(dining, "#wood", 7, 4, -1, 9, 8.5F, 1);
+        for (int x : new int[] {3, 10}) {
+            largeBox(dining, "#iron", x, 9, -1.5F, x + 3, 9.3F, 1.5F);
+            largeBox(dining, "#food", x + 0.5F, 9.3F, -1, x + 2.5F, 10.3F, 1);
+        }
+        for (int stripe = 0; stripe < 8; stripe++) { // an awning at each side
+            for (float x : new float[] {-1.3F, 16.3F}) {
+                largeBox(dining, stripe % 2 == 0 ? "#stripe" : "#cloth", x, 27, -5 + 3.25F * stripe, x + 1, 30, -1.75F + 3.25F * stripe);
+            }
+        }
+        largeBox(dining, "#dark", 11, 31, 14, 13, 32, 16); // the chimney of the galley
+    }
+
+    /** An open one: two benches that look to the front, and a roof on four posts. */
+    private BlockModelBuilder carriage(String name) {
+        BlockModelBuilder model = part(name, "carriage_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
                 .texture("gold", mcLoc("block/gold_block")).texture("wood", mcLoc("block/oak_planks"));
         cartFrame(model);
         largeBox(model, "#wood", 0.5F, 3, -3.5F, 15.5F, 4, 8);
@@ -2735,10 +2752,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
         }
         largeBox(model, "#gold", 7, 27, 7, 9, 30, 9); // the lamp
-        carriageBody(part("passenger_carriage_body", "carriage_paint"));
-        BlockModelBuilder painted = part("passenger_carriage_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
+        carriageBody(part(name + "_body", "carriage_paint"));
+        BlockModelBuilder painted = part(name + "_painted", "carriage_paint").texture("metal", mcLoc("block/iron_block"));
         carriageBody(painted);
         tint(painted);
+        return model;
     }
 
     /** A hut full of ballast behind a blade like a ship's bow. */

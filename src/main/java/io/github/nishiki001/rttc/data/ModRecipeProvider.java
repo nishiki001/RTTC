@@ -1044,6 +1044,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_CARRIAGE)
                 .pattern("PPP").pattern("B B").pattern("SMS").define('P', ModTags.IRON_PLATES).define('B', Items.IRON_BARS).define('S', ItemTags.WOODEN_STAIRS).define('M', Items.MINECART)
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.DINING_CAR).requires(ModItems.PASSENGER_CARRIAGE).requires(Items.SMOKER).requires(Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_carriage", has(ModItems.PASSENGER_CARRIAGE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TANK_CART).requires(Items.MINECART).requires(ModBlocks.TANKS.get(TankCart.MATERIAL))
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TRAIN_SCHEDULE).requires(Items.BOOK).requires(Tags.Items.DUSTS_REDSTONE).requires(ModTags.BRONZE_PLATES)

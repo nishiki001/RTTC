@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:passenger_carriage",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:dining_car"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.dining_car.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:dining_car"
+    },
+    "title": {
+      "translate": "advancements.rttc.dining_car.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -291,6 +291,7 @@ public final class ModCreativeTabs {
                         List.of(ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.PASSENGER_CARRIAGE.get());
+                        out.accept(ModItems.DINING_CAR.get());
                         out.accept(ModItems.SNOW_PLOUGH.get());
                         out.accept(ModItems.HANDCAR.get());
                         out.accept(ModItems.TUNNEL_BORE.get());

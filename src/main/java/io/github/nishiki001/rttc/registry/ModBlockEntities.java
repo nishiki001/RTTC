@@ -821,6 +821,8 @@ public final class ModBlockEntities {
         }
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.DINING_CAR.get(), (car, context) -> car.items);
+        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.DINING_CAR.get(), (car, side) -> car.items);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> RockDrillItem.tank(stack), ModItems.ROCK_DRILL);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> FlamethrowerItem.tank(stack), ModItems.FLAMETHROWER);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> PoweredSuit.oxygenTank(stack), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);

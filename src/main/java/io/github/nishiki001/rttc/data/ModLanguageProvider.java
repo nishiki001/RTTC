@@ -502,6 +502,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.passenger_carriage", "Passenger Carriage");
         add("entity.rttc.passenger_carriage", "Passenger Carriage");
         add("jei.rttc.passenger_carriage", "A cart with four seats under a roof. Chain it to a train like any other cart. Dye paints it.");
+        add("item.rttc.dining_car", "Dining Car");
+        add("entity.rttc.dining_car", "Dining Car");
+        add("jei.rttc.dining_car", "A carriage with a larder. Sneak and right-click it to put food in. Whoever gets hungry anywhere on its train is served a meal.");
+        add("message.rttc.dining_car.serves", "The dining car serves: %s");
         add("item.rttc.snow_plough", "Snow Plough");
         add("entity.rttc.snow_plough", "Snow Plough");
         add("jei.rttc.snow_plough", "Chain it to the front of a train. It throws snow, leaves, tall grass and animals off the track, 3 blocks wide and 3 high, and hurts nobody. A wrench turns it around, and dye paints it.");
