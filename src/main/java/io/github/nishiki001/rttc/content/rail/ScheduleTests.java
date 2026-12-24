@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
@@ -729,6 +730,131 @@ public final class ScheduleTests {
     private static void put(ServerLevel level, BlockPos pos, RailShape shape) {
         level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         level.setBlock(pos, Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    /** Seven trains on a one-way ring, with four platforms of one name behind junctions, and one stop on the far side. All of them get everywhere again and again. */
+    @GameTest(template = EMPTY, batch = "busy_station", timeoutTicks = 12000)
+    public static void manyTrainsShareAStation(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos o = h.absolutePos(new BlockPos(0, 40, 4600));
+        int wide = 72, deep = 24, trains = 7;
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(o.offset(-20, 0, -20)), new ChunkPos(o.offset(wide + 20, 0, deep + 20))).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        List<List<AbstractMinecart>> all = new ArrayList<>();
+        int[][] visits = new int[trains][2];
+        boolean[][] there = new boolean[trains][2];
+        double[] closest = {100};
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    ring(level, o, 0, 0, wide, deep);
+                    for (int i = 1; i <= 3; i++) { // the furthest track leaves first and comes back last
+                        int west = 10 - 2 * i, east = 50 + 2 * i, z = 2 * i;
+                        for (int side = 1; side < z; side++) {
+                            put(level, o.offset(west, 0, side), RailShape.NORTH_SOUTH);
+                            put(level, o.offset(east, 0, side), RailShape.NORTH_SOUTH);
+                        }
+                        put(level, o.offset(west, 0, z), RailShape.NORTH_EAST);
+                        put(level, o.offset(east, 0, z), RailShape.NORTH_WEST);
+                        for (int x = west + 1; x < east; x++) {
+                            put(level, o.offset(x, 0, z), RailShape.EAST_WEST);
+                        }
+                    }
+                    for (int i = 0; i <= 3; i++) {
+                        oneWay(level, o.offset(12, 0, 2 * i), Direction.EAST);
+                        oneWay(level, o.offset(46, 0, 2 * i), Direction.EAST);
+                        platform(level, o.offset(42, 0, 2 * i), "busy here");
+                    }
+                    oneWay(level, o.offset(2, 0, 0), Direction.EAST);
+                    oneWay(level, o.offset(60, 0, 0), Direction.EAST);
+                    oneWay(level, o.offset(wide, 0, 12), Direction.SOUTH);
+                    for (int x : new int[] {60, 46, 32, 18, 4}) {
+                        oneWay(level, o.offset(x, 0, deep), Direction.WEST);
+                    }
+                    oneWay(level, o.offset(0, 0, 12), Direction.NORTH);
+                    platform(level, o.offset(34, 0, deep), "busy there");
+                    for (int i = 0; i < trains; i++) {
+                        BlockPos front = i < 4 ? o.offset(36, 0, 2 * i) : o.offset(new int[] {20, 48, 62}[i - 4], 0, deep);
+                        int back = i < 4 ? -1 : 1;
+                        List<AbstractMinecart> train = new ArrayList<>();
+                        for (int cart = 0; cart < 3; cart++) {
+                            AbstractMinecart next = cart == 0 ? TrainTests.fuelled(ModEntities.LOCOMOTIVE.get().create(level)) : EntityType.CHEST_MINECART.create(level);
+                            next.setPos(Vec3.atBottomCenterOf(front).add(back * 1.6 * cart, 0.0625, 0));
+                            level.addFreshEntity(next);
+                            train.add(next);
+                        }
+                        all.add(train);
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(all.stream().flatMap(List::stream).allMatch(cart -> level.getEntity(cart.getUUID()) == cart), "all are there"))
+                .thenExecuteAfter(5, () -> {
+                    for (int i = 0; i < trains; i++) {
+                        SteamLocomotive engine = (SteamLocomotive) all.get(i).getFirst();
+                        for (AbstractMinecart wagon : all.get(i).subList(1, 3).reversed()) { // the last one first, which has only one neighbour
+                            TrainTests.couple(h, wagon);
+                        }
+                        engine.exchange(schedule(Schedule.Leave.DONE, "busy here", "busy there"));
+                        engine.start(i < 4 ? EAST : -EAST);
+                    }
+                })
+                .thenExecuteAfter(5, () -> h.assertTrue(all.stream().allMatch(train -> Trains.trainOf(train.getFirst()).size() == 3), "should all have two wagons"))
+                .thenExecuteFor(9000, () -> {
+                    for (int i = 0; i < trains; i++) {
+                        if (h.getTick() % 1000 == 0) {
+                            TrainTests.fuelled((SteamLocomotive) all.get(i).getFirst());
+                        }
+                        BlockPos rail = all.get(i).getFirst().getCurrentRailPosition().subtract(o);
+                        boolean[] now = {rail.getX() == 42 && rail.getZ() <= 6, rail.getX() == 34 && rail.getZ() == deep};
+                        for (int stop = 0; stop < 2; stop++) {
+                            visits[i][stop] += now[stop] && !there[i][stop] ? 1 : 0;
+                            there[i][stop] = now[stop];
+                        }
+                        for (int other = 0; other < i; other++) {
+                            for (AbstractMinecart one : all.get(i)) {
+                                for (AbstractMinecart two : all.get(other)) {
+                                    closest[0] = Math.min(closest[0], one.distanceTo(two));
+                                }
+                            }
+                        }
+                    }
+                })
+                .thenExecute(() -> {
+                    all.forEach(train -> train.forEach(Entity::discard));
+                    BlockPos.betweenClosed(o.offset(0, -1, 0), o.offset(wide, 0, deep)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                    h.assertTrue(Stream.of(visits).allMatch(v -> v[0] >= 3 && v[1] >= 3), "all should have been everywhere three times: " + Arrays.deepToString(visits));
+                    h.assertTrue(closest[0] > 1.5, "trains should not touch, but came as close as " + closest[0]);
+                }).thenSucceed();
+    }
+
+    private static void ring(ServerLevel level, BlockPos o, int x1, int z1, int x2, int z2) {
+        for (int x = x1 + 1; x < x2; x++) {
+            put(level, o.offset(x, 0, z1), RailShape.EAST_WEST);
+            put(level, o.offset(x, 0, z2), RailShape.EAST_WEST);
+        }
+        for (int z = z1 + 1; z < z2; z++) {
+            put(level, o.offset(x1, 0, z), RailShape.NORTH_SOUTH);
+            put(level, o.offset(x2, 0, z), RailShape.NORTH_SOUTH);
+        }
+        put(level, o.offset(x1, 0, z1), RailShape.SOUTH_EAST);
+        put(level, o.offset(x2, 0, z1), RailShape.SOUTH_WEST);
+        put(level, o.offset(x2, 0, z2), RailShape.NORTH_WEST);
+        put(level, o.offset(x1, 0, z2), RailShape.NORTH_EAST);
+    }
+
+    private static void oneWay(ServerLevel level, BlockPos pos, Direction way) {
+        BlockState signal = ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, way.getAxis() == Direction.Axis.X ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH);
+        for (SignalRailBlock.Way one : SignalRailBlock.Way.values()) {
+            BlockState turned = signal.setValue(SignalRailBlock.WAY, one);
+            if (SignalRailBlock.lets(turned, way) && !SignalRailBlock.lets(turned, way.getOpposite())) {
+                level.setBlock(pos, turned, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
+    }
+
+    private static void platform(ServerLevel level, BlockPos pos, String name) {
+        level.setBlock(pos, ModBlocks.STATION_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        Stations.name(level, pos, name);
     }
 
     /** Somebody looks at it from close up, turns the page and goes away. */

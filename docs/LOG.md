@@ -182,7 +182,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a display board on a Station Rail lists the trains that come next, where they go from there, and when they come.
 - **Also:** trains from other dimensions are on it, too.
 - **How to get it:** link any display board to a named Station Rail; the trains need schedules.
-- **Not tried by hand:** a busy station with many trains.
+- **Checked since:** a test runs seven trains with two wagons each on a ring with four platforms of one name and a second stop. In 7.5 minutes each one stops at both at least three times (it was 7 or 8), and none touches another.
 
 ### Rail Map
 - **What:** a wall of up to 8 x 5 boards that shows the whole railway: lines, stations, portals, and every train as a moving dot in its colour.

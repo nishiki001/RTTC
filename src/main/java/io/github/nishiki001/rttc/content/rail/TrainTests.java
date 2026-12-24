@@ -110,7 +110,7 @@ public final class TrainTests {
         return fuelled(cart(h, ModEntities.LOCOMOTIVE.get(), x, z));
     }
 
-    private static <T extends SteamLocomotive> T fuelled(T locomotive) {
+    static <T extends SteamLocomotive> T fuelled(T locomotive) {
         locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
         locomotive.water.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
         return locomotive;
