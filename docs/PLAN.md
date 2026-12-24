@@ -323,7 +323,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. **Loading station** for trains, and a guide how to ship oil home over a long way.
 - [x] D. **Woodworking bench**: patterns to choose from that mix two kinds of planks.
 - [x] E. More **furniture**: chairs, tables, cupboards, lamps, curtains.
-- [ ] F. Maybe: a **storage terminal** that shows and crafts from the chests and crates it is connected to. Not a copy of AE2 or Refined Storage, which people play along with this.
+- [x] F. A **storage terminal**: came as the Store Desk (R15 B).
 - [x] F2. **Multiblock apiary** (Anton): climate control, many frames, and new breeds that give resources.
 - [x] G. Late automatic mining that is worth 4 MW of fusion power: the **Core Laser**.
 
@@ -357,10 +357,17 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R17, far out** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Asteroid belt**: a third place for the large rocket, with rocks of stone, metal, ice and crystal, wrecks, and a line that pulls back whoever falls out.
-- [x] B. What **Star Crystals** are for, no new tier: a **light bridge** on redstone, an **air curtain** that one walks through while the air stays in, and a **tractor beam** for creatures and carts.
+- [x] B. What **Star Crystals** are for, no new tier: a **light bridge** on redstone, an **air curtain** that one walks through while the air stays in, and a **tractor beam** for creatures, boats and things.
 - [x] C. **Passenger carriage** for trains, for four.
 - [x] D. **Mini golf**: club, ball, and a hole with a flag that counts strokes.
 - Not: rubber from trees (nothing needs it here), meteorites (turned down before: they hit what people have built).
+
+**R18, built to last** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [x] A. **Everything at once**: what each block entity, network and train costs, idle and busy. Nothing to fix; the idle part is a test now (`IdleTests`).
+- [ ] B. **Network map**: a wall of screens in the control room with all rails, stations, trains, portals and launch pads.
+- [ ] C. **Train times** on a display board at a station: which trains come, and when.
+- [ ] D. **Dam**: a big water turbine whose power follows from the lake behind it and how high that is.
+- Not: a rover (the road car drives on the Moon), a helper robot (finding its way is a source of bugs, and carrying is solved).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

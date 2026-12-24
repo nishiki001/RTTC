@@ -147,3 +147,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** slow balls drop, fast ones jump over the hole, water costs a stroke, sand stops the ball. The ball remembers your round, and each hole its best eight players.
 - **How to get it:** leather, string, iron, dirt and green dye. It is under Factory in the manual, next to bowling.
 - **Not tried by hand:** a whole course with several real players.
+
+### How Fast It All Is
+- **What:** no new blocks. Every machine was measured without work, and large networks, pipes, belts and 20 trains at work.
+- **Result:** a thousand idle machines take 0.02 of the 50 milliseconds that a tick may last. Twenty running trains take 0.2.
+- **Also:** a test now fails if a new machine does too much while it is idle.
+- **Not measured:** how fast the game draws a very large base.
