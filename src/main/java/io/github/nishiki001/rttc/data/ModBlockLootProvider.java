@@ -215,6 +215,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAUNCH_PAD.get());
         dropSelf(ModBlocks.STATION_RAIL.get());
         dropSelf(ModBlocks.STEEL_RAIL.get());
+        dropSelf(ModBlocks.CHAIN_LIFT_RAIL.get());
         dropSelf(ModBlocks.MAGLEV_RAIL.get());
         dropSelf(ModBlocks.MAGLEV_FEEDER.get());
         dropSelf(ModBlocks.ROUTING_RAIL.get());

@@ -197,6 +197,7 @@ import io.github.nishiki001.rttc.content.rail.MaglevFeederBlock;
 import io.github.nishiki001.rttc.content.rail.MapBoardBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
+import io.github.nishiki001.rttc.content.rail.ChainLiftRailBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
@@ -363,6 +364,8 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<BeamEngineBlock> BEAM_ENGINE = ModRegistries.BLOCKS.register("beam_engine", () -> new BeamEngineBlock(steamMachine()));
+    public static final DeferredBlock<ChainLiftRailBlock> CHAIN_LIFT_RAIL = ModRegistries.BLOCKS.register("chain_lift_rail",
+            () -> new ChainLiftRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));
     /** Trains wait here. */
     public static final DeferredBlock<StationRailBlock> STATION_RAIL = ModRegistries.BLOCKS.register("station_rail",
             () -> new StationRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));

@@ -307,6 +307,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         } + (state.getValue(SignalRailBlock.RED) ? "_red" : "");
         straightRail(ModBlocks.SIGNAL_RAIL.get(), signal, state -> railModel(signal.apply(state), "", "rail_flat"));
         straightRail(ModBlocks.STEEL_RAIL.get(), "steel_rail");
+        straightRail(ModBlocks.CHAIN_LIFT_RAIL.get(), state -> {
+            RailShape shape = state.getValue(StraightRailBlock.SHAPE);
+            String speed = !state.getValue(KineticPart.TURNING) || !shape.isAscending() ? "" : switch (state.getValue(KineticPart.SPEED)) {
+                case 1 -> "_slow";
+                case 2 -> "_medium";
+                default -> "_fast";
+            };
+            return "chain_lift_rail" + speed + (speed.isEmpty() || shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_EAST ? "" : "_back");
+        }, state -> railModel("chain_lift_rail", "", "rail_flat"));
         straightRail(ModBlocks.MAGLEV_RAIL.get(), "maglev_rail");
         simpleBlock(ModBlocks.MAGLEV_FEEDER.get(), models().cubeBottomTop("maglev_feeder", modLoc("block/maglev_feeder"), modLoc("block/machine_casing"), modLoc("block/maglev_feeder_top")));
         routingRail();

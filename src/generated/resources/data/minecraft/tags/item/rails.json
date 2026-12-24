@@ -4,6 +4,7 @@
     "rttc:signal_rail",
     "rttc:routing_rail",
     "rttc:steel_rail",
+    "rttc:chain_lift_rail",
     "rttc:maglev_rail"
   ]
 }

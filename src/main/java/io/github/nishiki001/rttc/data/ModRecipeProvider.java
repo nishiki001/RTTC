@@ -1034,6 +1034,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.ROUTING_RAIL).requires(Items.DETECTOR_RAIL).requires(ModTags.BRONZE_PLATES)
                 .unlockedBy("has_locomotive", has(ModItems.LOCOMOTIVE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.CHAIN_LIFT_RAIL, 6)
+                .pattern("RCR").pattern("RSR").pattern("RCR")
+                .define('R', Items.RAIL).define('C', Items.CHAIN).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_iron_shaft", has(ModBlocks.SHAFTS.get(KineticMaterial.IRON))).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEEL_RAIL, 16)
                 .pattern("S S").pattern("SPS").pattern("S S")
                 .define('S', ModTags.STEEL_INGOTS).define('P', ModBlocks.TREATED_PLANKS)

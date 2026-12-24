@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:chain_lift_rail",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.chain_lift.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:chain_lift_rail"
+    },
+    "title": {
+      "translate": "advancements.rttc.chain_lift.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

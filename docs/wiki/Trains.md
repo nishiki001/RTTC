@@ -207,6 +207,28 @@ Stairs of any wood will do.
 For long ways: carts can go **16 blocks per second** on it, twice as fast as on other rails. It only goes straight, up and down, so use normal rails for the corners; trains slow down for
 them by themselves. 16 rails from 6 Steel Ingots and Treated Planks. Much later there is the [maglev](#maglev).
 
+## Chain Lift Rail
+
+![A pig on its way up](images/chain_lift.png)
+
+| | | |
+|---|---|---|
+| Rail | Chain | Rail |
+| Rail | Iron Shaft | Rail |
+| Rail | Chain | Rail |
+
+**A chain that pulls carts up a slope**, without powered rails and without a locomotive. This makes 6 of them.
+
+1. Lay them on the slope, like any other rail. They only go straight and up.
+2. Put a turning shaft next to **any one** of them. They pass the power on to each other, also up the slope. Each needs 20 Nm.
+3. A cart that reaches the slope is taken over the top.
+
+- It goes **2 blocks a second for each rad/s** of the shaft, up to 8. Whatever is faster by itself stays faster.
+- A cart **never rolls back**. When the chain stops, it stays where it is and goes on later. So the chain is one way: what comes from above is pulled up again.
+- A [train](#coupling-carts) goes up as soon as its first cart has reached the chain.
+- On level ground they are like normal rails and only pass the power on.
+- **A roller coaster:** a chain lift, then [Steel Rails](#steel-rail) down the other side, because on those a cart gets twice as fast.
+
 ## Maglev
 
 ![A train on a Maglev line across a valley](images/maglev.png)

@@ -153,6 +153,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.schedule.empty", "The schedule is empty. Right-click with it to write it");
         add("message.rttc.schedule.taken", "Took out the schedule");
         add("block.rttc.steel_rail", "Steel Rail");
+        add("block.rttc.chain_lift_rail", "Chain Lift Rail");
         add("block.rttc.maglev_rail", "Maglev Rail");
         add("block.rttc.maglev_feeder", "Maglev Feeder");
         add("message.rttc.maglev_feeder.holds", "Charges a train for %s blocks");
@@ -501,6 +502,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.maglev_rail", "On level, straight track of these a train glides with up to 40 blocks a second. It brakes by itself before the track ends. It needs a charge from a Maglev Feeder every 256 blocks.");
         add("jei.rttc.maglev_feeder", "Goes right below a Maglev Rail and takes 1000 V. A train that comes over it is charged for 256 blocks.");
         add("jei.rttc.steel_rail", "Twice as fast as other rails, but only goes straight, up and down.");
+        add("jei.rttc.chain_lift_rail", "On a slope its chain pulls carts and trains up, as fast as its shaft turns, and never lets them roll back. Put a shaft at any rail; the others pass the power on. Each needs 20 Nm.");
         add("item.rttc.locomotive", "Steam Locomotive");
         add("entity.rttc.locomotive", "Steam Locomotive");
         add("jei.rttc.locomotive", "Pulls or pushes minecarts. Fill it with coal and water, sneak and right-click to start or stop it, or get in and use the forward and back keys. Right-click a cart with a chain to couple it to the next one. A powered rail without power is a stop.");

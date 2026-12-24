@@ -43,7 +43,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         wrench();
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get());
-        tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.MAGLEV_RAIL.get());
+        tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.CHAIN_LIFT_RAIL.get(), ModBlocks.MAGLEV_RAIL.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MAGLEV_FEEDER.get(), ModBlocks.ELECTRICITY_METER.get(), ModBlocks.WIND_TURBINE.get(), ModBlocks.COOLING_TOWER.get(), ModBlocks.EVAPORATOR.get(), ModBlocks.QUANTUM_STORAGE.get(), ModBlocks.STORAGE_UNIT.get(), ModBlocks.EXPORT_PORT.get(), ModBlocks.CRAFTING_PORT.get(), ModBlocks.GEOTHERMAL_WELL.get(), ModBlocks.HEAT_EXCHANGER.get(), ModBlocks.WELL_PIPE.get(), ModBlocks.MIRROR.get(), ModBlocks.AQUARIUM.get(), ModBlocks.STREET_LAMP.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
         ModBlocks.TROPHIES.forEach(trophy -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(trophy.get()));
         ModBlocks.WOODWORK.forEach(work -> tag(BlockTags.MINEABLE_WITH_AXE).add(work.get()));

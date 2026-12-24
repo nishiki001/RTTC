@@ -551,3 +551,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** right-click it for the lines of the constellations. Now and then a star falls.
 - **How to get it:** iron plates, glass, glowstone and a circuit. It needs 100 V and 100 W.
 - **Tried in the game:** in a square room, with and without power. Not yet: a real dome, and with the shader.
+
+### Chain Lift Rail
+- **What:** a chain in the track pulls carts and whole trains up a slope, driven by any shaft beside it.
+- **Also:** carts never roll back on it. With steel rails down the other side you have a roller coaster.
+- **How to get it:** rails, chains and an iron shaft make six.
+- **Tried in the game:** a cart with a pig going up seven blocks. Not yet: a whole roller coaster.

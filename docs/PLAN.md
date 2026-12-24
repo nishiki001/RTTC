@@ -473,6 +473,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] H. **Horse Mill:** an animal on a lead walks in a circle and turns the shafts, where there is no river.
 - [x] I. **Inclined Belt:** belts that go up and down slopes, for items and as an escalator.
 - [x] J. **Star Projector:** a planetarium, with a sky that turns on the walls of a dark room.
+- [x] K. **Chain Lift Rail:** a chain driven by a shaft pulls carts and trains uphill; also for roller coasters.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

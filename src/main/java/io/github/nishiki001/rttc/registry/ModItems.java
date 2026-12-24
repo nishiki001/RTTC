@@ -363,6 +363,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SIGNAL_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_RAIL);
     public static final DeferredItem<BlockItem> ROUTING_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROUTING_RAIL);
     public static final DeferredItem<BlockItem> STEEL_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_RAIL);
+    public static final DeferredItem<BlockItem> CHAIN_LIFT_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CHAIN_LIFT_RAIL);
     public static final DeferredItem<BlockItem> MAGLEV_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAGLEV_RAIL);
     public static final DeferredItem<BlockItem> MAGLEV_FEEDER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAGLEV_FEEDER);
     public static final DeferredItem<CartItem> PASSENGER_CARRIAGE = ModRegistries.ITEMS.registerItem("passenger_carriage", p -> new CartItem(ModEntities.PASSENGER_CARRIAGE, p));
