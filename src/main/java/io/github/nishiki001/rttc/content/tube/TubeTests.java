@@ -8,9 +8,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -57,6 +60,22 @@ public final class TubeTests {
             rider.setYRot(yaw);
         });
         return rider;
+    }
+
+    /** The game lets a player touch everything between themselves and what they sit in. */
+    @GameTest(template = EMPTY)
+    public static void passengersPickUpNothingOnTheWayIn(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        TubeRide ride = new TubeRide(h.getLevel(), h.absolutePos(START), Direction.EAST);
+        player.setPos(ride.position().add(6, 0, 6));
+        ItemEntity between = h.spawnItem(Items.STICK, h.relativeVec(ride.position().add(3, 0, 3)));
+        h.getLevel().addFreshEntity(ride);
+        h.assertTrue(player.startRiding(ride, true) && player.position().distanceTo(ride.position()) < 0.1, "should sit in it at once");
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(between.isAlive() && player.getInventory().isEmpty(), "should leave the stick alone");
+            h.getLevel().getServer().getPlayerList().remove(player);
+            h.succeed();
+        });
     }
 
     /** Where the tubes part, up is where they look, and the end lets them out. */
