@@ -334,7 +334,6 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Street Lamp
 - **What:** put several on top of each other, and they are a post with a lamp at the top. It turns itself on at dusk and off in the morning.
 - **How to get it:** 4 iron plates and glowstone make 8.
-- **Not tried by hand:** a road with hundreds of them.
 - **Tried since:** a street with 100 lit lamps in the game. No difference in the frame time.
 
 ### Lighthouse
@@ -369,7 +368,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** three white blades on a mast of 12, 18 or 24 blocks. Up to 10000 Nm on a shaft without any fuel, and an alternator makes 15 kW of that.
 - **Also:** the same wind as for windmills, so height, free air and distance to others count. It brakes in a thunderstorm.
 - **How to get it:** with electricity: two windmills, steel plates, a circuit and a steel shaft, and white concrete for the mast.
-- **Not tried by hand:** a whole wind farm on a mountain ridge.
+- **Tried since:** a farm of 20 in view, with masts of all three heights, costs 0.1 ms a frame. What it costs the server was not measured.
 
 ### Electricity Meter
 - **What:** goes between two cables and counts in kWh what goes through, with a graph of the last minutes.
@@ -429,7 +428,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a winch that lets a small airship up over your base, with big letters on both sides. You see it from very far.
 - **Also:** a name tag writes on it, dye colours the airship, 12 to 48 blocks of rope, and a redstone signal pulls it down.
 - **How to get it:** wool, a steel rope, treated planks and an iron plate.
-- **Not tried by hand:** a whole town of them; with a shader pack.
+- **Not tried by hand:** with a shader pack.
 - **Tried since:** 40 signs in view at once cost 0.5 ms a frame.
 
 ### Trailer
@@ -460,7 +459,6 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** the display board has white letters on black flaps now. They turn over with a rattle when something changes.
 - **Also:** several boards side by side become one large one, with larger letters. That makes a real departure board for a station.
 - **How to get it:** as before. Link one, hang it up, and put more beside it.
-- **Not tried by hand:** a very large one (8 x 5) with a full list.
 - **Tried since:** 8 x 5 boards as one timetable of ten trains cost 0.05 ms a frame, also while the flaps turn.
 
 ### Rail Map, Drawn Again
