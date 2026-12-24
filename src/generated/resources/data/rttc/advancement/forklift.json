@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:asphalt",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:forklift"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.forklift.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:forklift"
+    },
+    "title": {
+      "translate": "advancements.rttc.forklift.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

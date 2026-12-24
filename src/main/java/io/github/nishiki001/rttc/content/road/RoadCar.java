@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.road;
 
+import io.github.nishiki001.rttc.mixin.LivingEntityAccessor;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -37,6 +39,7 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
 
     private static final double HOOK = 1.4;
     private final Hitch hitch = new Hitch(this, HOOK);
+    private boolean wasPressed;
     private final DieselTank tank = new DieselTank(BUCKETS);
     public final IFluidHandler diesel = this.tank.inlet;
     public RoadCar(EntityType<? extends RoadCar> type, Level level) {
@@ -54,6 +57,11 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
         super.tick();
         if (!level().isClientSide) {
             burn();
+            boolean pressed = getControllingPassenger() instanceof ServerPlayer driver && ((LivingEntityAccessor) driver).rttc$isJumping();
+            if (pressed && !this.wasPressed) {
+                jumped((ServerPlayer) getControllingPassenger());
+            }
+            this.wasPressed = pressed;
         }
         this.hitch.moved();
     }
@@ -67,6 +75,9 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
     public SoundEvent horn() {
         return SoundEvents.NOTE_BLOCK_BIT.value();
     }
+
+    /** On the server, when the driver has pressed the key for jumping. */
+    protected void jumped(ServerPlayer driver) {}
 
     protected final boolean isFuelled() {
         return this.entityData.get(FUELLED);

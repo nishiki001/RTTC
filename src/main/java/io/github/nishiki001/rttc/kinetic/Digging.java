@@ -26,7 +26,7 @@ public final class Digging {
     private Digging() {}
 
     /** Whether everybody lets this player break this. */
-    private static boolean isAllowed(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+    public static boolean isAllowed(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         return level.mayInteract(player, pos) && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled();
     }
 

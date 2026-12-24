@@ -91,6 +91,27 @@ for y, row in enumerate(MOWER, 2):
             im.putpixel((x, y), (*GREEN[c], 255))
 im.save(OUT / "mower.png", optimize=True)
 
+FORKLIFT = """
+..k.kkkkkkkk....
+..k.k......k....
+..k.k......k....
+..k.k..sk..k....
+..k.k..sk..k....
+g.k.k..sk..k....
+g.k.k.ssk.yyyy..
+g.kk.kssyyyyyyy.
+g.k.yyyyyyyyyyy.
+g.kYYYYYYYYyyyy.
+ggkkkkyyyykkkyy.
+ggkgggkyykgggk..
+...kgk....kgk...""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(FORKLIFT, 2):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*YELLOW[c], 255))
+im.save(OUT / "forklift.png", optimize=True)
+
 BUMPER_CAR = """
 ............y...
 ............i...

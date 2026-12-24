@@ -156,6 +156,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.BICYCLE.get(), BicycleRenderer::new);
             e.registerEntityRenderer(ModEntities.WALKER.get(), WalkerRenderer::new);
             e.registerEntityRenderer(ModEntities.BIPLANE.get(), BiplaneRenderer::new);
+            e.registerEntityRenderer(ModEntities.FORKLIFT.get(), ForkliftRenderer::new);
             e.registerEntityRenderer(ModEntities.MOWER.get(), MowerRenderer::new);
             e.registerEntityRenderer(ModEntities.TRAILER.get(), TrailerRenderer::new);
             e.registerEntityRenderer(ModEntities.SLEDGE.get(), SledgeRenderer::new);
@@ -312,6 +313,8 @@ public final class RTTCClient {
             e.register(HovercraftRenderer.BODY);
             e.register(BiplaneRenderer.BODY);
             e.register(BiplaneRenderer.WINGS);
+            e.register(ForkliftRenderer.BODY);
+            e.register(ForkliftRenderer.FORK);
             e.register(MowerRenderer.BODY);
             e.register(TrailerRenderer.BODY);
             TrailerRenderer.LOADS.forEach(e::register);

@@ -40,7 +40,7 @@ public class Mower extends WorkVehicle {
     }
 
     @Override
-    Component jumped(ServerPlayer driver) {
+    Component switchTool(ServerPlayer driver) {
         setDown(!isDown());
         playSound(SoundEvents.PISTON_EXTEND, 0.4F, 1.2F);
         return Component.translatable("message.rttc.mower." + (isDown() ? "down" : "up"));

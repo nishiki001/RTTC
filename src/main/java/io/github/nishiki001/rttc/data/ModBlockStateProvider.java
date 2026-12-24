@@ -2034,6 +2034,34 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void mower() {
+        BlockModelBuilder lift = part("forklift_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));
+        largeBox(lift, "#paint", 0, 3, -8, 16, 7, 18);
+        largeBox(lift, "#paint", 1, 7, 9, 15, 14, 20); // the engine, and a weight for the balance
+        for (int i = lift.getElementCount() - 1; i >= 0; i--) {
+            lift.element(i).faces((side, face) -> face.tintindex(0));
+        }
+        largeBox(lift, "#seat", 4, 7, 2, 12, 10, 9);
+        largeBox(lift, "#seat", 4, 10, 8, 12, 17, 10);
+        box(lift, "#dark", 7, 7, -5, 9, 14, -4); // the wheel
+        box(lift, "#dark", 5, 14, -5, 11, 15, -1);
+        for (int x : new int[] {1, 13}) {
+            largeBox(lift, "#dark", x, 1, -11, x + 2, 30, -9); // the mast
+            box(lift, "#light", x, 7, -8.5F, x + 2, 9, -8);
+            largeBox(lift, "#dark", x, 14, 17, x + 1, 30, 18); // the roof
+            largeBox(lift, "#dark", x, 29, -9, x + 2, 30, 18);
+        }
+        for (int z = -9; z < 18; z += 5) {
+            largeBox(lift, "#dark", 3, 29, z, 13, 30, z + 1);
+        }
+        BlockModelBuilder fork = part("forklift_fork", "rocket_hull").texture("iron", mcLoc("block/iron_block"));
+        // a block too far back, because models end at -16
+        largeBox(fork, "#iron", 1, 1, 4, 15, 3, 5);
+        largeBox(fork, "#iron", 1, 6, 4, 15, 8, 5);
+        for (int x : new int[] {3, 11}) {
+            largeBox(fork, "#iron", x, 1, 3.5F, x + 2, 9, 4.5F);
+            largeBox(fork, "#iron", x, 1, -12, x + 2, 2, 4);
+        }
         BlockModelBuilder body = part("mower_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
                 .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));
         largeBox(body, "#paint", 3, 6, -8, 13, 13, 3); // the engine

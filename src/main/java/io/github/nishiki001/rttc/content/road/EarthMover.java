@@ -81,7 +81,7 @@ public abstract class EarthMover extends WorkVehicle {
     }
 
     @Override
-    Component jumped(ServerPlayer driver) {
+    Component switchTool(ServerPlayer driver) {
         return Component.translatable("message.rttc." + name() + "." + lower(driver.getXRot() > DOWN));
     }
 

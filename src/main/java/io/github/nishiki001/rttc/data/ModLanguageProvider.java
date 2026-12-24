@@ -870,6 +870,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.biplane", "Biplane");
         add("jei.rttc.biplane", "Seats two and burns diesel. 25 blocks a second. It needs about 20 free blocks to take off: full speed ahead, then %1$s. In the air, %1$s climbs and %2$s dives. Too slow and it falls, but it glides without the engine. The horn's key turns on smoke in its own colour. Dye it in any colour.");
         add("item.rttc.mower", "Ride-on Mower");
+        add("item.rttc.forklift", "Forklift");
+        add("entity.rttc.forklift", "Forklift");
+        add("jei.rttc.forklift", "Drive up to a chest, a crate, a tank or a small machine and press the key for jumping: the forklift takes it with everything in it. Press it again to set it down, up to 3 on top of each other. Burns diesel.");
+        add("message.rttc.forklift.nothing", "There is nothing to lift in front of it");
+        add("message.rttc.forklift.no_room", "There is no room for it here");
+        add("message.rttc.forklift.loaded", "Set down the %s first");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");
         add("item.rttc.trailer", "Trailer");

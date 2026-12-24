@@ -495,6 +495,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] DD. **Particle Collider:** a ring 25 blocks wide for after fusion, and the Micro Black Hole that comes out of it.
 - [x] EE. **Pogo Stick:** bounces up to 7 blocks high.
 - [x] FF. **Wind Chimes:** play in the wind of the windmills.
+- [x] GG. **Forklift:** carries a chest or a small machine with everything in it.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

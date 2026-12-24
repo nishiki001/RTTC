@@ -104,6 +104,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
         tag(ModTags.WARMS_HOT_TUBS).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, ModBlocks.BOILER.get());
         tag(ModTags.PLOUGHED).addTag(BlockTags.SNOW).addTag(BlockTags.LEAVES).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.COBWEB, Blocks.VINE);
+        tag(ModTags.FORKLIFT).addTag(Tags.Blocks.CHESTS).addTag(Tags.Blocks.BARRELS).addTag(BlockTags.SHULKER_BOXES).addTag(BlockTags.BEEHIVES).add(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.BREWING_STAND, Blocks.HOPPER,
+                Blocks.DISPENSER, Blocks.DROPPER, Blocks.CRAFTER, Blocks.JUKEBOX, Blocks.LECTERN, Blocks.CHISELED_BOOKSHELF, Blocks.ENCHANTING_TABLE, Blocks.DECORATED_POT);
+        ModBlocks.CRATES.values().forEach(crate -> tag(ModTags.FORKLIFT).add(crate.get()));
+        ModBlocks.TANKS.values().forEach(tank -> tag(ModTags.FORKLIFT).add(tank.get()));
+        tag(ModTags.FORKLIFT).add(ModBlocks.KEG.get(), ModBlocks.BOILER.get(), ModBlocks.SAW.get(), ModBlocks.MILLSTONE.get(), ModBlocks.PRINTING_PRESS.get(), ModBlocks.CENTRIFUGE.get(), ModBlocks.MACERATOR.get(),
+                ModBlocks.PLATE_PRESS.get(), ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.ELECTROLYZER.get(), ModBlocks.SEED_PRESS.get(), ModBlocks.WORKBENCH.get());
         tag(ModTags.SMOKES).add(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_BLOOMERY.get(),
                 ModBlocks.STEAM_CRUCIBLE.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.COMBUSTION_GENERATOR.get(), ModBlocks.ARC_FURNACE.get());
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());

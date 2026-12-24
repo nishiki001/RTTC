@@ -683,3 +683,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a click or an arrow rings them. Every note fits every other.
 - **How to get it:** string, planks and two copper ingots.
 - **Tried in the game:** three of them on a porch, in sunshine and in a storm. Not yet: how they sound to a person.
+
+### Forklift
+- **What:** drive up to a chest, a crate, a tank or a small machine and press jump: the forklift takes it with everything in it. Press again to set it down.
+- **Also:** it stacks up to three high, turns the block with you, and takes dye.
+- **How to get it:** like the mower: once you have diesel. Steel plates, a steel beam, a piston, leather.
+- **Tried in the game:** picked up a chest with 9 diamonds, drove 10 blocks, set it down and took it again. Not yet: with a running machine on a shaft or cable.

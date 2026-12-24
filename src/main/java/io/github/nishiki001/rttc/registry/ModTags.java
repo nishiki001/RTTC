@@ -23,6 +23,8 @@ public final class ModTags {
     public static final TagKey<Block> SMOKES = TagKey.create(Registries.BLOCK, RTTC.id("smokes"));
     /** What a snow plough throws off the track. */
     public static final TagKey<Block> PLOUGHED = TagKey.create(Registries.BLOCK, RTTC.id("ploughed"));
+    /** What a forklift can carry: blocks of one piece with something inside. */
+    public static final TagKey<Block> FORKLIFT = TagKey.create(Registries.BLOCK, RTTC.id("forklift"));
     /** What redstone cables are drawn to, besides everything that dust connects to. */
     public static final TagKey<Block> REDSTONE_CABLES_REACH = TagKey.create(Registries.BLOCK, RTTC.id("redstone_cables_reach"));
     /** Pipes, cables and shafts: things that go through a wall without letting air out of a sealed room. */

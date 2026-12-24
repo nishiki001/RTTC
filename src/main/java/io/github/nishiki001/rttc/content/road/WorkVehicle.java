@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.road;
 
 import io.github.nishiki001.rttc.machine.CargoHold;
-import io.github.nishiki001.rttc.mixin.LivingEntityAccessor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -27,7 +26,6 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
     private static final int WORK_INTERVAL = 4;
 
     public final CargoHold cargo;
-    private boolean wasPressed;
     /** On the client: 0 is up and 1 is down. */
     private float tool, oldTool;
 
@@ -38,7 +36,12 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
     }
 
     /** The driver has jumped. Returns what they are told. */
-    abstract Component jumped(ServerPlayer driver);
+    abstract Component switchTool(ServerPlayer driver);
+
+    @Override
+    protected final void jumped(ServerPlayer driver) {
+        driver.displayClientMessage(switchTool(driver), true);
+    }
 
     /** One look at everything that the tool reaches. */
     abstract void work(ServerLevel level, ServerPlayer driver);
@@ -67,11 +70,6 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
             this.oldTool = this.tool;
             this.tool = Mth.approach(this.tool, isDown() ? 1 : 0, 0.15F);
         } else if (getControllingPassenger() instanceof ServerPlayer driver) {
-            boolean pressed = ((LivingEntityAccessor) driver).rttc$isJumping();
-            if (pressed && !this.wasPressed) {
-                driver.displayClientMessage(jumped(driver), true);
-            }
-            this.wasPressed = pressed;
             boolean works = isDown() && isFuelled() && !isInWater() && driver.mayBuild() && driver.zza > 0;
             setWorking(works);
             if (works && this.tickCount % WORK_INTERVAL == 0) {
