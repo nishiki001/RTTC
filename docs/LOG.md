@@ -470,4 +470,4 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** an upright gun out of coils, 9 blocks high. Light a Supply Flare anywhere in the same world, and it shoots up to nine stacks to you: a bolt into the sky at home, and six seconds later a glowing pod comes down on the flare.
 - **Also:** a shot takes 15 MJ. If the cannon can't shoot, the flare stays in your hand and says why.
 - **How to get it:** titanium. 56 Machine Casings, 24 Copper Windings, 8 Steel Beams, 8 Titanium Shells. Four Signal Flares and a Circuit make four Supply Flares.
-- **Not tried by hand:** a call from thousands of blocks away.
+- **Not tried by hand:** a real base that lives on it. (A test calls one that is 1000 blocks away.)

@@ -3,11 +3,14 @@ package io.github.nishiki001.rttc.content.cannon;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -92,6 +95,37 @@ public final class SupplyCannonTests {
             h.assertItemEntityCountIs(Items.IRON_INGOT, FLARE, 2, 40);
             h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(FLARE)).inflate(3)).forEach(Entity::discard);
             BlockPos.betweenClosed(AT.offset(-2, 0, 0), AT.offset(2, SupplyCannonBlock.MUZZLE, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.setBlock(GROUND, Blocks.AIR);
+        }).thenSucceed();
+    }
+
+    /** From over 1000 blocks away, across a chunk border, with nobody near it. */
+    @GameTest(template = "empty", batch = "supply_cannon_far", timeoutTicks = 1200)
+    public static void cannonHearsAFlareFromFarAway(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos near = h.absolutePos(AT), far = new BlockPos((near.getX() >> 4 << 4) + 1024, near.getY(), (near.getZ() >> 4 << 4) + 13), at = far.subtract(h.absolutePos(BlockPos.ZERO));
+        ElectricTests.build(h, at, ModBlocks.SUPPLY_CANNON.get());
+        SupplyCannonBlockEntity cannon = h.getBlockEntity(at);
+        cannon.items.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 40));
+        cannon.energy.set(SupplyCannonBlockEntity.SHOT);
+        h.setBlock(GROUND, Blocks.STONE);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack flare = new ItemStack(ModItems.SUPPLY_FLARE.get());
+        flare.set(ModDataComponents.LINK, GlobalPos.of(level.dimension(), far));
+        player.setItemInHand(InteractionHand.MAIN_HAND, flare);
+        h.startSequence().thenWaitUntil(() -> {
+            for (BlockPos corner : new BlockPos[] {far.west(2), far.east(2), far.offset(-2, 0, 4), far.offset(2, 0, 4)}) {
+                h.assertFalse(level.hasChunk(corner.getX() >> 4, corner.getZ() >> 4), "nobody holds these chunks");
+            }
+        }).thenExecute(() -> {
+            light(h, player, GROUND);
+            h.assertBlockProperty(FLARE, SupplyPodBlock.LANDED, false);
+        }).thenWaitUntil(() -> h.assertBlockProperty(FLARE, SupplyPodBlock.LANDED, true)).thenExecute(() -> {
+            SupplyPodBlockEntity pod = h.getBlockEntity(FLARE);
+            SupplyCannonBlockEntity now = h.getBlockEntity(at);
+            h.assertTrue(pod.items.getStackInSlot(0).getCount() == 40 && now.items.getStackInSlot(0).isEmpty() && now.energy.energy() == 0, "sent once, and gone from home");
+            pod.items.setStackInSlot(0, ItemStack.EMPTY);
+            h.setBlock(FLARE, Blocks.AIR);
             h.setBlock(GROUND, Blocks.AIR);
         }).thenSucceed();
     }

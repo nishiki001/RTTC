@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -129,10 +130,14 @@ public class SupplyCannonBlockEntity extends ElectricBlockEntity implements Hatc
         return Component.translatable("message.rttc.supply_cannon." + key, (int) (100 * this.energy.energy() / SHOT));
     }
 
-    /** Before a flare is lit: why it can't shoot now, or null. */
+    /** Before a flare is lit, maybe far away: loads all that it stands in, and tells why it can't shoot now, or null. */
     @Nullable
     Component check() {
-        look((ServerLevel) this.level);
+        ServerLevel level = (ServerLevel) this.level;
+        BlockPos middle = middle();
+        int radius = SupplyCannonBlock.RADIUS;
+        ChunkPos.rangeClosed(new ChunkPos(middle.offset(-radius, 0, -radius)), new ChunkPos(middle.offset(radius, 0, radius))).forEach(chunk -> level.getChunk(chunk.x, chunk.z));
+        look(level);
         String problem = problem();
         return problem == null ? null : message(problem);
     }
