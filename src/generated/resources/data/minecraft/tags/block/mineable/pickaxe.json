@@ -249,6 +249,8 @@
     "rttc:electrolysis_hall",
     "rttc:space_elevator",
     "rttc:orbital_dock",
+    "rttc:supply_cannon",
+    "rttc:supply_pod",
     "rttc:laser_lens",
     "rttc:fusion_reactor",
     "rttc:loading_station",

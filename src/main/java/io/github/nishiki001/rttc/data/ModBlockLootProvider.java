@@ -307,6 +307,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());
         dropSelf(ModBlocks.ORBITAL_DOCK.get());
+        dropSelf(ModBlocks.SUPPLY_CANNON.get());
         dropSelf(ModBlocks.EXPORT_DEPOT.get());
         ModBlocks.TROPHIES.forEach(trophy -> dropSelf(trophy.get()));
         dropSelf(ModBlocks.LASER_LENS.get());

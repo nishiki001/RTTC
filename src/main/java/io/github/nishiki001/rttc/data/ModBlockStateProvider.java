@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
 import io.github.nishiki001.rttc.content.comfort.HotTubBlock;
 import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
@@ -268,7 +269,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -403,6 +404,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile builder = electricMachine("builder", "builder_front");
         horizontalBlock(ModBlocks.BUILDER.get(), state -> builder);
         simpleBlock(ModBlocks.SOLAR_PANEL.get(), models().withExistingParent("solar_panel", "block/template_daylight_detector").texture("top", modLoc("block/solar_panel_top")).texture("side", modLoc("block/solar_panel_side")));
+        ModelFile flare = models().torch("supply_flare_lit", modLoc("block/supply_flare_lit")).renderType("cutout"), pod = models().cubeColumn("supply_pod", modLoc("block/supply_pod"), modLoc("block/supply_pod_end"));
+        getVariantBuilder(ModBlocks.SUPPLY_POD.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(SupplyPodBlock.LANDED) ? pod : flare).build());
         simpleBlock(ModBlocks.LANDMARK.get(), models().torch("landmark", modLoc("block/landmark")).renderType("cutout"));
         box(part("quarry_beam", "quarry_frame"), "#metal", 6, 6, 0, 10, 10, 16);
         box(part("quarry_beam_begin", "quarry_frame"), "#metal", 6, 6, 10, 10, 10, 16); // from a post to the next block

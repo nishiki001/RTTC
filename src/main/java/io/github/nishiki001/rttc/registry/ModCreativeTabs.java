@@ -134,6 +134,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LAVA_GENERATOR.get());
                         ModItems.BIOFUEL.forEach(out::accept);
                         ModItems.FUSION.forEach(out::accept);
+                        out.accept(ModItems.SUPPLY_FLARE.get());
                         out.accept(ModItems.LIGHTNING_TOWER.get());
                         out.accept(ModItems.GRAPPLING_HOOK.get());
                         out.accept(ModItems.DISCO_FLOOR.get());

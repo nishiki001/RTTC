@@ -52,12 +52,13 @@ public class ModItemModelProvider extends ItemModelProvider {
             basicItem(liquid.bucket.get());
         }
         ModBlocks.WOODWORK.forEach(work -> withExistingParent(work.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // TwoWoodsItemModel shows the rest
-        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
+        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
             simpleBlockItem(machine.get());
         }
+        basicItem(ModItems.SUPPLY_FLARE.get());
         basicItem(ModItems.RICE.get());
         basicItem(ModItems.RICE_BREAD.get());
         basicItem(ModItems.RICE_BALL.get());

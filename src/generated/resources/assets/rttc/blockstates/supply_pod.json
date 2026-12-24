@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "landed=false": {
+      "model": "rttc:block/supply_flare_lit"
+    },
+    "landed=true": {
+      "model": "rttc:block/supply_pod"
+    }
+  }
+}

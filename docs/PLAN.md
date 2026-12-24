@@ -458,6 +458,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] G. **A whole plant as a test:** hall, fluid pipe, burning reactor, cold cable, Matter Fabricator, for a minute.
 - [x] H. **Power up the space elevator:** a Bank Terminal at the dock brings up to 1 MW from home.
 - [x] I. **Checked over:** tests that depended on lucky timing, leftovers, and what every idle machine costs (see `DECISIONS.md`).
+- [x] J. **Supply Cannon:** a flare calls nine stacks from home, anywhere in the same world.
 - Not: a huge air liquefier. One compressor and one freezer already make ten times the nitrogen that a fusion reactor uses.
 
 ## Milestones

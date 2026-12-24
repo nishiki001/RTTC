@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_supply_cannon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:supply_cannon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:supply_flare"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_supply_cannon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:supply_flare"
+    ]
+  }
+}

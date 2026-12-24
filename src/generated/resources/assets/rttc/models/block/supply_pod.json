@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rttc:block/supply_pod_end",
+    "side": "rttc:block/supply_pod"
+  }
+}

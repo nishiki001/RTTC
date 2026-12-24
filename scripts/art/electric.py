@@ -1703,6 +1703,72 @@ def tunnel(lit, tower):
 for name, tower in (("space_elevator", True), ("orbital_dock", False)):
     front(name + "_front", tunnel(False, tower))
     front(name + "_front_on", tunnel(True, tower))
+def cannon(lit):
+    """A barrel with coils that points at the sky."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if y == 13 or x in (4, 11) and y > 10:
+            return shade(TITANIUM, 0.4)
+        if 6 <= x <= 9 and y > 3:
+            if y in (5, 8, 11):
+                return (200, 240, 255) if lit else shade(COPPER, 0.6)
+            return (96, 200, 255) if lit and x in (7, 8) else shade(TITANIUM, 0.85 if x == 6 else 0.6 if x < 9 else 0.35)
+        if x in (5, 10) and y in (5, 8, 11):
+            return (96, 200, 255) if lit else shade(COPPER, 0.35)
+        return (240, 240, 250) if (x * 7 + y * 5) % 23 == 0 else (16, 16, 30)
+    return pixel
+
+
+front("supply_cannon_front", cannon(False))
+front("supply_cannon_front_on", cannon(True))
+
+FLARE_RED, POD_RED = (206, 52, 40), (190, 60, 44)
+im = Image.new("RGBA", (16, 16))
+for y in range(6, 16):  # where the model of a torch looks for it
+    for x in (7, 8):
+        im.putpixel((x, y), (*((255, 250, 220) if y == 6 else (255, 190, 90) if y == 7 else (230, 230, 226) if y == 11 else tuple(c - 40 * (x - 7) for c in FLARE_RED)), 255))
+save(im, "supply_flare_lit")
+im = draw("""
+................
+...........yY...
+..........yYYy..
+.........rRYy...
+........rRRr....
+.......rRRr.....
+......wRRr......
+.....rwwr.......
+....rRRw........
+...rRRr.........
+...kRr..........
+....k...........
+................
+................
+................
+................""", colours={**COLOURS, "r": (140, 30, 24), "R": FLARE_RED})
+save(im, "supply_flare", "item")
+
+
+def pod_side(x, y):
+    """A capsule, scorched below, with a red stripe and a hatch."""
+    if y in (0, 15) or x in (0, 15):
+        return shade(TITANIUM, 0.3)
+    if y in (4, 5):
+        return POD_RED
+    if 5 <= x <= 10 and 7 <= y <= 12:
+        return shade(TITANIUM, 0.35) if x in (5, 10) or y in (7, 12) else shade(TITANIUM, 0.95 if x + y < 17 else 0.8)
+    level = 0.8 if (x * 5 + y * 3) % 7 else 0.65
+    return shade(TITANIUM, max(0.15, level - max(0, y - 11 + (x * 3 % 4)) * 0.12))
+
+
+def pod_end(x, y):
+    away = max(abs(x - 7.5), abs(y - 7.5))
+    return shade(TITANIUM, 0.3) if away > 7 else POD_RED if 4 < away < 6 else shade(TITANIUM, 0.8 if away > 2 else 0.45)
+
+
+front("supply_pod", pod_side)
+front("supply_pod_end", pod_end)
+
 CYAN, CYAN_DARK, NIGHT = (96, 232, 226), (30, 116, 128), (14, 22, 34)
 
 

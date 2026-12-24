@@ -17,6 +17,8 @@ import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CableCarStationBlock;
 import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
+import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlock;
+import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
 import io.github.nishiki001.rttc.content.comfort.AquariumBlock;
 import io.github.nishiki001.rttc.content.comfort.CurtainBlock;
@@ -612,6 +614,13 @@ public final class ModBlocks {
 
     public static final DeferredBlock<MatterFabricatorBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
             () -> new MatterFabricatorBlock(electricMachine().lightLevel(s -> s.getValue(MatterFabricatorBlock.LIT) ? 12 : 0)));
+
+    public static final DeferredBlock<SupplyCannonBlock> SUPPLY_CANNON = ModRegistries.BLOCKS.register("supply_cannon",
+            () -> new SupplyCannonBlock(electricMachine().lightLevel(s -> s.getValue(SupplyCannonBlock.LIT) ? 10 : 0)));
+    /** Only a flare places it. */
+    public static final DeferredBlock<SupplyPodBlock> SUPPLY_POD = ModRegistries.BLOCKS.register("supply_pod",
+            () -> new SupplyPodBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1).sound(SoundType.METAL).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(s -> s.getValue(SupplyPodBlock.LANDED) ? 0 : 15)));
 
     public static final DeferredBlock<GaugeBlock> GAUGE = ModRegistries.BLOCKS.register("gauge",
             () -> new GaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(SoundType.COPPER).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));

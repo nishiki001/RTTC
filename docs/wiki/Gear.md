@@ -61,6 +61,8 @@ Above the hotbar it tells how many blocks and machines there are and how the lin
 
 ![A signal flare in the evening](images/flare.png)
 
+Much later, flares like these also call a [Supply Cannon](Supply-Cannon.md).
+
 Makes 4. **"I am here!"** Right-click to shoot it where you look: straight up is best. About 40 blocks up it begins to burn, and sinks slowly for **40 seconds**. Your friends see it from as far as they can see the land, on the [Moon](Moon.md) as well.
 
 - **Dye it** like leather armour. Red is for help, green for "found something": that is up to you.

@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:titanium",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:supply_cannon"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.supply_cannon.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:supply_cannon"
+    },
+    "title": {
+      "translate": "advancements.rttc.supply_cannon.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -10,6 +10,8 @@ import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
+import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlockEntity;
+import io.github.nishiki001.rttc.content.cannon.SupplyPodBlockEntity;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.AquariumBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.GraveBlockEntity;
@@ -479,6 +481,12 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatterFabricatorBlockEntity>> MATTER_FABRICATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("matter_fabricator",
             () -> BlockEntityType.Builder.of(MatterFabricatorBlockEntity::new, ModBlocks.MATTER_FABRICATOR.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupplyCannonBlockEntity>> SUPPLY_CANNON = ModRegistries.BLOCK_ENTITY_TYPES.register("supply_cannon",
+            () -> BlockEntityType.Builder.of(SupplyCannonBlockEntity::new, ModBlocks.SUPPLY_CANNON.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupplyPodBlockEntity>> SUPPLY_POD = ModRegistries.BLOCK_ENTITY_TYPES.register("supply_pod",
+            () -> BlockEntityType.Builder.of(SupplyPodBlockEntity::new, ModBlocks.SUPPLY_POD.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RecyclerBlockEntity>> RECYCLER = ModRegistries.BLOCK_ENTITY_TYPES.register("recycler",
             () -> BlockEntityType.Builder.of(RecyclerBlockEntity::new, ModBlocks.RECYCLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingPadBlockEntity>> CHARGING_PAD = ModRegistries.BLOCK_ENTITY_TYPES.register("charging_pad",
@@ -643,6 +651,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SUPPLY_POD.get(), (pod, side) -> pod.outlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);

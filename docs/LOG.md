@@ -465,3 +465,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a line has the colour of its locomotives, and tracks that several trains share show all of them. Point at a train to see where it goes.
 - **How to get it:** as before.
 - **Not tried by hand:** a very large network.
+
+### Supply Cannon
+- **What:** an upright gun out of coils, 9 blocks high. Light a Supply Flare anywhere in the same world, and it shoots up to nine stacks to you: a bolt into the sky at home, and six seconds later a glowing pod comes down on the flare.
+- **Also:** a shot takes 15 MJ. If the cannon can't shoot, the flare stays in your hand and says why.
+- **How to get it:** titanium. 56 Machine Casings, 24 Copper Windings, 8 Steel Beams, 8 Titanium Shells. Four Signal Flares and a Circuit make four Supply Flares.
+- **Not tried by hand:** a call from thousands of blocks away.

@@ -154,6 +154,8 @@
     "rttc:charging_pad",
     "rttc:electrolysis_hall",
     "rttc:matter_fabricator",
+    "rttc:supply_cannon",
+    "rttc:supply_pod",
     "rttc:white_redstone_cable",
     "rttc:orange_redstone_cable",
     "rttc:magenta_redstone_cable",

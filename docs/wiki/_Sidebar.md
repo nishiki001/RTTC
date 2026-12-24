@@ -59,6 +59,7 @@
 
 ## Getting around
 
+- [Supply Cannon](Supply-Cannon.md)
 - [Zip Line](Zip-Line.md)
 - [Cable Car](Cable-Car.md)
 - [Balloons and Airship](Balloon.md)
