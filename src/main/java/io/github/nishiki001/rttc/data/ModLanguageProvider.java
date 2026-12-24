@@ -1312,6 +1312,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.golf", "Lay the ball on the ground. Hold right-click with the club next to it, longer for a harder stroke, and let go. Sneak to lift the ball over something. Too fast, and it jumps over the hole. The ball counts your holes and strokes: sneak and right-click into the air with it for a new round.");
         add("block.rttc.trampoline", "Trampoline");
         add("jei.rttc.trampoline", "Jump on it: it throws you higher each time, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts. Right-click it with a dye for another colour.");
+        add("block.rttc.swing", "Swing");
+        add("message.rttc.swing.nothing", "Nothing above to hang it from (3 to %s blocks up)");
+        add("message.rttc.swing.how", "Forward: swing higher. Jump: fly off");
+        add("jei.rttc.swing", "Place it under a beam, a branch or anything else, up to 16 blocks above. Right-click to sit down, hold forward to swing higher, and jump to fly off. The longer its ropes, the farther you fly.");
         add("block.rttc.sofa", "Sofa");
         add("block.rttc.sleeping_bag", "Sleeping Bag");
         add("jei.rttc.sleeping_bag", "Sleep through the night anywhere: you still come back to your bed at home when you die. Sneak and right-click with an empty hand to roll it up.");

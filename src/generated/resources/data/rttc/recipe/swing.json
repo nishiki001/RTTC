@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "S S",
+    "S S",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:swing"
+  }
+}

@@ -349,6 +349,7 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
     public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> TRAMPOLINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRAMPOLINE, DyedBlock.item());
+    public static final DeferredItem<BlockItem> SWING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SWING);
     public static final DeferredItem<BedItem> SLEEPING_BAG = ModRegistries.ITEMS.register("sleeping_bag", () -> new BedItem(ModBlocks.SLEEPING_BAG.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> SOFA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOFA, DyedBlock.item());
     public static final DeferredItem<BlockItem> DOMINO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DOMINO, DyedBlock.item());

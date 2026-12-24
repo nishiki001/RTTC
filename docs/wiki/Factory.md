@@ -452,6 +452,22 @@ Any wool will do. They drive **only on a [Disco Floor](#disco-floor) that is swi
 
 Makes 4. Any wool will do. **Jump on it, and it throws you higher each time**, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts, from however high, so it is also good under a [zip line](Zip-Line.md) or a balloon. Dye changes the colour of its edge.
 
+## Swing
+
+![Three swings under a beam](images/swing.png)
+
+| | | |
+|---|---|---|
+| String | | String |
+| String | | String |
+| String | Oak Slab | String |
+
+Any wooden slab will do. **Place it under a beam, a branch or a ceiling**, 3 to 16 blocks below: the ropes reach up by themselves. It swings the way you look when you place it.
+
+- **Right-click** to sit down. Hold the **forward** key, and you swing higher and higher.
+- **Jump** to fly off, as fast as the swing is just then. The best moment is on the way up in front. With longer ropes you fly farther. A [trampoline](#trampoline) or water is a good place to land, because a fall hurts as usual.
+- Sneak to get off without a jump. A wall in its way stops the swing.
+
 ## Sofa
 
 | | | |

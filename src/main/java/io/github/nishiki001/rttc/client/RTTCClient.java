@@ -109,6 +109,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.GRAPPLE_HOOK.get(), GrappleHookRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SOFA_SEAT.get(), NoopRenderer::new);
+            e.registerEntityRenderer(ModEntities.SWING_SEAT.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MAP_BOARD.get(), MapBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NOTICE_BOARD.get(), NoticeBoardRenderer::new);
@@ -116,6 +117,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.SWING.get(), context -> new SwingRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PARCEL_OFFICE.get(), ParcelOfficeRenderer::new);
@@ -239,6 +241,7 @@ public final class RTTCClient {
         }));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(HangGliderLayer.WING);
+            e.register(SwingRenderer.SEAT);
             e.register(RotorRenderer.WaterWheel.WHEEL);
             e.register(HorseMillRenderer.BEAM);
             e.register(RotorRenderer.Windmill.HUB);

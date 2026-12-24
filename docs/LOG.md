@@ -563,3 +563,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the last one gives a redstone signal. Sneak and right-click, and the whole row stands again. They come in every dye colour.
 - **How to get it:** planks and a bone meal make 16.
 - **Tried in the game:** a coloured spiral and a staircase. Not yet: putting up a long row by hand.
+
+### Swing
+- **What:** a swing for under a beam or a tree. Hold forward to swing higher, and jump to fly off.
+- **Also:** its ropes reach up to 16 blocks by themselves, and the longer they are, the farther you fly.
+- **How to get it:** string and a wooden slab.
+- **Tried in the game:** the player swinging up to three and a half blocks high, and three jumps. Not yet: very long ropes, and two players watching each other.

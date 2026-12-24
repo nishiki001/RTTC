@@ -398,6 +398,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         hologramTable();
         starProjector();
         dominoes();
+        swing();
         towerBell();
         fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
@@ -3282,6 +3283,22 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[lit] = model;
         }
         getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
+    /** The renderer draws all of it. */
+    private void swing() {
+        BlockModelBuilder seat = swingSeat("swing", 7), item = swingSeat("swing_item", 1);
+        for (int x : new int[] {1, 14}) {
+            item.element().from(x, 3, 7.5F).to(x + 1, 16, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 1, face.getAxis().isVertical() ? 1 : 13).texture("#rope")).end();
+        }
+        horizontalBlock(ModBlocks.SWING.get(), state -> seat);
+    }
+
+    private BlockModelBuilder swingSeat(String name, float bottom) {
+        BlockModelBuilder seat = models().withExistingParent(name, mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks"))
+                .texture("rope", modLoc("block/rope"));
+        box(seat, "#wood", 0.5F, bottom, 5, 15.5F, bottom + 2, 11);
+        return seat;
     }
 
     /** Two for each step of their fall, leaning about their front edge. */

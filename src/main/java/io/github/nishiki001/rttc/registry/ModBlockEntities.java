@@ -81,6 +81,7 @@ import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.swing.SwingBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlockEntity;
@@ -292,6 +293,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HologramTableBlockEntity::new, ModBlocks.HOLOGRAM_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StarProjectorBlockEntity>> STAR_PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("star_projector",
             () -> BlockEntityType.Builder.of(StarProjectorBlockEntity::new, ModBlocks.STAR_PROJECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SwingBlockEntity>> SWING = ModRegistries.BLOCK_ENTITY_TYPES.register("swing",
+            () -> BlockEntityType.Builder.of(SwingBlockEntity::new, ModBlocks.SWING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeMachineBlockEntity>> COFFEE_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("coffee_machine",

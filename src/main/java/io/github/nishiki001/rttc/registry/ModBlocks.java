@@ -235,6 +235,7 @@ import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
+import io.github.nishiki001.rttc.content.swing.SwingBlock;
 import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
@@ -453,6 +454,8 @@ public final class ModBlocks {
     public static final DeferredBlock<LightningTowerBlock> LIGHTNING_TOWER = ModRegistries.BLOCKS.register("lightning_tower", () -> new LightningTowerBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.LAVA, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<SwingBlock> SWING = ModRegistries.BLOCKS.register("swing",
+            () -> new SwingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noCollission().noOcclusion()));
     public static final DeferredBlock<TrampolineBlock> TRAMPOLINE = ModRegistries.BLOCKS.register("trampoline", () -> new TrampolineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
     public static final DeferredBlock<SleepingBagBlock> SLEEPING_BAG = ModRegistries.BLOCKS.register("sleeping_bag", () -> new SleepingBagBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GraveBlock> GRAVE = ModRegistries.BLOCKS.register("grave", () -> new GraveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 3_600_000).sound(SoundType.STONE).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)));

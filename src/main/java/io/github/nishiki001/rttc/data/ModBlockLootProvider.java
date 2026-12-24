@@ -201,6 +201,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RADAR.get());
         dropSelf(ModBlocks.HOLOGRAM_TABLE.get());
         dropSelf(ModBlocks.STAR_PROJECTOR.get());
+        dropSelf(ModBlocks.SWING.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SPEAKER.get());
         dropWith(ModBlocks.SEQUENCER.get(), ModDataComponents.TUNE.get());

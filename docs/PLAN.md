@@ -475,6 +475,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] J. **Star Projector:** a planetarium, with a sky that turns on the walls of a dark room.
 - [x] K. **Chain Lift Rail:** a chain driven by a shaft pulls carts and trains uphill; also for roller coasters.
 - [x] L. **Dominoes:** rows that fall around corners, over steps and both ways at a branch, with a signal at the end.
+- [x] M. **Swing:** hangs from anything up to 16 blocks above, swings higher with the forward key, and throws you off with a jump.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
