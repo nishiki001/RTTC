@@ -168,6 +168,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ARCADE_MACHINE.get());
         basicItem(ModItems.DART.get());
         simpleBlockItem(ModBlocks.DART_BOARD.get());
+        simpleBlockItem(ModBlocks.GALLERY.get());
+        withExistingParent("pop_up_target", "item/generated").texture("layer0", modLoc("block/pop_up_target"));
         withExistingParent("bowling_pins", modLoc("block/bowling_pins_item"));
         basicItem(ModItems.GOLF_BALL.get());
         handheldItem(ModItems.GOLF_CLUB.get());

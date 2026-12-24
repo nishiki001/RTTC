@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/gallery",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/gallery"
+    },
+    "facing=south": {
+      "model": "rttc:block/gallery",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/gallery",
+      "y": 270
+    }
+  }
+}

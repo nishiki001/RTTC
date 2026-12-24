@@ -412,6 +412,33 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
 
+## Shooting Gallery
+
+![A gallery with ducks, some of them standing](images/gallery.png)
+
+**3 Pop-Up Ducks**
+
+| | | |
+|---|---|---|
+| | Yellow Dye | |
+| Oak Planks | Oak Planks | Oak Planks |
+| Stick | Redstone Dust | Stick |
+
+**Shooting Gallery**
+
+| | | |
+|---|---|---|
+| Red Wool | White Wool | Red Wool |
+| Oak Planks | Redstone Dust | Oak Planks |
+| Oak Planks | Oak Planks | Oak Planks |
+
+Put as many ducks as you like within **16 blocks** of the gallery, high and low. **Right-click the gallery**, and for 30 seconds they stand up here and there and lie down again.
+
+- Snowballs, arrows, [darts](#darts) and everything else that flies knocks them over. A [snowball gun](Snow.md) is made for this.
+- **10 points** a duck, **20** within its first second. Stand at least 4 blocks away.
+- Sneak and right-click for the best eight rounds. A [display board](Control-Room.md#display-board) shows them as well.
+- Right-click a duck to stand it up yourself.
+
 ## Toy Railway
 
 ![A toy train on a table, and two on the floor](images/toy_railway.png)

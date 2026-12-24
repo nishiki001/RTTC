@@ -218,3 +218,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** curves and crossings by themselves, 16 colours, a whistle, redstone stops it.
 - **How to get it:** sticks, iron nuggets, planks, coal and red dye; possible on the first day.
 - **Not tried by hand:** a line of hundreds of rails.
+
+### Shooting Gallery
+- **What:** ducks that stand up and lie down for half a minute, and points for every one you knock over with snowballs, arrows or darts.
+- **Also:** double points for quick ones; the best eight rounds, also on a display board.
+- **How to get it:** planks, wool, redstone and yellow dye.
+- **Not tried by hand:** how hard a round feels.

@@ -385,7 +385,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R21, the hobby room** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
 - [x] A. **Toy railway** for tables and floors, with curves and crossings.
-- [ ] B. **Shooting gallery**: targets that pop up, a button that starts a round, and the best on a display board.
+- [x] B. **Shooting gallery**: targets that pop up, a button that starts a round, and the best on a display board.
 - [ ] C. **Hot tub**: as large as you like, warm from a fire below, better with friends.
 - Not: paintball (nothing to do alone, and rounds that follow players everywhere).
 

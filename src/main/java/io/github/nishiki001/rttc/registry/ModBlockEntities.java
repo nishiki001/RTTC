@@ -25,6 +25,7 @@ import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.DartBoardBlockEntity;
+import io.github.nishiki001.rttc.content.games.GalleryBlockEntity;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
@@ -480,6 +481,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GarlandHookBlockEntity>> GARLAND_HOOK = ModRegistries.BLOCK_ENTITY_TYPES.register("garland_hook",
             () -> BlockEntityType.Builder.of(GarlandHookBlockEntity::new, ModBlocks.GARLAND_HOOK.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalleryBlockEntity>> GALLERY = ModRegistries.BLOCK_ENTITY_TYPES.register("gallery",
+            () -> BlockEntityType.Builder.of(GalleryBlockEntity::new, ModBlocks.GALLERY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DartBoardBlockEntity>> DART_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("dart_board",
             () -> BlockEntityType.Builder.of(DartBoardBlockEntity::new, ModBlocks.DART_BOARD.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

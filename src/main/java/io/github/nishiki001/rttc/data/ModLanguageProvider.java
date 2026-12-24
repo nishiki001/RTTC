@@ -684,6 +684,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.finish_line", "Finish Line");
         add("block.rttc.race_post", "Race Post");
         add("block.rttc.toy_rails", "Toy Rails");
+        add("block.rttc.gallery", "Shooting Gallery");
+        add("block.rttc.pop_up_target", "Pop-Up Duck");
+        add("message.rttc.gallery.busy", "Somebody is shooting. Wait for the next round");
+        add("message.rttc.gallery.no_ducks", "Put up some Pop-Up Ducks within %s blocks");
+        add("message.rttc.gallery.go", "Hit the ducks! You have %s seconds");
+        add("message.rttc.gallery.over", "The round is over: %s points");
+        add("message.rttc.gallery.too_close", "Too close! Stand %s blocks away");
+        add("message.rttc.gallery.points", "%s points, %s seconds left");
+        add("jei.rttc.gallery", "Put Pop-Up Ducks within 16 blocks and right-click the gallery: for 30 seconds they stand up here and there, and lie down again. A hit is worth 10 points, one within the first second 20. Stand at least 4 blocks away. Sneak and right-click for the best rounds, which a display board shows, too.");
+        add("jei.rttc.pop_up_target", "For a Shooting Gallery. Snowballs, arrows, darts and all else that flies knock it over. Right-click stands it up for practice.");
         add("item.rttc.toy_train", "Toy Train");
         add("jei.rttc.toy_rails", "For the floor or a table. They join by themselves, make curves, and cross where four others meet. No minecart fits on them.");
         add("jei.rttc.toy_train", "Right-click toy rails with it. In a ring it drives round and round, on any other line up and down. Dyes paint it, a right-click with an empty hand makes it whistle, and sneak and right-click takes it off. A redstone signal at the place where you put it down stops it.");

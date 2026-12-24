@@ -638,3 +638,4 @@
 - 2026-12-24: **The race gate** extends the block entity of the finish line, so there is one clock for laps. It does nothing until somebody starts a race, and has two posts because paint holds neither on water nor on rails. No checkpoints: friends don't cheat.
 - 2026-12-24: **The toy train** doesn't exist on the server: a block entity knows since when it drives, and each client finds the place on the rails (`ToyLine`). Its rails aren't in vanilla's rail tag, so carts, `RailMap` and `Trains` never see them.
 - 2026-12-24: GameTests that send a **mock player far away** need a batch of their own: it picks up items in other tests. That was the rare failure of `waitsAtFullChest`.
+- 2026-12-24: **The shooting gallery** looks for its ducks only when a round begins, and a duck finds its round when it is hit. Ducks have no block entity. A round isn't saved.

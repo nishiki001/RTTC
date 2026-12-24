@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
+import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -408,6 +409,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         stationClock();
         racePost();
         toyTrain();
+        gallery();
         keypad();
         doorBlockWithRenderType(ModBlocks.STEEL_DOOR.get(), modLoc("block/steel_door_bottom"), modLoc("block/steel_door_top"), "cutout");
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
@@ -2405,6 +2407,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A small one, and nine parts of a big one. */
+    private void gallery() {
+        horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
+        BlockModelBuilder[] ducks = new BlockModelBuilder[2];
+        for (int up = 0; up < 2; up++) {
+            BlockModelBuilder duck = part(up == 1 ? "pop_up_target_up" : "pop_up_target", "rocket_hull").texture("metal", mcLoc("block/spruce_planks")).texture("duck", modLoc("block/pop_up_target")).renderType("cutout");
+            if (up == 1) {
+                box(duck, "#metal", 1, 0, 6, 15, 2, 10);
+                duck.element().from(0, 1, 7.5F).to(16, 16, 8.5F).face(Direction.NORTH).uvs(16, 0, 0, 15).texture("#duck").end().face(Direction.SOUTH).uvs(0, 0, 16, 15).texture("#duck").end().end();
+            } else {
+                box(duck, "#metal", 1, 0, 1, 15, 1, 15);
+                duck.element().from(0, 1.2F, 0).to(16, 1.2F, 16).face(Direction.UP).uvs(16, 16, 0, 0).texture("#duck").end().end();
+            }
+            ducks[up] = duck;
+        }
+        horizontalBlock(ModBlocks.POP_UP_TARGET.get(), state -> ducks[state.getValue(PopUpTargetBlock.UP) ? 1 : 0]);
+    }
+
     private void toyTrain() {
         ModelFile[] rails = new ModelFile[3];
         String[] names = {"toy_rails", "toy_rails_curve", "toy_rails_cross"};

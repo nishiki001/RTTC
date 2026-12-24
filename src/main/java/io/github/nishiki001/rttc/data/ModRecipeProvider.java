@@ -1329,6 +1329,10 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.KEYPAD).pattern("BBB").pattern("PCP").pattern(" R ")
                 .define('B', Items.STONE_BUTTON).define('P', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.POP_UP_TARGET, 3).pattern(" Y ").pattern("PPP").pattern("SRS").define('Y', Tags.Items.DYES_YELLOW).define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GALLERY).pattern("RWR").pattern("PDP").pattern("PPP").define('R', Items.RED_WOOL).define('W', Items.WHITE_WOOL).define('P', ItemTags.PLANKS).define('D', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_duck", has(ModItems.POP_UP_TARGET)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOY_RAILS, 16).pattern("N N").pattern("SSS").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_nugget", has(Tags.Items.NUGGETS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TOY_TRAIN).pattern("CR ").pattern("PPP").pattern("NNN").define('C', ItemTags.COALS).define('R', Tags.Items.DYES_RED).define('P', ItemTags.PLANKS).define('N', Tags.Items.NUGGETS_IRON)
