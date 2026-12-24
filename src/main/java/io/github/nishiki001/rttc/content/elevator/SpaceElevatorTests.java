@@ -9,6 +9,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
@@ -131,6 +132,34 @@ public final class SpaceElevatorTests {
         }).thenWaitUntil(() -> h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) < 6, "should come home")).thenExecute(() -> {
             h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) > 1.5, "beside the tunnel");
             h.getLevel().getServer().getPlayerList().remove(player);
+            clear(h);
+        }).thenSucceed();
+    }
+
+    /** A dock over 1000 blocks away, across chunk borders, where nobody has been for a while. */
+    @GameTest(template = "empty", batch = "elevator_far", timeoutTicks = 1500)
+    public static void elevatorGoesToADockThatIsNotLoaded(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos near = h.absolutePos(TOWER), far = new BlockPos((near.getX() >> 4 << 4) + 1024, near.getY(), (near.getZ() >> 4 << 4) + 13), at = far.subtract(h.absolutePos(BlockPos.ZERO));
+        ElectricTests.build(h, TOWER, ModBlocks.SPACE_ELEVATOR.get());
+        ElectricTests.build(h, at, ModBlocks.ORBITAL_DOCK.get());
+        SpaceElevatorBlockEntity tower = h.getBlockEntity(TOWER);
+        OrbitalDockBlockEntity dock = h.getBlockEntity(at);
+        tower.setTarget(GlobalPos.of(level.dimension(), far));
+        dock.setTarget(GlobalPos.of(level.dimension(), near));
+        tower.energy.set(tower.energy.capacity());
+        tower.openOrClose();
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        h.startSequence().thenWaitUntil(() -> {
+            for (BlockPos corner : new BlockPos[] {far.west(3), far.east(3), far.offset(-3, 0, 6), far.offset(3, 0, 6)}) {
+                h.assertFalse(level.hasChunk(corner.getX() >> 4, corner.getZ() >> 4), "nobody holds these chunks");
+            }
+            h.assertBlockProperty(TOWER, SkyStationBlock.LIT, true);
+        }).thenExecute(() -> {
+            tower.energy.set(tower.energy.capacity());
+            enter(h, player, TOWER_MIDDLE);
+        }).thenWaitUntil(() -> h.assertTrue(fromMiddle(h, player, at.south(3)) < 4, "should arrive at the far dock")).thenExecute(() -> {
+            level.getServer().getPlayerList().remove(player);
             clear(h);
         }).thenSucceed();
     }

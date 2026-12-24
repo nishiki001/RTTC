@@ -191,6 +191,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
         if (far == null || !(far.getBlockEntity(this.target.pos()) instanceof SkyStationBlockEntity other) || !here().equals(other.target)) {
             return null;
         }
+        other.block().multiblock().load(far, other.worldPosition, other.getBlockState().getValue(SkyStationBlock.FACING));
         other.look(far);
         return other;
     }

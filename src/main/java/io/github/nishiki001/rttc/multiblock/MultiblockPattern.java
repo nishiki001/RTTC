@@ -13,6 +13,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -141,6 +142,11 @@ public final class MultiblockPattern {
             }
         }
         return blocks;
+    }
+
+    /** Loads all chunks that it stands in, for a moment. Only for something rare that a player does from afar: {@link #status} by itself never loads any. */
+    public void load(ServerLevel level, BlockPos controller, Direction facing) {
+        forEach(controller, facing, (pos, part) -> level.getChunk(pos));
     }
 
     private Status scan(Level level, BlockPos controller, Direction facing, @Nullable List<Problem> problems) {
