@@ -2,7 +2,10 @@ package io.github.nishiki001.rttc.content.geothermal;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -12,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -98,5 +102,43 @@ public final class GeothermalTests {
         h.assertTrue(HeatExchangerBlock.heat(h.getLevel(), pos.atY(h.getLevel().getMinBuildHeight() + 41)) == 50, "half as much 25 blocks further up");
         h.assertTrue(HeatExchangerBlock.heat(h.getLevel(), pos.atY(200)) == 0, "nothing high above");
         h.succeed();
+    }
+
+    /** The whole way: water down, steam up, through a common pipe into a turbine, and far more power comes out than the pump takes. */
+    @GameTest(template = "empty", batch = "geothermal_power", timeoutTicks = 1200)
+    public static void wellDrivesATurbine(GameTestHelper h) {
+        ElectricTests.build(h, EXCHANGER, ModBlocks.HEAT_EXCHANGER.get());
+        GeothermalWellBlockEntity well = build(h);
+        well.pipes.setStackInSlot(0, new ItemStack(ModItems.WELL_PIPE.get(), 5));
+        well.water.fill(new FluidStack(Fluids.WATER, 4000), DO);
+        EnergyHatchBlockEntity hatch = h.getBlockEntity(WELL.south(2 * GeothermalWellBlock.RADIUS));
+        BlockPos turbine = new BlockPos(-2, PIPE.getY() - 2, 3);
+        ElectricTests.build(h, turbine, ModBlocks.STEAM_TURBINE.get());
+        h.setBlock(turbine, h.getBlockState(turbine).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(turbine.south(SteamTurbineBlock.TERMINAL));
+        for (int x = -2; x <= 0; x++) {
+            BlockPos pos = h.absolutePos(new BlockPos(x, PIPE.getY(), PIPE.getZ()));
+            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pos));
+        }
+        ChunkPos chunk = new ChunkPos(h.absolutePos(turbine)); // it stands outside of the arena, where nothing would run
+        h.getLevel().setChunkForced(chunk.x, chunk.z, true);
+        double[] made = {0};
+        h.onEachTick(() -> {
+            hatch.energy.set(hatch.energy.capacity());
+            made[0] += terminal.energy.energy();
+            terminal.energy.set(0);
+        });
+        int seconds = 40; // it gathers steam and then runs for a while, so it takes some time to see the average
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(made[0] > 0, "the turbine should turn: " + well.describe().getString())).thenIdle(40).thenExecute(() -> made[0] = 0).thenIdle(20 * seconds).thenExecute(() -> {
+            // hot rock without lava makes half of what a turbine takes
+            double watts = made[0] / seconds, expected = TurbineRotor.BRONZE.watts / 2.0;
+            h.assertTrue(Math.abs(watts - expected) < expected / 10, "should make " + expected + " W, makes " + watts + ", " + well.steam.getFluidAmount() + " mB of steam wait in the well");
+            h.assertTrue(watts > 5 * GeothermalWellBlockEntity.WATTS, "and much more than the pump takes");
+            remove(h);
+            for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-3, turbine.getY() - 1, 3), new BlockPos(0, PIPE.getY(), 6))) {
+                h.setBlock(pos, Blocks.AIR);
+            }
+            h.getLevel().setChunkForced(chunk.x, chunk.z, false);
+        }).thenSucceed();
     }
 }

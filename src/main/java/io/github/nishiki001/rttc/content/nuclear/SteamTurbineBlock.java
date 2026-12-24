@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 public class SteamTurbineBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<TurbineRotor> ROTOR = EnumProperty.create("rotor", TurbineRotor.class);
-    static final int TERMINAL = 3; // blocks behind the controller
+    public static final int TERMINAL = 3; // blocks behind the controller
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MMM", "MMM", "MMM", "MMM")
             .layer("XTX", "G.G", "G.G", "XCX")

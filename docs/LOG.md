@@ -440,7 +440,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a derrick over a deep hole. It lowers pipes to a heat exchanger at the bottom of the world, pumps water down and gets steam back, up to enough for one steam turbine. A plume shows that it works.
 - **Also:** the deeper the hotter, and lava around the exchanger doubles it. A steam drill makes just the right hole. The pipes come up again at the press of a button.
 - **How to get it:** two pumps, steel and a circuit; 26 bronze casings for the exchanger, and well pipes out of steel and copper.
-- **Not tried by hand:** a whole one in a survival world, from drilling to the turbine.
+- **Not tried by hand:** a whole one in a survival world, from drilling to the turbine. (A test joins it to a turbine: hot rock without lava makes about 47 kW, and the pump takes 5.)
 
 ### Evaporator
 - **What:** a pan between mirrors in which the sun boils water down to brine. The Electrolyzer makes sodium of that, 2 out of a bucket.
