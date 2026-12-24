@@ -42,7 +42,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a glass building around one large comb, for 4 swarms and 6 frames. With 400 W two sliders make it cold, mild or hot, and dry, fresh or damp, and then the bees work day and night.
 - **Also:** nine new kinds of bees that live only there. Their combs have coal, raw iron, raw copper, quartz, redstone, raw gold, diamonds, raw uranium or ender pearls in them.
 - **How to get it:** two Bee Towers, steel and circuits; 58 Treated Planks, glass, honeycomb blocks and bronze casings for the building.
-- **Not tried by hand:** breeding the whole family tree from wild bees to Void Bees.
+- **Checked since:** a test breeds all 13 new kinds in one building, each from bees that are there already. Void Bees take ten pairs, so 50 minutes; the wiki said twelve.
 
 ### Core Laser
 - **What:** a tower that burns a narrow shaft to bedrock with a red beam and then brings up ore forever, up to 4 finds a second with 2 MW. Each dimension has other ores, the Moon and Mars too. An ore in its slot makes it find more of that.

@@ -150,7 +150,7 @@ It takes **5 minutes** of work, and the parents stay.
 - **In a Bee Tower:** put two swarms in. The young one lies among the combs. The next one comes when you, a pipe or a hopper took that out. With only one swarm in it, the second parent may live in another hive within 5 blocks.
 - **In simple hives:** two hives with bees and an empty one, all within 5 blocks of each other. The young bees move into the empty one.
 
-**Two breeds that go together** make the new one from the table, and **two of the same** another swarm of that breed. Others, such as Forest and Golden, don't have young ones. The screen shows who is coming and how far it is. Keep other hives further away, or the wrong pair may use the empty one.
+**Two breeds that go together** make the new one from the table, and **two of the same** another swarm of that breed. Others, such as Meadow and Dusk, don't have young ones, and some pairs only in a [Grand Apiary](#bees-that-dig). The screen shows who is coming and how far it is. Keep other hives further away, or the wrong pair may use the empty one.
 
 ## Grand Apiary
 
@@ -190,7 +190,7 @@ These are bred **and work only in a Grand Apiary**. Everything else is as in a B
 | Fallout | Ember and Gilded | hot | fresh | Raw Uranium, 10 of 100 |
 | Void | Dusk and Crystal | cold | damp | Ender Pearl, 10 of 100 |
 
-From wild bees to **Void Bees** it takes twelve pairs, so an hour of breeding.
+From wild bees to **Void Bees** it takes ten pairs, so 50 minutes of breeding: Orchard, Golden, Dusk, Royal, Smoky, Rusty, Frost, Ember, Crystal, Void. One swarm of each is enough, as the parents stay.
 
 **Frost and Ember Bees** like opposite climates. Set it to *Mild*, and both work at half speed; with an **Insulated Frame** both work at full speed.
 
