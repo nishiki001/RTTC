@@ -381,6 +381,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         passengerTube();
         coffeeMachine();
         hologramTable();
+        fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
         raidSiren();
@@ -3162,6 +3163,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** A tube on three legs. Its eyepiece is at the front. */
     /** The renderer draws all that moves: arms from the middle to the right, and what is at their ends from the middle. */
+    private void fountainJet() {
+        BlockModelBuilder model = part("fountain_jet", "bronze_casing").texture("copper", mcLoc("block/copper_block"));
+        box(model, "#copper", 4, 0, 4, 12, 3, 12);
+        box(model, "#copper", 6, 3, 6, 10, 9, 10);
+        simpleBlock(ModBlocks.FOUNTAIN_JET.get(), model);
+    }
+
     private void hologramTable() {
         ModelFile[] models = new ModelFile[2];
         for (int lit = 0; lit < 2; lit++) {

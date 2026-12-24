@@ -514,3 +514,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** right-click it to see 48, 96 or 192 blocks. It costs the server nothing.
 - **How to get it:** a radar, a laser projector, circuits and steel, so in the electric age.
 - **Tried in the game:** in a room with hills, woods and lakes around it. Not yet: with your shader.
+
+### Fountain Jet
+- **What:** put it in a pool, and it shoots water up to 15 blocks high, as high as its redstone signal is strong.
+- **Also:** dye gives it a coloured light, and with a sequencer you can make a water show to music.
+- **How to get it:** copper plates, glowstone and redstone, four at a time.
+- **Tried in the game:** a pool with 21 of them, by day and by night. Not yet: a show with the sequencer.

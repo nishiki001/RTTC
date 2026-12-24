@@ -62,6 +62,7 @@ import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.fountain.FountainJetBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlockEntity;
@@ -539,6 +540,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RacePostBlockEntity::new, ModBlocks.RACE_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FinishLineBlockEntity>> FINISH_LINE = ModRegistries.BLOCK_ENTITY_TYPES.register("finish_line",
             () -> BlockEntityType.Builder.of(FinishLineBlockEntity::new, ModBlocks.FINISH_LINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FountainJetBlockEntity>> FOUNTAIN_JET = ModRegistries.BLOCK_ENTITY_TYPES.register("fountain_jet",
+            () -> BlockEntityType.Builder.of(FountainJetBlockEntity::new, ModBlocks.FOUNTAIN_JET.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaserProjectorBlockEntity>> LASER_PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("laser_projector",
             () -> BlockEntityType.Builder.of(LaserProjectorBlockEntity::new, ModBlocks.LASER_PROJECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GarlandHookBlockEntity>> GARLAND_HOOK = ModRegistries.BLOCK_ENTITY_TYPES.register("garland_hook",

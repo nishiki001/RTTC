@@ -983,6 +983,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.radar.no_power", "No power");
         add("message.rttc.radar.nothing", "No monsters");
         add("message.rttc.radar.monsters", "Monsters: %s, the closest is %s blocks away");
+        add("block.rttc.fountain_jet", "Fountain Jet");
+        add("jei.rttc.fountain_jet", "Put it in a pool. It shoots the water as many blocks up as its redstone signal is strong. Dye colours its light.");
         add("block.rttc.hologram_table", "Hologram Table");
         add("message.rttc.hologram_table.shows", "Shows %1$s x %1$s blocks");
         add("message.rttc.hologram_table.no_power", "No power");

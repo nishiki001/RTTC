@@ -262,6 +262,25 @@ Makes 4, already filled, and you keep the bucket. It shines, a little less than 
 
 They need no food, and in here they never grow up or breed.
 
+## Fountain Jet
+
+![Fountains of many colours at night](images/fountain.png)
+
+**4 Fountain Jets**
+
+| | | |
+|---|---|---|
+| | Copper Plate | |
+| Copper Plate | Glowstone Dust | Copper Plate |
+| Copper Plate | Redstone Dust | Copper Plate |
+
+Put it **into the water of a pool**. It shoots the water **as many blocks up as its redstone signal is strong**, up to 15, and stops at a ceiling.
+
+- **Right-click it with dye**, and it shines in that colour. White is plain water.
+- The signal comes best from below: redstone under the floor of the pool. The further away from the lever, the lower the jet.
+- For a **water show**, let a [Sequencer](#sequencer) switch them on and off to the music.
+- It uses no water, and nobody gets hurt by it.
+
 ## Paintings
 
 ![Our six paintings](images/paintings.png)

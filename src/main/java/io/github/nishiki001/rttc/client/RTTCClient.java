@@ -129,6 +129,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.FOUNTAIN_JET.get(), context -> new FountainJetRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.LIGHTHOUSE.get(), context -> new LighthouseRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
@@ -337,6 +338,7 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
         FlashPayload.clientHandler = FlashRenderer::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
+        NeoForge.EVENT_BUS.addListener(FountainJetRenderer::afterWater);
         LinePayload.clientHandler = LineRenderer::show;
         NeoForge.EVENT_BUS.addListener(LineRenderer::render);
         modBus.addListener(ClassicLook::wrapModels);

@@ -103,6 +103,7 @@ import io.github.nishiki001.rttc.content.fluid.FloodGateBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
+import io.github.nishiki001.rttc.content.fountain.FountainJetBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlock;
@@ -459,6 +460,8 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS).noOcclusion());
     public static final DeferredBlock<BowlingPinsBlock> BOWLING_PINS = ModRegistries.BLOCKS.register("bowling_pins", () -> new BowlingPinsBlock(treatedWood().strength(1).noOcclusion().noCollission()));
     public static final DeferredBlock<ArcadeMachineBlock> ARCADE_MACHINE = ModRegistries.BLOCKS.register("arcade_machine", () -> new ArcadeMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)));
+    public static final DeferredBlock<FountainJetBlock> FOUNTAIN_JET = ModRegistries.BLOCKS.register("fountain_jet",
+            () -> new FountainJetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2).sound(SoundType.COPPER).noOcclusion().lightLevel(state -> FountainJetBlock.height(state) > 0 ? 12 : 0)));
     public static final DeferredBlock<LaserProjectorBlock> LASER_PROJECTOR = ModRegistries.BLOCKS.register("laser_projector", () -> new LaserProjectorBlock(electricMachine().lightLevel(state -> state.getValue(LaserProjectorBlock.POWERED) ? 7 : 0)));
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = ModRegistries.BLOCKS.register("sprinkler", () -> new SprinklerBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<WhistleBlock> WHISTLE = ModRegistries.BLOCKS.register("whistle", () -> new WhistleBlock(steamMachine().noOcclusion()));

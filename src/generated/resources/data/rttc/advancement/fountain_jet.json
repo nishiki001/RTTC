@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:fountain_jet",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fountain_jet.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:fountain_jet"
+    },
+    "title": {
+      "translate": "advancements.rttc.fountain_jet.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

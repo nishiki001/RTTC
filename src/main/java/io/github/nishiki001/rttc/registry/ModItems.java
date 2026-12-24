@@ -457,6 +457,7 @@ public final class ModItems {
     public static final DeferredItem<WeatherRocketItem> SUNSHINE_ROCKET = ModRegistries.ITEMS.registerItem("sunshine_rocket", p -> new WeatherRocketItem(p, false));
     public static final DeferredItem<WeatherRocketItem> STORM_ROCKET = ModRegistries.ITEMS.registerItem("storm_rocket", p -> new WeatherRocketItem(p, true));
     public static final DeferredItem<BlockItem> GARLAND_HOOK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GARLAND_HOOK);
+    public static final DeferredItem<BlockItem> FOUNTAIN_JET = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FOUNTAIN_JET, DyedBlock.item());
     public static final DeferredItem<BlockItem> LASER_PROJECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LASER_PROJECTOR, DyedBlock.item());
     public static final DeferredItem<BlockItem> DART_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DART_BOARD), BOWLING_PINS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOWLING_PINS);
     public static final DeferredItem<BlockItem> GALLERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GALLERY), POP_UP_TARGET = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POP_UP_TARGET);

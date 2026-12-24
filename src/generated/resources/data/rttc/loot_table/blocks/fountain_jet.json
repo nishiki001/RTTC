@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "rttc:fountain_jet",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "colour"
+              ]
+            }
+          ],
+          "name": "rttc:fountain_jet"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rttc:blocks/fountain_jet"
+}
