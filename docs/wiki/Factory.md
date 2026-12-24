@@ -397,6 +397,18 @@ The [Woodworking Bench](#parquet) makes these out of two kinds of planks, too. T
 
 Right-click it to switch it, or use redstone.
 
+**Lava Lamp**
+
+![Lava lamps](images/lava_lamps.png)
+
+| | | |
+|---|---|---|
+| | Iron Plate | |
+| | Glass | |
+| | Torch | |
+
+There is no lava in it, only wax that goes up and down. It is dimmer than a table lamp, and works just like one.
+
 **Curtain** (makes 6)
 
 | | | |
@@ -407,7 +419,7 @@ Right-click it to switch it, or use redstone.
 
 Click at a wall or window to hang one there, and at another curtain to hang one beside or under it. A right-click draws all that hang together, and so does a redstone signal at any of them.
 
-Any wool does for both. Right-click a lamp or a curtain with a dye to give it another colour.
+Any wool does for both. Right-click a lamp, a lava lamp or a curtain with a dye to give it another colour.
 
 ## Sequencer
 

@@ -1568,6 +1568,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.table", "Table");
         add("block.rttc.cupboard", "Cupboard");
         add("block.rttc.table_lamp", "Table Lamp");
+        add("block.rttc.lava_lamp", "Lava Lamp");
         add("block.rttc.telescope", "Telescope");
         add("block.rttc.street_lamp", "Street Lamp");
         add("block.rttc.lighthouse", "Lighthouse Lamp");
@@ -1604,6 +1605,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.table", "Made at a woodworking bench out of two kinds of planks. Several side by side are one large table.");
         add("jei.rttc.cupboard", "Made at a woodworking bench out of four planks of each kind. Holds as much as a chest.");
         add("jei.rttc.table_lamp", "Right-click or a redstone signal switches it. Dye gives it another colour.");
+        add("jei.rttc.lava_lamp", "Contains no lava. Right-click or a redstone signal switches it. Dye gives it another colour.");
         add("jei.rttc.curtain", "Hang it at a window, and more beside or under it. Right-click or a redstone signal draws all of them. Dye gives it another colour.");
         add("block.rttc.woodworking_bench", "Woodworking Bench");
         add("jei.rttc.woodworking_bench", "Put in two kinds of planks and choose what to make: parquet in twelve patterns, chairs, tables and cupboards. Twice the same kind works, too.");

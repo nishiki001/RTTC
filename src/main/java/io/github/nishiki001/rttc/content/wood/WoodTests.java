@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -162,7 +163,16 @@ public final class WoodTests {
     /** By hand and by redstone. */
     @GameTest(template = "empty")
     public static void tableLampSwitches(GameTestHelper h) {
-        h.setBlock(AT, ModBlocks.TABLE_LAMP.get());
+        lampSwitches(h, ModBlocks.TABLE_LAMP.get());
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaLampSwitches(GameTestHelper h) {
+        lampSwitches(h, ModBlocks.LAVA_LAMP.get());
+    }
+
+    private static void lampSwitches(GameTestHelper h, Block lamp) {
+        h.setBlock(AT, lamp);
         h.useBlock(AT);
         h.assertBlockProperty(AT, TableLampBlock.LIT, false);
         h.setBlock(AT.east(), Blocks.REDSTONE_BLOCK);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/lava_lamp"
+    },
+    "lit=true": {
+      "model": "rttc:block/lava_lamp_on"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """A grave and a sleeping bag. No arguments."""
+import json
+import math
 import random
 from pathlib import Path
 
@@ -81,3 +83,34 @@ SHEET = """
 ................
 ................"""
 drawn(SHEET, {"#": (110, 92, 58), "p": (240, 230, 204), "d": (200, 186, 150), "r": (196, 52, 44), "R": (110, 20, 18), "k": (92, 82, 70)}).save(OUT / "item/train_schedule.png", optimize=True)
+
+# what is in a lava lamp: grey, the game gives it its colour. Each drop goes around once or twice until it all begins again
+FRAMES = 48
+DROPS = [(7.0, 1.35, 1, 0.0), (9.2, 1.2, 1, 0.45), (7.9, 0.8, 2, 0.2)]  # x, size, rounds, start
+
+
+def wax(frame):
+    im = Image.new("RGBA", (16, 16), (92, 92, 92, 255))
+    for y in range(16):
+        for x in range(16):
+            heat = 0.35 / max(0.2, 11.4 - y) if y < 12 else 2  # what lies at the bottom, and a bit at the top
+            heat += 0.15 / max(0.3, y - 2.5)
+            for at, size, rounds, start in DROPS:
+                height = 7.3 + 4.2 * math.cos(2 * math.pi * (rounds * frame / FRAMES + start))
+                heat += size ** 2 / ((x + 0.5 - at) ** 2 + ((y + 0.5 - height) * 0.85) ** 2 + 0.3)
+            value = 255 if heat > 1.5 else 215 if heat > 0.85 else 122 if heat > 0.6 else 84
+            im.putpixel((x, y), (value, value, value, 255))
+    return im
+
+
+strip = Image.new("RGBA", (16, 16 * FRAMES))
+for frame in range(FRAMES):
+    strip.paste(wax(frame), (0, 16 * frame))
+strip.save(OUT / "block/lava_lamp.png", optimize=True)
+(OUT / "block/lava_lamp.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 4, "interpolate": True}}) + "\n")
+off = Image.new("RGBA", (16, 16), (86, 86, 86, 255))
+for y in range(10, 16):
+    for x in range(16):
+        value = 128 if y > 10 else 108 if (x * 7) % 5 < 3 else 86
+        off.putpixel((x, y), (value, value, value, 255))
+off.save(OUT / "block/lava_lamp_off.png", optimize=True)

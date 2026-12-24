@@ -345,6 +345,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.PARQUET.forEach(this::parquet);
         furniture();
         tableLamp();
+        lavaLamp();
         present();
         curtain();
         simpleBlock(ModBlocks.WOODWORKING_BENCH.get(), models().cubeBottomTop("woodworking_bench", modLoc("block/woodworking_bench_side"), mcLoc("block/spruce_planks"), modLoc("block/woodworking_bench_top")));
@@ -1170,6 +1171,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(present, "#ribbon", strip[0], strip[1], strip[2], strip[3], strip[4], strip[5]);
         }
         getVariantBuilder(ModBlocks.PRESENT.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(present).build(), DyedBlock.COLOUR);
+    }
+
+    /** A bottle between a foot and a cap of metal. */
+    private void lavaLamp() {
+        ModelFile[] lamps = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder lamp = cloth(lit == 0 ? "lava_lamp" : "lava_lamp_on", lit == 0 ? "rttc:block/lava_lamp_off" : "rttc:block/lava_lamp");
+            box(lamp, "#cloth", 5, 4, 5, 11, 9, 11);
+            box(lamp, "#cloth", 6, 9, 6, 10, 13, 10);
+            tint(lamp);
+            for (int i = 0; lit == 1 && i < lamp.getElementCount(); i++) {
+                lamp.element(i).emissivity(15, 15).shade(false);
+            }
+            lamp.texture("metal", mcLoc("block/iron_block"));
+            box(lamp, "#metal", 5, 0, 5, 11, 1, 11);
+            box(lamp, "#metal", 6, 1, 6, 10, 3, 10);
+            box(lamp, "#metal", 4.5F, 3, 4.5F, 11.5F, 4, 11.5F);
+            box(lamp, "#metal", 6.5F, 13, 6.5F, 9.5F, 15, 9.5F);
+            lamps[lit] = lamp;
+        }
+        getVariantBuilder(ModBlocks.LAVA_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
     }
 
     private void tableLamp() {

@@ -653,3 +653,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** animals and monsters on the rails fly aside, unhurt. A handcar is strong enough to push it, and it takes dye.
 - **How to get it:** a minecart and six iron plates.
 - **Tried in the game:** with a handcar through a field of snow, past a sheep. Not yet: with a locomotive at full speed.
+
+### Lava Lamp
+- **What:** a lamp with coloured wax that goes up and down, in all 16 colours.
+- **Also:** right-click or redstone switches it, as with the table lamp. It is dimmer.
+- **How to get it:** an iron plate, glass and a torch, then dye.
+- **Tried in the game:** a shelf full, lit and one dark.
