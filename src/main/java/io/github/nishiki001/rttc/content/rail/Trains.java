@@ -358,6 +358,13 @@ public final class Trains {
                 .sorted(Comparator.comparingInt(Timetable.Visitor::ticks)).toList();
     }
 
+    /** Where a train is, and the colour of its locomotive or, without one, of nothing. */
+    record Place(Vec3 at, int color) {}
+
+    static Stream<Place> places(ServerLevel level) {
+        return of(level).trains.stream().map(train -> new Place(train.carts.getFirst().position(), train.carts.stream().filter(Locomotive.class::isInstance).mapToInt(c -> ((Locomotive) c).color()).findFirst().orElse(0)));
+    }
+
     /** Whether another train stands in that station or is on its way there. */
     static boolean isTaken(MinecraftServer server, GlobalPos station, Train but) {
         for (ServerLevel level : server.getAllLevels()) { // one may be on its way from another dimension

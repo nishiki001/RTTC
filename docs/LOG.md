@@ -159,3 +159,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** trains from other dimensions are on it, too.
 - **How to get it:** link any display board to a named Station Rail; the trains need schedules.
 - **Not tried by hand:** a busy station with many trains.
+
+### Rail Map
+- **What:** a wall of up to 8 x 5 boards that shows the whole railway: lines, stations, portals, and every train as a moving dot in its colour.
+- **Also:** it draws itself from where trains drive. A right-click shows the next dimension.
+- **How to get it:** Steel Plates, a Glass Pane, Glowstone Dust, an Empty Map and a Circuit make four.
+- **Not tried by hand:** a very large network over thousands of blocks.

@@ -71,6 +71,7 @@ import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
+import io.github.nishiki001.rttc.machine.HangingBlock;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.registry.Liquid;
@@ -390,7 +391,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
         factory();
         gauge();
-        displayBoard();
+        board(ModBlocks.DISPLAY_BOARD.get(), "display_board");
+        board(ModBlocks.MAP_BOARD.get(), "map_board");
         chargingPad();
         alarm();
         radio();
@@ -2359,10 +2361,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return model;
     }
 
-    private void displayBoard() {
-        BlockModelBuilder model = part("display_board", "machine_casing").texture("front", modLoc("block/display_board"));
+    private void board(HangingBlock block, String name) {
+        BlockModelBuilder model = part(name, "machine_casing").texture("front", modLoc("block/" + name));
         model.element().from(0, 0, 14).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
-        directional(ModBlocks.DISPLAY_BOARD.get(), model);
+        directional(block, model);
     }
 
     /** A small one, and nine parts of a big one. */

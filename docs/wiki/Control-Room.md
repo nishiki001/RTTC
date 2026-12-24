@@ -22,6 +22,27 @@ Shows in big glowing numbers what a [gauge](Gauge.md) would: the pressure of a b
 - Right-click the board for the exact numbers.
 - While the machine is in a part of the world that isn't loaded, the board keeps its last number.
 
+## Rail Map
+
+![Three trains on a wall of rail maps](images/map_board.png)
+
+**4 Rail Maps**
+
+| | | |
+|---|---|---|
+| Steel Plate | Glass Pane | Steel Plate |
+| Glowstone Dust | Empty Map | Glowstone Dust |
+| Steel Plate | Circuit | Steel Plate |
+
+Your whole railway on the wall. Hang several side by side and above each other, up to **8 wide and 5 high**, and they are one big map.
+
+- **Lines** are all tracks where a train has driven. There is nothing to set up: let a train drive once, and its way is on the map. Tracks that no train has used for 20 days disappear.
+- **Stations** with a [name](Trains.md#schedules) are green, [portals](Trains.md#through-portals) that trains know are purple.
+- **Trains** are the dots that move, each in the colour of its locomotive.
+- **North is up**, and the map always fits everything there is.
+- A right-click shows the **next dimension** with a railway.
+- Only trains count: carts that are coupled, or a locomotive. A single minecart isn't on the map.
+
 ## Alarm
 
 | | | |

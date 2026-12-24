@@ -268,6 +268,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.GAUGE.get());
                         out.accept(ModItems.DISPLAY_BOARD.get());
+                        out.accept(ModItems.MAP_BOARD.get());
                         out.accept(ModItems.ALARM.get());
                         out.accept(ModItems.STATION_CLOCK.get());
                         out.accept(ModItems.STEEL_DOOR.get());

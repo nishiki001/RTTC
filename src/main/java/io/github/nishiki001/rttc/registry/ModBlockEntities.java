@@ -33,6 +33,7 @@ import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
+import io.github.nishiki001.rttc.content.rail.MapBoardBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
@@ -486,6 +487,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(KeypadBlockEntity::new, ModBlocks.KEYPAD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DisplayBoardBlockEntity>> DISPLAY_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("display_board",
             () -> BlockEntityType.Builder.of(DisplayBoardBlockEntity::new, ModBlocks.DISPLAY_BOARD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MapBoardBlockEntity>> MAP_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("map_board",
+            () -> BlockEntityType.Builder.of(MapBoardBlockEntity::new, ModBlocks.MAP_BOARD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO = ModRegistries.BLOCK_ENTITY_TYPES.register("radio",
             () -> BlockEntityType.Builder.of(RadioBlockEntity::new, ModBlocks.RADIO.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

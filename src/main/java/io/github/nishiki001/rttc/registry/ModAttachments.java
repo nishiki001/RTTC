@@ -61,10 +61,11 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Trains>> TRAINS =
             ModRegistries.ATTACHMENT_TYPES.register("trains", () -> AttachmentType.builder(level -> new Trains((ServerLevel) level)).build());
 
-    /** Server levels only, not saved. */
     /** Only while the server runs: whatever makes air says so again. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<AirSupplies>> AIR_SUPPLIES =
             ModRegistries.ATTACHMENT_TYPES.register("air_supplies", () -> AttachmentType.builder(AirSupplies::new).build());
+
+    /** Server levels only, not saved. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Timetable>> TIMETABLE =
             ModRegistries.ATTACHMENT_TYPES.register("timetable", () -> AttachmentType.builder(Timetable::new).build());
 

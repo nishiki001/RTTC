@@ -548,6 +548,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.DISPLAY_BOARD, 2).pattern("SPS").pattern("LGL").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('G', ModItems.GAUGE).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAP_BOARD, 4).pattern("SPS").pattern("LML").pattern("SCS")
+                .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('M', Items.MAP).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RAID_SIREN).pattern("CNC").pattern(" L ").pattern("III").define('C', ModTags.COPPER_PLATES).define('N', Items.NOTE_BLOCK).define('L', Items.LEVER).define('I', ModTags.IRON_PLATES)
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.ALARM).pattern(" R ").pattern("SNS").pattern("SCS")

@@ -57,6 +57,7 @@ import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
+import io.github.nishiki001.rttc.content.rail.MapBoardBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
@@ -594,6 +595,8 @@ public final class ModBlocks {
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
     public static final DeferredBlock<DisplayBoardBlock> DISPLAY_BOARD = ModRegistries.BLOCKS.register("display_board",
             () -> new DisplayBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<MapBoardBlock> MAP_BOARD = ModRegistries.BLOCKS.register("map_board",
+            () -> new MapBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<AlarmBlock> ALARM = ModRegistries.BLOCKS.register("alarm",
             () -> new AlarmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(AlarmBlock.POWERED) ? 9 : 0)));

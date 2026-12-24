@@ -1036,6 +1036,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.display_board.first", "Now hang it up, up to %s blocks away");
         add("message.rttc.display_board.too_far", "That is too far away: %s blocks at most");
         add("jei.rttc.display_board", "Shows what a gauge would, in big numbers. It measures the block it hangs on. To show something else, sneak and right-click that first, then hang the board up to 64 blocks away.");
+        add("block.rttc.map_board", "Rail Map");
+        add("message.rttc.map_board.empty", "No train has driven here yet");
+        add("jei.rttc.map_board", "Shows all tracks where trains have driven, all named stations, portals, and where every train is right now. Hang up to 8 x 5 of them side by side for one big map. A right-click shows the next dimension.");
         add("block.rttc.alarm", "Alarm");
         add("message.rttc.alarm.0", "Siren");
         add("message.rttc.alarm.1", "Klaxon");

@@ -20,6 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -81,6 +82,9 @@ final class Train {
     private int waitsFor;
 
     final Autopilot autopilot;
+
+    /** The last one that {@link Tracks} has heard of. */
+    private long square = ChunkPos.INVALID_CHUNK_POS;
 
     /** It stands at a signal that lets nobody through this way. */
     private boolean wrongWay;
@@ -177,6 +181,12 @@ final class Train {
             return 0;
         }
         this.way.addFirst(first.position());
+        long square = Tracks.square(first.blockPosition());
+        if (square != this.square) {
+            this.square = square;
+            ServerLevel level = (ServerLevel) first.level();
+            Tracks.of(level).drives(square, level.getGameTime());
+        }
         return moved;
     }
 

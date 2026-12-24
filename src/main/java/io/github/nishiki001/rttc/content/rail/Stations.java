@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.rail;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +38,10 @@ final class Stations extends SavedData {
     /** In all dimensions, each once, sorted. */
     static List<String> all(MinecraftServer server) {
         return StreamSupport.stream(server.getAllLevels().spliterator(), false).flatMap(level -> of(level).names.values().stream()).distinct().sorted(String.CASE_INSENSITIVE_ORDER).toList();
+    }
+
+    Map<BlockPos, String> all() {
+        return Collections.unmodifiableMap(this.names);
     }
 
     @Nullable

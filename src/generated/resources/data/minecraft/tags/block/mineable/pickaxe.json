@@ -150,6 +150,7 @@
     "rttc:gauge",
     "rttc:barbed_wire",
     "rttc:display_board",
+    "rttc:map_board",
     "rttc:alarm",
     "rttc:power_pole",
     "rttc:station_clock",

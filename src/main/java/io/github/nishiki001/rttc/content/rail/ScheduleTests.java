@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.stream.Stream;
@@ -518,5 +519,67 @@ public final class ScheduleTests {
             h.assertTrue(announced[0], "should have been announced");
             h.assertTrue(Timetable.read(h.getLevel(), h.absolutePos(new BlockPos(0, Y, 3))).list().isEmpty(), "goes there only after that");
         });
+    }
+
+    /** A train draws its line on the map, and the map knows where it is. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void mapShowsLinesAndTrains(GameTestHelper h) {
+        TrainTests.line(h);
+        station(h, new BlockPos(7, Y, 3), RailShape.EAST_WEST, "map one");
+        MapBoardBlockEntity board = mapWall(h, 2, 1);
+        SteamLocomotive locomotive = locomotive(h, 1.5, 3);
+        locomotive.setColor(5);
+        locomotive.start(EAST);
+        long first = Tracks.square(h.absolutePos(new BlockPos(3, Y, 3))), last = Tracks.square(h.absolutePos(new BlockPos(6, Y, 3)));
+        h.succeedWhen(() -> {
+            List<Long> squares = new ArrayList<>();
+            Tracks.of(h.getLevel()).forEach(h.getLevel().getGameTime(), squares::add);
+            h.assertTrue(squares.contains(first) && squares.contains(last), "should have noted the line");
+            board.turnPage(h.getLevel());
+            while (!board.chart().dimension().equals(h.getLevel().dimension())) {
+                board.turnPage(h.getLevel()); // other tests may have a railway elsewhere
+            }
+            h.assertTrue(board.chart().stations().stream().anyMatch(s -> s.name().equals("map one")), "should show the station, but has " + board.chart().stations().size() + " of " + Stations.of(h.getLevel()).all().size() + ", " + Stations.of(h.getLevel()).all().containsValue("map one"));
+            h.assertTrue(!board.chart().lines().isEmpty() && board.chart().wide() <= 2 * MapBoardBlockEntity.CELLS && board.chart().high() <= MapBoardBlockEntity.CELLS, "should fit, but " + board.chart());
+            h.assertTrue(board.trains().stream().anyMatch(dot -> dot.color() == 5), "should show the train");
+        });
+    }
+
+    private static MapBoardBlockEntity mapWall(GameTestHelper h, int wide, int high) {
+        BlockState board = ModBlocks.MAP_BOARD.get().defaultBlockState().setValue(MapBoardBlock.FACING, Direction.SOUTH);
+        for (int x = 0; x < wide; x++) {
+            for (int y = 0; y < high; y++) {
+                h.setBlock(1 + x, Y + y, 0, Blocks.STONE);
+                h.setBlock(new BlockPos(1 + x, Y + y, 1), board);
+            }
+        }
+        return h.getBlockEntity(new BlockPos(1, Y, 1));
+    }
+
+    /** The one at the bottom left draws for all, and another one when that is gone. */
+    @GameTest(template = EMPTY)
+    public static void mapBoardsAreOneMap(GameTestHelper h) {
+        MapBoardBlockEntity first = mapWall(h, 3, 2);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(new MapBoardBlock.Size(3, 2).equals(first.size()), "3 x 2, not " + first.size());
+            h.assertTrue(h.<MapBoardBlockEntity>getBlockEntity(new BlockPos(2, Y + 1, 1)).size() == null, "only one draws");
+            h.setBlock(new BlockPos(1, Y, 1), Blocks.AIR);
+            h.runAfterDelay(5, () -> {
+                h.assertTrue(new MapBoardBlock.Size(2, 2).equals(h.<MapBoardBlockEntity>getBlockEntity(new BlockPos(2, Y, 1)).size()), "the rest without what sticks out");
+                h.succeed();
+            });
+        });
+    }
+
+    /** What no train uses any more vanishes from the map. */
+    @GameTest(template = EMPTY)
+    public static void oldTracksAreForgotten(GameTestHelper h) {
+        Tracks tracks = new Tracks();
+        tracks.drives(1, 0);
+        tracks.drives(2, Tracks.FORGET);
+        List<Long> left = new ArrayList<>();
+        tracks.forEach(Tracks.FORGET + 1, left::add);
+        h.assertTrue(left.equals(List.of(2L)), "only the one in use, not " + left);
+        h.succeed();
     }
 }

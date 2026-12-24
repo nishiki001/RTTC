@@ -3,14 +3,18 @@ package io.github.nishiki001.rttc.content.rail;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /** What trains have learned about the rails of all dimensions: where portals lead, which is saved, and the last ways to stations, which are not. */
@@ -49,6 +53,11 @@ final class RailMap extends SavedData {
     @Nullable
     Gate behind(Gate gate) {
         return this.links.get(gate);
+    }
+
+    /** The rails before all portals of a level that trains know. */
+    List<BlockPos> portals(ResourceKey<Level> level) {
+        return this.links.keySet().stream().map(Gate::rail).filter(rail -> rail.dimension().equals(level)).map(GlobalPos::pos).distinct().sorted().toList();
     }
 
     /** A train went through. It is taken to lead back as well, until a train finds out that it doesn't. Returns whether that is new. */
