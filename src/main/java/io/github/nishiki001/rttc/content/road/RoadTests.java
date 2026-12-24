@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.road;
 
+import java.util.List;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.machine.VehicleItem;
@@ -99,6 +100,7 @@ public final class RoadTests {
         floor(h, Blocks.STONE);
         RoadCar car = car(h, 4, 4, 0);
         Player player = h.makeMockPlayer(GameType.SURVIVAL), friend = h.makeMockPlayer(GameType.SURVIVAL), third = h.makeMockPlayer(GameType.SURVIVAL);
+        List.of(player, friend, third).forEach(guest -> guest.setPos(car.position()));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BLUE_DYE));
         car.interact(player, InteractionHand.MAIN_HAND);
         h.assertTrue(car.colour() == DyeColor.BLUE && player.getMainHandItem().isEmpty(), "blue");

@@ -84,6 +84,7 @@ public class SnowTests {
         h.getLevel().addFreshEntity(sledge);
         Player[] players = {h.makeMockPlayer(GameType.SURVIVAL), h.makeMockPlayer(GameType.SURVIVAL), h.makeMockPlayer(GameType.SURVIVAL)};
         for (Player player : players) {
+            player.setPos(sledge.position());
             sledge.interact(player, InteractionHand.MAIN_HAND);
         }
         h.assertTrue(sledge.getControllingPassenger() == players[0] && players[1].getVehicle() == sledge && players[2].getVehicle() == null, "two seats");

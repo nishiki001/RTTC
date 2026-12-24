@@ -89,6 +89,7 @@ public final class BalloonTests {
         BlockPos.betweenClosed(1, 0, 1, 6, 0, 6).forEach(pos -> h.setBlock(pos, Blocks.STONE));
         HotAirBalloon balloon = balloon(h, 1);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(balloon.position());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COAL, 9));
         for (int i = 0; i < 9; i++) {
             balloon.interact(player, InteractionHand.MAIN_HAND);
