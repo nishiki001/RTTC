@@ -1,6 +1,6 @@
 # Cable Car
 
-![A cabin at the first pylon, another one waiting at the station](images/cable_car.png)
+![A cabin waits at the station](images/cable_car.png)
 
 **Up the mountain, for you and three friends.** A [zip line](Zip-Line.md) only leads down; a cable car goes both ways, over as many pylons as you like.
 

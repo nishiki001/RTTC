@@ -208,25 +208,31 @@ for y, row in enumerate(("kwwwwk", "wkkkkw", ".khhk.", "..hb..")):
 tap.save(ASSETS / "block/centrifuge_tap.png")
 
 # the screen: honey-coloured boards, and at x 180 the slots that HiveScreen draws on it: plain, with a bee, with a frame, and the bar; at 200 a cell of a comb
-W, H, INVENTORY = 176, 192, 110
 PANEL = [(196, 146, 66), (214, 166, 84), (228, 184, 104), (240, 204, 132)]
 SLOT, DARK, LIGHT = (150, 104, 44), (84, 52, 18), (252, 228, 172)
-gui, noise = Image.new("RGBA", (256, 256)), random.Random(21)
-d = ImageDraw.Draw(gui)
-for y in range(H):
-    for x in range(W):
-        joint = y % 17 == 16 or (x + y // 17 * 61) % 97 == 0
-        gui.putpixel((x, y), (*shade(PANEL, 0.35 if joint else 0.72 + noise.uniform(-0.06, 0.06)), 255))
-d.rectangle((0, 0, W - 1, H - 1), outline=(40, 24, 8))
-d.line((1, 1, W - 3, 1), fill=LIGHT)
-d.line((1, 1, 1, H - 3), fill=LIGHT)
-d.line((2, H - 2, W - 2, H - 2), fill=DARK)
-d.line((W - 2, 2, W - 2, H - 2), fill=DARK)
-for p in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1)):
-    gui.putpixel(p, (0, 0, 0, 0))
 
 
-def slot(x, y):
+def hive_screen(w, h, inventory_x, inventory_y):
+    gui, noise = Image.new("RGBA", (256, 256)), random.Random(21)
+    d = ImageDraw.Draw(gui)
+    for y in range(h):
+        for x in range(w):
+            joint = y % 17 == 16 or (x + y // 17 * 61) % 97 == 0
+            gui.putpixel((x, y), (*shade(PANEL, 0.35 if joint else 0.72 + noise.uniform(-0.06, 0.06)), 255))
+    d.rectangle((0, 0, w - 1, h - 1), outline=(40, 24, 8))
+    d.line((1, 1, w - 3, 1), fill=LIGHT)
+    d.line((1, 1, 1, h - 3), fill=LIGHT)
+    d.line((2, h - 2, w - 2, h - 2), fill=DARK)
+    d.line((w - 2, 2, w - 2, h - 2), fill=DARK)
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        gui.putpixel(p, (0, 0, 0, 0))
+    for column in range(9):
+        for row in (0, 18, 36, 58):
+            slot(d, inventory_x - 1 + column * 18, inventory_y + row - 1)
+    return gui, d
+
+
+def slot(d, x, y):
     d.rectangle((x, y, x + 17, y + 17), fill=SLOT)
     d.line((x, y, x + 16, y), fill=DARK)
     d.line((x, y, x, y + 16), fill=DARK)
@@ -234,11 +240,9 @@ def slot(x, y):
     d.line((x + 1, y + 17, x + 17, y + 17), fill=LIGHT)
 
 
-for column in range(9):
-    for y in (INVENTORY, INVENTORY + 18, INVENTORY + 36, INVENTORY + 58):
-        slot(7 + column * 18, y - 1)
+gui, d = hive_screen(176, 192, 8, 110)
 for kind in range(3):
-    slot(180, kind * 18)
+    slot(d, 180, kind * 18)
 ghost = Image.new("RGBA", (16, 16))
 bee(ghost, 5, 6, (118, 78, 28), (104, 66, 22))
 gui.paste(ghost, (181, 19), ghost)
@@ -246,10 +250,22 @@ for x, y, x1, y1 in ((3, 3, 12, 4), (3, 11, 12, 12), (3, 3, 4, 12), (11, 3, 12, 
     d.rectangle((181 + x, 37 + y, 181 + x1, 37 + y1), fill=(118, 78, 28))
 for y in range(14):
     d.line((181, 60 + y, 184, 60 + y), fill=(*shade([HONEY["b"], HONEY["c"], HONEY["d"]], 1 - y / 13), 255))
-for x in range(18):  # 6 high slopes at the top and the bottom, so that rows 18 apart fit into each other
-    slope = round(abs(x - 8.5) * 6 / 9)
-    for y in range(slope, 24 - slope):
-        edge = y == slope or x == 0 and y < 12
-        far = y == 23 - slope or x == 17
+for x in range(20):  # slopes of two pixels along and one down, so that rows 18 apart fit into each other
+    slope = (9 - x if x < 10 else x - 10) // 2
+    for y in range(slope, 22 - slope):
+        edge = y == slope or x == 0
+        far = y == 21 - slope or x == 19
         gui.putpixel((200 + x, y), (*(DARK if edge else LIGHT if far else SLOT), 255))
+d.rectangle((180, 80, 186, 92), fill=(236, 226, 204), outline=(40, 24, 8))  # the handle of a slider
+d.line((183, 83, 183, 89), fill=(120, 96, 60))
 gui.save(ASSETS / "gui/hive.png", optimize=True)
+
+# the grand apiary's, with the scales of its two sliders
+gui, d = hive_screen(230, 239, 35, 157)
+for top, scale in ((89, [(70, 120, 220), (150, 190, 230), (236, 220, 170), (240, 140, 60), (206, 40, 28)]), (107, [(236, 206, 70), (196, 206, 80), (120, 186, 80), (52, 146, 74), (24, 104, 72)])):
+    d.rectangle((69, top - 1, 170, top + 8), fill=DARK)
+    for x in range(100):
+        at = x / 99 * (len(scale) - 1)
+        low = min(int(at), len(scale) - 2)
+        d.line((70 + x, top, 70 + x, top + 7), fill=tuple(round(a + (b - a) * (at - low)) for a, b in zip(scale[low], scale[low + 1])))
+gui.save(ASSETS / "gui/grand_apiary.png", optimize=True)

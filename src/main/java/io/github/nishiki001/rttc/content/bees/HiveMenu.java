@@ -12,10 +12,11 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** The same for every {@link HiveTier}, with more or fewer slots. */
 public class HiveMenu extends MachineMenu {
-    public static final int SWARM_X = 26, FRAME_X = 62, OUTPUT_X = 98, MIDDLE_Y = 38, INVENTORY_Y = 110;
+    public static final int SWARM_X = 26, FRAME_X = 62, OUTPUT_X = 98, MIDDLE_Y = 38, INVENTORY_Y = 110, CELL = 20;
     private static final int SLOT = 18, OUTPUTS_WIDE = 3, COLUMN = 3;
-    /** With two columns of swarms, each with its bar, and two of frames. */
-    private static final int WIDE_SWARM_X = 14, SWARMS_APART = 27, WIDE_FRAME_X = 59, WIDE_OUTPUT_X = 106;
+    /** The grand apiary has a larger screen. */
+    public static final int WIDE_INVENTORY_X = 35, WIDE_INVENTORY_Y = 157;
+    private static final int WIDE_SWARM_X = 21, SWARMS_APART = 29, WIDE_FRAME_X = 82, WIDE_OUTPUT_X = 140, WIDE_MIDDLE_Y = 44;
 
     public final HiveTier tier;
     public final HiveReport report;
@@ -35,19 +36,19 @@ public class HiveMenu extends MachineMenu {
         boolean wide = tier == HiveTier.GRAND_APIARY;
         int swarmX = wide ? WIDE_SWARM_X : SWARM_X, frameX = wide ? WIDE_FRAME_X : FRAME_X, outputX = wide ? WIDE_OUTPUT_X : OUTPUT_X;
         for (int i = 0; i < tier.swarms; i++) {
-            addSlot(new HiveSlot(items, i, swarmX + i / perColumn(tier.swarms) * SWARMS_APART, top(perColumn(tier.swarms)) + i % perColumn(tier.swarms) * SLOT));
+            addSlot(new HiveSlot(items, i, swarmX + i / perColumn(tier.swarms) * SWARMS_APART, top(tier, perColumn(tier.swarms)) + i % perColumn(tier.swarms) * SLOT));
         }
         for (int i = 0; i < tier.frames; i++) {
-            addSlot(new HiveSlot(items, tier.swarms + i, frameX + i / perColumn(tier.frames) * SLOT, top(perColumn(tier.frames)) + i % perColumn(tier.frames) * SLOT));
+            addSlot(new HiveSlot(items, tier.swarms + i, frameX + i / perColumn(tier.frames) * SLOT, top(tier, perColumn(tier.frames)) + i % perColumn(tier.frames) * SLOT));
         }
         int output = tier.inputs();
         for (int row = 0; row < tier.rows.length; row++) {
             int count = tier.rows[row];
             for (int i = 0; i < count; i++) {
-                addSlot(new HiveSlot(items, output++, outputX + (OUTPUTS_WIDE - count) * SLOT / 2 + i * SLOT, top(tier.rows.length) + row * SLOT));
+                addSlot(new HiveSlot(items, output++, outputX + (OUTPUTS_WIDE - count) * CELL / 2 + i * CELL, top(tier, tier.rows.length) + row * SLOT));
             }
         }
-        addPlayerSlots(inventory, tier.inputs(), 8, INVENTORY_Y);
+        addPlayerSlots(inventory, tier.inputs(), wide ? WIDE_INVENTORY_X : 8, wide ? WIDE_INVENTORY_Y : INVENTORY_Y);
         addDataSlots(data);
     }
 
@@ -69,19 +70,15 @@ public class HiveMenu extends MachineMenu {
         return slots > COLUMN ? slots / 2 : slots;
     }
 
-    /** The one button sets the climate. */
+    /** See {@link GrandApiaryBlockEntity#press}. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (this.hive instanceof GrandApiaryBlockEntity apiary) {
-            apiary.nextClimate();
-            return true;
-        }
-        return false;
+        return this.hive instanceof GrandApiaryBlockEntity apiary && apiary.press(id);
     }
 
     /** Of a column with so many slots. */
-    private static int top(int slots) {
-        return MIDDLE_Y - (slots - 1) * SLOT / 2;
+    private static int top(HiveTier tier, int slots) {
+        return (tier == HiveTier.GRAND_APIARY ? WIDE_MIDDLE_Y : MIDDLE_Y) - (slots - 1) * SLOT / 2;
     }
 
     @Override

@@ -420,7 +420,7 @@ Put them side by side, and they are **one large tub**, up to 36 blocks. Then
 2. make it warm: fire, lava, magma or a lit campfire, furnace or boiler **below any of its blocks** is enough for all of it,
 3. right-click to sit down, and sneak to get out.
 
-Warm water **heals** as long as you sit in it, and twice as fast when a friend sits in it with you.
+Warm water **heals** as long as you sit in it, and twice as fast when a friend sits in it with you. After **20 seconds** the warmth stays with you for another **30 seconds** when you get out.
 
 ## Smoke Machine
 

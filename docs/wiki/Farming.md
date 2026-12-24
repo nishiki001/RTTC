@@ -209,7 +209,7 @@ The sheep need grass to grow their wool again.
 
 ## Greenhouse
 
-![Greenhouse](images/greenhouse.png)
+![A greenhouse with walls of glass and adobe; a pipe and a cable in glass go through them](images/greenhouse.png)
 
 A closed house of glass in which **everything grows three times as fast**. Build it in **any shape and size** you like, up to 8192 blocks of space inside, and put one **Greenhouse Control** into a wall, its leaf facing inside.
 

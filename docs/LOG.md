@@ -39,7 +39,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** hanging a large curtain block by block.
 
 ### Grand Apiary
-- **What:** a glass building around one large comb, for 4 swarms and 6 frames. A button makes it cold, mild or hot with 400 W, and then the bees work day and night.
+- **What:** a glass building around one large comb, for 4 swarms and 6 frames. With 400 W two sliders make it cold, mild or hot, and dry, fresh or damp, and then the bees work day and night.
 - **Also:** nine new kinds of bees that live only there. Their combs have coal, raw iron, raw copper, quartz, redstone, raw gold, diamonds, raw uranium or ender pearls in them.
 - **How to get it:** two Bee Towers, steel and circuits; 58 Treated Planks, glass, honeycomb blocks and bronze casings for the building.
 - **Not tried by hand:** breeding the whole family tree from wild bees to Void Bees.
@@ -61,7 +61,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** the Agitated Vat waits when the power stops instead of starting over. The Large Rocket has four seats instead of two, and brings Moon Dust home by itself: 6 to 8 titanium a flight.
 
 ### Cable Car
-- **What:** a red cabin for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
+- **What:** a cabin of oak and steel for four on steel ropes, from the valley to the mountain and back. Two stations with a big wheel, and pylons between them for any distance. An empty cabin always waits at both ends, and cabins pass each other.
 - **How to get it:** steel plates, steel beams and steel shafts; 200 Nm at each station.
 - **Not tried by hand:** four real players in one cabin, and a very long line over many pylons.
 
@@ -226,7 +226,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** how hard a round feels.
 
 ### Hot Tub
-- **What:** a tub of any shape, warm from a fire below. Sitting in it heals, and with a friend twice as fast.
+- **What:** a tub of any shape, warm from a fire below. Sitting in it heals, with a friend twice as fast, and for half a minute longer after a good soak.
 - **How to get it:** treated planks and iron plates.
 - **Not tried by hand:** a party in a large one.
 

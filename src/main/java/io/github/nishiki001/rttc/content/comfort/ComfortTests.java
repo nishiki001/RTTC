@@ -241,6 +241,8 @@ public final class ComfortTests {
             h.assertTrue(block.isWarm(h.getLevel(), h.absolutePos(next)), "one fire warms both");
             h.runAfterDelay(HotTubBlock.LOOKS + 5, () -> {
                 h.assertTrue(one.hasEffect(MobEffects.REGENERATION) && one.getEffect(MobEffects.REGENERATION).getAmplifier() == 0, "warm");
+                block.sits(h.getLevel(), h.absolutePos(at), one, HotTubBlock.SOAK);
+                h.assertTrue(one.getEffect(MobEffects.REGENERATION).getDuration() > 600, "stays warm after a soak");
                 h.useBlock(next, two);
                 h.runAfterDelay(HotTubBlock.LOOKS + 5, () -> {
                     int together = one.getEffect(MobEffects.REGENERATION).getAmplifier();

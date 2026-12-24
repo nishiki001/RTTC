@@ -432,12 +432,12 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R26, Anton's review of everything since Christmas** (2026-12-24)
 - [x] A. **Taken back:** cheaper adobe, the vat that seals itself, leather in 5 minutes, totems as rewards.
-- [ ] B. **Small looks:** cable car cabin of oak and metal instead of red; the comb slots of the bee machines are too narrow (flatter honeycomb: 2 pixels along, 1 down); the hot tub's healing is easier to notice; the greenhouse doesn't show or need ordinary bricks (adobe instead) and its pictures show the pipes in glass.
+- [x] B. **Small looks:** cable car cabin of oak and metal instead of red; the comb slots of the bee machines are too narrow (flatter honeycomb: 2 pixels along, 1 down); the hot tub's healing is easier to notice; the greenhouse doesn't show or need ordinary bricks (adobe instead) and its pictures show the pipes in glass.
 - [ ] C. **Terraformer** takes a lot of power, work for a lightning tower or a fusion reactor.
 - [ ] D. **Sodium from salt:** an evaporator (sun, mirrors or heat) turns water into brine and salt, electrolysis makes sodium of it. The cactus recipe goes.
 - [ ] E. **Our own discs** for the phonograph, only from the Export Depot. "Jetstream!" by Dimrain47 only with the artist's permission (its page: "Please contact me if you would like to use this in a project").
 - [ ] F. **Display board** as a split-flap board: white letters on black plastic that flip over. **Rail map** as a plain graphic screen: black, coloured lines, zoom.
-- [ ] G. **Grand Apiary:** a larger screen with two sliders, temperature (blue to red) and humidity (yellow to green), instead of the climate button.
+- [x] G. **Grand Apiary:** a larger screen with two sliders, temperature (blue to red) and humidity (yellow to green), instead of the climate button.
 - [ ] H. **Fusion reactor** with a clearly larger radius.
 - [ ] I. **Dam** reworked: a huge wheel on a horizontal axis, water pouring over it, mist.
 - [ ] J. **Wind turbine** gives kinetic power, and an alternator makes electricity of it (Claude's call).

@@ -13,23 +13,23 @@ import net.minecraft.world.item.Items;
 
 /** Everything that is different between swarms. Nothing about a swarm is hidden: two of the same breed are the same. */
 public enum BeeBreed implements StringRepresentable {
-    MEADOW(null, null, BeeClimate.MILD, BeeClimate.HOT),
-    FOREST(null, null, BeeClimate.COLD, BeeClimate.MILD),
-    DUNE(null, null, BeeClimate.HOT, BeeClimate.HOT),
-    ORCHARD(MEADOW, FOREST, BeeClimate.MILD, BeeClimate.MILD),
-    GOLDEN(MEADOW, DUNE, BeeClimate.MILD, BeeClimate.HOT),
-    DUSK(FOREST, DUNE, BeeClimate.COLD, BeeClimate.HOT),
-    ROYAL(ORCHARD, DUSK, BeeClimate.MILD, BeeClimate.MILD),
+    MEADOW(null, null, BeeClimate.MILD, BeeClimate.HOT, BeeHumidity.FRESH),
+    FOREST(null, null, BeeClimate.COLD, BeeClimate.MILD, BeeHumidity.DAMP),
+    DUNE(null, null, BeeClimate.HOT, BeeClimate.HOT, BeeHumidity.DRY),
+    ORCHARD(MEADOW, FOREST, BeeClimate.MILD, BeeClimate.MILD, BeeHumidity.FRESH),
+    GOLDEN(MEADOW, DUNE, BeeClimate.MILD, BeeClimate.HOT, BeeHumidity.DRY),
+    DUSK(FOREST, DUNE, BeeClimate.COLD, BeeClimate.HOT, BeeHumidity.FRESH),
+    ROYAL(ORCHARD, DUSK, BeeClimate.MILD, BeeClimate.MILD, BeeHumidity.DAMP),
     // these are bred and live only in a grand apiary, and their combs have raw materials in them
-    SMOKY(FOREST, GOLDEN, BeeClimate.MILD, BeeClimate.HOT),
-    RUSTY(DUNE, SMOKY, BeeClimate.HOT, BeeClimate.HOT),
-    VERDIGRIS(ORCHARD, RUSTY, BeeClimate.MILD, BeeClimate.MILD),
-    FROST(FOREST, ROYAL, BeeClimate.COLD, BeeClimate.COLD),
-    EMBER(DUSK, RUSTY, BeeClimate.HOT, BeeClimate.HOT),
-    GILDED(ROYAL, RUSTY, BeeClimate.MILD, BeeClimate.HOT),
-    CRYSTAL(FROST, EMBER, BeeClimate.MILD, BeeClimate.MILD),
-    FALLOUT(EMBER, GILDED, BeeClimate.HOT, BeeClimate.HOT),
-    VOID(DUSK, CRYSTAL, BeeClimate.COLD, BeeClimate.COLD);
+    SMOKY(FOREST, GOLDEN, BeeClimate.MILD, BeeClimate.HOT, BeeHumidity.DRY),
+    RUSTY(DUNE, SMOKY, BeeClimate.HOT, BeeClimate.HOT, BeeHumidity.DAMP),
+    VERDIGRIS(ORCHARD, RUSTY, BeeClimate.MILD, BeeClimate.MILD, BeeHumidity.DAMP),
+    FROST(FOREST, ROYAL, BeeClimate.COLD, BeeClimate.COLD, BeeHumidity.FRESH),
+    EMBER(DUSK, RUSTY, BeeClimate.HOT, BeeClimate.HOT, BeeHumidity.DRY),
+    GILDED(ROYAL, RUSTY, BeeClimate.MILD, BeeClimate.HOT, BeeHumidity.FRESH),
+    CRYSTAL(FROST, EMBER, BeeClimate.MILD, BeeClimate.MILD, BeeHumidity.DRY),
+    FALLOUT(EMBER, GILDED, BeeClimate.HOT, BeeClimate.HOT, BeeHumidity.FRESH),
+    VOID(DUSK, CRYSTAL, BeeClimate.COLD, BeeClimate.COLD, BeeHumidity.DAMP);
 
     public static final List<BeeBreed> WILD = List.of(MEADOW, FOREST, DUNE);
     private static final int FULL_SPEED = 100, HALF_SPEED = 50;
@@ -39,12 +39,14 @@ public enum BeeBreed implements StringRepresentable {
     public final BeeBreed mother, father;
     /** Where they feel well. */
     public final Set<BeeClimate> climates;
+    public final BeeHumidity humidity;
     public final String id = name().toLowerCase(Locale.ROOT);
 
-    BeeBreed(@Nullable BeeBreed mother, @Nullable BeeBreed father, BeeClimate coldest, BeeClimate hottest) {
+    BeeBreed(@Nullable BeeBreed mother, @Nullable BeeBreed father, BeeClimate coldest, BeeClimate hottest, BeeHumidity humidity) {
         this.mother = mother;
         this.father = father;
         this.climates = EnumSet.range(coldest, hottest);
+        this.humidity = humidity;
     }
 
     /** What comes out of two neighbours: another swarm of the same breed, a new breed, or null. */

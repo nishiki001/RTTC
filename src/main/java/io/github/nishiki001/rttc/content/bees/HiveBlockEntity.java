@@ -39,7 +39,7 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
     public static final int MOST_FLOWERS = 5;
     /** Steps with a pair and room for the young swarm until that is there: five minutes. */
     static final int BROOD = 30;
-    private static final int EVENING = 13000, PERCENT = 100;
+    private static final int EVENING = 13000, PERCENT = 100, RIGHT_AIR = 150;
     private static final StringRepresentable.EnumCodec<BeeBreed> BREEDS = StringRepresentable.fromEnum(BeeBreed::values);
     private static final Surroundings NOTHING = new Surroundings(0, BeeClimate.MILD, Set.of(), null);
 
@@ -70,7 +70,7 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
                 case HiveReport.CLIMATE -> HiveBlockEntity.this.around.climate.ordinal();
                 case HiveReport.YOUNG -> HiveReport.number(HiveBlockEntity.this.young);
                 case HiveReport.BROOD -> HiveBlockEntity.this.hasHome ? HiveBlockEntity.this.brood * PERCENT / BROOD : -1;
-                case HiveReport.SETTING, HiveReport.STORED -> climateControl(index);
+                case HiveReport.SETTING, HiveReport.STORED, HiveReport.TEMPERATURE, HiveReport.HUMIDITY -> climateControl(index);
                 default -> {
                     int swarm = (index - HiveReport.STATE) % HiveReport.MOST_SWARMS;
                     if (swarm >= HiveBlockEntity.this.tier.swarms) {
@@ -182,7 +182,12 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         return false;
     }
 
-    /** For the screen: {@link HiveReport#SETTING} and {@link HiveReport#STORED}. */
+    /** Whether somebody has made the air just as they like it. */
+    protected boolean isAirRight(BeeBreed breed) {
+        return false;
+    }
+
+    /** For the screen: {@link HiveReport#SETTING} to {@link HiveReport#HUMIDITY}. */
     protected int climateControl(int index) {
         return 0;
     }
@@ -215,7 +220,7 @@ public class HiveBlockEntity extends BlockEntity implements Described, MenuProvi
         for (int slot = this.tier.swarms; slot < this.tier.inputs(); slot++) {
             bonus += this.items.getStackInSlot(slot).getItem() instanceof FrameItem frame ? frame.bonus : 0;
         }
-        this.progress[swarm] += breed.speed(this.around.flowers) * bonus * breed.speedIn(this.around.climate, isInsulated()) / PERCENT;
+        this.progress[swarm] += breed.speed(this.around.flowers) * bonus * breed.speedIn(this.around.climate, isInsulated()) / PERCENT * (isAirRight(breed) ? RIGHT_AIR : PERCENT) / PERCENT;
         while (this.progress[swarm] >= whole && hasRoom() && this.items.store(breed.combs())) {
             this.progress[swarm] -= whole;
             wearFrames(level);

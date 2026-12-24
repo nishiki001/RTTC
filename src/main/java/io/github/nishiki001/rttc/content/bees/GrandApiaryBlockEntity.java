@@ -10,20 +10,22 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Sets its own climate and light, as long as its hatches bring enough power for that. */
 public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMultiblock {
-    /** While the climate is set to anything. */
+    /** While it makes its own climate. */
     public static final int WATTS = 400;
     /** Joules for one step of {@link HiveBlock#STEP} ticks. */
     static final double STEP_ENERGY = WATTS / 20.0 * HiveBlock.STEP;
     final EnergyStore energy = new EnergyStore(2 * STEP_ENERGY, 2 * STEP_ENERGY);
-    /** Null to leave it as it is outside. */
-    @Nullable
-    private BeeClimate setting;
+    /** Or it is as outside. */
+    private boolean controlled;
+    private BeeClimate temperature = BeeClimate.MILD;
+    private BeeHumidity humidity = BeeHumidity.FRESH;
     /** Whether the power for this step was there. */
     private boolean powered;
 
@@ -38,23 +40,33 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
 
     @Override
     protected BeeClimate climate(ServerLevel level) {
-        return isLit() ? this.setting : super.climate(level);
+        return isLit() ? this.temperature : super.climate(level);
     }
 
     @Override
     protected boolean isLit() {
-        return this.setting != null && this.powered;
+        return this.controlled && this.powered;
     }
 
     @Override
     protected int climateControl(int index) {
-        return index == HiveReport.STORED ? (int) (100 * this.energy.energy() / this.energy.capacity()) : this.setting == null ? 0 : this.setting.ordinal() + 1;
+        return switch (index) {
+            case HiveReport.STORED -> (int) (100 * this.energy.energy() / this.energy.capacity());
+            case HiveReport.TEMPERATURE -> this.temperature.ordinal();
+            case HiveReport.HUMIDITY -> this.humidity.ordinal();
+            default -> this.controlled ? 1 : 0;
+        };
     }
 
-    /** As outside, cold, mild, hot, and from the beginning. */
-    void nextClimate() {
-        BeeClimate[] all = BeeClimate.values();
-        this.setting = this.setting == null ? all[0] : this.setting.ordinal() + 1 < all.length ? all[this.setting.ordinal() + 1] : null;
+    @Override
+    protected boolean isAirRight(BeeBreed breed) {
+        return isLit() && breed.humidity == this.humidity;
+    }
+
+    void setClimate(boolean controlled, BeeClimate temperature, BeeHumidity humidity) {
+        this.controlled = controlled;
+        this.temperature = temperature;
+        this.humidity = humidity;
         setChanged();
         if (this.level instanceof ServerLevel server) {
             collect(server);
@@ -63,10 +75,26 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
         }
     }
 
+    /** 0 switches it on and off; then come the places of the two sliders, and moving one switches it on. */
+    boolean press(int button) {
+        int place = button - 1, temperatures = BeeClimate.values().length;
+        if (button < 0 || place >= temperatures + BeeHumidity.values().length) {
+            return false;
+        }
+        if (button == 0) {
+            setClimate(!this.controlled, this.temperature, this.humidity);
+        } else if (place < temperatures) {
+            setClimate(true, BeeClimate.values()[place], this.humidity);
+        } else {
+            setClimate(true, this.temperature, BeeHumidity.values()[place - temperatures]);
+        }
+        return true;
+    }
+
     @Override
     void work(ServerLevel level, boolean day, boolean rain) {
         collect(level);
-        this.powered = this.setting != null && this.energy.energy() >= STEP_ENERGY;
+        this.powered = this.controlled && this.energy.energy() >= STEP_ENERGY;
         if (this.powered) {
             this.energy.use(STEP_ENERGY);
         }
@@ -74,7 +102,7 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
     }
 
     private void collect(ServerLevel level) {
-        if (this.setting == null) {
+        if (!this.controlled) {
             return;
         }
         GrandApiaryBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(HiveBlock.FACING), (pos, part) -> {
@@ -100,7 +128,9 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         this.energy.save(tag);
-        tag.putInt("climate", climateControl(HiveReport.SETTING));
+        tag.putBoolean("controlled", this.controlled);
+        tag.putInt("temperature", this.temperature.ordinal());
+        tag.putInt("humidity", this.humidity.ordinal());
         tag.putBoolean("powered", this.powered);
     }
 
@@ -108,8 +138,9 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.energy.load(tag);
-        int climate = tag.getInt("climate");
-        this.setting = climate < 1 || climate > BeeClimate.values().length ? null : BeeClimate.values()[climate - 1];
+        this.controlled = tag.getBoolean("controlled");
+        this.temperature = BeeClimate.values()[Mth.clamp(tag.getInt("temperature"), 0, BeeClimate.values().length - 1)];
+        this.humidity = BeeHumidity.values()[Mth.clamp(tag.getInt("humidity"), 0, BeeHumidity.values().length - 1)];
         this.powered = tag.getBoolean("powered");
     }
 }

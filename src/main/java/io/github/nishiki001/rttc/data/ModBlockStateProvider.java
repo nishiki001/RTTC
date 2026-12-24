@@ -2860,14 +2860,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
                         .allFaces((face, builder) -> builder.uvs(0, 0, 16, 3).texture("#iron")).end();
             }
         }
-        BlockModelBuilder cabin = part("cable_car", "steel_block").texture("red", mcLoc("block/red_wool")).texture("iron", mcLoc("block/iron_block")).texture("floor", modLoc("block/treated_planks"))
+        BlockModelBuilder cabin = part("cable_car", "steel_block").texture("wood", mcLoc("block/oak_planks")).texture("iron", mcLoc("block/iron_block")).texture("floor", modLoc("block/treated_planks"))
                 .texture("glass", mcLoc("block/glass"));
         largeBox(cabin, "#floor", -7, -13, -7, 23, -11.5F, 23);
-        largeBox(cabin, "#red", -7, 18, -7, 23, 20.5F, 23);
+        largeBox(cabin, "#metal", -7, 18, -7, 23, 20.5F, 23);
         largeBox(cabin, "#iron", -3, 20.5F, -3, 19, 21.5F, 19);
         for (int far : new int[] {-7, 22}) {
-            largeBox(cabin, "#red", far, -11.5F, -6, far + 1, 0, 22);
-            largeBox(cabin, "#red", -6, -11.5F, far, 22, 0, far + 1);
+            largeBox(cabin, "#wood", far, -11.5F, -6, far + 1, 0, 22);
+            largeBox(cabin, "#wood", -6, -11.5F, far, 22, 0, far + 1);
             largeBox(cabin, "#iron", far, 0, -6, far + 1, 1, 22);
             largeBox(cabin, "#iron", -6, 0, far, 22, 1, far + 1);
             largeBox(cabin, "#iron", far, 0, 7.5F, far + 1, 18, 8.5F);

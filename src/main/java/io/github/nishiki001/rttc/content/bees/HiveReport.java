@@ -6,7 +6,7 @@ import net.minecraft.world.inventory.ContainerData;
 
 /** What a hive tells about itself, in numbers that a screen can sync, and in words. */
 public record HiveReport(ContainerData data, HiveTier tier) {
-    static final int FLOWERS = 0, CLIMATE = 1, YOUNG = 2, BROOD = 3, SETTING = 4, STORED = 5, STATE = 6;
+    static final int FLOWERS = 0, CLIMATE = 1, YOUNG = 2, BROOD = 3, SETTING = 4, STORED = 5, TEMPERATURE = 6, HUMIDITY = 7, STATE = 8;
     static final int MOST_SWARMS = 4, PROGRESS = STATE + MOST_SWARMS, BREED = PROGRESS + MOST_SWARMS, SIZE = BREED + MOST_SWARMS;
 
     /** What a swarm is doing. */
@@ -69,11 +69,17 @@ public record HiveReport(ContainerData data, HiveTier tier) {
                 : Component.translatable("bees.rttc.young.brood", young.title(), this.data.get(BROOD));
     }
 
-    /** What the climate is set to, or null while it is as outside. */
-    @Nullable
-    public BeeClimate setting() {
-        int setting = this.data.get(SETTING);
-        return setting == 0 ? null : BeeClimate.values()[setting - 1];
+    /** Whether the climate isn't left as it is outside. */
+    public boolean controlled() {
+        return this.data.get(SETTING) != 0;
+    }
+
+    public BeeClimate temperature() {
+        return BeeClimate.values()[this.data.get(TEMPERATURE)];
+    }
+
+    public BeeHumidity humidity() {
+        return BeeHumidity.values()[this.data.get(HUMIDITY)];
     }
 
     /** How much energy there is for that, in percent. */

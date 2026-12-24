@@ -53,6 +53,9 @@ public class HotTubBlock extends Block implements Seat {
     static final int LARGEST = 36;
     /** Ticks from one look at the fire and the company to the next. */
     static final int LOOKS = 40;
+    /** After so many ticks in it the warmth stays for a while when one gets out. Both numbers are 20 above a multiple of 50, the ticks at which the effect heals, so that none is skipped. */
+    static final int SOAK = 400;
+    private static final int SHORT = 120, LONG = 620;
     private static final VoxelShape FLOOR = box(0, 0, 0, 16, 2, 16);
     private static final VoxelShape[] WALLS = {box(0, 0, 14, 16, 14, 16), box(0, 0, 0, 2, 14, 16), box(0, 0, 0, 16, 14, 2), box(14, 0, 0, 16, 14, 16)}; // as Direction counts them: south, west, north, east
 
@@ -168,13 +171,16 @@ public class HotTubBlock extends Block implements Seat {
         return 0.2;
     }
 
-    /** Warm water heals slowly, and in company twice as fast. */
+    /** Warm water heals slowly, in company twice as fast, and for a while longer after a good soak. */
     @Override
     public void sits(ServerLevel level, BlockPos pos, LivingEntity sitter, int ticks) {
         if (ticks % LOOKS == 0 && isWarm(level, pos)) {
             Set<BlockPos> tub = tub(level, pos);
             boolean company = level.players().stream().anyMatch(other -> other != sitter && other.getVehicle() instanceof SofaSeat seat && tub.contains(seat.blockPosition()));
-            sitter.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 3 * LOOKS, company ? 1 : 0, true, false, true));
+            sitter.addEffect(new MobEffectInstance(MobEffects.REGENERATION, ticks < SOAK ? SHORT : LONG, company ? 1 : 0, true, false, true));
+            if (sitter.getHealth() < sitter.getMaxHealth()) {
+                level.sendParticles(ParticleTypes.HEART, sitter.getX(), sitter.getEyeY() + 0.4, sitter.getZ(), 1, 0.2, 0.1, 0.2, 0);
+            }
         }
     }
 

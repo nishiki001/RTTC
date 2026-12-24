@@ -133,15 +133,15 @@ Every comb gives **1 Beeswax and 1 Honey**, and some have more in them:
 
 Nothing about a swarm is hidden: two of the same breed are the same.
 
-| Bees | From | Climate | What is special |
-|---|---|---|---|
-| Meadow | Trees in plains, savannas and swamps | mild, hot | They work by day, when it is dry |
-| Forest | Trees in forests, taigas and jungles | cold, mild | They work in the rain, too |
-| Dune | Mounds in deserts | hot | They work at night, too |
-| Orchard | Meadow and Forest | mild | 2 combs at a time |
-| Golden | Meadow and Dune | mild, hot | Twice as fast |
-| Dusk | Forest and Dune | any | Day and night, in any weather |
-| Royal | Orchard and Dusk | mild | 2 combs at a time, day and night, in any weather |
+| Bees | From | Climate | Air | What is special |
+|---|---|---|---|---|
+| Meadow | Trees in plains, savannas and swamps | mild, hot | fresh | They work by day, when it is dry |
+| Forest | Trees in forests, taigas and jungles | cold, mild | damp | They work in the rain, too |
+| Dune | Mounds in deserts | hot | dry | They work at night, too |
+| Orchard | Meadow and Forest | mild | fresh | 2 combs at a time |
+| Golden | Meadow and Dune | mild, hot | dry | Twice as fast |
+| Dusk | Forest and Dune | any | fresh | Day and night, in any weather |
+| Royal | Orchard and Dusk | mild | damp | 2 combs at a time, day and night, in any weather |
 
 ## Breeding
 
@@ -166,9 +166,11 @@ A building for **4 swarms** and **6 frames**. Its bees fly **8 blocks** far and 
 
 It takes 58 Treated Planks, 24 Hardened Glass or Glass, 18 Honeycomb Blocks and 8 Bronze Casings. The Grand Apiary itself is in the middle of the lowest layer, with its front outside. Right-click it, and it shows what is missing. JEI has the plan.
 
-![The screen: swarms, frames and combs, and the button for the climate](images/grand_apiary_screen.png)
+![The screen: swarms, frames and combs, and the sliders for warmth and air](images/grand_apiary_screen.png)
 
-**Climate:** the button at the top goes from *As outside* to *Cold*, *Mild* and *Hot*. Anything but the first takes **400 W** through an **Energy Hatch** in the lowest layer, and there are lamps in it, too: **the bees work day and night, in any weather**. Without enough power it is as outside again.
+**Climate:** switch it on with the button at the top, and set it with the two sliders. **Warmth** is cold, mild or hot, as in the biomes. **Air** is dry, fresh or damp: in the air that a breed likes it works **half again as fast**, and any other air does no harm. The tooltip of a swarm says what it likes.
+
+This takes **400 W** through an **Energy Hatch** in the lowest layer, and there are lamps in it, too: **the bees work day and night, in any weather**. Switched off, or without enough power, it is as outside.
 
 An **Item Hatch** in the lowest layer lets pipes put swarms and frames in and take combs and young swarms out.
 
@@ -176,17 +178,17 @@ An **Item Hatch** in the lowest layer lets pipes put swarms and frames in and ta
 
 These are bred **and work only in a Grand Apiary**. Everything else is as in a Bee Tower: two swarms that go together have young ones after 5 minutes. If there are several pairs, they take turns, as long as you take the young ones out.
 
-| Bees | From | Climate | A comb also gives |
-|---|---|---|---|
-| Smoky | Forest and Golden | mild, hot | Coal, every 2nd time |
-| Rusty | Dune and Smoky | hot | Raw Iron, 35 of 100 |
-| Verdigris | Orchard and Rusty | mild | Raw Copper, every 2nd time |
-| Frost | Forest and Royal | cold | Nether Quartz, 40 of 100 |
-| Ember | Dusk and Rusty | hot | Redstone, 3 of 4 times |
-| Gilded | Royal and Rusty | mild, hot | Raw Gold, 20 of 100 |
-| Crystal | Frost and Ember | mild | Diamond, 4 of 100 |
-| Fallout | Ember and Gilded | hot | Raw Uranium, 10 of 100 |
-| Void | Dusk and Crystal | cold | Ender Pearl, 10 of 100 |
+| Bees | From | Climate | Air | A comb also gives |
+|---|---|---|---|---|
+| Smoky | Forest and Golden | mild, hot | dry | Coal, every 2nd time |
+| Rusty | Dune and Smoky | hot | damp | Raw Iron, 35 of 100 |
+| Verdigris | Orchard and Rusty | mild | damp | Raw Copper, every 2nd time |
+| Frost | Forest and Royal | cold | fresh | Nether Quartz, 40 of 100 |
+| Ember | Dusk and Rusty | hot | dry | Redstone, 3 of 4 times |
+| Gilded | Royal and Rusty | mild, hot | fresh | Raw Gold, 20 of 100 |
+| Crystal | Frost and Ember | mild | dry | Diamond, 4 of 100 |
+| Fallout | Ember and Gilded | hot | fresh | Raw Uranium, 10 of 100 |
+| Void | Dusk and Crystal | cold | damp | Ender Pearl, 10 of 100 |
 
 From wild bees to **Void Bees** it takes twelve pairs, so an hour of breeding.
 

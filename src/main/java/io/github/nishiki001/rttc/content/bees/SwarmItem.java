@@ -21,6 +21,7 @@ public class SwarmItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(this.breed.isPicky() ? "bees.rttc.picky" : "bees.rttc." + this.breed.id + ".perk").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("bees.rttc.likes", ComponentUtils.formatList(this.breed.climates, BeeClimate::title)).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("bees.rttc.likes_air", this.breed.humidity.title()).withStyle(ChatFormatting.GRAY));
         lines.add((this.breed.mother == null ? Component.translatable("bees.rttc." + this.breed.id + ".from")
                 : Component.translatable("bees.rttc.from", this.breed.mother.title(), this.breed.father.title())).withStyle(ChatFormatting.DARK_GRAY));
     }

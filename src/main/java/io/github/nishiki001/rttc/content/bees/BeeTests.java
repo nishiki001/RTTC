@@ -322,9 +322,7 @@ public final class BeeTests {
         h.assertTrue(count(apiary, comb) == 0, "half as fast in a mild climate");
         work(h, apiary, HiveTier.GRAND_APIARY.effort);
         h.assertTrue(count(apiary, comb) == 1, "but not slower than that");
-        for (int i = 0; i < 3; i++) {
-            apiary.nextClimate(); // hot
-        }
+        h.assertTrue(apiary.press(3) && !apiary.press(7) && !apiary.press(-1), "hot, and no other buttons than there are");
         apiary.work(h.getLevel(), false, true);
         h.assertTrue(!apiary.isLit(), "nothing without power");
         BlockPos hatch = new BlockPos(1, 1, 1);
@@ -370,7 +368,11 @@ public final class BeeTests {
             }
             h.assertTrue(bred.contains(breed.mother) && bred.contains(breed.father), breed + " needs bees that nobody has yet");
             Item young = ModItems.SWARMS.get(breed).get();
-            for (int setting = 0; setting < 4 && count(apiary, young) == 0; setting++) {
+            for (BeeClimate climate : BeeClimate.values()) {
+                if (count(apiary, young) > 0) {
+                    break;
+                }
+                apiary.setClimate(true, climate, BeeHumidity.FRESH);
                 clear(apiary);
                 apiary.items.setStackInSlot(0, ModItems.SWARMS.get(breed.mother).toStack());
                 apiary.items.setStackInSlot(1, ModItems.SWARMS.get(breed.father).toStack());
@@ -379,7 +381,6 @@ public final class BeeTests {
                     power.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
                     apiary.work(h.getLevel(), true, false);
                 }
-                apiary.nextClimate();
             }
             h.assertTrue(count(apiary, young) == 1, breed + " never come");
             bred.add(breed);
@@ -411,9 +412,33 @@ public final class BeeTests {
         work(h, apiary, HiveTier.GRAND_APIARY.effort);
         h.assertTrue(count(apiary, Items.HONEYCOMB) == 2, "nobody works in a ruin");
         CompoundTag saved = apiary.saveWithoutMetadata(h.getLevel().registryAccess());
-        apiary.nextClimate();
+        apiary.press(0);
         apiary.loadWithComponents(saved, h.getLevel().registryAccess());
         h.assertTrue(apiary.climateControl(HiveReport.SETTING) == 0 && count(apiary, Items.HONEYCOMB) == 2, "it remembers");
+        h.succeed();
+    }
+
+    /** The air they like makes them half again as fast, but only with power. */
+    @GameTest(template = EMPTY)
+    public static void rightAirMakesThemFaster(GameTestHelper h) {
+        GrandApiaryBlockEntity apiary = grand(h, BeeBreed.ORCHARD);
+        Item comb = ModItems.COMBS.get(BeeBreed.ORCHARD).get();
+        int steps = HiveTier.GRAND_APIARY.effort;
+        apiary.setClimate(true, BeeClimate.MILD, BeeHumidity.DAMP);
+        for (int i = 0; i < 2 * steps; i++) {
+            apiary.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+            apiary.work(h.getLevel(), true, false);
+        }
+        h.assertTrue(count(apiary, comb) == 4, "the wrong air does no harm: " + count(apiary, comb));
+        h.assertTrue(apiary.press(5) && apiary.climateControl(HiveReport.HUMIDITY) == BeeHumidity.FRESH.ordinal(), "the second place of the second slider");
+        for (int i = 0; i < 2 * steps; i++) {
+            apiary.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+            apiary.work(h.getLevel(), true, false);
+        }
+        h.assertTrue(count(apiary, comb) == 10, "three times two instead of two: " + count(apiary, comb));
+        apiary.energy.set(0);
+        work(h, apiary, 2 * steps);
+        h.assertTrue(count(apiary, comb) == 14, "nothing without power: " + count(apiary, comb));
         h.succeed();
     }
 
