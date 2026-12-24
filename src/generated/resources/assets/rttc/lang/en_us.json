@@ -1387,7 +1387,7 @@
   "jei.rttc.bronze_rotor": "Right-click the front block of a Steam Turbine with it. The turbine makes 96 kW with it.",
   "jei.rttc.builder": "Right-click it with a Blueprint and it builds that behind it, with blocks from chests next to it. The yellow box shows where. Right-click to see what it needs, and to take the Blueprint out. Every block takes 0.5 kJ. 100 V.",
   "jei.rttc.builders_wand": "Right-click a wall or floor, and up to 16 of the same blocks from your inventory go on top of it.",
-  "jei.rttc.bulldozer": "Drive it, and jump to lower the blade: it makes a level way 3 blocks wide, takes the ground along and fills holes with it. Look down and jump to go one block deeper. It takes only natural ground and trees, nothing that you have built. Burns diesel. Sneak and right-click to open it.",
+  "jei.rttc.bulldozer": "Drive it, and jump to lower the blade: it makes a level way 3 blocks wide, takes the ground along and fills holes with it. Look down and jump to go one block deeper. Asphalt in its hold becomes a road behind it. It takes only natural ground and trees, nothing that you have built. Burns diesel. Sneak and right-click to open it.",
   "jei.rttc.bunting": "Click one Garland Hook, then another one up to 24 blocks away. Craft it with a dye for a single colour.",
   "jei.rttc.cable_car": "A cabin for four that goes over mountains and valleys. A station at each end, 200 Nm for each, and a pylon every 64 blocks at most. Tie them together with Steel Rope, then right-click the cabin.",
   "jei.rttc.calliope": "One pipe of a steam organ. It needs steam from below. Right-click it or give it a redstone signal to play it, sneak and right-click to tune it. It has the 25 notes of a Note Block, but you hear it 64 blocks away.",

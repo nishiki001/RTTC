@@ -21,7 +21,7 @@ What [asphalt](Oil.md#what-else) is really for.
 
 ## Bulldozer
 
-![A bulldozer and the level way it leaves through a hill](images/bulldozer.png)
+![A bulldozer, and the road that it leaves over a ditch and through a hill](images/bulldozer.png)
 
 | | | |
 |---|---|---|
@@ -33,6 +33,7 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 
 - **Jump** to lower the blade. Now it makes a **level way, 3 blocks wide and 3 high**, at 2.4 blocks a second: through hills, and over holes and shallow water, which it fills with the earth and stone that it has in its hold.
 - **Look down and jump** to go one block deeper. Jump again to raise the blade.
+- **Put [asphalt](Oil.md#what-else) into its hold**, and it lays the road behind itself, as long as the blade is down. 64 are enough for 21 blocks of road.
 - It takes only **natural ground, ores, plants and whole trees**. Planks, bricks, cobblestone, glass, chests and everything else that somebody has made stay where they are, and it stops in front of them. A house out of plain dirt or stone is ground for it, too.
 - The hold has 27 slots. The key for your inventory opens it, or **sneak and right-click**. Hoppers can empty it. When it is full, the blade takes nothing more.
 - It can be dyed and picked up like the car.

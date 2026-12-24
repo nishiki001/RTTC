@@ -310,6 +310,6 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 
 ### Bulldozer
 - **What:** drive it with the blade down, and it leaves a level way 3 blocks wide: it takes hills and trees away and fills holes with the earth.
-- **Also:** one block deeper on demand, a hold of 27 slots, and it spares everything that somebody has built.
+- **Also:** it paves the way behind itself if it has asphalt; one block deeper on demand, a hold of 27 slots, and it spares everything that somebody has built.
 - **How to get it:** steel and iron plates, a piston, a machine casing and yellow dye. It burns diesel.
 - **Not tried by hand:** a long road through mountains, and driving it on a server with lag.

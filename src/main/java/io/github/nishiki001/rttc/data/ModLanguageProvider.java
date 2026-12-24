@@ -746,7 +746,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.road_car", "Seats two and burns diesel. 18 blocks a second on asphalt, 7 elsewhere. Climbs single blocks. Dye it in any colour.");
         add("item.rttc.bulldozer", "Bulldozer");
         add("entity.rttc.bulldozer", "Bulldozer");
-        add("jei.rttc.bulldozer", "Drive it, and jump to lower the blade: it makes a level way 3 blocks wide, takes the ground along and fills holes with it. Look down and jump to go one block deeper. It takes only natural ground and trees, nothing that you have built. Burns diesel. Sneak and right-click to open it.");
+        add("jei.rttc.bulldozer", "Drive it, and jump to lower the blade: it makes a level way 3 blocks wide, takes the ground along and fills holes with it. Look down and jump to go one block deeper. Asphalt in its hold becomes a road behind it. It takes only natural ground and trees, nothing that you have built. Burns diesel. Sneak and right-click to open it.");
         add("message.rttc.bulldozer.down", "Blade down");
         add("message.rttc.bulldozer.deeper", "One block deeper");
         add("message.rttc.bulldozer.up", "Blade up");

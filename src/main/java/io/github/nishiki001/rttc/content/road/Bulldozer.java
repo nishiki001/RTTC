@@ -4,11 +4,13 @@ import io.github.nishiki001.rttc.content.farming.Trees;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.CargoHold;
 import io.github.nishiki001.rttc.mixin.LivingEntityAccessor;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import it.unimi.dsi.fastutil.longs.LongList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -38,7 +40,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * Slow, for one, and with a blade. While that is down it makes a level way 3 blocks wide: it takes away the ground in front of it and fills
- * holes in the floor with what it has taken. It leaves alone what somebody has built.
+ * holes in the floor with what it has taken. Asphalt in its hold goes on the way behind it. It leaves alone what somebody has built.
  */
 public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
     public static final float WIDTH = 1.9F, HEIGHT = 1.8F;
@@ -141,6 +143,9 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
                 fill(level, pos.below(), driver);
             }
         }
+        for (double side = -SIDE; side <= SIDE && floor == this.grade; side += STEP) {
+            pave(level, BlockPos.containing(position().add(ahead.scale(-NEAR)).add(right.scale(side)).with(Direction.Axis.Y, floor - 1)), driver);
+        }
         if (this.full && !wasFull) {
             driver.displayClientMessage(Component.translatable("message.rttc.bulldozer.full"), true);
         }
@@ -152,16 +157,36 @@ public class Bulldozer extends RoadCar implements HasCustomInventoryScreen {
         if (state.isAir() || !log && !state.is(ModTags.BULLDOZED) || !Digging.isDiggable(level, pos, state)) {
             return;
         }
+        for (long part : log ? Trees.find(level, pos) : LongList.of(pos.asLong())) {
+            take(level, BlockPos.of(part), driver);
+        }
+    }
+
+    /** Into the hold. Returns whether it is gone. */
+    private boolean take(ServerLevel level, BlockPos pos, ServerPlayer driver) {
         if (this.cargo.getItems().stream().noneMatch(ItemStack::isEmpty)) {
             this.full = true;
+            return false;
+        }
+        List<ItemStack> drops = Digging.take(level, pos, level.getBlockState(pos), TOOL, driver);
+        if (drops != null) {
+            drops.stream().map(this.cargo::addItem).forEach(this::spawnAtLocation); // what has no room
+        }
+        return drops != null;
+    }
+
+    /** Asphalt behind it, if it has some, instead of the ground. */
+    private void pave(ServerLevel level, BlockPos pos, ServerPlayer driver) {
+        if (!level.isLoaded(pos)) {
             return;
         }
-        for (long part : log ? Trees.find(level, pos) : LongList.of(pos.asLong())) {
-            BlockPos at = BlockPos.of(part);
-            List<ItemStack> drops = Digging.take(level, at, level.getBlockState(at), TOOL, driver);
-            if (drops != null) {
-                drops.stream().map(this.cargo::addItem).forEach(this::spawnAtLocation); // what has no room
-            }
+        BlockState state = level.getBlockState(pos);
+        if (this.cargo.countItem(ModItems.ASPHALT.get()) == 0 || !state.isCollisionShapeFullBlock(level, pos) || !Digging.isDiggable(level, pos, state)
+                || !state.is(ModTags.BULLDOZED) && !state.getBlock().asItem().getDefaultInstance().is(ModTags.BORE_FILLING)) {
+            return;
+        }
+        if (take(level, pos, driver) && Digging.place(level, pos, ModBlocks.ASPHALT.get().defaultBlockState())) {
+            this.cargo.removeItemType(ModItems.ASPHALT.get(), 1);
         }
     }
 

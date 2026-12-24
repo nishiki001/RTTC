@@ -293,6 +293,25 @@ public final class RoadTests {
         h.succeed();
     }
 
+    /** Behind it, instead of the ground, as long as there is some, and not over what somebody has built. */
+    @GameTest(template = "empty")
+    public static void bulldozerPaves(GameTestHelper h) {
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Bulldozer dozer = bulldozer(h, driver);
+        h.setBlock(2, 1, 1, Blocks.OAK_PLANKS);
+        dozer.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.STONE, 3, 1, 1);
+        dozer.cargo.addItem(new ItemStack(ModItems.ASPHALT.get(), 3));
+        dozer.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.OAK_PLANKS, 2, 1, 1);
+        h.assertBlockPresent(ModBlocks.ASPHALT.get(), 3, 1, 1);
+        h.assertBlockPresent(ModBlocks.ASPHALT.get(), 4, 1, 1);
+        h.assertTrue(dozer.cargo.countItem(ModItems.ASPHALT.get()) == 1 && dozer.cargo.countItem(Items.COBBLESTONE) == 2, "2 asphalt for 2 cobblestone");
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
     /** What was in the hold falls out once, and nothing of it is in the item. */
     @GameTest(template = "empty")
     public static void bulldozerDropsItsHold(GameTestHelper h) {
