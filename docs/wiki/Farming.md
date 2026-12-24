@@ -38,7 +38,7 @@ Four plants that don't care for light, but want something else. **Right-click on
 | **Slime Bulb** | tall grass in a swamp | **in the dark**: a light of 7 or less, so in a cellar | 1 slimeball |
 | **Mars Potato** | the barrels in the [ruins on Mars](Mars.md#ruins) | on **Mars Dust**, not on farmland | lithium in an [Electrolyzer](Electricity.md#machines), or a good meal |
 
-The first three grow on farmland like any crop. On the Moon and on Mars all of them need air from a [greenhouse](#greenhouse), and at home a greenhouse and a [sprinkler](#sprinkler) make them faster. A [Cultivator](#cultivator) looks after them, too. But none of these makes a plant forget its rule. Only bees do.
+The first three grow on farmland like any crop. On the Moon and on Mars all of them need air from a [greenhouse](#greenhouse), and at home a greenhouse and a [sprinkler](#sprinkler) make them faster. A [Cultivator](#cultivator) looks after them, too, and saves its water and fertilizer for when they can grow. But none of these makes a plant forget its rule. Only bees do.
 
 ## Canned Food
 

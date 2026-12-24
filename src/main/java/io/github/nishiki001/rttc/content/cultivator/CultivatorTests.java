@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.cultivator;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.farming.OddCropBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -12,6 +13,7 @@ import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,10 +21,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.AttachedStemBlock;
@@ -40,12 +44,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** The field is larger than the place for a test, so most of these send the machine to one place of it. */
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class CultivatorTests {
     private static final String EMPTY = "empty";
+    private static final int STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final BlockPos AT = new BlockPos(4, 2, 1);
     /** The quarter at the back on the right, and how far along the tower: just behind it. */
     private static final int QUARTER = 1, ALONG = 2;
@@ -634,5 +640,106 @@ public final class CultivatorTests {
         h.assertItemEntityCountIs(Items.WHEAT_SEEDS, AT, 2, 7);
         h.killAllEntities();
         h.succeed();
+    }
+
+    /** One quarter for each odd crop: pools of lava, open sky, a dark hall and Mars Dust. At noon Moonbells get nothing, at night all four fill their quarters and are harvested. */
+    @GameTest(template = EMPTY, batch = "odd_field", timeoutTicks = 4000)
+    public static void oddCropsFillALargeField(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(0, 40, 5200));
+        Field field = Field.of(at, Direction.NORTH, 3);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(at), 2).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        List<OddCropBlock> crops = ModBlocks.ODD_CROPS.stream().map(DeferredBlock::get).toList();
+        int dark = crops.indexOf(ModBlocks.SLIME_BULB.get()), night = crops.indexOf(ModBlocks.MOONBELL.get());
+        List<Item> harvests = List.of(ModItems.FIRE_PEPPER.get(), Items.GLOWSTONE_DUST, Items.SLIME_BALL, ModItems.MARS_POTATO.get());
+        List<List<BlockPos>> places = new ArrayList<>();
+        int[] harvested = new int[Field.QUARTERS];
+        CultivatorBlockEntity[] machine = new CultivatorBlockEntity[1];
+        h.setDayTime(6000);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(at.offset(-12, -2, -10), at.offset(12, -1, 14)).forEach(pos -> level.setBlock(pos, Blocks.DIRT.defaultBlockState(), STILL));
+                    for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
+                        List<BlockPos> free = new ArrayList<>();
+                        for (int place = 0; place < field.places(); place++) {
+                            if (!field.isInTower(place)) {
+                                free.add(field.place(quarter, place));
+                            }
+                        }
+                        places.add(free);
+                    }
+                    places.get(crops.indexOf(ModBlocks.MARS_POTATO.get())).forEach(pos -> level.setBlock(pos.below(), ModBlocks.MARS_DUST.get().defaultBlockState(), STILL));
+                    places.get(crops.indexOf(ModBlocks.FIRE_PEPPER.get())).stream().filter(pos -> Math.floorMod(pos.getX(), 5) == 0 && Math.floorMod(pos.getZ(), 5) == 0)
+                            .forEach(pos -> level.setBlock(pos.below(), Blocks.LAVA.defaultBlockState(), STILL));
+                    CultivatorBlock.SIZES.get(2).forEach(at, Direction.NORTH, (pos, part) -> level.setBlockAndUpdate(pos, part.block() == null ? Blocks.AIR.defaultBlockState() : part.block().get().defaultBlockState()));
+                    level.setBlockAndUpdate(at, ModBlocks.CULTIVATOR.get().defaultBlockState());
+                    for (BlockPos pos : places.get(dark)) {
+                        level.setBlock(pos.above(3), Blocks.STONE.defaultBlockState(), STILL);
+                        for (BlockPos wall : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 3, 1))) {
+                            if (level.getBlockState(wall).isAir() && !places.get(dark).contains(wall.atY(at.getY()))) {
+                                level.setBlock(wall, Blocks.STONE.defaultBlockState(), STILL);
+                            }
+                        }
+                    }
+                    places.forEach(quarter -> quarter.removeIf(pos -> !level.getBlockState(pos).isAir() || !level.getFluidState(pos.below()).isEmpty()));
+                    machine[0] = (CultivatorBlockEntity) level.getBlockEntity(at);
+                    for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
+                        machine[0].items.setStackInSlot(quarter, new ItemStack(crops.get(quarter), 64));
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(places.get(dark).stream().allMatch(pos -> level.getRawBrightness(pos, 0) <= 7), "should be dark"))
+                .thenExecute(() -> {
+                    machine[0].look(level);
+                    farm(machine[0], field, harvests, harvested);
+                    int[] water = farm(machine[0], field, harvests, harvested);
+                    for (int round = 0; round < 60; round++) {
+                        farm(machine[0], field, harvests, harvested);
+                    }
+                    for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
+                        h.assertTrue(quarter == night ? harvested[quarter] == 0 && water[quarter] == 0 : harvested[quarter] > places.get(quarter).size() && water[quarter] > 0,
+                                crops.get(quarter) + " at noon: " + harvested[quarter] + " harvested, " + water[quarter] + " mB");
+                    }
+                    h.setDayTime(18000);
+                })
+                .thenExecuteAfter(3, () -> {
+                    for (int round = 0; round < 60; round++) {
+                        farm(machine[0], field, harvests, harvested);
+                    }
+                    for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
+                        OddCropBlock crop = crops.get(quarter);
+                        List<BlockPos> bare = places.get(quarter).stream().filter(pos -> !level.getBlockState(pos).is(crop)).toList();
+                        h.assertTrue(harvested[quarter] > places.get(quarter).size() && bare.isEmpty(), crop + ": " + harvested[quarter] + " harvested, nothing at " + bare);
+                    }
+                })
+                .thenWaitUntil(() -> h.assertTrue(machine[0].state() == CultivatorBlockEntity.State.RUNNING, "has all it needs, but " + machine[0].state()))
+                .thenExecute(() -> {
+                    h.setDayTime(6000);
+                    BlockPos.betweenClosed(at.offset(-12, -2, -10), at.offset(12, 4, 14)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                })
+                .thenSucceed();
+    }
+
+    /** One round over all of it, with plenty of everything. Returns how much water each quarter took. */
+    private static int[] farm(CultivatorBlockEntity machine, Field field, List<Item> harvests, int[] harvested) {
+        int[] water = new int[Field.QUARTERS];
+        for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
+            for (int place = 0; place < field.places(); place++) {
+                if (field.isInTower(place)) {
+                    continue;
+                }
+                machine.energy.set(machine.energy.capacity());
+                machine.water.fill(new FluidStack(Fluids.WATER, CultivatorBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
+                machine.visit((ServerLevel) machine.getLevel(), field, quarter, place);
+                water[quarter] += CultivatorBlockEntity.CAPACITY - machine.water.getFluidAmount();
+                harvested[quarter] += harvested(machine, harvests.get(quarter));
+                for (int slot = CultivatorInventory.OUTPUT; slot < CultivatorInventory.SLOTS; slot++) {
+                    machine.items.setStackInSlot(slot, ItemStack.EMPTY);
+                }
+            }
+        }
+        return water;
     }
 }

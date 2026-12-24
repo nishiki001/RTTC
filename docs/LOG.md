@@ -93,7 +93,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** four plants that each want one odd thing. Fire Peppers grow by lava and become blaze powder, Moonbells grow at night and leave glowstone dust, Slime Bulbs grow in the dark and leave slimeballs, and Mars Potatoes grow on Mars Dust and give lithium.
 - **Also:** right-click one, and it says what it is waiting for. Greenhouse, sprinkler and Cultivator work with all of them.
 - **How to get it:** crimson roots, tall grass at night, tall grass in a swamp, ruins on Mars.
-- **Not tried by hand:** a large field of each with a Cultivator.
+- **Checked since:** a test has the largest Cultivator tend one quarter of each: with lava pools, open sky, a dark hall and Mars Dust. All four quarters fill up without a gap and are harvested again and again.
+- **Put right since:** the Cultivator gave water and fertilizer to plants that could not grow just then, such as Moonbells all day.
 
 ### Keg and Laid Tables
 - **What:** a keg makes six drinks out of apples, wheat, honey, mangos, fire peppers or moonbells. Firewater lets you breathe fire, and moonshine makes you float.

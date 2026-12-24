@@ -272,8 +272,11 @@ final class FieldWork {
         }
     }
 
-    /** What was fertilizer and water becomes random ticks. */
+    /** What was fertilizer and water becomes random ticks. Nothing for a plant that waits for the night. */
     private void grow(BlockPos pos) {
+        if (state(pos).getBlock() instanceof OddCropBlock odd && !odd.canGrow(this.level, pos)) {
+            return;
+        }
         if (this.growth < 0) {
             this.growth = this.machine.feed();
             if (this.growth > 0) {

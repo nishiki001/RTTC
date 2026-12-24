@@ -89,6 +89,11 @@ public class OddCropBlock extends SeedCropBlock {
         return this.need != Need.MARS_DUST;
     }
 
+    /** Whether it is worth helping it now. */
+    public boolean canGrow(Level level, BlockPos pos) {
+        return this.need.isMet(level, pos);
+    }
+
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return needsField() ? state.getBlock() instanceof FarmBlock : state.is(ModBlocks.MARS_DUST);
