@@ -485,6 +485,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] T. **Bucket-Wheel Excavator:** as big as a house, takes hills away 11 blocks wide and 7 high. It shares `EarthMover` with the bulldozer.
 - [x] U. **Walker:** a machine on two legs that steps over two blocks, jumps, walks on the ground of the sea, stomps and punches.
 - [x] V. **Bicycle:** for two, without fuel, long before the first car.
+- [x] W. **Pinball:** the fourth game of the arcade machine. Not: a marble run (the water slide and the dominoes once more).
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

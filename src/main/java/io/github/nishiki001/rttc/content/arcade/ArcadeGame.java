@@ -5,8 +5,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 
 /**
- * A little game, one step for each tick. With the same seed and the same keys it always goes the same way, so it only uses whole numbers and its own
- * dice: the player's computer shows it at once, and the server plays it again to know the score.
+ * A little game, one step for each tick. With the same seed and the same keys it always goes the same way, so it only uses its own dice, and of Math nothing
+ * that computers may work out differently (StrictMath has the sine): the player's computer shows it at once, and the server plays it again to know the score.
  */
 public abstract class ArcadeGame {
     public static final int WIDTH = 144, HEIGHT = 104;
@@ -15,7 +15,7 @@ public abstract class ArcadeGame {
 
     /** What can be played. Scores are saved under the name. */
     public enum Title {
-        WORM(WormGame::new), BRICKS(BricksGame::new), MOON_BUGGY(MoonBuggyGame::new);
+        WORM(WormGame::new), BRICKS(BricksGame::new), MOON_BUGGY(MoonBuggyGame::new), PINBALL(PinballGame::new);
 
         private final LongFunction<ArcadeGame> start;
 

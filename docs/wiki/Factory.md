@@ -799,10 +799,13 @@ Right-click the hole with an empty hand for the eight players with the fewest st
 | Iron Plate | Glass | Iron Plate |
 | Stone Button | Circuit | Stone Button |
 
-**Three little games, and a list of the best eight for each.** The lists are the same on every machine, so everybody on the server plays against each other. Several players can use one machine at once. A [display board](Control-Room.md#display-board) on it shows the champion of each game.
+**Four little games, and a list of the best eight for each.** The lists are the same on every machine, so everybody on the server plays against each other. Several players can use one machine at once. A [display board](Control-Room.md#display-board) on it shows the champion of each game.
 
 - **Worm**: eat apples. Don't bite yourself or the edge.
 - **Bricks**: keep the ball in play and break the wall. You have three balls, and each new wall is worth more.
 - **Moon Buggy**: jump over craters and rocks. It gets faster and faster.
+- **Pinball**: hold Space to pull the plunger, let go to shoot. Left and right move the flippers. Bumpers give 10 points and the yellow targets on the walls 25. **All six targets** give 250, and from then on everything is worth more, up to five times. You have three balls.
 
-Play with the **arrow keys or WASD**, and **Space** to shoot the ball, jump and play again. When you walk away in the middle of a game, your points count.
+![Playing Pinball](images/pinball.png)
+
+Play with the **arrow keys or WASD**, and **Space** to shoot, jump and play again. When you walk away in the middle of a game, your points count.

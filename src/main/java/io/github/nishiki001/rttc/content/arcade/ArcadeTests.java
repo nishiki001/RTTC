@@ -79,6 +79,32 @@ public final class ArcadeTests {
         h.succeed();
     }
 
+    /** The ball always comes down again, wherever it gets, and somebody who uses the flippers gets more out of it. */
+    @GameTest(template = EMPTY)
+    public static void pinballCanBePlayed(GameTestHelper h) {
+        int lazy = 0, good = 0;
+        for (long seed = 0; seed < 30; seed++) {
+            long mix = seed * 31 + 7;
+            for (boolean flips : new boolean[] {false, true}) {
+                PinballGame game = new PinballGame(seed);
+                for (int i = 0; i < 12000 && !game.isOver(); i++) {
+                    double x = game.ballX(), y = game.ballY();
+                    boolean near = flips && y > 82 && y < 97;
+                    game.tick(game.isHeld() ? i % 40 < 12 + mix % 24 ? ArcadeGame.FIRE : 0 : near && x > 50 && x < 69 ? ArcadeGame.LEFT : near && x >= 69 && x < 87 ? ArcadeGame.RIGHT : 0);
+                    h.assertTrue(game.ballX() > 23 && game.ballX() < 121 && game.ballY() > 5, "the ball got out at " + game.ballX() + ", " + game.ballY() + " with seed " + seed);
+                }
+                h.assertTrue(game.isOver() || flips, "the ball hangs at " + game.ballX() + ", " + game.ballY() + " with seed " + seed);
+                if (flips) {
+                    good += game.score();
+                } else {
+                    lazy += game.score();
+                }
+            }
+        }
+        h.assertTrue(lazy > 0 && good > lazy * 2, "playing should pay: " + good + " against " + lazy);
+        h.succeed();
+    }
+
     /** Whatever comes, somebody who always jumps at the right time gets over it: looks ahead by trying both. */
     @GameTest(template = EMPTY)
     public static void buggyCanAlwaysJump(GameTestHelper h) {

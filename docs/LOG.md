@@ -623,3 +623,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it leans into its turns, the pedals turn, the horn key rings its bell, and it takes dye. Pedalling makes a third as hungry as running.
 - **How to get it:** iron, chains and leather, so it comes long before the car.
 - **Tried in the game:** riding on a cobblestone road and in a curve over grass. Not yet: with two people.
+
+### Pinball
+- **What:** a fourth game on the arcade machine: two flippers, three bumpers, six targets, three balls.
+- **Also:** hit all six targets, and everything is worth more from then on, up to five times. The game buttons are now as wide as their names need.
+- **How to get it:** it is on every arcade machine.
+- **Tried in the game:** three shots by script, and the tests play 60 whole games. Not yet: a person at the flippers, so its speed may need a change.

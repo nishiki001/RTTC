@@ -1368,11 +1368,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.arcade.worm", "Worm");
         add("gui.rttc.arcade.bricks", "Bricks");
         add("gui.rttc.arcade.moon_buggy", "Moon Buggy");
+        add("gui.rttc.arcade.pinball", "Pinball");
         add("gui.rttc.arcade.choose", "Choose a game");
         add("gui.rttc.arcade.keys", "Arrows or WASD, Space");
         add("gui.rttc.arcade.over", "Game over: %s");
         add("gui.rttc.arcade.again", "Space to play again");
-        add("jei.rttc.arcade_machine", "Three games, and a list of the best for each. Everybody on the server is on the same lists, whichever machine they play on.");
+        add("jei.rttc.arcade_machine", "Four games, and a list of the best for each. Everybody on the server is on the same lists, whichever machine they play on.");
         add("item.rttc.confetti", "Confetti");
         add("jei.rttc.laser_projector", "Its beams dance while it has a redstone signal. Several of them dance together. Dye changes their colour, and with white they have all colours.");
         add("jei.rttc.confetti", "Right-click to throw it. A dispenser shoots it much further.");

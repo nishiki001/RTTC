@@ -42,10 +42,15 @@ public class ArcadeScreen extends AbstractContainerScreen<ArcadeMenu> {
     protected void init() {
         super.init();
         ArcadeGame.Title[] titles = ArcadeGame.Title.values();
-        int step = (this.imageWidth - 2 * MARGIN + GAP) / titles.length;
+        int spare = this.imageWidth - 2 * MARGIN - (titles.length - 1) * GAP, x = this.leftPos + MARGIN;
         for (ArcadeGame.Title title : titles) {
+            spare -= this.font.width(name(title));
+        }
+        for (ArcadeGame.Title title : titles) {
+            int width = this.font.width(name(title)) + spare / titles.length;
             addRenderableWidget(Button.builder(name(title), button -> begin(title))
-                    .bounds(this.leftPos + MARGIN + title.ordinal() * step, this.topPos + this.imageHeight - MARGIN - BUTTON, step - GAP, BUTTON).build());
+                    .bounds(x, this.topPos + this.imageHeight - MARGIN - BUTTON, width, BUTTON).build());
+            x += width + GAP;
         }
     }
 
