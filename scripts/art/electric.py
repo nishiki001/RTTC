@@ -1423,6 +1423,28 @@ front("electrolyzer_front", electrolyzer(False))
 front("electrolyzer_front_on", electrolyzer(True))
 
 
+def hall(lit):
+    """A round window: gold on the left, steel on the right, and what rises from them."""
+    def pixel(x, y):
+        away = (x - 7.5) ** 2 + (y - 7.5) ** 2
+        if away > 42:
+            return None
+        if away > 28:
+            return shade(TITANIUM, 0.85 if x + y < 15 else 0.45)
+        if x in (5, 10) and y < 11:
+            return (226, 186, 70) if x == 5 else (150, 154, 164)
+        if y < 5:
+            return (22, 26, 32)
+        if lit and (x * 3 + y * 5) % 7 == 0:
+            return (232, 250, 255)
+        return shade(ICE, 0.65 if lit else 0.25)
+    return pixel
+
+
+front("electrolysis_hall_front", hall(False))
+front("electrolysis_hall_front_on", hall(True))
+
+
 def oxygen_vent(lit):
     """A round grille with dark slats in a light frame, lit pale blue while running."""
     def pixel(x, y):

@@ -345,6 +345,22 @@ It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine 
 - It turns as fast as a [wind turbine](Wind-Power.md#wind-turbine), so they can share a shaft, as long as it isn't more than 20000 Nm together.
 - A [Flood Gate](Steam.md#flood-gate) fills a lake for you.
 
+## Electrolysis Hall
+
+**Twenty electrolyzers in one**, with a bath behind glass. While it works its electrodes glow, and bubbles rise along them.
+
+![The bath with its electrodes of gold and steel](images/electrolysis_hall.png)
+
+It is 7 blocks wide, 5 deep and 5 high:
+
+![Electrolysis Hall](images/structures/electrolysis_hall.png)
+
+- **Machine Casings** for the edges and the roof, **Smooth Stone** under the bath, **Glass** or Reinforced Glass for the walls, and four electrodes that hang into the bath: two of **Block of Gold** on the left and two of **Block of Steel** on the right, each 2 blocks long.
+- It splits the same things as an [Electrolyzer](#machines), and each round takes the same 20 kJ. With **40 kW**, the most that it takes, that makes **2 rounds a second**.
+- **Water gives both gases at once**, so there is no button. Seen from the front, **oxygen** comes out at the **left** side of the roof and **deuterium** at the **right**. Put a **Fluid Hatch** there in place of a casing. A gas that nobody takes escapes, and it only stops when both are full.
+- Everything else goes into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for what it splits, and an **Item Hatch** for clay and Moon Dust. The Item Hatch also hands out what it makes.
+- What lies in its slot goes first, then the bath.
+
 ## Matter Fabricator
 
 **Makes something out of nothing.** Put one thing in, and it makes copies of it for as long as it has power. The original stays.

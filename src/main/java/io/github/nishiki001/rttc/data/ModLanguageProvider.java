@@ -1622,6 +1622,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terraformer.waits", "Waits for land that isn't loaded, near %s, %s");
         add("message.rttc.terraformer.no_power", "Needs a lot of power through a Bank Terminal");
         add("message.rttc.terraformer.works", "%s: %s%% done");
+        add("block.rttc.electrolysis_hall", "Electrolysis Hall");
+        add("jei.rttc.electrolysis_hall", "Does the work of twenty Electrolyzers, up to 2 rounds a second with 40 kW. Water gives it both gases at once: oxygen comes out at the left side of its roof and deuterium at the right, seen from the front. Power, liquids and items go in at the edge of its floor.");
+        add("message.rttc.electrolysis_hall.empty", "Needs water or something else to split");
+        add("message.rttc.electrolysis_hall.no_terminal", "Needs a Bank Terminal in its floor");
+        add("message.rttc.electrolysis_hall.no_power", "Needs power");
+        add("message.rttc.electrolysis_hall.running", "Splitting with %s kW");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");
         add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Bank Terminals, ore comes out of Item Hatches.");

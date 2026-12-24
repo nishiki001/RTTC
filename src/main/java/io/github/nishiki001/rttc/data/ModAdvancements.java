@@ -243,6 +243,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("evaporator", "electrolyzer", ModBlocks.EVAPORATOR, MultiblockTrigger.finished(ModBlocks.EVAPORATOR.get()), "Worth Its Salt", "Build a whole evaporator, for sodium"),
                 task("mixing_tank", "moon_landing", ModBlocks.MIXING_TANK, MultiblockTrigger.finished(ModBlocks.MIXING_TANK.get()), "Moon Soup", "Build a whole mixing tank"),
                 goal("titanium", "mixing_tank", ModItems.TITANIUM_INGOT, has(ModTags.TITANIUM_INGOTS), "Lighter than Steel", "Make a titanium ingot"),
+                goal("electrolysis_hall", "titanium", ModBlocks.ELECTROLYSIS_HALL, MultiblockTrigger.finished(ModBlocks.ELECTROLYSIS_HALL.get()), "Bubble Bath", "Build a whole electrolysis hall"),
                 goal("big_rocket", "titanium", ModItems.TITANIUM_PLATE, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get(), Rocket.LARGE.ordinal()), "We're Gonna Need a Bigger Pad", "Build the large rocket"),
                 goal("mars_landing", "big_rocket", ModItems.MARS_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MARS.level)), "Is There Life?", "Fly to Mars"),
                 goal("belt_landing", "mars_landing", ModItems.STAR_CRYSTAL, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.BELT.level)), "Never Tell Me the Odds", "Fly to the Asteroid Belt"),

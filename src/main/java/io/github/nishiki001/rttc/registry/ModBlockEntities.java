@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
@@ -299,6 +300,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(CraftingPortBlockEntity::new, ModBlocks.CRAFTING_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportPortBlockEntity>> EXPORT_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("export_port",
             () -> BlockEntityType.Builder.of(ExportPortBlockEntity::new, ModBlocks.EXPORT_PORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
+            () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",
             () -> BlockEntityType.Builder.of(CoreLaserBlockEntity::new, ModBlocks.CORE_LASER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

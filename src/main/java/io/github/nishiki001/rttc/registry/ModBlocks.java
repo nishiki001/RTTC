@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
 import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlock;
+import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlock;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
@@ -605,6 +606,9 @@ public final class ModBlocks {
             () -> new ElectricMachineBlock(RecyclerBlockEntity::new, () -> SoundEvents.GRINDSTONE_USE, electricMachine()));
     public static final DeferredBlock<ChargingPadBlock> CHARGING_PAD = ModRegistries.BLOCKS.register("charging_pad",
             () -> new ChargingPadBlock(electricMachine().noOcclusion().lightLevel(s -> s.getValue(ChargingPadBlock.LIT) ? 7 : 0)));
+
+    public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
+            () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));
 
     public static final DeferredBlock<MatterFabricatorBlock> MATTER_FABRICATOR = ModRegistries.BLOCKS.register("matter_fabricator",
             () -> new MatterFabricatorBlock(electricMachine().lightLevel(s -> s.getValue(MatterFabricatorBlock.LIT) ? 12 : 0)));

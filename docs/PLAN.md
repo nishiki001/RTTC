@@ -452,7 +452,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] A. **Tried for real:** the space elevator between home and the Moon in the game, the largest QSD in a test.
 - [x] B. **Keep in stock:** the QSD orders by itself when there is less of something than the player wants.
 - [x] C. **Matter Fabricator** as a large chamber with plasma, for up to 1 MW.
-- [ ] D. **Large electrolysis hall** with tanks one can see into, bubbles and glowing electrodes, instead of five small boxes for one fusion reactor. The small one stays for the start.
+- [x] D. **Electrolysis Hall:** a bath behind glass with glowing electrodes and bubbles, instead of five small boxes for one fusion reactor. The small one stays for the start.
 - [ ] E. **People in the space elevator:** step into the tunnel, and it takes you up.
 - [ ] F. **A blueprint at the QSD's terminal:** it lists, makes and hands out what a building takes.
 

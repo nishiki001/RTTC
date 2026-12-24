@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
 
 /** What is copied floats between the coils, in plasma and arcs, with the copy that grows beside it. */
 final class MatterFabricatorRenderer extends MovingPartRenderer<MatterFabricatorBlockEntity> {
@@ -62,13 +61,13 @@ final class MatterFabricatorRenderer extends MovingPartRenderer<MatterFabricator
             VertexConsumer lines = buffers.getBuffer(RenderType.lightning());
             for (Shell shell : SHELLS) {
                 float width = shell.width + Mth.sin(time * 0.4F + shell.width * 20) * 0.015F;
-                column(FREE, COIL, width, shell.color, pose, lines);
-                column(-COIL, -FREE, width, shell.color, pose, lines);
+                Glow.column(FREE, COIL, width, shell.color, pose, lines);
+                Glow.column(-COIL, -FREE, width, shell.color, pose, lines);
             }
             for (int i = 0; i < RINGS; i++) { // they run from both coils to the middle
                 float away = Mth.lerp((time / RING_TIME + (float) i / RINGS) % 1, COIL, FREE + RING_HEIGHT);
-                column(away - RING_HEIGHT, away, RING_WIDTH, RING, pose, lines);
-                column(-away, RING_HEIGHT - away, RING_WIDTH, RING, pose, lines);
+                Glow.column(away - RING_HEIGHT, away, RING_WIDTH, RING, pose, lines);
+                Glow.column(-away, RING_HEIGHT - away, RING_WIDTH, RING, pose, lines);
             }
             RandomSource random = RandomSource.create(fabricator.getLevel().getGameTime() / 2 * 31 + fabricator.getBlockPos().hashCode());
             for (int i = 0; i < ARCS; i++) {
@@ -96,32 +95,9 @@ final class MatterFabricatorRenderer extends MovingPartRenderer<MatterFabricator
             if (i < PIECES) {
                 next = next.add(random.nextGaussian() * 0.12, random.nextGaussian() * 0.12, random.nextGaussian() * 0.12);
             }
-            line(last, next, 0.03, CORE, pose, lines);
-            line(last, next, 0.1, glow, pose, lines);
+            Glow.line(last, next, 0.03, CORE, pose, lines);
+            Glow.line(last, next, 0.1, glow, pose, lines);
             last = next;
-        }
-    }
-
-    /** Two flat strips across each other, so that one is seen from every side. */
-    private static void line(Vec3 from, Vec3 to, double width, int color, PoseStack pose, VertexConsumer lines) {
-        Vec3 along = to.subtract(from), side = along.cross(Math.abs(along.y) > Math.abs(along.x) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize().scale(width);
-        strip(from, to, side, color, pose.last().pose(), lines);
-        strip(from, to, side.cross(along.normalize()), color, pose.last().pose(), lines);
-    }
-
-    private static void column(float bottom, float top, float width, int color, PoseStack pose, VertexConsumer lines) {
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            Vec3 out = Vec3.atLowerCornerOf(side.getNormal()).scale(width), along = Vec3.atLowerCornerOf(side.getClockWise().getNormal()).scale(width);
-            strip(out.add(0, bottom, 0), out.add(0, top, 0), along, color, pose.last().pose(), lines);
-        }
-    }
-
-    /** From both sides, because such light has only one. */
-    private static void strip(Vec3 from, Vec3 to, Vec3 side, int color, Matrix4f pose, VertexConsumer lines) {
-        Vec3[] corners = {from.add(side), to.add(side), to.subtract(side), from.subtract(side)};
-        for (int i = 0; i < 2 * corners.length; i++) {
-            Vec3 corner = corners[i < corners.length ? i : 2 * corners.length - 1 - i];
-            lines.addVertex(pose, (float) corner.x, (float) corner.y, (float) corner.z).setColor(color);
         }
     }
 

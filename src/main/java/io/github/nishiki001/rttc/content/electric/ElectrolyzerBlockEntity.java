@@ -13,8 +13,6 @@ import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModRecipes;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -24,11 +22,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -57,42 +54,25 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     };
     public final IFluidHandler fluids = SeveralTanks.of(TankAccess.fillOnly(this.liquid), TankAccess.drainOnly(this.tank));
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
-    @Nullable
-    private Map<Fluid, ElectrolyzingRecipe> fluidRecipes;
-    @Nullable
-    private RecipeManager fluidRecipesIn;
+    private final ElectrolyzingFluids fluidRecipes = new ElectrolyzingFluids();
     private boolean keepsDeuterium;
 
     public ElectrolyzerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTROLYZER.get(), pos, state, Voltage.LOW, WATTS, TICKS, OUTPUTS, SoundEvents.BREWING_STAND_BREW);
     }
 
-    private Map<Fluid, ElectrolyzingRecipe> fluidRecipes() {
-        if (this.level == null) {
-            return Map.of();
-        }
-        RecipeManager manager = this.level.getRecipeManager();
-        if (this.fluidRecipes == null || this.fluidRecipesIn != manager) {
-            Map<Fluid, ElectrolyzingRecipe> byFluid = new HashMap<>();
-            for (RecipeHolder<ElectrolyzingRecipe> holder : manager.getAllRecipesFor(ModRecipes.ELECTROLYZING.get())) {
-                FluidStack input = holder.value().fluidInput();
-                if (!input.isEmpty()) {
-                    byFluid.putIfAbsent(input.getFluid(), holder.value());
-                }
-            }
-            this.fluidRecipes = byFluid;
-            this.fluidRecipesIn = manager;
-        }
-        return this.fluidRecipes;
-    }
-
     private boolean acceptsFluid(FluidStack stack) {
-        return !stack.isEmpty() && fluidRecipes().containsKey(stack.getFluid());
+        return this.fluidRecipes.get(this.level, stack) != null;
     }
 
     @Nullable
     private ElectrolyzingRecipe fluidRecipe() {
-        return this.liquid.isEmpty() ? null : fluidRecipes().get(this.liquid.getFluid().getFluid());
+        return this.fluidRecipes.get(this.level, this.liquid.getFluid());
+    }
+
+    /** In mB, out of a bucket of the water that there is here. */
+    static int deuteriumIn(Level level) {
+        return Planet.of(level) == Planet.MARS ? DEUTERIUM_ON_MARS : DEUTERIUM;
     }
 
     /** What it doesn't keep any more escapes. */
@@ -135,7 +115,7 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     /** What has no room escapes. */
     private void addGas(ElectrolyzingRecipe recipe) {
         if (this.keepsDeuterium && recipe.fluidInput().is(Fluids.WATER)) {
-            this.tank.fill(new FluidStack(ModFluids.DEUTERIUM, Planet.of(this.level) == Planet.MARS ? DEUTERIUM_ON_MARS : DEUTERIUM), IFluidHandler.FluidAction.EXECUTE);
+            this.tank.fill(new FluidStack(ModFluids.DEUTERIUM, deuteriumIn(this.level)), IFluidHandler.FluidAction.EXECUTE);
         } else if (recipe.oxygen() > 0) {
             this.tank.fill(new FluidStack(ModFluids.OXYGEN, recipe.oxygen()), IFluidHandler.FluidAction.EXECUTE);
         }

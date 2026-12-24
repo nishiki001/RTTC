@@ -29,11 +29,11 @@ public class MatterFabricatorBlock extends FacingElectricBlock implements Multib
     public static final int RADIUS = 2;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MWWWM", "WRRRW", "WRNRW", "WRRRW", "MWCWM")
-            .layer("MGGGM", "G   G", "G   G", "G   G", "MGGGM")
-            .layer("MGGGM", "G   G", "G   G", "G   G", "MGGGM")
-            .layer("MGGGM", "G   G", "G   G", "G   G", "MGGGM")
+            .layer("MGGGM", "G...G", "G...G", "G...G", "MGGGM")
+            .layer("MGGGM", "G...G", "G...G", "G...G", "MGGGM")
+            .layer("MGGGM", "G...G", "G...G", "G...G", "MGGGM")
             .layer("MMMMM", "MRRRM", "MRNRM", "MRRRM", "MMMMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('R', ModBlocks.REACTOR_CASING).block('N', ModBlocks.WINDING).wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS))
+            .controller('C').clear('.').block('M', ModBlocks.MACHINE_CASING).block('R', ModBlocks.REACTOR_CASING).block('N', ModBlocks.WINDING).wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS))
             .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.ITEM_HATCH))
             .build();
 

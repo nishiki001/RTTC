@@ -104,6 +104,12 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Crates that Burn What Is Too Much
 - **What:** sneak and right-click a crate twice, and its number turns red. When it is full, it burns what pipes and machines bring, so cobblestone never stops a quarry.
 
+### Electrolysis Hall
+- **What:** a glass hall of 7 x 5 x 5 with a bath in it. Electrodes of gold and steel glow, and bubbles rise along them. It does what 20 electrolyzers do.
+- **Also:** water gives both gases at once, oxygen on the left side of the roof and deuterium on the right. The small electrolyzer stays as it was.
+- **How to get it:** 2 electrolyzers, 4 titanium plates, 2 circuits and a casing; around it 55 casings, smooth stone, glass, 4 blocks of gold and 4 of steel.
+- **Not tried by hand:** a whole line from the hall into a burning reactor.
+
 ### Matter Fabricator, Now a Chamber
 - **What:** was one small block, is now a glass chamber of 5 x 5 x 5. What it copies floats between two jets of plasma, and the copy grows beside it.
 - **Also:** a round costs 4 MJ as before, but more power makes it faster: up to 1 MW, a diamond every 4 seconds. So a fusion reactor has something to do.

@@ -48,7 +48,7 @@ You may already have all of this from a [lightning tower](Lightning.md).
 
 The **[Fusion Reactor](Fusion.md)** is a ring, 21 blocks across. Most of the work is its shell: about **100 titanium plates**, a good dozen flights of the large rocket. Or build a small base on the Moon: a [Quarry](Electricity.md#quarry) digs the dust, and you take it home with you, enough for all of them at once. Then:
 
-1. Deuterium from five electrolyzers with water, lithium from clay, nitrogen from the freezer.
+1. Deuterium from five electrolyzers with water, or one [Electrolysis Hall](Electricity.md#electrolysis-hall), lithium from clay, nitrogen from the freezer.
 2. Press **Ignite** while the full battery bank is connected.
 3. The pink line crosses the other one. It burns, and the same terminals now give power.
 

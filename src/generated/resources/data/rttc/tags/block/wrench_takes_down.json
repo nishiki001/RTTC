@@ -152,6 +152,7 @@
     "rttc:plate_press",
     "rttc:recycler",
     "rttc:charging_pad",
+    "rttc:electrolysis_hall",
     "rttc:matter_fabricator",
     "rttc:white_redstone_cable",
     "rttc:orange_redstone_cable",

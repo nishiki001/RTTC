@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.TakeOnly;
 import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
@@ -76,7 +77,7 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
             return slot == SAMPLE ? 1 : super.getSlotLimit(slot);
         }
     };
-    private final IItemHandler outside = new Outside();
+    private final IItemHandler outside = new TakeOnly(this.items, SAMPLE + 1, SLOTS);
     private final MultiblockWatch watch = new MultiblockWatch(CoreLaserBlock.PATTERN, this::findHatches);
     private boolean whole, full, bedrock, nothing;
     private int terminals, found;
@@ -364,39 +365,6 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     @Override
     public IItemHandler itemsBehind(BlockPos hatch) {
         return hatch.getY() == this.worldPosition.getY() && CoreLaserBlock.PATTERN.isWall(this.worldPosition, facing(), hatch) ? this.outside : null;
-    }
-
-    /** Pipes only take what it has found. */
-    private final class Outside implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return SLOTS - 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return CoreLaserBlockEntity.this.items.getStackInSlot(slot + 1);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return CoreLaserBlockEntity.this.items.extractItem(slot + 1, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return CoreLaserBlockEntity.this.items.getSlotLimit(slot + 1);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
     }
 
     @Override

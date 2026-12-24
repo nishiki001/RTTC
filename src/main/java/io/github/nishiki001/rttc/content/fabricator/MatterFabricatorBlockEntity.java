@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.TakeOnly;
 import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
@@ -62,6 +63,7 @@ public class MatterFabricatorBlockEntity extends ElectricBlockEntity implements 
         }
     };
     private final RangedWrapper copies = new RangedWrapper(this.items, SAMPLE + 1, SLOTS);
+    private final IItemHandler outlet = new TakeOnly(this.items, SAMPLE + 1, SLOTS);
     private final MultiblockWatch watch = new MultiblockWatch(MatterFabricatorBlock.PATTERN, this::findHatches);
     /** Whether its slots have to be looked at again. */
     private boolean changed = true;
@@ -248,38 +250,6 @@ public class MatterFabricatorBlockEntity extends ElectricBlockEntity implements 
     public IItemHandler itemsBehind(BlockPos hatch) {
         return hatch.getY() == this.worldPosition.getY() && MatterFabricatorBlock.PATTERN.isWall(this.worldPosition, facing(), hatch) ? this.outlet : null;
     }
-
-    private final IItemHandler outlet = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return MatterFabricatorBlockEntity.this.copies.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return MatterFabricatorBlockEntity.this.copies.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return MatterFabricatorBlockEntity.this.copies.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return MatterFabricatorBlockEntity.this.copies.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    };
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
