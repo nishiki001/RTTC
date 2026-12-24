@@ -502,6 +502,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] KK. **Scarecrow:** nobody tramples the field around it.
 - [x] LL. **Rope Bridge:** hangs over a ravine after two clicks.
 - [x] MM. **Hammock:** sleep through the day and wake up in the evening.
+- [x] NN. **Telegraph:** redstone over poles and wires, before radio.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

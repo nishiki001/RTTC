@@ -350,6 +350,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.SNOWBALL_GUN.get());
         handheldItem(ModItems.FLAMETHROWER.get());
         basicItem(ModItems.ZIP_ROPE.get());
+        basicItem(ModItems.TELEGRAPH_WIRE.get());
         basicItem(ModItems.STEEL_ROPE.get());
         withExistingParent("garland_hook", modLoc("block/garland_hook"));
         for (String garland : List.of("string_lights", "bunting")) {
@@ -367,6 +368,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BLACK_HOLE.get());
         basicItem(ModItems.STORM_ROCKET.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
+        simpleBlockItem(ModBlocks.TELEGRAPH.get());
+        simpleBlockItem(ModBlocks.TELEGRAPH_POLE.get());
         simpleBlockItem(ModBlocks.CABLE_CAR_STATION.get());
         simpleBlockItem(ModBlocks.CABLE_PYLON.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));

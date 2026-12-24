@@ -51,3 +51,40 @@ An alarm for anything: hang a [gauge](Gauge.md) on the machine, **sneak and righ
 - **Pagers** on the same colours beep. So it is also a bell to call your friends.
 
 Any button will do. It gives a pulse, as a button does. If something is to stay on until the next click, put a [Logic Plate](Logic.md#logic-plate) set to **Toggle** behind the radio.
+
+## Telegraph
+
+![A telegraph line beside the rails](images/telegraph.png)
+
+**2 Telegraphs** (any planks will do)
+
+| | | |
+|---|---|---|
+| | Iron Ingot | |
+| Copper Cable | Redstone Dust | Copper Cable |
+| Oak Planks | Oak Planks | Oak Planks |
+
+**4 Telegraph Poles** (any wooden fence will do)
+
+| | | |
+|---|---|---|
+| Glass Pane | Oak Fence | Glass Pane |
+| | Oak Fence | |
+
+**4 Telegraph Wires**
+
+| | | |
+|---|---|---|
+| | Copper Cable | |
+| Copper Cable | Stick | Copper Cable |
+| | Copper Cable | |
+
+**The radio of the early days.** It needs poles and wires, but no Copper Coil, so you can have it as soon as you have iron and [copper plates](Electricity.md).
+
+1. Put up poles, each on a fence or two, up to **48 blocks** apart, and a Telegraph at each end. Look along the line when you place a pole.
+2. Click one with the wire, then the next one.
+3. **Right-click a Telegraph** to tap its key. All others on the line click.
+
+- **Redstone goes in at the back**, and the others give it off **at their front**, where the key is. A Telegraph never answers itself, so two of them can call each other over one line.
+- It works over any distance, also when nothing in between is loaded.
+- A pole or a Telegraph holds up to 4 wires, so a line can branch.

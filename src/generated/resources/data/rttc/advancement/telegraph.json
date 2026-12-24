@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:iron",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:telegraph",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.telegraph.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:telegraph"
+    },
+    "title": {
+      "translate": "advancements.rttc.telegraph.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

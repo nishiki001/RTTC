@@ -208,6 +208,8 @@
     "rttc:cable_car_station",
     "rttc:cable_pylon",
     "rttc:zip_post",
+    "rttc:telegraph_pole",
+    "rttc:telegraph",
     "rttc:display_board",
     "rttc:notice_board",
     "rttc:map_board",

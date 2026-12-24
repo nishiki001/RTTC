@@ -593,6 +593,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_beam", has(ModBlocks.STEEL_BEAM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEEL_ROPE, 2).pattern(" PP").pattern("PSP").pattern("PP ").define('P', ModTags.STEEL_PLATES).define('S', ModItems.ZIP_ROPE)
                 .unlockedBy("has_rope", has(ModItems.ZIP_ROPE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH, 2).pattern(" I ").pattern("CRC").pattern("PPP").define('I', Tags.Items.INGOTS_IRON).define('C', ModItems.COPPER_CABLE)
+                .define('R', Tags.Items.DUSTS_REDSTONE).define('P', ItemTags.PLANKS).unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH_POLE, 4).pattern("GFG").pattern(" F ").define('G', Tags.Items.GLASS_PANES).define('F', ItemTags.WOODEN_FENCES)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH_WIRE, 4).pattern(" C ").pattern("CSC").pattern(" C ").define('C', ModItems.COPPER_CABLE).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_POST, 2).pattern("I").pattern("F").pattern("F").define('I', Tags.Items.INGOTS_IRON).define('F', ItemTags.WOODEN_FENCES)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)

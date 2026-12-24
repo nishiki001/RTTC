@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.telegraph.TelegraphBlockEntity;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlockEntity;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
@@ -607,6 +608,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CablePostBlockEntity>> CABLE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("cable_post",
             () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TelegraphBlockEntity>> TELEGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("telegraph",
+            () -> BlockEntityType.Builder.of(TelegraphBlockEntity::new, ModBlocks.TELEGRAPH.get(), ModBlocks.TELEGRAPH_POLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TowerBellBlockEntity>> TOWER_BELL = ModRegistries.BLOCK_ENTITY_TYPES.register("tower_bell",

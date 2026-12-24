@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.telegraph.TelegraphPoleBlock;
+import io.github.nishiki001.rttc.content.telegraph.TelegraphBlock;
 import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
@@ -509,6 +511,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
         logicPlate();
         zipPost();
+        telegraph();
         cableCar();
         garlands();
         redstoneCables();
@@ -3389,6 +3392,40 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         largeBox(cabin, "#metal", 7, 21.5F, 6, 9, 31, 10);
         largeBox(cabin, "#iron", 6.5F, 30, 3, 9.5F, 32, 13);
+    }
+
+    /** Wires end 14.4 above the ground: in the middle of a telegraph, and at both ends of the arm of a pole. */
+    private void telegraph() {
+        box(part("telegraph_wire", "copper_cable"), "#metal", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
+        BlockModelBuilder pole = part("telegraph_pole", "treated_planks").texture("wood", mcLoc("block/oak_log")).texture("white", mcLoc("block/quartz_block_side"));
+        box(pole, "#wood", 6.5F, 0, 6.5F, 9.5F, 16, 9.5F);
+        box(pole, "#metal", 0.5F, 10, 7, 15.5F, 12, 9);
+        for (int x : new int[] {2, 14}) {
+            box(pole, "#white", x - 1, 12, 7, x + 1, 14, 9);
+            box(pole, "#white", x - 0.5F, 14, 7.5F, x + 0.5F, 15, 8.5F);
+        }
+        getVariantBuilder(ModBlocks.TELEGRAPH_POLE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(pole).rotationY(state.getValue(TelegraphPoleBlock.AXIS) == Direction.Axis.X ? 0 : 90).build());
+        ModelFile[] models = new ModelFile[4];
+        for (int i = 0; i < models.length; i++) {
+            boolean sends = (i & 1) != 0, hears = (i & 2) != 0;
+            BlockModelBuilder model = part("telegraph" + (sends ? "_sends" : "") + (hears ? "_hears" : ""), "treated_planks").texture("brass", mcLoc("block/gold_block")).texture("iron", mcLoc("block/iron_block"))
+                    .texture("white", mcLoc("block/quartz_block_side")).texture("black", mcLoc("block/black_wool")).texture("coil", mcLoc("block/red_wool")).texture("lamp", mcLoc(hears ? "block/redstone_block" : "block/red_nether_bricks"));
+            box(model, "#metal", 1, 0, 1, 15, 2, 15);
+            box(model, "#brass", 10.5F, 2, 4, 12.5F, 4, 6); // the key
+            float down = sends ? 1 : 0;
+            box(model, "#brass", 11, 4 - down, 2, 12, 4.5F - down, 9);
+            box(model, "#black", 10.5F, 4.5F - down, 1.5F, 12.5F, 5.5F - down, 3.5F);
+            box(model, "#coil", 3, 2, 3, 5, 5, 5); // the sounder
+            box(model, "#coil", 3, 2, 6, 5, 5, 8);
+            box(model, "#iron", 3.5F, hears ? 5 : 5.5F, 2.5F, 4.5F, hears ? 5.5F : 6, 9.5F);
+            box(model, "#brass", 3.5F, 2, 9, 4.5F, 6.5F, 10);
+            box(model, "#lamp", 7, 2, 2.5F, 9, 3.5F, 4.5F);
+            box(model, "#metal", 7, 2, 7, 9, 12, 9); // the mast
+            box(model, "#white", 7, 12, 7, 9, 14, 9);
+            box(model, "#white", 7.5F, 14, 7.5F, 8.5F, 15, 8.5F);
+            models[i] = model;
+        }
+        horizontalBlock(ModBlocks.TELEGRAPH.get(), state -> models[(state.getValue(TelegraphBlock.SENDS) ? 1 : 0) + (state.getValue(TelegraphBlock.POWERED) ? 2 : 0)]);
     }
 
     private void zipPost() {

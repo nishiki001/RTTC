@@ -725,3 +725,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it keeps your bed at home, like the sleeping bag. Sneak and right-click to take it down.
 - **How to get it:** wool, string and sticks, right from the start.
 - **Tried in the game:** lay down in it at noon. Waking up in the evening is only checked by the automatic test, because time stands still in my scenes. Not yet: with several players.
+
+### Telegraph
+- **What:** tap the key, and every other telegraph on the wires clicks. Redstone goes in at the back and comes out at the front of the others.
+- **Also:** works over any distance, lines can branch, and poles look good beside a railway.
+- **How to get it:** iron, copper cable, redstone and glass, long before the radio.
+- **Tried in the game:** two telegraphs over three poles, wired by hand; redstone behind one lit a lamp in front of the other. A click with the wire used to tap the key instead, which is fixed. Not yet: a line over many chunks that are not loaded.

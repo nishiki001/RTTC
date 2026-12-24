@@ -1502,6 +1502,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.zip_line.only_down", "You can only slide down");
         add("message.rttc.zip_line.too_far", "The other end isn't loaded");
         add("message.rttc.zip_line.busy", "Not now");
+        add("block.rttc.telegraph", "Telegraph");
+        add("block.rttc.telegraph_pole", "Telegraph Pole");
+        add("item.rttc.telegraph_wire", "Telegraph Wire");
+        add("jei.rttc.telegraph", "Tap its key, or give it a redstone signal from behind, and all others on the same wires click and give a signal at their front. It works over any distance and needs no power.");
+        add("jei.rttc.telegraph_wire", "Click a Telegraph or a Telegraph Pole, then another one up to 48 blocks away.");
+        add("message.rttc.telegraph.first", "Now click the next pole or telegraph");
+        add("message.rttc.telegraph.tied", "Connected");
+        add("message.rttc.telegraph.tied_already", "These two have a wire already");
+        add("message.rttc.telegraph.too_long", "Too far: a wire is %s blocks long");
+        add("message.rttc.telegraph.blocked", "Something is in the way of the wire");
+        add("message.rttc.telegraph.full", "No more wires fit here");
         add("jei.rttc.zip_rope", "Click one Zip Line Post, then another one up to 64 blocks away. Right-click the higher post with an empty hand to slide down the rope. Sneak to let go.");
         add("block.rttc.logic_plate", "Logic Plate");
         add("message.rttc.logic_plate.and", "AND: on with signals from left and right");

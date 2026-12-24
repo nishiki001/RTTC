@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,powered=false,sends=false": {
+      "model": "rttc:block/telegraph",
+      "y": 90
+    },
+    "facing=east,powered=false,sends=true": {
+      "model": "rttc:block/telegraph_sends",
+      "y": 90
+    },
+    "facing=east,powered=true,sends=false": {
+      "model": "rttc:block/telegraph_hears",
+      "y": 90
+    },
+    "facing=east,powered=true,sends=true": {
+      "model": "rttc:block/telegraph_sends_hears",
+      "y": 90
+    },
+    "facing=north,powered=false,sends=false": {
+      "model": "rttc:block/telegraph"
+    },
+    "facing=north,powered=false,sends=true": {
+      "model": "rttc:block/telegraph_sends"
+    },
+    "facing=north,powered=true,sends=false": {
+      "model": "rttc:block/telegraph_hears"
+    },
+    "facing=north,powered=true,sends=true": {
+      "model": "rttc:block/telegraph_sends_hears"
+    },
+    "facing=south,powered=false,sends=false": {
+      "model": "rttc:block/telegraph",
+      "y": 180
+    },
+    "facing=south,powered=false,sends=true": {
+      "model": "rttc:block/telegraph_sends",
+      "y": 180
+    },
+    "facing=south,powered=true,sends=false": {
+      "model": "rttc:block/telegraph_hears",
+      "y": 180
+    },
+    "facing=south,powered=true,sends=true": {
+      "model": "rttc:block/telegraph_sends_hears",
+      "y": 180
+    },
+    "facing=west,powered=false,sends=false": {
+      "model": "rttc:block/telegraph",
+      "y": 270
+    },
+    "facing=west,powered=false,sends=true": {
+      "model": "rttc:block/telegraph_sends",
+      "y": 270
+    },
+    "facing=west,powered=true,sends=false": {
+      "model": "rttc:block/telegraph_hears",
+      "y": 270
+    },
+    "facing=west,powered=true,sends=true": {
+      "model": "rttc:block/telegraph_sends_hears",
+      "y": 270
+    }
+  }
+}

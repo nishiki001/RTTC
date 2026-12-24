@@ -506,6 +506,9 @@ public final class ModItems {
     public static final DeferredItem<RopeItem> STEEL_ROPE = ModRegistries.ITEMS.registerItem("steel_rope", p -> new RopeItem("cable_car", p));
     public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
     public static final DeferredItem<RopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", p -> new RopeItem("zip_line", p));
+    public static final DeferredItem<BlockItem> TELEGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELEGRAPH);
+    public static final DeferredItem<BlockItem> TELEGRAPH_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELEGRAPH_POLE);
+    public static final DeferredItem<RopeItem> TELEGRAPH_WIRE = ModRegistries.ITEMS.registerItem("telegraph_wire", p -> new RopeItem("telegraph", p));
     public static final DeferredItem<RopeBridgeItem> ROPE_BRIDGE = ModRegistries.ITEMS.registerItem("rope_bridge", RopeBridgeItem::new);
     public static final DeferredItem<BlockItem> POWER_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POWER_POLE);
     public static final DeferredItem<RopeItem> POWER_LINE = ModRegistries.ITEMS.registerItem("power_line", p -> new RopeItem("power_line", p));

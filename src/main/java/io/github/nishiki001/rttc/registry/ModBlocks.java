@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.telegraph.TelegraphPoleBlock;
+import io.github.nishiki001.rttc.content.telegraph.TelegraphBlock;
 import io.github.nishiki001.rttc.content.comfort.HammockBlock;
 import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
@@ -733,6 +735,10 @@ public final class ModBlocks {
     public static final DeferredBlock<CableCarStationBlock> CABLE_CAR_STATION = ModRegistries.BLOCKS.register("cable_car_station", () -> new CableCarStationBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<CablePylonBlock> CABLE_PYLON = ModRegistries.BLOCKS.register("cable_pylon", () -> new CablePylonBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<TelegraphPoleBlock> TELEGRAPH_POLE = ModRegistries.BLOCKS.register("telegraph_pole",
+            () -> new TelegraphPoleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<TelegraphBlock> TELEGRAPH = ModRegistries.BLOCKS.register("telegraph",
+            () -> new TelegraphBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
     public static final DeferredBlock<DisplayBoardBlock> DISPLAY_BOARD = ModRegistries.BLOCKS.register("display_board",

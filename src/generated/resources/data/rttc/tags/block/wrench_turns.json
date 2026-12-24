@@ -94,6 +94,8 @@
     "rttc:cryostat",
     "rttc:electrolyzer",
     "rttc:fusion_coil",
+    "rttc:telegraph_pole",
+    "rttc:telegraph",
     "rttc:logic_plate",
     "rttc:tower_bell",
     "rttc:steel_trapdoor",

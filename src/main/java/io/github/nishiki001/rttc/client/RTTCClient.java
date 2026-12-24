@@ -141,6 +141,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BOWLING_PINS.get(), context -> new BowlingPinsRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
+            e.registerBlockEntityRenderer(ModBlockEntities.TELEGRAPH.get(), context -> new RopeRenderer<>(RopeRenderer.TELEGRAPH_WIRE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.FOUNTAIN_JET.get(), context -> new FountainJetRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.TOWER_BELL.get(), context -> new TowerBellRenderer());
@@ -352,6 +353,7 @@ public final class RTTCClient {
             e.register(CablePostRenderer.WHEEL);
             e.register(LiftCageRenderer.ROPE);
             e.register(RopeRenderer.WIRE);
+            e.register(RopeRenderer.TELEGRAPH_WIRE);
             e.register(GarlandRenderer.STRING);
             e.register(GarlandRenderer.BULB);
             e.register(GarlandRenderer.FLAG);
