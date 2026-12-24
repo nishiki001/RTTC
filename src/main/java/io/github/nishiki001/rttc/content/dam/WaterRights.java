@@ -21,8 +21,6 @@ import net.minecraft.world.level.material.Fluids;
 public final class WaterRights {
     /** How many blocks work for one turbine, and up to which height above it a block counts more. */
     static final int MOST = 1024, HIGHEST = 20;
-    /** Also those that work for others. */
-    private static final int MOST_SEEN = 8192;
 
     /** @param height of all blocks added up; whole: false if some of the lake wasn't loaded */
     record Lake(int blocks, int height, boolean whole) {}
@@ -50,7 +48,7 @@ public final class WaterRights {
         }
         int blocks = 0, height = 0;
         boolean whole = true;
-        while (!queue.isEmpty() && blocks < MOST) {
+        while (!queue.isEmpty() && blocks < MOST) { // over those of others too, which can't be more than all turbines have
             BlockPos pos = BlockPos.of(queue.dequeueLong());
             LevelChunk chunk = BlockNetworks.loadedChunk(level, pos);
             if (chunk == null) {
@@ -67,7 +65,7 @@ public final class WaterRights {
             }
             for (Direction side : Direction.values()) {
                 BlockPos next = pos.relative(side);
-                if (seen.size() < MOST_SEEN && next.getY() >= bottom && !level.isOutsideBuildHeight(next) && seen.add(next.asLong())) {
+                if (next.getY() >= bottom && !level.isOutsideBuildHeight(next) && seen.add(next.asLong())) {
                     queue.enqueue(next.asLong());
                 }
             }

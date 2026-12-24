@@ -35,7 +35,7 @@ final class RouteSearch {
     private record Step(Place place, @Nullable Step before, int length, boolean back, boolean turns) {}
 
     private static final TicketType<ChunkPos> TICKET = TicketType.create("rttc_route", Comparator.comparingLong(ChunkPos::toLong), 100);
-    private static final int EACH_TICK = 128, MOST = 20000;
+    private static final int EACH_TICK = 128, MOST = 100000;
     /** Rather this many rails more than turning round, and than a platform where a train is. */
     private static final int TURNING = 40, WAITING = 200;
 

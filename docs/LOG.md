@@ -188,12 +188,13 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a wall of up to 8 x 5 boards that shows the whole railway: lines, stations, portals, and every train as a moving dot in its colour.
 - **Also:** it draws itself from where trains drive. A right-click shows the next dimension.
 - **How to get it:** Steel Plates, a Glass Pane, Glowstone Dust, an Empty Map and a Circuit make four.
-- **Not tried by hand:** a very large network over thousands of blocks.
+- **Put right since:** a train gave up its search after about 10 km of track and said that no way leads there. Now it goes on for 50 (tested with 25).
 
 ### Dam and Water Turbine
 - **What:** a steel wheel, 9 blocks across, in front of a dam. Water runs out of the lake through a flume, pours over the wheel and falls into the pool with spray and mist. Up to 16000 Nm on its shaft, for one alternator (24 kW with copper coils). The larger the lake and the higher the water, the more.
 - **Also:** the dam can be on either side of the bearing. An alternator now makes do with less than 16000 Nm.
 - **How to get it:** two water wheels, steel and a circuit, plus casings and stone bricks.
+- **Put right since:** from the seventh turbine on, those at one lake got little or no water, however large it was. Now a lake fills as many as it is large enough for (tested with 12).
 - **Not tried by hand:** listening to it, and two wheels side by side at one lake.
 
 ### No Dead Ends

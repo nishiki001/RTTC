@@ -20,6 +20,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -686,6 +687,48 @@ public final class ScheduleTests {
                 "the stairs are a slope, has " + ours);
         h.assertTrue(RailChart.CODEC.encodeStart(NbtOps.INSTANCE, chart).flatMap(tag -> RailChart.CODEC.parse(NbtOps.INSTANCE, tag)).getOrThrow().equals(chart), "arrives as it was sent");
         h.succeed();
+    }
+
+    /** To the far end of 25 km of track, laid to and fro to need fewer chunks. */
+    @GameTest(template = EMPTY, batch = "very_long_way", timeoutTicks = 2000)
+    public static void routeCanBeVeryLong(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int wide = 125, rows = 200;
+        BlockPos corner = h.absolutePos(new BlockPos(0, 60, 200)), last = corner.south(2 * (rows - 1)).east(1);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(corner.offset(-2, 0, -2)), new ChunkPos(corner.offset(wide + 2, 0, 2 * rows + 2))).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        RouteSearch[] search = new RouteSearch[1];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    for (int row = 0; row < rows; row++) {
+                        BlockPos west = corner.south(2 * row);
+                        int turn = row % 2 == 0 ? wide - 1 : 0; // here on to the next one, and at the other end from the one before
+                        for (int x = 0; x < wide; x++) {
+                            boolean toNext = x == turn && row < rows - 1, fromLast = x == wide - 1 - turn && row > 0;
+                            put(level, west.east(x), !toNext && !fromLast ? RailShape.EAST_WEST : toNext ? x == 0 ? RailShape.SOUTH_EAST : RailShape.SOUTH_WEST : x == 0 ? RailShape.NORTH_EAST : RailShape.NORTH_WEST);
+                        }
+                        if (row < rows - 1) {
+                            put(level, west.east(turn).south(), RailShape.NORTH_SOUTH);
+                        }
+                    }
+                    level.setBlock(last, ModBlocks.STATION_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    BlockPos start = corner.east(3);
+                    search[0] = new RouteSearch(new RouteSearch.Place(level, start, Direction.WEST), new RouteSearch.Place(level, start, Direction.EAST), Set.of(GlobalPos.of(level.dimension(), last)), pos -> false);
+                })
+                .thenWaitUntil(() -> h.assertTrue(search[0].tick(), "still looks"))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(corner.below(), corner.offset(wide - 1, 0, 2 * rows - 2))
+                            .forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                    Route route = search[0].route();
+                    h.assertTrue(route != null && route.length() > 24000, "should find it, has " + route);
+                }).thenSucceed();
+    }
+
+    private static void put(ServerLevel level, BlockPos pos, RailShape shape) {
+        level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        level.setBlock(pos, Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, shape), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     /** Somebody looks at it from close up, turns the page and goes away. */

@@ -6,11 +6,15 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -112,5 +116,28 @@ public final class DamTests {
             rights.release(other);
             h.succeed();
         });
+    }
+
+    /** A lake that is large enough fills every turbine at it, also the last of many. */
+    @GameTest(template = EMPTY, batch = "dam_many", timeoutTicks = 400)
+    public static void manyTurbinesShareALake(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int turbines = 12;
+        BlockPos from = h.absolutePos(new BlockPos(0, 60, 200)), to = from.offset(35, 9, 35);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(from.offset(-1, 0, -1)), new ChunkPos(to.offset(1, 0, 1))).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
+                .thenExecute(() -> {
+                    BlockPos.betweenClosed(from, to).forEach(pos -> level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+                    WaterRights rights = new WaterRights();
+                    List<Integer> blocks = new ArrayList<>();
+                    for (int i = 0; i < turbines; i++) {
+                        blocks.add(rights.take(level, from.below(5 + i), from.getY(), List.of(new BlockPos(from.getX(), to.getY(), from.getZ()))).blocks());
+                    }
+                    BlockPos.betweenClosed(from, to).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+                    chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                    h.assertTrue(blocks.stream().allMatch(b -> b == WaterRights.MOST), "each should get " + WaterRights.MOST + ", not " + blocks);
+                }).thenSucceed();
     }
 }

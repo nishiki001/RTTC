@@ -107,7 +107,7 @@ The pump at the well needs its chunks loaded, too: a [World Anchor](Gear.md#worl
 
 ![A schedule with three stops](images/schedule.png)
 
-With a **Train Schedule** a train finds its own way through your whole network, and sets the junctions by itself. Make one from a Book, a Redstone Dust and a Bronze Plate.
+With a **Train Schedule** a train finds its own way through your whole network, and sets the junctions by itself. The network may have some 50 km of track; on a very large one a train thinks for up to a minute before it goes. Make one from a Book, a Redstone Dust and a Bronze Plate.
 
 1. **Name your stations.** Write a name on a Name Tag in an anvil and right-click the Station Rail with it. The tag isn't used up. A right-click with an empty hand shows the name.
 2. **Write the schedule.** Right-click with it. Click a station on the left to add it as a stop, up to 16. Click on what the train waits for to change it.
