@@ -12,9 +12,11 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
@@ -97,6 +99,10 @@ public final class SavingTests {
         return found;
     }
 
+    private static int sticks(Map<String, String> contents) {
+        return contents.values().stream().filter(text -> text.endsWith("stick")).mapToInt(text -> Integer.parseInt(text.split(" ")[0])).sum();
+    }
+
     private static List<Block> machines() {
         return ModRegistries.BLOCKS.getEntries().stream().<Block>map(block -> block.get()).filter(block -> block instanceof EntityBlock).toList();
     }
@@ -146,7 +152,7 @@ public final class SavingTests {
                 continue;
             }
             try {
-                int inside = contents(machine, true).values().stream().filter(text -> text.endsWith("stick")).mapToInt(text -> Integer.parseInt(text.split(" ")[0])).sum();
+                int inside = sticks(contents(machine, true));
                 h.getLevel().destroyBlock(h.absolutePos(AT), true);
                 int dropped = sweep(h).stream().map(ItemEntity::getItem).filter(stack -> stack.is(Items.STICK)).mapToInt(ItemStack::getCount).sum();
                 if (dropped != inside) {
@@ -183,6 +189,43 @@ public final class SavingTests {
             } catch (Exception problem) {
                 wrong.add(BuiltInRegistries.ENTITY_TYPE.getKey(type) + ": " + problem);
             }
+        });
+        h.assertTrue(wrong.isEmpty(), String.join("\n", wrong));
+        h.succeed();
+    }
+
+    /** Hit until it breaks: the load falls out, or stays in the item that one gets for it. */
+    @GameTest(template = "empty", batch = "saving_vehicles")
+    public static void everyVehicleGivesItsLoadBack(GameTestHelper h) {
+        List<String> wrong = new ArrayList<>();
+        ModRegistries.ENTITY_TYPES.getEntries().forEach(entry -> {
+            Entity entity = entry.get().create(h.getLevel());
+            if (entity == null) {
+                return;
+            }
+            entity.setPos(h.absoluteVec(AT.getCenter()));
+            try {
+                int inside = sticks(contents(entity, true));
+                if (inside == 0) {
+                    return;
+                }
+                h.getLevel().addFreshEntity(entity);
+                Player player = h.makeMockPlayer(GameType.SURVIVAL);
+                player.setPos(entity.position());
+                for (int i = 0; i < 40 && !entity.isRemoved(); i++) {
+                    entity.invulnerableTime = 0;
+                    entity.hurt(h.getLevel().damageSources().playerAttack(player), 10);
+                }
+                entity.discard(); // once more changes nothing
+                int dropped = sweep(h).stream().map(ItemEntity::getItem).mapToInt(stack -> stack.is(Items.STICK) ? stack.getCount()
+                        : stack.save(h.getLevel().registryAccess()).toString().contains("minecraft:stick") ? COUNT : 0).sum();
+                if (!entity.isRemoved() || dropped != inside) {
+                    wrong.add(entry.getId() + ": " + dropped + " of " + inside + (entity.isRemoved() ? "" : ", and it doesn't break"));
+                }
+            } catch (Exception problem) {
+                wrong.add(entry.getId() + ": " + problem);
+            }
+            entity.discard();
         });
         h.assertTrue(wrong.isEmpty(), String.join("\n", wrong));
         h.succeed();

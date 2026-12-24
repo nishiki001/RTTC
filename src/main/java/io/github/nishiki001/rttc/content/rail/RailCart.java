@@ -42,7 +42,7 @@ public abstract class RailCart extends AbstractMinecart {
     /** Also when somebody breaks it in creative mode, as with vanilla's carts. */
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && !this.level().isClientSide) {
+        if (!isRemoved() && reason.shouldDestroy() && !this.level().isClientSide) {
             dropContents();
         }
         super.remove(reason);

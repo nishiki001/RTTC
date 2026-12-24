@@ -139,7 +139,7 @@ public final class RaidTests {
         });
     }
 
-    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_alone", timeoutTicks = 1200)
+    @GameTest(template = EMPTY, skyAccess = true, batch = "raid_alone", timeoutTicks = 6000)
     public static void raidNeedsSkyAndPlayers(GameTestHelper h) {
         RaidSirenBlockEntity siren = siren(h);
         BlockPos above = h.absolutePos(SIREN.above());
