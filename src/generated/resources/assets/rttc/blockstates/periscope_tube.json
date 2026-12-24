@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,head=false": {
+      "model": "rttc:block/periscope_tube",
+      "y": 90
+    },
+    "facing=east,head=true": {
+      "model": "rttc:block/periscope_head",
+      "y": 90
+    },
+    "facing=north,head=false": {
+      "model": "rttc:block/periscope_tube"
+    },
+    "facing=north,head=true": {
+      "model": "rttc:block/periscope_head"
+    },
+    "facing=south,head=false": {
+      "model": "rttc:block/periscope_tube",
+      "y": 180
+    },
+    "facing=south,head=true": {
+      "model": "rttc:block/periscope_head",
+      "y": 180
+    },
+    "facing=west,head=false": {
+      "model": "rttc:block/periscope_tube",
+      "y": 270
+    },
+    "facing=west,head=true": {
+      "model": "rttc:block/periscope_head",
+      "y": 270
+    }
+  }
+}

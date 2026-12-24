@@ -755,3 +755,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the horn's key lowers a hook that lifts animals, villagers, boats and cars, and sets them down somewhere else.
 - **How to get it:** two fans, a diesel engine, glass, steel plates and a chain.
 - **Tried in the game:** flown by hand, hovered, lifted a car and carried it up a hill. Not yet: with a second player, over a slow connection, and with a load through a long flight.
+
+### Periscope
+- **What:** tubes from your bunker up into the open. Look into the lower end and you see what is up there.
+- **Also:** zoom with the mouse wheel, a compass at the bottom of the picture. Getting hit brings you back.
+- **How to get it:** iron plates and glass.
+- **Tried in the game:** built it from below, looked out, turned it, and was thrown out by a hit. Not yet: turning it with a real mouse (only keys), and the zoom.

@@ -1504,6 +1504,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.WRAPPING_PAPER, 4).requires(Items.PAPER, 4).requires(Tags.Items.STRINGS).requires(Tags.Items.DYES_RED)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PERISCOPE_TUBE, 6).pattern("P P").pattern("P P").pattern("P P").define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PERISCOPE).pattern(" G ").pattern("PTP").pattern(" G ").define('G', Tags.Items.GLASS_BLOCKS).define('P', ModTags.IRON_PLATES).define('T', ModItems.PERISCOPE_TUBE)
+                .unlockedBy("has_tube", has(ModItems.PERISCOPE_TUBE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TELESCOPE).pattern("  G").pattern("BB ").pattern("SSS").define('G', Tags.Items.GLASS_BLOCKS).define('B', ModTags.BRONZE_PLATES).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_bronze", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ORRERY).pattern(" G ").pattern("BCB").pattern("SSS").define('G', Items.GLOWSTONE_DUST).define('B', ModTags.BRONZE_PLATES).define('C', Items.CLOCK)

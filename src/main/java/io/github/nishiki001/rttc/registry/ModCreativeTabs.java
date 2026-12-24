@@ -128,6 +128,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.GALLERY.get());
                         out.accept(ModItems.DRAUGHTS_TABLE.get());
                         out.accept(ModItems.TELESCOPE.get());
+                        out.accept(ModItems.PERISCOPE.get());
+                        out.accept(ModItems.PERISCOPE_TUBE.get());
                         out.accept(ModItems.ORRERY.get());
                         out.accept(ModItems.POP_UP_TARGET.get());
                         out.accept(ModItems.DART.get());

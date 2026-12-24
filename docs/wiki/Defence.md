@@ -55,6 +55,30 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 - **Whoever sneaks isn't seen**, and nobody who is invisible.
 - It needs 100 V and 200 W. See [Electricity](Electricity.md). Right-click it for the number of monsters.
 
+## Periscope
+
+![What you see through a periscope](images/periscope.png)
+
+| | | |
+|---|---|---|
+| | Glass | |
+| Iron Plate | Periscope Tube | Iron Plate |
+| | Glass | |
+
+| | | |
+|---|---|---|
+| Iron Plate | | Iron Plate |
+| Iron Plate | | Iron Plate |
+| Iron Plate | | Iron Plate |
+
+The second one makes 6 Periscope Tubes. **Look out over the grass while you sit safely below it,** or over a wall.
+
+1. Dig a shaft one block wide from your room up into the open.
+2. Put the Periscope at its lower end, and right-click it with **tubes**: each goes on top, up to 32. The uppermost one has the lenses.
+3. **Right-click it to look.** The mouse turns it, the mouse wheel zooms in up to 11 times, and at the bottom you see where you are looking.
+
+Sneak or press Esc to stop. When something hits you, you are back at once.
+
 ## Monster Machine
 
 | | | |

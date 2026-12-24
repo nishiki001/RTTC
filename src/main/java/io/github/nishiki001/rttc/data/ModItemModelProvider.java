@@ -188,6 +188,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.25F).end().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.22F).end();
         withExistingParent("lava_lamp", modLoc("block/lava_lamp_on"));
         withExistingParent("telescope", modLoc("block/telescope"));
+        withExistingParent("periscope", modLoc("block/periscope"));
+        withExistingParent("periscope_tube", modLoc("block/periscope_tube"));
         withExistingParent("street_lamp", modLoc("block/street_lamp"));
         withExistingParent("lighthouse", modLoc("block/lighthouse"));
         withExistingParent("present", modLoc("block/present"));

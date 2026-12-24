@@ -256,6 +256,8 @@ import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
 import io.github.nishiki001.rttc.content.swing.SwingBlock;
+import io.github.nishiki001.rttc.content.telescope.PeriscopeBlock;
+import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
@@ -497,6 +499,8 @@ public final class ModBlocks {
     public static final DeferredBlock<LighthouseBlock> LIGHTHOUSE = ModRegistries.BLOCKS.register("lighthouse", () -> new LighthouseBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(LighthouseBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<StreetLampBlock> STREET_LAMP = ModRegistries.BLOCKS.register("street_lamp", () -> new StreetLampBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(StreetLampBlock.LIT) ? StreetLampBlock.LIGHT : 0)));
     public static final DeferredBlock<TelescopeBlock> TELESCOPE = ModRegistries.BLOCKS.register("telescope", () -> new TelescopeBlock(treatedWood().strength(1).noOcclusion()));
+    public static final DeferredBlock<PeriscopeBlock> PERISCOPE = ModRegistries.BLOCKS.register("periscope", () -> new PeriscopeBlock(electricMachine().strength(1.5F).noOcclusion()));
+    public static final DeferredBlock<PeriscopeTubeBlock> PERISCOPE_TUBE = ModRegistries.BLOCKS.register("periscope_tube", () -> new PeriscopeTubeBlock(electricMachine().strength(1.5F).noOcclusion()));
     public static final DeferredBlock<OrreryBlock> ORRERY = ModRegistries.BLOCKS.register("orrery", () -> new OrreryBlock(treatedWood().strength(1).noOcclusion().lightLevel(state -> 7)));
     public static final DeferredBlock<DraughtsTableBlock> DRAUGHTS_TABLE = ModRegistries.BLOCKS.register("draughts_table", () -> new DraughtsTableBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<PopUpTargetBlock> POP_UP_TARGET = ModRegistries.BLOCKS.register("pop_up_target", () -> new PopUpTargetBlock(treatedWood().strength(0.5F).noOcclusion().pushReaction(PushReaction.DESTROY)));

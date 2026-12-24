@@ -81,6 +81,7 @@ import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
+import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.TableBlock;
@@ -3280,6 +3281,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
         draughts();
         telescope();
+        periscope();
         orrery();
         streetLamp();
         lighthouse();
@@ -4143,6 +4145,34 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(base, "#metal", 6, 3, 6, 10, 5, 10);
         box(base, "#metal", 7.25F, 5, 7.25F, 8.75F, 12, 8.75F);
         return base;
+    }
+
+    /** From inside its head, where one looks out, every box around that point is invisible. */
+    private void periscope() {
+        BlockModelBuilder[] parts = new BlockModelBuilder[3];
+        for (int i = 0; i < parts.length; i++) {
+            parts[i] = part(new String[] {"periscope", "periscope_tube", "periscope_head"}[i], "machine_casing").texture("metal", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("glass", mcLoc("block/light_blue_wool"))
+                    .texture("brass", mcLoc("block/gold_block"));
+        }
+        BlockModelBuilder lower = parts[0], tube = parts[1], head = parts[2];
+        box(lower, "#metal", 5, 4, 5, 11, 16, 11);
+        box(lower, "#brass", 4.5F, 13, 4.5F, 11.5F, 14, 11.5F);
+        box(lower, "#metal", 4, 3, 4, 12, 11, 12);
+        box(lower, "#dark", 4.5F, 8, 2, 7, 10.5F, 4); // to look into, one for each eye
+        box(lower, "#dark", 9, 8, 2, 11.5F, 10.5F, 4);
+        for (int x : new int[] {0, 12}) {
+            box(lower, "#brass", x, 5, 7, x + 4, 6, 8); // the handles
+        }
+        for (int x : new int[] {0, 14}) {
+            box(lower, "#dark", x, 4.5F, 2, x + 2, 6.5F, 8);
+        }
+        box(tube, "#metal", 5, 0, 5, 11, 16, 11);
+        box(tube, "#dark", 4.8F, 7, 4.8F, 11.2F, 9, 11.2F);
+        box(head, "#metal", 5, 0, 5, 11, 8, 11);
+        box(head, "#dark", 4.5F, 8, 4.5F, 11.5F, 16, 11.5F);
+        box(head, "#glass", 5.5F, 10.5F, 4.3F, 10.5F, 15, 11.7F);
+        horizontalBlock(ModBlocks.PERISCOPE.get(), state -> lower);
+        horizontalBlock(ModBlocks.PERISCOPE_TUBE.get(), state -> state.getValue(PeriscopeTubeBlock.HEAD) ? head : tube);
     }
 
     private void telescope() {

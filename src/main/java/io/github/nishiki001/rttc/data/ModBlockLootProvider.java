@@ -282,6 +282,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GALLERY.get());
         dropSelf(ModBlocks.DRAUGHTS_TABLE.get());
         dropSelf(ModBlocks.TELESCOPE.get());
+        dropSelf(ModBlocks.PERISCOPE.get());
+        dropSelf(ModBlocks.PERISCOPE_TUBE.get());
         dropSelf(ModBlocks.ORRERY.get());
         dropSelf(ModBlocks.STREET_LAMP.get());
         dropSelf(ModBlocks.POP_UP_TARGET.get());

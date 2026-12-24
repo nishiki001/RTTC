@@ -498,6 +498,8 @@ public final class ModItems {
     public static final DeferredItem<GolfBallItem> GOLF_BALL = ModRegistries.ITEMS.registerItem("golf_ball", p -> new GolfBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> DRAUGHTS_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRAUGHTS_TABLE);
     public static final DeferredItem<BlockItem> TELESCOPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELESCOPE);
+    public static final DeferredItem<BlockItem> PERISCOPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PERISCOPE);
+    public static final DeferredItem<BlockItem> PERISCOPE_TUBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PERISCOPE_TUBE);
     public static final DeferredItem<BlockItem> ORRERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ORRERY);
     public static final DeferredItem<BlockItem> STREET_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STREET_LAMP);
     public static final DeferredItem<BlockItem> LIGHTHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHTHOUSE, DyedBlock.item());

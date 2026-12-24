@@ -38,6 +38,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.runtime.IClickableIngredient;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -94,6 +95,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModItems.KITE.toStack(), KeyNames.translate("jei.rttc.kite"));
         registration.addItemStackInfo(ModItems.BALSA_GLIDER.toStack(), KeyNames.translate("jei.rttc.balsa_glider"));
         registration.addItemStackInfo(ModItems.TELESCOPE.toStack(), KeyNames.translate("jei.rttc.telescope"));
+        registration.addItemStackInfo(List.of(ModItems.PERISCOPE.toStack(), ModItems.PERISCOPE_TUBE.toStack()), Component.translatable("jei.rttc.periscope"));
         registration.addItemStackInfo(List.of(ModItems.WRAPPING_PAPER.toStack(), ModItems.PRESENT.toStack()), KeyNames.translate("jei.rttc.present"));
         registration.addItemStackInfo(ModItems.DRAUGHTS_TABLE.toStack(), KeyNames.translate("jei.rttc.draughts_table"));
         registration.addItemStackInfo(ModItems.AIRSHIP.toStack(), KeyNames.translate("jei.rttc.airship"));

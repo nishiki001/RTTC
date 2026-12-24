@@ -507,6 +507,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] PP. **Dining Car:** serves everybody on the train who gets hungry.
 - [x] QQ. **Claw Machine:** stop the claw over a prize and win it.
 - [x] RR. **Helicopter:** hovers, and lifts animals, boats and cars on a hook.
+- [x] SS. **Periscope:** look out of a bunker from below.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

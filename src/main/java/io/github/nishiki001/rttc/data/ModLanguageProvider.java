@@ -1696,6 +1696,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.street_lamp", "Put several on top of each other: the lower ones are the post, and the uppermost is the lamp. It turns itself on when it gets dark, and off in the morning.");
         add("item.rttc.star_compass", "Compass to a ruin (%s)");
         add("jei.rttc.telescope", "Under the open sky, on a clear night: right-click to look at another world, sneak and right-click to turn it to the next one. Right-click with a compass, and it will point to a ruin there. Rockets land at the coordinates they start from.");
+        add("block.rttc.periscope", "Periscope");
+        add("block.rttc.periscope_tube", "Periscope Tube");
+        add("jei.rttc.periscope", "To look out from below, over a wall or out of a bunker. Right-click it with tubes to put them on top, up to 32. Then right-click it: the mouse turns it, the wheel zooms, and sneaking brings you back.");
+        add("message.rttc.periscope.no_tube", "It needs at least one tube on top");
+        add("message.rttc.periscope.blocked", "Something is in the way at the top");
         add("message.rttc.telescope.not_here", "The sky is wrong here");
         add("message.rttc.telescope.roof", "It needs the open sky above it");
         add("message.rttc.telescope.day", "Too bright. Wait for the night");
