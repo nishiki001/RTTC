@@ -446,7 +446,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a pan between mirrors in which the sun boils water down to brine. The Electrolyzer makes sodium of that, 2 out of a bucket.
 - **Also:** works at night over a fire. It needs no power. Cactus and kelp no longer give sodium.
 - **How to get it:** mirrors of glass and iron plates, copper plates, a machine casing and adobe bricks.
-- **Not tried by hand:** a whole line from the pump to a battery bank.
+- **Not tried by hand:** a whole line from the pump to a battery bank. (A test joins evaporator, pipe and electrolyzer: 4 buckets of water make 4 sodium.)
 
 ### Records
 - **What:** four new tunes for the phonograph, all written for this mod: Last Train (boogie), Deep Shaft (dark and slow), Harvest (a jig) and Overdrive (loud and electronic). That makes eight.

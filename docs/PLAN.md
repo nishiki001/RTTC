@@ -459,7 +459,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] H. **Power up the space elevator:** a Bank Terminal at the dock brings up to 1 MW from home.
 - [x] I. **Checked over:** tests that depended on lucky timing, leftovers, and what every idle machine costs (see `DECISIONS.md`).
 - [x] J. **Supply Cannon:** a flare calls nine stacks from home, anywhere in the same world.
-- [x] K. **Checked over again:** what is reached from afar while nobody is there, and tests over the whole mod: every block and vehicle keeps and drops what is in it, hatches work in all directions, nothing loads chunks, inventories and tanks do for pipes what a dry run promises, no way round through the recipes gives more than it takes, a mixed goods train serves three stops, a geothermal well drives a turbine, and wild clicking in any screen neither makes nor loses an item.
+- [x] K. **Checked over again:** what is reached from afar while nobody is there, and tests over the whole mod: every block and vehicle keeps and drops what is in it, hatches work in all directions, nothing loads chunks, inventories and tanks do for pipes what a dry run promises, no way round through the recipes gives more than it takes, a mixed goods train serves three stops, a geothermal well drives a turbine, water becomes sodium, and wild clicking in any screen neither makes nor loses an item.
 - Not: a huge air liquefier. One compressor and one freezer already make ten times the nitrogen that a fusion reactor uses.
 
 ## Milestones

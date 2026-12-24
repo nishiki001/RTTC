@@ -2,13 +2,16 @@ package io.github.nishiki001.rttc.content.salt;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -16,6 +19,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -57,5 +61,30 @@ public class EvaporatorTests {
             h.getLevel().setDayTime(time);
             h.assertTrue(!lit && out.getFluidInTank(0).getAmount() == before[0], "nothing at night");
         }).thenSucceed();
+    }
+
+    /** From water to sodium: the brine goes through a pipe into an electrolyzer by itself. Two buckets of water make one of brine and that two of sodium. */
+    @GameTest(template = "empty", timeoutTicks = 1200, skyAccess = true, batch = "evaporator_line")
+    public static void waterBecomesSodium(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 1), middle = at.south(EvaporatorBlock.RADIUS), pipe = middle.east(EvaporatorBlock.RADIUS + 1);
+        long time = h.getLevel().getDayTime();
+        h.getLevel().setDayTime(3000);
+        ElectricTests.build(h, at, ModBlocks.EVAPORATOR.get());
+        h.setBlock(middle.below(), Blocks.MAGMA_BLOCK);
+        h.setBlock(pipe.east(), ModBlocks.ELECTROLYZER.get());
+        BlockPos there = h.absolutePos(pipe);
+        h.getLevel().setBlockAndUpdate(there, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), there));
+        ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(pipe.east());
+        h.onEachTick(() -> electrolyzer.port.give(ElectrolyzerBlockEntity.WATTS / 20.0, 0));
+        h.assertTrue(tank(h, middle.south(EvaporatorBlock.RADIUS)).fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE) == 4000, "room for the water");
+        IItemHandler out = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pipe.east()), Direction.DOWN);
+        h.succeedWhen(() -> {
+            int sodium = 0;
+            for (int slot = 0; slot < out.getSlots(); slot++) {
+                sodium += out.getStackInSlot(slot).is(ModItems.SODIUM) ? out.getStackInSlot(slot).getCount() : 0;
+            }
+            h.assertTrue(sodium == 4, "should make 4 sodium out of 4 buckets of water, has " + sodium);
+            h.getLevel().setDayTime(time);
+        });
     }
 }
