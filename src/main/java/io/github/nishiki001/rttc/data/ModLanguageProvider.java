@@ -314,6 +314,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.sentry_gun.empty", "Not charged. It needs 100 V");
         add("message.rttc.sentry_gun.ready", "Ready, with %s Bullets");
         add("jei.rttc.sentry_gun", "Shoots Bullets at monsters within 24 blocks, but not if somebody else is in the way. Right-click it with Bullets, or let a hopper or pipe bring them. Every shot takes 1 kJ. 100 V. A redstone signal turns it off.");
+        add("block.rttc.searchlight", "Searchlight");
+        add("message.rttc.searchlight.found", "It has found a monster");
+        add("message.rttc.searchlight.searches", "Searching");
+        add("message.rttc.searchlight.off", "Turned off by redstone");
+        add("message.rttc.searchlight.no_power", "No power. It needs 100 V");
+        add("message.rttc.searchlight.day", "Waits for the night");
+        add("jei.rttc.searchlight", "Sweeps over the land at night, or under a roof, and stays on the nearest monster within 48 blocks that it sees. You see that one through walls, and sentry guns shoot at it from 40 blocks away. 100 V and 200 W. A redstone signal turns it off.");
         add("block.rttc.tesla_coil", "Tesla Coil");
         add("message.rttc.transformer.down", "Makes 100 V from the 1000 V at its front: %s W");
         add("message.rttc.transformer.up", "Makes 1000 V at its front from 100 V: %s W");

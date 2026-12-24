@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "K": {
+      "item": "rttc:machine_casing"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "PLP",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:searchlight"
+  }
+}

@@ -167,6 +167,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.PUMP.get(), PumpRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FILLER.get(), AreaMachineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SENTRY_GUN.get(), SentryGunRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SEARCHLIGHT.get(), SearchlightRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BUILDER.get(), AreaMachineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
@@ -248,6 +249,8 @@ public final class RTTCClient {
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(HangGliderLayer.WING);
             e.register(SwingRenderer.SEAT);
+            e.register(SearchlightRenderer.LAMP);
+            e.register(SearchlightRenderer.LIT);
             e.register(RobotArmRenderer.LINK);
             e.register(RobotArmRenderer.CLAW);
             e.register(RotorRenderer.WaterWheel.WHEEL);

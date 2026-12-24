@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.level.block.Blocks;
@@ -177,5 +178,32 @@ public final class DefenceTests {
         radar.energy.set(0);
         radar.look(h.getLevel());
         h.succeedWhen(() -> h.assertBlockProperty(PLACE.west(), BlockStateProperties.LIT, false));
+    }
+
+    /** It marks the nearest monster that it sees, also with a pig there, and neither with a signal nor without power. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void searchlightMarksMonsters(GameTestHelper h) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 7, 5, 7)) { // a closed room, which is dark by day as well
+            if (pos.getX() % 7 == 0 || pos.getZ() % 7 == 0 || pos.getY() == 1 || pos.getY() == 5) {
+                h.setBlock(pos, Blocks.STONE);
+            }
+        }
+        BlockPos at = new BlockPos(1, 2, 3);
+        h.setBlock(at, ModBlocks.SEARCHLIGHT.get());
+        SearchlightBlockEntity lamp = h.getBlockEntity(at);
+        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 2, 3));
+        var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(2, 2, 5));
+        h.startSequence().thenIdle(25).thenExecute(() -> {
+            h.assertTrue(!lamp.isLit() && lamp.target() == null, "should have no power");
+            lamp.energy.set(lamp.energy.capacity());
+        }).thenIdle(15).thenExecute(() -> {
+            h.assertTrue(lamp.isLit() && lamp.target() == husk && husk.hasEffect(MobEffects.GLOWING) && !pig.hasEffect(MobEffects.GLOWING), "should mark the husk");
+            h.setBlock(at.east(2), Blocks.STONE);
+            h.setBlock(at.east(2).above(), Blocks.STONE);
+        }).thenIdle(15).thenExecute(() -> {
+            h.assertTrue(lamp.isLit() && lamp.target() == null, "shouldn't see through a wall");
+            h.setBlock(at.above(2), Blocks.REDSTONE_BLOCK);
+            h.setBlock(at.above(), Blocks.REDSTONE_BLOCK);
+        }).thenIdle(15).thenExecute(() -> h.assertFalse(lamp.isLit(), "should be off")).thenSucceed();
     }
 }

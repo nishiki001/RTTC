@@ -24,8 +24,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Looks around once a second. While it has a target it shoots twice a second. */
@@ -34,6 +36,8 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
     /** In J for each shot. */
     public static final int SHOT = 1000;
     public static final int RANGE = 24;
+    /** For what a searchlight has marked. */
+    public static final int MARKED_RANGE = 40;
     private static final int LOOK = 20, RELOAD = 10, TURN = 4;
     private static final float DAMAGE = 8;
     /** From the middle of the block to the end of the barrel. */
@@ -66,7 +70,10 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
             return;
         }
         Vec3 middle = Vec3.atBottomCenterOf(this.worldPosition).add(0, HEIGHT, 0);
-        for (LivingEntity monster : Targets.near(level, middle, RANGE)) {
+        for (LivingEntity monster : Targets.near(level, middle, MARKED_RANGE)) {
+            if (!monster.hasEffect(MobEffects.GLOWING) && !monster.getBoundingBox().intersects(AABB.ofSize(middle, 2 * RANGE, 2 * RANGE, 2 * RANGE))) {
+                continue;
+            }
             Vec3 at = monster.getBoundingBox().getCenter(), way = at.subtract(middle), muzzle = middle.add(way.normalize().scale(BARREL));
             if (Targets.sees(level, muzzle, at) && Targets.isSafe(level, muzzle, at)) {
                 shoot(level, muzzle, at, way, monster);

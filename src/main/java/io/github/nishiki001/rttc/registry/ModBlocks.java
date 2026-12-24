@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
+import io.github.nishiki001.rttc.content.defence.SearchlightBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlock;
@@ -670,6 +671,7 @@ public final class ModBlocks {
             () -> new BarbedWireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2, 6).sound(SoundType.CHAIN).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<RaidSirenBlock> RAID_SIREN = ModRegistries.BLOCKS.register("raid_siren", () -> new RaidSirenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_RED).noOcclusion().lightLevel(state -> state.getValue(RaidSirenBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SentryGunBlock> SENTRY_GUN = ModRegistries.BLOCKS.register("sentry_gun", () -> new SentryGunBlock(electricMachine().noOcclusion()));
+    public static final DeferredBlock<SearchlightBlock> SEARCHLIGHT = ModRegistries.BLOCKS.register("searchlight", () -> new SearchlightBlock(electricMachine().noOcclusion().lightLevel(state -> state.getValue(SearchlightBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
             () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<CableBlock> SUPERCONDUCTING_CABLE = ModRegistries.BLOCKS.register("superconducting_cable",

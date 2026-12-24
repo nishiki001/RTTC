@@ -161,6 +161,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("force_field", "tesla_coil", ModBlocks.PROJECTOR, placed(ModBlocks.PROJECTOR.get()), "You Shall Not Pass", "Put down a force field projector"),
                 task("electric_drill", "accumulator", ModItems.ELECTRIC_DRILL, has(ModItems.ELECTRIC_DRILL), "Can You Dig It", "Make an electric drill"),
                 task("sentry_gun", "accumulator", ModBlocks.SENTRY_GUN, placed(ModBlocks.SENTRY_GUN.get()), "Are You Still There?", "Put down a sentry gun"),
+                task("searchlight", "sentry_gun", ModBlocks.SEARCHLIGHT, placed(ModBlocks.SEARCHLIGHT.get()), "I See You", "Put down a searchlight"),
                 task("builder", "accumulator", ModBlocks.BUILDER, placed(ModBlocks.BUILDER.get()), "Copy and Paste", "Put down a builder"),
                 task("filler", "accumulator", ModBlocks.FILLER, placed(ModBlocks.FILLER.get()), "Terraforming", "Put down a filler"),
                 task("solar_panel", "accumulator", ModBlocks.SOLAR_PANEL, placed(ModBlocks.SOLAR_PANEL.get()), "Here Comes the Sun", "Put down a solar panel"),

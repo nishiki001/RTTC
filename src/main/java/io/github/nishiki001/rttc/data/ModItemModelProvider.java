@@ -348,6 +348,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.CABLE_PYLON.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
         withExistingParent("sentry_gun", modLoc("block/sentry_gun_item"));
+        withExistingParent("searchlight", modLoc("block/searchlight_item"));
         simpleBlockItem(ModBlocks.CATWALK.get());
         for (var item : ModItems.FACTORY) {
             Block block = item.get().getBlock();

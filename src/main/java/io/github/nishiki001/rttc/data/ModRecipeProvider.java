@@ -496,6 +496,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BULLET, 16)
                 .pattern("I").pattern("G").pattern("C").define('I', Tags.Items.INGOTS_IRON).define('G', Tags.Items.GUNPOWDERS).define('C', ModTags.COPPER_PLATES)
                 .unlockedBy("has_gun", has(ModBlocks.SENTRY_GUN)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SEARCHLIGHT).pattern("PGP").pattern("PLP").pattern(" K ").define('P', ModTags.STEEL_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('L', Items.GLOWSTONE).define('K', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_casing", has(ModBlocks.MACHINE_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SENTRY_GUN)
                 .pattern(" D ").pattern("CMC").pattern("SSS")
                 .define('D', Items.DISPENSER).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES)

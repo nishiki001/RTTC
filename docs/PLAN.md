@@ -479,6 +479,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] N. **Robot Arm:** carries stacks from the chest, machine or belt behind it to the one in front.
 - [x] O. **Biplane:** needs a runway, glides without its engine, and leaves smoke in its colour.
 - [x] P. **Water Slide:** open channels with slopes and bends that find their shape by themselves, and end in a pool.
+- [x] Q. **Searchlight:** sweeps over the land at night, stays on the nearest monster and marks it for people and sentry guns.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

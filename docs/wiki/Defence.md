@@ -90,6 +90,23 @@ For everybody who doesn't want monsters in their factory. Later there is the [Te
 | Gunpowder |
 | Copper Plate |
 
+## Searchlight
+
+![Two searchlights have found two husks](images/searchlight.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Glass | Steel Plate |
+| Steel Plate | Glowstone | Steel Plate |
+| | Machine Casing | |
+
+**Its beam sweeps over the land at night and stays on the nearest monster** within 48 blocks that it sees. You see the outline of that monster even through walls.
+
+- [Sentry guns](#sentry-gun) shoot at a monster in the light from **40 blocks** away, instead of 24.
+- Put it up high, on a wall or a tower. It doesn't see through blocks.
+- It needs 100 V and 200 W, and waits during the day. Under a roof it always shines.
+- A redstone signal turns it off.
+
 ## Raid Siren
 
 | | | |

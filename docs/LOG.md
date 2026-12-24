@@ -587,3 +587,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a flat ring is a lazy river. Animals slide too, and it takes dye. People now really fly out of the end of a passenger tube, which they should have done before.
 - **How to get it:** iron plates and a water bucket make 8.
 - **Tried in the game:** a slide of 23 parts from a tower into a pool. Not yet: building a long one by hand.
+
+### Searchlight
+- **What:** a lamp whose beam sweeps over the land at night and follows the nearest monster within 48 blocks. That one gets an outline that you see through walls.
+- **Also:** sentry guns shoot at what it marks from 40 blocks away instead of 24.
+- **How to get it:** steel plates, glass, glowstone and a machine casing. 100 V, 200 W.
+- **Tried in the game:** two of them with two husks. Not yet: together with sentry guns in a real attack.

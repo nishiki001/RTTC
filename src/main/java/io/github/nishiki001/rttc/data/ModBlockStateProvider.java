@@ -487,6 +487,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BARBED_WIRE.get(), models().cross("barbed_wire", modLoc("block/barbed_wire")).renderType("cutout"));
         landMine();
         sentryGun();
+        searchlight();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
@@ -3146,6 +3147,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
             box(model, "#dark", 11, 5 + up, 6, 13, 10 + up, 11);
             box(model, "#light", 7, 11 + up, 5, 9, 12 + up, 7);
         }
+    }
+
+    /** The renderer turns the lamp around the middle of its model. */
+    private void searchlight() {
+        BlockModelBuilder foot = part("searchlight", "machine_casing"), item = part("searchlight_item", "machine_casing");
+        for (BlockModelBuilder model : List.of(foot, item)) {
+            box(model, "#metal", 3, 0, 3, 13, 2, 13);
+            box(model, "#metal", 6, 2, 6, 10, 5, 10);
+        }
+        simpleBlock(ModBlocks.SEARCHLIGHT.get(), foot);
+        searchlightLamp(part("searchlight_lamp", "machine_casing"), false);
+        searchlightLamp(part("searchlight_lamp_lit", "machine_casing"), true);
+        searchlightLamp(item, true);
+    }
+
+    private void searchlightLamp(BlockModelBuilder lamp, boolean lit) {
+        lamp.texture("dark", mcLoc("block/coal_block")).texture("lens", mcLoc(lit ? "block/sea_lantern" : "block/light_gray_wool"));
+        box(lamp, "#dark", 3, 5, 3, 13, 13, 11);
+        box(lamp, "#dark", 4, 4, 4, 12, 14, 10);
+        box(lamp, "#metal", 5, 6, 11, 11, 12, 13);
+        box(lamp, "#metal", 2, 4, 1, 14, 5, 3); // the ring around the lens
+        box(lamp, "#metal", 2, 13, 1, 14, 14, 3);
+        box(lamp, "#metal", 2, 5, 1, 3, 13, 3);
+        box(lamp, "#metal", 13, 5, 1, 14, 13, 3);
+        ModelBuilder<BlockModelBuilder>.ElementBuilder lens = lamp.element().from(3, 5, 2).to(13, 13, 3);
+        if (lit) {
+            lens.emissivity(15, 15).shade(false);
+        }
+        lens.face(Direction.NORTH).texture("#lens").end().end();
     }
 
     private void landMine() {

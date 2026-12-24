@@ -58,24 +58,9 @@ final class LighthouseRenderer implements BlockEntityRenderer<LighthouseBlockEnt
         }
         VertexConsumer buffer = buffers.getBuffer(RenderType.lightning()); // after the flash, which they would hide
         for (int end = -1; end <= 1; end += 2) {
-            cone(buffer, pose.last().pose(), new Vector3f(way).mul(end), red, green, blue);
+            Glow.cone(buffer, pose.last().pose(), new Vector3f(way).mul(end), LENGTH, START, END, red, green, blue, ALPHA, 0);
         }
         pose.popPose();
-    }
-
-    /** Four sides that get wider and vanish. Each is seen from both sides. */
-    private static void cone(VertexConsumer buffer, Matrix4f at, Vector3f way, float red, float green, float blue) {
-        Vector3f side = new Vector3f(-way.z, 0, way.x), up = new Vector3f(0, 1, 0), far = new Vector3f(way).mul(LENGTH);
-        Vector3f[] corners = {new Vector3f(side).add(up), new Vector3f(side).sub(up), new Vector3f(side).negate().sub(up), new Vector3f(side).negate().add(up)};
-        for (int i = 0; i < 4; i++) {
-            for (int face = 0; face < 2; face++) {
-                Vector3f a = corners[(i + face) % 4], b = corners[(i + 1 - face) % 4];
-                buffer.addVertex(at, a.x * START, a.y * START, a.z * START).setColor(red, green, blue, ALPHA);
-                buffer.addVertex(at, b.x * START, b.y * START, b.z * START).setColor(red, green, blue, ALPHA);
-                buffer.addVertex(at, far.x + b.x * END, b.y * END, far.z + b.z * END).setColor(red, green, blue, 0);
-                buffer.addVertex(at, far.x + a.x * END, a.y * END, far.z + a.z * END).setColor(red, green, blue, 0);
-            }
-        }
     }
 
     private static void square(VertexConsumer buffer, Matrix4f at, float size, float red, float green, float blue, float alpha) {

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
@@ -541,6 +542,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RaidSirenBlockEntity::new, ModBlocks.RAID_SIREN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentryGunBlockEntity>> SENTRY_GUN = ModRegistries.BLOCK_ENTITY_TYPES.register("sentry_gun",
             () -> BlockEntityType.Builder.of(SentryGunBlockEntity::new, ModBlocks.SENTRY_GUN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SearchlightBlockEntity>> SEARCHLIGHT = ModRegistries.BLOCK_ENTITY_TYPES.register("searchlight",
+            () -> BlockEntityType.Builder.of(SearchlightBlockEntity::new, ModBlocks.SEARCHLIGHT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeslaCoilBlockEntity>> TESLA_COIL = ModRegistries.BLOCK_ENTITY_TYPES.register("tesla_coil",
             () -> BlockEntityType.Builder.of(TeslaCoilBlockEntity::new, ModBlocks.TESLA_COIL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -721,6 +724,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, FLUID_GENERATOR.get(), (generator, side) -> generator.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_GENERATOR.get(), (generator, side) -> generator.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, SENTRY_GUN.get(), (gun, side) -> gun.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, SEARCHLIGHT.get(), (lamp, side) -> lamp.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SENTRY_GUN.get(), (gun, side) -> gun.bullets);
         event.registerBlockEntity(ElectricPort.CAPABILITY, DYNAMO.get(), DynamoBlockEntity::port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ACCUMULATOR.get(), (accumulator, side) -> accumulator.port);
