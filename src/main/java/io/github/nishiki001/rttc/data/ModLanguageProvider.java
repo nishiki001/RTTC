@@ -1360,6 +1360,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.flare", "Signal Flare");
         add("entity.rttc.flare", "Signal Flare");
         add("jei.rttc.flare", "Right-click to shoot it where you look: straight up is best. High above the land it burns for 40 seconds and sinks slowly, seen from as far as you can see. Dye it like leather armour. A dispenser shoots it, too.");
+        add("block.rttc.orrery", "Orrery");
+        add("message.rttc.orrery.full", "Day %s. Full moon tonight");
+        add("message.rttc.orrery.days", "Day %s. Full moon in %s days");
+        add("jei.rttc.orrery", "A model of the sun, the earth, the moon, Mars and the asteroid belt that moves with the days. Right-click it to learn when the next full moon is. With a redstone signal it runs fast. Leave a block free on all sides.");
         add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");

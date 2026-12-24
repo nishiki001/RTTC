@@ -18,6 +18,20 @@ Have a look before you go. It needs **a clear night and the open sky** above it.
 - **Right-click with a Compass**, and it will point to a [ruin](#ruins) there, with its coordinates on it. Every compass gets another ruin. It takes a moment until you can look for the next.
 - Rockets land at the same coordinates that they start from, so put the telescope next to your launch pad.
 
+## Orrery
+
+![An orrery on a table](images/orrery.png)
+
+| | | |
+|---|---|---|
+| | Glowstone Dust | |
+| Bronze Plate | Clock | Bronze Plate |
+| Oak Slab | Oak Slab | Oak Slab |
+
+The sun, the earth with its moon, Mars and the asteroid belt, in bronze. It **moves with the days**: when the moon stands behind the earth, there is a **full moon** tonight. **Right-click** to read the day and how long that takes. With a **redstone signal** it runs fast.
+
+Any wooden slabs will do. The arms are longer than the block, so leave **one block free** on all sides.
+
 ## Launch Pad
 
 ![Mission Control and its pad](images/structures/mission_control.png)

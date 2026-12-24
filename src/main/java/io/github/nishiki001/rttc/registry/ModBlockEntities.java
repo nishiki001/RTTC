@@ -49,6 +49,7 @@ import io.github.nishiki001.rttc.content.rail.MapBoardBlockEntity;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.content.road.WorkVehicle;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
+import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
@@ -549,6 +550,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_turbine",
             () -> BlockEntityType.Builder.of(WindTurbineBlockEntity::new, ModBlocks.WIND_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrreryBlockEntity>> ORRERY = ModRegistries.BLOCK_ENTITY_TYPES.register("orrery",
+            () -> BlockEntityType.Builder.of(OrreryBlockEntity::new, ModBlocks.ORRERY.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CultivatorBlockEntity>> CULTIVATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("cultivator",
             () -> BlockEntityType.Builder.of(CultivatorBlockEntity::new, ModBlocks.CULTIVATOR.get()).build(null));

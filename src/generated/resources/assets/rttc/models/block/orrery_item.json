@@ -1,0 +1,269 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        3,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        6,
+        3,
+        6
+      ],
+      "to": [
+        10,
+        5,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        7.25,
+        5,
+        7.25
+      ],
+      "to": [
+        8.75,
+        12,
+        8.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#sun"
+        },
+        "east": {
+          "texture": "#sun"
+        },
+        "north": {
+          "texture": "#sun"
+        },
+        "south": {
+          "texture": "#sun"
+        },
+        "up": {
+          "texture": "#sun"
+        },
+        "west": {
+          "texture": "#sun"
+        }
+      },
+      "from": [
+        5.5,
+        11,
+        5.5
+      ],
+      "to": [
+        10.5,
+        16,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        }
+      },
+      "from": [
+        1,
+        9,
+        7.5
+      ],
+      "to": [
+        15,
+        10,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth"
+        },
+        "east": {
+          "texture": "#earth"
+        },
+        "north": {
+          "texture": "#earth"
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#earth"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        13,
+        10,
+        6.5
+      ],
+      "to": [
+        16,
+        13,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mars"
+        },
+        "east": {
+          "texture": "#mars"
+        },
+        "north": {
+          "texture": "#mars"
+        },
+        "south": {
+          "texture": "#mars"
+        },
+        "up": {
+          "texture": "#mars"
+        },
+        "west": {
+          "texture": "#mars"
+        }
+      },
+      "from": [
+        0,
+        10,
+        7
+      ],
+      "to": [
+        2,
+        12,
+        9
+      ]
+    }
+  ],
+  "textures": {
+    "earth": "rttc:block/orrery_earth",
+    "mars": "rttc:block/mars_stone",
+    "metal": "rttc:block/bronze_casing",
+    "particle": "#metal",
+    "sun": "rttc:block/orrery_sun",
+    "wood": "rttc:block/treated_planks"
+  }
+}

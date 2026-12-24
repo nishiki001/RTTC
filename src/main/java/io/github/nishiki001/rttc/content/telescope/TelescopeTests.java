@@ -71,4 +71,19 @@ public final class TelescopeTests {
         h.assertBlockProperty(AT, TelescopeBlock.TARGET, Planet.MARS);
         h.succeed();
     }
+
+    /** The first night has a full moon, and every eighth after it, as in vanilla. A signal makes it run. */
+    @GameTest(template = "empty")
+    public static void orreryKnowsTheMoon(GameTestHelper h) {
+        for (int day = 0; day < 20; day++) {
+            h.assertTrue(OrreryBlock.untilFullMoon(day) == 0 == (h.getLevel().dimensionType().moonPhase(day * 24000L) == 0), "wrong on day " + day);
+        }
+        h.assertTrue(OrreryBlock.untilFullMoon(1) == 7 && OrreryBlock.untilFullMoon(15) == 1, "should count down");
+        h.setBlock(AT, ModBlocks.ORRERY.get());
+        h.setBlock(AT.east(), Blocks.REDSTONE_BLOCK);
+        h.assertBlockProperty(AT, OrreryBlock.POWERED, true);
+        h.setBlock(AT.east(), Blocks.AIR);
+        h.assertBlockProperty(AT, OrreryBlock.POWERED, false);
+        h.succeed();
+    }
 }

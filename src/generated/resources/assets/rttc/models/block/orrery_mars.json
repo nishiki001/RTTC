@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#mars"
+        },
+        "east": {
+          "texture": "#mars"
+        },
+        "north": {
+          "texture": "#mars"
+        },
+        "south": {
+          "texture": "#mars"
+        },
+        "up": {
+          "texture": "#mars"
+        },
+        "west": {
+          "texture": "#mars"
+        }
+      },
+      "from": [
+        6.5,
+        6.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        9.5,
+        9.5
+      ]
+    }
+  ],
+  "textures": {
+    "mars": "rttc:block/mars_stone",
+    "metal": "rttc:block/bronze_casing",
+    "particle": "#metal"
+  }
+}

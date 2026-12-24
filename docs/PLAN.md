@@ -425,6 +425,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] O. **Line tester**: lights up a whole line of cables, pipes or shafts through walls.
 - [x] P. **Speakers**: play what a phonograph or a sequencer plays, all over the house.
 - [x] Q. **Signal flare**: burns high over the land, so that friends find you.
+- [x] R. **Orrery**: a model of the worlds that moves with the days.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

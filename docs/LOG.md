@@ -394,3 +394,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** in any colour; a dispenser shoots it, too, for example when an alarm goes off.
 - **How to get it:** paper, a stick and 2 gunpowder make 4.
 - **Not tried by hand:** finding each other with it on a real server; with a shader pack.
+
+### Orrery
+- **What:** a bronze model of the sun, the earth, the moon, Mars and the asteroid belt. It moves with the days of your world.
+- **Also:** a right-click tells the day and when the next full moon is; with a redstone signal it runs fast.
+- **How to get it:** bronze plates, a clock, glowstone dust and wooden slabs.
+- **Not tried by hand:** watching it over real days.

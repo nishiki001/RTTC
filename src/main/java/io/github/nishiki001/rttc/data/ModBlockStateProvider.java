@@ -2603,6 +2603,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.GALLERY.get(), models().orientableWithBottom("gallery", modLoc("block/gallery_side"), modLoc("block/gallery_front"), mcLoc("block/spruce_planks"), mcLoc("block/spruce_planks")));
         draughts();
         telescope();
+        orrery();
         streetLamp();
         lighthouse();
         BlockModelBuilder[] ducks = new BlockModelBuilder[2];
@@ -3062,6 +3063,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A tube on three legs. Its eyepiece is at the front. */
+    /** The renderer draws all that moves: arms from the middle to the right, and what is at their ends from the middle. */
+    private void orrery() {
+        BlockModelBuilder base = orreryBase("orrery"), item = orreryBase("orrery_item").texture("sun", modLoc("block/orrery_sun")).texture("earth", modLoc("block/orrery_earth")).texture("mars", modLoc("block/mars_stone"));
+        box(item, "#sun", 5.5F, 11, 5.5F, 10.5F, 16, 10.5F);
+        box(item, "#metal", 1, 9, 7.5F, 15, 10, 8.5F);
+        box(item, "#earth", 13, 10, 6.5F, 16, 13, 9.5F);
+        box(item, "#mars", 0, 10, 7, 2, 12, 9);
+        simpleBlock(ModBlocks.ORRERY.get(), base);
+        box(part("orrery_sun", "bronze_casing").texture("sun", modLoc("block/orrery_sun")), "#sun", 5, 5, 5, 11, 11, 11);
+        box(part("orrery_earth", "bronze_casing").texture("earth", modLoc("block/orrery_earth")), "#earth", 6, 6, 6, 10, 10, 10);
+        BlockModelBuilder moon = part("orrery_moon", "bronze_casing").texture("moon", modLoc("block/moon_stone"));
+        box(moon, "#moon", 12, 7, 7, 14, 9, 9);
+        box(moon, "#metal", 8, 7.75F, 7.75F, 12, 8.25F, 8.25F);
+        box(part("orrery_mars", "bronze_casing").texture("mars", modLoc("block/mars_stone")), "#mars", 6.5F, 6.5F, 6.5F, 9.5F, 9.5F, 9.5F);
+        BlockModelBuilder earthArm = part("orrery_earth_arm", "bronze_casing"), marsArm = part("orrery_mars_arm", "bronze_casing"), belt = part("orrery_belt", "bronze_casing").texture("rock", modLoc("block/moon_stone"));
+        largeBox(earthArm, "#metal", 8, 9, 7.5F, 20.5F, 10, 8.5F);
+        largeBox(earthArm, "#metal", 19.5F, 10, 7.5F, 20.5F, 12, 8.5F);
+        largeBox(marsArm, "#metal", 8, 7.5F, 7.5F, 26.5F, 8.5F, 8.5F);
+        largeBox(marsArm, "#metal", 25.5F, 8.5F, 7.5F, 26.5F, 12.5F, 8.5F);
+        largeBox(belt, "#metal", -14.5F, 6, 7.6F, 30.5F, 6.75F, 8.4F);
+        for (float x : new float[] {-15, 30}) {
+            largeBox(belt, "#rock", x, 6.75F, 7, x + 1.5F, 8.25F, 8.5F);
+            largeBox(belt, "#rock", x + 0.5F, 7, 11, x + 1.5F, 8, 12);
+            largeBox(belt, "#rock", x - 0.5F, 6, 3.5F, x + 0.5F, 7, 4.5F);
+        }
+    }
+
+    private BlockModelBuilder orreryBase(String name) {
+        BlockModelBuilder base = part(name, "bronze_casing").texture("wood", modLoc("block/treated_planks"));
+        box(base, "#wood", 3, 0, 3, 13, 2, 13);
+        box(base, "#wood", 4, 2, 4, 12, 3, 12);
+        box(base, "#metal", 6, 3, 6, 10, 5, 10);
+        box(base, "#metal", 7.25F, 5, 7.25F, 8.75F, 12, 8.75F);
+        return base;
+    }
+
     private void telescope() {
         BlockModelBuilder scope = part("telescope", "bronze_casing").texture("wood", modLoc("block/treated_planks")).texture("glass", mcLoc("block/light_blue_wool")).texture("dark", mcLoc("block/black_wool"));
         box(scope, "#wood", 7, 0, 11, 9, 8, 13);

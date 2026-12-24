@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:telescope",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:orrery",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.orrery.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:orrery"
+    },
+    "title": {
+      "translate": "advancements.rttc.orrery.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
