@@ -74,6 +74,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
                 task("saw", "water_wheel", ModBlocks.SAW, placed(ModBlocks.SAW.get()), "Six Planks a Log", "Set up a saw and turn it with a shaft"),
                 task("dynamite", "iron", ModItems.DYNAMITE, has(ModItems.DYNAMITE), "Fire in the Hole", "Make dynamite, and mind your fingers"),
+                task("flare", "dynamite", ModItems.FLARE, has(ModItems.FLARE), "Over Here!", "Make signal flares, so that your friends find you"),
                 task("oil", "iron", ModFluids.OIL.bucket, has(ModFluids.OIL.bucket), "Black Gold", "Find an oil well and fill a bucket"),
                 task("distillation_tower", "oil", ModBlocks.DISTILLATION_TOWER, MultiblockTrigger.finished(ModBlocks.DISTILLATION_TOWER.get()), "Refined Taste", "Build a whole distillation tower"),
                 task("refinery", "distillation_tower", ModBlocks.REFINERY, MultiblockTrigger.finished(ModBlocks.REFINERY.get()), "It Is Rocket Science", "Build a whole refinery, for rocket fuel"),

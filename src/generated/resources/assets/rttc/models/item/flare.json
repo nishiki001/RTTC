@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/flare",
+    "layer1": "rttc:item/flare_head"
+  }
+}

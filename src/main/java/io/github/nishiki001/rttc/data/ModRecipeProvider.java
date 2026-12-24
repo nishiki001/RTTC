@@ -616,6 +616,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ARCADE_MACHINE).pattern("PLP").pattern("PGP").pattern("BCB").define('P', ModTags.IRON_PLATES).define('L', Items.REDSTONE_LAMP).define('G', Tags.Items.GLASS_BLOCKS)
                 .define('B', Items.STONE_BUTTON).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLARE, 4).pattern("PG").pattern("SG").define('P', Items.PAPER).define('G', Tags.Items.GUNPOWDERS).define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_gunpowder", has(Tags.Items.GUNPOWDERS)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CONFETTI, 8).requires(Items.PAPER).requires(Tags.Items.GUNPOWDERS).requires(Tags.Items.DYES_RED).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLUE)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GARLAND_HOOK, 8).pattern("II").pattern("I ").define('I', Tags.Items.INGOTS_IRON)

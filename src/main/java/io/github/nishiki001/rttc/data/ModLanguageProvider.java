@@ -1357,6 +1357,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.speaker.gone", "What it should play isn't there");
         add("message.rttc.speaker.full", "Too far away, or there are 16 already");
         add("jei.rttc.speaker", "Right-click a phonograph or a sequencer with speakers in your hand, then hang them up. They play the same, up to 128 blocks away and 16 for each.");
+        add("item.rttc.flare", "Signal Flare");
+        add("entity.rttc.flare", "Signal Flare");
+        add("jei.rttc.flare", "Right-click to shoot it where you look: straight up is best. High above the land it burns for 40 seconds and sinks slowly, seen from as far as you can see. Dye it like leather armour. A dispenser shoots it, too.");
         add("jei.rttc.radio", "Sends its redstone signal to every radio with the same three colours in this dimension that receives. Right-click a knob with a dye to colour it. Right-click with an empty hand to switch between sending and receiving.");
         add("message.rttc.gauge.nothing", "There is nothing to measure here");
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");

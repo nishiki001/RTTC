@@ -52,6 +52,22 @@ Where does this pipe go? **Right-click a cable, fluid pipe, shaft or redstone ca
 
 Above the hotbar it tells how many blocks and machines there are and how the line is doing. It also warns you if the line is too long (more than 512 blocks), or goes on where nothing is loaded.
 
+## Signal Flare
+
+| | |
+|---|---|
+| Paper | Gunpowder |
+| Stick | Gunpowder |
+
+![A signal flare in the evening](images/flare.png)
+
+Makes 4. **"I am here!"** Right-click to shoot it where you look: straight up is best. About 40 blocks up it begins to burn, and sinks slowly for **40 seconds**. Your friends see it from as far as they can see the land, on the [Moon](Moon.md) as well.
+
+- **Dye it** like leather armour. Red is for help, green for "found something": that is up to you.
+- A **dispenser** shoots it, too. With a [gauge](Gauge.md) on the reactor it tells everybody around that something is wrong at home.
+
+It goes out when it touches the ground or water, and sets nothing on fire.
+
 ## Pocket Workbench
 
 A Crafting Table, a Leather and a String. **Right-click with it, and a crafting table opens**, wherever you are.

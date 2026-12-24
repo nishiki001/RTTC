@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
 import io.github.nishiki001.rttc.content.drinks.BrewItem;
+import io.github.nishiki001.rttc.content.flare.FlareItem;
 import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
@@ -459,6 +460,7 @@ public final class ModItems {
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);
+    public static final DeferredItem<FlareItem> FLARE = ModRegistries.ITEMS.registerItem("flare", p -> new FlareItem(p.stacksTo(16)));
     public static final DeferredItem<GarlandItem> STRING_LIGHTS = ModRegistries.ITEMS.registerItem("string_lights", p -> new GarlandItem(true, p));
     public static final DeferredItem<GarlandItem> BUNTING = ModRegistries.ITEMS.registerItem("bunting", p -> new GarlandItem(false, p));
     public static final DeferredItem<BlockItem> CABLE_CAR_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_CAR_STATION), CABLE_PYLON = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_PYLON);

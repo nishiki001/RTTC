@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:dynamite",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:flare"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.flare.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:flare"
+    },
+    "title": {
+      "translate": "advancements.rttc.flare.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

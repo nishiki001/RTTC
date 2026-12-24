@@ -388,3 +388,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** up to 16 for each, up to 128 blocks away. No cable: click the phonograph with them first.
 - **How to get it:** treated planks, paper and a copper coil make 4.
 - **Not tried by hand:** listening to it with real loudspeakers; whether 16 in one hall are too loud.
+
+### Signal Flare
+- **What:** shoot it into the sky, and it burns there for 40 seconds, seen from as far as you can see.
+- **Also:** in any colour; a dispenser shoots it, too, for example when an alarm goes off.
+- **How to get it:** paper, a stick and 2 gunpowder make 4.
+- **Not tried by hand:** finding each other with it on a real server; with a shader pack.

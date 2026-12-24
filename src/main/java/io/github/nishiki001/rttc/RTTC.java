@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.comfort.Graves;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.desk.DeskPayloads;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
+import io.github.nishiki001.rttc.content.flare.FlareItem;
 import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.lighthouse.Lighthouses;
 import io.github.nishiki001.rttc.content.orchard.Timber;
@@ -75,6 +76,7 @@ public final class RTTC {
         modBus.addListener(Explosives::onSetup);
         modBus.addListener(ScrapBoxItem::onSetup);
         modBus.addListener(ConfettiItem::onSetup);
+        modBus.addListener(FlareItem::onSetup);
         modBus.addListener(Timber::onSetup);
         modBus.addListener(Graves::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));

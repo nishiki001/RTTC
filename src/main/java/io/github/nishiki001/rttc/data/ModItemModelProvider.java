@@ -174,6 +174,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TRAIN_SCHEDULE.get());
         simpleBlockItem(ModBlocks.LASER_PROJECTOR.get());
         basicItem(ModItems.CONFETTI.get());
+        basicItem(ModItems.FLARE.get()).texture("layer1", modLoc("item/flare_head"));
         basicItem(ModItems.ARCADE_MACHINE.get());
         basicItem(ModItems.DART.get());
         simpleBlockItem(ModBlocks.DART_BOARD.get());
