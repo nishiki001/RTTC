@@ -22,7 +22,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** the last power plant: a huge hollow ring, 21 blocks across, with pink plasma that you see through the windows. 4 MW out of deuterium (from water), lithium and liquid nitrogen. To light it you have to send 8 MJ quickly, from a battery bank, a lightning strike or three ordinary terminals. It can't explode, it just goes out and says why.
 - **Also:** the Electrolyzer has a button to keep deuterium instead of oxygen, five times as much on Mars. Helium is left over (no use for it yet).
 - **How to get it:** niobium from Mars: 38 plates for the coils, 94 titanium plates for the shell.
-- **Not tried by hand:** a whole fuel supply running for hours. (A strike of lightning lights it: a test does it.)
+- **Checked since:** a whole plant for an hour of game time, out of water, air and clay: an Electrolysis Hall, a Freezer and one Electrolyzer. It burned with 4 MW all the time, its tanks filled up, and a Core Laser on it made 14,400 finds. A test does a minute of it. Another one lights it with a strike of lightning.
 
 ### Loading Station
 - **What:** a gantry over the rails. When a train stands under it, it fills or empties all carts at once, with liquids and items, and an arm comes down. With train schedules this ships oil home from any distance; the wiki has a guide for it (Trains, "Oil from Far Away").

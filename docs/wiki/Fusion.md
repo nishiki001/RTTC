@@ -54,7 +54,7 @@ The ring begins right behind the Fusion Reactor. In the **lowest layer**, on the
 | | While it burns | Where from |
 |---|---|---|
 | **Deuterium** | 10 mB a second | An [Electrolyzer](Electricity.md#machines) with water. Press the button on its screen, and it keeps the deuterium instead of the oxygen: **20 mB out of a bucket**. On Mars it is **100 mB**. |
-| **Lithium** | 1 a minute | [Clay](Lightning.md#battery-cells) in an electrolyzer |
+| **Lithium** | 1 a minute | [Clay](Lightning.md#battery-cells) in an electrolyzer. A hopper or pipe has to take it from there to an Item Hatch |
 | **Liquid nitrogen** | 20 mB a second, also while it heats up | A [Freezer](Electricity.md#freezer) and an air compressor |
 
 Five electrolyzers keep it going, or a single one on Mars. An [Electrolysis Hall](Electricity.md#electrolysis-hall) makes enough for four reactors. They can hang on one pipe that also brings their water, but give the freezer a pipe of its own, or it fills up with water and makes ice. If nobody needs its power, it only simmers on a tenth of the deuterium and lithium.
