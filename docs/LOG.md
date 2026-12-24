@@ -340,3 +340,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** axolotls and tadpoles too, names and patterns are kept, and it shines a little. Without any work for the server.
 - **How to get it:** iron plates, glass, gravel and a water bucket make 4.
 - **Not tried by hand:** a whole wall of tanks with a hundred fish.
+
+### Cooling Tower
+- **What:** a round concrete tower. It makes cooling water, and with that a steam turbine makes a quarter more power from the same steam.
+- **Also:** one is enough for four turbines, it needs no power, and its white plume shows from far away.
+- **How to get it:** once you have steam turbines: a controller and 108 blocks of concrete.
+- **Not tried by hand:** a large reactor with eight turbines and two towers.

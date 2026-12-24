@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.music.SequencerBlockEntity;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlockEntity;
+import io.github.nishiki001.rttc.content.nuclear.CoolingTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlockEntity;
@@ -536,6 +537,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamTurbineBlockEntity>> STEAM_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_turbine",
             () -> BlockEntityType.Builder.of(SteamTurbineBlockEntity::new, ModBlocks.STEAM_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoolingTowerBlockEntity>> COOLING_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("cooling_tower",
+            () -> BlockEntityType.Builder.of(CoolingTowerBlockEntity::new, ModBlocks.COOLING_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

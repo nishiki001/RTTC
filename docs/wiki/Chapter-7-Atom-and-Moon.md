@@ -36,6 +36,8 @@ Start with four rods in a square and channels all around: that is 48 heat, nearl
 
 Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1000 V**, twice an alternator with copper coils, one of steel 110 kW, and one of [titanium](Titanium.md) 122 kW. It takes any steam: two large boilers of bronze or one of steel drive it, too, if you don't trust the atom.
 
+**More out of the same steam:** a [cooling tower](Nuclear.md#cooling-tower) gives up to four turbines a quarter more power, and nothing looks more like a power plant.
+
 ## 4. What to do with it
 
 - The [Matter Fabricator](Electricity.md#matter-fabricator) makes copies of diamonds, one every 50 seconds with 80 kW.

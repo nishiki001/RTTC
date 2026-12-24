@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:steam_turbine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:cooling_tower"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.cooling_tower.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:cooling_tower"
+    },
+    "title": {
+      "translate": "advancements.rttc.cooling_tower.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -139,6 +139,7 @@ public final class ReachableTests {
         fluid(ModFluids.EXPERIENCE, ModBlocks.EXPERIENCE_DRAIN);
         step(List.of(ModBlocks.AIR_COMPRESSOR), ModFluids.COMPRESSED_AIR.get());
         step(List.of(ModBlocks.FREEZER, ModFluids.COMPRESSED_AIR.get()), ModFluids.LIQUID_NITROGEN.get());
+        step(List.of(built(ModBlocks.COOLING_TOWER.get()), Fluids.WATER), ModFluids.COOLING_WATER.get());
         step(List.of(ModBlocks.ELECTROLYZER, Fluids.WATER), ModFluids.OXYGEN.get(), ModFluids.DEUTERIUM.get());
 
         // far away; on the first flight, on foot, and what stands in the ruins there, because nothing else brings potatoes to Mars

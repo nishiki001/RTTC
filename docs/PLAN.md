@@ -416,6 +416,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] F. **Northern lights** over snowy land.
 - [x] G. **Bumper cars** on the disco floor.
 - [x] H. **Aquarium**: tanks that join, with fish from a bucket.
+- [x] I. **Cooling tower**: cooling water for steam turbines, and a plume over the power plant.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

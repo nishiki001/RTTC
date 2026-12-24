@@ -69,3 +69,33 @@ It needs a **rotor**: right-click the front block with one. A better one makes m
 | **Titanium Turbine Rotor** | 122 kW |
 
 A right-click with another rotor swaps them, and you get the old one back. All of them are made of 8 plates around a steel shaft ([recipes](Recipes.md#nuclear-power)).
+
+With [cooling water](#cooling-tower) every rotor makes a quarter more.
+
+## Cooling Tower
+
+![Cooling Tower](images/structures/cooling_tower.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Fan | Steel Plate |
+| Copper Tank | Machine Casing | Copper Tank |
+| Steel Plate | Circuit | Steel Plate |
+
+**A quarter more power from the same steam**, for up to **four steam turbines**. It is 7 blocks wide, 8 high and hollow, and takes 108 blocks of concrete, light gray or white. It needs no power.
+
+1. **Water** goes into the Fluid Hatch at the back of its foot, 400 mB a second for four turbines.
+2. **Cooling water** comes out of the hatches at the left and right. One of them is enough: the other one can be concrete.
+3. Swap one of the **corners** of the turbine, beside its front block or at the other end at the same height, for a Fluid Hatch, and lay a pipe there. A turbine takes 100 mB a second.
+
+| Rotor | Without | With cooling water |
+|---|---|---|
+| Bronze | 96 kW | 120 kW |
+| Steel | 110 kW | 137 kW |
+| Titanium | 122 kW | 152 kW |
+
+It only works as much as the turbines need. You see the plume from far away while it does.
+
+![A cooling tower at work beside a turbine](images/cooling_tower_plume.png)
+
+Use pipes of their own for cooling water, or it ends up where the steam should go.

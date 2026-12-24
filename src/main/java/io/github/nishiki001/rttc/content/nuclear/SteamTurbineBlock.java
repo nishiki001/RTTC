@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.machine.Described;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -30,16 +31,16 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** Steam in at the top, 1000 V out of the terminal at the back, and no shaft in between. The player puts a rotor into the controller. */
+/** Steam in at the top, 1000 V out of the terminal at the back, and no shaft in between. Each corner at the height of the controller can be a hatch for cooling water. The player puts a rotor into the controller. */
 public class SteamTurbineBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<TurbineRotor> ROTOR = EnumProperty.create("rotor", TurbineRotor.class);
     static final int TERMINAL = 3; // blocks behind the controller
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MMM", "MMM", "MMM", "MMM")
-            .layer("MTM", "G.G", "G.G", "MCM")
+            .layer("XTX", "G.G", "G.G", "XCX")
             .layer("MMM", "MMM", "MHM", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('T', ModBlocks.POWER_TERMINAL).block('H', ModBlocks.FLUID_HATCH).clear('.')
+            .controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH)).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('T', ModBlocks.POWER_TERMINAL).block('H', ModBlocks.FLUID_HATCH).clear('.')
             .build();
 
     public SteamTurbineBlock(Properties properties) {

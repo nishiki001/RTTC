@@ -346,7 +346,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.steel_rotor", "Right-click the front block of a Steam Turbine with it. The turbine makes 110 kW with it, from the same steam as with a bronze one.");
         add("jei.rttc.titanium_rotor", "Right-click the front block of a Steam Turbine with it. The turbine makes 122 kW with it, from the same steam.");
         add("message.rttc.steam_turbine.no_rotor", "Needs a rotor: right-click this block with one");
-        add("jei.rttc.steam_turbine", "Needs a rotor, which you put into its front block with a right-click. With one of bronze it makes 96 kW, with one of steel 110 kW, and with one of titanium 122 kW, with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back.");
+        add("message.rttc.steam_turbine.cooled", "Makes %s W, with cooling");
+        add("block.rttc.cooling_tower", "Cooling Tower");
+        add("message.rttc.cooling_tower.running", "Running");
+        add("message.rttc.cooling_tower.idle", "Full: nobody needs cooling water");
+        add("message.rttc.cooling_tower.no_water", "Needs water, at the back of its foot");
+        add("jei.rttc.cooling_tower", "Makes cooling water out of water, 400 mB a second. A Steam Turbine that gets 100 mB of it a second makes a quarter more power from the same steam. Water goes in at the back, and cooling water comes out at the sides. It needs no power.");
+        add("jei.rttc.steam_turbine", "Needs a rotor, which you put into its front block with a right-click. With one of bronze it makes 96 kW, with one of steel 110 kW, and with one of titanium 122 kW, with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back. With cooling water from a Cooling Tower, through a Fluid Hatch in one of the corners beside the front or back block, it makes a quarter more.");
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
         add("jei.rttc.neutron_reflector", "Fuel Rods beside it in a Nuclear Reactor work harder, as if it was another rod.");
@@ -1640,6 +1646,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type.rttc.steam", "Steam");
         add("fluid_type.rttc.compressed_air", "Compressed Air");
         add("fluid_type.rttc.liquid_nitrogen", "Liquid Nitrogen");
+        add("fluid_type.rttc.cooling_water", "Cooling Water");
         add("jei.rttc.stone_pipe", "Carries items into the first inventory with room, 1 block a second. Hoppers and mechanical actuators push into it. Doesn't connect to bronze pipes.");
         add("jei.rttc.item_pipe", "Carries items into the first inventory with room, 2 blocks a second. Doesn't connect to stone pipes.");
         add("jei.rttc.iron_pipe", "Items only leave at its solid end. Right-click with an empty hand to turn it.");

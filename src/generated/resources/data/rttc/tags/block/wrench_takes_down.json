@@ -115,6 +115,7 @@
     "rttc:quarry",
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
+    "rttc:cooling_tower",
     "rttc:water_turbine",
     "rttc:distillation_tower",
     "rttc:mixing_tank",

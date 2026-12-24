@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "rttc:fan"
+    },
+    "K": {
+      "item": "rttc:copper_tank"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SFS",
+    "KMK",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:cooling_tower"
+  }
+}

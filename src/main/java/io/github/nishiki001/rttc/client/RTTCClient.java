@@ -175,6 +175,7 @@ public final class RTTCClient {
             e.registerFluidType(LiquidLook.gas(0xFFFFFFFF), ModFluids.STEAM.get().getFluidType());
             e.registerFluidType(LiquidLook.gas(0xFF9CC4DC), ModFluids.COMPRESSED_AIR.get().getFluidType());
             e.registerFluidType(LiquidLook.tinted(0xFFC8F0FF), ModFluids.LIQUID_NITROGEN.get().getFluidType());
+            e.registerFluidType(LiquidLook.tinted(0xFF6FB4F0), ModFluids.COOLING_WATER.get().getFluidType());
             e.registerFluidType(LiquidLook.tinted(0xFF6B4220), ModFluids.CREOSOTE.type);
             e.registerFluidType(new LiquidLook(RTTC.id("block/oil_still"), RTTC.id("block/oil_flow"), 0xFFFFFFFF, 0xFF101014), ModFluids.OIL.type);
             e.registerFluidType(LiquidLook.tinted(0xFF7FE02A), ModFluids.EXPERIENCE.type);
@@ -194,6 +195,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> {
+            e.registerSpriteSet(ModParticles.PLUME.get(), PlumeProvider::new);
             e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.BEE.get(), BeeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.CONFETTI.get(), ConfettiParticle.Provider::new);

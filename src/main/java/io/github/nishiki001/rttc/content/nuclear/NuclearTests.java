@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -270,6 +271,70 @@ public final class NuclearTests {
                 });
             });
         });
+    }
+
+    /** The same steam makes a quarter more with cooling water, which goes in at a corner and nowhere else. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void coolingHelpsTheTurbine(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 1);
+        ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
+        h.setBlock(at, h.getBlockState(at).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.STEEL));
+        h.setBlock(at.east(), ModBlocks.FLUID_HATCH.get());
+        h.setBlock(at.west().south(SteamTurbineBlock.TERMINAL), ModBlocks.FLUID_HATCH.get());
+        PowerTerminalBlockEntity terminal = h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL));
+        IFluidHandler steam = tank(h, at.south().above()), front = tank(h, at.east()), back = tank(h, at.west().south(SteamTurbineBlock.TERMINAL));
+        FluidStack cold = new FluidStack(ModFluids.COOLING_WATER, 200);
+        h.assertTrue(steam.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 0, "not where the steam goes in");
+        h.assertTrue(front.fill(new FluidStack(Fluids.WATER, 200), IFluidHandler.FluidAction.EXECUTE) == 0, "warm water is no use");
+        h.assertTrue(front.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 200 && back.fill(cold.copy(), IFluidHandler.FluidAction.EXECUTE) == 200, "both corners should lead to the tank");
+        boolean[] measures = {false};
+        h.onEachTick(() -> {
+            steam.fill(new FluidStack(ModFluids.STEAM, 10_000), IFluidHandler.FluidAction.EXECUTE);
+            if (!measures[0]) {
+                terminal.energy.set(0); // or it would be full, and the turbine stand still
+            }
+        });
+        double tick = TurbineRotor.STEEL.watts / 20.0;
+        h.runAfterDelay(20, () -> {
+            terminal.energy.set(0);
+            measures[0] = true;
+            h.runAfterDelay(10, () -> h.assertTrue(Math.abs(terminal.energy.energy() - 10 * tick * SteamTurbineBlockEntity.COOLED) < tick / 10, "should make a quarter more, made " + terminal.energy.energy() / tick / 10));
+        });
+        h.runAfterDelay(35, () -> measures[0] = false);
+        h.runAfterDelay(120, () -> {
+            terminal.energy.set(0);
+            measures[0] = true;
+            h.runAfterDelay(10, () -> {
+                h.assertTrue(Math.abs(terminal.energy.energy() - 10 * tick) < tick / 10, "and as much as before when it is used up, made " + terminal.energy.energy() / tick / 10);
+                h.succeed();
+            });
+        });
+    }
+
+    /** Water in at the back, cooling water out at the sides, as long as there is room for it and all of the tower is there. */
+    @GameTest(template = EMPTY, timeoutTicks = 200, skyAccess = true)
+    public static void coolingTowerCools(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 1, 0), side = new BlockPos(6, 1, CoolingTowerBlock.RADIUS), outside = side.east();
+        ElectricTests.build(h, at, ModBlocks.COOLING_TOWER.get());
+        h.setBlock(outside, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        IFluidHandler in = tank(h, at.south(2 * CoolingTowerBlock.RADIUS)), out = tank(h, side), tank = tank(h, outside);
+        FluidStack water = new FluidStack(Fluids.WATER, 1000);
+        h.assertTrue(out.fill(water.copy(), IFluidHandler.FluidAction.EXECUTE) == 0, "no water into the outlet");
+        h.assertTrue(in.fill(water.copy(), IFluidHandler.FluidAction.EXECUTE) == 1000, "water should go in at the back");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(h.getBlockState(at).getValue(CoolingTowerBlock.LIT), "should run")).thenExecute(() -> {
+            FluidStack made = tank.getFluidInTank(0);
+            h.assertTrue(made.is(ModFluids.COOLING_WATER) && made.getAmount() == CoolingTowerBlockEntity.RATE, "should make " + CoolingTowerBlockEntity.RATE + " a second, made " + made.getAmount());
+            h.setBlock(at.above(), Blocks.AIR);
+        }).thenIdle(45).thenExecute(() -> {
+            h.assertTrue(!h.getBlockState(at).getValue(CoolingTowerBlock.LIT) && tank.getFluidInTank(0).getAmount() == CoolingTowerBlockEntity.RATE, "should stop with a hole");
+            h.setBlock(at.above(), Blocks.WHITE_CONCRETE);
+        }).thenIdle(65).thenExecute(() -> {
+            h.assertTrue(tank.getFluidInTank(0).getAmount() == 1000 && !h.getBlockState(at).getValue(CoolingTowerBlock.LIT), "should use all of the water, and then wait");
+        }).thenSucceed();
+    }
+
+    private static IFluidHandler tank(GameTestHelper h, BlockPos pos) {
+        return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(pos), Direction.UP);
     }
 
     /** Without a rotor it takes no steam. Better ones make more of the same steam, the old one comes back, and breaking the block drops the one inside. */

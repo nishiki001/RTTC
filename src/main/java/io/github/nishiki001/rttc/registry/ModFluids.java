@@ -25,6 +25,8 @@ public final class ModFluids {
     /** Out of water in the electrolyzer, for the fusion reactor, and what it makes of it. */
     public static final DeferredHolder<Fluid, FlowingFluid> DEUTERIUM = piped("deuterium", -800, 100, 300);
     public static final DeferredHolder<Fluid, FlowingFluid> HELIUM = piped("helium", -800, 100, 300);
+    /** Out of the cooling tower, for steam turbines. */
+    public static final DeferredHolder<Fluid, FlowingFluid> COOLING_WATER = piped("cooling_water", 1000, 1000, 285);
 
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);
