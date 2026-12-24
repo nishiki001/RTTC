@@ -344,7 +344,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** drive it with the blade down, and it leaves a level way 3 blocks wide: it takes hills and trees away and fills holes with the earth.
 - **Also:** it paves the way behind itself if it has asphalt; one block deeper on demand, a hold of 27 slots, and it spares everything that somebody has built.
 - **How to get it:** steel and iron plates, a piston, a machine casing and yellow dye. It burns diesel.
-- **Not tried by hand:** a long road through mountains, and driving it on a server with lag.
+- **Not tried by hand:** driving it on a server with lag.
+- **Tried since:** 95 blocks straight through real hills in 40 seconds. The road is level, 3 wide and without holes, also beside a lake, and 3 stacks of asphalt lasted for 64 blocks, as the wiki says. 18 of 27 slots were full then. It is dark in the tunnel; the wiki now says what helps.
 
 ### Street Lamp
 - **What:** put several on top of each other, and they are a post with a lamp at the top. It turns itself on at dusk and off in the morning.

@@ -36,6 +36,7 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 - **Put [asphalt](Oil.md#what-else) into its hold**, and it lays the road behind itself, as long as the blade is down. 64 are enough for 21 blocks of road.
 - It takes only **natural ground, ores, plants and whole trees**. Planks, bricks, cobblestone, glass, chests and everything else that somebody has made stay where they are, and it stops in front of them. A house out of plain dirt or stone is ground for it, too.
 - The hold has 27 slots. The key for your inventory opens it, or **sneak and right-click**. Hoppers can empty it. When it is full, the blade takes nothing more.
+- **Through a mountain** it makes a tunnel, and the hold is full after about 140 blocks. It is pitch dark in there: wear [Night Vision Goggles](Gear.md#electric-clothes), and put up lamps afterwards.
 - It can be dyed and picked up like the car.
 
 ## Ride-on Mower
