@@ -130,6 +130,7 @@ public final class ModItems {
     /** Fired adobe; four make a block of {@link #ADOBE_BRICKS}. */
     public static final DeferredItem<Item> ADOBE_BRICK = ModRegistries.ITEMS.registerSimpleItem("adobe_brick");
     public static final DeferredItem<BlockItem> ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ADOBE_BRICKS);
+    public static final DeferredItem<BlockItem> UNFIRED_ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.UNFIRED_ADOBE_BRICKS);
     public static final DeferredItem<BlockItem> BLOOMERY =
             ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOOMERY);
 

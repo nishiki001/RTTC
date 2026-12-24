@@ -100,6 +100,7 @@ kiln_bricks = recolour("adobe_bricks", KILN_BRICK, None, 35, 230)
 fire_bricks = recolour("adobe_bricks", FIRE_BRICK, None, 35, 230)
 for name, im in {
     "block/adobe_bricks": bricks,
+    "block/unfired_adobe_bricks": recolour("adobe_bricks", DAMP, None, 35, 230),
     "block/bloomery_front": front(bricks, False),
     "block/bloomery_front_on": front(bricks, True),
     "block/air_hatch_front": hatch(bricks),

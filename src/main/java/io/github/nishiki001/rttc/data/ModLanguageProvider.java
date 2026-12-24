@@ -40,6 +40,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.adobe", "Adobe");
         add("item.rttc.adobe_brick", "Adobe Brick");
         add("block.rttc.adobe_bricks", "Adobe Bricks");
+        add("block.rttc.unfired_adobe_bricks", "Unfired Adobe Bricks");
         add("message.rttc.multiblock.missing", "Missing: %s. Green sparkles show where.");
         add("message.rttc.multiblock.count", "%s %s");
         add("message.rttc.multiblock.blocked", "Something is in the way. Smoke shows where.");

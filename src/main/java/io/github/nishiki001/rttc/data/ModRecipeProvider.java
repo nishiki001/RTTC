@@ -86,7 +86,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK, 2)
                 .unlockedBy("has_stick", has(Items.STICK))
                 .save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ADOBE.get(), 2)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ADOBE.get(), 4)
                 .requires(Items.CLAY_BALL, 2).requires(Ingredient.of(ItemTags.SAND), 2)
                 .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
                 .save(output);
@@ -94,6 +94,10 @@ public class ModRecipeProvider extends RecipeProvider {
                         ModItems.ADOBE_BRICK.get(), 0.1F, 200)
                 .unlockedBy("has_adobe", has(ModItems.ADOBE.get()))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.UNFIRED_ADOBE_BRICKS).pattern("AA").pattern("AA").define('A', ModItems.ADOBE)
+                .unlockedBy("has_adobe", has(ModItems.ADOBE)).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.UNFIRED_ADOBE_BRICKS), RecipeCategory.BUILDING_BLOCKS, ModItems.ADOBE_BRICKS, 0.4F, 200)
+                .unlockedBy("has_unfired", has(ModItems.UNFIRED_ADOBE_BRICKS)).save(output, RTTC.id("adobe_bricks_from_smelting"));
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ADOBE_BRICKS.get())
                 .pattern("BB").pattern("BB")
                 .define('B', ModItems.ADOBE_BRICK.get())

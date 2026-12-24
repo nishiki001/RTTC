@@ -67,6 +67,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.ADOBE_BRICKS.get());
+        dropSelf(ModBlocks.UNFIRED_ADOBE_BRICKS.get());
         var fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         var ripeFlax = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLAX.get())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));

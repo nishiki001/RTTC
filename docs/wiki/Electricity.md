@@ -134,6 +134,8 @@ them from every side.
 3. Put down a **Builder** and right-click it with the Blueprint. A **yellow box behind the machine** shows where the building goes: its front edge touches the Builder, its lowest layer is as high as the Builder.
 4. Put chests with the blocks next to the Builder. The Blueprint lists what you need.
 
+![A Builder puts up a fusion reactor](images/builder_multiblock.png)
+
 **Large machines without counting blocks:** use a Blueprint on the **main block** of any large machine, for example a [Lightning Tower](Lightning.md) or a [Reactor](Nuclear.md). It draws the whole machine, even if nothing else stands there yet, and lists every block that it takes. Use it on the same block again for the **next size**. The Builder puts up walls everywhere: swap some for hatches afterwards.
 
 - Every block costs what it costs you, and 0.5 kJ. With its full 4 kW the Builder does **8 blocks a second**. 100 V.

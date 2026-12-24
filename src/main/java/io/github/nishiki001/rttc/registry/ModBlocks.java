@@ -277,6 +277,9 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_URANIUM_ORE = ModRegistries.BLOCKS.register("deepslate_uranium_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)));
+    /** Four pieces of adobe, to be fired in one go. */
+    public static final DeferredBlock<Block> UNFIRED_ADOBE_BRICKS = ModRegistries.BLOCKS.register("unfired_adobe_bricks",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).strength(0.6F).sound(SoundType.GRAVEL)));
     /** Fired adobe: the walls of a bloomery or crucible. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));

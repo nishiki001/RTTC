@@ -396,6 +396,9 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Freight from the colonies**: rockets bring home what your bases on the Moon and Mars have made.
 - [x] E. **Megawatts over land**: line transformers that take superconducting cable.
 
+**R23, the first evenings** (Claude, 2026-12-24; still Anton's free hand)
+- [x] A. **Adobe without the grind**: half the clay, and whole blocks go into the furnace.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

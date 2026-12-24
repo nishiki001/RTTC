@@ -257,3 +257,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
 - **How to get it:** the best windings at both ends, and a Cryostat for the cables.
 - **Not tried by hand:** a real line from a burning reactor to a second base.
+
+### Adobe without the grind
+- **What:** the bloomery takes 72 clay instead of 144, and you fire whole blocks of adobe: 6 minutes in one furnace instead of 24.
+- **How to get it:** right at the start.
+- **Not tried by hand:** a fresh world up to the first iron with a clock.

@@ -128,6 +128,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SMOULDERING_LOG_PILE.get());
         simpleBlock(ModBlocks.CHARCOAL_PILE.get());
         simpleBlock(ModBlocks.ADOBE_BRICKS.get());
+        simpleBlock(ModBlocks.UNFIRED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.TIN_ORE.get());
         simpleBlock(ModBlocks.DEEPSLATE_TIN_ORE.get());
         bloomery(ModBlocks.BLOOMERY.get(), "bloomery", "adobe_bricks");
