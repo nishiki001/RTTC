@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.machine;
 
+import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +17,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public abstract class Carrier extends Entity {
     private Vec3 target = Vec3.ZERO;
     private int lerpSteps;
+    /** Who has just been thrown off. Vanilla puts a player who gets off in place at the end of that tick, which stops them, so their game hears of the push in the next one. */
+    @Nullable
+    private LivingEntity thrown;
+    private Vec3 push = Vec3.ZERO;
 
     protected Carrier(EntityType<?> type, Level level) {
         super(type, level);
@@ -36,6 +41,11 @@ public abstract class Carrier extends Entity {
                 setPos(position().lerp(this.target, 1.0 / this.lerpSteps--));
             }
         } else {
+            if (this.thrown != null) {
+                this.thrown.setDeltaMovement(this.push);
+                this.thrown.hurtMarked = true;
+                this.thrown = null;
+            }
             serverTick(level);
         }
     }
@@ -62,6 +72,15 @@ public abstract class Carrier extends Entity {
         if (rider instanceof ServerPlayer player) {
             player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
         }
+    }
+
+    /** They get off and fly on. It must still be there in the next tick. */
+    protected final void throwOff(LivingEntity rider, Vec3 push) {
+        rider.stopRiding();
+        rider.resetFallDistance();
+        rider.setDeltaMovement(push);
+        this.thrown = rider;
+        this.push = push;
     }
 
     protected void release(LivingEntity rider) {

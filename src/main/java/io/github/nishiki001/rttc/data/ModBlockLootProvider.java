@@ -125,6 +125,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.ENDER_TANK.get());
         dyed(ModBlocks.SMOKE_MACHINE.get());
         dyed(ModBlocks.TRAMPOLINE.get());
+        dyed(ModBlocks.WATER_SLIDE.get());
         dyed(ModBlocks.SOFA.get());
         dyed(ModBlocks.DOMINO.get());
         dropSelf(ModBlocks.HOT_TUB.get());

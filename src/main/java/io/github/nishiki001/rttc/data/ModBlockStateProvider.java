@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
@@ -400,6 +401,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         starProjector();
         dominoes();
         robotArm();
+        waterSlide();
         swing();
         towerBell();
         fountainJet();
@@ -3332,6 +3334,52 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[lit] = model;
         }
         getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
+    private void waterSlide() {
+        Map<WaterSlideBlock.Shape, ModelFile> models = new EnumMap<>(WaterSlideBlock.Shape.class);
+        for (WaterSlideBlock.Shape shape : WaterSlideBlock.Shape.values()) {
+            models.put(shape, waterSlide(shape));
+        }
+        getVariantBuilder(ModBlocks.WATER_SLIDE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models.get(state.getValue(WaterSlideBlock.SHAPE)))
+                .rotationY(((int) state.getValue(WaterSlideBlock.FACING).toYRot() + 180) % 360).build(), WaterSlideBlock.COLOUR);
+    }
+
+    /** Flowing north. The slope is a flat one, half as high because {@code rescale} and the angle make it twice as high again. */
+    private ModelFile waterSlide(WaterSlideBlock.Shape shape) {
+        BlockModelBuilder slide = models().withExistingParent("water_slide_" + shape.getSerializedName(), mcLoc("block/block")).renderType("translucent").texture("particle", modLoc("block/car_paint"))
+                .texture("paint", modLoc("block/car_paint")).texture("water", mcLoc("block/water_flow"));
+        boolean slope = shape == WaterSlideBlock.Shape.SLOPE, left = shape == WaterSlideBlock.Shape.LEFT, right = shape == WaterSlideBlock.Shape.RIGHT;
+        float base = slope ? 8 : 0, high = slope ? 0.5F : 1;
+        slidePart(slide, slope, 0, base, 0, 16, base + 2 * high, 16);
+        float from = base + 2 * high, to = base + 9 * high;
+        if (!left) {
+            slidePart(slide, slope, 0, from, 0, 2, to, 16);
+        }
+        if (!right) {
+            slidePart(slide, slope, 14, from, 0, 16, to, 16);
+        }
+        if (left || right) {
+            slidePart(slide, false, left ? 0 : 2, from, 14, left ? 14 : 16, to, 16);
+            slidePart(slide, false, left ? 0 : 14, from, 0, left ? 2 : 16, to, 2); // the inner corner
+            float x = left ? 12 : 4;
+            slide.element().from(x - 3.5F, from, 12).to(x + 3.5F, to - 0.1F, 13).rotation().origin(x, 8, 12).axis(Direction.Axis.Y).angle(left ? 45 : -45).end()
+                    .allFaces((face, builder) -> builder.texture("#paint").tintindex(0)); // and the outer one, cut off
+        }
+        ModelBuilder<BlockModelBuilder>.ElementBuilder water = slide.element().from(left ? 0 : 2, from, 0).to(right ? 16 : 14, from + high, left || right ? 14 : 16);
+        if (slope) {
+            water.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(-45).rescale(true).end();
+        }
+        water.face(Direction.UP).texture("#water").uvs(0, 0, 8, 8).rotation(ModelBuilder.FaceRotation.UPSIDE_DOWN).tintindex(1).end().end();
+        return slide;
+    }
+
+    private static void slidePart(BlockModelBuilder slide, boolean slope, float x0, float y0, float z0, float x1, float y1, float z1) {
+        ModelBuilder<BlockModelBuilder>.ElementBuilder part = slide.element().from(x0, y0, z0).to(x1, y1, z1);
+        if (slope) {
+            part.rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(-45).rescale(true).end();
+        }
+        part.allFaces((face, builder) -> builder.texture("#paint").tintindex(0)).end();
     }
 
     /** The foot; the renderer draws the arm. */

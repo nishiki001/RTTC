@@ -168,6 +168,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.POCKET_WORKBENCH.get());
         simpleBlockItem(ModBlocks.SMOKE_MACHINE.get());
         withExistingParent("trampoline", modLoc("block/trampoline"));
+        withExistingParent("water_slide", modLoc("block/water_slide_flat"));
         withExistingParent("sofa", modLoc("block/sofa"));
         withExistingParent("hot_tub", modLoc("block/hot_tub"));
         ModBlocks.TROPHIES.forEach(trophy -> simpleBlockItem(trophy.get()));

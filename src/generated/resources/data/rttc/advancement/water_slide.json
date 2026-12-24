@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:trampoline",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:water_slide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.water_slide.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:water_slide"
+    },
+    "title": {
+      "translate": "advancements.rttc.water_slide.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

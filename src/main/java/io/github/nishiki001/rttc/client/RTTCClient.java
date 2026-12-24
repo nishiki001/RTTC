@@ -55,6 +55,9 @@ import net.neoforged.neoforge.common.NeoForge;
 /** Client-only entry point. Never referenced from common code. */
 @Mod(value = RTTC.MODID, dist = Dist.CLIENT)
 public final class RTTCClient {
+    /** Of an item, which is in no biome. */
+    private static final int WATER = 0xFF3F76E4;
+
     public RTTCClient(IEventBus modBus, ModContainer container) {
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
@@ -110,6 +113,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SOFA_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SWING_SEAT.get(), NoopRenderer::new);
+            e.registerEntityRenderer(ModEntities.SLIDE_RIDE.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MAP_BOARD.get(), MapBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NOTICE_BOARD.get(), NoticeBoardRenderer::new);
@@ -369,6 +373,9 @@ public final class RTTCClient {
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : -1, ModBlocks.HOT_TUB.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> layer == 0 ? state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor()
+                : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : WATER, ModBlocks.WATER_SLIDE.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? DyedBlock.colour(stack).getTextureDiffuseColor() : WATER, ModBlocks.WATER_SLIDE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.DOMINO.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.LIGHTHOUSE, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.DOMINO, ModBlocks.TABLE_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->

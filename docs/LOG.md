@@ -581,3 +581,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the horn's key turns on smoke in its own colour.
 - **How to get it:** wool, a fan, steel plates, a piston and leather, once you have diesel.
 - **Tried in the game:** take-off, climb, a turn and gliding. Not yet: a landing by hand, two people in it.
+
+### Water Slide
+- **What:** open channels with running water. Step in at the top and slide down, over slopes and around bends, into a pool.
+- **Also:** a flat ring is a lazy river. Animals slide too, and it takes dye. People now really fly out of the end of a passenger tube, which they should have done before.
+- **How to get it:** iron plates and a water bucket make 8.
+- **Tried in the game:** a slide of 23 parts from a tower into a pool. Not yet: building a long one by hand.

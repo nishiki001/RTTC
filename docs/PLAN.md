@@ -478,6 +478,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] M. **Swing:** hangs from anything up to 16 blocks above, swings higher with the forward key, and throws you off with a jump.
 - [x] N. **Robot Arm:** carries stacks from the chest, machine or belt behind it to the one in front.
 - [x] O. **Biplane:** needs a runway, glides without its engine, and leaves smoke in its colour.
+- [x] P. **Water Slide:** open channels with slopes and bends that find their shape by themselves, and end in a pool.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.content.swing;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.mixin.LivingEntityAccessor;
 import io.github.nishiki001.rttc.registry.ModEntities;
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -47,10 +46,6 @@ public class SwingSeat extends Carrier {
 
     private float swing, lastSwing;
     private int ridden;
-    /** Who has just jumped off. Vanilla puts a player who gets off in place at the end of that tick, which stops them, so their game hears of the push in the next one. */
-    @Nullable
-    private LivingEntity thrown;
-    private Vec3 push = Vec3.ZERO;
 
     public SwingSeat(EntityType<?> type, Level level) {
         super(type, level);
@@ -116,11 +111,6 @@ public class SwingSeat extends Carrier {
 
     @Override
     protected void serverTick(ServerLevel level) {
-        if (this.thrown != null) {
-            this.thrown.setDeltaMovement(this.push);
-            this.thrown.hurtMarked = true;
-            this.thrown = null;
-        }
         if (this.tickCount % LOOK == 0 && (!(level.getBlockState(home()).getBlock() instanceof SwingBlock) || Math.abs(SwingBlock.ropes(level, home()) - this.entityData.get(ROPES)) > 0.01)) {
             if (getFirstPassenger() instanceof LivingEntity rider) {
                 letGo(rider);
@@ -163,11 +153,7 @@ public class SwingSeat extends Carrier {
     private void jumpOff(LivingEntity rider, double phase) {
         Direction ahead = this.entityData.get(FACING);
         double angle = angle(1), speed = this.swing * pace() * phase * this.entityData.get(ROPES);
-        rider.stopRiding();
-        rider.resetFallDistance();
-        rider.setDeltaMovement(ahead.getStepX() * speed * Math.cos(angle), speed * Math.sin(angle) + HOP, ahead.getStepZ() * speed * Math.cos(angle));
-        this.thrown = rider;
-        this.push = rider.getDeltaMovement();
+        throwOff(rider, new Vec3(ahead.getStepX() * speed * Math.cos(angle), speed * Math.sin(angle) + HOP, ahead.getStepZ() * speed * Math.cos(angle)));
     }
 
     /** It knows better where it is. */

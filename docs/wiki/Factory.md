@@ -452,6 +452,23 @@ Any wool will do. They drive **only on a [Disco Floor](#disco-floor) that is swi
 
 Makes 4. Any wool will do. **Jump on it, and it throws you higher each time**, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts, from however high, so it is also good under a [zip line](Zip-Line.md) or a balloon. Dye changes the colour of its edge.
 
+## Water Slide
+
+![A red water slide winds down into a pool](images/water_slide.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | | Iron Plate |
+| Iron Plate | Water Bucket | Iron Plate |
+
+Makes 8, and you keep the bucket. **Step into its beginning, and you slide down to its end.** Or right-click any part of it with an empty hand. Best with a pool at the bottom.
+
+- **Build it from the top down.** Each part takes the water the way you look when you place it, and bends by itself.
+- **For a slope, right-click the top of any part** with the next one. It goes one lower, past the end of the slide, as far as you can reach.
+- Slopes make you faster, up to 19 blocks a second. On the flat the water slows you down again. The faster you are, the farther you fly out at the end.
+- A ring of flat parts never ends: a lazy river. Sneak to get off anywhere.
+- Animals slide too. Dye it in any colour.
+
 ## Swing
 
 ![Three swings under a beam](images/swing.png)

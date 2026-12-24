@@ -118,9 +118,7 @@ public class TubeRide extends Carrier {
     private void leave(ServerLevel level, LivingEntity rider) {
         this.part = 0;
         setPos(place()); // where they get out depends on it
-        letGo(rider);
-        rider.setDeltaMovement(Vec3.atLowerCornerOf(this.way.getNormal()).scale(POP));
-        rider.hurtMarked = true;
+        throwOff(rider, Vec3.atLowerCornerOf(this.way.getNormal()).scale(POP));
         level.playSound(null, this.last, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.BLOCKS, 0.6F, 1.3F);
     }
 
