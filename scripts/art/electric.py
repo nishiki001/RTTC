@@ -1663,6 +1663,25 @@ def terraformer(lit):
 
 front("terraformer_front", terraformer(False))
 front("terraformer_front_on", terraformer(True))
+def tunnel(lit, tower):
+    """A tunnel of plasma between two legs, up from the ground or down out of the sky."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if y == (13 if tower else 2) or y == (4 if tower else 11) and x not in (6, 7, 8, 9):
+            return shade(TITANIUM, 0.8 if x % 3 else 0.4)
+        if x in (3, 12) and (y > 4 if tower else y > 10):
+            return shade(TITANIUM, 0.55)
+        if 6 <= x <= 9:
+            core = x in (7, 8)
+            return ((250, 236, 255) if core and (y + x) % 5 else (200, 110, 255) if core else (140, 50, 215)) if lit else ((58, 40, 70) if core else (40, 28, 50))
+        return (240, 240, 250) if (x * 7 + y * 5) % 23 == 0 else (16, 16, 30)
+    return pixel
+
+
+for name, tower in (("space_elevator", True), ("orbital_dock", False)):
+    front(name + "_front", tunnel(False, tower))
+    front(name + "_front_on", tunnel(True, tower))
 front("core_laser_front", core(False))
 front("core_laser_front_on", core(True))
 glass = Image.new("RGBA", (16, 16))

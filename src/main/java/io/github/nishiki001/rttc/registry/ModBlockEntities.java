@@ -22,6 +22,8 @@ import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.InverterBlockEntity;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlockEntity;
+import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlockEntity;
+import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
@@ -166,7 +168,6 @@ import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
 import net.minecraft.core.Direction;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -285,6 +286,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> LOADING_STATION = ModRegistries.BLOCK_ENTITY_TYPES.register("loading_station",
             () -> BlockEntityType.Builder.of(LoadingStationBlockEntity::new, ModBlocks.LOADING_STATION.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpaceElevatorBlockEntity>> SPACE_ELEVATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("space_elevator",
+            () -> BlockEntityType.Builder.of(SpaceElevatorBlockEntity::new, ModBlocks.SPACE_ELEVATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrbitalDockBlockEntity>> ORBITAL_DOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("orbital_dock",
+            () -> BlockEntityType.Builder.of(OrbitalDockBlockEntity::new, ModBlocks.ORBITAL_DOCK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",
             () -> BlockEntityType.Builder.of(CoreLaserBlockEntity::new, ModBlocks.CORE_LASER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -704,10 +709,6 @@ public final class ModBlockEntities {
         }, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.GRAND_APIARY.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FEEDING_TROUGH.get(), (trough, side) -> trough.feed);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RETURN_CAPSULE.get(), (capsule, side) -> {
-            Container freight = capsule.freight();
-            return freight == null ? null : new InvWrapper(freight);
-        });
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);

@@ -93,13 +93,47 @@ After the climb you stand on the Moon, next to your **Return Capsule**. It stays
 
 If Mission Control is gone, the capsule brings you to your bed.
 
-## Freight
+## Space Elevator
 
-**What your base makes flies home.** Every Return Capsule has a hold of 27 stacks. **Sneak and right-click** it with an empty hand to open it, or fill it with [item pipes](Pipes.md) and hoppers. The next rocket that comes back from that planet brings it along, on top of its usual cargo: a small one the first **9 stacks**, a large one **all 27**. Pipes can take it out of Mission Control.
+![The tunnel of a space elevator reaches up into the sky](images/space_elevator.png)
 
-Each launch site has its own capsule: if you build Mission Control somewhere else, its rockets land beside another one.
+**A tunnel of plasma that carries items to your base on another planet and back**, without any rocket. It takes as much power as a [Fusion Reactor](Fusion.md) can spare, so it is something for the very end.
 
-Nobody has to fly along, and your base needn't be loaded when the rocket lands. But machines up there only work while somebody is near, or next to a [World Anchor](Gear.md#world-anchor).
+It has two ends. The **Space Elevator** at home is a tower 11 blocks wide and 22 high:
+
+| | | |
+|---|---|---|
+| Titanium Shell | Niobium-Tin Coil | Titanium Shell |
+| Circuit | Teleporter | Circuit |
+| Titanium Shell | Niobium-Tin Coil | Titanium Shell |
+
+The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is smaller and needs no power:
+
+| | | |
+|---|---|---|
+| Titanium Shell | Niobium-Tin Coil | Titanium Shell |
+| Circuit | Machine Casing | Circuit |
+| Titanium Shell | Niobium-Tin Coil | Titanium Shell |
+
+![Space Elevator](images/structures/space_elevator.png)
+
+![Orbital Dock](images/structures/orbital_dock.png)
+
+1. **Build both.** Their JEI pages show every layer. Nothing may be above the coil in their middle, all the way up to the sky.
+2. **Link them** with a [Linking Tool](Electricity.md#teleporter): right-click one, fly to the other, right-click that. Each tower has one dock.
+3. **Power** goes into the tower only, through [Bank Terminals](Lightning.md#bank-terminal) in place of casings in the edge of its floor. Superconducting cable carries the most.
+4. Press **Open Tunnel**.
+5. **Items** go in at the Item Hatch on the left and come out at the one on the right, at both ends, by [pipe](Pipes.md) or by hand in the screen.
+
+| | Energy |
+|---|---|
+| Opening the tunnel | 40 MJ |
+| Holding it open | 1 MW |
+| Each load, up and down together | 4 MJ |
+
+- A load is up to **9 stacks each way** and goes every **5 seconds**. If there is nothing to carry, only the holding costs something.
+- With all of its 4 MW it opens after 10 seconds. If the power runs out, the tunnel collapses and has to be opened again.
+- Both ends only work while they are loaded, so give each a [World Anchor](Gear.md#world-anchor). What is on the way waits safely if one isn't.
 
 ## On the Moon
 

@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * A player on it, or a redstone signal, starts the countdown; then everyone and everything on it goes at once, for one price. The other one needs no energy to receive.
  * After that both have to be empty for a moment, or people would go back and forth all the time.
  */
-public class TeleporterBlockEntity extends ElectricBlockEntity implements Described {
+public class TeleporterBlockEntity extends ElectricBlockEntity implements Described, Linkable {
     /** In W: the longest way takes 10 s to charge. */
     public static final int WATTS = 50_000;
     /** In J: for every jump, and for each block of the way. To another dimension it is always the most. */
@@ -56,15 +56,22 @@ public class TeleporterBlockEntity extends ElectricBlockEntity implements Descri
     }
 
     /** Null to forget it. */
-    void setTarget(@Nullable GlobalPos target) {
+    @Override
+    public void setTarget(@Nullable GlobalPos target) {
         this.target = target;
         this.energy.setOpen(target != null);
         setChanged();
     }
 
     @Nullable
-    GlobalPos target() {
+    @Override
+    public GlobalPos target() {
         return this.target;
+    }
+
+    @Override
+    public boolean fits(Linkable other) {
+        return other instanceof TeleporterBlockEntity;
     }
 
     private GlobalPos here() {

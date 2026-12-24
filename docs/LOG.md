@@ -247,11 +247,11 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **How to get it:** every Coffee Machine does it.
 - **Not tried by hand:** a whole supply line up to the rocket.
 
-### Freight from the colonies
-- **What:** pipe what your base on the Moon, on Mars or in the belt makes into the Return Capsule, and the next rocket brings it home, with or without you.
-- **Also:** 9 stacks with the small rocket, 27 with the large one, on top of the usual cargo.
-- **How to get it:** every Return Capsule has a hold; sneak and right-click it.
-- **Not tried by hand:** a mining base on Mars that supplies itself.
+### Space Elevator
+- **What:** a tower of 22 blocks that presses a tunnel of plasma up into the sky and sends items through it to a dock on the Moon, on Mars or in the asteroid belt, and back. It replaces the freight that rockets took home.
+- **Also:** 9 stacks each way every 5 seconds. It takes megawatts: 40 MJ to open and 1 MW to hold.
+- **How to get it:** titanium shells and niobium-tin coils; link both ends with a Linking Tool.
+- **Not tried by hand:** a real one between two worlds. The tests have both ends in one world.
 
 ### Megawatts over land
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.

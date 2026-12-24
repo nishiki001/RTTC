@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:fusion_reactor",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:space_elevator"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.space_elevator.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:space_elevator"
+    },
+    "title": {
+      "translate": "advancements.rttc.space_elevator.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

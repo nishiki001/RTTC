@@ -1,0 +1,199 @@
+package io.github.nishiki001.rttc.content.elevator;
+
+import io.github.nishiki001.rttc.content.teleport.Linkable;
+import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.machine.Panel;
+import io.github.nishiki001.rttc.machine.Panelled;
+import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
+import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
+import it.unimi.dsi.fastutil.HashCommon;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.RangedWrapper;
+
+/** Looks around once a second. What it sends and what it has got wait in slots of its own, and what is on the way in a {@link SkyLanes.Lane}. */
+public abstract class SkyStationBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, ElectricBlock.Ticking, Described, Linkable {
+    /** Stacks that go at once, each way. */
+    public static final int LOAD = 9;
+    protected static final int SECOND = 20;
+
+    /** First what goes, then what has come. */
+    final ItemStackHandler items = new ItemStackHandler(2 * LOAD) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    final RangedWrapper sending = new RangedWrapper(this.items, 0, LOAD), received = new RangedWrapper(this.items, LOAD, 2 * LOAD);
+    private final IItemHandler inlet = new OneWay(this.sending, true), outlet = new OneWay(this.received, false);
+    private final MultiblockWatch watch;
+    protected boolean whole, sky;
+    @Nullable
+    private GlobalPos target;
+
+    protected SkyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+        this.watch = new MultiblockWatch(block().multiblock(), this::onFormed);
+    }
+
+    private SkyStationBlock block() {
+        return (SkyStationBlock) getBlockState().getBlock();
+    }
+
+    /** After each look that found all of it. */
+    protected void onFormed() {}
+
+    /** Once a second while it is whole and sees the sky. Returns whether the tunnel is open. */
+    protected abstract boolean run(ServerLevel level);
+
+    protected final GlobalPos here() {
+        return GlobalPos.of(this.level.dimension(), this.worldPosition);
+    }
+
+    @Override
+    public void serverTick() {
+        if (Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), SECOND) != 0) {
+            return;
+        }
+        ServerLevel level = (ServerLevel) this.level;
+        BlockState state = getBlockState();
+        BlockPos middle = block().middle(state, this.worldPosition);
+        this.whole = this.watch.now(level, this.worldPosition, state.getValue(SkyStationBlock.FACING)) == MultiblockPattern.Status.FORMED;
+        this.sky = this.whole && level.getHeight(Heightmap.Types.WORLD_SURFACE, middle.getX(), middle.getZ()) == middle.getY() + 1;
+        boolean open = run(level);
+        if (this.whole && level.getBlockEntity(hatch(state.getValue(SkyStationBlock.FACING).getCounterClockWise())) instanceof ItemHatchBlockEntity hatch) {
+            hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.received, inventory, LOAD) > 0);
+        }
+        if (state.getValue(SkyStationBlock.LIT) != open) {
+            level.setBlockAndUpdate(this.worldPosition, state.setValue(SkyStationBlock.LIT, open));
+            level.playSound(null, middle, open ? SoundEvents.BEACON_ACTIVATE : SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 4, 0.5F);
+        }
+    }
+
+    /** One sees and hears a load go or come. */
+    protected void flash(ServerLevel level) {
+        BlockPos middle = block().middle(getBlockState(), this.worldPosition);
+        level.playSound(null, middle, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.BLOCKS, 1.5F, 1.8F);
+        level.sendParticles(ParticleTypes.END_ROD, middle.getX() + 0.5, middle.getY() + 3, middle.getZ() + 0.5, 60, 0.6, 2, 0.6, 0.15);
+    }
+
+    private BlockPos hatch(Direction side) {
+        return block().middle(getBlockState(), this.worldPosition).relative(side, block().radius);
+    }
+
+    @Nullable
+    @Override
+    public IItemHandler itemsBehind(BlockPos hatch) {
+        Direction facing = getBlockState().getValue(SkyStationBlock.FACING);
+        return hatch.equals(hatch(facing.getClockWise())) ? this.inlet : hatch.equals(hatch(facing.getCounterClockWise())) ? this.outlet : null;
+    }
+
+    @Nullable
+    @Override
+    public IFluidHandler tankBehind(BlockPos hatch) {
+        return null;
+    }
+
+    @Nullable
+    @Override
+    public GlobalPos target() {
+        return this.target;
+    }
+
+    @Override
+    public void setTarget(@Nullable GlobalPos target) {
+        this.target = target;
+        setChanged();
+    }
+
+    /** Its controller is gone. */
+    void drop() {
+        drop(this.items);
+    }
+
+    protected final void drop(IItemHandler items) {
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            Block.popResource(this.level, this.worldPosition, items.getStackInSlot(slot));
+        }
+    }
+
+    @Override
+    public void panel(Panel panel) {
+        for (int slot = 0; slot < LOAD; slot++) {
+            panel.in(this.items, slot);
+        }
+        for (int slot = LOAD; slot < 2 * LOAD; slot++) {
+            panel.out(this.items, slot);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("items", this.items.serializeNBT(registries));
+        if (this.target != null) {
+            GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.target).ifSuccess(pos -> tag.put("target", pos));
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        this.items.deserializeNBT(registries, tag.getCompound("items"));
+        this.target = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("target")).result().orElse(null);
+    }
+
+    /** What pipes may do at a hatch. */
+    private record OneWay(IItemHandler items, boolean in) implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return this.items.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return this.items.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return this.in ? this.items.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return this.in ? ItemStack.EMPTY : this.items.extractItem(slot, amount, simulate);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return this.items.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return this.in && this.items.isItemValid(slot, stack);
+        }
+    }
+}

@@ -36,6 +36,8 @@ import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlock;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
 import io.github.nishiki001.rttc.content.electric.LineTransformerBlock;
+import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlock;
+import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlock;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.factory.SkySignBlock;
@@ -627,6 +629,10 @@ public final class ModBlocks {
     public static final DeferredBlock<LaserLensBlock> LASER_LENS = ModRegistries.BLOCKS.register("laser_lens", () -> new LaserLensBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<CoreLaserBlock> CORE_LASER = ModRegistries.BLOCKS.register("core_laser",
             () -> new CoreLaserBlock(electricMachine().lightLevel(state -> state.getValue(CoreLaserBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<SpaceElevatorBlock> SPACE_ELEVATOR = ModRegistries.BLOCKS.register("space_elevator",
+            () -> new SpaceElevatorBlock(electricMachine().lightLevel(state -> state.getValue(SpaceElevatorBlock.LIT) ? 12 : 0)));
+    public static final DeferredBlock<OrbitalDockBlock> ORBITAL_DOCK = ModRegistries.BLOCKS.register("orbital_dock",
+            () -> new OrbitalDockBlock(electricMachine().lightLevel(state -> state.getValue(OrbitalDockBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<TerraformerBlock> TERRAFORMER = ModRegistries.BLOCKS.register("terraformer", () -> new TerraformerBlock(electricMachine()));
     public static final DeferredBlock<ExportDepotBlock> EXPORT_DEPOT = ModRegistries.BLOCKS.register("export_depot", () -> new ExportDepotBlock(treatedWood()));
     /** From the first to the last. */

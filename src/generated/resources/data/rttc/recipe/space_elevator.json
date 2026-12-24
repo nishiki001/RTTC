@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "K": {
+      "item": "rttc:fusion_coil"
+    },
+    "S": {
+      "item": "rttc:titanium_shell"
+    },
+    "T": {
+      "item": "rttc:teleporter"
+    }
+  },
+  "pattern": [
+    "SKS",
+    "CTC",
+    "SKS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:space_elevator"
+  }
+}

@@ -177,6 +177,8 @@
     "rttc:electrolyzer",
     "rttc:battery_bank",
     "rttc:core_laser",
+    "rttc:space_elevator",
+    "rttc:orbital_dock",
     "rttc:terraformer",
     "rttc:export_depot",
     "rttc:fusion_reactor",

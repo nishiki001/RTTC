@@ -20,12 +20,10 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModTriggers;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleOptions;
@@ -96,7 +94,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     public final FluidTank tank = new SavedTank(this, Rocket.SMALL.fuel, fluid -> fluid.is(ModFluids.ROCKET_FUEL.source));
     public final FluidTank oxygen = new SavedTank(this, Rocket.SMALL.oxygen, fluid -> fluid.is(ModFluids.OXYGEN));
     private int[] delivered = new int[Rocket.SMALL.needs.size()];
-    private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO + FreightHolds.SIZE, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO, ItemStack.EMPTY);
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
     private Planet destination = Planet.MOON;
@@ -444,7 +442,6 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             default -> {
                 this.cargo.clear();
                 List<ItemStack> brought = this.rocket.cargo(this.destination, level.random);
-                brought = Stream.concat(brought.stream(), FreightHolds.of(level.getServer()).take(GlobalPos.of(level.dimension(), this.worldPosition), this.destination, this.rocket.freight).stream()).toList();
                 for (int i = 0; i < brought.size(); i++) {
                     this.cargo.set(i, brought.get(i));
                 }

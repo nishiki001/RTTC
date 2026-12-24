@@ -242,6 +242,8 @@
     "rttc:greenhouse_control",
     "rttc:terraformer",
     "rttc:core_laser",
+    "rttc:space_elevator",
+    "rttc:orbital_dock",
     "rttc:laser_lens",
     "rttc:fusion_reactor",
     "rttc:loading_station",

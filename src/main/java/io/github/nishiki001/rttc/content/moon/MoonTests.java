@@ -1,9 +1,7 @@
 package io.github.nishiki001.rttc.content.moon;
 
 import io.github.nishiki001.rttc.machine.PanelMenu;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.material.Fluids;
@@ -813,41 +811,5 @@ public final class MoonTests {
         }
         clearPad(h);
         h.succeed();
-    }
-
-    /** What a base has put into its capsule comes home with the next rocket to that planet, as much as fits, without loading the place. */
-    @GameTest(template = "empty", timeoutTicks = 200)
-    public static void rocketBringsFreight(GameTestHelper h) {
-        MissionControlBlockEntity control = pad(h);
-        parts(h, control);
-        supplies(h, control);
-        ServerLevel level = h.getLevel();
-        FreightHolds holds = FreightHolds.of(level.getServer());
-        GlobalPos home = GlobalPos.of(h.getLevel().dimension(), control.getBlockPos());
-        for (int i = 0; i < 12; i++) {
-            holds.hold(home, Planet.MOON).setItem(i, new ItemStack(Items.DIAMOND, 50 + i));
-        }
-        BlockPos capsule = Moon.capsule(level, control);
-        h.assertTrue(level.getCapability(Capabilities.ItemHandler.BLOCK, capsule, Direction.UP) == null, "a capsule that isn't on a planet has nothing to do with it");
-        level.removeBlock(capsule, false);
-        h.assertTrue(holds.hold(home, Planet.MARS).isEmpty() && holds.hold(home, Planet.MOON).countItem(Items.DIAMOND) == 666, "each planet has its own");
-        FreightHolds again = FreightHolds.load(holds.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
-        h.assertTrue(again.hold(home, Planet.MOON).getItem(11).getCount() == 61, "it is saved");
-        control.launch(h.getLevel());
-        h.startSequence().thenExecute(() -> control.skip(200)).thenExecuteAfter(2, () -> control.skip(200)).thenExecuteAfter(2, () -> control.skip(6000)).thenExecuteAfter(2, () -> {
-            h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.LANDING && holds.hold(home, Planet.MOON).countItem(Items.DIAMOND) == 666, "not before it lands");
-            control.skip(200);
-        }).thenExecuteAfter(2, () -> {
-            MissionControlBlockEntity loaded = roundTrip(h, control);
-            int diamonds = 0, rocks = 0;
-            for (int slot = 0; slot < loaded.items.getSlots(); slot++) {
-                ItemStack stack = loaded.items.extractItem(slot, 64, false);
-                diamonds += stack.is(Items.DIAMOND) ? stack.getCount() : 0;
-                rocks += stack.is(ModItems.MOON_ROCK) ? stack.getCount() : 0;
-            }
-            h.assertTrue(diamonds == 486 && rocks >= 24, "nine stacks and its own load, has " + diamonds + " and " + rocks);
-            h.assertTrue(holds.hold(home, Planet.MOON).countItem(Items.DIAMOND) == 180, "the rest waits");
-            holds.hold(home, Planet.MOON).clearContent();
-        }).thenSucceed();
     }
 }

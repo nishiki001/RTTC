@@ -38,8 +38,8 @@ public final class TeleporterTests {
 
     private static void link(GameTestHelper h, TeleporterBlockEntity one, TeleporterBlockEntity other) {
         ItemStack tool = ModItems.LINKING_TOOL.toStack();
-        LinkingToolItem.link(h.getLevel(), tool, one);
-        LinkingToolItem.link(h.getLevel(), tool, other);
+        LinkingToolItem.link(h.getLevel(), tool, GlobalPos.of(h.getLevel().dimension(), one.getBlockPos()), one);
+        LinkingToolItem.link(h.getLevel(), tool, GlobalPos.of(h.getLevel().dimension(), other.getBlockPos()), other);
     }
 
     /** A pig with a redstone signal goes over once, for one price, and not back by itself. */
