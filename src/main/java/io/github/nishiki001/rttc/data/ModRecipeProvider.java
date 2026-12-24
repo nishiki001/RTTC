@@ -1108,6 +1108,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('R', ModItems.RADAR).unlockedBy("has_radar", has(ModItems.RADAR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.RADAR).pattern(" K ").pattern("CMC").pattern(" G ").define('K', Items.COMPASS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('G', Tags.Items.GLASS_PANES)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.POPCORN_MACHINE).pattern("WWW").pattern("GKG").pattern("PCP").define('W', ItemTags.WOOL).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('K', Items.BUCKET)
+                .define('P', ModTags.BRONZE_PLATES).define('C', ModItems.BRONZE_CASING).unlockedBy("has_maize", has(ModItems.MAIZE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.COFFEE_MACHINE).pattern("PIP").pattern("PCP").pattern("PBP").define('P', ModTags.BRONZE_PLATES).define('I', Items.IRON_BARS).define('C', ModItems.CUP).define('B', ModItems.BRONZE_CASING)
                 .unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CUP, 4).pattern("B B").pattern("BBB").define('B', Items.BRICK).unlockedBy("has_beans", has(ModItems.COFFEE_BEANS)).save(output);

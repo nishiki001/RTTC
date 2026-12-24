@@ -57,7 +57,7 @@ final class ModGrassLoot {
     record Table(HolderLookup.Provider registries) implements LootTableSubProvider {
         @Override
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)).withPool(seed(ModItems.RAPESEED, CHANCE))
+            output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)).withPool(seed(ModItems.RAPESEED, CHANCE)).withPool(seed(ModItems.MAIZE, CHANCE))
                     .withPool(seed(ModItems.MOONBELL, CHANCE).when(TimeCheck.time(IntRange.range(DUSK, DAWN)).setPeriod(DAY)))
                     .withPool(seed(ModItems.SLIME_BULB, CHANCE).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(
                             HolderSet.direct(Stream.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP).map(this.registries.lookupOrThrow(Registries.BIOME)::getOrThrow).toList()))))));

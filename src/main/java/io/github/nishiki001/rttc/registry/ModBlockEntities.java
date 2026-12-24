@@ -75,6 +75,7 @@ import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
+import io.github.nishiki001.rttc.content.food.PopcornMachineBlockEntity;
 import io.github.nishiki001.rttc.content.fountain.FountainJetBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
@@ -317,6 +318,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SwingBlockEntity::new, ModBlocks.SWING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PopcornMachineBlockEntity>> POPCORN_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("popcorn_machine",
+            () -> BlockEntityType.Builder.of(PopcornMachineBlockEntity::new, ModBlocks.POPCORN_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeMachineBlockEntity>> COFFEE_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("coffee_machine",
             () -> BlockEntityType.Builder.of(CoffeeMachineBlockEntity::new, ModBlocks.COFFEE_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AirCompressorBlockEntity>> AIR_COMPRESSOR = ModRegistries.BLOCK_ENTITY_TYPES.register("air_compressor",
@@ -806,6 +809,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.items);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POPCORN_MACHINE.get(), (machine, side) -> machine.inlet);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POPCORN_MACHINE.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WHISTLE.get(), (whistle, side) -> side == Direction.DOWN ? whistle.inlet : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_CANNON.get(), (cannon, side) -> side == Direction.UP ? null : cannon.inlet);

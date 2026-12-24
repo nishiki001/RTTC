@@ -40,6 +40,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FLUID_EXTRACTOR_PIPE.get());
                         out.accept(ModItems.TANNING_AGENT.get());
                         out.accept(ModItems.FLAX_SEEDS.get());
+                        out.accept(ModItems.MAIZE.get());
                         out.accept(ModItems.RAPESEED.get());
                         ModItems.ODD_CROPS.forEach(out::accept);
                         out.accept(ModItems.RICE.get());
@@ -201,6 +202,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FREEZER.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());
                         out.accept(ModItems.COFFEE_MACHINE.get());
+                        out.accept(ModItems.POPCORN_MACHINE.get());
+                        out.accept(ModItems.POPCORN.get());
                         out.accept(ModItems.COFFEE_BEANS.get());
                         out.accept(ModItems.ROASTED_COFFEE_BEANS.get());
                         out.accept(ModItems.CUP.get());

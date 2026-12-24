@@ -34,6 +34,7 @@
     "rttc:sequencer",
     "rttc:radar",
     "rttc:coffee_machine",
+    "rttc:popcorn_machine",
     "rttc:freezer",
     "rttc:monster_machine",
     "rttc:sky_sign",

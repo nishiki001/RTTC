@@ -265,6 +265,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STAR_PROJECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAR_PROJECTOR);
     public static final DeferredItem<BlockItem> RADAR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADAR);
     public static final DeferredItem<BlockItem> COFFEE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COFFEE_MACHINE);
+    public static final DeferredItem<BlockItem> POPCORN_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POPCORN_MACHINE);
+    public static final DeferredItem<ItemNameBlockItem> MAIZE = ModRegistries.ITEMS.register("maize",
+            () -> new ItemNameBlockItem(ModBlocks.MAIZE.get(), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
+    public static final DeferredItem<Item> POPCORN = ModRegistries.ITEMS.registerSimpleItem("popcorn", new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).fast().alwaysEdible().build()));
     public static final DeferredItem<ItemNameBlockItem> COFFEE_BEANS = ModRegistries.ITEMS.register("coffee_beans", () -> new ItemNameBlockItem(ModBlocks.COFFEE_PLANT.get(), new Item.Properties()));
     public static final DeferredItem<Item> ROASTED_COFFEE_BEANS = ModRegistries.ITEMS.registerSimpleItem("roasted_coffee_beans");
     public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");

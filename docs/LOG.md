@@ -731,3 +731,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** works over any distance, lines can branch, and poles look good beside a railway.
 - **How to get it:** iron, copper cable, redstone and glass, long before the radio.
 - **Tried in the game:** two telegraphs over three poles, wired by hand; redstone behind one lit a lamp in front of the other. A click with the wire used to tap the key instead, which is fixed. Not yet: a line over many chunks that are not loaded.
+
+### Maize and Popcorn Machine
+- **What:** a new crop, and a striped machine that pops it with steam. Bring paper, and you get a bag.
+- **Also:** hoppers and pipes work, one bag a second. Maize gives plant oil and feeds chickens.
+- **How to get it:** maize from grass; the machine needs bronze and a boiler.
+- **Tried in the game:** filled a bag by hand and looked at the crop in all stages. Not yet: heard it pop.

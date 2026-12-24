@@ -12,6 +12,9 @@
     "rttc:lemon": {
       "chance": 0.65
     },
+    "rttc:maize": {
+      "chance": 0.65
+    },
     "rttc:mango": {
       "chance": 0.65
     },

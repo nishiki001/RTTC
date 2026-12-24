@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:bronze_casing"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "K": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "GKG",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:popcorn_machine"
+  }
+}

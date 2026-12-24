@@ -1,6 +1,6 @@
 # Farming
 
-Crops besides Minecraft's own: flax, rice, [coffee](#coffee) and [tea](#tea). And [fruit trees](#fruit-trees). **Flax Seeds** and **Rice** both drop from grass now and then, about half as often as wheat seeds.
+Crops besides Minecraft's own: flax, rice, [maize](#maize-and-popcorn), [coffee](#coffee) and [tea](#tea). And [fruit trees](#fruit-trees). **Flax Seeds**, **Rice** and **Maize** all drop from grass now and then, about half as often as wheat seeds.
 
 ## Flax
 
@@ -95,6 +95,24 @@ You keep the cup. **Another coffee before the first one is over** makes it last 
 |---|---|---|
 | Lemon Tea | Tea and a Lemon | Resistance for 3 minutes |
 | Honey Tea | Tea and [Honey](Bees.md) | heals you for 15 seconds, and a few extra hearts for 3 minutes |
+
+## Maize and Popcorn
+
+![Maize, and a popcorn machine](images/popcorn.png)
+
+**Maize** drops from grass now and then. Plant it like wheat, and when its cobs are yellow you get 2 to 5. Chickens like it, and the [Seed Press](Biofuel.md) makes oil out of it.
+
+**Popcorn Machine** (any wool will do)
+
+| | | |
+|---|---|---|
+| White Wool | White Wool | White Wool |
+| Glass | Bucket | Glass |
+| Bronze Plate | Bronze Casing | Bronze Plate |
+
+It works like the [Coffee Machine](#coffee): put it **on top of a [boiler](Steam.md#boiler)** or lead steam to it. Right-click it with Maize, then with **Paper**, and you get a bag of **Popcorn**. You eat that twice as fast as other food, also when you aren't hungry.
+
+**For a whole fair:** put Paper into it, by hand or by pipe, and it fills one bag a second and puts it into the chest or pipe in front of it.
 
 ## Keg
 

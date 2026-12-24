@@ -752,3 +752,4 @@
 - 2026-12-25: No **semaphore signal**: a Signal Rail only works out whether the line is free when a train asks, so its arm could only repeat the red rail, or would have to search the line all the time.
 - 2026-12-25: **Hammock:** a sleeping bag for the day. It only uses NeoForge's sleep events, so the rule for how many players must sleep is the same as at night.
 - 2026-12-25: **Telegraph:** its wires are ropes (`RopeEnd`), but which ones belong together is saved per dimension in `TelegraphLines`, not found by `BlockNetworks`: that only knows loaded blocks, and a line should work across land that isn't. It is only gone through when a wire or a key changes.
+- 2026-12-25: **Popcorn Machine:** the same as the coffee machine inside, so both now extend `machine/ServingMachineBlock` and `ServingMachineBlockEntity`: something in, steam, and a cup or bag that is filled.

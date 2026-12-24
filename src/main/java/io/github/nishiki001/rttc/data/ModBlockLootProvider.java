@@ -72,6 +72,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         var ripeFlax = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLAX.get())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
         add(ModBlocks.FLAX.get(), block -> createCropDrops(block, Items.STRING, ModItems.FLAX_SEEDS.get(), ripeFlax));
+        add(ModBlocks.MAIZE.get(), block -> createCropDrops(block, ModItems.MAIZE.get(), ModItems.MAIZE.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE))));
         add(ModBlocks.RAPESEED.get(), block -> createCropDrops(block, ModItems.RAPESEED.get(), ModItems.RAPESEED.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE))));
         Map.of(ModBlocks.FIRE_PEPPER, ModItems.FIRE_PEPPER, ModBlocks.MOONBELL, Items.GLOWSTONE_DUST, ModBlocks.SLIME_BULB, Items.SLIME_BALL, ModBlocks.MARS_POTATO, ModItems.MARS_POTATO)
@@ -197,6 +199,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FREEZER.get());
         dropSelf(ModBlocks.PASSENGER_TUBE.get());
         dropSelf(ModBlocks.COFFEE_MACHINE.get());
+        dropSelf(ModBlocks.POPCORN_MACHINE.get());
         for (Timber.Parts parts : ModBlocks.TIMBER.values()) {
             parts.all().stream().filter(block -> block != parts.slab() && block != parts.door()).forEach(block -> dropSelf(block.get()));
             add(parts.slab().get(), this::createSlabItemTable);

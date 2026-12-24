@@ -123,6 +123,7 @@ import io.github.nishiki001.rttc.content.fluid.FloodGateBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
+import io.github.nishiki001.rttc.content.food.PopcornMachineBlock;
 import io.github.nishiki001.rttc.content.fountain.FountainJetBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
@@ -430,6 +431,7 @@ public final class ModBlocks {
             () -> new StarProjectorBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<RadarBlock> RADAR = ModRegistries.BLOCKS.register("radar", () -> new RadarBlock(electricMachine()));
     public static final DeferredBlock<CoffeeMachineBlock> COFFEE_MACHINE = ModRegistries.BLOCKS.register("coffee_machine", () -> new CoffeeMachineBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<PopcornMachineBlock> POPCORN_MACHINE = ModRegistries.BLOCKS.register("popcorn_machine", () -> new PopcornMachineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<PassengerTubeBlock> PASSENGER_TUBE = ModRegistries.BLOCKS.register("passenger_tube", () -> new PassengerTubeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.8F)));
     public static final DeferredBlock<FreezerBlock> FREEZER = ModRegistries.BLOCKS.register("freezer", () -> new FreezerBlock(electricMachine()));
     public static final DeferredBlock<MonsterMachineBlock> MONSTER_MACHINE = ModRegistries.BLOCKS.register("monster_machine", () -> new MonsterMachineBlock(electricMachine()));
@@ -873,6 +875,8 @@ public final class ModBlocks {
         return blocks;
     }
 
+    public static final DeferredBlock<SeedCropBlock> MAIZE = ModRegistries.BLOCKS.register("maize",
+            () -> new SeedCropBlock(() -> ModItems.MAIZE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final DeferredBlock<SeedCropBlock> FLAX = ModRegistries.BLOCKS.register("flax",
             () -> new SeedCropBlock(() -> ModItems.FLAX_SEEDS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     /** The seeds are the harvest: full of oil. */

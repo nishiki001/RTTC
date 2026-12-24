@@ -39,6 +39,7 @@ import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.field.LightBlock;
 import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
+import io.github.nishiki001.rttc.content.food.PopcornMachineBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.games.PopUpTargetBlock;
@@ -168,6 +169,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }, FruitLeavesBlock.DISTANCE, FruitLeavesBlock.PERSISTENT, FruitLeavesBlock.WATERLOGGED);
             simpleBlock(ModBlocks.FRUIT_SAPLINGS.get(fruit).get(), models().cross(sapling, modLoc("block/" + sapling)).renderType("cutout"));
         }
+        crop(ModBlocks.MAIZE.get(), "maize", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
         crop(ModBlocks.FLAX.get(), "flax", CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3); // like carrots
         for (var crop : ModBlocks.ODD_CROPS) {
             crop(crop.get(), crop.getId().getPath(), CropBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
@@ -426,6 +428,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         neonSign();
         passengerTube();
         coffeeMachine();
+        popcornMachine();
         hologramTable();
         starProjector();
         dominoes();
@@ -1741,6 +1744,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PHONOGRAPH.get(), state -> phonographs[state.getValue(PhonographBlock.HAS_RECORD) ? 1 : 0]);
         ModelFile[] sequencers = Stream.of("sequencer", "sequencer_on").map(name -> (ModelFile) models().orientable(name, modLoc("block/sequencer_side"), modLoc("block/" + name), modLoc("block/sequencer_side"))).toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.SEQUENCER.get(), state -> sequencers[state.getValue(SequencerBlock.LIT) ? 1 : 0]);
+    }
+
+    /** Like a cart at a fair: striped, with a kettle in a box of glass. */
+    private void popcornMachine() {
+        BlockModelBuilder[] models = new BlockModelBuilder[2];
+        for (int full = 0; full < models.length; full++) {
+            BlockModelBuilder model = part("popcorn_machine" + (full == 1 ? "_full" : ""), "bronze_casing").renderType("cutout").texture("red", mcLoc("block/red_wool")).texture("white", mcLoc("block/white_wool"))
+                    .texture("gold", mcLoc("block/gold_block")).texture("iron", mcLoc("block/iron_block")).texture("glass", mcLoc("block/glass")).texture("popcorn", modLoc("block/popcorn"));
+            box(model, "#red", 1, 0, 1, 15, 5, 15);
+            box(model, "#white", 3, 1, 0.8F, 13, 4, 1); // where the name would be
+            box(model, "#gold", 0.5F, 5, 0.5F, 15.5F, 6, 15.5F);
+            box(model, "#glass", 2, 6, 2, 14, 13, 14);
+            for (int corner = 0; corner < 4; corner++) {
+                float x = corner % 2 == 0 ? 1 : 14, z = corner / 2 == 0 ? 1 : 14;
+                box(model, "#gold", x, 6, z, x + 1, 13, z + 1);
+            }
+            for (int stripe = 0; stripe < 8; stripe++) {
+                box(model, stripe % 2 == 0 ? "#red" : "#white", 2 * stripe, 13, 0, 2 * stripe + 2, 15, 16);
+            }
+            box(model, "#gold", 5, 15, 5, 11, 16, 11);
+            box(model, "#iron", 5.5F, 9.5F, 5.5F, 10.5F, 11.5F, 10.5F);
+            box(model, "#iron", 7.5F, 11.5F, 7.5F, 8.5F, 13, 8.5F);
+            if (full == 1) {
+                box(model, "#popcorn", 2.5F, 6, 2.5F, 13.5F, 8, 13.5F);
+                box(model, "#popcorn", 4, 8, 4, 12, 9, 12);
+            }
+            models[full] = model;
+        }
+        horizontalBlock(ModBlocks.POPCORN_MACHINE.get(), state -> models[state.getValue(PopcornMachineBlock.POPS) ? 1 : 0]);
     }
 
     private void coffeeMachine() {

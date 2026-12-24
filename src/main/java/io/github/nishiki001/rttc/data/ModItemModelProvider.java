@@ -46,6 +46,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FIRE_CLAY.get());
         basicItem(ModItems.TANNING_AGENT.get());
         basicItem(ModItems.FLAX_SEEDS.get());
+        basicItem(ModItems.MAIZE.get());
+        basicItem(ModItems.POPCORN.get());
         basicItem(ModItems.RAPESEED.get());
         ModItems.ODD_CROPS.forEach(crop -> basicItem(crop.get()));
         for (Liquid liquid : List.of(ModFluids.ETHANOL, ModFluids.PLANT_OIL, ModFluids.BIODIESEL)) {
@@ -287,6 +289,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(fruit.id + "_sapling", mcLoc("item/generated")).texture("layer0", modLoc("block/" + fruit.id + "_sapling"));
         }
         simpleBlockItem(ModBlocks.COFFEE_MACHINE.get());
+        simpleBlockItem(ModBlocks.POPCORN_MACHINE.get());
         simpleBlockItem(ModBlocks.RADAR.get());
         simpleBlockItem(ModBlocks.HOLOGRAM_TABLE.get());
         simpleBlockItem(ModBlocks.STAR_PROJECTOR.get());

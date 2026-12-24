@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_maize": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:maize"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:popcorn_machine"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_maize"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:popcorn_machine"
+    ]
+  }
+}

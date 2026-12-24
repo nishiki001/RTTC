@@ -92,7 +92,7 @@ public final class ReachableTests {
 
     private void steps() {
         step(List.of(), (Object[]) vanilla(FOUND));
-        step(List.of(), ModItems.FLAX_SEEDS, ModItems.RICE, ModItems.RAPESEED, ModItems.SLIME_BULB, ModItems.MOONBELL, ModItems.TEA_LEAVES, ModItems.COFFEE_BEANS, ModItems.RAW_TIN, Fluids.WATER);
+        step(List.of(), ModItems.FLAX_SEEDS, ModItems.MAIZE, ModItems.RICE, ModItems.RAPESEED, ModItems.SLIME_BULB, ModItems.MOONBELL, ModItems.TEA_LEAVES, ModItems.COFFEE_BEANS, ModItems.RAW_TIN, Fluids.WATER);
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
         for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "niobium_ore", "star_crystal_ore")) {
@@ -158,6 +158,7 @@ public final class ReachableTests {
         step(List.of(ModBlocks.RECYCLER), ModItems.SCRAP);
         step(List.of(ModItems.TIN_CAN, Items.BREAD), ModItems.CANNED_FOOD);
         step(List.of(ModBlocks.COFFEE_MACHINE, ModItems.CUP, ModItems.ROASTED_COFFEE_BEANS), ModItems.COFFEE);
+        step(List.of(ModItems.POPCORN_MACHINE, ModItems.MAIZE, Items.PAPER), ModItems.POPCORN);
         step(List.of(ModBlocks.COFFEE_MACHINE, ModItems.CUP, ModItems.DRIED_TEA), ModItems.TEA);
         for (Brew brew : Brew.values()) {
             step(List.of(ModBlocks.KEG, ModItems.CUP, brew.ingredient()), ModItems.BREWS.get(brew));
