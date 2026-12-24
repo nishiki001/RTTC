@@ -1270,6 +1270,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.laser_projector", "Laser Projector");
         add("block.rttc.dart_board", "Dart Board");
         add("block.rttc.bowling_pins", "Bowling Pins");
+        add("block.rttc.domino", "Domino");
+        add("jei.rttc.domino", "Put up a row and push the first one with an empty hand, an arrow or redstone. It goes around corners, a step up or down, and both ways where rows meet. The last one gives a redstone signal ahead. Sneak and right-click to put them all up again. Dye changes the colour.");
         add("item.rttc.dart", "Dart");
         add("item.rttc.bowling_ball", "Bowling Ball");
         add("entity.rttc.dart", "Dart");

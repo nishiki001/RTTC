@@ -125,6 +125,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.POP_UP_TARGET.get());
                         out.accept(ModItems.DART.get());
                         out.accept(ModItems.BOWLING_PINS.get());
+                        out.accept(ModItems.DOMINO.get());
                         out.accept(ModItems.BOWLING_BALL.get());
                         List.of(ModItems.GOLF_CLUB, ModItems.GOLF_BALL, ModItems.GOLF_HOLE, ModItems.GOLF_GREEN, ModItems.LAWN).forEach(out::accept);
                         out.accept(ModItems.CONFETTI.get());

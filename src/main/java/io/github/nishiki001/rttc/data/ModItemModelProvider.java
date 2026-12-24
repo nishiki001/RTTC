@@ -191,6 +191,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.DRAUGHTS_TABLE.get());
         withExistingParent("pop_up_target", "item/generated").texture("layer0", modLoc("block/pop_up_target"));
         withExistingParent("bowling_pins", modLoc("block/bowling_pins_item"));
+        withExistingParent("domino", modLoc("block/domino_item"));
         basicItem(ModItems.GOLF_BALL.get());
         handheldItem(ModItems.GOLF_CLUB.get());
         withExistingParent("golf_hole", modLoc("block/golf_hole_item"));

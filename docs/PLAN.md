@@ -474,6 +474,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] I. **Inclined Belt:** belts that go up and down slopes, for items and as an escalator.
 - [x] J. **Star Projector:** a planetarium, with a sky that turns on the walls of a dark room.
 - [x] K. **Chain Lift Rail:** a chain driven by a shaft pulls carts and trains uphill; also for roller coasters.
+- [x] L. **Dominoes:** rows that fall around corners, over steps and both ways at a branch, with a signal at the end.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

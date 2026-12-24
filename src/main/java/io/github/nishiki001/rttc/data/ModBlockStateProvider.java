@@ -39,6 +39,7 @@ import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
+import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
@@ -396,6 +397,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         coffeeMachine();
         hologramTable();
         starProjector();
+        dominoes();
         towerBell();
         fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
@@ -3280,6 +3282,53 @@ public class ModBlockStateProvider extends BlockStateProvider {
             models[lit] = model;
         }
         getVariantBuilder(ModBlocks.HOLOGRAM_TABLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(HologramTableBlock.LIT) ? 1 : 0]).build(), HologramTableBlock.ZOOM);
+    }
+
+    /** Two for each step of their fall, leaning about their front edge. */
+    private void dominoes() {
+        float[][] angles = {{0, 0}, {22.5F, 0}, {45, 22.5F}, {45, 45}, {45, FLAT}, {45, 22.5F}};
+        ModelFile[] models = new ModelFile[angles.length];
+        for (int i = 0; i < models.length; i++) {
+            BlockModelBuilder model = dominoModel("domino_" + i);
+            domino(model, 11, angles[i][0]);
+            domino(model, 3, angles[i][1]);
+            models[i] = model;
+        }
+        horizontalBlock(ModBlocks.DOMINO.get(), state -> models[state.getValue(DominoBlock.FALLEN)]);
+        domino(dominoModel("domino_item"), 7, 0);
+    }
+
+    private static final float FLAT = 90;
+
+    private BlockModelBuilder dominoModel(String name) {
+        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/domino")).texture("domino", modLoc("block/domino"));
+    }
+
+    private static void domino(BlockModelBuilder model, float front, float angle) {
+        boolean flat = angle == FLAT;
+        var element = flat ? model.element().from(4, 0, front - 12).to(12, 2, front) : model.element().from(4, 0, front).to(12, 12, front + 2);
+        if (!flat && angle != 0) {
+            element.rotation().origin(8, 0, front).axis(Direction.Axis.X).angle(-angle).end();
+        }
+        element.allFaces((face, builder) -> {
+            builder.texture("#domino").tintindex(0);
+            Direction side = !flat || face.getAxis() == Direction.Axis.X ? face : switch (face) { // what is above when it lies was behind
+                case UP -> Direction.SOUTH;
+                case DOWN -> Direction.NORTH;
+                case NORTH -> Direction.UP;
+                default -> Direction.DOWN;
+            };
+            if (side.getAxis() == Direction.Axis.Z) {
+                builder.uvs(0, 0, 8, 12);
+            } else if (side.getAxis() == Direction.Axis.Y) {
+                builder.uvs(0, 12, 8, 14);
+            } else {
+                builder.uvs(8, 0, 10, 12);
+                if (flat) {
+                    builder.rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
+                }
+            }
+        }).end();
     }
 
     private static void shining(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {

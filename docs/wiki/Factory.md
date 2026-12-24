@@ -590,6 +590,21 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
 
+## Dominoes
+
+![A row that has begun to fall](images/dominoes.png)
+
+**Any planks and a Bone Meal** make 16 of them. Two stand on each block.
+
+1. Put them up in a row. Go around a corner, and the last ones **turn by themselves**.
+2. Push the first ones **with an empty hand**: they fall away from you. An arrow or a redstone signal does it too.
+3. **Sneak and right-click with an empty hand**, and the whole row stands again.
+
+- They go a step up or down, and where a row meets the side of another, it falls **both ways**.
+- Right-click them with a dye to paint them. They keep their colour when you pick them up.
+- What the last ones fall towards gets a **redstone signal** until you put them up again: a lamp, a door, or [TNT](Explosives.md).
+- Five blocks of them fall in a second.
+
 ## Shooting Gallery
 
 ![A gallery with ducks, some of them standing](images/gallery.png)

@@ -235,6 +235,7 @@ import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
+import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
@@ -470,6 +471,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GOLF_GREEN = ModRegistries.BLOCKS.registerSimpleBlock("golf_green", BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS));
     public static final DeferredBlock<GolfHoleBlock> GOLF_HOLE = ModRegistries.BLOCKS.registerBlock("golf_hole", GolfHoleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS).noOcclusion());
+    public static final DeferredBlock<DominoBlock> DOMINO = ModRegistries.BLOCKS.register("domino",
+            () -> new DominoBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DominoBlock.COLOUR).getMapColor()).instabreak().noCollission().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<BowlingPinsBlock> BOWLING_PINS = ModRegistries.BLOCKS.register("bowling_pins", () -> new BowlingPinsBlock(treatedWood().strength(1).noOcclusion().noCollission()));
     public static final DeferredBlock<ArcadeMachineBlock> ARCADE_MACHINE = ModRegistries.BLOCKS.register("arcade_machine", () -> new ArcadeMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)));
     public static final DeferredBlock<FountainJetBlock> FOUNTAIN_JET = ModRegistries.BLOCKS.register("fountain_jet",

@@ -603,6 +603,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DART, 3).pattern("N").pattern("S").pattern("F").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN).define('F', Tags.Items.FEATHERS)
                 .unlockedBy("has_board", has(ModItems.DART_BOARD)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.DOMINO, 16).requires(ItemTags.PLANKS).requires(Items.BONE_MEAL)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_PINS).pattern("PWP").pattern("PRP").pattern("PPP").define('P', ItemTags.PLANKS).define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED)
                 .unlockedBy("has_ball", has(ModItems.BOWLING_BALL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_BALL).pattern(" C ").pattern("CDC").pattern(" C ").define('C', ItemTags.COALS).define('D', Tags.Items.DYES_BLUE)

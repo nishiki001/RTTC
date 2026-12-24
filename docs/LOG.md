@@ -557,3 +557,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** carts never roll back on it. With steel rails down the other side you have a roller coaster.
 - **How to get it:** rails, chains and an iron shaft make six.
 - **Tried in the game:** a cart with a pig going up seven blocks. Not yet: a whole roller coaster.
+
+### Dominoes
+- **What:** put up a row, push the first one, and all of them fall: around corners, over steps, and both ways at a branch.
+- **Also:** the last one gives a redstone signal. Sneak and right-click, and the whole row stands again. They come in every dye colour.
+- **How to get it:** planks and a bone meal make 16.
+- **Tried in the game:** a coloured spiral and a staircase. Not yet: putting up a long row by hand.
