@@ -2,6 +2,11 @@ package io.github.nishiki001.rttc.content.builder;
 
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -287,5 +292,70 @@ public final class BuilderTests {
             h.assertTrue(!recipe.matches(CraftingInput.of(3, 1, wrong), h.getLevel()), "nothing to copy");
         }
         h.succeed();
+    }
+
+    /** Every multiblock of the mod in every size: the plan has each block of the pattern in its place, for an item. */
+    @GameTest(template = "empty")
+    public static void everyMultiblockCanBeDrawn(GameTestHelper h) {
+        int[] count = {0};
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof MultiblockController controller)) {
+                continue;
+            }
+            for (MultiblockPattern pattern : controller.sizes()) {
+                Plan plan = Plan.of(block, pattern);
+                Map<BlockPos, BlockState> drawn = new HashMap<>();
+                BlockPos front = null;
+                for (int i = 0; i < plan.size(); i++) {
+                    int layer = plan.width * plan.depth;
+                    BlockPos pos = new BlockPos(i % plan.width, i / layer, -(i % layer / plan.width));
+                    drawn.put(pos, plan.block(i));
+                    front = plan.block(i).is(block) ? pos : front;
+                }
+                h.assertTrue(front != null, block + " has no controller");
+                pattern.forEach(front, Direction.SOUTH, (pos, part) -> {
+                    BlockState there = drawn.getOrDefault(pos, Blocks.AIR.defaultBlockState());
+                    h.assertTrue(part.block() == null ? there.isAir() : there.is(part.block().get()) && there.getBlock().asItem() != Items.AIR, block + " has " + there + " at " + pos);
+                });
+                count[0]++;
+            }
+        }
+        h.assertTrue(count[0] > 25, "only " + count[0]);
+        h.succeed();
+    }
+
+    /** From nothing but its controller to a coke oven that works, and a bigger battery bank with every click. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void builderBuildsMultiblock(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 2, 6);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.setBlock(at, ModBlocks.BATTERY_BANK.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT.get()));
+        List<Blueprint> sizes = new ArrayList<>();
+        for (int i = 0; i <= ModBlocks.BATTERY_BANK.get().sizes().size(); i++) {
+            sizes.add(draw(h, player, at).get(ModDataComponents.BLUEPRINT));
+        }
+        h.assertTrue(sizes.getFirst().equals(sizes.getLast()) && sizes.stream().distinct().count() == sizes.size() - 1, "each size once, and the first one again");
+        h.setBlock(at, ModBlocks.COKE_OVEN.get());
+        ItemStack blueprint = draw(h, player, at);
+        h.setBlock(at, Blocks.AIR);
+        BuilderBlockEntity builder = builder(h, blueprint);
+        int[] slot = {0};
+        chest(h).setItem(slot[0]++, new ItemStack(ModBlocks.COKE_OVEN));
+        MultiblockPattern pattern = ModBlocks.COKE_OVEN.get().multiblock();
+        pattern.materials().forEach((block, count) -> chest(h).setItem(slot[0]++, new ItemStack(block, count)));
+        h.succeedWhen(() -> {
+            h.assertTrue(builder.isDone() && chest(h).isEmpty(), "uses up exactly what it needs");
+            BlockPos oven = BlockPos.betweenClosedStream(0, 2, 4, 7, 5, 7).filter(pos -> h.getBlockState(pos).is(ModBlocks.COKE_OVEN.get())).findFirst().orElseThrow().immutable();
+            h.assertTrue(pattern.status(h.getLevel(), h.absolutePos(oven), Direction.NORTH) == MultiblockPattern.Status.FORMED, "whole, and it looks at the builder");
+        });
+    }
+
+    private static ItemStack draw(GameTestHelper h, Player player, BlockPos controller) {
+        player.getCooldowns().removeCooldown(ModItems.BLUEPRINT.get());
+        BlockPos at = h.absolutePos(controller);
+        ItemStack stack = player.getMainHandItem();
+        stack.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+        return player.getMainHandItem();
     }
 }

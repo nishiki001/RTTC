@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.builder;
 
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -92,6 +94,33 @@ final class Plan extends SavedData {
         return height == 0 ? null : new Plan(width, height, depth, palette, Arrays.copyOf(blocks, width * depth * height));
     }
 
+    /** A whole multiblock with its controller in front, in its plainest form: what may be a hatch is a wall. */
+    static Plan of(Block controller, MultiblockPattern pattern) {
+        Map<BlockPos, BlockState> cells = new HashMap<>();
+        BlockState front = controller.defaultBlockState();
+        cells.put(BlockPos.ZERO, front.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? front.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH) : front);
+        pattern.forEach(BlockPos.ZERO, Direction.SOUTH, (pos, part) -> {
+            BlockState state = part.block() == null ? NOTHING : plain(part.block().get().defaultBlockState());
+            if (!state.isAir()) {
+                cells.put(pos.immutable(), state);
+            }
+        });
+        BoundingBox area = BoundingBox.encapsulatingPositions(cells.keySet()).orElseThrow();
+        List<BlockState> palette = new ArrayList<>(List.of(NOTHING));
+        int width = area.getXSpan(), height = area.getYSpan(), depth = area.getZSpan();
+        int[] blocks = new int[width * height * depth];
+        for (int i = 0; i < blocks.length; i++) {
+            BlockState state = cells.get(at(area, Direction.NORTH, i % width, i / (width * depth), i % (width * depth) / width));
+            if (state != null) {
+                if (!palette.contains(state)) {
+                    palette.add(state);
+                }
+                blocks[i] = palette.indexOf(state);
+            }
+        }
+        return new Plan(width, height, depth, palette, blocks);
+    }
+
     /** Where a place of the plan is in an area, for somebody who looks at it this way. */
     static BlockPos at(BoundingBox area, Direction look, int x, int y, int z) {
         Direction right = look.getClockWise();
@@ -145,7 +174,12 @@ final class Plan extends SavedData {
         return this.palette.get(this.blocks[number]);
     }
 
-    /** Saves it. The same building always gets the same id, so copying it again takes no more room. */
+    /** The same building always gets the same one, so copying it again takes no more room. */
+    String id() {
+        return UUID.nameUUIDFromBytes((this.width + " " + this.height + " " + this.depth + this.palette + Arrays.toString(this.blocks)).getBytes(StandardCharsets.UTF_8)).toString();
+    }
+
+    /** Saves it. */
     Blueprint write(MinecraftServer server) {
         Map<Item, Integer> needs = new HashMap<>();
         for (int block : this.blocks) {
@@ -156,7 +190,7 @@ final class Plan extends SavedData {
         }
         List<Blueprint.Need> list = needs.entrySet().stream().map(e -> new Blueprint.Need(e.getKey(), e.getValue()))
                 .sorted(Comparator.comparingInt(Blueprint.Need::count).reversed().thenComparing(need -> BuiltInRegistries.ITEM.getKey(need.item()))).toList();
-        String id = UUID.nameUUIDFromBytes((this.width + " " + this.height + " " + this.depth + this.palette + Arrays.toString(this.blocks)).getBytes(StandardCharsets.UTF_8)).toString();
+        String id = id();
         setDirty();
         server.overworld().getDataStorage().set(file(id), this);
         return new Blueprint(id, this.width, this.height, this.depth, List.copyOf(list.subList(0, Math.min(Blueprint.LISTED, list.size()))), Math.max(0, list.size() - Blueprint.LISTED));

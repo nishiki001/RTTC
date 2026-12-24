@@ -229,3 +229,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a tub of any shape, warm from a fire below. Sitting in it heals, and with a friend twice as fast.
 - **How to get it:** treated planks and iron plates.
 - **Not tried by hand:** a party in a large one.
+
+### Large machines from a blueprint
+- **What:** use a Blueprint on the main block of any large machine and it draws all of it. The Builder puts it up from your chests: 641 blocks for a large Lightning Tower without a single click.
+- **Also:** used again, it takes the next size, and it lists all you need.
+- **How to get it:** Blueprint and Builder as before.
+- **Not tried by hand:** a whole fusion reactor from the Builder.

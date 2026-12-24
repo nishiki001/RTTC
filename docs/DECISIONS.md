@@ -640,3 +640,4 @@
 - 2026-12-24: GameTests that send a **mock player far away** need a batch of their own: it picks up items in other tests. That was the rare failure of `waitsAtFullChest`.
 - 2026-12-24: **The shooting gallery** looks for its ducks only when a round begins, and a duck finds its round when it is hit. Ducks have no block entity. A round isn't saved.
 - 2026-12-24: **The hot tub** is a `Seat` like the sofa: only somebody who sits in it makes it look for its fire, every two seconds. No heat from pipes or cables: those only flow to machines that use something up.
+- 2026-12-24: **Blueprints of multiblocks** come from the same `MultiblockPattern` that the machine checks, so they can never be out of date. Walls instead of hatches, because nobody knows where the pipes will be.
