@@ -23,6 +23,8 @@ final class SkyLanes extends SavedData {
         final ItemStackHandler up = items(), down = items();
         /** In game time, which is the same in all dimensions. Not saved: the elevator says it again every second. */
         private long openUntil;
+        /** In J: what the dock would like to have, and what is on its way there. */
+        private double wanted, power;
 
         private ItemStackHandler items() {
             return new ItemStackHandler(SkyStationBlockEntity.LOAD) {
@@ -39,6 +41,29 @@ final class SkyLanes extends SavedData {
 
         boolean isOpen(long now) {
             return now <= this.openUntil;
+        }
+
+        void want(double joules) {
+            this.wanted = joules;
+        }
+
+        double wanted() {
+            return this.wanted;
+        }
+
+        void send(double joules) {
+            this.wanted -= joules;
+            this.power += joules;
+            setDirty();
+        }
+
+        double takePower() {
+            double joules = this.power;
+            if (joules > 0) {
+                this.power = 0;
+                setDirty();
+            }
+            return joules;
         }
     }
 
@@ -74,6 +99,7 @@ final class SkyLanes extends SavedData {
             GlobalPos.CODEC.parse(NbtOps.INSTANCE, lane.getCompound("elevator")).ifSuccess(pos -> {
                 lanes.lane(pos).up.deserializeNBT(registries, lane.getCompound("up"));
                 lanes.lane(pos).down.deserializeNBT(registries, lane.getCompound("down"));
+                lanes.lane(pos).power = lane.getDouble("power");
             });
         }
         return lanes;
@@ -87,6 +113,7 @@ final class SkyLanes extends SavedData {
             entry.put("elevator", GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, pos).getOrThrow());
             entry.put("up", lane.up.serializeNBT(registries));
             entry.put("down", lane.down.serializeNBT(registries));
+            entry.putDouble("power", lane.power);
             list.add(entry);
         });
         tag.put("lanes", list);

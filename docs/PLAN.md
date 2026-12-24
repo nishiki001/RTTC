@@ -456,6 +456,8 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **People in the space elevator:** step into the tunnel, and it takes you up.
 - [x] F. **The Builder at the QSD:** in front of an export port it takes its blocks from the storage and orders what is missing.
 - [x] G. **A whole plant as a test:** hall, fluid pipe, burning reactor, cold cable, Matter Fabricator, for a minute.
+- [x] H. **Power up the space elevator:** a Bank Terminal at the dock brings up to 1 MW from home.
+- Not: a huge air liquefier. One compressor and one freezer already make ten times the nitrogen that a fusion reactor uses.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

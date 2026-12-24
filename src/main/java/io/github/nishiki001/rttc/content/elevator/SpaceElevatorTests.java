@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.elevator;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -130,6 +131,50 @@ public final class SpaceElevatorTests {
         }).thenWaitUntil(() -> h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) < 6, "should come home")).thenExecute(() -> {
             h.assertTrue(fromMiddle(h, player, TOWER_MIDDLE) > 1.5, "beside the tunnel");
             h.getLevel().getServer().getPlayerList().remove(player);
+            clear(h);
+        }).thenSucceed();
+    }
+
+    /** A megawatt of what home can spare arrives, a fifth is lost on the way, and only a dock with a terminal asks for it. */
+    @GameTest(template = "empty", batch = "elevator_power", timeoutTicks = 900)
+    public static void elevatorBringsPower(GameTestHelper h) {
+        ElectricTests.build(h, TOWER, ModBlocks.SPACE_ELEVATOR.get());
+        ElectricTests.build(h, DOCK, ModBlocks.ORBITAL_DOCK.get());
+        SpaceElevatorBlockEntity tower = h.getBlockEntity(TOWER);
+        OrbitalDockBlockEntity dock = h.getBlockEntity(DOCK);
+        tower.setTarget(GlobalPos.of(h.getLevel().dimension(), dock.getBlockPos()));
+        dock.setTarget(GlobalPos.of(h.getLevel().dimension(), tower.getBlockPos()));
+        BlockPos plug = DOCK.west();
+        tower.energy.set(tower.energy.capacity());
+        tower.openOrClose();
+        double[] home = new double[1], sold = new double[1];
+        boolean[] selling = new boolean[1];
+        h.onEachTick(() -> {
+            if (selling[0] && h.getBlockEntity(plug) instanceof BankTerminalBlockEntity terminal) {
+                double joules = terminal.superPort().available();
+                terminal.superPort().take(joules);
+                sold[0] += joules;
+            }
+        });
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(h.getBlockState(DOCK).getValue(SkyStationBlock.LIT), "should open")).thenIdle(60).thenExecute(() -> {
+            h.assertTrue(dock.energy.energy() == 0, "nobody has asked for power");
+            h.setBlock(plug, ModBlocks.BANK_TERMINAL.get());
+            tower.energy.set(tower.energy.capacity());
+        }).thenWaitUntil(() -> h.assertTrue(dock.energy.energy() == dock.energy.capacity(), "should fill up, has " + dock.energy.energy())).thenIdle(40).thenExecute(() -> {
+            tower.energy.set(tower.energy.capacity());
+            home[0] = tower.energy.energy();
+            selling[0] = true;
+        }).thenIdle(200).thenExecute(() -> {
+            selling[0] = false;
+            h.assertTrue(Math.abs(sold[0] - 10 * SpaceElevatorBlockEntity.BEAM) < 1, "a megawatt for ten seconds, not " + sold[0]);
+        }).thenIdle(100).thenExecute(() -> {
+            h.assertTrue(dock.energy.energy() == dock.energy.capacity(), "full again");
+            double paid = home[0] - tower.energy.energy(), price = sold[0] / SpaceElevatorBlockEntity.ARRIVES + 15 * SpaceElevatorBlockEntity.HOLD;
+            h.assertTrue(Math.abs(paid - price) <= SpaceElevatorBlockEntity.HOLD, "home should pay " + price + ", not " + paid);
+            tower.energy.set(SpaceElevatorBlockEntity.HOLD + SpaceElevatorBlockEntity.CARRY);
+            dock.energy.set(0);
+        }).thenIdle(60).thenExecute(() -> {
+            h.assertTrue(dock.energy.energy() == 0 && h.getBlockState(TOWER).getValue(SkyStationBlock.LIT), "the tunnel comes first, but " + dock.energy.energy() + " arrived");
             clear(h);
         }).thenSucceed();
     }

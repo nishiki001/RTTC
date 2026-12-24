@@ -1,8 +1,11 @@
 package io.github.nishiki001.rttc.content.elevator;
 
+import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.bank.TerminalOwner;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
@@ -41,7 +44,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /** Looks around once a second. What it sends and what it has got wait in slots of its own, and what is on the way in a {@link SkyLanes.Lane}. */
-public abstract class SkyStationBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, ElectricBlock.Ticking, Described, Linkable {
+public abstract class SkyStationBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, TerminalOwner, ElectricBlock.Ticking, Described, Linkable {
     /** Stacks that go at once, each way. */
     public static final int LOAD = 9;
     protected static final int SECOND = 20;
@@ -59,23 +62,44 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     };
     final RangedWrapper sending = new RangedWrapper(this.items, 0, LOAD), received = new RangedWrapper(this.items, LOAD, 2 * LOAD);
     private final IItemHandler inlet = new OneWay(this.sending, true), outlet = new OneWay(this.received, false);
+    final EnergyStore energy;
+    private int terminals;
     private final MultiblockWatch watch;
     protected boolean whole, sky;
     private int boarding;
     @Nullable
     private GlobalPos target;
 
-    protected SkyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    protected SkyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, EnergyStore energy) {
         super(type, pos, state);
-        this.watch = new MultiblockWatch(block().multiblock(), this::onFormed);
+        this.energy = energy;
+        this.watch = new MultiblockWatch(block().multiblock(), this::findTerminals);
     }
 
     private SkyStationBlock block() {
         return (SkyStationBlock) getBlockState().getBlock();
     }
 
-    /** After each look that found all of it. */
-    protected void onFormed() {}
+    private void findTerminals() {
+        this.terminals = 0;
+        block().multiblock().forEach(this.worldPosition, getBlockState().getValue(SkyStationBlock.FACING), (pos, part) -> {
+            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+                terminal.connect(this);
+                this.terminals++;
+            }
+        });
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore terminalStore() {
+        return this.whole && !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public int terminals() {
+        return this.terminals;
+    }
 
     /** Once a second while it is whole and sees the sky. Returns whether the tunnel is open. */
     protected abstract boolean run(ServerLevel level);
@@ -220,6 +244,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
 
     @Override
     public void panel(Panel panel) {
+        panel.energy(this.energy);
         for (int slot = 0; slot < LOAD; slot++) {
             panel.in(this.items, slot);
         }
@@ -232,6 +257,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("items", this.items.serializeNBT(registries));
+        this.energy.save(tag);
         if (this.target != null) {
             GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.target).ifSuccess(pos -> tag.put("target", pos));
         }
@@ -241,6 +267,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.items.deserializeNBT(registries, tag.getCompound("items"));
+        this.energy.load(tag);
         this.target = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("target")).result().orElse(null);
     }
 

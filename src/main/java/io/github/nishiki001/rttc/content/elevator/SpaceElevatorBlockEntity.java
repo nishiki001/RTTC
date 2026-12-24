@@ -1,7 +1,5 @@
 package io.github.nishiki001.rttc.content.elevator;
 
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -9,7 +7,6 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -18,39 +15,30 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Opens the tunnel, holds it open and sends a load through it every few seconds, all of it for a lot of energy. */
-public class SpaceElevatorBlockEntity extends SkyStationBlockEntity implements TerminalOwner {
+public class SpaceElevatorBlockEntity extends SkyStationBlockEntity {
     /** The most it takes, in W. */
     public static final int WATTS = 4_000_000;
     /** In J: to open the tunnel, for each second that it is open, and for each load, up and down together. */
     public static final int OPEN = 40_000_000, HOLD = 1_000_000, CARRY = 4_000_000;
+    /** The most that arrives at the dock, in W, and how much of what leaves gets there. */
+    public static final int BEAM = 1_000_000;
+    public static final double ARRIVES = 0.8;
     /** Seconds from one load to the next. */
     public static final int EVERY = 5;
 
-    final EnergyStore energy = new EnergyStore(OPEN + 2 * CARRY, WATTS / 20.0);
     /** Whether a player wants it open. */
     private boolean wanted;
     private boolean open;
-    private int terminals, seconds;
+    private int seconds;
 
     public SpaceElevatorBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.SPACE_ELEVATOR.get(), pos, state);
+        super(ModBlockEntities.SPACE_ELEVATOR.get(), pos, state, new EnergyStore(OPEN + 2 * CARRY, WATTS / 20.0));
         this.energy.setOpen(false);
     }
 
     @Override
     public boolean fits(Linkable other) {
         return other instanceof OrbitalDockBlockEntity && Planet.of(this.level) == null;
-    }
-
-    @Override
-    protected void onFormed() {
-        this.terminals = 0;
-        SpaceElevatorBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(SkyStationBlock.FACING), (pos, part) -> {
-            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
-                terminal.connect(this);
-                this.terminals++;
-            }
-        });
     }
 
     /** The button. */
@@ -78,6 +66,12 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity implements T
             this.energy.use(CARRY);
             flash(level);
         }
+        // the tunnel and the next load come first
+        double power = Math.min(Math.min(lane.wanted(), BEAM), (this.energy.energy() - HOLD - CARRY) * ARRIVES);
+        if (power > 0) {
+            this.energy.use(power / ARRIVES);
+            lane.send(power);
+        }
         setChanged();
         return true;
     }
@@ -98,30 +92,18 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity implements T
     @Override
     public Component describe() {
         return Component.translatable("message.rttc.space_elevator." + (target() == null ? Planet.of(this.level) != null ? "not_here" : "not_linked" : !this.whole ? "incomplete" : !this.sky ? "no_sky"
-                : this.terminals == 0 ? "no_terminal" : this.open ? "open" : this.wanted ? "charging" : "closed"), (int) (100 * Math.min(1, this.energy.energy() / OPEN)));
+                : terminals() == 0 ? "no_terminal" : this.open ? "open" : this.wanted ? "charging" : "closed"), (int) (100 * Math.min(1, this.energy.energy() / OPEN)));
     }
 
     @Override
     public void panel(Panel panel) {
-        panel.energy(this.energy);
         super.panel(panel);
         panel.button(() -> Component.translatable("gui.rttc.space_elevator." + (this.wanted ? "close" : "open")), player -> openOrClose());
-    }
-
-    @Nullable
-    @Override
-    public EnergyStore terminalStore() {
-        return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
     public ElectricPort.Role terminalRole() {
         return ElectricPort.Role.MACHINE;
-    }
-
-    @Override
-    public int terminals() {
-        return this.terminals;
     }
 
     @Override
@@ -132,7 +114,6 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity implements T
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        this.energy.save(tag);
         tag.putBoolean("wanted", this.wanted);
         tag.putBoolean("open", this.open);
     }
@@ -140,7 +121,6 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity implements T
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.energy.load(tag);
         this.wanted = tag.getBoolean("wanted");
         this.energy.setOpen(this.wanted);
         this.open = tag.getBoolean("open");

@@ -233,7 +233,7 @@ public final class QuantumStorageTests {
         h.startSequence().thenIdle(60).thenExecute(() -> {
             storage.stock(h.getLevel()).put(new ItemStack(Items.STONE, 5));
             on[0] = false;
-        }).thenIdle(40).thenExecute(() -> BuilderTests.insert(builder, blueprint)).thenIdle(60).thenExecute(() -> {
+        }).thenIdle(100).thenExecute(() -> BuilderTests.insert(builder, blueprint)).thenIdle(60).thenExecute(() -> {
             h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 6, 4)); // no power, no blocks
             on[0] = true;
         }).thenWaitUntil(() -> h.assertBlockPresent(Blocks.STONE, new BlockPos(3, 6, 4))).thenIdle(60).thenExecute(() -> {

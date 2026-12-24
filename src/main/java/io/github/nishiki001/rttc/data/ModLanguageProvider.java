@@ -375,7 +375,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.orbital_dock", "Orbital Dock");
         add("message.rttc.linking_tool.not_fitting", "These two don't belong together");
         add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Bank Terminals in the edge of its floor.");
-        add("jei.rttc.orbital_dock", "The other end of a Space Elevator, for the Moon, Mars or the asteroid belt. Link the two with a Linking Tool. Items go in at the left and come out at the right. It needs no power, but the open sky above it.");
+        add("jei.rttc.orbital_dock", "The other end of a Space Elevator, for the Moon, Mars or the asteroid belt. Link the two with a Linking Tool. Items go in at the left and come out at the right. It needs no power, but the open sky above it. With a Bank Terminal in the edge of its floor it brings up to 1 MW from home.");
         add("gui.rttc.space_elevator.open", "Open Tunnel");
         add("gui.rttc.space_elevator.close", "Close Tunnel");
         add("message.rttc.sky_station.gone", "There is no other end any more");
@@ -396,6 +396,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.orbital_dock.not_here", "It belongs on another planet");
         add("message.rttc.orbital_dock.not_linked", "Link it with a Space Elevator at home, with a Linking Tool");
         add("message.rttc.orbital_dock.open", "The tunnel is open");
+        add("message.rttc.orbital_dock.power", "The tunnel is open, and %s kW come from home");
         add("message.rttc.orbital_dock.closed", "Waits for its Space Elevator");
         add("block.rttc.teleporter", "Teleporter");
         add("item.rttc.linking_tool", "Linking Tool");
