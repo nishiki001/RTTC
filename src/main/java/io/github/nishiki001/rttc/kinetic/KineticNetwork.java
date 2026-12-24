@@ -48,6 +48,11 @@ public final class KineticNetwork extends BlockNetwork {
     }
 
     @Override
+    protected List<BlockPos> farParts(BlockPos pos, BlockState part) {
+        return ((KineticPart) part.getBlock()).farParts(pos, part, this::loadedState);
+    }
+
+    @Override
     protected void found(BlockPos pos, BlockState part) {
         this.limit = Math.min(this.limit, ((KineticPart) part.getBlock()).limit());
         this.load += ((KineticPart) part.getBlock()).load();

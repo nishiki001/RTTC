@@ -82,7 +82,7 @@ public final class CableCarTests {
     }
 
     /** Four get in, no more. It goes over the pylon and leaves them on the other platform. */
-    @GameTest(template = "empty", timeoutTicks = 500)
+    @GameTest(template = "empty", batch = "cable_car_pylon", timeoutTicks = 500)
     public static void cableCarGoesOverAPylon(GameTestHelper h) {
         CableCarStationBlockEntity station = build(h);
         power(h);
@@ -114,7 +114,7 @@ public final class CableCarTests {
     }
 
     /** Without power it waits; whoever logs out is back on the platform; without its rope it lets everybody out. */
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", batch = "cable_car_power", timeoutTicks = 300)
     public static void cableCarWithoutPower(GameTestHelper h) {
         CableCarStationBlockEntity station = build(h);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);

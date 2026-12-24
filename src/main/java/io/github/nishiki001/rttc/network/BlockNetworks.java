@@ -74,9 +74,13 @@ public abstract class BlockNetworks<N extends BlockNetwork> {
         for (Direction side : Direction.values()) {
             dropAt(pos.relative(side));
         }
+        changedFar(pos);
     }
 
-    private void dropAt(BlockPos pos) {
+    /** For kinds with {@link BlockNetwork#farParts} at fixed places: they have to be dropped as well. */
+    protected void changedFar(BlockPos pos) {}
+
+    protected final void dropAt(BlockPos pos) {
         N network = this.byPart.get(pos.asLong());
         if (network != null) {
             drop(network);

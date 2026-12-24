@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
+import io.github.nishiki001.rttc.content.belt.InclinedBeltBlock;
 import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlock;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
@@ -525,6 +526,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = ModRegistries.BLOCKS.register("conveyor_belt",
             () -> new ConveyorBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<InclinedBeltBlock> INCLINED_BELT = ModRegistries.BLOCKS.register("inclined_belt",
+            () -> new InclinedBeltBlock(treatedWood().strength(1.0F, 3.0F).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> ITEM_PIPES = itemPipes();
     /** Takes things out of inventories and tanks, best with an extractor pipe. */

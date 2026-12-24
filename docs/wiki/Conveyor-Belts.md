@@ -20,6 +20,21 @@ A belt of leather between treated planks. It carries dropped items, animals, mon
 
 Belts are for looks and for big streams: items lie in the open, where anybody can pick them up, and disappear after 5 minutes like all dropped items. [Pipes](Pipes.md) keep them safe.
 
+## Inclined Belt
+
+![Goods go up on one side, people on the other](images/inclined_belt.png)
+
+**A belt that goes uphill**, one block up for every block forward. For items, and as an **escalator** for you. Put 3 Conveyor Belts diagonally into the crafting grid for 3 of them; one of them alone turns back into a flat belt.
+
+1. Look the way it should go up, and place the first one.
+2. Click it with the next one: the slope **gets longer at its upper end** by itself. Sneak to place one against the side instead.
+3. Lead a flat belt to its lower end, and go on with a flat belt, a chest or the floor **at the height of the last inclined belt**.
+
+- **Sneak and right-click with an empty hand**, and the whole slope runs the other way. What comes down falls onto a belt one block **below** the first inclined one.
+- Power goes up the slope from belt to belt, also to a flat belt that carries things away at its lower end. Each needs 10 Nm, and they are as fast as flat belts.
+- Put two or three side by side for a wide escalator. Walk on it and you are faster, sneak and you stand still.
+- An animal that arrives at a floor stays at its edge. End the slope on a flat belt if animals ride on it.
+
 ## Fan
 
 ![A belt around a corner into a chest, and a pig over a fan](images/belts.png)

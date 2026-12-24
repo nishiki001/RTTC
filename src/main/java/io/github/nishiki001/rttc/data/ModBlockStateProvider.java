@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
+import io.github.nishiki001.rttc.content.belt.InclinedBeltBlock;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
@@ -206,6 +207,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         stampMill();
         beamEngine();
         conveyorBelt();
+        inclinedBelt();
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.ENCASED_FIRE_BRICKS.get());
@@ -869,6 +871,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
             case 2 -> medium;
             default -> fast;
         });
+    }
+
+    private void inclinedBelt() {
+        String[] speeds = {"", "_slow", "_medium", "_fast"};
+        horizontalBlock(ModBlocks.INCLINED_BELT.get(), state -> {
+            String speed = state.getValue(KineticPart.TURNING) ? speeds[Math.min(3, state.getValue(KineticPart.SPEED))] : "";
+            return inclinedBelt("inclined_belt" + speed, "conveyor_belt_top" + speed, state.getValue(InclinedBeltBlock.DOWN));
+        });
+    }
+
+    /** One plank of belt at 45 degrees, a bit longer than the block, as {@code rescale} makes it. */
+    private ModelFile inclinedBelt(String name, String top, boolean down) {
+        return models().withExistingParent(down ? name + "_down" : name, mcLoc("block/block"))
+                .texture("particle", modLoc("block/treated_planks")).texture("top", modLoc("block/" + top)).texture("side", modLoc("block/conveyor_belt_side"))
+                .texture("end", modLoc("block/conveyor_belt_end"))
+                .element().from(0, 5, 0).to(16, 8.7F, 16).rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(45).rescale(true).end().allFaces((face, builder) -> {
+                    switch (face.getAxis()) {
+                        case Y -> builder.texture("#top").uvs(0, 0, 16, 16).rotation(down ? ModelBuilder.FaceRotation.UPSIDE_DOWN : ModelBuilder.FaceRotation.ZERO);
+                        case X -> builder.texture("#side").uvs(0, 8, 16, 12);
+                        case Z -> builder.texture("#end").uvs(0, 8, 16, 12);
+                    }
+                }).end()
+                .transforms().transform(ItemDisplayContext.GUI).rotation(30, 135, 0).scale(0.55F).end().end();
     }
 
     private ModelFile conveyorBelt(String name, String top) {

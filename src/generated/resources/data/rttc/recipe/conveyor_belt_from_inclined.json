@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:inclined_belt"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:conveyor_belt"
+  }
+}

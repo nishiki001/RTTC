@@ -539,3 +539,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a horse is as strong as a water wheel, a cow half as strong. It only walks while the shafts turn. Sneak and right-click to let it go.
 - **How to get it:** logs, planks and two wooden shafts, so as early as the water wheel.
 - **Tried in the game:** a horse and a cow at their mills, the horse driving a saw. Not yet: tying one up by hand with a real lead; only the automatic tests do that.
+
+### Inclined Belt
+- **What:** conveyor belts can go uphill and downhill now, for items and as an escalator for you.
+- **Also:** click a slope with the next one and it gets longer by itself. Sneak and right-click, and the whole slope runs the other way.
+- **How to get it:** three conveyor belts laid diagonally in the crafting grid.
+- **Tried in the game:** goods going up into a chest, and the player riding up. Not yet: long slopes with a lot of traffic.

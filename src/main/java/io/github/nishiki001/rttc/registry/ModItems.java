@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.bees.BeeSmokerItem;
 import io.github.nishiki001.rttc.content.bees.FrameItem;
 import io.github.nishiki001.rttc.content.bees.PollenItem;
 import io.github.nishiki001.rttc.content.bees.SwarmItem;
+import io.github.nishiki001.rttc.content.belt.InclinedBeltItem;
 import io.github.nishiki001.rttc.content.boat.Steamboat;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
@@ -609,6 +610,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AGITATED_VAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ACTUATOR));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CONVEYOR_BELT));
+        items.add(ModRegistries.ITEMS.register("inclined_belt", () -> new InclinedBeltItem(ModBlocks.INCLINED_BELT.get(), new Item.Properties())));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_BREAKER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_PLACER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));

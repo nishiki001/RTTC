@@ -1292,6 +1292,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" G ").pattern("BRB").pattern(" B ")
                 .define('B', ModTags.BRONZE_PLATES).define('G', Tags.Items.INGOTS_GOLD).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.INCLINED_BELT, 3).pattern("  B").pattern(" B ").pattern("B  ").define('B', ModBlocks.CONVEYOR_BELT)
+                .unlockedBy("has_conveyor_belt", has(ModBlocks.CONVEYOR_BELT)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModBlocks.CONVEYOR_BELT).requires(ModBlocks.INCLINED_BELT)
+                .unlockedBy("has_inclined_belt", has(ModBlocks.INCLINED_BELT)).save(output, RTTC.id("conveyor_belt_from_inclined"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.CONVEYOR_BELT, 6)
                 .pattern("LLL").pattern("PSP")
                 .define('L', Tags.Items.LEATHERS).define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))

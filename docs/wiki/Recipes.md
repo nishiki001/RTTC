@@ -171,6 +171,14 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | Leather | Leather | Leather |
 | Treated Planks | Wooden Shaft | Treated Planks |
 
+**3 Inclined Belts**
+
+| | | |
+|---|---|---|
+| | | Conveyor Belt |
+| | Conveyor Belt | |
+| Conveyor Belt | | |
+
 **Beam Engine**
 
 | | | |

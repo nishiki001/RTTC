@@ -50,7 +50,7 @@ public final class ArcFurnaceTests {
     }
 
     /** Two stacks, one after the other, for what an electric furnace would use. */
-    @GameTest(template = "empty", timeoutTicks = 500)
+    @GameTest(template = "empty", batch = "tall", timeoutTicks = 500)
     public static void arcFurnaceSmeltsStacks(GameTestHelper h) {
         ArcFurnaceBlockEntity furnace = build(h);
         IItemHandler hatch = furnace.itemsBehind(h.absolutePos(HATCH));
@@ -73,7 +73,7 @@ public final class ArcFurnaceTests {
     }
 
     /** What has no room waits while the next slot goes on, another item starts from nothing, and it stops when a part is missing. */
-    @GameTest(template = "empty", timeoutTicks = 500)
+    @GameTest(template = "empty", batch = "tall", timeoutTicks = 500)
     public static void arcFurnaceHasItsLimits(GameTestHelper h) {
         ArcFurnaceBlockEntity furnace = build(h);
         int first = ArcFurnaceBlockEntity.INPUTS, last = first + ArcFurnaceBlockEntity.OUTPUTS;
@@ -100,7 +100,7 @@ public final class ArcFurnaceTests {
     }
 
     /** Whoever climbs into it while it works gets burnt. */
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", batch = "tall", timeoutTicks = 300)
     public static void arcFurnaceBurnsWhoeverIsInIt(GameTestHelper h) {
         ArcFurnaceBlockEntity furnace = build(h);
         Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, MIDDLE.above());

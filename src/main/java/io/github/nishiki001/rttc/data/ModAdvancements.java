@@ -295,6 +295,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("diving_helmet", "bronze", ModItems.DIVING_HELMET, has(ModItems.DIVING_HELMET), "Deep Breath", "Make a diving helmet"),
                 task("winch", "coke_oven", ModBlocks.WINCH, placed(ModBlocks.WINCH.get()), "Going Down", "Hang a winch over a mine shaft and ride its cage"),
                 task("conveyor_belt", "coke_oven", ModBlocks.CONVEYOR_BELT, placed(ModBlocks.CONVEYOR_BELT.get()), "Assembly Line", "Lay a conveyor belt and turn it with a shaft"),
+                task("inclined_belt", "conveyor_belt", ModBlocks.INCLINED_BELT, placed(ModBlocks.INCLINED_BELT.get()), "Going Up", "Lay an inclined belt, for items or as an escalator"),
                 task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator, the engine that pulls things out of a chest or tank"),
                 task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));
     }

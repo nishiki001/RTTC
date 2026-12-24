@@ -110,6 +110,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.creosote", "Creosote");
         add("fluid_type.rttc.creosote", "Creosote");
         add("block.rttc.conveyor_belt", "Conveyor Belt");
+        add("block.rttc.inclined_belt", "Inclined Belt");
+        add("jei.rttc.inclined_belt", "A conveyor belt that goes up or down by one block, for items and as an escalator for you. Click a slope with the next one and it gets longer. Belts pass the power on, also up the slope, and each needs 10 Nm. Sneak and right-click with an empty hand: the whole slope runs the other way.");
         add("block.rttc.fan", "Fan");
         add("block.rttc.block_breaker", "Block Breaker");
         add("block.rttc.block_placer", "Block Placer");

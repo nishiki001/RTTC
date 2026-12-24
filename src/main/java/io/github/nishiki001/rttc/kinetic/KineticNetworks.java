@@ -83,6 +83,15 @@ public final class KineticNetworks extends SettlingNetworks<KineticNetwork> {
         return Strain.CREAKS;
     }
 
+    /** Belts on a slope are connected diagonally. */
+    @Override
+    protected void changedFar(BlockPos pos) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            dropAt(pos.relative(side).above());
+            dropAt(pos.relative(side).below());
+        }
+    }
+
     /** For {@link KineticPart} blocks. */
     public static void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState) {
         if (level instanceof ServerLevel server && !connectsLike(state, oldState)) {
@@ -106,6 +115,6 @@ public final class KineticNetworks extends SettlingNetworks<KineticNetwork> {
                 return false;
             }
         }
-        return true;
+        return ((KineticPart) state.getBlock()).linksLike(state, oldState);
     }
 }

@@ -1,5 +1,8 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import java.util.List;
+import java.util.function.Function;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -25,6 +28,16 @@ public interface KineticPart {
     /** The most power it takes, in Nm. Machines take any. */
     default int limit() {
         return Integer.MAX_VALUE;
+    }
+
+    /** Other parts that it is connected with although they don't touch, which must say the same. loaded gives null for what isn't loaded; such places count as well. */
+    default List<BlockPos> farParts(BlockPos pos, BlockState state, Function<BlockPos, BlockState> loaded) {
+        return List.of();
+    }
+
+    /** For blocks with {@link #farParts}: whether both states have them at the same places. */
+    default boolean linksLike(BlockState state, BlockState other) {
+        return true;
     }
 
     /** Power it takes just to turn, in Nm. For parts without a block entity; machines say what they need themselves. */

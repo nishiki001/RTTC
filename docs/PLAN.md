@@ -471,6 +471,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] F. **Tower Bell:** rings by hand and by redstone, and strikes four times a day; with the big station clock it makes a clock tower. Not: a tower clock of its own (nine station clocks are one).
 - [x] G. **Arc Furnace:** smelts a stack at a time under three electrodes with real arcs, for what a hundred electric furnaces use.
 - [x] H. **Horse Mill:** an animal on a lead walks in a circle and turns the shafts, where there is no river.
+- [x] I. **Inclined Belt:** belts that go up and down slopes, for items and as an escalator.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

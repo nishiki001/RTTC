@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.belt;
 
 import io.github.nishiki001.rttc.kinetic.KineticBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
+import java.util.List;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +38,7 @@ public class ConveyorBeltBlock extends KineticBlock {
     public static final int POWER = 10;
     private static final double HEIGHT = 0.5;
     /** Blocks a tick at 1 rad/s: 1 a second. */
-    private static final double SPEED_PER_RAD = 0.05;
+    static final double SPEED_PER_RAD = 0.05;
     /** What a tick leaves of the speed of something on the ground, besides the ground's own friction. */
     private static final double DRAG = 0.91, ITEM_DRAG = 0.98;
     private static final int INSERT_INTERVAL = 4;
@@ -82,14 +84,11 @@ public class ConveyorBeltBlock extends KineticBlock {
         double speed = SPEED_PER_RAD * state.getValue(SPEED);
         Vec3 fromMiddle = entity.position().subtract(Vec3.atBottomCenterOf(pos));
         Vec3 now = entity.getDeltaMovement();
-        BlockState below = level.getBlockState(pos.below()); // on something as low as a belt, vanilla uses the friction and speed of what is under it
-        double kept = below.getFriction(level, pos.below(), entity) * below.getBlock().getSpeedFactor();
         if (!(entity instanceof ItemEntity item)) {
-            double push = speed / (kept * DRAG) - speed;
-            entity.setDeltaMovement(now.add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
+            push(level, pos.below(), ahead, speed, entity);
             return;
         }
-        kept *= ITEM_DRAG;
+        double kept = kept(level, pos.below(), entity) * ITEM_DRAG;
         double toMiddleX = Mth.clamp(-fromMiddle.x, -speed, speed) * Math.abs(ahead.getStepZ()), toMiddleZ = Mth.clamp(-fromMiddle.z, -speed, speed) * Math.abs(ahead.getStepX());
         item.setDeltaMovement((ahead.getStepX() * speed + toMiddleX) / kept, now.y, (ahead.getStepZ() * speed + toMiddleZ) / kept);
         boolean atEnd = fromMiddle.x * ahead.getStepX() + fromMiddle.z * ahead.getStepZ() > 0.2;
@@ -98,10 +97,37 @@ public class ConveyorBeltBlock extends KineticBlock {
         }
     }
 
-    private static void insert(ServerLevel level, BlockPos pos, Direction side, ItemEntity item) {
+    /** What the ground leaves of an entity's speed in a tick. On something as low as a belt, vanilla uses what is under it. */
+    private static double kept(Level level, BlockPos ground, Entity entity) {
+        BlockState below = level.getBlockState(ground);
+        return below.getFriction(level, ground, entity) * below.getBlock().getSpeedFactor();
+    }
+
+    /** Whoever stands still on it gets this fast, in blocks a tick. */
+    static void push(Level level, BlockPos ground, Direction ahead, double speed, Entity entity) {
+        double push = speed / (kept(level, ground, entity) * DRAG) - speed;
+        entity.setDeltaMovement(entity.getDeltaMovement().add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
+    }
+
+    /** The end of the slope that runs down to it. */
+    @Override
+    public List<BlockPos> farParts(BlockPos pos, BlockState state, Function<BlockPos, BlockState> loaded) {
+        Direction uphill = state.getValue(FACING).getOpposite();
+        BlockPos slope = InclinedBeltBlock.above(pos, uphill);
+        BlockState there = loaded.apply(slope);
+        return there == null || there.getBlock() instanceof InclinedBeltBlock && there.getValue(InclinedBeltBlock.FACING) == uphill ? List.of(slope) : List.of();
+    }
+
+    @Override
+    public boolean linksLike(BlockState state, BlockState other) {
+        return state.getValue(FACING) == other.getValue(FACING);
+    }
+
+    /** Returns whether there is an inventory at all. */
+    static boolean insert(ServerLevel level, BlockPos pos, Direction side, ItemEntity item) {
         IItemHandler inventory = KineticNetworks.loadedChunk(level, pos) == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
         if (inventory == null || item.isRemoved()) {
-            return;
+            return false;
         }
         ItemStack stack = item.getItem(), rest = ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), false);
         if (rest.isEmpty()) {
@@ -109,6 +135,7 @@ public class ConveyorBeltBlock extends KineticBlock {
         } else if (rest.getCount() != stack.getCount()) {
             item.setItem(rest);
         }
+        return true;
     }
 
     @Override

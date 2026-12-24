@@ -61,6 +61,7 @@
     "rttc:block_placer",
     "rttc:fan",
     "rttc:conveyor_belt",
+    "rttc:inclined_belt",
     "rttc:iron_pipe",
     "rttc:mechanical_actuator",
     "rttc:transformer",

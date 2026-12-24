@@ -154,7 +154,7 @@ public class HorseMillBlockEntity extends RotorBlockEntity {
 
     @Override
     protected boolean check(ServerLevel level) {
-        int far = Mth.ceil(RADIUS) + 1;
+        int far = Mth.ceil(RADIUS);
         for (int x = -far; x <= far; x += 2 * far) {
             for (int z = -far; z <= far; z += 2 * far) {
                 BlockPos corner = this.worldPosition.offset(x, 0, z);
