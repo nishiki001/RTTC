@@ -1444,6 +1444,27 @@ front("electrolysis_hall_front", hall(False))
 front("electrolysis_hall_front_on", hall(True))
 
 
+def arc_furnace(lit):
+    """Three electrodes over a bowl: dark, or with sparks over a white-hot melt."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if x in (2, 13) or y in (2, 13):
+            return shade(STEEL, 0.4 if x == 2 or y == 2 else 0.85)
+        if x in (4, 7, 8, 11) and y < 8:
+            return (70, 70, 76) if x in (4, 7) else (44, 44, 50)
+        if y > 10:
+            return ((255, 236, 150) if (x + y) % 3 else (255, 176, 60)) if lit else (62, 40, 34)
+        if lit and y > 7 and (x + y * y) % 4 == 0:
+            return (214, 226, 255)
+        return (52, 34, 40) if lit else (24, 24, 28)
+    return pixel
+
+
+front("arc_furnace_front", arc_furnace(False))
+front("arc_furnace_front_on", arc_furnace(True))
+
+
 def oxygen_vent(lit):
     """A round grille with dark slats in a light frame, lit pale blue while running."""
     def pixel(x, y):

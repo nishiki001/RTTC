@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:arc_furnace"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.arc_furnace.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:arc_furnace"
+    },
+    "title": {
+      "translate": "advancements.rttc.arc_furnace.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

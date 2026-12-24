@@ -50,6 +50,7 @@ import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
+import io.github.nishiki001.rttc.content.electric.ArcFurnaceBlock;
 import io.github.nishiki001.rttc.content.electric.ChargingPadBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoBlock;
 import io.github.nishiki001.rttc.content.electric.DynamoMagnet;
@@ -621,6 +622,8 @@ public final class ModBlocks {
     public static final DeferredBlock<ChargingPadBlock> CHARGING_PAD = ModRegistries.BLOCKS.register("charging_pad",
             () -> new ChargingPadBlock(electricMachine().noOcclusion().lightLevel(s -> s.getValue(ChargingPadBlock.LIT) ? 7 : 0)));
 
+    public static final DeferredBlock<ArcFurnaceBlock> ARC_FURNACE = ModRegistries.BLOCKS.register("arc_furnace",
+            () -> new ArcFurnaceBlock(electricMachine().lightLevel(s -> s.getValue(ArcFurnaceBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
             () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));
 

@@ -345,6 +345,22 @@ It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine 
 - It turns as fast as a [wind turbine](Wind-Power.md#wind-turbine), so they can share a shaft, as long as it isn't more than 20000 Nm together.
 - A [Flood Gate](Steam.md#flood-gate) fills a lake for you.
 
+## Arc Furnace
+
+**A hundred electric furnaces in one.** Lightning jumps from three electrodes of coal into an open bowl of molten metal.
+
+![Arcs over the melt](images/arc_furnace.png)
+
+It is 7 blocks wide, 7 deep and 7 high:
+
+![Arc Furnace](images/structures/arc_furnace.png)
+
+- **Fire Bricks** for the bowl, with windows of **Glass** or Reinforced Glass, **Machine Casings** for the edges and the frame above it, and three electrodes of **Block of Coal**, each 2 blocks long. On top of each sit a **Block of Steel** and a **Winding**.
+- It smelts what an [Electric Furnace](#machines) smelts, **a whole stack at a time**, and each item takes the same 3 kJ. With **60 kW**, the most that it takes, a stack is done in **3.2 seconds**. With less power it only takes longer.
+- Power and items go into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) and as many **Item Hatches** as you like. A hatch takes things in and hands out what is done.
+- It has 4 slots for what goes in and works on one after the other. If there is no room for what one of them makes, it goes on with the next.
+- **Don't climb into it.** While it works it burns everybody who stands in the bowl.
+
 ## Electrolysis Hall
 
 **Twenty electrolyzers in one**, with a bath behind glass. While it works its electrodes glow, and bubbles rise along them.

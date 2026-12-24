@@ -142,6 +142,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("ender_crate", "ender_pouch", ModItems.ENDER_CRATE, has(ModItems.ENDER_CRATE), "Spooky Storage at a Distance", "Make an ender crate"),
                 task("ore_scanner", "accumulator", ModItems.ORE_SCANNER, has(ModItems.ORE_SCANNER), "X Marks Nothing", "Make an ore scanner. It tells you how much, not where"),
                 goal("mining_laser", "transformer", ModItems.MINING_LASER, has(ModItems.MINING_LASER), "Pew Pew", "Make a mining laser"),
+                goal("arc_furnace", "accumulator", ModBlocks.ARC_FURNACE, MultiblockTrigger.finished(ModBlocks.ARC_FURNACE.get()), "Playing with Lightning", "Build a whole arc furnace"),
                 goal("cultivator", "accumulator", ModBlocks.CULTIVATOR, MultiblockTrigger.finished(ModBlocks.CULTIVATOR.get()), "Farmer's Day Off", "Build a whole cultivator"),
                 goal("quarry", "transformer", ModBlocks.QUARRY, placed(ModBlocks.QUARRY.get()), "Diggy Diggy Hole", "Put down a quarry"),
                 task("steam_turbine", "alternator", ModBlocks.STEAM_TURBINE, MultiblockTrigger.finished(ModBlocks.STEAM_TURBINE.get()), "Spin Doctor", "Build a whole steam turbine"),

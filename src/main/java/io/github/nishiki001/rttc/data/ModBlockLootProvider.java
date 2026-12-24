@@ -309,6 +309,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TERRAFORMER.get());
         dropSelf(ModBlocks.FUSION_REACTOR.get());
         dropSelf(ModBlocks.CORE_LASER.get());
+        dropSelf(ModBlocks.ARC_FURNACE.get());
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());
         dropSelf(ModBlocks.ORBITAL_DOCK.get());

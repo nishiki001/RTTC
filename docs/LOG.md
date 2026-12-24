@@ -526,3 +526,10 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** ring it by hand or with redstone. Sneak and right-click, and it strikes at dawn, noon, evening and midnight.
 - **How to get it:** bronze plates, treated planks and an iron ingot, so early.
 - **Tried in the game:** hung in a tower and rung by redstone. Not yet: how it sounds. I can't hear it, so please listen whether it is too loud.
+
+### Arc Furnace
+- **What:** a big open bowl of molten metal with three electrodes of coal above it, and lightning that jumps down from them. It smelts a whole stack at once, in 3.2 seconds with full power: as much as a hundred electric furnaces.
+- **Also:** it uses no more energy per item than an electric furnace, and with less power it only takes longer. Don't climb in while it works.
+- **How to get it:** steel plates, circuits and two electric furnaces for the controller, then about 70 machine casings, fire bricks, glass and six blocks of coal.
+- **Tried in the game:** running from an accumulator, by day and by night, with its screen. Not yet: at full power from a real power plant, and with pipes.
+- **Under the hood:** it shares its frame with the Matter Fabricator and the Electrolysis Hall now, instead of a third copy of the same code.

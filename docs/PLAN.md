@@ -469,6 +469,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Hologram Table:** the land around the base as a model of light, with everybody who moves on it.
 - [x] E. **Fountain Jet:** as high as its signal is strong, in every colour, for water shows with the sequencer.
 - [x] F. **Tower Bell:** rings by hand and by redstone, and strikes four times a day; with the big station clock it makes a clock tower. Not: a tower clock of its own (nine station clocks are one).
+- [x] G. **Arc Furnace:** smelts a stack at a time under three electrodes with real arcs, for what a hundred electric furnaces use.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

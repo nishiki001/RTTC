@@ -155,6 +155,7 @@
     "rttc:plate_press",
     "rttc:recycler",
     "rttc:charging_pad",
+    "rttc:arc_furnace",
     "rttc:electrolysis_hall",
     "rttc:matter_fabricator",
     "rttc:supply_cannon",

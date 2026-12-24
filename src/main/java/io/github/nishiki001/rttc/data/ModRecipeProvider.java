@@ -854,6 +854,8 @@ public class ModRecipeProvider extends RecipeProvider {
         macerating(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM, new ProcessingRecipe.Extra(ModItems.NEODYMIUM_DUST.toStack(), NEODYMIUM_CHANCE));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYZER).pattern("GKG").pattern("SMS").pattern(" C ").define('G', Tags.Items.INGOTS_GOLD).define('K', ModItems.COPPER_COIL).define('S', ModTags.STEEL_PLATES).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYSIS_HALL).pattern("TCT").pattern("EME").pattern("TCT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTROLYZER).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electrolyzer", has(ModBlocks.ELECTROLYZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)

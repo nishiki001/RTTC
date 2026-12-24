@@ -28,6 +28,7 @@ import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ArcFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ChargingPadBlockEntity;
 import io.github.nishiki001.rttc.content.electric.DynamoBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
@@ -311,6 +312,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(CraftingPortBlockEntity::new, ModBlocks.CRAFTING_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportPortBlockEntity>> EXPORT_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("export_port",
             () -> BlockEntityType.Builder.of(ExportPortBlockEntity::new, ModBlocks.EXPORT_PORT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcFurnaceBlockEntity>> ARC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("arc_furnace",
+            () -> BlockEntityType.Builder.of(ArcFurnaceBlockEntity::new, ModBlocks.ARC_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
             () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",

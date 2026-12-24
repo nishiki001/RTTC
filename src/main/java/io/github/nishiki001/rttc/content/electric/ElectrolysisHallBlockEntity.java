@@ -1,26 +1,14 @@
 package io.github.nishiki001.rttc.content.electric;
 
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.content.bank.TerminalMachineBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
-import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
-import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.machine.TakeOnly;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
-import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
-import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModRecipes;
-import it.unimi.dsi.fastutil.HashCommon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -45,62 +33,30 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /**
  * Does what twenty {@link ElectrolyzerBlockEntity electrolyzers} do, for the same energy each time. Out of water it keeps both gases, because each has a side
  * of the roof for itself: oxygen over the gold on the left, deuterium over the steel on the right.
  */
-public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, TerminalOwner, Described {
+public class ElectrolysisHallBlockEntity extends TerminalMachineBlockEntity {
     public static final int WATTS = 20 * ElectrolyzerBlockEntity.WATTS;
     /** In J, for one round: what the small one uses. */
     public static final int ROUND = ElectrolyzerBlockEntity.WATTS * ElectrolyzerBlockEntity.TICKS / 20;
     public static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
     static final int INPUT = 0, SLOTS = 4;
-    private static final int LOOK = 100, SECOND = 20, BUBBLING = 40, FADE = 40, STACKS = 4;
+    private static final int BUBBLING = 40;
     /** Of the bath, in how many steps clients see it. */
     private static final int LEVELS = 16;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, ElectrolyzingRecipe> recipes = RecipeManager.createCheck(ModRecipes.ELECTROLYZING.get());
     private final ElectrolyzingFluids fluidRecipes = new ElectrolyzingFluids();
-    /** What it splits, then what comes out. */
-    public final ItemStackHandler items = new ItemStackHandler(SLOTS) {
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot != INPUT || recipe(stack) != null;
-        }
-
-        @Override
-        protected void onContentsChanged(int slot) {
-            ElectrolysisHallBlockEntity.this.changed = true;
-            setChanged();
-        }
-    };
-    private final RangedWrapper outputs = new RangedWrapper(this.items, INPUT + 1, SLOTS);
-    private final TakeOnly outlet = new TakeOnly(this.items, INPUT + 1, SLOTS);
-    private final IItemHandler hatch = new CombinedInvWrapper(new RangedWrapper(this.items, INPUT, INPUT + 1) {
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-    }, this.outlet);
     public final SavedTank bath = new Tank(f -> this.fluidRecipes.get(this.level, f) != null);
     public final SavedTank oxygen = new Tank(f -> f.is(ModFluids.OXYGEN)), deuterium = new Tank(f -> f.is(ModFluids.DEUTERIUM));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.bath), oxygenOutlet = TankAccess.drainOnly(this.oxygen), deuteriumOutlet = TankAccess.drainOnly(this.deuterium);
-    private final MultiblockWatch watch = new MultiblockWatch(ElectrolysisHallBlock.PATTERN, this::findHatches);
-    /** Whether its slots and tanks have to be looked at again. */
-    private boolean changed = true;
-    private boolean whole, room;
-    private int terminals;
     @Nullable
     private ElectrolyzingRecipe recipe;
-    /** In J, for the round that it is at, and how much of that came in the last tick. */
-    private double done, rate;
-    private long lastWork = Long.MIN_VALUE / 2;
     /** What clients last heard of the bath. */
     private int shown;
 
@@ -112,71 +68,44 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         @Override
         protected void onContentsChanged() {
             super.onContentsChanged();
-            ElectrolysisHallBlockEntity.this.changed = true;
+            contentsChanged();
         }
     }
 
     public ElectrolysisHallBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.ELECTROLYSIS_HALL.get(), pos, state, new EnergyStore(WATTS / 10.0, WATTS / 20.0));
-    }
-
-    private Direction facing() {
-        return getBlockState().getValue(ElectrolysisHallBlock.FACING);
-    }
-
-    private void findHatches() {
-        this.terminals = 0;
-        ServerLevel level = (ServerLevel) this.level;
-        ElectrolysisHallBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (!part.optional()) {
-                return;
-            }
-            if (level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
-                terminal.connect(this);
-                this.terminals++;
-            } else if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
-                hatch.claim(level, this.worldPosition);
-            }
-        });
+        super(ModBlockEntities.ELECTROLYSIS_HALL.get(), pos, state, ElectrolysisHallBlock.PATTERN, WATTS, INPUT + 1, SLOTS - INPUT - 1);
     }
 
     @Override
-    public void serverTick() {
-        ServerLevel level = (ServerLevel) this.level;
-        long time = Math.floorMod(level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), (long) LOOK * BUBBLING);
-        boolean lit = getBlockState().getValue(ElectrolysisHallBlock.LIT);
-        if (this.changed) {
-            this.changed = false;
-            this.recipe = findRecipe();
-            this.room = this.recipe != null && hasRoom(this.recipe);
-        }
-        boolean wants = this.room;
-        this.energy.setOpen(wants);
+    protected boolean accepts(ItemStack stack) {
+        return recipe(stack) != null;
+    }
+
+    @Override
+    protected boolean lookInside(ServerLevel level) {
+        this.recipe = findRecipe();
+        return this.recipe != null && hasRoom(this.recipe);
+    }
+
+    @Override
+    protected double round() {
+        return ROUND;
+    }
+
+    @Override
+    protected void always(ServerLevel level, long time) {
         if (time % SECOND == 0) {
-            if (this.whole) {
-                push(level);
-            }
             int look = BuiltInRegistries.FLUID.getId(this.bath.getFluid().getFluid()) * (LEVELS + 1) + Math.ceilDiv(this.bath.getFluidAmount() * LEVELS, CAPACITY);
             if (look != this.shown) {
                 this.shown = look;
                 level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
             }
         }
-        if (!lit && (!wants || this.energy.energy() == 0)) {
-            if (time % LOOK == 0) {
-                this.whole = this.watch.now(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
-            }
-            return;
-        }
-        this.whole = this.watch.whileRunning(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
-        if (this.whole && wants) {
-            work(level);
-        }
-        boolean works = this.whole && wants && level.getGameTime() - this.lastWork < FADE;
-        if (works != lit) {
-            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(ElectrolysisHallBlock.LIT, works));
-        }
-        if (works && time % BUBBLING == 0) {
+    }
+
+    @Override
+    protected void whileWorking(ServerLevel level, long time) {
+        if (time % BUBBLING == 0) {
             level.playSound(null, this.worldPosition.relative(facing().getOpposite(), ElectrolysisHallBlock.TO_MIDDLE).above(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.8F, 0.8F);
         }
     }
@@ -213,22 +142,9 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         return made.stream().allMatch(stack -> ItemHandlerHelper.insertItemStacked(trial, stack.copy(), false).isEmpty());
     }
 
-    private void work(ServerLevel level) {
-        double joules = this.energy.use(Math.min(WATTS / 20.0, ROUND - this.done));
-        if (joules <= 0) {
-            return;
-        }
-        this.rate = joules;
-        this.lastWork = level.getGameTime();
-        this.done += joules;
-        setChanged();
-        if (this.done >= ROUND - 0.5) {
-            this.done = 0;
-            finish(level, this.recipe);
-        }
-    }
-
-    private void finish(ServerLevel level, ElectrolyzingRecipe recipe) {
+    @Override
+    protected void finish(ServerLevel level) {
+        ElectrolyzingRecipe recipe = this.recipe;
         boolean water = recipe.fluidInput().is(Fluids.WATER);
         if (recipe.fluidInput().isEmpty()) {
             this.items.extractItem(INPUT, 1, false);
@@ -249,44 +165,17 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         }
     }
 
-    private void push(ServerLevel level) {
-        if (this.oxygen.isEmpty() && this.deuterium.isEmpty() && isEmpty(this.outputs)) {
-            return;
+    @Override
+    protected void push(ServerLevel level, BlockPos pos) {
+        if (pos.getY() > this.worldPosition.getY() && level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) {
+            hatch.push(level, tankBehind(pos));
         }
-        ElectrolysisHallBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (!part.optional()) {
-                return;
-            }
-            if (level.getBlockEntity(pos) instanceof ItemHatchBlockEntity hatch) {
-                hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.outputs, inventory, STACKS) > 0);
-            } else if (pos.getY() > this.worldPosition.getY() && level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) {
-                hatch.push(level, tankBehind(pos));
-            }
-        });
-    }
-
-    private static boolean isEmpty(IItemHandler items) {
-        for (int slot = 0; slot < items.getSlots(); slot++) {
-            if (!items.getStackInSlot(slot).isEmpty()) {
-                return false;
-            }
-        }
-        return true;
     }
 
     @Override
     public Component describe() {
-        String key = "message.rttc.electrolysis_hall.";
-        if (this.recipe == null) {
-            return Component.translatable(key + "empty");
-        }
-        if (!this.room) {
-            return Component.translatable("message.rttc.kinetic.blocked");
-        }
-        if (this.terminals == 0) {
-            return Component.translatable(key + "no_terminal");
-        }
-        return getBlockState().getValue(ElectrolysisHallBlock.LIT) ? Component.translatable(key + "running", Math.round(this.rate * 20 / 1000)) : Component.translatable(key + "no_power");
+        String key = "message.rttc.electrolysis_hall";
+        return this.recipe == null ? Component.translatable(key + ".empty") : describeWork(key);
     }
 
     @Override
@@ -299,32 +188,11 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         panel.progress(() -> this.done / ROUND).tank(this.oxygen).tank(this.deuterium);
     }
 
-    @Nullable
-    @Override
-    public EnergyStore terminalStore() {
-        return this.whole && !isRemoved() ? this.energy : null;
-    }
-
-    @Override
-    public ElectricPort.Role terminalRole() {
-        return ElectricPort.Role.MACHINE;
-    }
-
-    @Override
-    public int terminals() {
-        return this.terminals;
-    }
-
-    @Override
-    public double mostThroughTerminals() {
-        return WATTS / 20.0;
-    }
-
     /** Liquids go in below. Above, the side of the roof decides. */
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
-        if (!ElectrolysisHallBlock.PATTERN.isWall(this.worldPosition, facing(), hatch)) {
+        if (!isWall(hatch)) {
             return null;
         }
         BlockPos away = hatch.subtract(this.worldPosition);
@@ -335,17 +203,9 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         return away.getY() != ElectrolysisHallBlock.TO_ROOF ? null : away.getX() * left.getStepX() + away.getZ() * left.getStepZ() > 0 ? this.oxygenOutlet : this.deuteriumOutlet;
     }
 
-    @Nullable
-    @Override
-    public IItemHandler itemsBehind(BlockPos hatch) {
-        return hatch.getY() == this.worldPosition.getY() && ElectrolysisHallBlock.PATTERN.isWall(this.worldPosition, facing(), hatch) ? this.hatch : null;
-    }
-
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("items", this.items.serializeNBT(registries));
-        tag.putDouble("done", this.done);
         tag.put("bath", this.bath.writeToNBT(registries, new CompoundTag()));
         tag.put("oxygen", this.oxygen.writeToNBT(registries, new CompoundTag()));
         tag.put("deuterium", this.deuterium.writeToNBT(registries, new CompoundTag()));
@@ -356,11 +216,8 @@ public class ElectrolysisHallBlockEntity extends ElectricBlockEntity implements 
         super.loadAdditional(tag, registries);
         this.bath.readFromNBT(registries, tag.getCompound("bath"));
         if (tag.contains("items")) { // not what is sent to a client
-            this.items.deserializeNBT(registries, tag.getCompound("items"));
             this.oxygen.readFromNBT(registries, tag.getCompound("oxygen"));
             this.deuterium.readFromNBT(registries, tag.getCompound("deuterium"));
-            this.done = tag.getDouble("done");
-            this.changed = true;
         }
     }
 

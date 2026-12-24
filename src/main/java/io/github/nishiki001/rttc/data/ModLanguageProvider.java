@@ -219,8 +219,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.matter_fabricator", "A chamber of glass that makes copies of what floats in it, out of nothing but electricity. The original isn't used up. A round takes 4 MJ, however long that takes: 4 seconds with 1 MW, 50 seconds with 80 kW. Power comes in at Bank Terminals in its floor. It knows ores, gems and other things from the ground, but nothing that burns.");
         add("message.rttc.matter_fabricator.empty", "Put in what it should copy");
         add("message.rttc.matter_fabricator.nothing", "Can't copy %s");
-        add("message.rttc.matter_fabricator.no_terminal", "Needs a Bank Terminal in its floor");
-        add("message.rttc.matter_fabricator.no_power", "Needs power");
         add("message.rttc.matter_fabricator.running", "Copying with %s kW");
         add("death.attack.rttc.shock", "%1$s touched a live wire");
         add("death.attack.rttc.shock.player", "%1$s touched a live wire while fighting %2$s");
@@ -1669,11 +1667,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.supply_flare.gone", "Its cannon isn't there, or not in this world");
         add("message.rttc.supply_flare.no_sky", "The pod needs free sky here");
         add("message.rttc.supply_flare.coming", "On its way. Stand back");
+        add("block.rttc.arc_furnace", "Arc Furnace");
+        add("jei.rttc.arc_furnace", "Does the work of a hundred Electric Furnaces: it smelts a whole stack at once, in 3.2 seconds with 60 kW. Power and items go in at the edge of its floor, through a Bank Terminal and Item Hatches. Don't climb into it while it works.");
+        add("message.rttc.arc_furnace.empty", "Needs something to smelt");
+        add("message.rttc.arc_furnace.running", "Smelting with %s kW");
+        add("message.rttc.terminal_machine.no_terminal", "Needs a Bank Terminal in its floor");
+        add("message.rttc.terminal_machine.no_power", "Needs power");
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
         add("jei.rttc.electrolysis_hall", "Does the work of twenty Electrolyzers, up to 2 rounds a second with 40 kW. Water gives it both gases at once: oxygen comes out at the left side of its roof and deuterium at the right, seen from the front. Power, liquids and items go in at the edge of its floor.");
         add("message.rttc.electrolysis_hall.empty", "Needs water or something else to split");
-        add("message.rttc.electrolysis_hall.no_terminal", "Needs a Bank Terminal in its floor");
-        add("message.rttc.electrolysis_hall.no_power", "Needs power");
         add("message.rttc.electrolysis_hall.running", "Splitting with %s kW");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");
