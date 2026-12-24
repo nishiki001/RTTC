@@ -176,3 +176,24 @@ for y, row in enumerate(BIPLANE, 2):
         if c != ".":
             im.putpixel((x, y), (*COLOURS[c], 255))
 im.save(OUT / "biplane.png", optimize=True)
+
+EXCAVATOR = """
+.......www......
+.k.k...wgw......
+kiiik..www......
+iggigk.kkk...k..
+kigigiyyyyyyyyk.
+igiggiYYYYyyyykk
+kigigiyyyyyyyykk
+iggigk..iiyyyykk
+kiiik...iiyyyy..
+.k.k...iiiiiii..
+......kkkkkkkkk.
+.....kgigigigigk
+......kkkkkkkkk.""".strip("\n").split("\n")
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(EXCAVATOR, 2):
+    for x, c in enumerate(row):
+        if c != ".":
+            im.putpixel((x, y), (*YELLOW[c], 255))
+im.save(OUT / "excavator.png", optimize=True)

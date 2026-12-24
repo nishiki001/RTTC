@@ -828,6 +828,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.bulldozer.deeper", "One block deeper");
         add("message.rttc.bulldozer.up", "Blade up");
         add("message.rttc.bulldozer.full", "The hold is full");
+        add("item.rttc.excavator", "Bucket-Wheel Excavator");
+        add("entity.rttc.excavator", "Bucket-Wheel Excavator");
+        add("jei.rttc.excavator", "As big as a house. Drive it, and jump to lower the boom: the wheel swings from side to side and takes hills away, 11 blocks wide and 7 high. Look down and jump to go one block deeper. It takes only natural ground and trees, nothing that you have built. When its hold of 54 slots is full, it grinds stone, earth, sand and gravel to dust, so there is always room for ores. Burns diesel.");
+        add("message.rttc.excavator.down", "Boom down");
+        add("message.rttc.excavator.deeper", "One block deeper");
+        add("message.rttc.excavator.up", "Boom up");
         add("block.rttc.lawn", "Lawn");
         add("item.rttc.hovercraft", "Hovercraft");
         add("entity.rttc.hovercraft", "Hovercraft");

@@ -1187,6 +1187,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('E', Items.PISTON).define('L', Items.LEATHER).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BIPLANE).pattern("WFW").pattern("SES").pattern("WLW").define('W', ItemTags.WOOL).define('F', ModBlocks.FAN).define('S', ModTags.STEEL_PLATES).define('E', Items.PISTON)
                 .define('L', Items.LEATHER).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.EXCAVATOR).pattern("SDS").pattern("EBE").pattern("SCS").define('S', ModItems.STEEL_BLOCK).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', ModBlocks.DIESEL_ENGINE)
+                .define('B', ModItems.BULLDOZER).define('C', ModItems.CIRCUIT).unlockedBy("has_bulldozer", has(ModItems.BULLDOZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MOWER).pattern(" LD").pattern("PEP").pattern("ISI").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_GREEN).define('L', Items.LEATHER)
                 .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', Items.SHEARS).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)

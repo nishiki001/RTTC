@@ -8,6 +8,8 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -248,7 +250,7 @@ public final class RoadTests {
         dozer.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
         driver.setPos(dozer.position());
         driver.startRiding(dozer);
-        h.assertTrue(dozer.moveBlade(false).equals("down"), "the blade should go down");
+        h.assertTrue(dozer.lower(false).equals("down"), "the blade should go down");
         return dozer;
     }
 
@@ -284,7 +286,7 @@ public final class RoadTests {
             h.setBlock(pos, Blocks.DIRT);
             h.setBlock(pos.below(), Blocks.STONE);
         });
-        h.assertTrue(dozer.moveBlade(true).equals("deeper") && dozer.moveBlade(true).equals("deeper"), "should go deeper");
+        h.assertTrue(dozer.lower(true).equals("deeper") && dozer.lower(true).equals("deeper"), "should go deeper");
         for (int slot = 0; slot < dozer.cargo.getContainerSize(); slot++) {
             dozer.cargo.setItem(slot, new ItemStack(Items.STICK));
         }
@@ -295,9 +297,57 @@ public final class RoadTests {
         dozer.work(h.getLevel(), driver);
         h.assertBlockPresent(Blocks.AIR, 3, 1, 4);
         h.assertBlockPresent(Blocks.STONE, 3, 0, 4);
-        h.assertTrue(dozer.moveBlade(false).equals("up") && dozer.maxUpStep() == 1, "should go up again");
+        h.assertTrue(dozer.lower(false).equals("up") && dozer.maxUpStep() == 1, "should go up again");
         driver.disconnect();
         h.getLevel().getServer().getPlayerList().remove(driver);
+        h.succeed();
+    }
+
+    /** Far from the others: the wheel takes a hill as wide as it swings, but no house, and makes room for ores by itself. */
+    @GameTest(template = "empty", batch = "excavator", timeoutTicks = 200)
+    public static void excavatorEatsHills(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(0, 0, 8600).atY(60);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(at), 2).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        int quiet = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        BlockPos.betweenClosed(at.offset(-9, -1, -4), at.offset(9, -1, 13)).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), quiet));
+        BlockPos.betweenClosed(at.offset(-9, 0, 4), at.offset(9, 7, 13)).forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), quiet));
+        BlockPos ore = at.offset(0, 2, 8), house = at.offset(1, 1, 7), hole = at.offset(1, -1, 4);
+        level.setBlock(ore, Blocks.COAL_ORE.defaultBlockState(), quiet);
+        level.setBlock(house, Blocks.OAK_PLANKS.defaultBlockState(), quiet);
+        level.setBlock(hole, Blocks.AIR.defaultBlockState(), quiet);
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        Excavator excavator = VehicleItem.at(ModEntities.EXCAVATOR.get(), level, Vec3.atBottomCenterOf(at), 0); // looks south
+        excavator.lower(false);
+        for (int slot = 0; slot < excavator.cargo.getContainerSize(); slot++) {
+            excavator.cargo.setItem(slot, new ItemStack(slot < 2 ? Items.COBBLESTONE : Items.STICK, 64));
+        }
+        for (int phase = 0; phase < 400; phase++) {
+            excavator.swingTo(phase % 200);
+            excavator.work(level, driver);
+        }
+        h.assertTrue(level.getBlockState(house).is(Blocks.OAK_PLANKS), "should leave the house alone");
+        h.assertTrue(level.getBlockState(ore).isAir() && excavator.cargo.countItem(Items.COAL) == 1, "should have the coal, has " + excavator.cargo.countItem(Items.COAL));
+        h.assertTrue(!level.getBlockState(hole).isAir(), "should fill the hole");
+        for (int side = -5; side <= 5; side++) {
+            for (int up = 0; up < 7; up++) {
+                BlockPos pos = at.offset(side, up, 9);
+                h.assertTrue(level.getBlockState(pos).isAir(), "should be free " + side + " to the side and " + up + " up");
+            }
+        }
+        h.assertTrue(level.getBlockState(at.offset(0, 7, 8)).is(Blocks.STONE) && level.getBlockState(at.offset(8, 1, 9)).is(Blocks.STONE), "should leave what is out of reach");
+        for (int slot = 0; slot < excavator.cargo.getContainerSize(); slot++) {
+            excavator.cargo.setItem(slot, new ItemStack(Items.STICK, 64));
+        }
+        level.setBlock(ore, Blocks.COAL_ORE.defaultBlockState(), quiet);
+        excavator.swingTo(0);
+        excavator.work(level, driver);
+        h.assertTrue(level.getBlockState(ore).is(Blocks.COAL_ORE), "should stop when there is no room");
+        BlockPos.betweenClosed(at.offset(-9, -1, -4), at.offset(9, 7, 13)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), quiet));
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+        driver.disconnect();
+        level.getServer().getPlayerList().remove(driver);
         h.succeed();
     }
 

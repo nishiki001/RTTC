@@ -150,6 +150,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
             e.registerEntityRenderer(ModEntities.BULLDOZER.get(), BulldozerRenderer::new);
+            e.registerEntityRenderer(ModEntities.EXCAVATOR.get(), ExcavatorRenderer::new);
             e.registerEntityRenderer(ModEntities.HOVERCRAFT.get(), HovercraftRenderer::new);
             e.registerEntityRenderer(ModEntities.BIPLANE.get(), BiplaneRenderer::new);
             e.registerEntityRenderer(ModEntities.MOWER.get(), MowerRenderer::new);

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.road.Excavator;
 import io.github.nishiki001.rttc.content.carousel.CarouselSeat;
 import io.github.nishiki001.rttc.content.slide.SlideRide;
 import io.github.nishiki001.rttc.content.road.Biplane;
@@ -73,6 +74,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<RoadCar>of(RoadCar::new, MobCategory.MISC).sized(RoadCar.WIDTH, RoadCar.HEIGHT).clientTrackingRange(10).build("road_car"));
     public static final DeferredHolder<EntityType<?>, EntityType<Bulldozer>> BULLDOZER = ModRegistries.ENTITY_TYPES.register("bulldozer",
             () -> EntityType.Builder.<Bulldozer>of(Bulldozer::new, MobCategory.MISC).sized(Bulldozer.WIDTH, Bulldozer.HEIGHT).clientTrackingRange(10).build("bulldozer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Excavator>> EXCAVATOR = ModRegistries.ENTITY_TYPES.register("excavator",
+            () -> EntityType.Builder.<Excavator>of(Excavator::new, MobCategory.MISC).sized(Excavator.WIDTH, Excavator.HEIGHT).clientTrackingRange(12).build("excavator"));
     public static final DeferredHolder<EntityType<?>, EntityType<Biplane>> BIPLANE = ModRegistries.ENTITY_TYPES.register("biplane",
             () -> EntityType.Builder.<Biplane>of(Biplane::new, MobCategory.MISC).sized(Biplane.WIDTH, Biplane.HEIGHT).clientTrackingRange(12).build("biplane"));
     public static final DeferredHolder<EntityType<?>, EntityType<Hovercraft>> HOVERCRAFT = ModRegistries.ENTITY_TYPES.register("hovercraft",

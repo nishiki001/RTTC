@@ -482,6 +482,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Q. **Searchlight:** sweeps over the land at night, stays on the nearest monster and marks it for people and sentry guns.
 - [x] R. **Carousel:** six horses under a striped roof, turned by a shaft, with a waltz of its own.
 - [x] S. **Cuckoo Clock:** its bird calls at dawn, at noon and when one can go to bed, with a redstone pulse for each call. Not: a road roller (the bulldozer lays asphalt), a catapult (the steam cannon), a weather vane (weather station and kite).
+- [x] T. **Bucket-Wheel Excavator:** as big as a house, takes hills away 11 blocks wide and 7 high. It shares `EarthMover` with the bulldozer.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

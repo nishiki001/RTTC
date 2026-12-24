@@ -137,9 +137,16 @@ public class RoadCar extends DrivenVehicle implements Hitch.Owner {
     private void burn() {
         LivingEntity driver = getControllingPassenger();
         if (driver != null && !isInWater() && Math.abs(driver.zza) > 0.01F) {
-            this.tank.burn();
+            for (int i = 0; i < thirst(); i++) {
+                this.tank.burn();
+            }
         }
         this.entityData.set(FUELLED, !this.tank.isEmpty());
+    }
+
+    /** How many cars would burn as much. */
+    protected int thirst() {
+        return 1;
     }
 
     /** Animals are pushed out of the way; nobody gets hurt. */

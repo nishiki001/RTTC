@@ -605,3 +605,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** each call is a redstone pulse, also through the wall. Right-click it for the time.
 - **How to get it:** a clock, planks, iron nuggets and a feather.
 - **Tried in the game:** the calls at dusk. Not yet: how the call sounds.
+
+### Bucket-Wheel Excavator
+- **What:** a machine as big as a house. A giant wheel swings from side to side on its boom and takes hills away, 11 blocks wide and 7 high. You sit in a cab on the top.
+- **Also:** it leaves alone what you have built, fills holes in its way, and never stops for stone: when the hold is full, that is ground to dust and only the good things stay.
+- **How to get it:** a bulldozer, two diesel engines, four blocks of steel, a block of diamond and a circuit.
+- **Tried in the game:** driving it into a hill for half a minute. Not yet: a real mountain, driving down a step, several people watching.

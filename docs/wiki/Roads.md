@@ -56,6 +56,27 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 - **Through a mountain** it makes a tunnel, and the hold is full after about 140 blocks. It is pitch dark in there: wear [Night Vision Goggles](Gear.md#electric-clothes), and put up lamps afterwards.
 - It can be dyed and picked up like the car.
 
+## Bucket-Wheel Excavator
+
+![The excavator in front of a hill](images/excavator.png)
+
+| | | |
+|---|---|---|
+| Block of Steel | Block of Diamond | Block of Steel |
+| Diesel Engine | Bulldozer | Diesel Engine |
+| Block of Steel | Circuit | Block of Steel |
+
+**For when the hill has to go.** It is as big as a house, seats one in the cab on the top, and burns three times as much diesel as a car while it digs.
+
+![It has eaten its way into the hill](images/excavator_work.png)
+
+- It needs a place 5 blocks wide and 7 high. Look at the ground a few blocks away when you put it down.
+- **Jump** to lower the boom, and drive on. The wheel swings from side to side and takes everything away, **11 blocks wide and 7 high**, at 0.7 blocks a second. Without the boom down it drives 3 blocks a second.
+- **Look down and jump** to go one block deeper. Jump again to raise the boom.
+- A higher mountain becomes a tunnel. To take it away as a whole, **begin on the top** and go down in steps of 7.
+- As with the bulldozer, it takes only **natural ground, ores, plants and whole trees**, and it fills holes in its way.
+- The hold has 54 slots. **When it is full, stone, earth, sand and gravel are ground to dust**, so there is always room for ores. Only a hold full of better things stops it.
+
 ## Ride-on Mower
 
 ![A lawn with stripes, and the mower on it](images/mower.png)

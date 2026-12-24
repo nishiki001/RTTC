@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:bulldozer",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:excavator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.excavator.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:excavator"
+    },
+    "title": {
+      "translate": "advancements.rttc.excavator.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
