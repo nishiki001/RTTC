@@ -35,10 +35,27 @@ Some heights with everything else perfect:
 |---|---|---|---|---|---|---|---|---|
 | Nm | 180 | 310 | 420 | 510 | 570 | 600 | **600** | 600 |
 
+## Kite
+
+![A kite beside a windmill](images/kite.png)
+
+| | | |
+|---|---|---|
+| | Paper | |
+| Paper | Stick | Paper |
+| | String | |
+
+**Look for a place before you build.** A kite tells you how high it is, and what a windmill up there would make at most, in clear weather and with nothing around it. Right-click to fly it, and again to take it in.
+
+- It begins with 8 blocks of string. **Sneak and right-click** for 8 more, up to 32, and then it starts again with 8. So you see from the ground what a tower would be worth.
+- It comes down when you put it away. It can't get lost.
+- **Dye** it in the crafting grid.
+- In a **thunderstorm** lightning finds it about once a minute. That hurts a lot, but it puts 50 kJ into the [batteries and tools](Gear.md#battery) you carry.
+
 ## Storms
 
 One windmill at its best makes up to 780 Nm in rain, and wooden shafts take 800. In a **thunderstorm** it makes up to 1200, and
-wood breaks. Use iron shafts, a [sunshine rocket](Weather-Rockets.md), or a clutch that you open when a storm comes. Two of the best windmills far
+wood breaks. Use iron shafts, a [sunshine rocket](Weather-Rockets.md), or a [clutch](Water-Power.md#parts) that you open when a storm comes. A [weather station](Weather-Rockets.md#weather-station) beside the clutch does that by itself, but in rain, too. Two of the best windmills far
 enough apart are too much for wood even in clear weather.
 
 ## Good to know

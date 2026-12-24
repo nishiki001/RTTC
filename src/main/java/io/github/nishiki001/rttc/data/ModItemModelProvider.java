@@ -281,6 +281,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.HOT_AIR_BALLOON.get());
         basicItem(ModItems.AIRSHIP.get());
         basicItem(ModItems.EMPTY_BALLOON.get());
+        basicItem(ModItems.KITE.get()).texture("layer1", modLoc("item/kite_frame"));
         basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());

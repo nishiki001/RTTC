@@ -273,3 +273,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a bloomery, a crucible or a blast furnace that has just run out lights again by itself if you refill it within a minute.
 - **How to get it:** they all do it.
 - **Not tried by hand:** nothing special to try.
+
+### Kite
+- **What:** a kite on a string, in any colour. It shows its height and what a windmill up there would make.
+- **Also:** in a thunderstorm it draws lightning, which hurts and charges your batteries.
+- **How to get it:** 3 paper, a stick and string.
+- **Not tried by hand:** running with it over hills, several kites in one meadow.

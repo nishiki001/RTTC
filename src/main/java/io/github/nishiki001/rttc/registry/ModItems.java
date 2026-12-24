@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.EmptyBalloonItem;
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
+import io.github.nishiki001.rttc.content.balloon.KiteItem;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.BeeSmokerItem;
 import io.github.nishiki001.rttc.content.bees.FrameItem;
@@ -458,6 +459,7 @@ public final class ModItems {
     public static final DeferredItem<VehicleItem<Airship>> AIRSHIP = ModRegistries.ITEMS.registerItem("airship", p -> new VehicleItem<>(ModEntities.AIRSHIP, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<EmptyBalloonItem> EMPTY_BALLOON = ModRegistries.ITEMS.registerItem("empty_balloon", EmptyBalloonItem::new);
     public static final DeferredItem<GasBalloonItem> BALLOON = ModRegistries.ITEMS.registerItem("balloon", GasBalloonItem::new);
+    public static final DeferredItem<KiteItem> KITE = ModRegistries.ITEMS.registerItem("kite", p -> new KiteItem(p.stacksTo(1)));
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> NEON_TUBES = ModBlocks.NEON_TUBES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();

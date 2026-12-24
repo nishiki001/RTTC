@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.content.balloon;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
-import javax.annotation.Nullable;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -20,22 +19,16 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Floats on a string. The string is vanilla's leash, so that fence knots, saving and drawing work as for any animal, only that here the balloon pulls its holder:
- * a few lift a pig, and one is enough for a soft landing.
- */
-public class GasBalloon extends Entity implements Leashable {
+/** Floats on a string and pulls its holder: a few lift a pig, and one is enough for a soft landing. */
+public class GasBalloon extends OnString {
     public static final float WIDTH = 0.6F, HEIGHT = 0.75F;
     private static final double STRING = 2.2, TOO_LONG = 16, PULL = 0.3;
     private static final double LIFT = 0.012, DRAG = 0.9, PUSH = 0.03, STILL = 1.0E-7;
@@ -45,13 +38,10 @@ public class GasBalloon extends Entity implements Leashable {
     /** A loose one bursts after so many ticks. */
     private static final int LOOSE = 1200;
     private static final EntityDataAccessor<Integer> COLOUR = SynchedEntityData.defineId(GasBalloon.class, EntityDataSerializers.INT);
-    @Nullable
-    private LeashData leash;
     private int loose;
 
     public GasBalloon(EntityType<? extends GasBalloon> type, Level level) {
         super(type, level);
-        setNoGravity(true);
     }
 
     /** On a string to the holder. */
@@ -74,42 +64,9 @@ public class GasBalloon extends Entity implements Leashable {
         return DyeColor.byId(this.entityData.get(COLOUR));
     }
 
-    @Nullable
     @Override
-    public LeashData getLeashData() {
-        return this.leash;
-    }
-
-    @Override
-    public void setLeashData(@Nullable LeashData leash) {
-        this.leash = leash;
-    }
-
-    /** Leads can't be put on it. */
-    @Override
-    public boolean canBeLeashed() {
-        return false;
-    }
-
-    /** The string has rules of its own. */
-    @Override
-    public boolean handleLeashAtDistance(Entity holder, float distance) {
-        if (distance > TOO_LONG) {
-            dropLeash(true, false);
-        }
-        return false;
-    }
-
-    /** Vanilla drops a lead when a leash ends, but this was only a string. */
-    @Nullable
-    @Override
-    public ItemEntity spawnAtLocation(ItemLike item) {
-        return null;
-    }
-
-    @Override
-    protected Vec3 getLeashOffset() {
-        return Vec3.ZERO;
+    protected double tooLong() {
+        return TOO_LONG;
     }
 
     @Override
@@ -217,19 +174,14 @@ public class GasBalloon extends Entity implements Leashable {
     }
 
     @Override
-    protected MovementEmission getMovementEmission() {
-        return MovementEmission.NONE;
-    }
-
-    @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("colour", colour().getId());
-        writeLeashData(tag, this.leash);
+        writeLeashData(tag, getLeashData());
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.entityData.set(COLOUR, DyeColor.byId(tag.getInt("colour")).getId());
-        this.leash = readLeashData(tag);
+        setLeashData(readLeashData(tag));
     }
 }

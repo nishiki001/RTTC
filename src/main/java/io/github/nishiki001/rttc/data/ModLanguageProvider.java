@@ -1250,6 +1250,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.balloon.no_coal", "Out of coal");
         add("message.rttc.vehicle.no_room", "It needs a place %s blocks wide and %s high");
         add("item.rttc.empty_balloon", "Empty Balloon");
+        add("item.rttc.kite", "Kite");
+        add("entity.rttc.kite", "Kite");
+        add("message.rttc.kite.wind", "Height %s: a windmill up there makes up to %s Nm");
+        add("message.rttc.kite.no_wind", "There is no wind here");
+        add("message.rttc.kite.string", "%s blocks of string");
+        add("jei.rttc.kite", "Right-click to fly it, and again to take it back in. Sneak and right-click for more string. It shows how high it is and what a windmill up there would make in clear weather. Better not in a thunderstorm.");
         add("item.rttc.balloon", "Balloon");
         add("entity.rttc.balloon", "Balloon");
         add("jei.rttc.balloon", "Right-click a tank or a machine that holds helium or deuterium with empty balloons to fill them, 100 mB each. Tie a balloon to a fence, an animal or a friend, or right-click the air to hold it yourself. Enough of them lift whoever they are tied to. Right-click one to take it back, or hit it.");

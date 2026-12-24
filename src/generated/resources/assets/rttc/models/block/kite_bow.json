@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#cloth",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        4,
+        7.9
+      ],
+      "to": [
+        12,
+        12,
+        8.1
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#cloth",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        4,
+        7.9
+      ],
+      "to": [
+        12,
+        12,
+        8.1
+      ]
+    }
+  ],
+  "textures": {
+    "cloth": "rttc:block/kite_bow",
+    "particle": "#cloth"
+  }
+}

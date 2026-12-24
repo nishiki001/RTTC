@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.GasBalloon;
+import io.github.nishiki001.rttc.content.balloon.Kite;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
 import io.github.nishiki001.rttc.content.comfort.SofaSeat;
 import io.github.nishiki001.rttc.content.games.BowlingBall;
@@ -48,6 +49,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<TunnelBore>> TUNNEL_BORE = ModRegistries.ENTITY_TYPES.register("tunnel_bore",
             () -> EntityType.Builder.<TunnelBore>of(TunnelBore::new, MobCategory.MISC).sized(0.98F, 1.2F).clientTrackingRange(8).build("tunnel_bore"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Kite>> KITE = ModRegistries.ENTITY_TYPES.register("kite",
+            () -> EntityType.Builder.<Kite>of(Kite::new, MobCategory.MISC).sized(Kite.SIZE, Kite.SIZE).noSave().noSummon().fireImmune().clientTrackingRange(6).updateInterval(1).build("kite"));
     public static final DeferredHolder<EntityType<?>, EntityType<GasBalloon>> BALLOON = ModRegistries.ENTITY_TYPES.register("balloon",
             () -> EntityType.Builder.<GasBalloon>of(GasBalloon::new, MobCategory.MISC).sized(GasBalloon.WIDTH, GasBalloon.HEIGHT).clientTrackingRange(6).updateInterval(1).build("balloon"));
     public static final DeferredHolder<EntityType<?>, EntityType<Airship>> AIRSHIP = ModRegistries.ENTITY_TYPES.register("airship",

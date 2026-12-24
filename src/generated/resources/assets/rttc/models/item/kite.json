@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/kite",
+    "layer1": "rttc:item/kite_frame"
+  }
+}

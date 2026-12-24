@@ -89,6 +89,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),
                 task("agitated_vat", "millstone", ModBlocks.AGITATED_VAT, placed(ModBlocks.AGITATED_VAT.get()), "No Cows Needed", "Set up an agitated vat to make leather from rotten flesh"),
                 task("windmill", "water_wheel", ModBlocks.WINDMILL, placed(ModBlocks.WINDMILL.get()), "Up in the Air", "Put up a windmill, the higher the better"),
+                task("kite", "windmill", ModItems.KITE, has(ModItems.KITE), "Go Fly a Kite", "Make a kite. It tells you where a windmill is worth it"),
                 task("tin", "iron", ModItems.TIN_INGOT, has(ModTags.TIN_INGOTS), "Tin Can Do", "Find tin ore and smelt it"),
                 task("crucible", "windmill", ModItems.CRUCIBLE, MultiblockTrigger.finished(ModBlocks.CRUCIBLE.get()), "Melting Pot", "Build a whole crucible and look inside"),
                 goal("bronze", "crucible", ModItems.BRONZE_INGOT, has(ModTags.BRONZE_INGOTS), "Better Together", "Melt 3 copper and 1 tin into bronze"),

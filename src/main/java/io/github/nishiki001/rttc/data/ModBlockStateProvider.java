@@ -407,6 +407,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         hotAirBalloon();
         airship();
         balloon();
+        kite();
         steamboat();
         stationClock();
         racePost();
@@ -2847,6 +2848,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** On a string. Stands on its knot. */
+    private void kite() {
+        BlockModelBuilder kite = models().withExistingParent("kite", mcLoc("block/block")).texture("cloth", modLoc("block/kite")).texture("frame", modLoc("block/kite_frame")).texture("particle", "#cloth");
+        BlockModelBuilder bow = models().withExistingParent("kite_bow", mcLoc("block/block")).texture("cloth", modLoc("block/kite_bow")).texture("particle", "#cloth");
+        for (Direction side : List.of(Direction.NORTH, Direction.SOUTH)) {
+            kite.element().from(0, 0, 7.9F).to(16, 16, 8.1F).face(side).texture("#cloth").tintindex(0).end().end();
+            bow.element().from(4, 4, 7.9F).to(12, 12, 8.1F).face(side).texture("#cloth").uvs(0, 0, 16, 16).tintindex(0).end().end();
+        }
+        kite.element().from(0, 0, 7.7F).to(16, 16, 7.7F).face(Direction.NORTH).texture("#frame").end().end(); // on its back
+    }
+
     private void balloon() {
         BlockModelBuilder balloon = models().withExistingParent("balloon", mcLoc("block/block")).texture("skin", modLoc("block/balloon")).texture("particle", "#skin");
         float[][] rings = {{1, 0, 1}, {2, 1, 3}, {4, 3, 5}, {5, 5, 11}, {4, 11, 12}, {2, 12, 13}}; // half as wide as, from and to

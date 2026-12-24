@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.balloon;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.road.FuelPumpBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.machine.VehicleItem;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -13,6 +14,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -305,5 +307,66 @@ public final class BalloonTests {
             h.assertTrue(balloon.isRemoved() && stack.getCount() == 2, "back in the hand");
             h.succeed();
         });
+    }
+
+    private static ServerPlayer flier(GameTestHelper h) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.CREATIVE);
+        player.moveTo(h.absoluteVec(new Vec3(4, 2, 4)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.KITE.toStack());
+        return player;
+    }
+
+    private static void useKite(ServerPlayer player) {
+        player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
+    }
+
+    /** Up on the first click, higher with more string, and gone when it is taken in, when the item is put away, or when its player leaves. */
+    @GameTest(template = EMPTY, timeoutTicks = 500, skyAccess = true, batch = "kite")
+    public static void kiteFlies(GameTestHelper h) {
+        ServerPlayer player = flier(h);
+        useKite(player);
+        Kite kite = Kite.of(player);
+        h.assertTrue(kite != null, "is up");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(kite.getY() > player.getY() + 5, "rises with 8 blocks of string, now " + (kite.getY() - player.getY())))
+                .thenExecute(() -> {
+                    player.setShiftKeyDown(true);
+                    useKite(player);
+                    player.setShiftKeyDown(false);
+                    h.assertTrue(Kite.of(player) == kite, "the same one, with more string");
+                })
+                .thenWaitUntil(() -> h.assertTrue(kite.getY() > player.getY() + 11, "rises further with 16"))
+                .thenExecute(() -> {
+                    useKite(player);
+                    h.assertTrue(kite.isRemoved() && player.getMainHandItem().is(ModItems.KITE), "taken in, and still in the hand");
+                    useKite(player);
+                    h.assertTrue(Kite.of(player) != null, "up again");
+                    player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                })
+                .thenWaitUntil(() -> h.assertTrue(Kite.of(player) == null, "nobody holds it"))
+                .thenExecute(() -> {
+                    player.setItemInHand(InteractionHand.OFF_HAND, ModItems.KITE.toStack());
+                    player.getOffhandItem().use(player.level(), player, InteractionHand.OFF_HAND);
+                    h.assertTrue(Kite.of(player) != null, "also with the other hand");
+                    h.getLevel().getServer().getPlayerList().remove(player);
+                })
+                .thenWaitUntil(() -> h.assertTrue(h.getLevel().getEntitiesOfClass(Kite.class, h.getBounds().inflate(40)).isEmpty(), "gone with its player"))
+                .thenSucceed();
+    }
+
+    /** Lightning goes down the string: it hurts, and fills a battery. */
+    @GameTest(template = EMPTY, batch = "kite")
+    public static void kiteAndLightning(GameTestHelper h) {
+        ServerPlayer player = flier(h);
+        player.setGameMode(GameType.SURVIVAL);
+        player.getInventory().setItem(9, ModItems.BATTERY.toStack());
+        useKite(player);
+        Kite kite = Kite.of(player);
+        kite.strike(player);
+        ItemStack battery = player.getInventory().getItem(9);
+        h.assertTrue(EnergyItem.energy(battery) == Math.min(Kite.CHARGE, ((EnergyItem) battery.getItem()).capacity()), "charged with " + EnergyItem.energy(battery));
+        h.assertTrue(kite.isRemoved(), "comes down");
+        h.getLevel().getServer().getPlayerList().remove(player);
+        h.succeed();
     }
 }

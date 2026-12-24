@@ -1,18 +1,30 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
+import io.github.nishiki001.rttc.content.moon.Planet;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 
 /**
  * What a windmill makes: the product of everything here. It is odd on purpose, so that there is something to work out; the wiki
  * (Wind-Power.md) prints it.
  */
-final class Wind {
+public final class Wind {
     static final int BASE = 600;
     static final int BEST_HEIGHT = 137;
     /** How many blocks away a windmill still takes wind from another. */
     static final int REACH = 32;
 
     private Wind() {}
+
+    /** Not in the Nether, nor where there is no air. */
+    public static boolean blows(Level level) {
+        return level.dimensionType().hasSkyLight() && Planet.of(level) == null;
+    }
+
+    /** The most that a windmill at this height makes in clear weather, in Nm. */
+    public static int usual(int y) {
+        return power(height(y), 1, 1, 1, 1);
+    }
 
     /** A curve around the best height, down to nothing 90 blocks away. Every 7th level, like the best one, is better than the rest. */
     static double height(int y) {

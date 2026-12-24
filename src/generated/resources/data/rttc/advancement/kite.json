@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:windmill",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:kite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.kite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:kite"
+    },
+    "title": {
+      "translate": "advancements.rttc.kite.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

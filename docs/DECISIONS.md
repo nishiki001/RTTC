@@ -649,3 +649,4 @@
 - 2026-12-24: **A written blueprint** is only written over by the next size of the same machine. Filters keep only the kind of an item, never what is inside, except for a liquid.
 - 2026-12-24: **The vat seals itself** only if told to: somebody who fills it by hand decides when it is full.
 - 2026-12-24: **Embers**: every hearth can light itself again for a minute after it has run out of something. Longer would make the fire starter pointless, and none at all is a click for every load.
+- 2026-12-24: **Kite**: works like a fishing rod (the item stays in the hand, the entity is never saved), so nothing gets lost. Balloon and kite share `OnString`. It shows the height part of the wind formula only; the windmill itself tells the rest.

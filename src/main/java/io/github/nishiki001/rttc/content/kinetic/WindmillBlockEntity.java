@@ -1,12 +1,10 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
-import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.kinetic.RotorBlockEntity;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -102,7 +100,7 @@ public class WindmillBlockEntity extends RotorBlockEntity {
         Direction.Axis axis = getBlockState().getValue(RotorBlock.AXIS);
         State found = State.RUNNING;
         Factors factors = null;
-        if (!level.dimensionType().hasSkyLight() || Planet.of(level) != null) {
+        if (!Wind.blows(level)) {
             found = State.NO_WIND;
         } else {
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
