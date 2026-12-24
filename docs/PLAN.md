@@ -403,7 +403,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Kite**: a toy that shows what a windmill would make up there.
 
 **R24, a second look** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
-- [ ] A. The older systems read once more as strictly as the new ones: pipes, trains, shafts, cables.
+- [x] A. The older systems read once more as strictly as the new ones: pipes, trains, shafts, cables.
 - [x] B. **Draughts table**: real rules, played on the block itself, also against the table.
 - [x] C. **Presents**: wrap something up for a friend, who unwraps it with confetti.
 

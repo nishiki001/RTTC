@@ -291,3 +291,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it says who it is from. With a player's name from the anvil it is for that player.
 - **How to get it:** 4 paper, string and red dye make 4 sheets.
 - **Not tried by hand:** giving one to a real friend.
+
+### Trains, looked at once more
+- **What:** signals see single carts and the tail of a train far away. Trains look at the other side of a portal before they go through, also when nobody has been there for a while.
+- **Also:** a stopped train gives up its platform; a train without fuel no longer searches for its way again and again; no chunks stay loaded after a crash.
+- **Not tried by hand:** a real line with a forgotten cart.

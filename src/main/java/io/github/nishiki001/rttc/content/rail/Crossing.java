@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.AABB;
@@ -20,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 final class Crossing {
     /** How far from where a cart would come out the rails may begin: to the sides, down and up. */
     private static final int ASIDE = 3, BELOW = 3, ABOVE = 1;
+    static final String LOADING = "loading";
     private static final double RAIL_HEIGHT = 0.0625, SLOW = 0.1;
 
     private Crossing() {}
@@ -42,6 +44,10 @@ final class Crossing {
             return "no_rails";
         }
         BlockPos rail = out.rail().pos();
+        if (!there.areEntitiesLoaded(ChunkPos.asLong(rail))) { // they come later than the blocks
+            RouteSearch.load(there, rail);
+            return LOADING;
+        }
         if (!there.getEntitiesOfClass(AbstractMinecart.class, new AABB(rail).inflate(0.5)).isEmpty()) {
             return "not_free";
         }

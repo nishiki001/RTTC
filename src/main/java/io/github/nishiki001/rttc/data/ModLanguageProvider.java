@@ -140,6 +140,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.way.east", "east");
         add("message.rttc.way.west", "west");
         add("message.rttc.train.problem.no_rails", "No rails next to the portal on the other side");
+        add("message.rttc.train.problem.loading", "Looking at the other side of the portal");
         add("message.rttc.train.problem.not_free", "The rails on the other side of the portal are not free");
         add("message.rttc.schedule.next", "Next stop: %s");
         add("message.rttc.schedule.no_way", "No way leads to %s that a train knows of");
@@ -449,6 +450,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.locomotive.no_water", "It has no water");
         add("message.rttc.locomotive.no_fuel", "It has no coal");
         add("message.rttc.train.full", "This cart is coupled at both ends");
+        add("message.rttc.train.incomplete", "Some carts of this train are not loaded");
         add("message.rttc.train.nothing_near", "There is no other cart close enough");
         add("message.rttc.train.too_long", "A train can have at most %s carts");
         add("message.rttc.lift.no_floor", "There is no floor here to get out");

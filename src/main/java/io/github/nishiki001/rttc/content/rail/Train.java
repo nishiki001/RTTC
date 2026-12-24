@@ -148,6 +148,9 @@ final class Train {
         }
         double moved = advance(first);
         Locomotive pilot = pilot();
+        if (pilot == null) {
+            this.autopilot.forget(); // others may have the platform
+        }
         double speed = speed(first, moved, pilot);
         if (this.stopped) {
             this.speed = 0;
@@ -229,7 +232,7 @@ final class Train {
         if (this.stopped) {
             return 0;
         }
-        if (pilot != null) {
+        if (pilot != null && (moved > 0 || pilot.hasFuel())) { // without fuel it isn't lost
             this.autopilot.steer((ServerLevel) first.level(), first, moved);
         }
         if (this.push != 0) {

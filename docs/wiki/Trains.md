@@ -143,7 +143,7 @@ If there are no rails on the other side, or a cart stands on the first one, the 
 
 ## Signal Rail
 
-For **more than one train on the same track**. A train stops on a Signal Rail as long as another train is on the rails ahead, up to the next Signal Rail or the end. Then it goes on by itself. While it waits, the
+For **more than one train on the same track**. A train stops on a Signal Rail as long as another train or a cart is on the rails ahead, up to the next Signal Rail or the end. Then it goes on by itself. While it waits, the
 rail is red and gives a redstone signal.
 
 - It works both ways, so put one at **each end of a single track**, and trains take turns.
@@ -152,7 +152,7 @@ rail is red and gives a redstone signal.
 - **To let trains pass each other**, build two tracks side by side with a Signal Rail at both ends of each, and make one track one-way in one direction and the other one in the other. Without the arrows, trains from both sides take the shorter track, meet, and block each other.
 - The first train on a long new line may wait at the signal for a few seconds: it looks at the whole stretch once.
 - A stretch goes on behind a [portal](#through-portals) that trains have been through, so trains don't meet in it either.
-- It sees locomotives and carts on chains, not single minecarts.
+- **A single minecart counts, too**, but only while its chunk is loaded. If a signal stays red, look for a forgotten cart.
 
 ![Two trains pass each other on one-way tracks](images/train_passing.png)
 

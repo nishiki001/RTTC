@@ -161,6 +161,10 @@ public abstract class Locomotive extends PaintedCart {
         }
     }
 
+    boolean keepsLoaded(ChunkPos chunk) {
+        return this.loaded != null && this.loaded.getChessboardDistance(chunk) <= 1;
+    }
+
     private void keepLoaded(ServerLevel level, @Nullable ChunkPos center) {
         if (Objects.equals(center, this.loaded)) {
             return;

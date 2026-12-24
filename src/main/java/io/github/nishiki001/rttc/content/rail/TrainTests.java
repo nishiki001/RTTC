@@ -1,6 +1,9 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.ServerSettings;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -54,7 +57,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TrainTests {
     private static final String EMPTY = "empty";
-    private static final int Y = 2;
+    private static final int Y = 2, LONG = 160;
     private static final float EAST = -90, WEST = 90;
 
     private TrainTests() {}
@@ -380,17 +383,8 @@ public final class TrainTests {
     @GameTest(template = EMPTY, timeoutTicks = 1200, batch = "long_stretch")
     public static void signalKnowsLongStretch(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        int length = 160;
-        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 200), east = west.east(length), middle = west.east(length / 2);
-        List<ChunkPos> ends = Stream.of(west, east).flatMap(end -> ChunkPos.rangeClosed(new ChunkPos(end), 1)).toList();
-        ends.forEach(c -> level.setChunkForced(c.x, c.z, true));
-        for (int x = 0; x <= length; x++) {
-            BlockPos pos = west.east(x);
-            level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-            boolean signal = x == 3 || x == length - 3;
-            level.setBlock(pos, signal ? ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST)
-                    : Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-        }
+        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 200), east = west.east(LONG), middle = west.east(LONG / 2);
+        List<ChunkPos> ends = longLine(level, west);
         SteamLocomotive[] trains = new SteamLocomotive[2];
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(level.getChunkSource().getChunkNow(middle.getX() >> 4, middle.getZ() >> 4) == null, "the middle should not be loaded"))
@@ -816,5 +810,101 @@ public final class TrainTests {
             locomotive.kill();
             h.succeed();
         });
+    }
+
+    /** With a signal three rails from either end. Only the ends are loaded. */
+    private static List<ChunkPos> longLine(ServerLevel level, BlockPos west) {
+        List<ChunkPos> ends = Stream.of(west, west.east(LONG)).flatMap(end -> ChunkPos.rangeClosed(new ChunkPos(end), 1)).toList();
+        ends.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        for (int x = 0; x <= LONG; x++) {
+            BlockPos pos = west.east(x);
+            level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            boolean signal = x == 3 || x == LONG - 3;
+            level.setBlock(pos, signal ? ModBlocks.SIGNAL_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST)
+                    : Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, RailShape.EAST_WEST), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        return ends;
+    }
+
+    /** The last cart of a train that is past the other end is still on the stretch, behind a part that isn't loaded. */
+    @GameTest(template = EMPTY, timeoutTicks = 2400, batch = "long_tail")
+    public static void signalSeesTailFarAway(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos west = h.absolutePos(new BlockPos(0, 40, 0)).offset(0, 0, 200), middle = west.east(LONG / 2);
+        List<ChunkPos> ends = longLine(level, west);
+        AbstractMinecart[] carts = new AbstractMinecart[2];
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(level.getChunkSource().getChunkNow(middle.getX() >> 4, middle.getZ() >> 4) == null, "the middle should not be loaded"))
+                .thenExecute(() -> {
+                    for (int i = 0; i < 2; i++) {
+                        carts[i] = i == 0 ? fuelled(ModEntities.LOCOMOTIVE.get().create(level)) : EntityType.CHEST_MINECART.create(level);
+                        carts[i].setPos(Vec3.atBottomCenterOf(west.east(i == 0 ? 0 : LONG - 5)).add(0, 0.0625, 0));
+                        level.addFreshEntity(carts[i]);
+                    }
+                })
+                .thenExecuteAfter(5, () -> ((Locomotive) carts[0]).start(EAST))
+                .thenExecuteAfter(600, () -> {
+                    h.assertTrue(level.getChunkSource().getChunkNow(middle.getX() >> 4, middle.getZ() >> 4) == null, "the middle should not be loaded any more");
+                    h.assertTrue(carts[0].getX() < west.getX() + 4, "should wait");
+                    carts[1].discard();
+                })
+                .thenWaitUntil(() -> h.assertTrue(carts[0].getX() > west.getX() + 8, "should go when it is free"))
+                .thenExecute(() -> {
+                    carts[0].discard();
+                    ends.forEach(c -> level.setChunkForced(c.x, c.z, false));
+                }).thenSucceed();
+    }
+
+    /** One that was left behind holds others up. Pushed away, it doesn't, although it was the one that had entered. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void signalSeesLoneCart(GameTestHelper h) {
+        line(h);
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 2, 3, RailShape.EAST_WEST);
+        MinecartChest cart = cart(h, EntityType.CHEST_MINECART, 6, 3);
+        SteamLocomotive second = locomotive(h, 0.7, 3);
+        Signals.of(h.getLevel()).arrive(cart, h.absolutePos(new BlockPos(2, Y, 3)), Direction.EAST);
+        second.start(EAST);
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(second.blockPosition().equals(h.absolutePos(new BlockPos(2, Y, 3))), "should wait at the signal, is at " + x(h, second));
+            cart.setPos(h.absoluteVec(new Vec3(6, Y, 6.5)));
+        });
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(x(h, second) > 3.5, "should go on, is at " + x(h, second));
+            h.succeed();
+        });
+    }
+
+    /** After a crash it may have more chunks than it knows of. */
+    @GameTest(template = EMPTY, timeoutTicks = 1400, batch = "locomotive_claims")
+    public static void lostChunksAreGivenBack(GameTestHelper h) {
+        line(h);
+        SteamLocomotive locomotive = locomotive(h, 2, 3);
+        ChunkPos here = locomotive.chunkPosition(), far = new ChunkPos(here.x + 20, here.z);
+        Locomotive.TICKETS.forceChunk(h.getLevel(), locomotive, far.x, far.z, true, true);
+        Trains.in(h.getLevel()).claim(locomotive.getUUID(), LongSet.of(here.toLong(), far.toLong()));
+        locomotive.start(EAST);
+        h.runAfterDelay(1300, () -> {
+            LongSet chunks = h.getLevel().getDataStorage().get(ForcedChunksSavedData.factory(), "chunks").getEntityForcedChunks().getTickingChunks().values().stream()
+                    .collect(LongOpenHashSet::new, LongOpenHashSet::addAll, LongOpenHashSet::addAll);
+            h.assertTrue(locomotive.keepsLoaded(here) && chunks.contains(here.toLong()), "keeps what is around it");
+            h.assertFalse(chunks.contains(far.toLong()), "but not the others");
+            locomotive.discard();
+            h.succeed();
+        });
+    }
+
+    /** Nobody knows how long a train is when a part of it isn't loaded. */
+    @GameTest(template = EMPTY)
+    public static void incompleteTrainIsNotCoupled(GameTestHelper h) {
+        line(h);
+        MinecartChest cart = cart(h, EntityType.CHEST_MINECART, 2, 3), other = cart(h, EntityType.CHEST_MINECART, 3.6, 3);
+        Couplings.of(other).with(UUID.randomUUID()).save(other);
+        other.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+        MinecartChest again = EntityType.CHEST_MINECART.create(h.getLevel());
+        again.restoreFrom(other);
+        h.getLevel().addFreshEntity(again);
+        String problem = Trains.in(h.getLevel()).couple(cart);
+        h.assertTrue("incomplete".equals(problem), "should not couple, but " + problem);
+        h.succeed();
     }
 }

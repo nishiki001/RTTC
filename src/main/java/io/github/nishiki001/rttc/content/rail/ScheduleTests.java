@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -239,6 +240,52 @@ public final class ScheduleTests {
         locomotive.exchange(schedule(Schedule.Leave.SIGNAL, "platform"));
         locomotive.start(EAST);
         h.succeedWhen(() -> h.assertTrue(isAt(h, locomotive, SIDE), "should take the free one, is at " + where(h, locomotive)));
+    }
+
+    /** One that was stopped on its way doesn't keep its platform. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void stoppedTrainGivesUpPlatform(GameTestHelper h) {
+        fork(h, "given up", "given up side");
+        special(h, ModBlocks.SIGNAL_RAIL.get(), 5, 3, RailShape.EAST_WEST);
+        AbstractMinecart inTheWay = cart(h, EntityType.CHEST_MINECART, 6.4, 3);
+        SteamLocomotive locomotive = locomotive(h, 1.5, 3);
+        locomotive.exchange(schedule(Schedule.Leave.SIGNAL, "given up"));
+        locomotive.start(EAST);
+        GlobalPos platform = GlobalPos.of(h.getLevel().dimension(), h.absolutePos(END));
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(isAt(h, locomotive, new BlockPos(5, Y, 3)) && Trains.isTaken(h.getLevel().getServer(), platform, null), "should be on its way"))
+                .thenExecute(locomotive::stop)
+                .thenExecuteAfter(2, () -> h.assertFalse(Trains.isTaken(h.getLevel().getServer(), platform, null), "is free for others"))
+                .thenExecute(inTheWay::discard)
+                .thenSucceed();
+    }
+
+    /** A cart stands on the rails behind the portal, but nobody has been there for a while: its chunk comes back before the cart does. */
+    @GameTest(template = EMPTY, timeoutTicks = 3000, batch = "portal_unloaded")
+    public static void trainSeesCartInUnloadedChunk(GameTestHelper h) {
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos there = nether(h, nether);
+        rails(nether, there.east(), WAY);
+        AbstractMinecart parked = EntityType.CHEST_MINECART.create(nether);
+        parked.setPos(Vec3.atBottomCenterOf(there.east()).add(0, 0.0625, 0));
+        nether.addFreshEntity(parked);
+        for (int x = 0; x < 6; x++) {
+            rail(h, x, 3, RailShape.EAST_WEST);
+        }
+        portal(h.getLevel(), h.absolutePos(new BlockPos(6, Y, 3)));
+        SteamLocomotive locomotive = locomotive(h, 1.5, 3);
+        keep(nether, there, false);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertFalse(nether.areEntitiesLoaded(ChunkPos.asLong(there)), "nobody is there"))
+                .thenExecute(() -> locomotive.start(EAST))
+                .thenWaitUntil(() -> h.assertTrue(locomotive.isRemoved() || "not_free".equals(Trains.problem(locomotive)), "should come to the portal, " + Trains.problem(locomotive)))
+                .thenExecute(() -> {
+                    h.assertFalse(locomotive.isRemoved(), "should see the cart");
+                    carts(nether, there).forEach(Entity::discard);
+                })
+                .thenWaitUntil(() -> h.assertTrue(locomotive.isRemoved(), "should go through now"))
+                .thenExecute(() -> carts(nether, there).forEach(Entity::discard))
+                .thenSucceed();
     }
 
     /** Full means every slot, and a locomotive's own fuel doesn't count. */

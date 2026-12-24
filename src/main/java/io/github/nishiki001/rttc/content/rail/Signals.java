@@ -20,9 +20,11 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,6 +48,7 @@ final class Signals extends SavedData {
                 BlockPos.CODEC.fieldOf("signal").forGetter(End::signal), Direction.CODEC.fieldOf("side").forGetter(End::side)).apply(i, End::new));
     }
 
+    private static final EntityTypeTest<Entity, AbstractMinecart> CARTS = EntityTypeTest.forClass(AbstractMinecart.class);
     private static final Codec<Map<UUID, End>> ENTERED = Codec.unboundedMap(UUIDUtil.STRING_CODEC, End.CODEC);
     private static final Codec<List<List<End>>> LINKS = End.CODEC.listOf().listOf();
 
@@ -132,6 +135,7 @@ final class Signals extends SavedData {
                 return null;
             }
             addLinked(stretch.ends);
+            stretch.lookFromEnds(level, MOST_RAILS); // the last carts of a train that is past the other end may still be there
         }
         return stretch;
     }
@@ -169,12 +173,16 @@ final class Signals extends SavedData {
     private boolean isFree(ServerLevel level, List<AbstractMinecart> train, Stretch stretch) {
         Set<UUID> own = new HashSet<>();
         train.forEach(c -> own.add(c.getUUID()));
-        for (Map.Entry<UUID, End> entry : this.entered.entrySet()) {
+        for (Map.Entry<UUID, End> entry : List.copyOf(this.entered.entrySet())) {
             if (stretch.ends.contains(entry.getValue()) && !own.contains(entry.getKey())) {
-                return false;
+                if (level.getEntity(entry.getKey()) instanceof AbstractMinecart cart && Trains.trainOf(cart).isEmpty() && !stretch.rails.contains(cart.getCurrentRailPosition())) {
+                    remove(cart); // uncoupled, and pushed away since
+                } else {
+                    return false;
+                }
             }
         }
-        return Trains.in(level).carts().noneMatch(c -> !own.contains(c.getUUID()) && stretch.rails.contains(c.getCurrentRailPosition()));
+        return level.getEntities(CARTS, c -> !own.contains(c.getUUID()) && stretch.rails.contains(c.getCurrentRailPosition())).isEmpty();
     }
 
     /** The cart doesn't exist any more. */
@@ -256,6 +264,16 @@ final class Signals extends SavedData {
                 complete &= seen;
             }
             return complete && this.open.isEmpty();
+        }
+
+        /** Also at what is loaded behind its other ends. */
+        private void lookFromEnds(ServerLevel level, int most) {
+            for (End end : List.copyOf(this.ends)) {
+                if (isLoaded(level, end.signal, false)) {
+                    visit(level, end.signal, end.side, false);
+                }
+            }
+            look(level, most, false);
         }
 
         /** Looks at what is next to a rail on one side. Returns false if that isn't loaded. */

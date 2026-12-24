@@ -49,7 +49,7 @@ public final class Trains {
     /** The same for a locomotive that kept chunks loaded, after the world has started. */
     private static final int CLAIM_PATIENCE = 1200;
     /** Ticks until a train tries again to get through a portal. */
-    private static final int TRY_PORTAL = 60;
+    private static final int TRY_PORTAL = 60, TRY_SOON = 10;
 
     private final ServerLevel level;
     private final Map<AbstractMinecart, Train> byCart = new IdentityHashMap<>();
@@ -157,15 +157,22 @@ public final class Trains {
 
     /** Chunk tickets and entities are saved apart, so after a crash one may be left without the other. */
     void check(TicketHelper tickets) {
-        tickets.getEntityTickets().forEach((owner, chunks) -> this.claims.put(owner, new LongOpenHashSet(chunks.ticking())));
+        tickets.getEntityTickets().forEach((owner, chunks) -> claim(owner, chunks.ticking()));
+    }
+
+    void claim(UUID owner, LongSet chunks) {
+        this.claims.put(owner, new LongOpenHashSet(chunks));
     }
 
     private void tick() {
         if (!this.claims.isEmpty() && ++this.claimedFor >= CLAIM_PATIENCE) {
             this.claims.forEach((owner, chunks) -> {
-                if (this.level.getEntity(owner) == null) {
-                    chunks.forEach(c -> Locomotive.TICKETS.forceChunk(this.level, owner, ChunkPos.getX(c), ChunkPos.getZ(c), false, true));
-                }
+                Locomotive engine = this.level.getEntity(owner) instanceof Locomotive found ? found : null;
+                chunks.forEach(c -> {
+                    if (engine == null || !engine.keepsLoaded(new ChunkPos(c))) {
+                        Locomotive.TICKETS.forceChunk(this.level, owner, ChunkPos.getX(c), ChunkPos.getZ(c), false, true);
+                    }
+                });
             });
             this.claims.clear();
         }
@@ -186,7 +193,7 @@ public final class Trains {
             for (Train train : ready) {
                 String problem = this.trains.contains(train) ? Crossing.cross(this, this.level, train) : null;
                 if (problem != null) {
-                    train.waitAtPortal(problem, TRY_PORTAL);
+                    train.waitAtPortal(problem, problem.equals(Crossing.LOADING) ? TRY_SOON : TRY_PORTAL);
                 }
             }
         }
@@ -291,6 +298,11 @@ public final class Trains {
         }
     }
 
+    private boolean isIncomplete(AbstractMinecart cart) {
+        Train train = this.byCart.get(cart);
+        return train != null && train.incomplete;
+    }
+
     private int size(AbstractMinecart cart) {
         Train train = this.byCart.get(cart);
         return train == null ? 1 : train.carts.size();
@@ -313,6 +325,9 @@ public final class Trains {
         }
         if (closest == null) {
             return "nothing_near";
+        }
+        if (isIncomplete(cart) || isIncomplete(closest)) {
+            return "incomplete";
         }
         if (size(cart) + size(closest) > Train.MOST) {
             return "too_long";
