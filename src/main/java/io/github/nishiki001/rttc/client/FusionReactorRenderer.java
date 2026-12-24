@@ -14,12 +14,12 @@ import org.joml.Matrix4f;
 
 /** The plasma: a ring that glows and trembles, seen through the windows. */
 final class FusionReactorRenderer extends MovingPartRenderer<FusionReactorBlockEntity> {
-    private static final int SEGMENTS = 32, SIDES = 6, DISTANCE = 128;
+    private static final int SEGMENTS = 48, SIDES = 8, DISTANCE = 128;
 
     /** One in the other, from the outside in. */
     private record Layer(float radius, float red, float green, float blue, float alpha) {}
 
-    private static final Layer[] LAYERS = {new Layer(0.44F, 0.55F, 0.12F, 0.95F, 0.3F), new Layer(0.3F, 1, 0.3F, 0.8F, 0.5F), new Layer(0.14F, 1, 0.9F, 1, 0.9F)};
+    private static final Layer[] LAYERS = {new Layer(1.3F, 0.55F, 0.12F, 0.95F, 0.3F), new Layer(0.85F, 1, 0.3F, 0.8F, 0.5F), new Layer(0.4F, 1, 0.9F, 1, 0.9F)};
 
     FusionReactorRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -33,7 +33,7 @@ final class FusionReactorRenderer extends MovingPartRenderer<FusionReactorBlockE
         int far = FusionReactorBlock.RADIUS + 2;
         float time = Math.floorMod(reactor.getLevel().getGameTime(), 24000L) + partialTick;
         pose.pushPose();
-        pose.translate(0.5 + far * back.getStepX(), 1.5, 0.5 + far * back.getStepZ());
+        pose.translate(0.5 + far * back.getStepX(), 2.5, 0.5 + far * back.getStepZ());
         Matrix4f matrix = pose.last().pose();
         VertexConsumer buffer = buffers.getBuffer(RenderType.lightning());
         for (Layer layer : LAYERS) {
@@ -74,6 +74,6 @@ final class FusionReactorRenderer extends MovingPartRenderer<FusionReactorBlockE
 
     @Override
     public AABB getRenderBoundingBox(FusionReactorBlockEntity reactor) {
-        return new AABB(reactor.getBlockPos()).inflate(2 * FusionReactorBlock.RADIUS + 4, 3, 2 * FusionReactorBlock.RADIUS + 4);
+        return new AABB(reactor.getBlockPos()).inflate(2 * FusionReactorBlock.RADIUS + 4, 6, 2 * FusionReactorBlock.RADIUS + 4);
     }
 }

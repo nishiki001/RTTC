@@ -1167,9 +1167,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOADING_STATION).pattern("SHS").pattern("ACA").pattern("SHS").define('S', ModTags.STEEL_PLATES).define('H', Items.HOPPER).define('A', ModBlocks.ACTUATOR)
                 .define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_actuator", has(ModBlocks.ACTUATOR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TITANIUM_SHELL, 4).pattern(" T ").pattern("TMT").pattern(" T ").define('T', ModTags.TITANIUM_PLATES).define('M', ModBlocks.MACHINE_CASING)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TITANIUM_SHELL, 16).pattern(" T ").pattern("TMT").pattern(" T ").define('T', ModTags.TITANIUM_PLATES).define('M', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_COIL, 4).pattern(" N ").pattern("TWT").pattern(" N ").define('N', ModTags.NIOBIUM_PLATES).define('T', ModTags.TIN_INGOTS).define('W', ModBlocks.WINDING)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_COIL, 8).pattern(" N ").pattern("TWT").pattern(" N ").define('N', ModTags.NIOBIUM_PLATES).define('T', ModTags.TIN_INGOTS).define('W', ModBlocks.WINDING)
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.EXPORT_DEPOT).pattern("SCS").pattern("POP").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('P', ModItems.TREATED_PLANKS).define('O', ModItems.PARCEL_OFFICE).unlockedBy("has_office", has(ModItems.PARCEL_OFFICE)).save(output);

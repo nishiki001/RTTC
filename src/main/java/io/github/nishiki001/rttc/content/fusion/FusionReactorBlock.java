@@ -28,9 +28,9 @@ import net.minecraft.world.phys.BlockHitResult;
 public class FusionReactorBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** From the middle of the ring to where the plasma is. */
-    public static final int RADIUS = 4;
+    public static final int RADIUS = 8;
     /** How far the ring reaches from its middle, in blocks. */
-    private static final int REACH = 5, LAYERS = 4;
+    private static final int REACH = 10, LAYERS = 7;
     public static final MultiblockPattern PATTERN = pattern();
 
     public FusionReactorBlock(Properties properties) {
@@ -42,12 +42,12 @@ public class FusionReactorBlock extends FacingElectricBlock implements Multibloc
     private static MultiblockPattern pattern() {
         MultiblockPattern.Builder pattern = MultiblockPattern.builder();
         for (int y = 0; y < LAYERS; y++) {
-            String[] rows = new String[2 * REACH + 2];
+            String[] rows = new String[2 * REACH + 1];
             for (int row = 0; row < rows.length; row++) {
                 StringBuilder symbols = new StringBuilder();
                 for (int x = -REACH; x <= REACH; x++) {
                     int z = row - REACH; // to the front
-                    symbols.append(y == 0 && x == 0 && z > REACH ? 'C' : part(x, y, z));
+                    symbols.append(y == 0 && x == 0 && z == REACH ? 'C' : part(x, y, z));
                 }
                 rows[row] = symbols.toString();
             }
@@ -57,23 +57,23 @@ public class FusionReactorBlock extends FacingElectricBlock implements Multibloc
                 .wall('H', ModBlocks.TITANIUM_SHELL, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.BANK_TERMINAL)).build();
     }
 
-    /** The ring is three wide and three high, and hollow. */
+    /** The ring is five wide and five high without its edges, and hollow. The column goes above it. */
     private static char part(int x, int y, int z) {
         double far = Math.sqrt(x * x + z * z);
-        if (far <= 1) {
+        if (far < 1.5) {
             return 'N';
         }
-        if (y > 2 || far < RADIUS - 1.5 || far >= RADIUS + 1.5) {
+        int out = (int) Math.round(far - RADIUS), up = y - 2; // from the middle of the plasma
+        if (Math.max(Math.abs(out), Math.abs(up)) > 2 || Math.abs(out) == 2 && Math.abs(up) == 2) {
             return ' ';
         }
-        boolean outside = far >= RADIUS + 0.5, inside = far < RADIUS - 0.5;
-        if (y == 1 && !outside && !inside) {
+        if (Math.abs(out) < 2 && Math.abs(up) < 2) {
             return '.';
         }
         if (x == 0 || z == 0 || Math.abs(x) == Math.abs(z)) {
             return 'N';
         }
-        return y == 0 && outside ? 'H' : y == 1 && outside || y == 2 && !outside && !inside ? 'G' : 'S';
+        return up == -2 && out == 1 ? 'H' : out == 2 && up >= 0 || up == 2 && out == 0 ? 'G' : 'S';
     }
 
     @Override

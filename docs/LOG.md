@@ -18,9 +18,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 
 
 ### Fusion Reactor
-- **What:** the last power plant: a hollow ring, 11 blocks across, with pink plasma that you see through the windows. 4 MW out of deuterium (from water), lithium and liquid nitrogen. To light it you have to send 8 MJ quickly, from a battery bank, a lightning strike or three ordinary terminals. It can't explode, it just goes out and says why.
+- **What:** the last power plant: a huge hollow ring, 21 blocks across, with pink plasma that you see through the windows. 4 MW out of deuterium (from water), lithium and liquid nitrogen. To light it you have to send 8 MJ quickly, from a battery bank, a lightning strike or three ordinary terminals. It can't explode, it just goes out and says why.
 - **Also:** the Electrolyzer has a button to keep deuterium instead of oxygen, five times as much on Mars. Helium is left over (no use for it yet).
-- **How to get it:** niobium from Mars: 36 plates for the coils, 96 titanium plates for the shell.
+- **How to get it:** niobium from Mars: 38 plates for the coils, 94 titanium plates for the shell.
 - **Not tried by hand:** a whole fuel supply running for hours. (A strike of lightning lights it: a test does it.)
 
 ### Loading Station

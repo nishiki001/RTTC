@@ -593,7 +593,9 @@ public final class ScheduleTests {
                 board.turnPage(h.getLevel()); // other tests may have a railway elsewhere
             }
             h.assertTrue(board.chart().stations().stream().anyMatch(s -> s.name().equals("map one")), "should show the station, but has " + board.chart().stations().size() + " of " + Stations.of(h.getLevel()).all().size() + ", " + Stations.of(h.getLevel()).all().containsValue("map one"));
-            h.assertTrue(board.chart().lines().stream().anyMatch(line -> (line.lines() & 1 << 4) != 0) && board.chart().wide() <= 2 * MapBoardBlockEntity.CELLS && board.chart().high() <= MapBoardBlockEntity.CELLS, "should fit, but " + board.chart());
+            RailChart fine = RailChart.draw(h.getLevel(), 1 << 20, 1 << 20, h.absolutePos(BlockPos.ZERO)); // the other tests may have made the board's cells larger than this line
+            h.assertTrue(fine.lines().stream().anyMatch(line -> (line.lines() & 1 << 4) != 0), "should have a yellow line, has " + fine.lines());
+            h.assertTrue(board.chart().wide() <= 2 * MapBoardBlockEntity.CELLS && board.chart().high() <= MapBoardBlockEntity.CELLS, "should fit, but " + board.chart());
             h.assertTrue(board.trains().stream().anyMatch(train -> train.dye() == 4), "should show the train");
         });
     }

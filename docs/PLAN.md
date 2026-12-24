@@ -438,7 +438,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **Our own discs** for the phonograph, only from the Export Depot. "Jetstream!" by Dimrain47 only with the artist's permission (its page: "Please contact me if you would like to use this in a project").
 - [x] F. **Display board** as a split-flap board: white letters on black plastic that flip over. **Rail map** as a plain graphic screen: black, coloured lines, zoom.
 - [x] G. **Grand Apiary:** a larger screen with two sliders, temperature (blue to red) and humidity (yellow to green), instead of the climate button.
-- [ ] H. **Fusion reactor** with a clearly larger radius.
+- [x] H. **Fusion reactor** with a clearly larger radius.
 - [ ] I. **Dam** reworked: a huge wheel on a horizontal axis, water pouring over it, mist.
 - [ ] J. **Wind turbine** gives kinetic power, and an alternator makes electricity of it (Claude's call).
 - [ ] K. **Geothermal power:** a deep bore with a heat exchanger, water pumped down comes back as steam for a turbine.

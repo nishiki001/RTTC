@@ -29,7 +29,7 @@ public final class FusionTests {
     private static final IFluidHandler.FluidAction DO = IFluidHandler.FluidAction.EXECUTE;
     private static final BlockPos AT = new BlockPos(3, 40, -2);
     /** In the outer row, next to the coils in front. */
-    private static final BlockPos TERMINAL = AT.south().west(), HATCH = AT.south().east(), FAR = AT.south(11).east(), ITEMS = AT.south(5).east(5);
+    private static final BlockPos TERMINAL = AT.south().west(), HATCH = AT.south().east(), FAR = AT.south(19).east(), ITEMS = AT.south(9).east(9);
 
     private FusionTests() {}
 
@@ -55,11 +55,11 @@ public final class FusionTests {
     }
 
     private static void remove(GameTestHelper h) {
-        BlockPos.betweenClosed(AT.offset(-5, 0, 0), AT.offset(5, 3, 11)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        BlockPos.betweenClosed(AT.offset(-10, 0, 0), AT.offset(10, 6, 20)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
     }
 
     /** It takes the jolt through its terminal, burns, and gives power out through the same one. */
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "fusion_1")
     public static void fusionIgnitesAndGivesPower(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
         reactor.startOrStop();
@@ -84,7 +84,7 @@ public final class FusionTests {
     }
 
     /** 200 kW never get it hot, so after a minute it gives up. */
-    @GameTest(template = "empty", timeoutTicks = 1400)
+    @GameTest(template = "empty", timeoutTicks = 1400, batch = "fusion_2")
     public static void fusionNeedsAJolt(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
         reactor.startOrStop();
@@ -102,14 +102,14 @@ public final class FusionTests {
     }
 
     /** Three of them do, although a fourth has no cable. */
-    @GameTest(template = "empty", timeoutTicks = 700)
+    @GameTest(template = "empty", timeoutTicks = 700, batch = "fusion_3")
     public static void fusionIgnitesOnOrdinaryCables(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
-        BlockPos[] places = {TERMINAL, AT.south(11).west(), AT.south(5).west(5)};
+        BlockPos[] places = {TERMINAL, AT.south(19).west(), AT.south(9).west(9)};
         for (BlockPos pos : places) {
             h.setBlock(pos, ModBlocks.BANK_TERMINAL.get());
         }
-        h.setBlock(AT.south(7).west(5), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(AT.south(11).west(9), ModBlocks.BANK_TERMINAL.get());
         reactor.startOrStop();
         h.assertTrue(reactor.terminals() == 4, "should find all four, not " + reactor.terminals());
         h.onEachTick(() -> {
@@ -129,7 +129,7 @@ public final class FusionTests {
     }
 
     /** Without cold, fuel or a wall it goes out, and nothing around it breaks. With nobody to take the power it needs only a tenth of the fuel. */
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "fusion_4")
     public static void fusionGoesOutSafely(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
         burn(reactor);
@@ -142,7 +142,7 @@ public final class FusionTests {
             h.assertTrue(terminal(h).superPort().available() > 0, "what it has made is still there");
             reactor.nitrogen.setFluid(new FluidStack(ModFluids.LIQUID_NITROGEN, 4000));
             burn(reactor);
-            h.setBlock(AT.south(6).above(3), Blocks.AIR); // the top of the column
+            h.setBlock(AT.south(10).above(6), Blocks.AIR); // the top of the column
         }).thenExecuteAfter(25, () -> {
             h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.OFF, "out with a broken wall");
             h.assertTrue(terminal(h).superPort().available() == 0 && h.getBlockState(AT.south()).is(ModBlocks.FUSION_COIL), "and nothing exploded");
@@ -156,7 +156,7 @@ public final class FusionTests {
     }
 
     /** Also the hatch at the back, which is too far away to find its controller by itself. */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "fusion_5")
     public static void fusionHatchesWork(GameTestHelper h) {
         FusionReactorBlockEntity reactor = build(h);
         h.runAfterDelay(110, () -> {
@@ -176,7 +176,7 @@ public final class FusionTests {
     }
 
     /** One strike of a large tower lights it even with copper coils, as the wiki says; one of a medium tower doesn't with the best ones. */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "fusion_6")
     public static void lightningLightsIt(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
         BlockPos near = TERMINAL.north(), next = near.north(), end = next.north();

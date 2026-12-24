@@ -46,7 +46,7 @@ You may already have all of this from a [lightning tower](Lightning.md).
 
 ![The plasma behind the windows](images/fusion.png)
 
-The **[Fusion Reactor](Fusion.md)** is a ring, 11 blocks across. Most of the work is its shell: about **100 titanium plates**, a good dozen flights of the large rocket. Or build a small base on the Moon: a [Quarry](Electricity.md#quarry) digs the dust, and the Return Capsule sends **27 stacks** of it along [with each rocket](Moon.md#freight), enough for all of them at once. Then:
+The **[Fusion Reactor](Fusion.md)** is a ring, 21 blocks across. Most of the work is its shell: about **100 titanium plates**, a good dozen flights of the large rocket. Or build a small base on the Moon: a [Quarry](Electricity.md#quarry) digs the dust, and the Return Capsule sends **27 stacks** of it along [with each rocket](Moon.md#freight), enough for all of them at once. Then:
 
 1. Deuterium from five electrolyzers with water, lithium from clay, nitrogen from the freezer.
 2. Press **Ignite** while the full battery bank is connected.

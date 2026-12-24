@@ -10,20 +10,22 @@ You need [niobium](Mars.md#niobium) for its coils, so go to **Mars** first.
 
 ![Fusion Reactor](images/structures/fusion_reactor.png)
 
-A hollow ring, 11 blocks across and 3 high, with a column of coils in its middle:
+**It is huge:** a hollow ring, 21 blocks across and 5 high, with a column of coils in its middle that is 3 x 3 and 7 high:
 
-- 72 **Niobium-Tin Coils**
-- 96 **Titanium Shells**
-- 48 **Hardened Glass** (or Glass), the windows
+- 151 **Niobium-Tin Coils**
+- 376 **Titanium Shells**
+- 136 **Hardened Glass** (or Glass), the windows
 - the **Fusion Reactor** in front, which knows when something is missing
 
-In the **lowest layer**, on the outside, any shell can be something else:
+A [Builder](Electricity.md#blueprint-and-builder) puts it up from a chest, if you don't want to climb around on it.
+
+The ring begins right behind the Fusion Reactor. In the **lowest layer**, on the outside, any shell can be something else:
 
 - **Bank Terminals**: power goes in and out here. At least one.
 - **Fluid Hatches** for deuterium and liquid nitrogen. Each takes both, and gives helium.
 - An **Item Hatch** for lithium, if you don't want to put it in by hand.
 
-**Titanium Shell** (makes 4)
+**Titanium Shell** (makes 16)
 
 | | | |
 |---|---|---|
@@ -31,7 +33,7 @@ In the **lowest layer**, on the outside, any shell can be something else:
 | Titanium Plate | Machine Casing | Titanium Plate |
 | | Titanium Plate | |
 
-**Niobium-Tin Coil** (makes 4)
+**Niobium-Tin Coil** (makes 8)
 
 | | | |
 |---|---|---|
