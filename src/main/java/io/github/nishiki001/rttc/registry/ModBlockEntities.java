@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.music.SequencerBlockEntity;
+import io.github.nishiki001.rttc.content.music.SpeakerBlockEntity;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.CoolingTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
@@ -257,6 +258,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ShearerBlockEntity::new, ModBlocks.SHEARER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhonographBlockEntity>> PHONOGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("phonograph",
             () -> BlockEntityType.Builder.of(PhonographBlockEntity::new, ModBlocks.PHONOGRAPH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpeakerBlockEntity>> SPEAKER = ModRegistries.BLOCK_ENTITY_TYPES.register("speaker",
+            () -> BlockEntityType.Builder.of(SpeakerBlockEntity::new, ModBlocks.SPEAKER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ToyTrainBlockEntity>> TOY_TRAIN = ModRegistries.BLOCK_ENTITY_TYPES.register("toy_train",
             () -> BlockEntityType.Builder.of(ToyTrainBlockEntity::new, ModBlocks.TOY_RAILS.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SequencerBlockEntity>> SEQUENCER = ModRegistries.BLOCK_ENTITY_TYPES.register("sequencer",

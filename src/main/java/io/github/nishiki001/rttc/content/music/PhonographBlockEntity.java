@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.music;
 
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +22,9 @@ import net.minecraft.world.ticks.ContainerSingleItem;
 /** Holds one record. The music itself is vanilla's jukebox player; speakers get the same events. */
 public class PhonographBlockEntity extends BlockEntity implements ContainerSingleItem.BlockContainerSingleItem, Speakers.Player {
     private ItemStack record = ItemStack.EMPTY;
+    /** Whether a signal keeps it quiet; null if it has to look again. */
+    @Nullable
+    private Boolean off;
     private final JukeboxSongPlayer player = new JukeboxSongPlayer(this::setChanged, getBlockPos());
     private final Speakers speakers = new Speakers(getBlockPos());
 
@@ -30,8 +34,10 @@ public class PhonographBlockEntity extends BlockEntity implements ContainerSingl
 
     /** Only while there is a record. When the chunk comes back, it begins again, because nobody there heard the beginning. */
     void serverTick(ServerLevel level) {
-        boolean off = level.hasNeighborSignal(this.worldPosition);
-        if (off) {
+        if (this.off == null) {
+            this.off = level.hasNeighborSignal(this.worldPosition);
+        }
+        if (this.off) {
             stop();
         } else if (!this.player.isPlaying()) {
             JukeboxSong.fromStack(level.registryAccess(), this.record).ifPresent(song -> play(level, song));
@@ -50,6 +56,10 @@ public class PhonographBlockEntity extends BlockEntity implements ContainerSingl
             this.player.stop(level, getBlockState());
             this.speakers.forEach(level, pos -> level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0));
         }
+    }
+
+    void lookForSignal() {
+        this.off = null;
     }
 
     @Override

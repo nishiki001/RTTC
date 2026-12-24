@@ -7,17 +7,15 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.nishiki001.rttc.network.LinePayload;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
@@ -25,13 +23,13 @@ import org.joml.Vector3f;
 
 /** What the line tester lights up: the line itself and the machines on it, seen through everything. */
 final class LineRenderer {
-    private static final int TICKS = 200, FADE = 20;
+    private static final int MILLIS = 10_000, FADE = 1000;
     private static final float LINE = 0.05F, EDGE = 0.02F;
 
     /** From one place to another, close to the first line's origin, so that floats are enough far out. */
     private record Beam(Vector3f from, Vector3f to) {}
 
-    private record Lit(ClientLevel level, BlockPos origin, List<Beam> line, List<Beam> machines, long until) {}
+    private record Lit(ClientLevel level, BlockPos origin, List<Beam> line, List<Beam> machines, long until) {} // until is real time: the level's is corrected by the server now and then
 
     @Nullable
     private static Lit lit;
@@ -55,21 +53,18 @@ final class LineRenderer {
             return;
         }
         BlockPos origin = payload.parts().getFirst();
-        Set<BlockPos> parts = new HashSet<>(payload.parts());
         List<Beam> line = new ArrayList<>(), machines = new ArrayList<>();
         for (BlockPos part : payload.parts()) {
             Vector3f middle = middle(part, origin);
             line.add(new Beam(new Vector3f(middle).sub(0, 0.1F, 0), new Vector3f(middle).add(0, 0.1F, 0))); // also seen if it is alone
-            for (Direction side : new Direction[] {Direction.EAST, Direction.UP, Direction.SOUTH}) {
-                if (parts.contains(part.relative(side))) {
-                    line.add(new Beam(middle, middle(part.relative(side), origin)));
-                }
-            }
+        }
+        for (int i = 0; i + 1 < payload.links().size(); i += 2) {
+            line.add(new Beam(middle(payload.parts().get(payload.links().get(i)), origin), middle(payload.parts().get(payload.links().get(i + 1)), origin)));
         }
         for (BlockPos machine : payload.machines()) {
             edges(machines, middle(machine, origin));
         }
-        lit = new Lit(level, origin, line, machines, level.getGameTime() + TICKS);
+        lit = new Lit(level, origin, line, machines, Util.getMillis() + MILLIS);
     }
 
     private static Vector3f middle(BlockPos pos, BlockPos origin) {
@@ -91,8 +86,8 @@ final class LineRenderer {
         if (lit == null || event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             return;
         }
-        long left = lit.until - lit.level.getGameTime();
-        if (lit.level != Minecraft.getInstance().level || left <= 0 || left > TICKS) {
+        long left = lit.until - Util.getMillis();
+        if (lit.level != Minecraft.getInstance().level || left <= 0) {
             lit = null;
             return;
         }

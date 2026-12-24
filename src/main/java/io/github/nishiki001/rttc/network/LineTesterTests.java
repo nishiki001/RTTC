@@ -48,7 +48,8 @@ public final class LineTesterTests {
         h.assertTrue(line != null && Set.copyOf(line.places()).equals(Set.of(h.absolutePos(FIRST), h.absolutePos(FIRST.east()), h.absolutePos(FIRST.east(2)))), "should be the three cables");
         h.assertTrue(line.machines().equals(List.of(h.absolutePos(FIRST.west()))), "only the accumulator is on it, found " + line.machines());
         h.assertTrue(LineTesterItem.at(h.getLevel(), h.absolutePos(FIRST.above())) == null, "a chest is no line");
-        LinePayload sent = new LinePayload(line.places(), line.machines());
+        h.assertTrue(line.links().size() == 4, "two links between three cables, not " + line.links());
+        LinePayload sent = new LinePayload(line.places(), line.links(), line.machines());
         ByteBuf buffer = Unpooled.buffer();
         LinePayload.CODEC.encode(buffer, sent);
         h.assertTrue(LinePayload.CODEC.decode(buffer).equals(sent), "should arrive as it was sent");
@@ -63,8 +64,8 @@ public final class LineTesterTests {
         ServerPlayer player = h.makeMockServerPlayerInLevel();
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.LINE_TESTER.toStack());
         h.assertTrue(use(h, player, FIRST.above()) == InteractionResult.PASS, "nothing to test in stone");
-        h.assertTrue(use(h, player, FIRST) == InteractionResult.SUCCESS, "should test the pipe");
-        h.assertTrue(use(h, player, FIRST) == InteractionResult.PASS, "not again at once");
+        h.assertTrue(use(h, player, FIRST) == InteractionResult.CONSUME && player.getCooldowns().isOnCooldown(ModItems.LINE_TESTER.get()), "should test the pipe");
+        h.assertTrue(use(h, player, FIRST) == InteractionResult.CONSUME, "not again at once, but nothing else either");
         player.disconnect();
         h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();

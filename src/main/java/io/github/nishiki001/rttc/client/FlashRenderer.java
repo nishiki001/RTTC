@@ -48,7 +48,7 @@ final class FlashRenderer {
             return;
         }
         long now = Minecraft.getInstance().level.getGameTime();
-        BOLTS.removeIf(bolt -> now >= bolt.until || bolt.until > now + TICKS); // the latter is from another level
+        BOLTS.removeIf(bolt -> now >= bolt.until || bolt.until > now + 10 * TICKS); // the latter is from another level
         Vec3 camera = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
         pose.pushPose();

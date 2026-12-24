@@ -152,8 +152,9 @@ public final class MusicTests {
             List<BlockPos> heard = new ArrayList<>();
             copy.forEach(h.getLevel(), heard::add);
             h.assertTrue(heard.equals(List.of(h.absolutePos(speaker))), "should remember where it is");
-            h.assertTrue(!copy.add(h.getLevel(), at.above(Speakers.RANGE)), "too far away");
+            h.assertTrue(!copy.add(h.getLevel(), new SpeakerBlockEntity(at.above(Speakers.RANGE), ModBlocks.SPEAKER.get().defaultBlockState())), "too far away");
             h.setBlock(speaker, Blocks.AIR);
+            h.setBlock(speaker, ModBlocks.SPEAKER.get().defaultBlockState().setValue(SpeakerBlock.FACING, Direction.UP)); // another one, which plays nothing
             phonograph.speakers().forEach(h.getLevel(), gone -> h.fail("there is none any more"));
             h.assertTrue(phonograph.speakers().size() == 0, "should forget it");
             h.succeed();
@@ -183,7 +184,7 @@ public final class MusicTests {
         BlockPos pos = new BlockPos(3, 2, 3), speaker = new BlockPos(5, 2, 3);
         SequencerBlockEntity sequencer = sequencer(h, pos);
         h.setBlock(speaker, ModBlocks.SPEAKER.get().defaultBlockState().setValue(SpeakerBlock.FACING, Direction.UP));
-        h.assertTrue(sequencer.speakers().add(h.getLevel(), h.absolutePos(speaker)), "should fit");
+        h.assertTrue(sequencer.speakers().add(h.getLevel(), h.<SpeakerBlockEntity>getBlockEntity(speaker)), "should fit");
         Tune tune = Tune.EMPTY.at(Tune.FASTEST);
         for (int step = 0; step < Tune.STEPS; step++) {
             tune = tune.with(0, step);

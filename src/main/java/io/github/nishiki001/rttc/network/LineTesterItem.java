@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.network;
 
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
+import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
+import io.github.nishiki001.rttc.electric.CableBlock;
+import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import java.util.List;
@@ -10,9 +14,11 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -24,23 +30,34 @@ public class LineTesterItem extends Item {
         super(properties.stacksTo(1));
     }
 
-    /** Before the block does something itself. */
+    /** Before the block does something itself, and on both sides, or the other hand would do something as well. */
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        if (!(context.getLevel() instanceof ServerLevel level) || !(context.getPlayer() instanceof ServerPlayer player) || player.getCooldowns().isOnCooldown(this)) {
+        Block block = context.getLevel().getBlockState(context.getClickedPos()).getBlock();
+        Player player = context.getPlayer();
+        if (player == null || !(block instanceof KineticPart || block instanceof CableBlock || block instanceof FluidPipeBlock || block instanceof RedstoneCableBlock)) {
             return InteractionResult.PASS;
         }
-        BlockNetwork network = at(level, context.getClickedPos());
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResult.CONSUME;
+        }
+        if (context.getLevel() instanceof ServerLevel level && player instanceof ServerPlayer server) {
+            show(level, context.getClickedPos(), server);
+        }
+        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    private void show(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        BlockNetwork network = at(level, pos);
         if (network == null) {
-            return InteractionResult.PASS;
+            return;
         }
-        LinePayload line = new LinePayload(network.places(), network.machines());
-        player.displayClientMessage(describe(level, context.getClickedPos(), network, line.machines().size()), true);
+        LinePayload line = new LinePayload(network.places(), network.links(), network.machines());
+        player.displayClientMessage(describe(level, pos, network, line.machines().size()), true);
         if (player.connection.hasChannel(LinePayload.TYPE)) {
             PacketDistributor.sendToPlayer(player, line);
         }
         player.getCooldowns().addCooldown(this, COOLDOWN);
-        return InteractionResult.SUCCESS;
     }
 
     /** Whatever line has a part there, or null. */

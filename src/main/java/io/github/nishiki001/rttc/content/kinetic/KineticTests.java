@@ -30,6 +30,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -453,11 +454,12 @@ public final class KineticTests {
     @GameTest(template = EMPTY)
     public static void sawTakesThrownLogsOnly(GameTestHelper h) {
         SawBlockEntity saw = saw(h, 3);
-        h.spawnItem(Items.STICK, 3.5F, Y + 1.2F, Z + 0.5F);
+        ItemEntity stick = h.spawnItem(Items.STICK, 3.5F, Y + 1.2F, Z + 0.5F);
         h.spawnItem(Items.SPRUCE_LOG, 3.5F, Y + 1.2F, Z + 0.5F);
         h.succeedWhen(() -> {
             h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).is(Items.SPRUCE_LOG), "the log should go in");
-            h.assertItemEntityPresent(Items.STICK, at(3).above(), 2);
+            h.assertTrue(stick.isAlive() && stick.position().closerThan(h.absoluteVec(at(3).above().getCenter()), 2),
+                    "the stick should stay, but is " + stick.getRemovalReason() + " at " + h.relativeVec(stick.position()));
         });
     }
 

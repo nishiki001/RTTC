@@ -97,6 +97,13 @@ public class PhonographBlock extends TurnableBlock implements EntityBlock {
     }
 
     @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbour, BlockPos from, boolean moved) {
+        if (level.getBlockEntity(pos) instanceof PhonographBlockEntity phonograph) {
+            phonograph.lookForSignal();
+        }
+    }
+
+    @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }

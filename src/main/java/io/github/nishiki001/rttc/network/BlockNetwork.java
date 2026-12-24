@@ -1,8 +1,11 @@
 package io.github.nishiki001.rttc.network;
 
+import it.unimi.dsi.fastutil.longs.Long2IntMap;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -17,6 +20,8 @@ import org.jetbrains.annotations.Nullable;
 /** Blocks that are connected with each other, see {@link BlockNetworks}. Remembers places, not what is there. */
 public abstract class BlockNetwork {
     public static final int MAX_PARTS = 512;
+    /** For {@link #links()}: more than any network has that isn't a solid block. */
+    static final int MAX_LINKS = 4 * MAX_PARTS;
     private static final int EDGE_CHECK_INTERVAL = 40;
 
     private final BlockNetworks<?> owner;
@@ -132,6 +137,43 @@ public abstract class BlockNetwork {
     /** Where its parts are. */
     final List<BlockPos> places() {
         return this.parts.longStream().mapToObj(BlockPos::of).toList();
+    }
+
+    /** Which of {@link #places()} are connected: two numbers for each link, also over a wire. Looks at all of it. */
+    final List<Integer> links() {
+        Long2IntMap numbers = new Long2IntOpenHashMap();
+        numbers.defaultReturnValue(-1);
+        for (int i = 0; i < this.parts.size(); i++) {
+            numbers.put(this.parts.getLong(i), i);
+        }
+        List<Integer> links = new ArrayList<>();
+        for (int i = 0; i < this.parts.size(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            BlockState part = loadedState(pos);
+            if (part == null) {
+                continue;
+            }
+            for (Direction side : Direction.values()) {
+                BlockPos next = pos.relative(side);
+                int other = numbers.get(next.asLong());
+                if (other > i && connects(part, side) && loadedState(next) instanceof BlockState there && connects(there, side.getOpposite())) {
+                    link(links, i, other);
+                }
+            }
+            for (BlockPos far : farParts(pos, part)) {
+                if (numbers.get(far.asLong()) > i) {
+                    link(links, i, numbers.get(far.asLong()));
+                }
+            }
+        }
+        return links;
+    }
+
+    private static void link(List<Integer> links, int from, int to) {
+        if (links.size() < 2 * MAX_LINKS) {
+            links.add(from);
+            links.add(to);
+        }
     }
 
     /** Where it connects to something with a block entity that isn't a part, at most as many as it may have parts. Looks at all of it. */
