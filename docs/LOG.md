@@ -330,7 +330,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Telescope
 - **What:** at night it shows the Moon, Mars and the Asteroid Belt. A compass held to it points to a ruin there.
 - **How to get it:** 2 bronze plates, glass and 3 sticks.
-- **Not tried by hand:** following a compass on Mars.
+- **Tried since:** followed one on Mars in the game: it points to the ruin and turns with you. Of 180 ruins on all three worlds every one is where its compass says, and none is buried, but some on Mars stand at the bottom of a canyon.
 
 ### Bulldozer
 - **What:** drive it with the blade down, and it leaves a level way 3 blocks wide: it takes hills and trees away and fills holes with the earth.
