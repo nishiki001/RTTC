@@ -43,7 +43,7 @@ So it is work for a [battery bank](Lightning.md#battery-bank) full of lightning 
 - **The natural ground:** grass and dirt become sand, and sand becomes grass. Lakes freeze and melt. Beaches at the water stay.
 - **A few plants:** saplings in the forest and the jungle where they have room, grass and flowers in the meadow, now and then a cactus.
 
-**What you have built or planted stays**, also what lies just under the grass. So do trees. Only short grass, ferns and thin snow go.
+**What you have built or planted stays**, also what lies just under the grass. So do trees. Only short grass, ferns and thin snow go, and where it is too warm for it, the snow on rocks and roofs as well.
 
 **Sugar cane is the exception:** in the snow the water beside it freezes, and then it breaks, as in any other snowy land. A torch right beside the water keeps it open.
 

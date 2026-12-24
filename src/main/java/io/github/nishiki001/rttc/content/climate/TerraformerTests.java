@@ -91,21 +91,29 @@ public final class TerraformerTests {
         h.succeed();
     }
 
-    /** Over a cave the lowest of it is stone, and a lake freezes and melts without running out. */
+    /** Over a cave the lowest of it stays earth, snow melts on rocks as well, and a lake freezes and melts without running out. */
     @GameTest(template = "empty", batch = "terraform_ground")
     public static void nothingFallsOrRunsOut(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        BlockPos corner = island(h, 340), thin = corner.south(3), lake = corner.offset(1, 0, 1), edge = corner.east(3).south();
+        BlockPos corner = island(h, 340), thin = corner.south(3), lake = corner.offset(1, 0, 1), edge = corner.east(3).south(), roof = corner.offset(3, 0, 3), rock = corner.east();
         level.setBlockAndUpdate(thin.below(2), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(lake, Blocks.WATER.defaultBlockState());
         level.setBlockAndUpdate(edge, Blocks.ICE.defaultBlockState()); // somebody's, with nothing beside it
+        level.setBlockAndUpdate(roof.below(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(rock, Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(rock.above(), Blocks.SNOW.defaultBlockState());
         turn(level, corner, LandClimate.DESERT);
         is(h, thin, Blocks.SAND);
-        is(h, thin.below(), Blocks.SANDSTONE);
+        is(h, thin.below(), Blocks.DIRT);
+        is(h, roof, Blocks.DIRT);
+        is(h, rock, Blocks.STONE);
+        is(h, rock.above(), Blocks.AIR);
+        h.assertTrue(turn(level, corner, LandClimate.DESERT) == Terraforming.Change.NONE, "nothing the second time");
         is(h, edge, Blocks.ICE);
         turn(level, corner, LandClimate.SNOW);
         is(h, lake, Blocks.ICE);
         turn(level, corner, LandClimate.MEADOW);
+        is(h, roof, Blocks.GRASS_BLOCK);
         is(h, lake, Blocks.WATER);
         is(h, edge, Blocks.ICE);
         h.succeed();

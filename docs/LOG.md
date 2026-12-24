@@ -322,6 +322,8 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** weather, colours, ground and a few plants change. What you have built or planted stays.
 - **How to get it:** steel plates, a snow block, any sapling, a cactus, a circuit and a machine casing; the mast takes steel beams and copper windings. It needs 50 to 800 MJ through a Bank Terminal.
 - **Checked since:** a test puts every block of the game on, in and under the ground and sends it through all climates. Everything stays but sugar cane at water that freezes: a torch helps, and the wiki says so.
+- **Tried since:** 64 blocks around it on a hilly coast and at a village, in the game: cliffs, overhangs and the sea all change, houses, paths and lava stay.
+- **Put right since:** snow stayed for good on rocks and roofs in a new desert, and the ground over holes stayed sandstone when the desert was gone.
 - **Not tried by hand:** a real base with 64 blocks around it.
 
 ### Telescope

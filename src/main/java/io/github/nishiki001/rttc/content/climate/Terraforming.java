@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -97,8 +98,8 @@ final class Terraforming {
         if (state.is(Blocks.ICE)) {
             return !biome.coldEnoughToSnow(pos) && canMelt(level, pos) && level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState());
         }
-        if (!isNatural(state) || !above.isAir() && !isWeed(above)) {
-            return false;
+        if (!isNatural(state) || !above.isAir() && !isWeed(above)) { // what fell on rocks and roofs melts, too
+            return above.is(Blocks.SNOW) && above.getValue(SnowLayerBlock.LAYERS) == 1 && !biome.coldEnoughToSnow(pos.above()) && level.removeBlock(pos.above(), false);
         }
         boolean changed = false;
         if (above.is(Blocks.SNOW) ? !biome.coldEnoughToSnow(pos.above()) : !above.isAir() && above.is(Blocks.DEAD_BUSH) != (ground == LandClimate.Ground.SAND)) { // each weed on its own ground
@@ -111,7 +112,7 @@ final class Terraforming {
         return changed;
     }
 
-    /** From below, and never over a hole, so that nothing falls. */
+    /** From below, and never over a hole, so that nothing falls: earth stays there, which can become grass again. */
     private static boolean sand(ServerLevel level, BlockPos top) {
         int deep = 1;
         while (deep < DEEP && isNatural(level.getBlockState(top.below(deep)))) {
@@ -120,9 +121,10 @@ final class Terraforming {
         boolean changed = false;
         for (int i = deep - 1; i >= 0; i--) {
             BlockPos pos = top.below(i);
-            if (!level.getBlockState(pos).is(Blocks.SAND)) {
-                boolean holds = level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
-                changed |= level.setBlockAndUpdate(pos, (holds ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState());
+            BlockState state = level.getBlockState(pos);
+            boolean holds = level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+            if (!state.is(Blocks.SAND) && (holds || state.is(Blocks.GRASS_BLOCK))) {
+                changed |= level.setBlockAndUpdate(pos, (holds ? Blocks.SAND : Blocks.DIRT).defaultBlockState());
             }
         }
         return changed;
