@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "rttc:steel_rail"
+    },
+    "X": {
+      "item": "rttc:superconducting_cable"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "XXX",
+    "RRR"
+  ],
+  "result": {
+    "count": 6,
+    "id": "rttc:maglev_rail"
+  }
+}

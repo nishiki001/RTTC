@@ -1,5 +1,6 @@
 {
   "values": [
+    "rttc:maglev_feeder",
     "rttc:electricity_meter",
     "rttc:wind_turbine",
     "rttc:cooling_tower",

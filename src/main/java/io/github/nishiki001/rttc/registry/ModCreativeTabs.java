@@ -282,6 +282,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LAUNCH_PAD.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
+                        out.accept(ModItems.MAGLEV_RAIL.get());
+                        out.accept(ModItems.MAGLEV_FEEDER.get());
                         out.accept(ModItems.ENDER_POUCH.get());
                         out.accept(ModItems.SUNSHINE_ROCKET.get());
                         out.accept(ModItems.STORM_ROCKET.get());

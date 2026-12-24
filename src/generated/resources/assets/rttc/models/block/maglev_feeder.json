@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/machine_casing",
+    "side": "rttc:block/maglev_feeder",
+    "top": "rttc:block/maglev_feeder_top"
+  }
+}

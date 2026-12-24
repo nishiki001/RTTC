@@ -361,6 +361,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("station_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/station_rail"));
         withExistingParent("signal_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/signal_rail"));
         withExistingParent("routing_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/routing_rail")).texture("layer1", modLoc("block/routing_rail_plate"));
+        withExistingParent("maglev_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/maglev_rail"));
+        withExistingParent("maglev_feeder", modLoc("block/maglev_feeder"));
         withExistingParent("steel_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/steel_rail"));
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));

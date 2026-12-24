@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_superconducting_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:superconducting_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:maglev_rail"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_superconducting_cable"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:maglev_rail"
+    ]
+  }
+}

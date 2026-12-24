@@ -1031,6 +1031,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("S S").pattern("SPS").pattern("S S")
                 .define('S', ModTags.STEEL_INGOTS).define('P', ModBlocks.TREATED_PLANKS)
                 .unlockedBy("has_steel", has(ModTags.STEEL_INGOTS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAGLEV_RAIL, 6)
+                .pattern("RRR").pattern("XXX").pattern("RRR")
+                .define('R', ModItems.STEEL_RAIL).define('X', ModItems.SUPERCONDUCTING_CABLE)
+                .unlockedBy("has_superconducting_cable", has(ModItems.SUPERCONDUCTING_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAGLEV_FEEDER)
+                .pattern("SXS").pattern("KMK").pattern("SXS")
+                .define('S', ModTags.STEEL_PLATES).define('X', ModItems.SUPERCONDUCTING_CABLE).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING)
+                .unlockedBy("has_superconducting_cable", has(ModItems.SUPERCONDUCTING_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.TUNNEL_BORE)
                 .pattern("PPP").pattern("PDL").pattern("PPP")
                 .define('P', ModTags.STEEL_PLATES).define('D', ModBlocks.DRILL).define('L', ModItems.LOCOMOTIVE)

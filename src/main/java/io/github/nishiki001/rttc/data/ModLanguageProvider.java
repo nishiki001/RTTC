@@ -146,6 +146,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.schedule.empty", "The schedule is empty. Right-click with it to write it");
         add("message.rttc.schedule.taken", "Took out the schedule");
         add("block.rttc.steel_rail", "Steel Rail");
+        add("block.rttc.maglev_rail", "Maglev Rail");
+        add("block.rttc.maglev_feeder", "Maglev Feeder");
+        add("message.rttc.maglev_feeder.holds", "Charges a train for %s blocks");
+        add("message.rttc.maglev_feeder.no_rail", "Belongs right below a Maglev Rail");
         add("block.rttc.routing_rail", "Routing Rail");
         add("block.rttc.signal_rail", "Signal Rail");
         add("jei.rttc.signal_rail", "A train waits here while another train is on the rails ahead, up to the next signal rail. While it waits, the rail gives a redstone signal. Right-click it with a Wrench to let trains go only the way you are looking.");
@@ -489,6 +493,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.tank_cart", "Tank Cart");
         add("jei.rttc.tank_cart", "A minecart with a tank for 32 buckets. Use buckets on it, or an actuator next to the rail.");
         add("jei.rttc.station_rail", "A train that drives onto it waits until nothing has been loaded or unloaded for 5 seconds, or until the rail gets a redstone signal. Where the rails end it goes back again.");
+        add("jei.rttc.maglev_rail", "On level, straight track of these a train glides with up to 40 blocks a second. It brakes by itself before the track ends. It needs a charge from a Maglev Feeder every 256 blocks.");
+        add("jei.rttc.maglev_feeder", "Goes right below a Maglev Rail and takes 1000 V. A train that comes over it is charged for 256 blocks.");
         add("jei.rttc.steel_rail", "Twice as fast as other rails, but only goes straight, up and down.");
         add("item.rttc.locomotive", "Steam Locomotive");
         add("entity.rttc.locomotive", "Steam Locomotive");

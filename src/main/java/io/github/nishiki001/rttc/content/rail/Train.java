@@ -68,6 +68,9 @@ final class Train {
     /** Which way each one went in the last tick, or zero. */
     private Vec3[] before;
     private double speed;
+    private boolean driven; // by a locomotive, in this tick
+    private final Maglev maglev = new Maglev();
+    private double glided; // on it in the last tick
     private boolean stopped; // by a signal or in a station
 
     /** Where the first cart is or has just been, whether it may leave, and how long nothing has changed in the carts. */
@@ -156,22 +159,30 @@ final class Train {
         double speed = speed(first, moved, pilot);
         if (this.stopped) {
             this.speed = 0;
+            this.maglev.stop();
             first.setDeltaMovement(Vec3.ZERO);
             follow(moved);
             return;
         }
         if (moved == 0 && speed == 0) {
             this.speed = 0;
+            this.maglev.stop();
             first.setDeltaMovement(0, first.getDeltaMovement().y, 0);
             return;
         }
         if (speed < 0) {
             turnAround();
+            this.maglev.stop();
             first = this.carts.getFirst();
             moved = 0;
         }
         this.speed = Math.abs(speed);
-        follow(moved);
+        this.glided = this.maglev.move(this.carts, this.ahead, this.speed, this.driven);
+        if (this.glided > 0) {
+            first.setPos(first.position().add(this.ahead.scale(this.glided)));
+            this.way.addFirst(first.position());
+        }
+        follow(moved + this.glided);
         first.setDeltaMovement(this.ahead.x * this.speed, first.getDeltaMovement().y, this.ahead.z * this.speed);
     }
 
@@ -209,6 +220,7 @@ final class Train {
                 speed = -speed;
             }
         }
+        this.driven = false;
         int pull = 0;
         boolean engines = false;
         double pushes = 0; // what slopes and players did to the others
@@ -235,7 +247,7 @@ final class Train {
             return 0;
         }
         if (pilot != null && (moved > 0 || pilot.hasFuel())) { // without fuel it isn't lost
-            this.autopilot.steer((ServerLevel) first.level(), first, moved);
+            this.autopilot.steer((ServerLevel) first.level(), first, moved + this.glided);
         }
         if (this.push != 0) {
             speed = this.push;
@@ -243,6 +255,7 @@ final class Train {
             return speed;
         }
         if (pull != 0 && burn()) {
+            this.driven = true;
             double most = first.getMaxSpeedWithRail() / (first.isVehicle() ? RIDDEN : 1);
             double before = moved < this.speed * RIDDEN / 2 ? Math.min(moved, this.speed) : this.speed; // something is in the way
             before = speed < 0 ? speed : before;
@@ -339,7 +352,7 @@ final class Train {
         }
         double left = this.autopilot.left();
         int ticks = this.station != null && !this.mayLeave && station.equals(Stations.of((ServerLevel) pilot.level()).name(this.station)) ? 0
-                : left < 0 ? Timetable.Visitor.SOMETIME : 1 + (int) (left / Math.max(this.speed, SLOW));
+                : left < 0 ? Timetable.Visitor.SOMETIME : 1 + (int) (left / Math.max(this.speed + this.maglev.glide(), SLOW));
         return new Timetable.Visitor(pilot.stopAfterNext().station(), ticks);
     }
 

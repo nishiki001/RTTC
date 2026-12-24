@@ -490,3 +490,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a shot takes 15 MJ. If the cannon can't shoot, the flare stays in your hand and says why.
 - **How to get it:** titanium. 56 Machine Casings, 24 Copper Windings, 8 Steel Beams, 8 Titanium Shells. Four Signal Flares and a Circuit make four Supply Flares.
 - **Not tried by hand:** a real base that lives on it. (A test calls one that is 1000 blocks away.)
+
+### Maglev
+- **What:** the fastest train there is, 40 blocks a second. Every train you have can go there; it only needs the new track, which glows blue.
+- **Also:** it brakes by itself before curves and stations, and stops behind a cart that somebody has left on the track.
+- **How to get it:** steel rails and superconducting cable, so after the Moon. A Maglev Feeder below the track, with 1000 V, charges a train for 256 blocks.
+- **Tried in the game:** a train with two carriages and two chests over a valley. Not yet: riding in it yourself.

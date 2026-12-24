@@ -116,6 +116,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("locomotive", "steam_engine", ModItems.LOCOMOTIVE, has(ModItems.LOCOMOTIVE), "All Aboard", "Build a steam locomotive"),
                 task("passenger_carriage", "locomotive", ModItems.PASSENGER_CARRIAGE, has(ModItems.PASSENGER_CARRIAGE), "Tickets, Please", "Build a passenger carriage"),
                 task("steel_rail", "steel", ModItems.STEEL_RAIL, has(ModItems.STEEL_RAIL), "Full Steam Ahead", "Make steel rails, which are twice as fast"),
+                goal("maglev_rail", "steel_rail", ModItems.MAGLEV_RAIL, has(ModItems.MAGLEV_RAIL), "No Wheels Needed", "Make Maglev Rails"),
                 goal("tunnel_bore", "steel_rail", ModItems.TUNNEL_BORE, has(ModItems.TUNNEL_BORE), "Light at the End", "Build a tunnel bore"),
                 task("dynamo", "steel", ModBlocks.DYNAMO, placed(ModBlocks.DYNAMO.get()), "It's Alive", "Put a dynamo on a shaft"),
                 task("macerator", "dynamo", ModBlocks.MACERATOR, has(ModBlocks.MACERATOR), "Two for One", "Build a macerator, which makes two crushed ores of every raw one"),

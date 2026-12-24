@@ -462,6 +462,9 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] K. **Checked over again:** what is reached from afar while nobody is there, and tests over the whole mod: every block and vehicle keeps and drops what is in it, hatches work in all directions, nothing loads chunks, inventories and tanks do for pipes what a dry run promises, no way round through the recipes gives more than it takes, a mixed goods train serves three stops, a geothermal well drives a turbine, water becomes sodium, a large reactor runs five turbines with a cooling tower, a long power line beats a cable, coffee gets to the rocket by pipe, and wild clicking in any screen neither makes nor loses an item.
 - Not: a huge air liquefier. One compressor and one freezer already make ten times the nitrogen that a fusion reactor uses.
 
+**R28, new things again** (2026-12-25; Anton: "keep adding stuff")
+- [x] A. **Maglev:** rails and feeders on which every train does 40 blocks a second.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
