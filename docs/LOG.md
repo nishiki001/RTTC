@@ -356,7 +356,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** glass tanks that join into one large one. Put fish in, from the rod or from a bucket, and watch them swim.
 - **Also:** axolotls and tadpoles too, names and patterns are kept, and it shines a little. Without any work for the server.
 - **How to get it:** iron plates, glass, gravel and a water bucket make 4.
-- **Not tried by hand:** a whole wall of tanks with a hundred fish.
+- **Tried since:** a wall of 100 tanks in the game. 100 fish cost 0.8 ms a frame, 300 fish 2.4, and the tanks without fish nothing.
 
 ### Cooling Tower
 - **What:** a round concrete tower. It makes cooling water, and with that a steam turbine makes a quarter more power from the same steam.
