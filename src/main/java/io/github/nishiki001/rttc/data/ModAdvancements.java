@@ -133,6 +133,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("cultivator", "accumulator", ModBlocks.CULTIVATOR, MultiblockTrigger.finished(ModBlocks.CULTIVATOR.get()), "Farmer's Day Off", "Build a whole cultivator"),
                 goal("quarry", "transformer", ModBlocks.QUARRY, placed(ModBlocks.QUARRY.get()), "Diggy Diggy Hole", "Put down a quarry"),
                 task("steam_turbine", "alternator", ModBlocks.STEAM_TURBINE, MultiblockTrigger.finished(ModBlocks.STEAM_TURBINE.get()), "Spin Doctor", "Build a whole steam turbine"),
+                goal("water_turbine", "alternator", ModBlocks.WATER_TURBINE, MultiblockTrigger.finished(ModBlocks.WATER_TURBINE.get()), "Dam Good", "Build a whole water turbine"),
                 task("uranium", "alternator", ModItems.RAW_URANIUM, has(ModItems.RAW_URANIUM), "Glow in the Dark", "Find uranium deep down"),
                 goal("reactor", "uranium", ModBlocks.REACTOR, MultiblockTrigger.finished(ModBlocks.REACTOR.get()), "What Could Go Wrong", "Build a whole nuclear reactor, and keep it below 100%"),
                 goal("matter_fabricator", "steam_turbine", ModBlocks.MATTER_FABRICATOR, placed(ModBlocks.MATTER_FABRICATOR.get()), "Something out of Nothing", "Put down a matter fabricator"),

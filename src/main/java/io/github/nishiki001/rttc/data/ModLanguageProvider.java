@@ -318,6 +318,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.world_anchor", "Keeps the 3x3 chunks around it loaded, so that machines and trains there go on while nobody is near. An ender pearl lasts for 4 hours; right-click with pearls or use a hopper. A redstone signal turns it off and saves the pearls.");
         add("block.rttc.nuclear_reactor", "Nuclear Reactor");
         add("block.rttc.steam_turbine", "Steam Turbine");
+        add("block.rttc.water_turbine", "Water Turbine");
+        add("message.rttc.water_turbine.no_water", "There is no water behind the grates, or it works for another turbine");
+        add("message.rttc.water_turbine.blocked", "The water can't run off: clear the place in front of the lower grate");
+        add("message.rttc.water_turbine.running", "Makes %s W out of %s blocks of water");
+        add("message.rttc.water_turbine.idle", "Nobody needs power. It could make %s W out of %s blocks of water");
+        add("jei.rttc.water_turbine", "Stands at the foot of a dam, with the grates at its back in the water. It makes up to 20 kW with 1000 V: the more the larger the lake is, and the higher the water stands above it. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. The cable connects to the Power Terminal on the top.");
         add("gui.rttc.reactor.heat", "Heat: %s%%");
         add("gui.rttc.reactor.water", "Water: %s%%");
         add("gui.rttc.reactor.steam", "%s mB/s of steam: %s turbines");

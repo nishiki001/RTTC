@@ -283,6 +283,34 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [F
 - It takes **40 kW with 1000 V** all the time. A redstone signal turns it off.
 - Monsters with a name tag may stay, and bosses don't care. Zombie villagers are monsters too: name one that you want to cure.
 
+## Water Turbine
+
+![A dam with two turbines](images/dam.png)
+
+![Water Turbine](images/structures/water_turbine.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Water Wheel | Machine Casing | Water Wheel |
+| Steel Plate | Copper Winding | Steel Plate |
+
+**Build a dam, and it makes up to 20 kW with 1000 V, forever and without fuel.** It is a multiblock 3 blocks wide, high and deep, which stands at the foot of the dam. You also need 18 Machine Casings, 3 Iron Bars, 2 [Hardened Glass](Factory.md#hardened-glass) and a Power Terminal.
+
+- The two **Iron Bars at the back** must touch the water, so leave a hole in the dam for them. The one below the front block lets the water out: keep the place in front of it free.
+- The cable connects to the **Power Terminal** in the middle of the top.
+- **Every block of still water counts by how high it is above the bottom of the turbine**, up to 20 blocks high. The highest 1024 blocks count. The water isn't used up.
+
+| Lake | How high the water stands | Makes about |
+|---|---|---|
+| 10 x 10 | 5 blocks | 1.5 kW |
+| 20 x 20 | 10 blocks | 9 kW |
+| 32 x 32 | 20 blocks | 20 kW |
+
+- Each block of water works for **one turbine only**. Two of them need a lake twice as large to make twice as much.
+- It looks at the lake every 10 seconds. Right-click the front block to see what it makes.
+- A [Flood Gate](Steam.md#flood-gate) fills a lake for you.
+
 ## Matter Fabricator
 
 **Makes something out of nothing.** Put one thing in, and it makes copies of it for as long as it has power. The original stays.

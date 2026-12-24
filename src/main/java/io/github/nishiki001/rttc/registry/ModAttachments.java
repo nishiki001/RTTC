@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.dam.WaterRights;
 import io.github.nishiki001.rttc.content.electric.SolarFields;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
 import io.github.nishiki001.rttc.content.raid.Raider;
@@ -56,6 +57,10 @@ public final class ModAttachments {
     /** Server levels only: every projector with a force field. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> FORCE_FIELDS =
             ModRegistries.ATTACHMENT_TYPES.register("force_fields", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+
+    /** Server levels only, not saved. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<WaterRights>> WATER_RIGHTS =
+            ModRegistries.ATTACHMENT_TYPES.register("water_rights", () -> AttachmentType.builder(WaterRights::new).build());
 
     /** Server levels only. Not saved: found again from the carts. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Trains>> TRAINS =

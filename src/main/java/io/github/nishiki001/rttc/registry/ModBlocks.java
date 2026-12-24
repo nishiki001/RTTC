@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.comfort.TrampolineBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
+import io.github.nishiki001.rttc.content.dam.WaterTurbineBlock;
 import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
@@ -484,6 +485,7 @@ public final class ModBlocks {
     public static final DeferredBlock<ReactorBlock> REACTOR = ModRegistries.BLOCKS.register("nuclear_reactor",
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SteamTurbineBlock> STEAM_TURBINE = ModRegistries.BLOCKS.register("steam_turbine", () -> new SteamTurbineBlock(electricMachine()));
+    public static final DeferredBlock<WaterTurbineBlock> WATER_TURBINE = ModRegistries.BLOCKS.register("water_turbine", () -> new WaterTurbineBlock(electricMachine()));
     public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
     public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
     public static final DeferredBlock<ElectricMachineBlock> SEED_PRESS = ModRegistries.BLOCKS.register("seed_press",

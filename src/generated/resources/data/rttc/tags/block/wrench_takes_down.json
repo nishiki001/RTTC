@@ -108,6 +108,7 @@
     "rttc:quarry",
     "rttc:nuclear_reactor",
     "rttc:steam_turbine",
+    "rttc:water_turbine",
     "rttc:distillation_tower",
     "rttc:mixing_tank",
     "rttc:seed_press",

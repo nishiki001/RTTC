@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "R": {
+      "item": "rttc:water_wheel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "RMR",
+    "SWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:water_turbine"
+  }
+}

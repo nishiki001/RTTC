@@ -652,6 +652,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_TURBINE)
                 .pattern("SFS").pattern("CMC").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('F', ModBlocks.FAN).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WATER_TURBINE)
+                .pattern("SCS").pattern("RMR").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', ModBlocks.WATER_WHEEL).define('M', ModItems.MACHINE_CASING)
+                .define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         rotor(output, ModTags.BRONZE_PLATES, ModItems.BRONZE_ROTOR);
         rotor(output, ModTags.STEEL_PLATES, ModItems.STEEL_ROTOR);
         rotor(output, ModTags.TITANIUM_PLATES, ModItems.TITANIUM_ROTOR);

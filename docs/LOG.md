@@ -165,3 +165,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it draws itself from where trains drive. A right-click shows the next dimension.
 - **How to get it:** Steel Plates, a Glass Pane, Glowstone Dust, an Empty Map and a Circuit make four.
 - **Not tried by hand:** a very large network over thousands of blocks.
+
+### Dam and Water Turbine
+- **What:** a multiblock at the foot of a dam that makes up to 20 kW without fuel. The larger the lake and the higher the water, the more.
+- **Also:** a runner turns behind the glass, and the water shoots out in front. Several turbines share a lake.
+- **How to get it:** two Water Wheels, a Machine Casing, a Copper Winding, a Circuit and Steel Plates; the rest are casings, Iron Bars and Hardened Glass.
+- **Not tried by hand:** a natural lake or the sea behind it.

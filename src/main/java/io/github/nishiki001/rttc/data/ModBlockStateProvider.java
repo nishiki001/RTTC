@@ -426,6 +426,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.REACTOR.get(), state -> state.getValue(ReactorBlock.LIT) ? running : reactor);
         ModelFile turbine = electricMachine("steam_turbine", "steam_turbine_front");
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
+        ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
+        horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
         for (String part : new String[] {"reactor_fuel_rod", "reactor_channel", "reactor_reflector"}) {
             box(part(part, part), "#metal", 5, 0, 5, 11, 16, 11);
         }
