@@ -725,6 +725,7 @@ public final class TrainTests {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         h.assertFalse(Horn.sound(player), "rides nothing");
         AbstractMinecart alone = cart(h, EntityType.MINECART, 2, 3);
+        player.setPos(alone.position());
         player.startRiding(alone, true);
         h.assertFalse(Horn.sound(player), "a cart alone has none");
         player.stopRiding();

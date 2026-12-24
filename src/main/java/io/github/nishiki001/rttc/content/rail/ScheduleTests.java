@@ -433,6 +433,7 @@ public final class ScheduleTests {
         AbstractMinecart seat = cart(h, EntityType.MINECART, 1.3, 3);
         couple(h, seat);
         ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setPos(seat.position());
         player.startRiding(seat, true);
         locomotive.start(EAST);
         h.startSequence()
@@ -650,6 +651,7 @@ public final class ScheduleTests {
         for (int i = 0; i < PassengerCarriage.SEATS; i++) {
             ServerPlayer player = h.makeMockServerPlayerInLevel();
             players.add(player);
+            player.setPos(carriage.position());
             player.startRiding(carriage, true);
         }
         locomotive.start(EAST);

@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -170,7 +171,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         for (AbstractMinecart cart : train) {
             IFluidHandler tank = fluid > 0 && !this.tank.isEmpty() && isWanted(this.tank.getFluid()) ? cart.getCapability(Capabilities.FluidHandler.ENTITY, null) : null;
             if (tank != null) {
-                fluid -= FluidUtil.tryFluidTransfer(tank, this.tank, fluid, true).getAmount();
+                fluid -= TankAccess.move(this.tank, tank, fluid, false);
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {
@@ -189,7 +190,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             }
             IFluidHandler tank = fluid > 0 ? cart.getCapability(Capabilities.FluidHandler.ENTITY, null) : null;
             if (tank != null && isWanted(tank.drain(fluid, IFluidHandler.FluidAction.SIMULATE))) {
-                fluid -= FluidUtil.tryFluidTransfer(this.tank, tank, fluid, true).getAmount();
+                fluid -= TankAccess.move(tank, this.tank, fluid, false);
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -22,8 +23,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -125,7 +124,7 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
         }
         Direction mouth = getBlockState().getValue(ActuatorBlock.FACING), end = mouth.getOpposite();
         boolean moved = moveItems(level, this.worldPosition, this.inventories.at(level, mouth), this.inventories.at(level, end), ITEMS << this.force, simulate) > 0;
-        return moved && simulate || moveFluid(this.tanks.at(level, mouth), this.tanks.at(level, end), MB << this.force, simulate) > 0 || moved;
+        return moved && simulate || TankAccess.move(this.tanks.at(level, mouth), this.tanks.at(level, end), MB << this.force, simulate) > 0 || moved;
     }
 
     /** Up to that many, and returns how many; simulated, it stops at the first that could. */
@@ -151,24 +150,6 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
             }
         }
         return most - left;
-    }
-
-    /** Up to that much, and returns how much. */
-    static int moveFluid(@Nullable IFluidHandler from, @Nullable IFluidHandler to, int most, boolean simulate) {
-        if (from == null || to == null) {
-            return 0;
-        }
-        FluidStack offered = from.drain(most, FluidAction.SIMULATE);
-        int fits = offered.isEmpty() ? 0 : to.fill(offered.copy(), FluidAction.SIMULATE);
-        if (fits <= 0 || simulate) {
-            return fits;
-        }
-        FluidStack taken = from.drain(offered.copyWithAmount(fits), FluidAction.EXECUTE);
-        int left = taken.getAmount() - to.fill(taken.copy(), FluidAction.EXECUTE);
-        if (left > 0) { // somebody promised too much
-            from.fill(taken.copyWithAmount(left), FluidAction.EXECUTE);
-        }
-        return taken.getAmount() - left;
     }
 
     void clientTick() {

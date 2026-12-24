@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.fluid;
 
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -21,6 +22,24 @@ public record TankAccess(Supplier<IFluidHandler> tank, boolean canFill, boolean 
             behind = access.tank.get();
         }
         return behind;
+    }
+
+    /** Up to that much, and returns how much. What doesn't fit goes back, also if another mod's tank has promised too much. */
+    public static int move(@Nullable IFluidHandler from, @Nullable IFluidHandler to, int most, boolean simulate) {
+        if (from == null || to == null) {
+            return 0;
+        }
+        FluidStack offered = from.drain(most, FluidAction.SIMULATE);
+        int fits = offered.isEmpty() ? 0 : to.fill(offered.copy(), FluidAction.SIMULATE);
+        if (fits <= 0 || simulate) {
+            return fits;
+        }
+        FluidStack taken = from.drain(offered.copyWithAmount(fits), FluidAction.EXECUTE);
+        int left = taken.getAmount() - to.fill(taken.copy(), FluidAction.EXECUTE);
+        if (left > 0) { // somebody promised too much
+            from.fill(taken.copyWithAmount(left), FluidAction.EXECUTE);
+        }
+        return taken.getAmount() - left;
     }
 
     @Override

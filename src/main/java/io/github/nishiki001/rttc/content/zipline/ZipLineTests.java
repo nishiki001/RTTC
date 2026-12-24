@@ -45,6 +45,7 @@ public final class ZipLineTests {
         h.assertTrue(tie(h, rope, HIGH).equals("first") && tie(h, rope, LOW).equals("tied") && rope.getCount() == 1, "should be tied, for one rope");
         ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(HIGH), h.absolutePos(LOW));
         h.getLevel().addFreshEntity(seat);
+        rider.setPos(seat.position());
         rider.startRiding(seat, true);
         return seat;
     }
@@ -161,6 +162,7 @@ public final class ZipLineTests {
             }
             ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(HIGH), h.absolutePos(LOW));
             h.getLevel().addFreshEntity(seat);
+            player.setPos(seat.position());
             player.startRiding(seat, true);
             Carrier.onLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
             h.assertTrue(seat.isRemoved() && !player.isPassenger(), "the ride is over");

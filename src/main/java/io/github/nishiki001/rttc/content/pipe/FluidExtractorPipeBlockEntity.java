@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -30,7 +31,7 @@ public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implemen
         int left = ActuatorBlockEntity.MB << force;
         for (Direction side : Direction.values()) {
             if (left > 0) {
-                left -= ActuatorBlockEntity.moveFluid(source(level, side), new FluidPipeBlock.Entrance(level, this.worldPosition, side), left, simulate);
+                left -= TankAccess.move(source(level, side), new FluidPipeBlock.Entrance(level, this.worldPosition, side), left, simulate);
             }
         }
         return left < ActuatorBlockEntity.MB << force;

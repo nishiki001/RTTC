@@ -142,6 +142,7 @@ public final class LiftTests {
         h.runAfterDelay(25, () -> {
             LiftCage cage = cage(h);
             cage.setPos(cage.position().add(0, -1, 0)); // between the stops
+            player.setPos(cage.position());
             player.startRiding(cage, true);
             h.getLevel().getServer().getPlayerList().remove(player);
             h.assertTrue(player.blockPosition().equals(h.absolutePos(ledge.above())), "should stand at the top");

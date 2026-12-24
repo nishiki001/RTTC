@@ -38,6 +38,7 @@ public final class SteamboatTests {
         h.assertTrue(player.getMainHandItem().isEmpty(), "should be on the water");
         Steamboat boat = h.getEntities(ModEntities.STEAMBOAT.get()).getFirst();
         boat.setItem(3, new ItemStack(Items.OAK_PLANKS, 5));
+        player.setPos(boat.position());
         player.startRiding(boat, true);
         h.onEachTick(() -> {
             if (boat.isVehicle()) {

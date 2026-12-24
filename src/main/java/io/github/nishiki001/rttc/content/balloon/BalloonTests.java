@@ -70,6 +70,7 @@ public final class BalloonTests {
         var rider = EntityType.COW.create(h.getLevel());
         rider.setPos(balloon.position());
         h.getLevel().addFreshEntity(rider);
+        rider.setPos(balloon.position());
         rider.startRiding(balloon);
         balloon.fallDistance = 60;
         h.runAfterDelay(30, () -> {
@@ -182,6 +183,7 @@ public final class BalloonTests {
         Airship ship = airship(h, 1.6);
         Player pilot = h.makeMockPlayer(GameType.SURVIVAL);
         fill(ship.tanks, ModFluids.DIESEL.source.get(), 10);
+        pilot.setPos(ship.position()); // or for one tick it reaches from there to the ship, and picks up everything in between
         h.assertTrue(pilot.startRiding(ship), "gets in");
         double floor = h.absolutePos(new BlockPos(4, 1, 4)).getY();
         double[] high = {0};
@@ -216,7 +218,9 @@ public final class BalloonTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.YELLOW_DYE));
         ship.interact(player, InteractionHand.MAIN_HAND);
         for (int i = 0; i < Airship.SEATS; i++) {
-            h.assertTrue(h.makeMockPlayer(GameType.SURVIVAL).startRiding(ship), "seat " + i);
+            Player guest = h.makeMockPlayer(GameType.SURVIVAL);
+            guest.setPos(ship.position());
+            h.assertTrue(guest.startRiding(ship), "seat " + i);
         }
         h.assertFalse(player.startRiding(ship), "only four");
         ship.ejectPassengers();

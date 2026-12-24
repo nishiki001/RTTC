@@ -130,7 +130,7 @@ public final class BeltTests {
         }
         TestPower.turn(h, pos);
         ItemEntity item = drop(h, pos, new ItemStack(Items.COBBLESTONE, 10));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest, " + item.getItem() + " is at " + h.relativeVec(item.position()) + ", removed: " + item.getRemovalReason() + " after " + item.tickCount))
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest, " + item.getItem() + " is at " + h.relativeVec(item.position())))
                 .thenExecuteAfter(20, () -> h.assertTrue(item.isAlive() && item.getItem().getCount() == 6 && item.blockPosition().equals(h.absolutePos(pos)), "6 should wait on the belt, but " + item.getItem() + " is at " + h.relativeVec(item.position()) + ", removed: " + item.getRemovalReason()))
                 .thenSucceed();
     }

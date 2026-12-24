@@ -8,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 
@@ -28,7 +27,7 @@ public class FluidHatchBlockEntity extends HatchBlockEntity<IFluidHandler> {
         for (Direction side : Direction.values()) {
             IFluidHandler to = this.outside.at(level, side);
             if (to != null) {
-                taken |= !FluidUtil.tryFluidTransfer(to, from, Integer.MAX_VALUE, true).isEmpty();
+                taken |= TankAccess.move(from, to, Integer.MAX_VALUE, false) > 0;
             }
         }
         return taken;

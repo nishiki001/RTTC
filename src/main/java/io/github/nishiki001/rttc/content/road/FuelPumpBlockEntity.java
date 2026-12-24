@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.road;
 
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.content.rail.DieselLocomotive;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -48,7 +48,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
     public void pump() {
         for (Entity vehicle : this.level.getEntities((Entity) null, new AABB(this.worldPosition).inflate(RANGE, 1, RANGE), entity -> entity instanceof DrivenVehicle || entity instanceof DieselLocomotive)) {
             IFluidHandler to = vehicle.getCapability(Capabilities.FluidHandler.ENTITY, null);
-            if (to != null && !FluidUtil.tryFluidTransfer(to, this.tank, FluidType.BUCKET_VOLUME, true).isEmpty()) {
+            if (TankAccess.move(this.tank, to, FluidType.BUCKET_VOLUME, false) > 0) {
                 this.level.playSound(null, this.worldPosition, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.5F, 0.8F);
             }
         }

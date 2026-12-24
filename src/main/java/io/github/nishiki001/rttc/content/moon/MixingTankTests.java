@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.moon;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.oil.RefiningBlockEntity;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -207,6 +209,21 @@ public final class MixingTankTests {
         int room = pipes.fill(water, IFluidHandler.FluidAction.SIMULATE);
         h.assertTrue(room > 0 && room == tank.water.getSpace(), "room for " + tank.water.getSpace() + ", but promises " + room);
         h.assertTrue(pipes.fill(water, IFluidHandler.FluidAction.EXECUTE) == room, "keeps its promise");
+        h.succeed();
+    }
+
+    /** Another mod's tank may take less than it says. */
+    @GameTest(template = EMPTY)
+    public static void nothingIsLostInLyingTank(GameTestHelper h) {
+        FluidTank from = new FluidTank(4000), to = new FluidTank(4000) {
+            @Override
+            public int fill(FluidStack fluid, FluidAction action) {
+                return super.fill(action.simulate() ? fluid : fluid.copyWithAmount(fluid.getAmount() / 4), action);
+            }
+        };
+        from.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        int moved = TankAccess.move(from, to, 1000, false);
+        h.assertTrue(moved == 250 && to.getFluidAmount() == 250 && from.getFluidAmount() == 3750, "moved " + moved + ", left " + from.getFluidAmount());
         h.succeed();
     }
 }

@@ -50,6 +50,7 @@ public final class TubeTests {
         LivingEntity rider = h.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 3, 4));
         TubeRide ride = new TubeRide(h.getLevel(), h.absolutePos(START), Direction.EAST);
         h.getLevel().addFreshEntity(ride);
+        rider.setPos(ride.position());
         rider.startRiding(ride, true);
         h.onEachTick(() -> {
             rider.setXRot(pitch);

@@ -155,6 +155,8 @@ public final class RoadTests {
             RoadCar car = h.spawn(ModEntities.ROAD_CAR.get(), new BlockPos(3, 2, 3));
             car.setYRot(90 * turn);
             Player driver = h.makeMockPlayer(GameType.SURVIVAL), other = h.makeMockPlayer(GameType.SURVIVAL);
+            driver.setPos(car.position());
+            other.setPos(car.position());
             h.assertTrue(driver.startRiding(car) && other.startRiding(car), "two seats");
             car.positionRider(driver);
             car.positionRider(other);
