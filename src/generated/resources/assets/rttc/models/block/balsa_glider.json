@@ -1,0 +1,253 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        7.6,
+        7,
+        1
+      ],
+      "to": [
+        8.4,
+        8,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#nose"
+        },
+        "east": {
+          "texture": "#nose"
+        },
+        "north": {
+          "texture": "#nose"
+        },
+        "south": {
+          "texture": "#nose"
+        },
+        "up": {
+          "texture": "#nose"
+        },
+        "west": {
+          "texture": "#nose"
+        }
+      },
+      "from": [
+        7.4,
+        6.8,
+        0
+      ],
+      "to": [
+        8.6,
+        8.2,
+        1.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        2,
+        8,
+        4
+      ],
+      "to": [
+        14,
+        8.4,
+        7.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        5.5,
+        8,
+        13
+      ],
+      "to": [
+        10.5,
+        8.4,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#paint",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        8,
+        4
+      ],
+      "to": [
+        2,
+        8.4,
+        7.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#paint",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        14,
+        8,
+        4
+      ],
+      "to": [
+        16,
+        8.4,
+        7.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#paint",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        7.7,
+        8.4,
+        12.5
+      ],
+      "to": [
+        8.3,
+        11.5,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "nose": "minecraft:block/iron_block",
+    "paint": "minecraft:block/white_concrete",
+    "particle": "#wood",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

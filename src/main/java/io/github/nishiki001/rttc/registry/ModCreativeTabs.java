@@ -114,6 +114,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.EMPTY_BALLOON.get());
                         out.accept(ModItems.BALLOON.get());
                         out.accept(ModItems.KITE.get());
+                        out.accept(ModItems.BALSA_GLIDER.get());
                         out.accept(ModItems.DART_BOARD.get());
                         out.accept(ModItems.GALLERY.get());
                         out.accept(ModItems.DRAUGHTS_TABLE.get());

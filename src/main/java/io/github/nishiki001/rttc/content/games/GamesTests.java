@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -360,6 +362,49 @@ public final class GamesTests {
             shoot(h, player, ducks.getFirst());
             h.assertFalse(h.getBlockState(ducks.getFirst()).getValue(PopUpTargetBlock.UP), "nothing to hit");
             h.succeed();
+        });
+    }
+
+    /** As fast as its trim it goes down evenly, one block for eight forward. Much faster, it goes over its back. On the Moon it falls like a stone. */
+    @GameTest(template = "empty")
+    public static void gliderFliesByItself(GameTestHelper h) {
+        double far = 0, down = 0;
+        Gliding soft = new Gliding(Gliding.TRIM, -0.12), hard = new Gliding(Gliding.TRIM * 2.2, 0), moon = new Gliding(Gliding.TRIM, 0);
+        double steepest = 0;
+        for (int tick = 0; tick < 200; tick++) {
+            soft.step(1, true);
+            hard.step(1, true);
+            moon.step(1 / 6.0, false);
+            far += soft.forward();
+            down -= soft.up();
+            steepest = Math.max(steepest, hard.climb);
+        }
+        h.assertTrue(far > 50 && Math.abs(far / down - 8) < 1.5, "should glide 8 to 1, went " + far + " and down " + down);
+        h.assertTrue(steepest > Math.PI, "should turn a loop, got to " + steepest);
+        h.assertTrue(moon.up() < -1 && moon.climb < -1, "nothing carries it without air");
+        h.succeed();
+    }
+
+    /** Against a wall, down to the ground, and back into the pocket with its colour and its record. */
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void gliderComesDown(GameTestHelper h) {
+        ItemStack stack = ModItems.BALSA_GLIDER.toStack();
+        stack.set(DataComponents.DYED_COLOR, new DyedItemColor(0x3060C0, true));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(4, 2, 1.5)));
+        Vec3 way = h.absoluteVec(new Vec3(4, 2, 6)).subtract(player.position());
+        player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
+        BalsaGlider glider = new BalsaGlider(h.getLevel(), player, stack, Gliding.TRIM, 0);
+        h.getLevel().addFreshEntity(glider);
+        glider.playerTouch(player);
+        h.assertTrue(!glider.isRemoved(), "nobody catches it in the air");
+        h.succeedWhen(() -> {
+            h.assertTrue(glider.isLanded(), "should come down");
+            glider.playerTouch(player);
+            ItemStack back = player.getInventory().getItem(0);
+            int best = back.getOrDefault(ModDataComponents.BEST_FLIGHT, 0);
+            h.assertTrue(glider.isRemoved() && back.is(ModItems.BALSA_GLIDER) && back.has(DataComponents.DYED_COLOR), "should be in the pocket again");
+            h.assertTrue(best >= 3 && best <= 7, "should know how far it came, " + best);
         });
     }
 }

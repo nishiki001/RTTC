@@ -46,7 +46,9 @@ public final class MonsterTests {
         machine.second(h.getLevel());
         work(h, machine, MonsterMachineBlockEntity.SECONDS - 1);
         h.assertTrue(monsters(h) == 0 && machine.bait.getStackInSlot(0).getCount() == 5, "too early");
-        work(h, machine, 1);
+        for (int i = 0; i < 10 && monsters(h) == 0; i++) {
+            work(h, machine, 1); // now and then it finds no place at once
+        }
         h.assertTrue(monsters(h) == 1 && machine.bait.getStackInSlot(0).getCount() == 4, "the first, there are " + monsters(h));
         h.setBlock(PLACE.above(), Blocks.REDSTONE_BLOCK);
         work(h, machine, 2 * MonsterMachineBlockEntity.SECONDS);

@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
 import io.github.nishiki001.rttc.content.drinks.BrewItem;
+import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
@@ -475,6 +476,7 @@ public final class ModItems {
     public static final DeferredItem<EmptyBalloonItem> EMPTY_BALLOON = ModRegistries.ITEMS.registerItem("empty_balloon", EmptyBalloonItem::new);
     public static final DeferredItem<GasBalloonItem> BALLOON = ModRegistries.ITEMS.registerItem("balloon", GasBalloonItem::new);
     public static final DeferredItem<KiteItem> KITE = ModRegistries.ITEMS.registerItem("kite", p -> new KiteItem(p.stacksTo(1)));
+    public static final DeferredItem<BalsaGliderItem> BALSA_GLIDER = ModRegistries.ITEMS.registerItem("balsa_glider", p -> new BalsaGliderItem(p.stacksTo(1)));
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> NEON_TUBES = ModBlocks.NEON_TUBES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();

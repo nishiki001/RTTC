@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rttc:item/balsa_glider",
+    "layer1": "rttc:item/balsa_glider_paint"
+  }
+}

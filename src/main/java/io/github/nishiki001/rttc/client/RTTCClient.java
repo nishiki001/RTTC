@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.client;
 
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
 import io.github.nishiki001.rttc.content.balloon.KiteItem;
+import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
@@ -96,6 +97,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
             e.registerEntityRenderer(ModEntities.GOLF_BALL.get(), GolfBallRenderer::new);
             e.registerEntityRenderer(ModEntities.KITE.get(), KiteRenderer::new);
+            e.registerEntityRenderer(ModEntities.BALSA_GLIDER.get(), BalsaGliderRenderer::new);
             e.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ROCKET_SEAT.get(), NoopRenderer::new);
@@ -257,6 +259,7 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(GolfBallRenderer.BALL);
             e.register(KiteRenderer.KITE);
+            e.register(BalsaGliderRenderer.GLIDER);
             e.register(KiteRenderer.BOW);
             e.register(BowlingBallRenderer.BALL);
             e.register(BowlingPinsRenderer.PIN);
@@ -329,6 +332,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? GasBalloonItem.colour(stack) : -1, ModItems.BALLOON));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? KiteItem.colour(stack) : -1, ModItems.KITE));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? BalsaGliderItem.colour(stack) : -1, ModItems.BALSA_GLIDER));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));

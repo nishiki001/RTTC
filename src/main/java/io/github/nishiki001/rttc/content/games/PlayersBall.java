@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-/** A ball that belongs to somebody and goes back to them. */
+/** A ball, or something else to throw, that belongs to somebody. Most of them go back to them. */
 abstract class PlayersBall extends Entity {
     static final double GRAVITY = 0.04;
     /** How far away its owner still gets it. */
@@ -39,6 +39,10 @@ abstract class PlayersBall extends Entity {
             this.player = level().getPlayerByUUID(this.owner);
         }
         return this.player;
+    }
+
+    final boolean isFree() {
+        return this.free;
     }
 
     final void goBack(ItemStack ball) {

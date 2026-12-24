@@ -364,3 +364,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it keeps the cut grass, which makes ethanol in a fermenter. Golf balls roll further on a lawn. Bone meal lets it grow again.
 - **How to get it:** with diesel, like the car: steel and iron plates, a piston, shears, leather, green dye.
 - **Not tried by hand:** a really large park.
+
+### Balsa Glider
+- **What:** a wooden glider to throw. A soft throw glides, a hard one turns a loop.
+- **Also:** it tells how far it flew and remembers its best. Dye colours the wing tips. On the Moon it falls like a stone.
+- **How to get it:** right at the start: two wooden slabs, a stick, paper.
+- **Not tried by hand:** a contest from a very high tower.

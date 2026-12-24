@@ -1117,6 +1117,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FUEL_PUMP).pattern("SGS").pattern("PTP").pattern("SSS").define('S', ModTags.STEEL_PLATES).define('G', ModItems.GAUGE).define('P', ModBlocks.FLUID_PIPE).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BALSA_GLIDER).pattern("BSB").pattern(" P ").define('B', ItemTags.WOODEN_SLABS).define('S', Tags.Items.RODS_WOODEN).define('P', Items.PAPER)
+                .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.KITE).pattern(" P ").pattern("PTP").pattern(" S ").define('P', Items.PAPER).define('T', Tags.Items.RODS_WOODEN).define('S', Tags.Items.STRINGS)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.EMPTY_BALLOON, 4).requires(Tags.Items.SLIMEBALLS).requires(Tags.Items.STRINGS).unlockedBy("has_slime", has(Tags.Items.SLIMEBALLS)).save(output);

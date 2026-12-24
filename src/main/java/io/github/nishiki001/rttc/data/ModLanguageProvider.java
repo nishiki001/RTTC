@@ -1208,6 +1208,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.golf_hole", "Golf Hole");
         add("item.rttc.golf_ball", "Golf Ball");
         add("entity.rttc.golf_ball", "Golf Ball");
+        add("item.rttc.balsa_glider", "Balsa Glider");
+        add("entity.rttc.balsa_glider", "Balsa Glider");
+        add("tooltip.rttc.balsa_glider", "Best flight: %s blocks");
+        add("message.rttc.balsa_glider.landed", "%s blocks (best: %s)");
+        add("message.rttc.balsa_glider.best", "%s blocks, its best flight");
+        add("jei.rttc.balsa_glider", "Hold right-click and let go to throw it: the longer, the harder. A soft throw glides, a hard one turns a loop. Walk over it to pick it up. It remembers its longest flight, and it takes dye.");
         add("item.rttc.golf_club", "Golf Club");
         add("message.rttc.golf.no_ball", "Your ball isn't here");
         add("message.rttc.golf.rolls", "Wait until it lies still");

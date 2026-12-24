@@ -420,6 +420,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] J. **Wind turbine**: three blades on a tall mast, in the same wind as the windmill.
 - [x] K. **Electricity meter**: counts what goes through a cable, and cuts off after so many kWh.
 - [x] L. **Ride-on mower**: stripes in the lawn, and grass for the fermenter.
+- [x] M. **Balsa glider**: a toy that flies by itself, and knows its longest flight.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

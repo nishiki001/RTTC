@@ -70,6 +70,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GolfRound>> GOLF_ROUND = ModRegistries.DATA_COMPONENTS
             .registerComponentType("golf_round", b -> b.persistent(GolfRound.CODEC).networkSynchronized(GolfRound.STREAM_CODEC));
 
+    /** In blocks: the longest flight of a balsa glider. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BEST_FLIGHT = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("best_flight", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** What a sequencer plays. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Tune>> TUNE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("tune", b -> b.persistent(Tune.CODEC).networkSynchronized(Tune.STREAM_CODEC).cacheEncoding());

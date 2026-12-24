@@ -356,6 +356,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         roadCar();
         bulldozer();
         mower();
+        balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
         ModelFile darkLawn = models().withExistingParent("lawn_dark", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_dark"));
         getVariantBuilder(ModBlocks.LAWN.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LawnBlock.DARK) ? darkLawn : lawn).build());
@@ -3097,6 +3098,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
             bow.element().from(4, 4, 7.9F).to(12, 12, 8.1F).face(side).texture("#cloth").uvs(0, 0, 16, 16).tintindex(0).end().end();
         }
         kite.element().from(0, 0, 7.7F).to(16, 16, 7.7F).face(Direction.NORTH).texture("#frame").end().end(); // on its back
+    }
+
+    /** Thin planks: a body, a wing with coloured tips, and a tail. */
+    private void balsaGlider() {
+        BlockModelBuilder glider = models().withExistingParent("balsa_glider", mcLoc("block/block")).texture("wood", mcLoc("block/birch_planks")).texture("paint", mcLoc("block/white_concrete")).texture("nose", mcLoc("block/iron_block"))
+                .texture("particle", "#wood");
+        box(glider, "#wood", 7.6F, 7, 1, 8.4F, 8, 15);
+        box(glider, "#nose", 7.4F, 6.8F, 0, 8.6F, 8.2F, 1.5F);
+        box(glider, "#wood", 2, 8, 4, 14, 8.4F, 7.5F);
+        box(glider, "#wood", 5.5F, 8, 13, 10.5F, 8.4F, 15);
+        int plain = glider.getElementCount();
+        box(glider, "#paint", 0, 8, 4, 2, 8.4F, 7.5F);
+        box(glider, "#paint", 14, 8, 4, 16, 8.4F, 7.5F);
+        box(glider, "#paint", 7.7F, 8.4F, 12.5F, 8.3F, 11.5F, 15);
+        for (int i = plain; i < glider.getElementCount(); i++) {
+            glider.element(i).faces((side, face) -> face.tintindex(0));
+        }
     }
 
     private void balloon() {
