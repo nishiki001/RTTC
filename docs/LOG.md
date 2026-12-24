@@ -281,7 +281,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 ### Megawatts over land
 - **What:** Line Transformers with three Superconducting Windings take a superconducting cable and let 2 MW through. One fusion reactor can power your friend's base, too.
 - **How to get it:** the best windings at both ends, and a Cryostat for the cables.
-- **Not tried by hand:** a real line from a burning reactor to a second base.
+- **Not tried by hand:** a real line from a burning reactor to a second base. (A test sends a turbine's 96 kW over 144 blocks: 88% arrives, through a cable it would be 86%.)
 
 ### Safer blueprints and filters
 - **What:** written blueprints can't be overwritten by accident any more, and filters know gases.

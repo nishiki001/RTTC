@@ -13,6 +13,7 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.registry.ModAttachments;
@@ -1380,6 +1381,58 @@ public final class ElectricTests {
         });
         h.runAfterDelay(90, () -> {
             h.assertTrue(in.wanted() == 0 && sends.energy.capacity() == LineTransformerBlockEntity.WATTS / 10.0, "one of them is gold");
+            h.succeed();
+        });
+    }
+
+    /** From a power plant to a second base, 144 blocks away with two poles in between: as much arrives as the wiki says, and more than a cable of that length would leave over. */
+    @GameTest(template = EMPTY, timeoutTicks = 300, batch = "long_power_line")
+    public static void longLineBeatsACable(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        int span = 48, spans = 3, length = span * spans;
+        BlockPos up = new BlockPos(1, 40, 3), down = up.east(length);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(up.offset(-2, 0, -2))), new ChunkPos(h.absolutePos(down.offset(2, 0, 2)))).toList();
+        chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, true));
+        for (BlockPos end : new BlockPos[] {up, down}) {
+            build(h, end, ModBlocks.LINE_TRANSFORMER.get());
+        }
+        h.setBlock(up.north(), Blocks.REDSTONE_BLOCK);
+        for (int i = 0; i <= spans; i++) {
+            BlockPos pole = up.above().east(i * span);
+            if (i > 0 && i < spans) {
+                h.setBlock(pole.below(), ModBlocks.STEEL_BEAM.get());
+            }
+            place(h, pole, ModBlocks.POWER_POLE.get());
+        }
+        ItemStack wire = ModItems.POWER_LINE.toStack(spans);
+        for (int i = 0; i < spans; i++) {
+            RopeItem.tie(level, wire, h.<PowerPoleBlockEntity>getBlockEntity(up.above().east(i * span)), false);
+            String done = RopeItem.tie(level, wire, h.<PowerPoleBlockEntity>getBlockEntity(up.above().east((i + 1) * span)), false);
+            h.assertTrue(done.equals("tied"), "wire " + i + ": " + done);
+        }
+        LineTransformerBlockEntity sends = h.getBlockEntity(up), gets = h.getBlockEntity(down);
+        double[] sent = {0}, got = {0};
+        h.onEachTick(() -> {
+            ElectricPort in = sends.port(Direction.SOUTH, false), out = gets.port(Direction.SOUTH, false);
+            if (h.getTick() > 40 && h.getTick() <= 240 && in != null && out != null) {
+                double joules = Math.min(in.wanted(), TurbineRotor.BRONZE.watts / 20.0);
+                in.give(joules, 0);
+                sent[0] += joules;
+                joules = out.available();
+                out.take(joules);
+                got[0] += joules;
+            }
+        });
+        h.runAfterDelay(245, () -> {
+            double kept = got[0] / sent[0];
+            h.assertTrue(sent[0] > 9.9 * TurbineRotor.BRONZE.watts, "a whole turbine should go in, sent " + sent[0]);
+            BlockPos.betweenClosed(up.offset(-2, -2, -3), down.offset(2, 2, 3)).forEach(pos -> {
+                if (!h.getBlockState(pos).isAir()) {
+                    h.setBlock(pos, Blocks.AIR);
+                }
+            });
+            chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, false));
+            h.assertTrue(kept > 1 - length * Voltage.HIGH.loss, "should leave over more than a cable, but kept " + kept);
             h.succeed();
         });
     }
