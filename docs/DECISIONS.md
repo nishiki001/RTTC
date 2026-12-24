@@ -641,3 +641,4 @@
 - 2026-12-24: **The shooting gallery** looks for its ducks only when a round begins, and a duck finds its round when it is hit. Ducks have no block entity. A round isn't saved.
 - 2026-12-24: **The hot tub** is a `Seat` like the sofa: only somebody who sits in it makes it look for its fire, every two seconds. No heat from pipes or cables: those only flow to machines that use something up.
 - 2026-12-24: **Blueprints of multiblocks** come from the same `MultiblockPattern` that the machine checks, so they can never be out of date. Walls instead of hatches, because nobody knows where the pipes will be.
+- 2026-12-24: **Filters** are picture slots of the shared panel (`Panel.pictures`), like those of the sorting pipe. A filled container stands for its liquid, so one filter does for both.

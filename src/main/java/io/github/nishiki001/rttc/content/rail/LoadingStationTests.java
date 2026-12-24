@@ -6,6 +6,7 @@ import static io.github.nishiki001.rttc.content.rail.TrainTests.line;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -14,9 +15,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.MinecartChest;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -25,6 +29,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -96,5 +101,43 @@ public final class LoadingStationTests {
             }
         });
         h.runAfterDelay(100, h::succeed);
+    }
+
+    /** A mixed train keeps what this stop doesn't want. A bucket in the filter means its liquid, and pictures cost nothing. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void loadingStationTakesOnlyItsShare(GameTestHelper h) {
+        LoadingStationBlockEntity station = build(h);
+        station.setUnloads(true);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        PanelMenu menu = new PanelMenu(0, player.getInventory(), station);
+        menu.setCarried(new ItemStack(Items.IRON_INGOT, 5));
+        menu.clicked(menu.firstPicture, 0, ClickType.PICKUP, player);
+        h.assertTrue(menu.getCarried().getCount() == 5 && station.wanted.getStackInSlot(0).getCount() == 1, "only a picture");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clicked(menu.firstPicture, 0, ClickType.SWAP, player);
+        menu.clicked(menu.firstPicture, 0, ClickType.THROW, player);
+        h.assertTrue(player.getInventory().isEmpty() && station.wanted.getStackInSlot(0).is(Items.IRON_INGOT), "nobody can take it out");
+        TankCart oil = cart(h, ModEntities.TANK_CART.get(), 4.5, 3);
+        MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 2.9, 3);
+        couple(h, chest);
+        oil.tank.setFluid(new FluidStack(ModFluids.DIESEL.source, 5000));
+        chest.setItem(3, new ItemStack(Items.COAL, 50));
+        chest.setItem(4, new ItemStack(Items.IRON_INGOT, 50));
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(chest.countItem(Items.IRON_INGOT) == 0, "iron belongs here"))
+                .thenExecuteAfter(40, () -> h.assertTrue(chest.countItem(Items.COAL) == 50 && oil.tank.getFluidAmount() == 5000, "all else goes on"))
+                .thenExecute(() -> {
+                    menu.setCarried(ModFluids.DIESEL.bucket.toStack());
+                    menu.clicked(menu.firstPicture + 1, 0, ClickType.PICKUP, player);
+                    h.assertTrue(station.saveWithoutMetadata(h.getLevel().registryAccess()).getCompound("wanted").getList("Items", 10).size() == 2, "it is saved");
+                })
+                .thenWaitUntil(() -> h.assertTrue(oil.tank.isEmpty() && station.tank.getFluidAmount() == 5000, "now the diesel, too"))
+                .thenExecute(() -> {
+                    h.assertTrue(chest.countItem(Items.COAL) == 50, "but no coal");
+                    station.setUnloads(false);
+                    IItemHandler hatch = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(ITEMS), Direction.UP);
+                    h.assertTrue(hatch.insertItem(8, new ItemStack(Items.COAL), true).getCount() == 1 && hatch.insertItem(8, new ItemStack(Items.IRON_INGOT), true).isEmpty(), "the same for loading");
+                })
+                .thenSucceed();
     }
 }

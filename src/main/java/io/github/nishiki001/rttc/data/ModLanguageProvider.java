@@ -1369,6 +1369,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.loading_station", "A gantry over the rails. It fills or empties all carts of a train that stands under it, with items and liquids, 8 stacks and 8 buckets a second. Hatches in its lowest layer connect it to pipes and chests. Put a Station Rail where the first cart should stop.");
         add("gui.rttc.loading_station.load", "Loads trains");
         add("gui.rttc.loading_station.unload", "Unloads trains");
+        add("gui.rttc.loading_station.wanted", "Filter: click with an item, and only this is loaded or unloaded. A full bucket stands for its liquid. Empty: everything");
         add("message.rttc.loading_station.loading", "Loading %s carts");
         add("message.rttc.loading_station.loading.done", "%s carts here, nothing more to load");
         add("message.rttc.loading_station.loading.waiting", "Waiting for a train to load");

@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,6 +53,13 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
     public final FluidTank tank = new SavedTank(this, CAPACITY, f -> true);
     public final ItemStackHandler items = new ItemStackHandler(SLOTS) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    /** Pictures of what it takes, from trains or from its hatches. A full bucket stands for its liquid. Empty for everything. */
+    public final ItemStackHandler wanted = new ItemStackHandler(SLOTS) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -110,6 +118,28 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         return carts.stream().allMatch(cart -> cart.getDeltaMovement().horizontalDistance() < STANDS) ? carts : List.of();
     }
 
+    private boolean isWanted(ItemStack stack) {
+        return isWanted(picture -> stack.is(picture.getItem()));
+    }
+
+    private boolean isWanted(FluidStack fluid) {
+        return isWanted(picture -> FluidUtil.getFluidContained(picture).filter(there -> FluidStack.isSameFluidSameComponents(there, fluid)).isPresent());
+    }
+
+    private boolean isWanted(Predicate<ItemStack> like) {
+        boolean all = true;
+        for (int slot = 0; slot < SLOTS; slot++) {
+            ItemStack picture = this.wanted.getStackInSlot(slot);
+            if (!picture.isEmpty()) {
+                if (like.test(picture)) {
+                    return true;
+                }
+                all = false;
+            }
+        }
+        return all;
+    }
+
     private boolean isEmpty() {
         if (!this.tank.isEmpty()) {
             return false;
@@ -146,12 +176,12 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
                 continue;
             }
             IFluidHandler tank = fluid > 0 ? cart.getCapability(Capabilities.FluidHandler.ENTITY, null) : null;
-            if (tank != null) {
+            if (tank != null && isWanted(tank.drain(fluid, IFluidHandler.FluidAction.SIMULATE))) {
                 fluid -= FluidUtil.tryFluidTransfer(this.tank, tank, fluid, true).getAmount();
             }
             IItemHandler items = stacks > 0 ? cart.getCapability(Capabilities.ItemHandler.ENTITY_AUTOMATION, null) : null;
             if (items != null) {
-                stacks -= ItemHatchBlockEntity.move(items, this.items, stacks);
+                stacks -= ItemHatchBlockEntity.move(items, this.items, stacks, this::isWanted);
             }
         }
         return fluid < FLUID || stacks < STACKS;
@@ -191,6 +221,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         for (int slot = 0; slot < SLOTS; slot++) {
             panel.in(this.items, slot);
         }
+        panel.pictures(this.wanted, Component.translatable("gui.rttc.loading_station.wanted"));
         panel.button(() -> Component.translatable("gui.rttc.loading_station." + (this.unloads ? "unload" : "load")), player -> setUnloads(!this.unloads));
     }
 
@@ -221,6 +252,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         super.saveAdditional(tag, registries);
         tag.put("tank", this.tank.writeToNBT(registries, new CompoundTag()));
         tag.put("items", this.items.serializeNBT(registries));
+        tag.put("wanted", this.wanted.serializeNBT(registries));
         tag.putBoolean("unloads", this.unloads);
     }
 
@@ -238,6 +270,9 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
         if (tag.contains("items")) {
             this.items.deserializeNBT(registries, tag.getCompound("items"));
+        }
+        if (tag.contains("wanted")) {
+            this.wanted.deserializeNBT(registries, tag.getCompound("wanted"));
         }
         this.unloads = tag.getBoolean("unloads");
     }
@@ -278,7 +313,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            return LoadingStationBlockEntity.this.unloads ? 0 : LoadingStationBlockEntity.this.tank.fill(resource, action);
+            return LoadingStationBlockEntity.this.unloads || !isWanted(resource) ? 0 : LoadingStationBlockEntity.this.tank.fill(resource, action);
         }
 
         @Override
@@ -304,7 +339,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return LoadingStationBlockEntity.this.unloads ? stack : LoadingStationBlockEntity.this.items.insertItem(slot, stack, simulate);
+            return LoadingStationBlockEntity.this.unloads || !isWanted(stack) ? stack : LoadingStationBlockEntity.this.items.insertItem(slot, stack, simulate);
         }
 
         @Override
@@ -319,7 +354,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return !LoadingStationBlockEntity.this.unloads;
+            return !LoadingStationBlockEntity.this.unloads && isWanted(stack);
         }
     };
 }

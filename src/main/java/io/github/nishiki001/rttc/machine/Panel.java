@@ -47,7 +47,10 @@ public final class Panel {
     final List<Gauge> gauges = new ArrayList<>();
     final List<Supplier<Lines>> graphs = new ArrayList<>();
     final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
+    final List<Place> pictures = new ArrayList<>();
     final List<Button> buttons = new ArrayList<>();
+    @Nullable
+    Component picturesText;
     @Nullable
     DoubleSupplier progress;
     BooleanSupplier locked = () -> false;
@@ -117,6 +120,15 @@ public final class Panel {
 
     public Panel out(IItemHandlerModifiable items, int slot) {
         this.outputs.add(new Place(items, slot));
+        return this;
+    }
+
+    /** Slots at the right for a filter: clicked with an item, they keep a picture of it, and the item stays with the player. The text is for an empty one. */
+    public Panel pictures(IItemHandlerModifiable items, Component text) {
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            this.pictures.add(new Place(items, slot));
+        }
+        this.picturesText = text;
         return this;
     }
 

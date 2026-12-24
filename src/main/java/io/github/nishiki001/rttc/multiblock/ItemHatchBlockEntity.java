@@ -34,10 +34,15 @@ public class ItemHatchBlockEntity extends HatchBlockEntity<IItemHandler> {
 
     /** From one inventory to another. Returns how many stacks it moved, whole or not. */
     public static int move(IItemHandler from, IItemHandler to, int most) {
+        return move(from, to, most, stack -> true);
+    }
+
+    /** Only what is wanted. */
+    public static int move(IItemHandler from, IItemHandler to, int most, Predicate<ItemStack> wanted) {
         int moved = 0;
         for (int slot = 0; slot < from.getSlots() && moved < most; slot++) {
             ItemStack there = from.extractItem(slot, Integer.MAX_VALUE, true);
-            if (there.isEmpty()) {
+            if (there.isEmpty() || !wanted.test(there)) {
                 continue;
             }
             int fits = there.getCount() - ItemHandlerHelper.insertItemStacked(to, there, true).getCount();

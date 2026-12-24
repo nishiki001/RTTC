@@ -14,6 +14,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,7 +27,7 @@ public final class PanelMenu extends MachineMenu {
     /** How often it looks for changes, in ticks. */
     private static final int INTERVAL = 4;
 
-    public final int gauges, graphs, buttons, gaugesX, arrowX, ownSlots, imageHeight;
+    public final int gauges, graphs, buttons, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
     private final BlockEntity machine;
     private final Player player;
     private final Panel panel = new Panel();
@@ -46,17 +47,19 @@ public final class PanelMenu extends MachineMenu {
         this.gauges = this.panel.gauges.size();
         this.graphs = this.panel.graphs.size();
         this.buttons = this.panel.buttons.size();
-        int in = columns(this.panel.inputs), out = columns(this.panel.outputs), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
-        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0);
+        int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = columns(this.panel.pictures), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
+        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + (pictures > 0 ? 18 * pictures + GAP : 0);
         int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0), x = (WIDTH - shown - slots) / 2;
         this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
         x += shown;
         boolean client = inventory.player.level().isClientSide;
-        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size());
+        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size() + this.panel.pictures.size());
         addPlaces(this.panel.inputs, copies, client, true, x);
         x += 18 * in + (in > 0 ? GAP : 0);
         this.arrowX = this.panel.progress == null ? -1 : x;
         addPlaces(this.panel.outputs, copies, client, false, x + arrow);
+        this.firstPicture = this.slots.size();
+        addPlaces(this.panel.pictures, copies, client, false, x + arrow + 18 * out + (out > 0 ? GAP : 0));
         this.ownSlots = this.slots.size();
         this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * buttonRows() + PLAYER;
         addPlayerSlots(inventory, this.panel.inputs.size(), 8, this.imageHeight - 82);
@@ -76,6 +79,26 @@ public final class PanelMenu extends MachineMenu {
         for (int i = 0; i < places.size(); i++) {
             int left = x + 1 + i / ROWS * 18, y = top + i % ROWS * 18;
             addSlot(client ? new CopySlot(places.get(i), copies, this.slots.size(), left, y, input) : new PlaceSlot(places.get(i), copies, this.slots.size(), left, y, input));
+        }
+    }
+
+    public boolean isPicture(Slot slot) {
+        return slot.index >= this.firstPicture && slot.index < this.ownSlots;
+    }
+
+    /** What an empty one is for. */
+    public Component picturesText() {
+        return this.panel.picturesText;
+    }
+
+    @Override
+    public void clicked(int slot, int button, ClickType type, Player player) {
+        if (slot < this.firstPicture || slot >= this.ownSlots) {
+            super.clicked(slot, button, type, player);
+        } else if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) {
+            this.slots.get(slot).set(getCarried().copyWithCount(1));
+        } else if (type == ClickType.QUICK_CRAFT) {
+            super.clicked(slot, button, type, player); // keeps track of dragging over other slots
         }
     }
 
@@ -162,7 +185,7 @@ public final class PanelMenu extends MachineMenu {
 
         @Override
         public boolean mayPickup(Player player) {
-            return !PanelMenu.this.panel.locked.getAsBoolean();
+            return !isPicture(this) && !PanelMenu.this.panel.locked.getAsBoolean();
         }
 
         @Override

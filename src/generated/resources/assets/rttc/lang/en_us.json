@@ -992,6 +992,7 @@
   "gui.rttc.keypad.wrong": "Wrong",
   "gui.rttc.loading_station.load": "Loads trains",
   "gui.rttc.loading_station.unload": "Unloads trains",
+  "gui.rttc.loading_station.wanted": "Filter: click with an item, and only this is loaded or unloaded. A full bucket stands for its liquid. Empty: everything",
   "gui.rttc.manual.back": "< Back",
   "gui.rttc.manual.found": "Everything about \"%s\"",
   "gui.rttc.manual.goals": "Done: %s of %s",

@@ -235,3 +235,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** used again, it takes the next size, and it lists all you need.
 - **How to get it:** Blueprint and Builder as before.
 - **Not tried by hand:** a whole fusion reactor from the Builder.
+
+### Loading Station with a filter
+- **What:** nine blue slots on its screen. A mixed train leaves coal here, iron there and diesel at the last stop.
+- **Also:** any other machine can have such a filter now, the screen is shared.
+- **How to get it:** every Loading Station has it.
+- **Not tried by hand:** a mixed train on a real line with several stops.
