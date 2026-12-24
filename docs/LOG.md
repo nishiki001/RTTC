@@ -785,3 +785,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** the steam ends when the room is opened or the fire goes out.
 - **How to get it:** cobblestone and iron plates.
 - **Tried in the game:** poured water by hand, sat in the steam, then into a pool: speed, haste and four hearts came. Not yet: several people in it, and powder snow.
+
+### Theremin
+- **What:** an instrument that you play without touching it. Look up and down for the notes, and come nearer to make it louder.
+- **Also:** animals and monsters play it, too, when they come near.
+- **How to get it:** copper, planks, a note block and redstone.
+- **Tried in the game:** turned on and played by hand, and by a villager; the tone runs without a gap in the engine and glides to the right notes. Not yet: listening to it with real ears.

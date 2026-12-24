@@ -160,6 +160,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SCARECROW.get());
                         out.accept(ModItems.LAVA_LAMP.get());
                         out.accept(ModItems.WIND_CHIMES.get());
+                        out.accept(ModItems.THEREMIN.get());
                         out.accept(ModItems.WRAPPING_PAPER.get());
                         out.accept(ModItems.PRESENT.get());
                         out.accept(ModItems.CURTAIN.get());

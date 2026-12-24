@@ -179,6 +179,7 @@ import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
 import io.github.nishiki001.rttc.content.music.SpeakerBlock;
+import io.github.nishiki001.rttc.content.music.ThereminBlock;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlock;
 import io.github.nishiki001.rttc.content.nuclear.CoolingTowerBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
@@ -846,6 +847,7 @@ public final class ModBlocks {
             () -> new LaidTableBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     /** Everything that the woodworking bench makes, in the order of its buttons. */
     public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
+    public static final DeferredBlock<ThereminBlock> THEREMIN = ModRegistries.BLOCKS.register("theremin", () -> new ThereminBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NOTE_BLOCK).noOcclusion()));
     public static final DeferredBlock<WindChimesBlock> WIND_CHIMES = ModRegistries.BLOCKS.register("wind_chimes",
             () -> new WindChimesBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.CHAIN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<LavaLampBlock> LAVA_LAMP = ModRegistries.BLOCKS.register("lava_lamp", () -> new LavaLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.GLASS)

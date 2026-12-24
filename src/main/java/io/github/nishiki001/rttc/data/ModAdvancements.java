@@ -322,6 +322,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("hang_glider", "steam_engine", ModItems.HANG_GLIDER, has(ModItems.HANG_GLIDER), "Falling With Style", "Make a hang glider"),
                 task("pogo_stick", ROOT, ModItems.POGO_STICK, has(ModItems.POGO_STICK), "Boing", "Make a pogo stick"),
                 task("wind_chimes", ROOT, ModItems.WIND_CHIMES, placed(ModBlocks.WIND_CHIMES.get()), "Free Music", "Hang up wind chimes"),
+                task("theremin", ROOT, ModItems.THEREMIN, placed(ModBlocks.THEREMIN.get()), "Good Vibrations", "Set up a theremin and play it without touching it"),
                 task("chandelier", ROOT, ModItems.CHANDELIER, placed(ModBlocks.CHANDELIER.get()), "Phantom of the Factory", "Hang up a chandelier"),
                 task("scarecrow", ROOT, ModItems.SCARECROW, placed(ModBlocks.SCARECROW.get()), "Outstanding in Its Field", "Put up a scarecrow"),
                 task("rope_bridge", ROOT, ModItems.ROPE_BRIDGE, placed(ModBlocks.ROPE_BRIDGE.get()), "Don't Look Down", "Hang a rope bridge over a ravine"),

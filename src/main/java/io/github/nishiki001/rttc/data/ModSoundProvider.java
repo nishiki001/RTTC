@@ -17,6 +17,7 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
     public void registerSounds() {
         add(ModSounds.STEAM_WHISTLE, SoundDefinition.definition().subtitle("subtitles.rttc.steam_whistle")
                 .with(sound(RTTC.id("steam_whistle")).attenuationDistance(ModSounds.WHISTLE_RANGE)));
+        add(ModSounds.THEREMIN, SoundDefinition.definition().subtitle("subtitles.rttc.theremin").with(sound(RTTC.id("theremin")).attenuationDistance(24)));
         add(ModSounds.CALLIOPE, SoundDefinition.definition().subtitle("subtitles.rttc.calliope").with(sound(RTTC.id("calliope")).attenuationDistance(ModSounds.CALLIOPE_RANGE)));
         add(ModSounds.FLAPS, SoundDefinition.definition().subtitle("subtitles.rttc.flaps").with(sound(ModSounds.FLAPS.getId())));
         ModSounds.ALARMS.forEach(alarm -> add(alarm, SoundDefinition.definition().subtitle("subtitles.rttc.alarm").with(sound(alarm.getId()).attenuationDistance(ModSounds.ALARM_RANGE))));

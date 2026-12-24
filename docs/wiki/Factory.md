@@ -450,6 +450,23 @@ Any wool does for both. Right-click a lamp, a chandelier, a lava lamp or a curta
 - All sequencers with the same speed **play together**, no matter when you switched them on. One for the bass, one for the drums and one for the tune make a band.
 - It keeps its tune when you break it, so you can give it to a friend.
 
+## Theremin
+
+![Playing a theremin](images/theremin.png)
+
+| | | |
+|---|---|---|
+| Copper Ingot | | Copper Ingot |
+| Oak Planks | Note Block | Oak Planks |
+| Oak Planks | Redstone Dust | Oak Planks |
+
+**An instrument that you play without touching it,** and it sounds like an old film about flying saucers. Any planks will do.
+
+- **Right-click** it to turn it on or off.
+- **Look up** for high notes and **down** for low ones: two octaves in all. You always hit a real note. **Sneak** to glide freely between them.
+- **Come nearer** to make it louder. From 3 blocks away it is silent.
+- Whoever is nearest plays it, and that may be a cow. Or a Creeper, so it isn't a bad alarm either.
+
 ## Disco Floor
 
 ![A disco floor, smoke, neon and a phonograph](images/party.png)

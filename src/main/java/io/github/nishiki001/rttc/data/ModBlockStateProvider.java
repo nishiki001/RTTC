@@ -57,6 +57,7 @@ import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
+import io.github.nishiki001.rttc.content.music.ThereminBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -3336,6 +3337,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directional(block, model);
     }
 
+    /** A radio-like box with a rod for the notes and a loop for the loudness. */
+    private void theremin() {
+        BlockModelBuilder[] models = new BlockModelBuilder[2];
+        for (int on = 0; on < 2; on++) {
+            BlockModelBuilder box = models[on] = part(on == 1 ? "theremin_on" : "theremin", "steel_block").texture("metal", mcLoc("block/copper_block")).texture("wood", mcLoc("block/dark_oak_planks"))
+                    .texture("lamp", mcLoc(on == 1 ? "block/redstone_block" : "block/black_concrete")).texture("front", mcLoc("block/black_wool")).texture("particle", "#wood");
+            box(box, "#wood", 2, 1, 5, 14, 9, 11);
+            for (int x : new int[] {2, 12}) {
+                box(box, "#front", x, 0, 5, x + 2, 1, 7);
+                box(box, "#front", x, 0, 9, x + 2, 1, 11);
+            }
+            box(box, "#front", 5, 3, 4.6F, 13, 7, 5);
+            box(box, "#lamp", 3, 5, 4.4F, 4, 6, 5);
+            box(box, "#metal", 3, 3, 4.4F, 4, 4, 5);
+            box(box, "#metal", 3, 9, 7.5F, 4, 16, 8.5F); // north is the front, so this is at the player's right
+            box(box, "#metal", 14, 4, 7.5F, 16, 5, 8.5F);
+            box(box, "#metal", 14, 7, 7.5F, 16, 8, 8.5F);
+            box(box, "#metal", 15, 5, 7.5F, 16, 7, 8.5F);
+        }
+        horizontalBlock(ModBlocks.THEREMIN.get(), state -> models[state.getValue(ThereminBlock.ON) ? 1 : 0]);
+        simpleBlockItem(ModBlocks.THEREMIN.get(), models[0]);
+    }
+
     private void saunaStove() {
         BlockModelBuilder stove = part("sauna_stove", "sauna_stove").texture("stone", mcLoc("block/cobblestone"));
         box(stove, "#metal", 0, 0, 0, 16, 10, 16);
@@ -3353,6 +3377,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** A small one, and nine parts of a big one. */
     private void hotTub() {
         saunaStove();
+        theremin();
         BlockModelBuilder floor = part("hot_tub_floor", "hot_tub"), wall = part("hot_tub_wall", "hot_tub"), all = part("hot_tub", "hot_tub");
         BlockModelBuilder water = models().getBuilder("hot_tub_water").ao(false).renderType("translucent").texture("water", mcLoc("block/water_still")).texture("particle", "#water");
         water.element().from(0, 12, 0).to(16, 12, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#water").tintindex(0).end().end();

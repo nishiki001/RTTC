@@ -558,6 +558,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("subtitles.rttc.steam_whistle", "Steam whistle blows");
         add("subtitles.rttc.flaps", "Board rattles");
         add("subtitles.rttc.calliope", "Calliope plays");
+        add("subtitles.rttc.theremin", "Theremin wails");
+        add("block.rttc.theremin", "Theremin");
+        add("jei.rttc.theremin", "Right-click it to turn it on, and then play it without touching it: look up for high notes and down for low ones, and come nearer to make it louder. Sneak to glide between the notes. Whoever is nearest plays it, also a cow.");
         add("block.rttc.calliope", "Calliope Pipe");
         add("block.rttc.tower_bell", "Tower Bell");
         add("message.rttc.tower_bell.strikes", "Strikes at dawn, noon, evening and midnight");

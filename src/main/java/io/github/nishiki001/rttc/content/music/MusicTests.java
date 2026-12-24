@@ -13,6 +13,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
@@ -197,5 +199,24 @@ public final class MusicTests {
             h.assertTrue(sequencer.speakers().size() == 0 && sequencer.isPlaying(), "should forget it and play on");
             h.succeed();
         });
+    }
+
+    /** The nearest plays it, even a pig. */
+    @GameTest(template = "empty")
+    public static void thereminHearsTheNearest(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.THEREMIN.get());
+        h.useBlock(at, h.makeMockPlayer(GameType.SURVIVAL));
+        h.assertBlockProperty(at, ThereminBlock.ON, true);
+        BlockPos real = h.absolutePos(at);
+        h.assertTrue(ThereminBlock.player(h.getLevel(), real) == null, "nobody is there");
+        Mob far = h.spawnWithNoFreeWill(EntityType.PIG, at.east(2)), near = h.spawnWithNoFreeWill(EntityType.PIG, at.west());
+        h.assertTrue(ThereminBlock.player(h.getLevel(), real) == near, "the nearer one");
+        Vec3 middle = Vec3.atCenterOf(real);
+        h.assertTrue(ThereminBlock.loudness(near, middle) == 1 && ThereminBlock.loudness(far, middle) > 0.3F && ThereminBlock.loudness(far, middle) < 0.7F, "how loud");
+        near.setXRot(-90);
+        far.setXRot(4.5F);
+        h.assertTrue(ThereminBlock.note(near) == 12 && ThereminBlock.note(far) == -1 && ThereminBlock.pitch(12) == 2, "an octave up, and a real note");
+        h.succeed();
     }
 }

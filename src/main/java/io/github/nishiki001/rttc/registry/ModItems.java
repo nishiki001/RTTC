@@ -600,6 +600,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SCARECROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SCARECROW, DyedBlock.item());
     public static final DeferredItem<BlockItem> LAVA_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> WIND_CHIMES = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WIND_CHIMES);
+    public static final DeferredItem<BlockItem> THEREMIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.THEREMIN);
     public static final DeferredItem<PresentItem> PRESENT = ModRegistries.ITEMS.register("present", () -> new PresentItem(ModBlocks.PRESENT.get(), DyedBlock.item().stacksTo(1)));
     public static final DeferredItem<WrappingPaperItem> WRAPPING_PAPER = ModRegistries.ITEMS.registerItem("wrapping_paper", WrappingPaperItem::new);
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());

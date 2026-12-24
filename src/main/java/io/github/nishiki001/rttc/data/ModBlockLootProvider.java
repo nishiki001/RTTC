@@ -146,6 +146,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(scarecrow).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TwoHigh.HALF, DoubleBlockHalf.LOWER)))))));
         dyed(ModBlocks.LAVA_LAMP.get());
         dropSelf(ModBlocks.WIND_CHIMES.get());
+        dropSelf(ModBlocks.THEREMIN.get());
         add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)
                 .apply(CopyBlockState.copyState(block).copy(DyedBlock.COLOUR))
                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(DataComponents.LORE).include(DataComponents.CONTAINER))))));
