@@ -455,6 +455,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Electrolysis Hall:** a bath behind glass with glowing electrodes and bubbles, instead of five small boxes for one fusion reactor. The small one stays for the start.
 - [x] E. **People in the space elevator:** step into the tunnel, and it takes you up.
 - [x] F. **The Builder at the QSD:** in front of an export port it takes its blocks from the storage and orders what is missing.
+- [x] G. **A whole plant as a test:** hall, fluid pipe, burning reactor, cold cable, Matter Fabricator, for a minute.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

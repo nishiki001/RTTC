@@ -4,18 +4,27 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlockEntity;
+import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -199,5 +208,63 @@ public final class FusionTests {
             h.setBlock(near, Blocks.AIR);
             remove(h);
         }).thenSucceed();
+    }
+
+    /** A whole plant for a minute: the hall makes more fuel than the reactor burns, and the reactor runs the hall and a matter fabricator at full power. */
+    @GameTest(template = "empty", timeoutTicks = 1700, batch = "fusion_7")
+    public static void reactorFeedsItself(GameTestHelper h) {
+        FusionReactorBlockEntity reactor = ready(h);
+        BlockPos hallAt = new BlockPos(8, 40, -7), copierAt = new BlockPos(-3, 40, -7);
+        south(h, hallAt, ModBlocks.ELECTROLYSIS_HALL.get());
+        south(h, copierAt, ModBlocks.MATTER_FABRICATOR.get());
+        h.setBlock(hallAt.west(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(copierAt.east(), ModBlocks.BANK_TERMINAL.get());
+        List<BlockPos> cable = new ArrayList<>(), pipe = new ArrayList<>();
+        BlockPos.betweenClosed(copierAt.offset(1, 0, 1), hallAt.offset(-1, 0, 1)).forEach(pos -> cable.add(pos.immutable()));
+        BlockPos.betweenClosed(TERMINAL.north(), TERMINAL.north(4)).forEach(pos -> cable.add(pos.immutable()));
+        BankTests.cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), cable.toArray(BlockPos[]::new));
+        BlockPos gas = hallAt.offset(3, 4, -2), corner = new BlockPos(gas.getX() + 1, gas.getY(), -4), down = corner.below(4), end = HATCH.north();
+        h.setBlock(gas, ModBlocks.FLUID_HATCH.get());
+        BlockPos.betweenClosed(gas.east(), corner).forEach(pos -> pipe.add(pos.immutable()));
+        BlockPos.betweenClosed(down, corner.below()).forEach(pos -> pipe.add(pos.immutable()));
+        BlockPos.betweenClosed(new BlockPos(end.getX(), down.getY(), down.getZ()), down.west()).forEach(pos -> pipe.add(pos.immutable()));
+        BlockPos.betweenClosed(end.north(), end).forEach(pos -> pipe.add(pos.immutable()));
+        BankTests.cable(h, ModBlocks.FLUID_PIPE.get(), pipe.toArray(BlockPos[]::new));
+        ElectrolysisHallBlockEntity hall = h.getBlockEntity(hallAt);
+        MatterFabricatorBlockEntity copier = h.getBlockEntity(copierAt);
+        copier.items.setStackInSlot(0, new ItemStack(Items.DIAMOND));
+        reactor.lithium.setStackInSlot(0, new ItemStack(ModItems.LITHIUM.get(), 16));
+        h.onEachTick(() -> {
+            BankTests.cooling(h, cable.getFirst()).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
+            hall.bath.fill(new FluidStack(Fluids.WATER, 1000), DO);
+            reactor.nitrogen.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 1000), DO);
+        });
+        int[] before = new int[2];
+        h.startSequence().thenIdle(25).thenExecute(() -> burn(reactor)).thenIdle(200).thenExecute(() -> {
+            before[0] = reactor.deuterium.getFluidAmount();
+            before[1] = diamonds(copier);
+        }).thenIdle(1200).thenExecute(() -> {
+            String now = reactor.describe().getString() + ", " + reactor.deuterium.getFluidAmount() + " mB after " + before[0] + ", " + hall.describe().getString() + ", " + copier.describe().getString();
+            h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING, "should still burn: " + now);
+            h.assertTrue(reactor.deuterium.getFluidAmount() > before[0] + 1000, "should have more fuel than before: " + now);
+            int made = diamonds(copier) - before[1];
+            h.assertTrue(made >= 14 && made <= 15, "a diamond every 4 seconds, not " + made + ": " + now);
+            BlockPos.betweenClosed(new BlockPos(-6, 40, -12), new BlockPos(13, 45, -2)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            remove(h);
+        }).thenSucceed();
+    }
+
+    private static int diamonds(MatterFabricatorBlockEntity copier) {
+        int count = 0;
+        for (int slot = 1; slot < copier.items.getSlots(); slot++) {
+            count += copier.items.getStackInSlot(slot).getCount();
+        }
+        return count;
+    }
+
+    /** With its front to the south. */
+    private static void south(GameTestHelper h, BlockPos at, Block controller) {
+        ((MultiblockController) controller).multiblock().forEach(at, Direction.SOUTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(at, controller.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
     }
 }

@@ -455,9 +455,10 @@ public final class KineticTests {
     public static void sawTakesThrownLogsOnly(GameTestHelper h) {
         SawBlockEntity saw = saw(h, 3);
         ItemEntity stick = h.spawnItem(Items.STICK, 3.5F, Y + 1.2F, Z + 0.5F);
-        h.spawnItem(Items.SPRUCE_LOG, 3.5F, Y + 1.2F, Z + 0.5F);
+        ItemEntity log = h.spawnItem(Items.SPRUCE_LOG, 3.5F, Y + 1.2F, Z + 0.5F);
         h.succeedWhen(() -> {
-            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).is(Items.SPRUCE_LOG), "the log should go in");
+            h.assertTrue(saw.getItem(ProcessorBlockEntity.INPUT).is(Items.SPRUCE_LOG), "the log should go in, but is " + log.getRemovalReason() + " at " + h.relativeVec(log.position())
+                    + ", age " + log.getAge() + ", on the ground " + log.onGround() + ", saw has " + saw.getItem(ProcessorBlockEntity.INPUT) + " and " + saw.getItem(ProcessorBlockEntity.OUTPUT));
             h.assertTrue(stick.isAlive() && stick.position().closerThan(h.absoluteVec(at(3).above().getCenter()), 2),
                     "the stick should stay, but is " + stick.getRemovalReason() + " at " + h.relativeVec(stick.position()));
         });

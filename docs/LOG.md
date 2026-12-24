@@ -108,13 +108,13 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **What:** a glass hall of 7 x 5 x 5 with a bath in it. Electrodes of gold and steel glow, and bubbles rise along them. It does what 20 electrolyzers do.
 - **Also:** water gives both gases at once, oxygen on the left side of the roof and deuterium on the right. The small electrolyzer stays as it was.
 - **How to get it:** 2 electrolyzers, 4 titanium plates, 2 circuits and a casing; around it 55 casings, smooth stone, glass, 4 blocks of gold and 4 of steel.
-- **Not tried by hand:** a whole line from the hall into a burning reactor.
+- **Tried in a test:** a whole plant for a minute. The hall makes more deuterium than a burning reactor uses, and the reactor runs the hall and a Matter Fabricator at once.
 
 ### Matter Fabricator, Now a Chamber
 - **What:** was one small block, is now a glass chamber of 5 x 5 x 5. What it copies floats between two jets of plasma, and the copy grows beside it.
 - **Also:** a round costs 4 MJ as before, but more power makes it faster: up to 1 MW, a diamond every 4 seconds. So a fusion reactor has something to do.
 - **How to get it:** the controller costs what it did (a block of diamond, reactor casings, windings); around it casings, glass, 16 reactor casings and 2 copper windings.
-- **Not tried by hand:** a megawatt from a real reactor.
+- **Tried in a test:** with a megawatt from a burning reactor.
 
 ### Builder Out of the Storage
 - **What:** put a Builder in front of an Export Port of the QSD, and it takes its blocks from there. What is missing it has made by the workbenches at the QSD.
