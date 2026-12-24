@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,turning=false": {
+      "model": "rttc:block/wooden_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,turning=true": {
+      "model": "rttc:block/wooden_shaft_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,turning=false": {
+      "model": "rttc:block/wooden_shaft",
+      "x": 90
+    },
+    "axis=z,turning=true": {
+      "model": "rttc:block/wooden_shaft_turning",
+      "x": 90
+    }
+  }
+}

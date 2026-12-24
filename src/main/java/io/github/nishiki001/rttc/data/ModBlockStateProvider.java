@@ -193,6 +193,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             clutch(material);
         }
         waterWheel();
+        treadwheel();
         horseMill();
         windmill();
         saw();
@@ -748,6 +749,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         rotorItem(rotor);
     }
 
+    /** A drum of 16 boards between two rims, open at the sides. As big as a model may be; the renderer makes it larger. */
+    private void treadwheel() {
+        rotorAxle(ModBlocks.TREADWHEEL.get());
+        BlockModelBuilder rotor = models().withExistingParent("treadwheel_rotor", mcLoc("block/block")).renderType("cutout")
+                .texture("particle", mcLoc("block/oak_planks")).texture("frame", mcLoc("block/oak_planks")).texture("board", mcLoc("block/spruce_planks"));
+        box(rotor, 0, "#frame", 1.5F, 6, 6, 14.5F, 10, 10);
+        for (int side = 0; side < 4; side++) {
+            for (float angle : new float[] {-22.5F, 0, 22.5F, 45}) {
+                spin(rotor, angle, side, "#board", 1, 29.5F, 3.8F, 15, 30.5F, 12.2F);
+                spin(rotor, angle, side, "#frame", 0, 28.5F, 3.6F, 1, 31.5F, 12.4F);
+                spin(rotor, angle, side, "#frame", 15, 28.5F, 3.6F, 16, 31.5F, 12.4F);
+            }
+            for (int x : new int[] {0, 15}) {
+                for (int y : new int[] {8, 18}) { // in two pieces: no box may be longer than its texture
+                    spin(rotor, 0, side, "#frame", x + 0.1F, y, 7.4F, x + 0.9F, y + 10.5F, 8.6F);
+                }
+            }
+        }
+        rotorItem(rotor);
+    }
+
     /** Three models: the arms near the hub, one sail (the renderer draws it four times, 3 blocks further out), and all of it smaller as an item. */
     private void windmill() {
         rotorAxle(ModBlocks.WINDMILL.get());
@@ -817,7 +839,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A box above the axle, turned around it by side * 90 + angle degrees. Models only allow 45 themselves. */
-    private static void spin(BlockModelBuilder model, int angle, int side, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+    private static void spin(BlockModelBuilder model, float angle, int side, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
         switch (side) {
             case 0 -> box(model, angle, texture, x1, y1, z1, x2, y2, z2);
             case 1 -> box(model, angle, texture, x1, 16 - z2, y1, x2, 16 - z1, y2);

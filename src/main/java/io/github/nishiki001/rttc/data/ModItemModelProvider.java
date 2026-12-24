@@ -428,6 +428,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(name, modLoc("block/" + switch (name) {
                 case "water_wheel" -> "water_wheel_rotor";
                 case "horse_mill" -> "horse_mill_item"; // with a shorter beam
+                case "treadwheel" -> "treadwheel_rotor";
                 case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
                 case "agitated_vat" -> "agitated_vat_item";

@@ -29,6 +29,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm at 1 rad/s |
 | Horse Mill | Makes 100 or 200 Nm at 1 rad/s, without water, see [below](#horse-mill) |
+| Treadwheel | Makes 150 Nm at 1 rad/s, with a monster in it, see [below](#treadwheel) |
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
@@ -80,6 +81,22 @@ Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit t
 - Chickens, wolves, cats and young animals are too small.
 - **Sneak and right-click** to let the animal go. You get the lead back. You can also just take it away with another lead.
 - It only walks while the shafts turn, it never tires, and it needs no food.
+- Recipe: [Shafts and machines](Recipes.md#shafts-and-machines).
+
+## Treadwheel
+
+![A zombie runs in a treadwheel](images/treadwheel.png)
+
+**Let the monsters work for once.** A wheel of 5 x 5 blocks, one block thick, that makes **150 Nm** and turns as fast as a water wheel.
+
+1. Place its axle **two blocks above the ground**, against a shaft. The wheel needs 5 x 5 free blocks.
+2. Stand on the other side of it at night, so that a **zombie, skeleton or spider walks through its bottom** to get to you. The wheel catches it. Creepers and other monsters up to 2 blocks high work as well, but a creeper still blows up.
+3. It runs as long as it **sees a player or a villager** within 10 blocks. So put a villager behind a fence or glass, not too close.
+
+- **One is not enough for a saw**, which needs 200 Nm. Several wheels can share one shaft, with a block of room between them.
+- It never tires and never disappears.
+- **Zombies and skeletons burn in the sun,** so build a roof.
+- **Sneak and right-click** the axle to let it go.
 - Recipe: [Shafts and machines](Recipes.md#shafts-and-machines).
 
 ## Bellows

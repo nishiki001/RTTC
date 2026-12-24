@@ -65,6 +65,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.horse_mill.no_animal", "Lead an animal to it and right-click");
         add("message.rttc.horse_mill.blocked", "The animal needs 7 x 7 blocks of flat, free ground");
         add("message.rttc.horse_mill.too_small", "%s is too small for this");
+        add("block.rttc.treadwheel", "Treadwheel");
+        add("jei.rttc.treadwheel", "A wheel for a monster, 5 blocks high and wide. Lure a zombie, a skeleton or a spider through its bottom, and it is caught. As long as it sees a player or a villager it runs after them, and the shaft turns with 150 Nm. Sneak and right-click the axle to let it go.");
+        add("message.rttc.treadwheel.empty", "Lure a monster through the bottom of the wheel");
+        add("message.rttc.treadwheel.bored", "It only runs when it sees a player or a villager");
+        add("message.rttc.treadwheel.blocked", "The wheel needs 5 x 5 free blocks, away from other treadwheels");
         add("block.rttc.windmill", "Windmill");
         add("block.rttc.saw", "Saw");
         add("block.rttc.automatic_workbench", "Automatic Workbench");

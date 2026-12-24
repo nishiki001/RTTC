@@ -77,6 +77,7 @@ Any planks work. For iron or bronze parts, use those ingots instead of planks an
 | 1 Clutch | Shaft, Planks, Shaft in a row, with Redstone Dust above the Planks |
 | 1 Water Wheel | 8 Planks around a Wooden Shaft |
 | 1 Horse Mill | 3 Planks at the bottom, a Wooden Shaft in the middle, and Log, Wooden Shaft, Log on top |
+| 1 Treadwheel | A Wooden Shaft in the middle, 4 Logs on its sides and 4 Planks in the corners |
 | 1 Windmill | Wooden Shaft in the middle, 4 Wooden Siding on the sides, 4 Wool of any colour in the corners |
 | 1 Millstone | 8 Stone (smelted cobblestone) around a Wooden Shaft |
 | 1 Printing Press | Iron Plate, Black Dye, Iron Plate / Log, Wooden Shaft, Log / 3 Planks |

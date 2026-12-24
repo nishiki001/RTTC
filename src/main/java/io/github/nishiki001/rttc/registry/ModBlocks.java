@@ -152,6 +152,7 @@ import io.github.nishiki001.rttc.content.kinetic.FanBlock;
 import io.github.nishiki001.rttc.content.kinetic.HorseMillBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
+import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
@@ -365,6 +366,8 @@ public final class ModBlocks {
     /** Counts as solid, or water would wash it away. */
     public static final DeferredBlock<WaterWheelBlock> WATER_WHEEL = ModRegistries.BLOCKS.register("water_wheel",
             () -> new WaterWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<TreadwheelBlock> TREADWHEEL = ModRegistries.BLOCKS.register("treadwheel",
+            () -> new TreadwheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<HorseMillBlock> HORSE_MILL = ModRegistries.BLOCKS.register("horse_mill",
             () -> new HorseMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<CarouselBlock> CAROUSEL = ModRegistries.BLOCKS.register("carousel",

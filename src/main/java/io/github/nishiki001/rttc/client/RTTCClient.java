@@ -89,6 +89,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.HORSE_MILL.get(), HorseMillRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CAROUSEL.get(), CarouselRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), RotorRenderer.WaterWheel::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.TREADWHEEL.get(), RotorRenderer.Treadwheel::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), RotorRenderer.Windmill::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
@@ -322,6 +323,7 @@ public final class RTTCClient {
             e.register(HovercraftRenderer.BODY);
             e.register(BiplaneRenderer.BODY);
             e.register(BiplaneRenderer.WINGS);
+            e.register(RotorRenderer.Treadwheel.WHEEL);
             e.register(FireEngineRenderer.BODY);
             e.register(FireEngineRenderer.CANNON);
             e.register(FireEngineRenderer.LAMP);

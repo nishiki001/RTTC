@@ -103,6 +103,7 @@ import io.github.nishiki001.rttc.content.kinetic.FanBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.HorseMillBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
@@ -228,6 +229,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CarouselBlockEntity>> CAROUSEL = ModRegistries.BLOCK_ENTITY_TYPES.register("carousel",
             () -> BlockEntityType.Builder.of(CarouselBlockEntity::new, ModBlocks.CAROUSEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreadwheelBlockEntity>> TREADWHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("treadwheel",
+            () -> BlockEntityType.Builder.of(TreadwheelBlockEntity::new, ModBlocks.TREADWHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HorseMillBlockEntity>> HORSE_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("horse_mill",
                     () -> BlockEntityType.Builder.of(HorseMillBlockEntity::new, ModBlocks.HORSE_MILL.get()).build(null));

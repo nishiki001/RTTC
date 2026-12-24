@@ -767,3 +767,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** siren with blue lights, fills up by itself beside a pond, cools lava to obsidian, wets fields, keeps blazes away.
 - **How to get it:** a road car, a pump, an iron tank, a redstone lamp and a steel plate.
 - **Tried in the game:** put out a burning hut from the driver's seat, with siren and lights. Not yet: how the siren sounds, with two people, and filling up at a real lake.
+
+### Treadwheel
+- **What:** a big wheel with a monster running in it. It turns shafts, like the horse mill.
+- **Also:** it catches whatever walks through it at night, and the monster only runs when it sees a player or a villager.
+- **How to get it:** logs, planks and a wooden shaft.
+- **Tried in the game:** a zombie and a husk in two wheels on one shaft turned a saw, running after a villager. Not yet: luring one in at night by hand, a creeper in it, and leaving and coming back.

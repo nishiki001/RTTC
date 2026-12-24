@@ -73,6 +73,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                         "More Room", "Make a chest from metal plates"),
                 task("water_wheel", "iron", ModBlocks.WATER_WHEEL, placed(ModBlocks.WATER_WHEEL.get()), "Go With the Flow", "Put a water wheel in flowing water"),
                 task("horse_mill", "iron", ModBlocks.HORSE_MILL, placed(ModBlocks.HORSE_MILL.get()), "One Horsepower", "Set up a horse mill and lead an animal to it"),
+                task("treadwheel", "horse_mill", ModBlocks.TREADWHEEL, placed(ModBlocks.TREADWHEEL.get()), "Working the Night Shift", "Set up a treadwheel for a monster"),
                 task("bicycle", "iron", ModItems.BICYCLE, has(ModItems.BICYCLE), "Two Wheels Good", "Build a bicycle"),
                 task("handcar", "iron", ModItems.HANDCAR, has(ModItems.HANDCAR), "Put Your Back into It", "Build a handcar"),
                 task("snow_plough", "handcar", ModItems.SNOW_PLOUGH, has(ModItems.SNOW_PLOUGH), "The Show Must Go On", "Build a snow plough"),

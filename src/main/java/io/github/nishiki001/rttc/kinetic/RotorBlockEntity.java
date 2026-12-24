@@ -43,7 +43,7 @@ public abstract class RotorBlockEntity extends BlockEntity implements KineticMac
     }
 
     /** All rotors follow the level's clock, so they turn as one. One that starts somewhere else catches up smoothly. */
-    void clientTick() {
+    public void clientTick() {
         this.lastAngle = this.angle;
         BlockState state = getBlockState();
         if (state.getValue(KineticPart.TURNING)) {

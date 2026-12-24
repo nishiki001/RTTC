@@ -654,6 +654,7 @@ public final class ModItems {
         }
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HORSE_MILL));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREADWHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINDMILL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));

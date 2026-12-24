@@ -96,6 +96,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.CLUTCHES.values().forEach(b -> dropSelf(b.get()));
         dropSelf(ModBlocks.WATER_WHEEL.get());
         dropSelf(ModBlocks.HORSE_MILL.get());
+        dropSelf(ModBlocks.TREADWHEEL.get());
         dropSelf(ModBlocks.CAROUSEL.get());
         dropSelf(ModBlocks.WINDMILL.get());
         dropSelf(ModBlocks.SAW.get());
