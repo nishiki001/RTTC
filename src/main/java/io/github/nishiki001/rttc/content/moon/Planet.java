@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 /** Where rockets go: no air, no wind, no weather, and everybody is lighter. */
 public enum Planet {
-    MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000);
+    MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000), BELT(-0.9, 40, 0.25, 18_000);
 
     public final ResourceKey<Level> level;
     /** Off the weight, and blocks one may fall further. */

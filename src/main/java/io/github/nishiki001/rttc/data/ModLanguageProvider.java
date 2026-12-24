@@ -628,6 +628,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("planet.rttc.mars", "Mars");
         add("gui.rttc.panel.destination", "To %s");
         add("block.rttc.mars_dust", "Mars Dust");
+        add("planet.rttc.belt", "the Asteroid Belt");
+        add("message.rttc.moon.pulled", "Your line pulled you back to the capsule");
+        add("block.rttc.asteroid_stone", "Asteroid Stone");
+        add("block.rttc.star_crystal_ore", "Star Crystal Ore");
+        add("item.rttc.star_crystal", "Star Crystal");
+        add("jei.rttc.star_crystal", "Only in the Asteroid Belt, where the large rocket goes. The ore glows green: look for it from rock to rock. One rock in ten is full of it. Needs an iron pickaxe.");
         add("block.rttc.mars_stone", "Mars Stone");
         add("block.rttc.banded_mars_stone", "Banded Mars Stone");
         add("block.rttc.mars_bricks", "Mars Bricks");
@@ -1189,7 +1195,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
-        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Mars Stone", "Mars Brick", "Reinforced Stone", "Bronze Casing"}) {
+        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Mars Stone", "Mars Brick", "Asteroid Stone", "Reinforced Stone", "Bronze Casing"}) {
             for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
                 add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
             }

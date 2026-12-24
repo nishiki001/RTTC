@@ -33,7 +33,7 @@ public class CraterFeature extends Feature<BlockStateConfiguration> {
     }
 
     /** Not under a ruin. */
-    private static boolean isClear(WorldGenLevel level, BlockPos middle, int reach) {
+    static boolean isClear(WorldGenLevel level, BlockPos middle, int reach) {
         for (int x = SectionPos.blockToSectionCoord(middle.getX() - reach); x <= SectionPos.blockToSectionCoord(middle.getX() + reach); x++) {
             for (int z = SectionPos.blockToSectionCoord(middle.getZ() - reach); z <= SectionPos.blockToSectionCoord(middle.getZ() + reach); z++) {
                 if (level.getChunk(x, z, ChunkStatus.EMPTY).hasAnyStructureReferences()) {

@@ -1,0 +1,29 @@
+{
+  "parent": "rttc:belt_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "loot_table": "rttc:chests/belt_ruin"
+      },
+      "trigger": "minecraft:player_generates_container_loot"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.belt_ruin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:titanium_shell"
+    },
+    "title": {
+      "translate": "advancements.rttc.belt_ruin.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

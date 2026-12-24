@@ -154,12 +154,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.URANIUM_ORES);
         tag(ModTags.URANIUM_ORES).add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
-        tag(Tags.Blocks.ORES).add(ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.MOON_CRYSTAL_ORE.get());
+        tag(Tags.Blocks.ORES).add(ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
         tag(ModTags.NIOBIUM_ORES).add(ModBlocks.NIOBIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.NIOBIUM_ORES);
         tag(BlockTags.NEEDS_DIAMOND_TOOL).addTag(ModTags.NIOBIUM_ORES);
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.NIOBIUM_ORES).add(ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.NIOBIUM_BLOCK.get(), ModBlocks.MARS_STONE.get(), ModBlocks.MARS_BRICKS.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.NIOBIUM_ORES).add(ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.NIOBIUM_BLOCK.get(), ModBlocks.MARS_STONE.get(), ModBlocks.MARS_BRICKS.get(),
+                ModBlocks.ASTEROID_STONE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.URANIUM_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());

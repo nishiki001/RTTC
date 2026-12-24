@@ -184,6 +184,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterDimensionSpecialEffectsEvent.class, e -> {
             e.register(RTTC.id("moon"), new MoonSky());
             e.register(RTTC.id("mars"), new MarsSky());
+            e.register(RTTC.id("belt"), new BeltSky());
         });
         modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
             if (e.getSkin(skin) instanceof PlayerRenderer renderer) {

@@ -192,4 +192,4 @@ Both sizes are shown in JEI. If you rebuild the pad in the other size while the 
 
 During the countdown, **four players** can press **Climb in**. All of them see the climb and arrive beside the same Return Capsule, and each goes home on their own. One climbing out on the way doesn't throw the others out.
 
-The large rocket can also fly to **[Mars](Mars.md)**: choose that on Mission Control's screen. If you rebuild the pad in the small size, it goes back to the Moon.
+The large rocket can also fly to **[Mars](Mars.md)** and to the **[Asteroid Belt](Asteroid-Belt.md)**: choose that on Mission Control's screen. If you rebuild the pad in the small size, it goes back to the Moon.

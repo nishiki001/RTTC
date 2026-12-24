@@ -144,6 +144,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
         add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
         dropSelf(ModBlocks.MOON_DUST.get());
+        dropSelf(ModBlocks.ASTEROID_STONE.get());
+        add(ModBlocks.STAR_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.STAR_CRYSTAL.get()));
         add(ModBlocks.MOON_CHEESE_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CHEESE.get()));
         add(ModBlocks.MOON_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CRYSTAL.get()));
         dropSelf(ModBlocks.MISSION_CONTROL.get());

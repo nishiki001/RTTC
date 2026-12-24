@@ -292,6 +292,11 @@ public final class ModItems {
     public static final DeferredItem<Item> CRUSHED_NIOBIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_niobium");
     public static final DeferredItem<Item> NIOBIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("niobium_ingot");
     public static final DeferredItem<Item> NIOBIUM_PLATE = ModRegistries.ITEMS.registerSimpleItem("niobium_plate");
+    public static final DeferredItem<BlockItem> ASTEROID_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASTEROID_STONE);
+    public static final DeferredItem<BlockItem> STAR_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAR_CRYSTAL_ORE);
+    public static final DeferredItem<Item> STAR_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("star_crystal", new Item.Properties().rarity(Rarity.RARE));
+    /** In the order of the creative tab. */
+    public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, ASTEROID_STONE);
     /** In the order of the creative tab. */
     public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));

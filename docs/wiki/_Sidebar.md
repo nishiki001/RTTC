@@ -66,6 +66,7 @@
 - [Passenger Tube](Passenger-Tube.md)
 - [To the Moon](Moon.md)
 - [Mars](Mars.md)
+- [Asteroid Belt](Asteroid-Belt.md)
 
 ## You and your base
 

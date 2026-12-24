@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.bees.WildNestFeature;
+import io.github.nishiki001.rttc.content.moon.AsteroidFeature;
 import io.github.nishiki001.rttc.content.moon.CraterFeature;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.content.oil.OilWellFeature;
@@ -20,6 +21,8 @@ public final class ModWorldgen {
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = ModRegistries.FEATURES.register("crater", CraterFeature::new);
 
     public static final DeferredHolder<Feature<?>, WildNestFeature> WILD_NEST = ModRegistries.FEATURES.register("wild_nest", WildNestFeature::new);
+
+    public static final DeferredHolder<Feature<?>, AsteroidFeature> ASTEROID = ModRegistries.FEATURES.register("asteroid", AsteroidFeature::new);
 
     private ModWorldgen() {}
 

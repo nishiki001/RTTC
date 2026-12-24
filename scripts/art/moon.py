@@ -290,3 +290,36 @@ save("block/banded_mars_stone", bands)
 save("block/mars_dust", lambda x, y: shade(MARS, 0.8 + noise.uniform(-0.13, 0.13)))
 save("block/mars_bricks", lambda x, y: shade(MARS, 0.06 if y % 4 == 3 or (x + 4 * (y // 4 % 2)) % 8 == 7 else (0.86 if y % 4 == 0 else 0.6) + noise.uniform(-0.07, 0.07)))
 save("block/niobium_ore", ore(NIOBIUM, mars))
+ASTEROID, STAR_GREEN = [(50, 46, 46), (84, 77, 74), (120, 112, 106), (158, 149, 140)], [(24, 84, 20), (62, 156, 40), (150, 224, 80), (238, 255, 184)]
+
+
+def asteroid(x, y):
+    """Dark and pitted, like the moon without its dust."""
+    level = 0.52 + noise.uniform(-0.12, 0.12)
+    for cx, cy, size in ((3, 12, 2.4), (11, 4, 2.9), (5, 4, 1.5), (12, 12, 1.8)):
+        far = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+        if far < size:
+            level = 0.08 if x + y < cx + cy else 0.3
+        elif far < size + 0.9:
+            level = 0.86 if x + y > cx + cy else 0.62
+    return shade(ASTEROID, level)
+
+
+save("block/asteroid_stone", asteroid)
+save("block/star_crystal_ore", ore(STAR_GREEN, asteroid))
+rows("item/star_crystal", {c: shade(STAR_GREEN, v) for c, v in zip("dmlw", (0, 0.35, 0.65, 1))}, """
+.......dd.......
+.......dd.......
+......dwld......
+......dwld......
+..dd..dwld..dd..
+..dwddwwlmddmd..
+...dwwwwlllmd...
+....dwwwllmd....
+...dwwwlllmmd...
+..dwllllmmmmmd..
+..ddddllmmdddd..
+.....dllmd......
+......dlmd......
+......dmmd......
+.......dd.......""")

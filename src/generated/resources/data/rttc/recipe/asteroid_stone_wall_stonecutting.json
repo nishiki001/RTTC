@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rttc:asteroid_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:asteroid_stone_wall"
+  }
+}

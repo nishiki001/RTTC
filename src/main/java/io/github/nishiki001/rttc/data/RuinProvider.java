@@ -75,7 +75,8 @@ final class RuinProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         return CompletableFuture.allOf(save(output, "ruins/shed", shed()), save(output, "ruins/train", train()), save(output, "ruins/brickworks", brickworks()),
                 save(output, "bunker", bunker()), save(output, "moon_ruins/lander", lander()), save(output, "moon_ruins/outpost", outpost()), save(output, "moon_ruins/monolith", monolith()),
-                save(output, "mars_ruins/rover", rover()), save(output, "mars_ruins/habitat", habitat()), save(output, "mars_ruins/greenhouse", greenhouse()));
+                save(output, "mars_ruins/rover", rover()), save(output, "mars_ruins/habitat", habitat()), save(output, "mars_ruins/greenhouse", greenhouse()),
+                save(output, "belt_ruins/freighter", freighter()), save(output, "belt_ruins/station", station()));
     }
 
     /** Of a miller whose shaft still leads to the stone. */
@@ -214,6 +215,30 @@ final class RuinProvider implements DataProvider {
                 .layer("_________", "_g_ggg_g_", "_g_____g_", "_______g_", "_g_______", "_gg__g_g_", "_________")
                 .layer("_________", "_gg__ggg_", "_g_______", "_g_______", "_______g_", "_g____gg_", "_________")
                 .layer("_________", "_________", "__g__gg__", "_____g___", "__gg_____", "_________", "_________");
+    }
+
+    /** It flew too fast through the stones. The lamps still burn. */
+    private static Drawing freighter() {
+        return new Drawing().with('_', Blocks.AIR).with('T', ModBlocks.TITANIUM_SHELL.get()).with('M', ModBlocks.MACHINE_CASING.get()).with('k', Blocks.GRAY_CONCRETE).with('g', Blocks.LIGHT_BLUE_STAINED_GLASS).with('o', Blocks.ORANGE_CONCRETE)
+                .with('l', ModBlocks.MOON_LAMP.get()).with('i', Blocks.IRON_BARS).with('w', Blocks.COBWEB).with('r', Blocks.RAW_IRON_BLOCK).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.BELT_LOOT))
+                .layer("_______________", "_______________", "___TTTTTTTTT___", "___TTTT__TTT___", "___TTT___TTT___", "_______________", "_______________")
+                .layer("_______________", "___ToooT__TT___", "kMT______T__T__", "kMT_Rr______gg_", "kMT__r____w_T__", "___TTTT__oTT___", "_______________")
+                .layer("ii_____________", "_iTToooT__TTT__", "kMT______T___g_", "kMT___________g", "kMT_w____T___g_", "_iTTToo__oTTT__", "ii_____________")
+                .layer("_______________", "___TTTTT_TTT___", "kMT______T__T__", "kMT_________gg_", "kMT______T__T__", "___TT_____TT___", "_______________")
+                .layer("_______________", "_______________", "___TTTTTTTTT___", "__iTTlTT_lTT___", "___TT____TTT___", "_______________", "_______________")
+                .layer("_______________", "_______________", "_______________", "__i____________", "_______________", "_______________", "_______________");
+    }
+
+    /** Somebody lived here for a while, on sunshine. */
+    private static Drawing station() {
+        return new Drawing().with('_', Blocks.AIR).with('T', ModBlocks.TITANIUM_SHELL.get()).with('g', Blocks.GLASS).with('l', ModBlocks.MOON_LAMP.get()).with('p', ModBlocks.SOLAR_PANEL.get()).with('i', Blocks.IRON_BARS).with('A', ModBlocks.ACCUMULATOR.get())
+                .with('L', ModBlocks.LIFE_SUPPORT.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT)).with('P', Blocks.POTTED_DEAD_BUSH)
+                .with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.BELT_LOOT))
+                .layer("_________________", "_____TTTTTTT_____", "_____TTTlTTT_____", "_____TTTTTTT_____", "_____TTT_TTT_____", "_____TTTTTTT_____", "_________________")
+                .layer("_________________", "_____TTTTTTT_____", "_____Tn_tkRT_____", "iiiiiTu____Tiiiii", "_____T_____T_____", "_____TTL_ATT_____", "_________________")
+                .layer("_________________", "_____TgggggT_____", "ppppiT_____Tipp_p", "pppp_g_____g_pppp", "ppppiT_____Ti_ppp", "_____Tg___gT_____", "_________________")
+                .layer("_________________", "_____TTTTTTT_____", "_____TTTTTTT_____", "_____TTlTlTT_____", "_____TTT__TT_____", "_____TTTTTTT_____", "_________________")
+                .layer("_________________", "_________________", "_________________", "________i________", "_________________", "_________________", "_________________");
     }
 
     private static BlockState door(DoubleBlockHalf half) {

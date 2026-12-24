@@ -355,6 +355,13 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] C. The fuel supply of the fusion reactor, and the Core Laser on it: 40 minutes at 4 MW with five electrolyzers, one freezer and one air compressor. Nothing to fix.
 - [x] D. The bee family tree from wild bees to Void Bees in a Grand Apiary: twelve pairs, an hour in all. Nothing to fix; it is a test now (`familyTreeReachesVoidBees`).
 
+**R17, far out** (Claude with Gemini Neon, 2026-12-24; still Anton's free hand)
+- [x] A. **Asteroid belt**: a third place for the large rocket, with rocks of stone, metal, ice and crystal, wrecks, and a line that pulls back whoever falls out.
+- [ ] B. What **Star Crystals** are for, no new tier: a **light bridge** on redstone, an **air curtain** that one walks through while the air stays in, and a **tractor beam** for creatures and carts.
+- [ ] C. **Passenger carriage** for trains, for four.
+- [ ] D. **Mini golf**: club, ball, and a hole with a flag that counts strokes.
+- Not: rubber from trees (nothing needs it here), meteorites (turned down before: they hit what people have built).
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

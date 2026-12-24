@@ -157,6 +157,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MOON_CHEESE_ORE.get());
                         out.accept(ModItems.MOON_CRYSTAL_ORE.get());
                         ModItems.MARS.forEach(item -> out.accept(item.get()));
+                        ModItems.BELT.forEach(item -> out.accept(item.get()));
                         out.accept(ModItems.MISSION_CONTROL.get());
                         out.accept(ModItems.DRAFTING_TABLE.get());
                         out.accept(ModItems.PARCEL_OFFICE.get());

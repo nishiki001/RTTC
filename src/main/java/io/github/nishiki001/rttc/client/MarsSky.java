@@ -81,7 +81,7 @@ final class MarsSky extends DimensionSpecialEffects {
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         pose.mulPose(Axis.YP.rotationDegrees(-90));
         pose.mulPose(Axis.XP.rotationDegrees(time * 360));
-        sun(pose.last().pose());
+        sun(pose.last().pose(), SUN_SIZE);
         float stars = level.getStarBrightness(partialTick) * 2 * STAR; // vanilla's goes up to a half
         if (stars > 0) {
             FogRenderer.setupNoFog();
@@ -118,14 +118,14 @@ final class MarsSky extends DimensionSpecialEffects {
         BufferUploader.drawWithShader(fan.buildOrThrow());
     }
 
-    private static void sun(Matrix4f at) {
+    static void sun(Matrix4f at, float size) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, SUN);
         BufferBuilder quad = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        quad.addVertex(at, -SUN_SIZE, FAR, -SUN_SIZE).setUv(0, 0);
-        quad.addVertex(at, SUN_SIZE, FAR, -SUN_SIZE).setUv(1, 0);
-        quad.addVertex(at, SUN_SIZE, FAR, SUN_SIZE).setUv(1, 1);
-        quad.addVertex(at, -SUN_SIZE, FAR, SUN_SIZE).setUv(0, 1);
+        quad.addVertex(at, -size, FAR, -size).setUv(0, 0);
+        quad.addVertex(at, size, FAR, -size).setUv(1, 0);
+        quad.addVertex(at, size, FAR, size).setUv(1, 1);
+        quad.addVertex(at, -size, FAR, size).setUv(0, 1);
         BufferUploader.drawWithShader(quad.buildOrThrow());
     }
 }

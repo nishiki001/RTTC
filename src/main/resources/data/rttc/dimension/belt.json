@@ -1,0 +1,11 @@
+{
+  "type": "rttc:belt",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "rttc:belt",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "rttc:belt"
+    }
+  }
+}

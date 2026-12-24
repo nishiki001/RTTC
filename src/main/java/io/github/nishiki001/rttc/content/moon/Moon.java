@@ -1,6 +1,10 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.registry.ModAttachments;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.level.LevelAccessor;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
@@ -36,6 +40,9 @@ public final class Moon {
     private static final int LAST_BREATH = -19;
     /** How far from the capsule or Mission Control somebody may get out. */
     private static final int NEAR = 3;
+
+    /** What the line does to them. */
+    private static final float PULL = 4;
 
     private Moon() {}
 
@@ -132,8 +139,34 @@ public final class Moon {
         if (there == null) {
             return false;
         }
-        go(player, there, spot(there, capsule(there, control)));
+        BlockPos capsule = capsule(there, control);
+        if (control.destination() == Planet.BELT) {
+            player.setData(ModAttachments.BELT_CAPSULE, capsule);
+        }
+        go(player, there, spot(there, capsule));
         return true;
+    }
+
+    /** Whoever falls out of the asteroid belt hangs on a line: it pulls them back to the capsule they came with. */
+    public static void onFallOut(LivingIncomingDamageEvent event) {
+        if (event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD) && event.getEntity() instanceof ServerPlayer player && Planet.of(player.level()) == Planet.BELT
+                && player.getY() < player.level().getMinBuildHeight()) {
+            event.setCanceled(true);
+            pullBack(player);
+        }
+    }
+
+    /** It hurts a little, but never kills. Without the capsule they wake up at home. */
+    static void pullBack(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos capsule = player.getExistingData(ModAttachments.BELT_CAPSULE).orElse(null);
+        if (capsule == null || !level.getBlockState(capsule).is(ModBlocks.RETURN_CAPSULE)) {
+            goHome(player, null);
+            return;
+        }
+        go(player, level, spot(level, capsule));
+        player.hurt(level.damageSources().fall(), Math.min(PULL, player.getHealth() - 1));
+        player.displayClientMessage(Component.translatable("message.rttc.moon.pulled"), true);
     }
 
     /** Where it is, or where it has just come down. Loads the place. */
@@ -145,6 +178,9 @@ public final class Moon {
         }
         there.getChunk(home.pos());
         BlockPos pos = there.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, home.pos());
+        if (control.destination() == Planet.BELT && pos.getY() <= there.getMinBuildHeight()) {
+            pos = AsteroidFeature.home(there, home.pos());
+        }
         for (BlockPos below = pos.below(); below.getY() >= there.getMinBuildHeight(); below = below.below()) {
             if (there.getBlockState(below).is(ModBlocks.RETURN_CAPSULE) && there.getBlockEntity(below) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) {
                 control.setCapsule(below); // of the Mission Control before, perhaps under a roof by now

@@ -87,6 +87,10 @@ public final class ModAttachments {
     /** On monsters that a raid siren has called. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Raider>> RAIDER = ModRegistries.ATTACHMENT_TYPES.register("raider", () -> AttachmentType.builder(() -> Raider.NOBODY).serialize(Raider.CODEC).build());
 
+    /** On players: the return capsule with which they came to the asteroid belt. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<BlockPos>> BELT_CAPSULE = ModRegistries.ATTACHMENT_TYPES.register("belt_capsule",
+            () -> AttachmentType.builder(() -> BlockPos.ZERO).serialize(BlockPos.CODEC).copyOnDeath().build());
+
     private ModAttachments() {}
 
     static void init() {}

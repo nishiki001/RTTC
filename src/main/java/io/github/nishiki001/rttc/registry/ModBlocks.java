@@ -350,6 +350,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MOON_DUST = ModRegistries.BLOCKS.registerSimpleBlock("moon_dust", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> MOON_CHEESE_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_cheese_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<Block> MOON_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    public static final DeferredBlock<Block> ASTEROID_STONE = ModRegistries.BLOCKS.registerSimpleBlock("asteroid_stone", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    /** Glows, so that one sees it from the next rock. */
+    public static final DeferredBlock<Block> STAR_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("star_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 7).emissiveRendering((state, level, pos) -> true));
     public static final DeferredBlock<Block> MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("mars_stone", marsStone(2));
     public static final DeferredBlock<Block> BANDED_MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("banded_mars_stone", marsStone(2));
     public static final DeferredBlock<Block> MARS_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("mars_bricks", marsStone(2));
@@ -616,7 +619,7 @@ public final class ModBlocks {
 
     /** Stairs, slabs and walls of our stones, as strong as those are. */
     public static final Masonry BRONZE_CASINGS = masonry(BRONZE_CASING);
-    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, MARS_STONE, MARS_BRICKS, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
+    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, MARS_STONE, MARS_BRICKS, ASTEROID_STONE, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
 
     public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
 

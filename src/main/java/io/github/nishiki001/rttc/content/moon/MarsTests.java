@@ -226,6 +226,8 @@ public final class MarsTests {
         MissionControlBlockEntity loaded = MoonTests.roundTrip(h, control);
         h.assertTrue(loaded.destination() == Planet.MARS && new BlockPos(4, 5, 6).equals(loaded.capsule()), "saved");
         loaded.choose();
+        h.assertTrue(loaded.destination() == Planet.BELT && loaded.capsule() == null, "nor in the belt");
+        loaded.choose();
         h.assertTrue(loaded.destination() == Planet.MOON && new BlockPos(1, 2, 3).equals(loaded.capsule()), "and the one on the moon as well");
         CompoundTag shown = control.getUpdateTag(h.getLevel().registryAccess());
         h.assertTrue(shown.getInt("destination") == Planet.MARS.ordinal(), "the client knows");

@@ -102,12 +102,17 @@ public enum Rocket {
         return planet == Planet.MOON || this == LARGE;
     }
 
-    /** What comes back from a flight. Never niobium: for that somebody has to go there. */
+    /** What comes back from a flight. Never niobium or star crystals: for those somebody has to go there. */
     List<ItemStack> cargo(Planet from, RandomSource random, boolean firstFlight) {
         List<ItemStack> out = new ArrayList<>();
         if (from == Planet.MARS) {
             add(out, ModItems.MARS_STONE.get(), this.rocks + random.nextInt(this.moreRocks));
             add(out, Items.ICE, this.cheese + random.nextInt(this.moreCheese));
+            return out;
+        }
+        if (from == Planet.BELT) {
+            add(out, ModItems.ASTEROID_STONE.get(), this.rocks + random.nextInt(this.moreRocks));
+            add(out, Items.RAW_IRON, this.cheese + random.nextInt(this.moreCheese));
             return out;
         }
         add(out, ModItems.MOON_ROCK.get(), this.rocks + random.nextInt(this.moreRocks));

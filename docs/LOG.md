@@ -123,3 +123,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Bugs that this found, all fixed:** diesel trains now and then turned round in a curve; two trains could meet head-on on a long new line; trains could wait for each other on both sides of a portal; one last seed blocked the Fermenter for ever; the Cultivator said "It is working" over bare stone.
 - **How to get it:** Signal Rail and Wrench.
 - **Not tried by hand:** a real line of yours with several trains and portals.
+
+### Asteroid Belt
+- **What:** a third place to fly to with the large rocket. Rocks and ice float in the dark, you weigh a tenth and hop from one to the next.
+- **Also:** rocks with whole blocks of raw metal in them, green Star Crystals that glow, a wrecked freighter and an old station with loot. If you fall out, your line pulls you back for 2 hearts.
+- **How to get it:** Mission Control's destination button, once you have the large rocket.
+- **Not tried by hand:** a whole flight there and back, and hopping around with friends.

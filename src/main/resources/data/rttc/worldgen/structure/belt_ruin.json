@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "rttc:belt",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "start_pool": "rttc:belt_ruins",
+  "size": 1,
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 90
+    },
+    "max_inclusive": {
+      "absolute": 150
+    }
+  },
+  "max_distance_from_center": 16,
+  "use_expansion_hack": false
+}

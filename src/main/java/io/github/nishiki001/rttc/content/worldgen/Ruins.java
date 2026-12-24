@@ -18,5 +18,8 @@ public final class Ruins {
     /** Of what lies on Mars. */
     public static final ResourceKey<LootTable> MARS_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/mars_ruin"));
 
+    /** Of what drifts between the asteroids. */
+    public static final ResourceKey<LootTable> BELT_LOOT = ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("chests/belt_ruin"));
+
     private Ruins() {}
 }

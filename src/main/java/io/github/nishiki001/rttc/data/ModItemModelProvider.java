@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import com.google.common.collect.Iterables;
 import io.github.nishiki001.rttc.registry.Liquid;
 import java.util.stream.Stream;
 import net.minecraft.world.item.BlockItem;
@@ -177,7 +178,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RECALL_DEVICE.get());
         basicItem(ModItems.MOON_CRYSTAL.get());
         simpleBlockItem(ModBlocks.MOON_DUST.get());
-        for (var item : ModItems.MARS) {
+        for (var item : Iterables.concat(ModItems.MARS, ModItems.BELT)) {
             if (item.get() instanceof BlockItem block) {
                 simpleBlockItem(block.getBlock());
             } else {
