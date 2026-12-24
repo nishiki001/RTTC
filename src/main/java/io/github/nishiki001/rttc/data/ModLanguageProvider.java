@@ -1513,6 +1513,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.export_port.wanted", "What to send out");
         add("gui.rttc.order.title", "Make %s");
         add("gui.rttc.order.make", "Make");
+        add("gui.rttc.order.keep", "Keep");
+        add("gui.rttc.order.keep.about", "Always have that many: it makes more by itself. 0 ends it.");
+        add("gui.rttc.order.kept", "Keeps %s");
+        add("message.rttc.quantum_storage.keeping", "Refilling: %s of %s %s");
         add("gui.rttc.order.hint", "Middle-click to have some made");
         add("message.rttc.quantum_storage.holds", "%s of %s items, %s of %s kinds");
         add("message.rttc.quantum_storage.no_power", "%s of %s items, %s of %s kinds. The ports need 5 kW with 100 V");

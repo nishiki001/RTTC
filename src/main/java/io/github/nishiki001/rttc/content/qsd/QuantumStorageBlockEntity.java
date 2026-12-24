@@ -31,6 +31,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -52,6 +53,8 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
     public static final int MOST = 10_000;
     static final int AHEAD = 16;
     private static final int WORK = 10, LOOK = 40;
+    /** Looks from one check of what it should keep to the next. */
+    private static final int CHECK = 3;
 
     /** A terminal without a whole cube. */
     static final Stock NOTHING = new Stock() {
@@ -82,6 +85,9 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
     private final List<BlockPos> hatches = new ArrayList<>(), exports = new ArrayList<>(), crafters = new ArrayList<>();
     @Nullable
     private CraftingJob job;
+    /** How many of a kind there should always be. Only what its ports can make. */
+    private final Object2IntMap<ItemStack> kept = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
+    private int untilCheck;
 
     public QuantumStorageBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.QUANTUM_STORAGE.get(), pos, state);
@@ -187,6 +193,9 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
             }
             if (this.job != null) {
                 work(level, store, this.job);
+            } else if (time == 0 && !this.kept.isEmpty() && --this.untilCheck < 0) {
+                this.untilCheck = CHECK;
+                refill(level, store);
             }
             for (BlockPos pos : this.crafters) {
                 if (level.getBlockEntity(pos) instanceof CraftingPortBlockEntity port) {
@@ -266,6 +275,48 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         }
     }
 
+    /**
+     * Orders the first kind that there is too little of and that can be made. What is kept itself is only used beyond its own number, or ingots and blocks of them would become each
+     * other for ever.
+     */
+    private void refill(ServerLevel level, QuantumStore store) {
+        Object2IntMap<ItemStack> free = null;
+        Map<BlockPos, WorkbenchBlockEntity.Pattern> patterns = null;
+        for (Object2IntMap.Entry<ItemStack> entry : this.kept.object2IntEntrySet()) {
+            int wanted = entry.getIntValue() - store.count(entry.getKey());
+            if (wanted <= 0) {
+                continue;
+            }
+            if (free == null) {
+                patterns = patterns(level);
+                free = new Object2IntOpenCustomHashMap<>(store.counts(), ItemStackLinkedSet.TYPE_AND_TAG);
+                for (Object2IntMap.Entry<ItemStack> other : this.kept.object2IntEntrySet()) {
+                    free.put(other.getKey(), Math.max(0, store.count(other.getKey()) - other.getIntValue()));
+                }
+            }
+            CraftingJob next = CraftingJob.plan(entry.getKey(), wanted, true, free, patterns, new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG));
+            if (next != null) {
+                this.job = next;
+                setChanged();
+                return;
+            }
+        }
+    }
+
+    /** What hasn't left yet goes back, and the rest comes in as if nobody had ordered it. */
+    private void cancel(ServerLevel level, QuantumStore store) {
+        for (CraftingJob.Step step : this.job.steps) {
+            if (level.getBlockEntity(step.port) instanceof CraftingPortBlockEntity port) {
+                for (int slot = 0; slot < PortBlockEntity.SLOTS; slot++) {
+                    ItemStack stack = port.items.getStackInSlot(slot);
+                    port.items.setStackInSlot(slot, stack.copyWithCount(stack.getCount() - put(store, stack)));
+                }
+            }
+        }
+        this.job = null;
+        setChanged();
+    }
+
     /** For whoever has its screen open. */
     Stock stock(ServerLevel level) {
         QuantumStore store = isWhole(level) ? store(level) : null;
@@ -303,48 +354,59 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         }
 
         @Override
-        public List<ItemStack> orderable() {
-            return patterns(this.level).values().stream().map(pattern -> pattern.result().copyWithCount(1)).toList();
+        public Object2IntMap<ItemStack> orderable() {
+            Object2IntMap<ItemStack> kinds = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
+            for (WorkbenchBlockEntity.Pattern pattern : patterns(this.level).values()) {
+                kinds.put(pattern.result().copyWithCount(1), kept.getInt(pattern.result()));
+            }
+            return kinds;
+        }
+
+        @Override
+        public void keep(ItemStack kind, int amount) {
+            if (amount <= 0) {
+                kept.removeInt(kind);
+            } else if (orderable().containsKey(kind)) {
+                kept.put(kind.copyWithCount(1), Math.min(amount, MOST));
+            }
+            setChanged();
         }
 
         @Override
         public Component order(ItemStack kind, int amount) {
             String key = "message.rttc.quantum_storage.";
-            if (job != null) {
+            if (job != null && !job.automatic) {
                 return Component.translatable(key + "busy");
             }
             Object2IntMap<ItemStack> missing = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
-            CraftingJob next = CraftingJob.plan(kind, Math.clamp(amount, 1, MOST), this.store.counts(), patterns(this.level), missing);
+            CraftingJob next = CraftingJob.plan(kind, Math.clamp(amount, 1, MOST), false, this.store.counts(), patterns(this.level), missing);
             if (next == null) {
                 return Component.translatable(key + "missing", missing.object2IntEntrySet().stream().limit(3).map(e -> e.getIntValue() + " " + e.getKey().getHoverName().getString())
                         .collect(Collectors.joining(", ")));
+            }
+            if (job != null) {
+                cancel(this.level, this.store);
             }
             job = next;
             setChanged();
             return null;
         }
 
-        /** What hasn't left yet goes back, and the rest comes in as if nobody had ordered it. */
+        /** One that it began by itself would begin again at once, so then it doesn't keep that any more. */
         @Override
         public void cancelOrder() {
-            if (job == null) {
-                return;
-            }
-            for (CraftingJob.Step step : job.steps) {
-                if (this.level.getBlockEntity(step.port) instanceof CraftingPortBlockEntity port) {
-                    for (int slot = 0; slot < PortBlockEntity.SLOTS; slot++) {
-                        port.items.setStackInSlot(slot, put(port.items.getStackInSlot(slot)));
-                    }
+            if (job != null) {
+                if (job.automatic) {
+                    kept.removeInt(job.kind);
                 }
+                cancel(this.level, this.store);
             }
-            job = null;
-            setChanged();
         }
 
         @Nullable
         @Override
         public Component order() {
-            return job == null ? null : Component.translatable("message.rttc.quantum_storage.making", job.made(), job.amount, job.kind.getHoverName());
+            return job == null ? null : Component.translatable("message.rttc.quantum_storage." + (job.automatic ? "keeping" : "making"), job.made(), job.amount, job.kind.getHoverName());
         }
     }
 
@@ -448,6 +510,7 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         if (this.job != null) {
             tag.put("job", this.job.save(registries));
         }
+        tag.put("kept", ItemCounts.save(this.kept, registries));
     }
 
     @Override
@@ -457,6 +520,8 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         this.size.setCurrent(tag.getInt("size"));
         this.units = tag.getInt("units");
         this.id = tag.hasUUID("id_of_store") ? tag.getUUID("id_of_store") : null;
+        this.kept.clear();
+        ItemCounts.load(tag.getList("kept", Tag.TAG_COMPOUND), registries, this.kept::put);
         this.job = tag.contains("job") ? CraftingJob.load(tag.getCompound("job"), registries) : null;
     }
 }

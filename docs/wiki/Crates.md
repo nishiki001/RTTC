@@ -116,8 +116,11 @@ The **QSD** is the big store for late in the game: a cube of glass with racks of
 4. Lead a pipe from the port to the workbench, and another one from the front of the workbench to an Item Hatch of the cube. Right next to the port, the workbench needs no pipe.
 5. What it makes now has a **green +** in the terminal. **Middle-click** it, say how many, and press Make.
 
+![Make some, or always keep that many](images/qsd_keep.png)
+
 - One port is for one workbench. If a recipe needs something that another port can make, that is made first, so chests can start with logs.
 - It takes **one order at a time**, and tells you what is missing. Below the grid you see how far it is, and can cancel it. What is already on its way still comes back.
+- **Keep** instead of Make: it always has that many, and makes more by itself when there are less. The plus is yellow then. Your own orders come first, and it never uses up what it should keep itself. Keep 0 ends it, and so does Cancel while it refills.
 - Only exactly the things that you laid out count: a recipe with oak planks doesn't take birch.
 - Tools that stay in the workbench, like the hammer, you put in yourself.
 

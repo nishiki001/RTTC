@@ -450,7 +450,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 
 **R27, after the review** (2026-12-24)
 - [x] A. **Tried for real:** the space elevator between home and the Moon in the game, the largest QSD in a test.
-- [ ] B. **Keep in stock:** the QSD orders by itself when there is less of something than the player wants.
+- [x] B. **Keep in stock:** the QSD orders by itself when there is less of something than the player wants.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

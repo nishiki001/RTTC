@@ -47,17 +47,20 @@ final class CraftingJob {
 
     final ItemStack kind;
     final int amount;
+    /** Nobody asked for it: it gives way to whoever does. */
+    final boolean automatic;
     final List<Step> steps = new ArrayList<>();
 
-    private CraftingJob(ItemStack kind, int amount) {
+    private CraftingJob(ItemStack kind, int amount, boolean automatic) {
         this.kind = kind;
         this.amount = amount;
+        this.automatic = automatic;
     }
 
     /** Null if something is missing, which is then in that map. */
     @Nullable
-    static CraftingJob plan(ItemStack kind, int amount, Object2IntMap<ItemStack> stock, Map<BlockPos, WorkbenchBlockEntity.Pattern> ports, Object2IntMap<ItemStack> missing) {
-        CraftingJob job = new CraftingJob(kind.copyWithCount(1), amount);
+    static CraftingJob plan(ItemStack kind, int amount, boolean automatic, Object2IntMap<ItemStack> stock, Map<BlockPos, WorkbenchBlockEntity.Pattern> ports, Object2IntMap<ItemStack> missing) {
+        CraftingJob job = new CraftingJob(kind.copyWithCount(1), amount, automatic);
         Object2IntMap<ItemStack> left = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
         left.putAll(stock);
         left.removeInt(kind); // what is wanted is wanted new
@@ -117,6 +120,7 @@ final class CraftingJob {
         CompoundTag tag = new CompoundTag();
         tag.put("kind", this.kind.save(registries));
         tag.putInt("amount", this.amount);
+        tag.putBoolean("automatic", this.automatic);
         ListTag list = new ListTag();
         for (Step step : this.steps) {
             CompoundTag entry = new CompoundTag();
@@ -133,7 +137,7 @@ final class CraftingJob {
     @Nullable
     static CraftingJob load(CompoundTag tag, HolderLookup.Provider registries) {
         ItemStack kind = ItemStack.parseOptional(registries, tag.getCompound("kind"));
-        CraftingJob job = new CraftingJob(kind, tag.getInt("amount"));
+        CraftingJob job = new CraftingJob(kind, tag.getInt("amount"), tag.getBoolean("automatic"));
         for (Tag t : tag.getList("steps", Tag.TAG_COMPOUND)) {
             CompoundTag entry = (CompoundTag) t;
             Step step = new Step(BlockPos.of(entry.getLong("port")), ItemStack.parseOptional(registries, entry.getCompound("result")));

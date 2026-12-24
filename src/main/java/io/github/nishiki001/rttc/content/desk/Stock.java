@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.desk;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -38,10 +38,13 @@ public interface Stock {
         return best;
     }
 
-    /** Kinds that it can have made. */
-    default List<ItemStack> orderable() {
-        return List.of();
+    /** Kinds that it can have made, and how many of each it keeps by itself, or 0. */
+    default Object2IntMap<ItemStack> orderable() {
+        return Object2IntMaps.emptyMap();
     }
+
+    /** From now on it orders by itself when there are less than so many. */
+    default void keep(ItemStack kind, int amount) {}
 
     /** Has so many made, or says why it can't. */
     @Nullable

@@ -7,7 +7,9 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
@@ -59,7 +61,7 @@ public class DeskMenu extends MachineMenu {
     private final List<ItemStack> kinds = new ArrayList<>();
     private final IntList counts = new IntArrayList();
     private final Object2IntMap<ItemStack> ids = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
-    private DeskPayloads.Orders orders = new DeskPayloads.Orders(0, List.of(), Optional.empty(), false);
+    private DeskPayloads.Orders orders = new DeskPayloads.Orders(0, Map.of(), Optional.empty(), false);
     /** Why the last order couldn't be taken. */
     @Nullable
     private Component refusal;
@@ -193,13 +195,13 @@ public class DeskMenu extends MachineMenu {
 
     /** Which kinds can be ordered, and how the order is doing. Returns whether that is something else than before. */
     private boolean lookAtOrders(Stock stores, List<DeskPayloads.Entry> changed) {
-        List<Integer> orderable = new ArrayList<>();
-        for (ItemStack kind : stores.orderable()) {
+        Map<Integer, Integer> orderable = new HashMap<>();
+        stores.orderable().forEach((kind, kept) -> {
             if (!this.ids.containsKey(kind)) {
                 changed.add(new DeskPayloads.Entry(id(kind), kind, 0)); // the client doesn't know it yet
             }
-            orderable.add(id(kind));
-        }
+            orderable.put(id(kind), kept);
+        });
         Component running = stores.order();
         DeskPayloads.Orders before = this.orders;
         this.orders = new DeskPayloads.Orders(this.containerId, orderable, Optional.ofNullable(running != null ? running : this.refusal), running != null);
@@ -232,7 +234,12 @@ public class DeskMenu extends MachineMenu {
     }
 
     public boolean isOrderable(int id) {
-        return this.orders.orderable().contains(id);
+        return this.orders.orderable().containsKey(id);
+    }
+
+    /** How many of that kind it keeps by itself, or 0. */
+    public int kept(int id) {
+        return this.orders.orderable().getOrDefault(id, 0);
     }
 
     /** About the order that is running or was refused; null if there is nothing to say. */
@@ -245,14 +252,16 @@ public class DeskMenu extends MachineMenu {
         return this.orders.running();
     }
 
-    /** On the server. With 0 it cancels what is running, whatever the kind. */
-    void order(int id, int amount) {
-        if (this.player.isSpectator() || !stillValid(this.player) || amount < 0 || amount > 0 && (id < 0 || id >= this.kinds.size())) {
+    /** On the server. Making 0 cancels what is running, whatever the kind. */
+    void order(int id, int amount, boolean keep) {
+        if (this.player.isSpectator() || !stillValid(this.player) || amount < 0 || (amount > 0 || keep) && (id < 0 || id >= this.kinds.size())) {
             return;
         }
         withStores(stores -> {
-            if (amount == 0) {
-                this.refusal = null;
+            this.refusal = null;
+            if (keep) {
+                stores.keep(this.kinds.get(id), amount);
+            } else if (amount == 0) {
                 stores.cancelOrder();
             } else {
                 this.refusal = stores.order(this.kinds.get(id), amount);

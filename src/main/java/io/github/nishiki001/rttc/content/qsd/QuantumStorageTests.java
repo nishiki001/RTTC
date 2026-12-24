@@ -225,4 +225,46 @@ public final class QuantumStorageTests {
             h.assertTrue(storage.job() == null && port.isEmpty() && storage.stock(h.getLevel()).counts().getInt(log) == before + waiting, "they should be back");
         }).thenSucceed();
     }
+
+    /** It fills up by itself, but not out of what it should keep, and gives way to a player. */
+    @GameTest(template = "empty", timeoutTicks = 1200)
+    public static void storeKeepsWhatIsWanted(GameTestHelper h) {
+        QuantumStorageBlockEntity storage = build(h);
+        crafter(h, new BlockPos(5, 3, 2), Direction.EAST, HATCH);
+        crafter(h, new BlockPos(1, 3, 2), Direction.WEST, new BlockPos(1, 3, 3));
+        WorkbenchBlockEntity blocks = h.getBlockEntity(new BlockPos(6, 3, 2)), ingots = h.getBlockEntity(new BlockPos(0, 3, 2));
+        for (int slot = 0; slot < 9; slot++) {
+            blocks.grid.setItem(slot, new ItemStack(Items.GOLD_INGOT));
+            blocks.grid.setItem(slot, ItemStack.EMPTY);
+        }
+        ingots.grid.setItem(4, new ItemStack(Items.GOLD_BLOCK));
+        ingots.grid.setItem(4, ItemStack.EMPTY);
+        power(h);
+        ItemStack block = new ItemStack(Items.GOLD_BLOCK), ingot = new ItemStack(Items.GOLD_INGOT);
+        h.startSequence().thenIdle(60).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            stock.put(ingot.copyWithCount(12));
+            stock.put(block);
+            stock.keep(block, 2);
+            stock.keep(ingot, 12);
+            stock.keep(new ItemStack(Items.DIRT), 5);
+            h.assertTrue(stock.orderable().size() == 2 && stock.orderable().getInt(block) == 2 && stock.orderable().getInt(ingot) == 12, "keeps both, but not dirt that nothing makes");
+        }).thenIdle(400).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            h.assertTrue(storage.job() == null && stock.counts().getInt(block) == 1 && stock.counts().getInt(ingot) == 12, "no block out of the ingots that it keeps: " + stock.counts());
+            stock.put(ingot.copyWithCount(9));
+        }).thenWaitUntil(() -> h.assertTrue(storage.job() != null && storage.job().automatic, "nine more, and it begins by itself")).thenExecute(() -> {
+            Stock stock = storage.stock(h.getLevel());
+            h.assertTrue(stock.order(ingot, 9) == null && !storage.job().automatic && storage.job().kind.is(Items.GOLD_INGOT), "a player comes first");
+            stock.cancelOrder();
+            h.assertTrue(stock.orderable().getInt(ingot) == 12, "that has nothing to do with what it keeps");
+        }).thenWaitUntil(() -> h.assertTrue(storage.stock(h.getLevel()).counts().getInt(block) == 2 && storage.stock(h.getLevel()).counts().getInt(ingot) == 12, "then two blocks and twelve ingots: "
+                + storage.stock(h.getLevel()).counts())).thenExecute(() -> {
+            QuantumStorageBlockEntity loaded = new QuantumStorageBlockEntity(storage.getBlockPos(), storage.getBlockState());
+            loaded.loadWithComponents(storage.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+            h.assertTrue(loaded.saveWithoutMetadata(h.getLevel().registryAccess()).equals(storage.saveWithoutMetadata(h.getLevel().registryAccess())), "saved and loaded");
+            storage.stock(h.getLevel()).keep(block, 0);
+            h.assertTrue(storage.stock(h.getLevel()).orderable().getInt(block) == 0, "0 ends it");
+        }).thenSucceed();
+    }
 }

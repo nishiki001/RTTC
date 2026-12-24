@@ -2,7 +2,9 @@ package io.github.nishiki001.rttc.content.desk;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.netty.buffer.ByteBuf;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -51,11 +53,11 @@ public final class DeskPayloads {
         }
     }
 
-    /** To the client: the numbers of the kinds that can be ordered, and what there is to say about an order. */
-    public record Orders(int containerId, List<Integer> orderable, Optional<Component> text, boolean running) implements CustomPacketPayload {
+    /** To the client: the numbers of the kinds that can be ordered with how many of each are kept, and what there is to say about an order. */
+    public record Orders(int containerId, Map<Integer, Integer> orderable, Optional<Component> text, boolean running) implements CustomPacketPayload {
         public static final Type<Orders> TYPE = new Type<>(RTTC.id("desk_orders"));
         static final StreamCodec<RegistryFriendlyByteBuf, Orders> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Orders::containerId,
-                ByteBufCodecs.VAR_INT.<RegistryFriendlyByteBuf>cast().apply(ByteBufCodecs.list()), Orders::orderable, ComponentSerialization.OPTIONAL_STREAM_CODEC, Orders::text,
+                ByteBufCodecs.map(HashMap::new, ByteBufCodecs.VAR_INT, ByteBufCodecs.VAR_INT), Orders::orderable, ComponentSerialization.OPTIONAL_STREAM_CODEC, Orders::text,
                 ByteBufCodecs.BOOL, Orders::running, Orders::new);
 
         @Override
@@ -64,11 +66,11 @@ public final class DeskPayloads {
         }
     }
 
-    /** To the server: have so many made. With 0 it cancels the order that is running, whatever the kind. */
-    public record Order(int containerId, int id, int amount) implements CustomPacketPayload {
+    /** To the server: have so many made, or always keep that many. Making 0 cancels the order that is running, whatever the kind. */
+    public record Order(int containerId, int id, int amount, boolean keep) implements CustomPacketPayload {
         public static final Type<Order> TYPE = new Type<>(RTTC.id("desk_order"));
         static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Order::containerId, ByteBufCodecs.VAR_INT, Order::id, ByteBufCodecs.VAR_INT, Order::amount,
-                Order::new);
+                ByteBufCodecs.BOOL, Order::keep, Order::new);
 
         @Override
         public Type<Order> type() {
@@ -98,7 +100,7 @@ public final class DeskPayloads {
             }
         }).playToServer(Order.TYPE, Order.CODEC, (order, context) -> {
             if (context.player().containerMenu instanceof DeskMenu menu && menu.containerId == order.containerId) {
-                menu.order(order.id, order.amount);
+                menu.order(order.id, order.amount, order.keep);
             }
         }).playToServer(Click.TYPE, Click.CODEC, (click, context) -> {
             if (context.player().containerMenu instanceof DeskMenu menu && menu.containerId == click.containerId) {

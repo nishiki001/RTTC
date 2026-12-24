@@ -36,7 +36,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
     private static final int LIGHT = 0xFFDEBE82, DARK = 0xFF34260F;
 
     /** What there is to say about an order, below the grid. */
-    private static final int NOTE_Y = 122, NOTE_WIDTH = 72, NOTE_HEIGHT = 82, GREEN = 0xFF55FF55;
+    private static final int NOTE_Y = 122, NOTE_WIDTH = 72, NOTE_HEIGHT = 82, GREEN = 0xFF55FF55, YELLOW = 0xFFFFE14D;
 
     private EditBox search;
     private Button cancel;
@@ -69,7 +69,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
         ImageButton button = new ImageButton(this.leftPos + 9, this.topPos + 87, 12, 12, CLEAR, b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, DeskMenu.CLEAR), clear);
         button.setTooltip(Tooltip.create(clear));
         addRenderableWidget(button);
-        this.cancel = Button.builder(CommonComponents.GUI_CANCEL, b -> order(0, 0)).bounds(this.leftPos + 6, this.topPos + NOTE_Y + NOTE_HEIGHT - 20, NOTE_WIDTH - 12, 16).build();
+        this.cancel = Button.builder(CommonComponents.GUI_CANCEL, b -> order(0, 0, false)).bounds(this.leftPos + 6, this.topPos + NOTE_Y + NOTE_HEIGHT - 20, NOTE_WIDTH - 12, 16).build();
         addRenderableWidget(this.cancel);
         list();
     }
@@ -108,6 +108,9 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(kind));
             lines.add(Component.translatable("gui.rttc.store_desk.count", this.menu.count(id)).withStyle(ChatFormatting.GRAY));
             if (this.menu.isOrderable(id)) {
+                if (this.menu.kept(id) > 0) {
+                    lines.add(Component.translatable("gui.rttc.order.kept", this.menu.kept(id)).withStyle(ChatFormatting.YELLOW));
+                }
                 lines.add(Component.translatable("gui.rttc.order.hint").withStyle(ChatFormatting.GREEN));
             }
             g.renderTooltip(this.font, lines, kind.getTooltipImage(), kind, mouseX, mouseY);
@@ -126,7 +129,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
             if (this.menu.isOrderable(id)) {
                 g.pose().pushPose();
                 g.pose().translate(0, 0, 200);
-                g.drawString(this.font, "+", x, y - 1, GREEN);
+                g.drawString(this.font, "+", x, y - 1, this.menu.kept(id) > 0 ? YELLOW : GREEN);
                 g.pose().popPose();
             }
         }
@@ -200,7 +203,7 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
         }
         int over = kindAt(mouseX, mouseY);
         if (over >= 0 && this.menu.isOrderable(over) && this.menu.getCarried().isEmpty() && (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE || this.menu.count(over) == 0)) {
-            this.minecraft.setScreen(new OrderScreen(this, this.menu.kind(over), amount -> order(over, amount)));
+            this.minecraft.setScreen(new OrderScreen(this, this.menu.kind(over), this.menu.kept(over), (amount, keep) -> order(over, amount, keep)));
             return true;
         }
         if (cellAt(mouseX, mouseY) >= 0 && button <= GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
@@ -220,8 +223,8 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private void order(int id, int amount) {
-        PacketDistributor.sendToServer(new DeskPayloads.Order(this.menu.containerId, id, amount));
+    private void order(int id, int amount, boolean keep) {
+        PacketDistributor.sendToServer(new DeskPayloads.Order(this.menu.containerId, id, amount, keep));
     }
 
     private void send(int id, DeskPayloads.Action action) {

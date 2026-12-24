@@ -8,7 +8,6 @@ import javax.annotation.Nullable;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
@@ -97,10 +96,7 @@ final class QuantumStore extends SavedData {
 
     static QuantumStore load(CompoundTag tag, HolderLookup.Provider registries) {
         QuantumStore store = new QuantumStore();
-        for (Tag entry : tag.getList("items", Tag.TAG_COMPOUND)) {
-            CompoundTag item = (CompoundTag) entry;
-            ItemStack.parse(registries, item.getCompound("item")).ifPresent(kind -> store.add(kind.copyWithCount(1), item.getInt("count")));
-        }
+        ItemCounts.load(tag.getList("items", Tag.TAG_COMPOUND), registries, store::add);
         store.owner = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.get("owner") == null ? new CompoundTag() : tag.get("owner")).result().orElse(null);
         store.setDirty(false);
         return store;
@@ -108,14 +104,7 @@ final class QuantumStore extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        ListTag list = new ListTag();
-        this.counts.object2IntEntrySet().forEach(entry -> {
-            CompoundTag item = new CompoundTag();
-            item.put("item", entry.getKey().save(registries));
-            item.putInt("count", entry.getIntValue());
-            list.add(item);
-        });
-        tag.put("items", list);
+        tag.put("items", ItemCounts.save(this.counts, registries));
         if (this.owner != null) {
             tag.put("owner", GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.owner).getOrThrow());
         }
