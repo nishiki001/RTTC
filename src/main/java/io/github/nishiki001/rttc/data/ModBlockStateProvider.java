@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
@@ -345,6 +346,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.PARQUET.forEach(this::parquet);
         furniture();
         tableLamp();
+        chandelier();
         lavaLamp();
         present();
         curtain();
@@ -1210,6 +1212,50 @@ public class ModBlockStateProvider extends BlockStateProvider {
             lamps[lit] = lamp;
         }
         getVariantBuilder(ModBlocks.TABLE_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
+    }
+
+    /** A ring with eight corners, a small one above it, and drops of crystal. */
+    private void chandelier() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder model = cloth(lit == 0 ? "chandelier" : "chandelier_on", "minecraft:block/white_wool");
+            for (int[] candle : ChandelierBlock.CANDLES) {
+                float x = 8 + candle[0], y = candle[1], z = 8 + candle[2];
+                largeBox(model, "#cloth", x - 1, y, z - 1, x + 1, y + 4, z + 1);
+            }
+            tint(model);
+            model.texture("gold", mcLoc("block/gold_block")).texture("flame", mcLoc("block/yellow_wool")).texture("crystal", mcLoc("block/diamond_block"));
+            for (int[] candle : ChandelierBlock.CANDLES) {
+                float x = 8 + candle[0], y = candle[1], z = 8 + candle[2];
+                if (lit == 1) {
+                    largeBox(model, "#flame", x - 0.5F, y + 4, z - 0.5F, x + 0.5F, y + 6, z + 0.5F);
+                    model.element(model.getElementCount() - 1).emissivity(15, 15).shade(false);
+                }
+                largeBox(model, "#gold", x - 1.5F, y - 1, z - 1.5F, x + 1.5F, y, z + 1.5F);
+                largeBox(model, "#crystal", x - 0.5F, y - 6, z - 0.5F, x + 0.5F, y - 3, z + 0.5F);
+            }
+            for (int side = -1; side <= 1; side += 2) {
+                float middle = 8 + side * 17;
+                largeBox(model, "#gold", 0, 0, middle - 1, 16, 2, middle + 1);
+                largeBox(model, "#gold", middle - 1, 0, 0, middle + 1, 2, 16);
+                largeBox(model, "#gold", 2, 8, 8 + side * 5 - 1, 14, 10, 8 + side * 5 + 1);
+                largeBox(model, "#gold", 8 + side * 5 - 1, 8, 4, 8 + side * 5 + 1, 10, 12);
+                for (int front = -1; front <= 1; front += 2) {
+                    float x = 8 + side * 12.5F, z = 8 + front * 12.5F;
+                    model.element().from(x - 6.4F, 0, z - 1).to(x + 6.4F, 2, z + 1).rotation().angle(side * front < 0 ? -45 : 45).axis(Direction.Axis.Y).origin(x, 1, z).end()
+                            .allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? 2 : 13, 2).texture("#gold")).end();
+                }
+            }
+            largeBox(model, "#gold", -8, 0.5F, 7.5F, 24, 1.5F, 8.5F); // the spokes
+            largeBox(model, "#gold", 7.5F, 0.5F, -8, 8.5F, 1.5F, 24);
+            box(model, "#gold", 2, 8.5F, 7.5F, 14, 9.5F, 8.5F);
+            box(model, "#gold", 7.5F, 8.5F, 2, 8.5F, 9.5F, 14);
+            largeBox(model, "#gold", 7, -2, 7, 9, 16, 9);
+            largeBox(model, "#gold", 6, -1, 6, 10, 3, 10);
+            largeBox(model, "#crystal", 6.5F, -5, 6.5F, 9.5F, -2, 9.5F);
+            models[lit] = model;
+        }
+        getVariantBuilder(ModBlocks.CHANDELIER.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
     }
 
     /** Folds of cloth at a rod. North is into the room, so the end on the left is in the east. */

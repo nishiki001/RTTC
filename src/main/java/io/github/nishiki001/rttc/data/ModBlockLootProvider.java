@@ -135,6 +135,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GOLF_GREEN.get());
         add(ModBlocks.LAWN.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         dyed(ModBlocks.TABLE_LAMP.get());
+        dyed(ModBlocks.CHANDELIER.get());
         dyed(ModBlocks.LAVA_LAMP.get());
         dropSelf(ModBlocks.WIND_CHIMES.get());
         add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)

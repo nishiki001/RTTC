@@ -397,6 +397,18 @@ The [Woodworking Bench](#parquet) makes these out of two kinds of planks, too. T
 
 Right-click it to switch it, or use redstone.
 
+**Chandelier**
+
+![A chandelier in a hall](images/chandelier.png)
+
+| | | |
+|---|---|---|
+| | Chain | |
+| Gold Ingot | Gold Ingot | Gold Ingot |
+| Candle | Candle | Candle |
+
+For a big hall. Hang it under the ceiling or a chain: it is 3 blocks wide, but only its middle is in the way. It works just like a table lamp, only brighter, and dye colours its candles.
+
 **Lava Lamp**
 
 ![Lava lamps](images/lava_lamps.png)
@@ -419,7 +431,7 @@ There is no lava in it, only wax that goes up and down. It is dimmer than a tabl
 
 Click at a wall or window to hang one there, and at another curtain to hang one beside or under it. A right-click draws all that hang together, and so does a redstone signal at any of them.
 
-Any wool does for both. Right-click a lamp, a lava lamp or a curtain with a dye to give it another colour.
+Any wool does for both. Right-click a lamp, a chandelier, a lava lamp or a curtain with a dye to give it another colour.
 
 ## Sequencer
 

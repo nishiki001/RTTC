@@ -1628,6 +1628,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.table", "Table");
         add("block.rttc.cupboard", "Cupboard");
         add("block.rttc.table_lamp", "Table Lamp");
+        add("block.rttc.chandelier", "Chandelier");
+        add("jei.rttc.chandelier", "Hang it under a ceiling or a chain. It is 3 blocks wide, but only its middle is in the way. Right-click or a redstone signal switches it. Dye gives its candles another colour.");
         add("block.rttc.lava_lamp", "Lava Lamp");
         add("block.rttc.telescope", "Telescope");
         add("block.rttc.street_lamp", "Street Lamp");

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/chandelier"
+    },
+    "lit=true": {
+      "model": "rttc:block/chandelier_on"
+    }
+  }
+}

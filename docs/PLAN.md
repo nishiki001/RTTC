@@ -497,6 +497,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] FF. **Wind Chimes:** play in the wind of the windmills.
 - [x] GG. **Forklift:** carries a chest or a small machine with everything in it.
 - [x] HH. **Flamethrower:** a stream of burning diesel.
+- [x] II. **Chandelier:** three blocks wide, with coloured candles.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -695,3 +695,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it melts ice, never sets the world on fire, and leaves pets alone. The rock drill and the suits now use the same kind of tank inside.
 - **How to get it:** flint and steel, steel plates, a lever and a glass tank; diesel or biodiesel to run it.
 - **Tried in the game:** against three zombies at dusk, and through a hedge. Not yet: how others see the stream, and against other players.
+
+### Chandelier
+- **What:** gold, crystal and 16 candles, three blocks wide, to hang under a ceiling or a chain.
+- **Also:** switched by hand or redstone like the table lamp, and dye colours the candles.
+- **How to get it:** a chain, three gold ingots and three candles.
+- **Tried in the game:** five of them in a hall at night, with white, red and unlit blue candles. Not yet: in a shader.
