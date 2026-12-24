@@ -27,6 +27,8 @@ public class TerraformerBlock extends FacingElectricBlock implements MultiblockC
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** From the controller to the ring. */
     private static final int TO_RING = 6;
+    /** From the mast to the ring. */
+    static final int RING = 2;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("     ", " WWW ", " WSW ", " WCW ", "     ")
             .layer("     ", "     ", "  S  ", "     ", "     ")
@@ -84,7 +86,7 @@ public class TerraformerBlock extends FacingElectricBlock implements MultiblockC
         BlockPos ring = mast(pos, state).above(TO_RING);
         for (int i = 0; i < 4; i++) {
             double angle = random.nextDouble() * 2 * Math.PI;
-            level.addParticle(ParticleTypes.END_ROD, ring.getX() + 0.5 + 2 * Math.cos(angle), ring.getY(), ring.getZ() + 0.5 + 2 * Math.sin(angle), 0.08 * Math.cos(angle), -0.05, 0.08 * Math.sin(angle));
+            level.addParticle(ParticleTypes.END_ROD, ring.getX() + 0.5 + RING * Math.cos(angle), ring.getY(), ring.getZ() + 0.5 + RING * Math.sin(angle), 0.08 * Math.cos(angle), -0.05, 0.08 * Math.sin(angle));
         }
     }
 }

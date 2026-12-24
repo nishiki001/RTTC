@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -26,10 +27,36 @@ final class Terraforming {
         NONE, GROUND, BIOME
     }
 
+    /** How far from a mast, with a ragged edge that is the same every time. */
+    record Reach(BlockPos mast, int blocks) {
+        private static final int RAGGED = 4;
+
+        /** For the middle of a place; x and z in quarts. */
+        boolean contains(int x, int z) {
+            return squared(QuartPos.toBlock(x) + 2, QuartPos.toBlock(z) + 2) <= this.blocks * this.blocks;
+        }
+
+        private boolean changes(int x, int z) {
+            int far = this.blocks - Math.floorMod(Mth.getSeed(x, 0, z) >> 16, RAGGED);
+            return squared(x, z) <= far * far;
+        }
+
+        private int squared(int x, int z) {
+            return (x - this.mast.getX()) * (x - this.mast.getX()) + (z - this.mast.getZ()) * (z - this.mast.getZ());
+        }
+
+        /** The ring on the mast isn't the surface. */
+        private BlockPos surface(ServerLevel level, int x, int z) {
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            boolean under = Math.abs(x - this.mast.getX()) <= TerraformerBlock.RING && Math.abs(z - this.mast.getZ()) <= TerraformerBlock.RING;
+            return new BlockPos(x, under ? Math.min(y, this.mast.getY() - 1) : y, z);
+        }
+    }
+
     private Terraforming() {}
 
     /** x and z in quarts. Clients have to be told about a new biome. */
-    static Change turn(ServerLevel level, LevelChunk chunk, int x, int z, LandClimate climate) {
+    static Change turn(ServerLevel level, LevelChunk chunk, int x, int z, LandClimate climate, Reach reach) {
         int surface = QuartPos.fromBlock(chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, QuartPos.toBlock(x) + 2, QuartPos.toBlock(z) + 2));
         Holder<Biome> biome = climate.biome(level, x, surface, z);
         boolean turned = !chunk.getNoiseBiome(x, surface, z).equals(biome);
@@ -42,14 +69,17 @@ final class Terraforming {
         LandClimate.Ground ground = climate.ground(biome);
         boolean changed = false;
         for (int i = 0; ground != LandClimate.Ground.KEEP && i < 16; i++) {
-            BlockPos pos = surface(level, QuartPos.toBlock(x) + i % 4, QuartPos.toBlock(z) + i / 4);
+            BlockPos pos = reach.surface(level, QuartPos.toBlock(x) + i % 4, QuartPos.toBlock(z) + i / 4);
+            if (!reach.changes(pos.getX(), pos.getZ())) {
+                continue;
+            }
             changed |= change(level, pos, ground, biome.value());
             if (turned) {
                 grow(level, pos, climate, level.random);
             }
         }
         if (turned) {
-            plant(level, surface(level, QuartPos.toBlock(x) + level.random.nextInt(4), QuartPos.toBlock(z) + level.random.nextInt(4)), climate, level.random);
+            plant(level, reach.surface(level, QuartPos.toBlock(x) + level.random.nextInt(4), QuartPos.toBlock(z) + level.random.nextInt(4)), climate, level.random);
         }
         return turned ? Change.BIOME : changed ? Change.GROUND : Change.NONE;
     }
@@ -57,10 +87,6 @@ final class Terraforming {
     /** The level itself says 63 also where it is flat. */
     private static int sea(ServerLevel level) {
         return level.getChunkSource().getGenerator().getSeaLevel();
-    }
-
-    private static BlockPos surface(ServerLevel level, int x, int z) {
-        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
     }
 
     private static boolean change(ServerLevel level, BlockPos pos, LandClimate.Ground ground, Biome biome) {

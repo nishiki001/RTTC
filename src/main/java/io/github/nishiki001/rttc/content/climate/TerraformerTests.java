@@ -39,7 +39,7 @@ public final class TerraformerTests {
     }
 
     private static Terraforming.Change turn(ServerLevel level, BlockPos corner, LandClimate climate) {
-        return Terraforming.turn(level, level.getChunkAt(corner), QuartPos.fromBlock(corner.getX()), QuartPos.fromBlock(corner.getZ()), climate);
+        return Terraforming.turn(level, level.getChunkAt(corner), QuartPos.fromBlock(corner.getX()), QuartPos.fromBlock(corner.getZ()), climate, new Terraforming.Reach(corner.west(20), 64));
     }
 
     /** Without the blur that the game puts on the borders between them. */
@@ -117,6 +117,7 @@ public final class TerraformerTests {
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
                 .thenExecute(() -> {
+                    BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, -1, 4)).forEach(pos -> h.setBlock(pos, Blocks.GRASS_BLOCK));
                     ElectricTests.build(h, at, ModBlocks.TERRAFORMER.get());
                     h.setBlock(at.east(), ModBlocks.ENERGY_HATCH.get());
                     machine[0] = h.getBlockEntity(at);
@@ -134,6 +135,7 @@ public final class TerraformerTests {
                     h.assertBlockProperty(at, BlockStateProperties.LIT, false);
                     h.assertTrue(biome(level, near).is(Biomes.SNOWY_PLAINS), "should be snowy, not " + biome(level, near));
                     h.assertTrue(biome(level, far).equals(before), "too far away");
+                    h.assertBlockPresent(Blocks.SNOW, at.offset(2, 0, 1));
                     machine[0].set(LandClimate.SNOW, 16);
                     left[0] = machine[0].energy.energy() + hatch[0].energy.energy();
                 })
@@ -147,7 +149,7 @@ public final class TerraformerTests {
                     } finally {
                         ServerSettings.TERRAFORMERS.set(true);
                     }
-                    BlockPos.betweenClosed(at.offset(-3, 0, -3), at.offset(3, 7, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+                    BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 7, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
                     chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
                 })
                 .thenSucceed();

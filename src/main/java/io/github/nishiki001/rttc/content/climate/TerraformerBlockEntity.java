@@ -144,11 +144,11 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
         if (chunk == null) {
             return;
         }
+        Terraforming.Reach reach = new Terraforming.Reach(mast, this.range);
         while (this.place < PLACES) {
             int x = QuartPos.fromBlock(chunk.getPos().getMinBlockX()) + this.place % 4, z = QuartPos.fromBlock(chunk.getPos().getMinBlockZ()) + this.place / 4;
             this.place++;
-            int fromX = QuartPos.toBlock(x) + 2 - mast.getX(), fromZ = QuartPos.toBlock(z) + 2 - mast.getZ();
-            Terraforming.Change change = fromX * fromX + fromZ * fromZ > this.range * this.range ? Terraforming.Change.NONE : Terraforming.turn(level, chunk, x, z, this.climate);
+            Terraforming.Change change = reach.contains(x, z) ? Terraforming.turn(level, chunk, x, z, this.climate, reach) : Terraforming.Change.NONE;
             this.turned |= change == Terraforming.Change.BIOME;
             if (change != Terraforming.Change.NONE) {
                 this.energy.use(JOULES);
