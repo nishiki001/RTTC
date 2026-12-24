@@ -288,6 +288,24 @@ public final class ComfortTests {
         h.succeed();
     }
 
+    /** One off the rod goes in as well, and comes out in a bucket. */
+    @GameTest(template = "empty")
+    public static void aquariumTakesCaughtFish(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at, ModBlocks.AQUARIUM.get());
+        AquariumBlockEntity tank = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TROPICAL_FISH, 5));
+        for (int i = 0; i < 4; i++) {
+            h.useBlock(at, player);
+        }
+        h.assertTrue(player.getMainHandItem().getCount() == 2 && tank.fish().size() == 3, "3 of 5 should fit");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        h.useBlock(at, player);
+        h.assertTrue(player.getMainHandItem().is(Items.TROPICAL_FISH_BUCKET) && player.getMainHandItem().has(DataComponents.BUCKET_ENTITY_DATA), "should be in the bucket, with its colours");
+        h.succeed();
+    }
+
     /** Tanks join and part again, and the fish of a broken one are set free. */
     @GameTest(template = "empty")
     public static void aquariumsJoin(GameTestHelper h) {

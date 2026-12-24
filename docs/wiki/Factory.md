@@ -194,7 +194,8 @@ Shows one thing under glass, slowly turning. Right-click with it to put it in, a
 
 Makes 4, already filled, and you keep the bucket. It shines, a little less than a torch.
 
-- **A fish in a bucket** goes in with a right-click. You get the bucket back with water in it. Axolotls and tadpoles are welcome as well.
+- **A fish from your fishing rod** goes in with a right-click. A tropical fish shows its colours only in the tank.
+- **A fish in a bucket** goes in too, and you keep the bucket with water in it. So do axolotls and tadpoles, but those and wild fish don't live in [Classic worlds](Classic-World.md).
 - **A water bucket** takes the last fish out again, with its name and its pattern.
 - Each tank holds **3**. Tanks that touch become one, also on top of each other, and the fish swim along the row.
 - Take the fish out before you break a tank, or they lie on the floor.

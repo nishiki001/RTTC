@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Tanks that touch look like one. A fish goes in for its bucket with water in it, and comes out for one. */
+/** Tanks that touch look like one. A fish goes in from the hand or from its bucket, which stays full of water, and comes out for such a bucket. */
 public class AquariumBlock extends BaseEntityBlock {
     public AquariumBlock(Properties properties) {
         super(properties);
@@ -85,12 +85,17 @@ public class AquariumBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof AquariumBlockEntity tank)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (AquariumBlockEntity.isFish(stack)) {
+        boolean caught = AquariumBlockEntity.isCaught(stack);
+        if (caught || AquariumBlockEntity.isFish(stack)) {
             if (level.isClientSide) {
                 return ItemInteractionResult.SUCCESS;
             }
-            if (tank.add(stack)) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.WATER_BUCKET), false));
+            if (tank.add(caught ? AquariumBlockEntity.inBucket(stack, level.random) : stack)) {
+                if (caught) {
+                    stack.consume(1, player);
+                } else {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.WATER_BUCKET), false));
+                }
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.BLOCKS, 1, 1);
             } else {
                 player.displayClientMessage(Component.translatable("message.rttc.aquarium.full"), true);

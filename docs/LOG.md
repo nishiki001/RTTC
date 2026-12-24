@@ -336,7 +336,7 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Not tried by hand:** several real players at once.
 
 ### Aquarium
-- **What:** glass tanks that join into one large one. Put fish in with their buckets and watch them swim.
+- **What:** glass tanks that join into one large one. Put fish in, from the rod or from a bucket, and watch them swim.
 - **Also:** axolotls and tadpoles too, names and patterns are kept, and it shines a little. Without any work for the server.
 - **How to get it:** iron plates, glass, gravel and a water bucket make 4.
 - **Not tried by hand:** a whole wall of tanks with a hundred fish.
