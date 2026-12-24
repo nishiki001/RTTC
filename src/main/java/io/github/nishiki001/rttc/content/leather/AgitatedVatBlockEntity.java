@@ -22,7 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -140,10 +139,6 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
 
     boolean hasResult() {
         return !this.items.getStackInSlot(RESULT).isEmpty();
-    }
-
-    ItemStack takeResult() {
-        return this.items.extractItem(RESULT, Item.ABSOLUTE_MAX_STACK_SIZE, false);
     }
 
     void dropContents(Level level, BlockPos pos) {

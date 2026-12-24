@@ -914,7 +914,6 @@ def screen(height):
 
 
 gui = screen(H)
-gui.save(OUT / "gui/inventory_steel.png", optimize=True)
 plain = gui.copy()
 slot(55, 34)
 slot(111, 30, 26)
