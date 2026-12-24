@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import net.minecraft.world.level.chunk.LevelChunk;
 import io.github.nishiki001.rttc.content.fluid.TankBlock;
@@ -62,10 +63,10 @@ final class FluidNetwork extends BlockNetwork {
         this.busy = true;
         try {
             List<IFluidHandler> machines = new ArrayList<>(), tanks = new ArrayList<>();
-            this.ends.forEach((pos, end) -> {
-                IFluidHandler tank = pos.equals(from) || loadedState(pos) == null ? null : end.getCapability();
+            this.ends.forEach((pos, cache) -> {
+                IFluidHandler end = pos.equals(from) || loadedState(pos) == null ? null : cache.getCapability(), tank = end == null ? null : TankAccess.behind(end);
                 List<IFluidHandler> kind = this.storage.contains(pos) ? tanks : machines;
-                if (tank != null && !kind.contains(tank)) { // two ender tanks of a colour are the same one, and its room counts once
+                if (tank != null && !kind.contains(tank)) { // two hatches of a machine, or two ender tanks of a colour: its room counts once
                     kind.add(tank);
                 }
             });

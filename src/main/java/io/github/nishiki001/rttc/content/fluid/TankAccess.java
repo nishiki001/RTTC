@@ -14,6 +14,15 @@ public record TankAccess(Supplier<IFluidHandler> tank, boolean canFill, boolean 
         return new TankAccess(() -> tank, false, true);
     }
 
+    /** What really gets filled: two hatches of a machine lead to the same tank. */
+    public static IFluidHandler behind(IFluidHandler tank) {
+        IFluidHandler behind = tank;
+        while (behind instanceof TankAccess access && access.canFill) {
+            behind = access.tank.get();
+        }
+        return behind;
+    }
+
     @Override
     public int getTanks() {
         return this.tank.get().getTanks();

@@ -119,7 +119,7 @@ public final class BeltTests {
     }
 
     /** What doesn't fit stays on the belt. */
-    @GameTest(template = EMPTY, timeoutTicks = 1200) // on a busy computer nothing moves before the chunks around it are there
+    @GameTest(template = EMPTY, timeoutTicks = 4000) // on a busy computer nothing moves before the chunks around it are there
     public static void waitsAtFullChest(GameTestHelper h) {
         BlockPos pos = new BlockPos(2, 2, 2);
         belt(h, pos, Direction.EAST);

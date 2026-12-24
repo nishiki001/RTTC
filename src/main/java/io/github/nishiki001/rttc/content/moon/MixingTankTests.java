@@ -14,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -188,5 +189,24 @@ public final class MixingTankTests {
             h.assertTrue(loaded.energy.energy() == MixingTankBlockEntity.WATTS && loaded.problem() != null, "stops with 50 mB left");
             h.succeed();
         });
+    }
+
+    /** Two hatches on one pipe are still one tank: it must not promise the same room twice. */
+    @GameTest(template = EMPTY)
+    public static void twoHatchesAreOneTank(GameTestHelper h) {
+        MixingTankBlockEntity tank = build(h);
+        for (BlockPos hatch : new BlockPos[] {AT.above(3).east(), AT.above(3).west()}) {
+            h.setBlock(hatch, ModBlocks.FLUID_HATCH.get());
+        }
+        for (int x = -1; x <= 1; x++) {
+            BlockPos pipe = h.absolutePos(AT.above(4).east(x));
+            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
+        }
+        IFluidHandler pipes = fluids(h, AT.above(4));
+        FluidStack water = new FluidStack(Fluids.WATER, 1_000_000);
+        int room = pipes.fill(water, IFluidHandler.FluidAction.SIMULATE);
+        h.assertTrue(room > 0 && room == tank.water.getSpace(), "room for " + tank.water.getSpace() + ", but promises " + room);
+        h.assertTrue(pipes.fill(water, IFluidHandler.FluidAction.EXECUTE) == room, "keeps its promise");
+        h.succeed();
     }
 }
