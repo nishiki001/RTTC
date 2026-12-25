@@ -34,6 +34,23 @@ To break a full crate, hit it from **another side**. It keeps everything inside,
 
 Hoppers, [pipes](Pipes.md) and machines put in and take out at every side. A comparator and a [gauge](Gauge.md) show how full it is. Crates don't fit into crates or shulker boxes.
 
+## Hand Truck
+
+![A Hand Truck with a chest on it, next to a row of chests](images/hand_truck.png)
+
+| | | |
+|---|---|---|
+| Leather | | Leather |
+| Iron Ingot | | Iron Ingot |
+| Iron Plate | Iron Plate | Iron Plate |
+
+**Moves a chest without emptying it.**
+
+- **Right-click a chest** with it, and the chest is on the Hand Truck, with **everything in it**. Right-click the ground, or another block, to set it down there. It looks at you.
+- **You are slow** as long as you have a loaded one with you, wherever it is in your inventory.
+- It takes chests, barrels, crates, tanks, kegs, furnaces, hoppers, beehives, boilers, and small machines that work by themselves, like the saw, the millstone or the macerator. Of a double chest it takes one half.
+- A loaded one doesn't go into a shulker box, and it can't take a chest that has a loaded one in it.
+
 ## Store Desk
 
 | | | |

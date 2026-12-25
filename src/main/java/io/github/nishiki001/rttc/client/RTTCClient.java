@@ -22,6 +22,7 @@ import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.stasis.StasisCapsuleItem;
+import io.github.nishiki001.rttc.content.storage.HandTruckItem;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -64,6 +65,7 @@ public final class RTTCClient {
 
     public RTTCClient(IEventBus modBus, ModContainer container) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            ItemProperties.register(ModItems.HAND_TRUCK.get(), RTTC.id("full"), (truck, level, holder, seed) -> HandTruckItem.isLoaded(truck) ? 1 : 0);
             ItemProperties.register(ModItems.STASIS_CAPSULE.get(), RTTC.id("full"), (capsule, level, holder, seed) -> StasisCapsuleItem.isFull(capsule) ? 1 : 0);
             ItemProperties.register(ModItems.SORTING_CARD.get(), RTTC.id("kind"), (card, level, holder, seed) -> SortingCardItem.kind(card).ordinal());
         }));
@@ -156,7 +158,6 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
-            e.registerEntityRenderer(ModEntities.FORKLIFT.get(), ForkliftRenderer::new);
             e.registerEntityRenderer(ModEntities.MOWER.get(), MowerRenderer::new);
             e.registerEntityRenderer(ModEntities.TRAILER.get(), TrailerRenderer::new);
             e.registerEntityRenderer(ModEntities.SLEDGE.get(), SledgeRenderer::new);
@@ -321,8 +322,6 @@ public final class RTTCClient {
             e.register(RoadCarRenderer.BODY);
             e.register(RoadCarRenderer.WHEEL);
             e.register(TowerBellRenderer.BELL);
-            e.register(ForkliftRenderer.BODY);
-            e.register(ForkliftRenderer.FORK);
             e.register(MowerRenderer.BODY);
             e.register(TrailerRenderer.BODY);
             TrailerRenderer.LOADS.forEach(e::register);

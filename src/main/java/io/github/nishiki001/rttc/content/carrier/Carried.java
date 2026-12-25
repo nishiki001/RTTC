@@ -56,7 +56,7 @@ final class Carried {
     /** The players see it slide first, see {@link #show}. */
     private static final int QUIET = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_MOVE_BY_PISTON;
 
-    enum Problem { TOO_MANY, STUCK, IN_THE_WAY, NOT_LOADED }
+    enum Problem { NO_RAIL, END_OF_RAIL, TOO_MANY, STUCK, IN_THE_WAY, NOT_LOADED }
 
     /** Why it can't move, and because of which block. */
     record Obstacle(Problem problem, @Nullable BlockPos at) {
@@ -78,6 +78,9 @@ final class Carried {
     static Carried find(ServerLevel level, BlockPos motor, Direction way) {
         Carried carried = new Carried(way);
         carried.obstacle = carried.gather(level, motor);
+        if (carried.obstacle == null) {
+            carried.obstacle = lookForRail(level, motor, way);
+        }
         if (carried.obstacle == null) {
             carried.obstacle = carried.lookAhead(level);
         }
@@ -159,6 +162,23 @@ final class Carried {
 
     private static boolean givesWay(BlockState state) {
         return state.isAir() || !state.hasBlockEntity() && (state.canBeReplaced() || state.getPistonPushReaction() == PushReaction.DESTROY);
+    }
+
+    /** The motor holds on to a rail beside it that goes its way, and needs a piece more of the same rail for a step. */
+    @Nullable
+    private static Obstacle lookForRail(ServerLevel level, BlockPos motor, Direction way) {
+        boolean here = false;
+        for (Direction side : Direction.values()) {
+            BlockPos rail = motor.relative(side);
+            if (side.getAxis() == way.getAxis() || !CarrierRailBlock.isAlong(level.getBlockState(rail), way)) {
+                continue;
+            }
+            here = true;
+            if (level.isLoaded(rail.relative(way)) && CarrierRailBlock.isAlong(level.getBlockState(rail.relative(way)), way)) {
+                return null;
+            }
+        }
+        return new Obstacle(here ? Problem.END_OF_RAIL : Problem.NO_RAIL, null);
     }
 
     @Nullable

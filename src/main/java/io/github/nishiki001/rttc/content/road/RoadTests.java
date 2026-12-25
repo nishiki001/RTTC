@@ -8,7 +8,6 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -26,12 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -422,55 +416,6 @@ public final class RoadTests {
         h.assertItemEntityPresent(ModItems.TRAILER.get());
         h.assertTrue(front.hitch().isFree(), "the hook should be free");
         front.discard();
-        h.succeed();
-    }
-
-    /** One half of a double chest with what is in it, turned with the forklift, on top of a crate and it keeps it when there is no room. */
-    @GameTest(template = "empty")
-    public static void forkliftCarriesChests(GameTestHelper h) {
-        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
-        ServerPlayer driver = h.makeMockServerPlayerInLevel();
-        Direction way = h.getTestRotation().rotate(Direction.EAST), side = way.getClockWise();
-        Forklift forklift = VehicleItem.at(ModEntities.FORKLIFT.get(), h.getLevel(), h.absoluteVec(new Vec3(3.5, 2, 3.5)), way.toYRot());
-        h.getLevel().addFreshEntity(forklift);
-        forklift.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
-        driver.setPos(forklift.position());
-        driver.startRiding(forklift);
-        forklift.tick();
-        ServerLevel level = h.getLevel();
-        BlockPos near = BlockPos.containing(forklift.position()).relative(way, 2);
-        forklift.jumped(driver);
-        h.assertTrue(forklift.carried().isAir(), "nothing there");
-
-        BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, way.getOpposite());
-        level.setBlockAndUpdate(near, chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
-        BlockPos other = near.relative(ChestBlock.getConnectedDirection(level.getBlockState(near)));
-        level.setBlockAndUpdate(other, chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
-        ((ChestBlockEntity) level.getBlockEntity(near)).setItem(5, new ItemStack(Items.DIAMOND, 7));
-        ((ChestBlockEntity) level.getBlockEntity(other)).setItem(5, new ItemStack(Items.DIRT));
-        forklift.jumped(driver);
-        h.assertTrue(forklift.carried().is(Blocks.CHEST) && level.getBlockState(near).isAir(), "should carry it");
-        h.assertTrue(level.getBlockState(other).getValue(ChestBlock.TYPE) == ChestType.SINGLE && level.getEntitiesOfClass(ItemEntity.class, forklift.getBoundingBox().inflate(4)).isEmpty(), "the other half stays, and nothing drops");
-        h.assertFalse(forklift.hurt(level.damageSources().playerAttack(driver), 100), "can't be broken with something on it");
-
-        CompoundTag saved = new CompoundTag();
-        forklift.addAdditionalSaveData(saved);
-        forklift.readAdditionalSaveData(saved);
-        forklift.setYRot(side.toYRot());
-        BlockPos there = near.subtract(BlockPos.containing(forklift.position())).rotate(Rotation.CLOCKWISE_90).offset(BlockPos.containing(forklift.position()));
-        level.setBlockAndUpdate(there, ModBlocks.CRATES.values().iterator().next().get().defaultBlockState());
-        forklift.jumped(driver);
-        h.assertTrue(forklift.carried().isAir() && level.getBlockEntity(there.above()) instanceof ChestBlockEntity down && down.getItem(5).getCount() == 7, "on top of the crate, with everything in it");
-        h.assertTrue(level.getBlockState(there.above()).getValue(ChestBlock.FACING) == side.getOpposite(), "still looks at the driver");
-
-        forklift.jumped(driver);
-        for (int up = 1; up < 3; up++) {
-            level.setBlockAndUpdate(there.above(up), Blocks.STONE.defaultBlockState());
-        }
-        forklift.jumped(driver);
-        h.assertTrue(forklift.carried().is(Blocks.CHEST), "no room: it keeps it");
-        level.getServer().getPlayerList().remove(driver);
-        forklift.discard();
         h.succeed();
     }
 }

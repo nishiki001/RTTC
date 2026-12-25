@@ -149,6 +149,8 @@ public class ModItemModelProvider extends ItemModelProvider {
             String name = "sorting_card_" + kind.getSerializedName();
             card.override().predicate(RTTC.id("kind"), kind.ordinal()).model(withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name))).end();
         }
+        ModelFile loaded = withExistingParent("hand_truck_full", mcLoc("item/generated")).texture("layer0", modLoc("item/hand_truck_full"));
+        basicItem(ModItems.HAND_TRUCK.get()).override().predicate(RTTC.id("full"), 1).model(loaded).end();
         ModelFile full = withExistingParent("stasis_capsule_full", mcLoc("item/generated")).texture("layer0", modLoc("item/stasis_capsule_full"));
         basicItem(ModItems.STASIS_CAPSULE.get()).override().predicate(RTTC.id("full"), 1).model(full).end();
         basicItem(ModItems.BLUEPRINT.get());
@@ -291,6 +293,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.FREEZER.get());
         simpleBlockItem(ModBlocks.MELTER.get());
         simpleBlockItem(ModBlocks.CARRIER_FRAME.get());
+        simpleBlockItem(ModBlocks.CARRIER_RAIL.get());
         simpleBlockItem(ModBlocks.CARRIER_MOTOR.get());
         cubeAll("passenger_tube", modLoc("block/passenger_tube")).renderType("cutout");
         basicItem(ModItems.COFFEE_BEANS.get());
@@ -371,7 +374,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
         basicItem(ModItems.MOWER.get());
-        basicItem(ModItems.FORKLIFT.get());
         basicItem(ModItems.TRAILER.get());
         basicItem(ModItems.SLEDGE.get());
         basicItem(ModItems.BUMPER_CAR.get());

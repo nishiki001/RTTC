@@ -1,11 +1,11 @@
 {
-  "parent": "rttc:asphalt",
+  "parent": "rttc:plate",
   "criteria": {
     "done": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:forklift"
+            "items": "rttc:hand_truck"
           }
         ]
       },
@@ -14,14 +14,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.rttc.forklift.description"
+      "translate": "advancements.rttc.hand_truck.description"
     },
     "icon": {
       "count": 1,
-      "id": "rttc:forklift"
+      "id": "rttc:hand_truck"
     },
     "title": {
-      "translate": "advancements.rttc.forklift.title"
+      "translate": "advancements.rttc.hand_truck.title"
     }
   },
   "requirements": [

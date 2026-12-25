@@ -4,6 +4,7 @@
     "rttc:fluid_spout",
     "rttc:watcher",
     "rttc:step_controller",
+    "rttc:carrier_rail",
     "rttc:carrier_frame",
     "rttc:carrier_motor",
     "rttc:dredge",

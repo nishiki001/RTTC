@@ -218,6 +218,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FREEZER.get());
                         out.accept(ModItems.MELTER.get());
                         out.accept(ModItems.CARRIER_FRAME.get());
+                        out.accept(ModItems.CARRIER_RAIL.get());
                         out.accept(ModItems.CARRIER_MOTOR.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());
                         out.accept(ModItems.COFFEE_MACHINE.get());
@@ -313,7 +314,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LINE_TESTER.get());
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);
-                        List.of(ModItems.SORTING_CARD, ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.STASIS_CAPSULE, ModItems.EXCHANGER, ModItems.STORAGE_TABLET, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
+                        List.of(ModItems.SORTING_CARD, ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.BLUEPRINT, ModItems.STASIS_CAPSULE, ModItems.HAND_TRUCK, ModItems.EXCHANGER, ModItems.STORAGE_TABLET, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
                         out.accept(ModItems.TANK_CART.get());
                         out.accept(ModItems.PASSENGER_CARRIAGE.get());
                         out.accept(ModItems.SNOW_PLOUGH.get());
@@ -350,7 +351,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEAMBOAT.get());
                         out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.MOWER.get());
-                        out.accept(ModItems.FORKLIFT.get());
                         out.accept(ModItems.TRAILER.get());
                         out.accept(ModItems.STREET_LAMP.get());
                         out.accept(ModItems.LIGHTHOUSE.get());

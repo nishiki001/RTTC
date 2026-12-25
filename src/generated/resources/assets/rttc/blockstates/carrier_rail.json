@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rttc:block/carrier_rail",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "rttc:block/carrier_rail"
+    },
+    "axis=z": {
+      "model": "rttc:block/carrier_rail",
+      "x": 90
+    }
+  }
+}

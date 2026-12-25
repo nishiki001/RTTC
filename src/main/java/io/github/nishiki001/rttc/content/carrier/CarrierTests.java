@@ -42,10 +42,13 @@ public final class CarrierTests {
 
     private CarrierTests() {}
 
-    /** It points east, and has one frame. */
+    /** It points east along a rail, and has one frame. */
     private static CarrierMotorBlockEntity motor(GameTestHelper h) {
         h.setBlock(MOTOR, ModBlocks.CARRIER_MOTOR.get().defaultBlockState().setValue(CarrierMotorBlock.FACING, Direction.EAST));
         h.setBlock(FRAME, ModBlocks.CARRIER_FRAME.get());
+        for (int x = 0; x < 6; x++) {
+            h.setBlock(MOTOR.north().east(x), ModBlocks.CARRIER_RAIL.get().defaultBlockState().setValue(CarrierRailBlock.AXIS, Direction.Axis.X));
+        }
         CarrierMotorBlockEntity motor = h.getBlockEntity(MOTOR);
         motor.energy.set(motor.energy.capacity());
         return motor;
@@ -100,6 +103,29 @@ public final class CarrierTests {
         h.succeed();
     }
 
+    /** No step without a rail beside it that goes the same way, and none beyond its end. The rail stays. */
+    @GameTest(template = EMPTY, batch = "carrier_rail")
+    public static void motorNeedsARail(GameTestHelper h) {
+        motor(h);
+        BlockPos rail = MOTOR.north();
+        BlockState across = ModBlocks.CARRIER_RAIL.get().defaultBlockState().setValue(CarrierRailBlock.AXIS, Direction.Axis.Z);
+        BlockState along = h.getBlockState(rail);
+        h.setBlock(rail, across);
+        h.assertTrue(problem(h, MOTOR) == Carried.Problem.NO_RAIL && !step(h, MOTOR), "that rail goes elsewhere");
+        h.setBlock(rail, along);
+        h.setBlock(rail.east(2), Blocks.AIR);
+        h.assertTrue(step(h, MOTOR), "to the end");
+        h.assertTrue(problem(h, MOTOR.east()) == Carried.Problem.END_OF_RAIL && !step(h, MOTOR.east()), "and not further");
+        h.assertTrue(h.getBlockState(rail).equals(along) && h.getBlockState(rail.east()).equals(along), "the rail stays");
+        h.setBlock(rail.east(2), along);
+        h.assertTrue(step(h, MOTOR.east()), "it goes on");
+        h.succeed();
+    }
+
+    private static Carried.Problem problem(GameTestHelper h, BlockPos motor) {
+        return Carried.find(h.getLevel(), h.absolutePos(motor), Direction.EAST).obstacle().problem();
+    }
+
     /** With a lever on it, it goes until something stops it. What a button has planned still happens, and a pig comes along. */
     @GameTest(template = EMPTY, batch = "carrier_signal", timeoutTicks = 200)
     public static void motorGoesWhileItHasASignal(GameTestHelper h) {
@@ -147,13 +173,16 @@ public final class CarrierTests {
         h.setBlock(motor, ModBlocks.CARRIER_MOTOR.get().defaultBlockState().setValue(CarrierMotorBlock.FACING, Direction.UP));
         BlockPos.betweenClosed(motor.offset(1, 0, 0), motor.offset(7, 0, 0)).forEach(pos -> h.setBlock(pos, ModBlocks.CARRIER_FRAME.get()));
         h.<CarrierMotorBlockEntity>getBlockEntity(motor).energy.set(20_000);
+        for (int y = 0; y < 5; y++) {
+            h.setBlock(motor.north().above(y), ModBlocks.CARRIER_RAIL.get());
+        }
         for (int i = 0; i < 3; i++) {
             h.assertTrue(step(h, motor.above(i)), "should carry 512");
         }
         BlockPos extra = motor.offset(0, 11, 0);
         h.setBlock(extra, Blocks.BRICKS);
         h.assertTrue(Carried.find(h.getLevel(), h.absolutePos(motor.above(3)), Direction.UP).obstacle().problem() == Carried.Problem.TOO_MANY, "513 are too many");
-        BlockPos.betweenClosed(motor, motor.offset(7, 11, 7)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        BlockPos.betweenClosed(motor.north(), motor.offset(7, 11, 7)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
         h.succeed();
     }
 

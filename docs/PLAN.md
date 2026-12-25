@@ -617,8 +617,8 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - [x] D. **Remove, house and toys:** rope bridge (135), pogo stick (137), chandelier (140), vault door (142), drawbridge (143), claw machine (158), dominoes (163), carousel (166), swing (168), theremin (171), balsa glider (176)
 - [ ] E. **Remove, other:** raid siren and raids (130, 188), telegraph (134), embers (184), the saucer of the radio telescope (89) (all gone but the saucer: what else the telescope does has to be asked)
 - [x] F. **Smokestack** (5): decoration only, saves no coal
-- [ ] G. **Forklift** (113) becomes an item that carries a chest and slows you down
-- [ ] H. **Carrier Frames** (49) slide along a fixed bar only
+- [x] G. **Forklift** (113) becomes an item that carries a chest and slows you down
+- [x] H. **Carrier Frames** (49) slide along a fixed bar only
 - [ ] I. **Maglev** (93) needs a superconducting locomotive
 - [ ] J. **QSD** (36): new block textures, and a screen that isn't wooden
 - [ ] K. **Inclined belt** (45): meets the flat belt at its foot without a gap

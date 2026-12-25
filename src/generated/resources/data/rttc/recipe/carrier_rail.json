@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "TTT",
+    "SSS"
+  ],
+  "result": {
+    "count": 16,
+    "id": "rttc:carrier_rail"
+  }
+}

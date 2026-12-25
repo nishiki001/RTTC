@@ -1172,3 +1172,13 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **House and toys:** rope bridge, pogo stick, chandelier, vault door, drawbridge, claw machine, dominoes, carousel, swing, theremin, balsa glider.
 - **Other:** raid siren and raids, telegraph, embers. The smokestack is only decoration now.
 - What is written about them above is history.
+
+### Hand Truck
+- **What:** instead of the forklift: an item that takes a chest, a crate, a tank or a small machine with everything in it. You are slow while you carry it.
+- **How to get it:** Leather, Iron Ingots and Iron Plates.
+- **Tried in the game:** a barrel picked up, carried and set down, with everything in it.
+
+### Carrier Rail
+- **What:** Carrier Frames slide only along this bar now, and stop where it ends. The motor sits at its side.
+- **How to get it:** Steel Plates and Treated Planks make 16.
+- **Tried in the game:** a gate that stops by itself, and a harvester along a field.

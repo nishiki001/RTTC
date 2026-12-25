@@ -36,23 +36,6 @@ For everything around the house. It seats one and burns diesel like the car.
 - It keeps up to 27 stacks of cut grass. A [Fermenter](Biofuel.md#fermenter) makes **ethanol** of that, so mowing pays for its own fuel. The key for your inventory opens its hold, or **sneak and right-click**, and when it is full, the rest just stays on the lawn.
 - A [golf ball](Factory.md#mini-golf) rolls further on a lawn than on other ground, but not as far as on a Golf Green.
 
-## Forklift
-
-![A forklift with a macerator on its fork](images/forklift.png)
-
-| | | |
-|---|---|---|
-| Steel Beam | Leather | Yellow Dye |
-| Steel Plate | Piston | Steel Plate |
-| Iron Plate | Iron Plate | Steel Plate |
-
-**Moves a chest without emptying it.** It seats one, drives 7 blocks a second and burns diesel like the car.
-
-- Drive up to it and press **jump**: the forklift takes the block in front of it, with **everything in it**. Press it again to set it down. It turns with you.
-- It **stacks up to 3 on top of each other**, and always takes the topmost one.
-- It takes chests, barrels, crates, tanks, kegs, furnaces, hoppers, beehives, boilers, and small machines that work by themselves, like the saw, the millstone or the macerator. Of a double chest it takes one half.
-- While it carries something, nobody can break it.
-
 ## Trailer
 
 | | | |

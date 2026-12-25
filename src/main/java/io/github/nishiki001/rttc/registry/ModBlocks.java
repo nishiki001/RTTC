@@ -40,6 +40,7 @@ import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
 import io.github.nishiki001.rttc.content.carrier.CarrierMotorBlock;
+import io.github.nishiki001.rttc.content.carrier.CarrierRailBlock;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
@@ -478,6 +479,7 @@ public final class ModBlocks {
     public static final DeferredBlock<MelterBlock> MELTER = ModRegistries.BLOCKS.register("melter", () -> new MelterBlock(electricMachine()));
     public static final DeferredBlock<TransparentBlock> CARRIER_FRAME = ModRegistries.BLOCKS.register("carrier_frame",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.5F, 6).noOcclusion().isRedstoneConductor((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)));
+    public static final DeferredBlock<CarrierRailBlock> CARRIER_RAIL = ModRegistries.BLOCKS.register("carrier_rail", () -> new CarrierRailBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<CarrierMotorBlock> CARRIER_MOTOR = ModRegistries.BLOCKS.register("carrier_motor", () -> new CarrierMotorBlock(electricMachine()));
     public static final DeferredBlock<MonsterMachineBlock> MONSTER_MACHINE = ModRegistries.BLOCKS.register("monster_machine", () -> new MonsterMachineBlock(electricMachine()));
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));

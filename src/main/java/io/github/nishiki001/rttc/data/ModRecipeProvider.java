@@ -816,6 +816,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXCHANGER)
                 .pattern(" DE").pattern("SBD").pattern("CS ").define('D', Tags.Items.GEMS_DIAMOND).define('E', Tags.Items.ENDER_PEARLS).define('S', ModTags.STEEL_PLATES)
                 .define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HAND_TRUCK).pattern("L L").pattern("I I").pattern("PPP").define('L', Items.LEATHER).define('I', Tags.Items.INGOTS_IRON).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STASIS_CAPSULE)
                 .pattern("PGP").pattern("GEG").pattern("SCS").define('P', Items.POPPED_CHORUS_FRUIT).define('G', Tags.Items.GLASS_BLOCKS).define('E', Tags.Items.ENDER_PEARLS)
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).unlockedBy("has_chorus", has(Items.POPPED_CHORUS_FRUIT)).save(output);
@@ -1204,6 +1206,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CARRIER_FRAME, 8).pattern("TST").pattern("S S").pattern("TST").define('T', ModBlocks.TREATED_PLANKS).define('S', ModTags.STEEL_PLATES)
                 .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CARRIER_RAIL, 16).pattern("SSS").pattern("TTT").pattern("SSS").define('T', ModBlocks.TREATED_PLANKS).define('S', ModTags.STEEL_PLATES)
+                .unlockedBy("has_frame", has(ModItems.CARRIER_FRAME)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CARRIER_MOTOR).pattern("SFS").pattern("FMF").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('F', ModItems.CARRIER_FRAME)
                 .define('M', ModBlocks.MOTOR).define('C', ModItems.CIRCUIT).unlockedBy("has_frame", has(ModItems.CARRIER_FRAME)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MELTER).pattern("WCW").pattern("PMP").pattern("PBP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.STEEL_PLATES)
@@ -1288,8 +1292,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.TRAILER).pattern("P P").pattern("CIC").pattern("W W").define('P', ModTags.STEEL_PLATES).define('C', Items.CHEST).define('I', ModTags.IRON_PLATES)
                 .define('W', Items.COAL_BLOCK).unlockedBy("has_car", has(ModItems.ROAD_CAR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FORKLIFT).pattern("SLY").pattern("PEP").pattern("IIP").define('P', ModTags.STEEL_PLATES).define('Y', Tags.Items.DYES_YELLOW).define('L', Items.LEATHER)
-                .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.STEEL_BEAM).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MOWER).pattern(" LD").pattern("PEP").pattern("ISI").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_GREEN).define('L', Items.LEATHER)
                 .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', Items.SHEARS).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)

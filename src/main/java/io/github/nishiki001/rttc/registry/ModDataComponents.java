@@ -1,26 +1,27 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.builder.Blueprint;
 import io.github.nishiki001.rttc.content.drinks.KegContent;
 import io.github.nishiki001.rttc.content.games.GolfRound;
+import io.github.nishiki001.rttc.content.logic.Program;
 import io.github.nishiki001.rttc.content.music.Tune;
+import io.github.nishiki001.rttc.content.paint.Paint;
+import io.github.nishiki001.rttc.content.pipe.Kind;
 import io.github.nishiki001.rttc.content.radio.TunedItem;
 import io.github.nishiki001.rttc.content.rail.Schedule;
-import java.util.UUID;
-import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Unit;
-import io.github.nishiki001.rttc.content.paint.Paint;
-import io.github.nishiki001.rttc.content.builder.Blueprint;
-import io.github.nishiki001.rttc.content.logic.Program;
-import io.github.nishiki001.rttc.content.pipe.Kind;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
+import java.util.UUID;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.Unit;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -107,6 +108,10 @@ public final class ModDataComponents {
     /** The contents of the quantum storage device that a supply link takes from. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> STORE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
+    /** The block on a hand truck, turned as if its owner looked north. What is in the block is in vanilla's own component for that. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockState>> CARRIED_BLOCK = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("carried_block", b -> b.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)));
 
     private ModDataComponents() {}
 

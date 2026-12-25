@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Moves everything that hangs on its {@link Carried frames} the way it points, while it has a redstone signal. */
+/** Moves everything that hangs on its {@link Carried frames} along a {@link CarrierRailBlock} the way it points, while it has a redstone signal. */
 public class CarrierMotorBlock extends ElectricBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
@@ -41,6 +41,12 @@ public class CarrierMotorBlock extends ElectricBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState rail = context.getLevel().getBlockState(context.getClickedPos().relative(context.getClickedFace().getOpposite()));
+        for (Direction way : context.getNearestLookingDirections()) {
+            if (CarrierRailBlock.isAlong(rail, way)) {
+                return defaultBlockState().setValue(FACING, way);
+            }
+        }
         return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
     }
 

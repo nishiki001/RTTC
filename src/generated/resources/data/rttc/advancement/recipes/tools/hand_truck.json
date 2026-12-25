@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_diesel": {
+    "has_plate": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:diesel_bucket"
+            "items": "#c:plates/iron"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:forklift"
+        "recipe": "rttc:hand_truck"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_diesel"
+      "has_plate"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:forklift"
+      "rttc:hand_truck"
     ]
   }
 }

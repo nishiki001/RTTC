@@ -1,4 +1,4 @@
-"""The carrier frame, a lattice of steel, and its motor with an arrow. Usage: scripts/art/carrier.py"""
+"""The carrier frame, a lattice of steel, the rail with holes, and the motor with an arrow. Usage: scripts/art/carrier.py"""
 from pathlib import Path
 
 from PIL import Image
@@ -45,3 +45,16 @@ for y in range(16):
             back.putpixel((x, y), DARK if far > 9 else (*shade(STEEL, 0.4), 255))
 front.save(OUT / "carrier_motor_front.png")
 back.save(OUT / "carrier_motor_back.png")
+
+rail, end = Image.new("RGBA", (16, 16)), Image.new("RGBA", (16, 16))
+for y in range(16):
+    for x in range(2, 14):
+        rim = x in (2, 13)
+        hole = 6 <= x <= 9 and y % 8 in (2, 3, 4, 5)
+        level = 0.85 if x == 2 else 0.2 if x == 13 else 0.05 if hole else 0.65 if x in (3, 10) else 0.5
+        rail.putpixel((x, y), (*shade(STEEL, level), 255) if x not in (4, 11) else YELLOW)
+        if 2 <= y < 14:
+            edge_of = min(x - 2, 13 - x, y - 2, 13 - y)
+            end.putpixel((x, y), (*shade(STEEL, 0.3 if edge_of == 0 else 0.6 if edge_of < 4 else 0.05), 255))
+rail.save(OUT / "carrier_rail.png")
+end.save(OUT / "carrier_rail_end.png")

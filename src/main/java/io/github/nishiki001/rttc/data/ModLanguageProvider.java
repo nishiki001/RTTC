@@ -598,6 +598,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.whistle", "Steam Whistle");
         add("block.rttc.steam_vent", "Steam Vent");
         add("block.rttc.steam_hood", "Steam Hood");
+        add("item.rttc.hand_truck", "Hand Truck");
+        add("item.rttc.hand_truck.with", "Hand Truck (%s)");
+        add("message.rttc.hand_truck.no_room", "There is no room for it here");
+        add("message.rttc.hand_truck.not_allowed", "Not allowed here");
+        add("message.rttc.hand_truck.too_heavy", "There is too much in it");
+        add("message.rttc.hand_truck.nested", "There is a loaded hand truck in it");
+        add("jei.rttc.hand_truck", "Right-click a chest, a barrel, a crate, a tank or a small machine to take it along with everything in it, and the ground to set it down again. As long as you carry it, you are slow.");
         add("item.rttc.stasis_capsule", "Stasis Capsule");
         add("item.rttc.stasis_capsule.with", "Stasis Capsule (%s)");
         add("message.rttc.stasis_capsule.full", "Somebody is in it already");
@@ -967,12 +974,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.road_car", "Seats two and burns diesel. 18 blocks a second on asphalt, 7 elsewhere. Climbs single blocks. Dye it in any colour.");
         add("block.rttc.lawn", "Lawn");
         add("item.rttc.mower", "Ride-on Mower");
-        add("item.rttc.forklift", "Forklift");
-        add("entity.rttc.forklift", "Forklift");
-        add("jei.rttc.forklift", "Drive up to a chest, a crate, a tank or a small machine and press the key for jumping: the forklift takes it with everything in it. Press it again to set it down, up to 3 on top of each other. Burns diesel.");
-        add("message.rttc.forklift.nothing", "There is nothing to lift in front of it");
-        add("message.rttc.forklift.no_room", "There is no room for it here");
-        add("message.rttc.forklift.loaded", "Set down the %s first");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");
         add("item.rttc.trailer", "Trailer");
@@ -1063,7 +1064,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Buckets: %s of %s");
         add("block.rttc.melter", "Melter");
         add("block.rttc.carrier_frame", "Carrier Frame");
+        add("block.rttc.carrier_rail", "Carrier Rail");
         add("block.rttc.carrier_motor", "Carrier Motor");
+        add("message.rttc.carrier_motor.no_rail", "It needs a Carrier Rail beside it that goes the way of the arrow");
+        add("message.rttc.carrier_motor.end_of_rail", "The Carrier Rail ends here");
         add("message.rttc.carrier_motor.ready", "Carries %s blocks. Each step takes %s J");
         add("message.rttc.carrier_motor.no_power", "Carries %s blocks, and needs %s J for a step, with 100 V");
         add("message.rttc.carrier_motor.too_many", "More than %s blocks hang on it");
@@ -1072,7 +1076,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.carrier_motor.not_loaded", "It can't go on: nobody is near the land there");
         add("message.rttc.carrier_motor.turn", "Turn around");
         add("jei.rttc.carrier_frame", "Frames hold on to each other and to every block that touches them, but not to natural ground. A Carrier Motor among them moves everything together, up to 512 blocks, with what is inside.");
-        add("jei.rttc.carrier_motor", "Moves its frames and all that hangs on them where its arrow points, one block a second, while it has a redstone signal. It goes along itself. Needs 10 J for each block and step, with 100 V. Large machines, ropes and what is linked to a place can't be moved.");
+        add("jei.rttc.carrier_rail", "The bar that a Carrier Motor slides along. It has to touch the side of the motor all the way, and stays where it is. Place one at the end of another to go on. Works upwards, too.");
+        add("jei.rttc.carrier_motor", "Slides along a Carrier Rail with its frames and all that hangs on them, one block a second, the way its arrow points, while it has a redstone signal. It stops where the rail ends. Needs 10 J for each block and step, with 100 V. Large machines, ropes and what is linked to a place can't be moved.");
         add("message.rttc.melter.running", "Melts %s");
         add("message.rttc.melter.empty", "Needs ice, snow or stone");
         add("message.rttc.melter.full", "The tank must be emptied first");
