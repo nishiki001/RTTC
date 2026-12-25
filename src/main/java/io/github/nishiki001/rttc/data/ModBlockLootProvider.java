@@ -118,6 +118,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SMOKESTACK.get());
         dropSelf(ModBlocks.STEAM_HOOD.get());
         dropSelf(ModBlocks.MINERAL_TRAP.get());
+        dropSelf(ModBlocks.DREDGE.get());
         dropSelf(ModBlocks.SMOKER_STONE.get());
         dropSelf(ModBlocks.PEAT.get());
         dropSelf(ModBlocks.DRIED_PEAT.get());

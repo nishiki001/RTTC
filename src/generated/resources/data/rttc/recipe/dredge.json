@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:bronze_casing"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "item": "rttc:iron_shaft"
+    },
+    "T": {
+      "item": "rttc:treated_planks"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "pattern": [
+    "TST",
+    "UCU",
+    "TPT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:dredge"
+  }
+}

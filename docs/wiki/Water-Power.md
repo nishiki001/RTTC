@@ -38,6 +38,7 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Printing Press | Always needs 200 Nm. Prints a [newspaper](#printing-press) about your world |
 | Automatic Workbench | Needs 200 Nm while it crafts, see [below](#automatic-workbench) |
 | Block Breaker, Block Placer | Need 200 Nm while they have something to do, see [below](#block-breaker-and-block-placer) |
+| Dredge | Needs 800 Nm. Brings up clay, sand and gravel, see [below](#dredge) |
 | Saw | Always needs 200 Nm. 1 log → 6 planks in 3 seconds (by hand you get 4). Bamboo blocks give 3 instead of 2 |
 
 Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit together.
@@ -172,6 +173,34 @@ It also plants saplings and seeds.
 - Shafts go into the four sides between front and back.
 - A **redstone signal stops** them.
 - Recipes: [Shafts and machines](Recipes.md#shafts-and-machines).
+
+## Dredge
+
+![A dredge on the shore, with its ladder in the water](images/dredge.png)
+
+| | | |
+|---|---|---|
+| Treated Planks | Iron Shaft | Treated Planks |
+| Bucket | Bronze Casing | Bucket |
+| Treated Planks | Bronze Plate | Treated Planks |
+
+**Clay, sand and gravel for ever, and no holes in the river.** Its buckets go down into the water and come up full. The bottom stays as it is.
+
+![Dredge](images/structures/dredge.png)
+
+1. Build it on the shore, with its **back to the water**: 10 [Treated Planks](Coke-and-Steel.md#creosote), 2 Bronze Casings, 4 Bronze Casing Walls, and the Dredge itself in the middle of the front. The two arms reach out over the water.
+2. Behind it there must be **open water, 7 blocks wide and long and 3 deep**. It begins right at the end of the arms. Right-click the Dredge, and it tells you how much of it is there.
+3. The **shaft goes in at the top** and gives **800 Nm**, which is four water wheels.
+4. Put a chest or a [pipe](Pipes.md) at the **front**, where things come out.
+
+At 1 rad/s it empties a bucket every **4 seconds**, and a windmill makes it twice as fast.
+
+| Of 100 buckets | |
+|---|---|
+| In a river or a lake | 35 with 2 to 4 Clay Balls, 25 with Gravel, 25 with Sand, 5 with Gold Nuggets, 4 with Iron Nuggets, 4 with a Bone, 2 with Peat |
+| In the sea | 40 with Sand, 25 with Gravel, 17 with Clay Balls, 10 with Prismarine Shards, 5 or 6 with Prismarine Crystals, 1 or 2 with a Nautilus Shell, nearly 1 with a Wet Sponge, and one Heart of the Sea in 1000 |
+
+So a dredge by the river has the clay for [fire bricks](Coke-and-Steel.md#fire-bricks), and one at the coast saves you the fight for a sponge.
 
 ## Weight Drum
 

@@ -1068,3 +1068,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** a wiki page about the End. End stone, netherrack and obsidian now count as weights in the Weight Drum, too.
 - **How to get it:** chorus fruit from the End, steel, casings and End Stone Bricks. Feed it with the cobblestone of a quarry by Ender Crate.
 - **Tried in the game:** on an outer island of the End, with an alternator behind it: it turned at full power and used 22 stones in about 13 seconds. Not yet: fed by an Ender Crate, and with an island of bare nature under it.
+
+### Dredge
+- **What:** buckets on a chain bring up clay, sand and gravel from a river, and prismarine, nautilus shells and sponges from the sea. The ground stays whole.
+- **Also:** gold and iron nuggets now and then. A nice early use for four water wheels.
+- **How to get it:** Treated Planks, bronze and two buckets. It stands on the shore.
+- **Tried in the game:** at a pool, with a steam engine: after a few seconds 10 clay balls, gravel, sand and an iron nugget lay in the chest. Not yet: at a real river and on the coast.

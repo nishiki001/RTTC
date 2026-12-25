@@ -368,6 +368,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("block.rttc.water_turbine", "Water Turbine");
         add("block.rttc.void_wheel", "Void Wheel");
+        add("block.rttc.dredge", "Dredge");
+        add("message.rttc.dredge.water", "Needs more open water behind it: %s of %s blocks");
+        add("jei.rttc.dredge", "Its buckets bring up clay, sand and gravel from the bottom of a river, with gold nuggets now and then, or from the sea, with prismarine, nautilus shells and sponges. The bottom stays as it is. It needs 800 Nm on top, a bucket in 4 seconds at 1 rad/s, and open water 7 blocks wide and long and 3 deep behind it. Things come out at the front.");
         add("message.rttc.void_wheel.light", "Things weigh too little here");
         add("message.rttc.void_wheel.ground", "There is something below it. Stones have to fall into the void");
         add("message.rttc.void_wheel.empty", "Needs stones");

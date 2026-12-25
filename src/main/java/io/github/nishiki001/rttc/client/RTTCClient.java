@@ -235,6 +235,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), context -> new WaterTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.VOID_WHEEL.get(), context -> new VoidWheelRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.DREDGE.get(), context -> new DredgeRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.EVAPORATOR.get(), context -> new EvaporatorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.SOLAR_TOWER.get(), SolarRenderers.Tower::new);
@@ -315,7 +316,7 @@ public final class RTTCClient {
             e.register(RotorRenderer.Windmill.SAIL);
             e.register(WindTurbineRenderer.HUB);
             WaterTurbineRenderer.WHEEL.forEach(e::register);
-            Stream.of(VoidWheelRenderer.RIM, VoidWheelRenderer.SPOKE, VoidWheelRenderer.LINK, VoidWheelRenderer.BUCKET, VoidWheelRenderer.LOAD).forEach(e::register);
+            Stream.of(VoidWheelRenderer.RIM, VoidWheelRenderer.SPOKE, VoidWheelRenderer.LOAD, BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD).forEach(e::register);
             e.register(SkySignRenderer.ROPE);
             OrreryRenderer.PARTS.forEach(e::register);
             WindTurbineRenderer.BLADE.forEach(e::register);

@@ -12,17 +12,14 @@ import net.minecraft.world.phys.AABB;
 
 /** The wheel, and the buckets on their chain: over the wheel, far down, and back. */
 final class VoidWheelRenderer extends MovingPartRenderer<VoidWheelBlockEntity> {
-    static final ModelResourceLocation RIM = part("rim"), SPOKE = part("spoke"), LINK = part("link"), BUCKET = part("bucket"), LOAD = part("load");
+    static final ModelResourceLocation RIM = part("rim"), SPOKE = part("spoke"), LOAD = part("load");
     private static final ModelResourceLocation AXLE = WaterTurbineRenderer.WHEEL.get(2);
     private static final int SPOKES = 8, DISTANCE = 192;
-    /** From the axle to the middle of these parts. The chain runs around the rim. */
-    private static final float RIM_OUT = 4.5F, SPOKE_OUT = 2.45F, LONGER = 1.3F, CHAIN = 5;
-    /** Buckets on a full circle, and their distance along the chain. */
+    /** From the axle to the middle of these parts. */
+    private static final float RIM_OUT = 4.5F, SPOKE_OUT = 2.45F, LONGER = 1.3F;
     private static final int AROUND = 16;
-    private static final float PITCH = 2 * Mth.PI * CHAIN / AROUND;
-    /** Buckets on each side, so that the chain goes down as far as the wheel's block entity says. */
-    private static final int DOWN = Math.round((VoidWheelBlockEntity.DEEP - CHAIN) / PITCH);
-    private static final float STRAIGHT = DOWN * PITCH, HALF = Mth.PI * CHAIN;
+    /** Around the rim, and as far down as the wheel's block entity says. */
+    private static final BucketChain CHAIN = new BucketChain(5, AROUND, Math.round((VoidWheelBlockEntity.DEEP - 5) / (2 * Mth.PI * 5 / AROUND)));
 
     private static ModelResourceLocation part(String name) {
         return ModelResourceLocation.standalone(RTTC.id("block/void_wheel_" + name));
@@ -46,37 +43,7 @@ final class VoidWheelRenderer extends MovingPartRenderer<VoidWheelBlockEntity> {
         }
         turned(AXLE, angle, 0, 1, 1, pose, buffers, bright, overlay);
         turned(AXLE, angle + 45, 0, 1, 0.999F, pose, buffers, bright, overlay);
-        float moved = angle * Mth.DEG_TO_RAD * CHAIN % PITCH;
-        for (int i = 0; i < AROUND + 2 * DOWN; i++) {
-            hang(i * PITCH + moved, i % 2 == 0 ? 1 : 0.997F, wheel.isLoaded(), pose, buffers, bright, overlay);
-        }
-        pose.popPose();
-    }
-
-    /** At this place along the chain, from the bottom of the side that comes up. */
-    private static void hang(float at, float wide, boolean loaded, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        pose.pushPose();
-        float turn;
-        if (at < STRAIGHT) {
-            pose.translate(0, at - STRAIGHT, 0);
-            turn = 0;
-        } else if (at < STRAIGHT + HALF) {
-            turn = (at - STRAIGHT) / CHAIN;
-        } else if (at < 2 * STRAIGHT + HALF) {
-            pose.translate(0, STRAIGHT + HALF - at, 0);
-            turn = Mth.PI;
-        } else {
-            pose.translate(0, -STRAIGHT, 0);
-            turn = Mth.PI + (at - 2 * STRAIGHT - HALF) / CHAIN;
-        }
-        pose.mulPose(Axis.ZP.rotation(turn));
-        pose.translate(CHAIN, 0, 0);
-        pose.scale(1, 1, wide);
-        draw(LINK, pose, buffers, light, overlay);
-        draw(BUCKET, pose, buffers, light, overlay);
-        if (loaded && at > STRAIGHT + HALF * 0.75F && at < 2 * STRAIGHT + HALF * 1.15F) {
-            draw(LOAD, pose, buffers, light, overlay);
-        }
+        CHAIN.draw(angle, wheel.isLoaded() ? LOAD : null, pose, buffers, bright, overlay);
         pose.popPose();
     }
 

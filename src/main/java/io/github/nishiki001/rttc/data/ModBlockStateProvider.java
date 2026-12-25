@@ -590,6 +590,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile voidWheel = electricMachine("void_wheel", "void_wheel_front");
         horizontalBlock(ModBlocks.VOID_WHEEL.get(), state -> voidWheel);
         voidWheelParts();
+        ResourceLocation planks = modLoc("block/treated_planks");
+        ModelFile dredge = models().orientable("dredge", planks, modLoc("block/dredge_front"), planks);
+        horizontalBlock(ModBlocks.DREDGE.get(), state -> dredge);
+        BlockModelBuilder ladder = part("dredge_ladder", "bronze_casing"), roller = part("dredge_roller", "steel_block"); // a ladder is drawn as long as it must be
+        box(ladder, "#metal", 5, 0, 5, 11, 16, 6.5F);
+        box(ladder, "#metal", 5, 0, 9.5F, 11, 16, 11);
+        box(ladder, "#metal", 6, 7, 6.5F, 10, 9, 9.5F);
+        box(roller, "#metal", 3, 3, 5.5F, 13, 13, 10.5F);
+        box(roller, "#metal", 6.5F, 6.5F, 0, 9.5F, 9.5F, 16);
+        models().withExistingParent("dredge_load", modLoc("block/void_wheel_load")).texture("stone", mcLoc("block/clay"));
         BlockModelBuilder bucket = part("water_turbine_bucket", "steel_block").texture("blade", mcLoc("block/iron_block")); // one of 16, with its piece of the wheel
         for (int z : new int[] {-14, 28}) {
             largeBox(bucket, "#metal", -3, -2, z, 19, 9, z + 2);
@@ -3360,7 +3370,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
     /** They lie on the right of the axle, where the wheel's edge goes up. */
     private void voidWheelParts() {
-        BlockModelBuilder rim = part("void_wheel_rim", "steel_block"), spoke = part("void_wheel_spoke", "steel_block"), link = part("void_wheel_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
+        BlockModelBuilder rim = part("void_wheel_rim", "steel_block"), spoke = part("void_wheel_spoke", "steel_block"), link = part("bucket_chain_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
         for (int z : new int[] {-14, 27}) { // on both sides
             largeBox(rim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
             largeBox(spoke, "#metal", -16, 5, z + 0.5F, 32, 11, z + 2.5F);
@@ -3369,7 +3379,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             largeBox(link, "#chain", 6.5F, -4, z, 9.5F, 7, z + 2);
             largeBox(link, "#chain", 7, 7, z + 0.5F, 9, 28, z + 1.5F);
         }
-        BlockModelBuilder bucket = part("void_wheel_bucket", "bronze_casing"); // its opening is below, because it is full on the other side
+        BlockModelBuilder bucket = part("bucket_chain_bucket", "bronze_casing"); // its opening is below, because it is full on the other side
         largeBox(bucket, "#metal", 0, 14, -8, 15, 16, 24);
         largeBox(bucket, "#metal", 0, 1, -8, 2, 14, 24);
         largeBox(bucket, "#metal", 13, 1, -8, 15, 14, 24);

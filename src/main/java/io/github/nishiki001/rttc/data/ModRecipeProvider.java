@@ -265,6 +265,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEAM_HOOD)
                 .pattern(" B ").pattern("B B").pattern("BCB").define('B', ModTags.BRONZE_PLATES).define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DREDGE).pattern("TST").pattern("UCU").pattern("TPT").define('T', ModBlocks.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .define('U', Items.BUCKET).define('C', ModBlocks.BRONZE_CASING).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_casing", has(ModBlocks.BRONZE_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MINERAL_TRAP)
                 .pattern("BIB").pattern("WCW").pattern("BIB").define('B', ModTags.BRONZE_PLATES).define('I', Items.IRON_BARS).define('W', ItemTags.WOOL).define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SMOKESTACK, 4)

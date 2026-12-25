@@ -70,6 +70,7 @@ import io.github.nishiki001.rttc.content.desk.StorageInterfaceBlock;
 import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.door.KeypadBlock;
 import io.github.nishiki001.rttc.content.door.VaultDoorBlock;
+import io.github.nishiki001.rttc.content.dredge.DredgeBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
@@ -449,6 +450,7 @@ public final class ModBlocks {
             () -> new SmokerVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 12).noLootTable()));
     public static final DeferredBlock<Block> SMOKER_STONE = ModRegistries.BLOCKS.registerSimpleBlock("smoker_stone", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK));
     public static final DeferredBlock<MineralTrapBlock> MINERAL_TRAP = ModRegistries.BLOCKS.register("mineral_trap", () -> new MineralTrapBlock(steamMachine().noOcclusion()));
+    public static final DeferredBlock<DredgeBlock> DREDGE = ModRegistries.BLOCKS.register("dredge", () -> new DredgeBlock(steamMachine()));
     public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));

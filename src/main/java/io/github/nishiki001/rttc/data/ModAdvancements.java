@@ -110,6 +110,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("hot_spring", "boiler", ModBlocks.STEAM_HOOD, placed(ModBlocks.STEAM_HOOD.get()), "Old Faithful", "Put a steam hood over the vent of a hot spring"),
                 task("safety_lamp", "hot_spring", ModItems.SAFETY_LAMP, has(ModItems.SAFETY_LAMP), "Canary", "Make a safety lamp before you go deep with a torch"),
                 task("mineral_trap", "hot_spring", ModBlocks.MINERAL_TRAP, placed(ModBlocks.MINERAL_TRAP.get()), "Twenty Fathoms Down", "Put a mineral trap on a black smoker in the deep sea"),
+                goal("dredge", "saw", ModBlocks.DREDGE, MultiblockTrigger.finished(ModBlocks.DREDGE.get()), "Bottom Line", "Build a whole dredge at the water"),
                 task("salt", "crucible", ModItems.SALT, has(ModItems.SALT), "With a Grain of", "Dig up salt on a salt flat in a dry land"),
                 task("smokestack", "boiler", ModBlocks.SMOKESTACK, placed(ModBlocks.SMOKESTACK.get()), "Industrial Skyline", "Put up a smokestack"),
                 goal("steam_engine", "boiler", ModBlocks.STEAM_ENGINE, placed(ModBlocks.STEAM_ENGINE.get()), "Full Steam Ahead", "Set up a steam engine next to a boiler"),

@@ -735,6 +735,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_HOOD));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SINTER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MINERAL_TRAP));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DREDGE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKER_STONE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SALT_CRUST));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PEAT));

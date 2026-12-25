@@ -574,6 +574,13 @@ Space got a lot lately, so this round is for steam, steel, the first electricity
 - [x] B. **Fluid Spout:** fills and empties buckets, bottles and tools from a pipe, and pours tar on gravel and creosote on planks.
 - [x] C. **A reason to live in the End:** the Void Wheel, a power station that throws stones into the void.
 
+### R33 Out of the water and the rock (2026-12-25)
+Ideas talked over with Gemini. Dropped: gas vents in the Nether (gas in caves does that already), a freeze dryer (food doesn't go bad), growing diamonds.
+- [x] A. **Dredge:** a ladder of buckets on shafts, for clay, sand and gravel out of a river, and small finds out of the sea.
+- [ ] B. **Crystal Vat:** quartz, amethyst and Moon Crystals grow by themselves out of Moon Rock, so that Moon Rock is good for something.
+- [ ] C. **A charge for under water:** out of tar and saltpetre. TNT does nothing there.
+- [ ] D. Maybe a Sun Tube that leads daylight down into caves, for crops and evaporators.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

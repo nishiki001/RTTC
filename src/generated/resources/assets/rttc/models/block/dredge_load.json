@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/void_wheel_load",
+  "textures": {
+    "stone": "minecraft:block/clay"
+  }
+}

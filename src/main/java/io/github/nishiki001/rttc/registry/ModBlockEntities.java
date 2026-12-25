@@ -39,6 +39,7 @@ import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SentryGunBlockEntity;
 import io.github.nishiki001.rttc.content.door.KeypadBlockEntity;
 import io.github.nishiki001.rttc.content.door.VaultDoorBlockEntity;
+import io.github.nishiki001.rttc.content.dredge.DredgeBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
@@ -290,6 +291,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SmokestackBlockEntity::new, ModBlocks.SMOKESTACK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamHoodBlockEntity>> STEAM_HOOD = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_hood",
             () -> BlockEntityType.Builder.of(SteamHoodBlockEntity::new, ModBlocks.STEAM_HOOD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DredgeBlockEntity>> DREDGE = ModRegistries.BLOCK_ENTITY_TYPES.register("dredge",
+            () -> BlockEntityType.Builder.of(DredgeBlockEntity::new, ModBlocks.DREDGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineralTrapBlockEntity>> MINERAL_TRAP = ModRegistries.BLOCK_ENTITY_TYPES.register("mineral_trap",
             () -> BlockEntityType.Builder.of(MineralTrapBlockEntity::new, ModBlocks.MINERAL_TRAP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =

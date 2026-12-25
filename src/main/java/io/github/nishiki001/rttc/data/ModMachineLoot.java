@@ -1,10 +1,12 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.dredge.DredgeBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -31,6 +33,10 @@ record ModMachineLoot(HolderLookup.Provider registries) implements LootTableSubP
                 new Ore(ModItems.RAW_TIN, 120, 1, 1), new Ore(Items.REDSTONE, 100, 3, 5), new Ore(Items.LAPIS_LAZULI, 50, 3, 6), new Ore(Items.RAW_GOLD, 60, 1, 1),
                 new Ore(Items.DIAMOND, 20, 1, 1), new Ore(Items.EMERALD, 10, 1, 1), new Ore(ModItems.RAW_URANIUM, 20, 1, 1)));
         output.accept(MineralTrapBlockEntity.TABLE, table(new Ore(Items.RAW_COPPER, 40, 1, 1), new Ore(Items.RAW_IRON, 30, 1, 1), new Ore(ModItems.RAW_TIN, 12, 1, 1), new Ore(ModItems.SULPHUR, 12, 1, 2), new Ore(Items.RAW_GOLD, 6, 1, 1)));
+        output.accept(DredgeBlockEntity.RIVER, table(new Ore(Items.CLAY_BALL, 350, 2, 4), new Ore(Items.GRAVEL, 250, 1, 2), new Ore(Items.SAND, 250, 1, 2), new Ore(Items.GOLD_NUGGET, 50, 1, 3),
+                new Ore(Items.IRON_NUGGET, 40, 1, 3), new Ore(Items.BONE, 40, 1, 1), new Ore(ModBlocks.PEAT, 20, 1, 2)));
+        output.accept(DredgeBlockEntity.SEA, table(new Ore(Items.SAND, 400, 1, 2), new Ore(Items.GRAVEL, 250, 1, 2), new Ore(Items.CLAY_BALL, 170, 2, 4), new Ore(Items.PRISMARINE_SHARD, 100, 1, 3),
+                new Ore(Items.PRISMARINE_CRYSTALS, 55, 1, 2), new Ore(Items.NAUTILUS_SHELL, 15, 1, 1), new Ore(Items.WET_SPONGE, 9, 1, 1), new Ore(Items.HEART_OF_THE_SEA, 1, 1, 1)));
         for (int rank = 1; rank <= 5; rank++) {
             output.accept(ExportDepotBlockEntity.presents(rank), presents(rank));
         }
