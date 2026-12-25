@@ -1163,7 +1163,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.monster_machine.no_power", "Needs 16 kW with 1000 V");
         add("message.rttc.monster_machine.peaceful", "No monsters on Peaceful");
         add("block.rttc.engraver", "Engraver");
-        add("jei.rttc.engraver", "Enchants like an enchanting table at level 30, with 3 lapis and liquid experience instead of your levels. It also lifts enchantments off an item, each onto a book, and leaves the item whole, and it mends worn gear. Needs 100 V and 2 kW.");
+        add("jei.rttc.engraver", "Enchants like an enchanting table at level 30, with 3 lapis and liquid experience instead of your levels. It also lifts enchantments off an item, each onto a book, and leaves the item whole, puts books onto your gear, and mends it. Needs 100 V and 2 kW.");
         add("message.rttc.engraver.engraving", "Enchants. %s points left");
         add("message.rttc.engraver.lifting", "Lifts off. %s points left");
         add("message.rttc.engraver.nothing_to_engrave", "Needs a tool, armour or a book without enchantments");
@@ -1177,6 +1177,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.engraver.engraving", "Enchant Instead");
         add("gui.rttc.engraver.lifting", "Lift Off Instead");
         add("gui.rttc.engraver.mending", "Mend Instead");
+        add("gui.rttc.engraver.binding", "Put On Instead");
+        add("message.rttc.engraver.binding", "Puts it on. %s points left");
+        add("message.rttc.engraver.nothing_to_bind", "Needs a tool, armour or an enchanted book");
+        add("message.rttc.engraver.no_enchanted_book", "Needs an enchanted book to put on it");
+        add("message.rttc.engraver.does_not_go_on", "Nothing in the book goes on it");
         add("message.rttc.engraver.mending", "Mends. %s points left");
         add("message.rttc.engraver.nothing_to_mend", "Needs a worn tool, weapon or piece of armour");
         add("block.rttc.brewing_vat", "Brewing Vat");
