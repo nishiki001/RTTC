@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "rttc:item/sorting_card_enchanted",
+      "predicate": {
+        "rttc:kind": 0.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_worn",
+      "predicate": {
+        "rttc:kind": 1.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_gear",
+      "predicate": {
+        "rttc:kind": 2.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_ores",
+      "predicate": {
+        "rttc:kind": 3.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_metals",
+      "predicate": {
+        "rttc:kind": 4.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_food",
+      "predicate": {
+        "rttc:kind": 5.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_plants",
+      "predicate": {
+        "rttc:kind": 6.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_fuel",
+      "predicate": {
+        "rttc:kind": 7.0
+      }
+    },
+    {
+      "model": "rttc:item/sorting_card_blocks",
+      "predicate": {
+        "rttc:kind": 8.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "rttc:item/sorting_card_enchanted"
+  }
+}

@@ -1159,3 +1159,8 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** a machine on a shaft that uses what it holds on the animal or block in front of it, as you do with a right-click: milks, feeds, dyes, spreads bone meal, tills, strips logs, fills buckets. What it gets comes out at the back.
 - **How to get it:** Bronze Plates, a Piston, Iron Shafts, an Iron Gearbox, Cobblestone and an Iron Plate.
 - **Tried in the game:** twelve buckets of milk into a chest, a stripped log, tilled dirt from above, and ripe wheat from bone meal. Not yet: feeding, dyeing, and filling machines of the mod with it.
+
+### Sorting Card
+- **What:** stands for a whole kind in a filter: enchanted, worn, gear, ores, metals, food, plants, fuel or blocks. Works in the Diamond Pipe, the Robot Arm, the Loading Station and the Watcher.
+- **How to get it:** four Paper and Redstone make four cards. Right-click changes the kind.
+- **Tried in the game:** a Diamond Pipe that sorts loot into four chests. Not yet: the Robot Arm, the Loading Station and the Watcher with a card.

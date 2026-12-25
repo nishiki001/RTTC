@@ -6,6 +6,7 @@ import java.util.stream.Stream;
 import net.minecraft.world.item.BlockItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
+import io.github.nishiki001.rttc.content.pipe.Kind;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -145,6 +146,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.MAGNET.get());
         basicItem(ModItems.SUPPLY_LINK.get());
         basicItem(ModItems.STORAGE_TABLET.get());
+        ItemModelBuilder card = withExistingParent("sorting_card", mcLoc("item/generated")).texture("layer0", modLoc("item/sorting_card_enchanted"));
+        for (Kind kind : Kind.values()) {
+            String name = "sorting_card_" + kind.getSerializedName();
+            card.override().predicate(RTTC.id("kind"), kind.ordinal()).model(withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name))).end();
+        }
         ModelFile full = withExistingParent("stasis_capsule_full", mcLoc("item/generated")).texture("layer0", modLoc("item/stasis_capsule_full"));
         basicItem(ModItems.STASIS_CAPSULE.get()).override().predicate(RTTC.id("full"), 1).model(full).end();
         ModelFile blue = withExistingParent("safety_lamp_blue", mcLoc("item/generated")).texture("layer0", modLoc("item/safety_lamp_blue"));

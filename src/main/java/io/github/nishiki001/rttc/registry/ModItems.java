@@ -77,6 +77,7 @@ import io.github.nishiki001.rttc.content.party.ConfettiItem;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
 import io.github.nishiki001.rttc.content.party.PresentItem;
 import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
+import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.content.qsd.StorageTabletItem;
 import io.github.nishiki001.rttc.content.qsd.SupplyLinkItem;
 import io.github.nishiki001.rttc.content.radio.PagerItem;
@@ -449,6 +450,7 @@ public final class ModItems {
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
     public static final DeferredItem<SupplyLinkItem> SUPPLY_LINK = ModRegistries.ITEMS.registerItem("supply_link", SupplyLinkItem::new);
     public static final DeferredItem<StorageTabletItem> STORAGE_TABLET = ModRegistries.ITEMS.registerItem("storage_tablet", StorageTabletItem::new);
+    public static final DeferredItem<SortingCardItem> SORTING_CARD = ModRegistries.ITEMS.registerItem("sorting_card", SortingCardItem::new);
     public static final DeferredItem<StasisCapsuleItem> STASIS_CAPSULE = ModRegistries.ITEMS.registerItem("stasis_capsule", StasisCapsuleItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<SafetyLampItem> SAFETY_LAMP = ModRegistries.ITEMS.registerItem("safety_lamp", SafetyLampItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<EnderPouchItem> ENDER_POUCH = ModRegistries.ITEMS.registerItem("ender_pouch", EnderPouchItem::new);

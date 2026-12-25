@@ -850,6 +850,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SUPPLY_LINK)
                 .pattern(" E ").pattern("PCP").pattern("PBP").define('E', Items.ENDER_PEARL).define('P', ModItems.TITANIUM_PLATE).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_storage", has(ModItems.QUANTUM_STORAGE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SORTING_CARD, 4)
+                .pattern(" P ").pattern("PRP").pattern(" P ").define('P', Items.PAPER).define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_pipe", has(ModItems.SORTING_CARD)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORAGE_TABLET)
                 .pattern(" S ").pattern("PLP").pattern(" D ").define('S', Items.SHULKER_SHELL).define('P', ModItems.TITANIUM_PLATE).define('L', ModItems.SUPPLY_LINK).define('D', ModBlocks.STORE_DESK)
                 .unlockedBy("has_link", has(ModItems.SUPPLY_LINK)).save(upgradeOutput(output));

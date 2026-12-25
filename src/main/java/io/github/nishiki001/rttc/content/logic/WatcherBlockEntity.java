@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.logic;
 
+import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
@@ -61,7 +62,7 @@ public class WatcherBlockEntity extends BlockEntity implements Panelled, Describ
         if (items != null && this.amount > 0) {
             return holds(items, picture); // so many barrels in a barrel
         }
-        if (!state.isAir() && state.getCloneItemStack(new BlockHitResult(Vec3.atCenterOf(pos), side, pos, false), level, pos, FakePlayerFactory.getMinecraft(level)).is(picture.getItem())) {
+        if (!state.isAir() && SortingCardItem.stands(picture, state.getCloneItemStack(new BlockHitResult(Vec3.atCenterOf(pos), side, pos, false), level, pos, FakePlayerFactory.getMinecraft(level)))) {
             return !this.ripe || isRipe(state);
         }
         FluidStack liquid = FluidUtil.getFluidContained(picture).orElse(FluidStack.EMPTY);
@@ -82,7 +83,7 @@ public class WatcherBlockEntity extends BlockEntity implements Panelled, Describ
     private boolean holds(@Nullable IItemHandler items, ItemStack picture) {
         long there = 0;
         for (int slot = 0; items != null && slot < items.getSlots(); slot++) {
-            there += ItemStack.isSameItem(items.getStackInSlot(slot), picture) ? items.getStackInSlot(slot).getCount() : 0;
+            there += SortingCardItem.stands(picture, items.getStackInSlot(slot)) ? items.getStackInSlot(slot).getCount() : 0;
         }
         return there >= AMOUNTS[this.amount];
     }

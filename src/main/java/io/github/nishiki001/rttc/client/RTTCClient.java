@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
+import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.stasis.StasisCapsuleItem;
@@ -67,6 +68,7 @@ public final class RTTCClient {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ItemProperties.register(ModItems.SAFETY_LAMP.get(), RTTC.id("gas"), (lamp, level, holder, seed) -> SafetyLampItem.isBlue(lamp) ? 1 : 0);
             ItemProperties.register(ModItems.STASIS_CAPSULE.get(), RTTC.id("full"), (capsule, level, holder, seed) -> StasisCapsuleItem.isFull(capsule) ? 1 : 0);
+            ItemProperties.register(ModItems.SORTING_CARD.get(), RTTC.id("kind"), (card, level, holder, seed) -> SortingCardItem.kind(card).ordinal());
         }));
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));

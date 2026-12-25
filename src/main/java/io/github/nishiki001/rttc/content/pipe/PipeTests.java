@@ -7,19 +7,25 @@ import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.Map;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -405,6 +411,54 @@ public final class PipeTests {
             h.assertTrue(pipe.getUpdateTag(h.getLevel().registryAccess()).size() == 1, "clients only need the items");
             h.succeed();
         });
+    }
+
+    /** The own picture first, then the more special kind, and what fits no card goes where no pictures are. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void sortingCardsStandForKinds(GameTestHelper h) {
+        SortingPipeBlockEntity pipe = (SortingPipeBlockEntity) cross(h, PipeMaterial.DIAMOND);
+        int north = Direction.NORTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, south = Direction.SOUTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, east = Direction.EAST.ordinal() * SortingPipeBlockEntity.PER_SIDE;
+        pipe.wanted.setItem(north, card(Kind.GEAR));
+        pipe.wanted.setItem(south, card(Kind.ENCHANTED));
+        pipe.wanted.setItem(east, new ItemStack(Items.IRON_AXE));
+        pipe.loadWithComponents(pipe.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        ItemStack enchanted = new ItemStack(Items.IRON_SWORD);
+        enchanted.enchant(h.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.LOOTING), 1);
+        for (ItemStack stack : new ItemStack[] {enchanted, new ItemStack(Items.IRON_SWORD), new ItemStack(Items.IRON_AXE), new ItemStack(Items.DIRT)}) {
+            put(pipe, Direction.UP, stack);
+        }
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(container(h, MIDDLE.south()).getItem(0).isEnchanted(), "enchanted ones south");
+            h.assertTrue(container(h, MIDDLE.north()).countItem(Items.IRON_SWORD) == 1 && !container(h, MIDDLE.north()).getItem(0).isEnchanted(), "other gear north");
+            h.assertTrue(container(h, MIDDLE.east()).countItem(Items.IRON_AXE) == 1, "its own picture is stronger");
+            h.assertTrue(container(h, MIDDLE.west()).countItem(Items.DIRT) == 1, "the rest west");
+            h.succeed();
+        });
+    }
+
+    private static ItemStack card(Kind kind) {
+        ItemStack card = new ItemStack(ModItems.SORTING_CARD.get());
+        card.set(ModDataComponents.KIND, kind);
+        return card;
+    }
+
+    @GameTest(template = EMPTY)
+    public static void kindsOfThings(GameTestHelper h) {
+        ItemStack worn = new ItemStack(Items.BOW);
+        worn.setDamageValue(3);
+        Map<Kind, ItemStack> of = Map.of(Kind.WORN, worn, Kind.GEAR, new ItemStack(Items.IRON_HELMET), Kind.ORES, new ItemStack(Items.RAW_IRON), Kind.METALS, new ItemStack(ModItems.STEEL_INGOT.get()),
+                Kind.FOOD, new ItemStack(Items.BREAD), Kind.PLANTS, new ItemStack(Items.WHEAT_SEEDS), Kind.FUEL, new ItemStack(ModItems.COKE.get()), Kind.BLOCKS, new ItemStack(Items.STONE));
+        of.forEach((kind, stack) -> h.assertTrue(SortingCardItem.stands(card(kind), stack) && !SortingCardItem.stands(card(kind), ItemStack.EMPTY), stack + " should be " + kind));
+        h.assertTrue(!Kind.WORN.has(new ItemStack(Items.BOW)) && !Kind.ENCHANTED.has(worn) && !Kind.FOOD.has(worn), "a plain bow");
+        h.assertTrue(SortingCardItem.stands(new ItemStack(Items.BOW), worn) && !SortingCardItem.stands(new ItemStack(Items.BOW), new ItemStack(Items.STICK)), "other pictures as before");
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, card(Kind.BLOCKS));
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(SortingCardItem.kind(player.getMainHandItem()) == Kind.ENCHANTED, "round to the first");
+        player.setShiftKeyDown(true);
+        player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(SortingCardItem.kind(player.getMainHandItem()) == Kind.BLOCKS, "and back");
+        h.succeed();
     }
 
     @GameTest(template = EMPTY)

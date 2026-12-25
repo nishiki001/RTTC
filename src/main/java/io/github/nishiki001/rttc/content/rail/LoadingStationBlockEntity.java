@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.rail;
 
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
+import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -113,7 +114,7 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     }
 
     private boolean isWanted(ItemStack stack) {
-        return isWanted(picture -> stack.is(picture.getItem()));
+        return isWanted(picture -> SortingCardItem.stands(picture, stack));
     }
 
     private boolean isWanted(FluidStack fluid) {

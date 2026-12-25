@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.pipe;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -39,6 +41,9 @@ public class SortingPipeBlockEntity extends ItemPipeBlockEntity implements MenuP
     };
     /** The sides for each item, a bit each. */
     private final Reference2IntMap<Item> sides = new Reference2IntOpenHashMap<>();
+    /** The same for each kind on a sorting card, which count for what has no picture of its own. */
+    private final EnumMap<Kind, Integer> kinds = new EnumMap<>(Kind.class);
+    private int free;
 
     public SortingPipeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SORTING_PIPE.get(), pos, state);
@@ -47,21 +52,38 @@ public class SortingPipeBlockEntity extends ItemPipeBlockEntity implements MenuP
 
     private void sort() {
         this.sides.clear();
-        int free = 0b111111;
+        this.kinds.clear();
+        this.free = 0b111111;
         for (int i = 0; i < this.wanted.getContainerSize(); i++) {
             ItemStack stack = this.wanted.getItem(i);
             if (!stack.isEmpty()) {
                 int side = 1 << i / PER_SIDE;
-                this.sides.mergeInt(stack.getItem(), side, (a, b) -> a | b);
-                free &= ~side;
+                if (stack.getItem() instanceof SortingCardItem) {
+                    this.kinds.merge(SortingCardItem.kind(stack), side, (a, b) -> a | b);
+                } else {
+                    this.sides.mergeInt(stack.getItem(), side, (a, b) -> a | b);
+                }
+                this.free &= ~side;
             }
         }
-        this.sides.defaultReturnValue(free);
+    }
+
+    private int sidesFor(ItemStack stack) {
+        int own = this.sides.getInt(stack.getItem());
+        if (own != 0) {
+            return own;
+        }
+        for (Map.Entry<Kind, Integer> kind : this.kinds.entrySet()) { // the more special first
+            if (kind.getKey().has(stack)) {
+                return kind.getValue();
+            }
+        }
+        return this.free;
     }
 
     @Override
     protected boolean lets(Direction side, ItemStack stack) {
-        return (this.sides.getInt(stack.getItem()) >> side.ordinal() & 1) != 0;
+        return (sidesFor(stack) >> side.ordinal() & 1) != 0;
     }
 
     @Override

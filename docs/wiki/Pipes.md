@@ -88,6 +88,32 @@ there; you keep the item. Click with an empty hand to clear it.
 - What is in a row goes to the side of that colour **and nowhere else**. If there is no room, it waits and may hold up the pipe.
 - Everything else goes to the sides whose rows are **empty**.
 
+### Sorting Card
+
+![Enchanted gear, other gear, food and the rest each go into a chest of their own](images/sorting-card.png)
+
+| | | |
+|---|---|---|
+| | Paper | |
+| Paper | Redstone Dust | Paper |
+| | Paper | |
+
+**A picture for everything of a kind.** Makes 4. Right-click with it in your hand to choose the kind, and sneak to go back. Then click with it on a filter: in a Diamond Pipe, a [Robot Arm](Electricity.md#robot-arm), a [Loading Station](Trains.md#loading-station) or a [Watcher](Logic.md#watcher). You keep the card.
+
+| Kind | What it is |
+|---|---|
+| Enchanted | enchanted things and books: for the [Engraver](Experience.md) |
+| Worn | what is damaged |
+| Gear | all tools, weapons and armour |
+| Ores | ores and raw metals |
+| Metals | ingots and nuggets |
+| Food | what you can eat |
+| Plants | seeds, crops, saplings and flowers |
+| Fuel | what burns in a furnace |
+| Blocks | what you can place |
+
+In a Diamond Pipe an item's own picture is stronger than a card. If several cards fit, the one that is **higher in this table** counts: an enchanted sword goes to Enchanted, a plain one to Gear.
+
 ## Fluid pipes
 
 ![Water flows from one tank to the other](images/fluid_pipes.png)

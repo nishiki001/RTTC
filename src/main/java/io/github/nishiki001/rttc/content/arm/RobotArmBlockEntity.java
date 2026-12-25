@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.arm;
 
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -140,7 +141,7 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
         boolean any = true;
         for (int slot = 0; slot < WANTED; slot++) {
             ItemStack picture = this.wanted.getStackInSlot(slot);
-            if (ItemStack.isSameItem(picture, stack) && !stack.isEmpty()) {
+            if (SortingCardItem.stands(picture, stack)) {
                 return true;
             }
             any &= picture.isEmpty();
