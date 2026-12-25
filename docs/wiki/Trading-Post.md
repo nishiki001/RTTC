@@ -27,3 +27,14 @@ Any planks will do. It needs **200 W** at 100 V while it trades.
 - It only takes in what they ask for, and at most two stacks of each, so that nothing blocks it.
 - Wandering traders sell to it, too. Your [Engineer](Trade.md#engineer) sells Circuits and buys steel.
 - A **redstone signal** stops it.
+
+## Bartering with piglins
+
+![Piglins look at their gold](images/bartering.png)
+
+It does business in the **Nether** too. Click a blue slot with a **Gold Ingot** and lead gold in. Then every grown piglin within 8 blocks gets an ingot, looks at it for 5 seconds, and what it gives in return lands in the post: Obsidian, Quartz, Ender Pearls, Leather, Fire Charges, Soul Sand and more, just as if you had thrown the gold.
+
+- Each deal takes one ingot and **200 J**. Five piglins get through 60 ingots a minute.
+- It only gives gold away while it has a free slot for what comes back. So send it on by pipe or belt.
+- Fence the piglins in, and give each a **name tag**, or they are gone when you come back. In the Overworld they turn into zombies.
+- Hit one, and it drops everything and comes for you.

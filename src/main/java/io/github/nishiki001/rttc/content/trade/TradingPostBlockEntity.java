@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import it.unimi.dsi.fastutil.HashCommon;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -22,12 +24,21 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -35,7 +46,7 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 
-/** Buys what the pictures show from the villagers around it, with what lies in it. By their rules: they run out, they sleep, and what is asked for often gets dearer. */
+/** Buys what the pictures show from the villagers around it, with what lies in it. A gold ingot as a picture is for piglins: they get gold, and give what they like. By their rules: they run out, they sleep, and what is asked for often gets dearer. */
 public class TradingPostBlockEntity extends ElectricBlockEntity implements Described {
     public static final int WATTS = 200;
     /** In blocks. */
@@ -44,6 +55,8 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
     private static final int INTERVAL = 20;
     /** Slots for the same thing, so that wheat leaves room for emeralds. */
     private static final int SAME = 2;
+    /** Of a piglin looking at its gold, in ticks. Shorter than vanilla's 119: a piglin that nobody comes back to throws its goods on the ground by itself. */
+    private static final int ADMIRING = 100, ADMIRING_LEFT_ALONE = 119;
     private static final byte HAPPY = 14; // the entity event for green sparks
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
@@ -69,6 +82,8 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
     public final IItemHandler items;
     /** What the villagers around ask for the goods. Kept while they are away. */
     private final List<ItemCost> prices = new ArrayList<>();
+    /** Piglins that got gold from here, and since when. Not saved: they go on by themselves. */
+    private final Map<Piglin, Long> bartering = new HashMap<>();
     private Component state = Component.empty();
 
     public TradingPostBlockEntity(BlockPos pos, BlockState state) {
@@ -111,6 +126,7 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
 
     /** One trade, if there is one. Returns how it went. */
     private Component trade(ServerLevel level) {
+        collect(level);
         if (level.hasNeighborSignal(this.worldPosition)) {
             return message("stopped");
         }
@@ -122,9 +138,13 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
         List<ItemCost> asked = new ArrayList<>();
         MerchantOffer missing = null, chosen = null;
         AbstractVillager seller = null;
-        boolean soldOut = false, full = false;
+        boolean soldOut = false, full = false, barters = false;
         for (int slot = 0; slot < GOODS; slot++) {
             ItemStack picture = this.wanted.getStackInSlot(slot);
+            if (picture.isPiglinCurrency()) {
+                barters = true;
+                asked.add(new ItemCost(picture.getItem()));
+            }
             for (AbstractVillager villager : villagers) {
                 for (MerchantOffer offer : villager.getOffers()) {
                     if (!isMeant(picture, offer.getResult())) {
@@ -152,6 +172,9 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
             this.prices.clear();
             this.prices.addAll(asked);
         }
+        if (chosen == null && barters) {
+            return barter(level);
+        }
         if (chosen == null) {
             return full ? message("full") : missing != null ? message("no_payment", price(missing), missing.getResult().getHoverName()) : soldOut ? message("sold_out") : message("nobody", REACH);
         }
@@ -169,6 +192,64 @@ public class TradingPostBlockEntity extends ElectricBlockEntity implements Descr
         level.playSound(null, this.worldPosition, SoundEvents.VILLAGER_TRADE, SoundSource.BLOCKS, 0.5F, 1);
         setChanged();
         return message("trading", goods.getHoverName());
+    }
+
+    /** Gives gold to every piglin that has time, as long as there is a free slot for what each of them gives. */
+    private Component barter(ServerLevel level) {
+        List<Piglin> piglins = level.getEntitiesOfClass(Piglin.class, new AABB(this.worldPosition).inflate(REACH), p -> p.isAlive() && p.isAdult());
+        if (piglins.isEmpty()) {
+            return message("no_piglins", REACH);
+        }
+        int room = (int) IntStream.range(0, OUTPUTS).filter(slot -> this.out.getStackInSlot(slot).isEmpty()).count() - this.bartering.size();
+        Component stopped = null;
+        for (Piglin piglin : piglins) {
+            Brain<Piglin> brain = piglin.getBrain();
+            if (!piglin.getOffhandItem().isEmpty() || brain.hasMemoryValue(MemoryModuleType.ADMIRING_ITEM) || brain.hasMemoryValue(MemoryModuleType.ADMIRING_DISABLED)
+                    || brain.hasMemoryValue(MemoryModuleType.ATTACK_TARGET)) {
+                continue;
+            }
+            InputSlot gold = Stream.of(this.payments).filter(slot -> slot.stack().isPiglinCurrency()).findFirst().orElse(null);
+            stopped = room <= 0 ? message("full") : gold == null ? message("no_gold") : this.energy.energy() < WATTS ? message("no_power") : null;
+            if (stopped != null) {
+                break;
+            }
+            piglin.setItemSlot(EquipmentSlot.OFFHAND, gold.stack().copyWithCount(1));
+            piglin.setGuaranteedDrop(EquipmentSlot.OFFHAND);
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+            brain.setMemoryWithExpiry(MemoryModuleType.ADMIRING_ITEM, true, ADMIRING_LEFT_ALONE);
+            gold.use(1);
+            this.energy.use(WATTS);
+            this.bartering.put(piglin, level.getGameTime());
+            room--;
+            setChanged();
+        }
+        return stopped != null && this.bartering.isEmpty() ? stopped : message("bartering", this.bartering.size());
+    }
+
+    /** From piglins that have looked long enough. One that lost its gold, or left, gives nothing. */
+    private void collect(ServerLevel level) {
+        this.bartering.entrySet().removeIf(entry -> {
+            Piglin piglin = entry.getKey();
+            if (!piglin.isAlive() || piglin.level() != level || !piglin.getOffhandItem().isPiglinCurrency()) {
+                return true;
+            }
+            if (level.getGameTime() - entry.getValue() < ADMIRING) {
+                return false;
+            }
+            piglin.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+            piglin.getBrain().eraseMemory(MemoryModuleType.ADMIRING_ITEM);
+            piglin.swing(InteractionHand.OFF_HAND);
+            for (ItemStack goods : level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.PIGLIN_BARTERING)
+                    .getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, piglin).create(LootContextParamSets.PIGLIN_BARTER))) {
+                if (!put(goods, true)) {
+                    Block.popResource(level, this.worldPosition.above(), goods);
+                } else {
+                    put(goods, false);
+                }
+            }
+            setChanged();
+            return true;
+        });
     }
 
     private static Component price(MerchantOffer offer) {

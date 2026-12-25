@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -11,6 +12,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
@@ -133,5 +136,60 @@ public class TradingPostTests {
         post.second(h.getLevel());
         h.assertTrue(ItemStack.isSameItemSameComponents(post.out.getStackInSlot(0), mending), "has " + post.out.getStackInSlot(0));
         h.succeed();
+    }
+
+    private static Piglin piglin(GameTestHelper h, BlockPos at) {
+        Piglin piglin = h.spawn(EntityType.PIGLIN, at);
+        piglin.setImmuneToZombification(true);
+        piglin.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        return piglin;
+    }
+
+    private static int goods(TradingPostBlockEntity post) {
+        return (int) IntStream.range(0, TradingPostBlockEntity.OUTPUTS).filter(slot -> !post.out.getStackInSlot(slot).isEmpty()).count();
+    }
+
+    /** Grown piglins only, each its own gold, and all of what they give ends up in the post. */
+    @GameTest(template = "empty", batch = "trading_post", timeoutTicks = 400)
+    public static void postBartersWithPiglins(GameTestHelper h) {
+        TradingPostBlockEntity post = post(h);
+        post.wanted.setStackInSlot(0, new ItemStack(Items.GOLD_INGOT));
+        post.second(h.getLevel());
+        h.assertTrue(says(post, "no_piglins"), "nobody there");
+        Piglin first = piglin(h, AT.east(2)), second = piglin(h, AT.west(2)), child = piglin(h, AT.south(2));
+        child.setBaby(true);
+        post.second(h.getLevel());
+        h.assertTrue(says(post, "no_gold"), "no gold");
+        h.assertTrue(ItemHandlerHelper.insertItem(post.items, new ItemStack(Items.GOLD_INGOT, 2), false).isEmpty(), "takes gold");
+        post.second(h.getLevel());
+        h.assertTrue(first.getOffhandItem().is(Items.GOLD_INGOT) && second.getOffhandItem().is(Items.GOLD_INGOT) && child.getOffhandItem().isEmpty(), "both look at their gold");
+        h.assertTrue(post.payments[0].stack().isEmpty() && goods(post) == 0 && says(post, "bartering"), "it takes a while");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(first.getOffhandItem().isEmpty() && second.getOffhandItem().isEmpty(), "done")).thenExecute(() -> {
+            h.assertTrue(goods(post) > 0, "goods in the post");
+            h.assertItemEntityNotPresent(Items.GOLD_INGOT, AT, 8);
+            h.assertTrue(h.getEntities(EntityType.ITEM, AT, 8).isEmpty(), "nothing on the ground");
+        }).thenSucceed();
+    }
+
+    /** Without the post the piglin goes on by itself, as if a player had given it the gold. A full post gives none away. */
+    @GameTest(template = "empty", batch = "trading_post", timeoutTicks = 400)
+    public static void barterSurvivesThePost(GameTestHelper h) {
+        TradingPostBlockEntity post = post(h);
+        post.wanted.setStackInSlot(0, new ItemStack(Items.GOLD_INGOT));
+        post.second(h.getLevel());
+        Piglin piglin = piglin(h, AT.east(2));
+        ItemHandlerHelper.insertItem(post.items, new ItemStack(Items.GOLD_INGOT), false);
+        for (int slot = 0; slot < TradingPostBlockEntity.OUTPUTS; slot++) {
+            post.out.setStackInSlot(slot, new ItemStack(Items.DIRT));
+        }
+        post.second(h.getLevel());
+        h.assertTrue(says(post, "full") && piglin.getOffhandItem().isEmpty(), "full");
+        for (int slot = 0; slot < TradingPostBlockEntity.OUTPUTS; slot++) {
+            post.out.setStackInSlot(slot, ItemStack.EMPTY);
+        }
+        post.second(h.getLevel());
+        h.assertTrue(piglin.getOffhandItem().is(Items.GOLD_INGOT), "has the gold");
+        h.setBlock(AT, Blocks.AIR);
+        h.succeedWhen(() -> h.assertTrue(piglin.getOffhandItem().isEmpty() && !h.getEntities(EntityType.ITEM, AT, 12).isEmpty(), "throws its goods"));
     }
 }

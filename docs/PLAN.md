@@ -564,8 +564,8 @@ The next round of functional things. Six ideas from Gemini's advice, four taken;
 Space got a lot lately, so this round is for steam, steel, the first electricity, the Nether and the End.
 - [x] A. **Fluid Valve:** opens, shuts, one way, and an overflow that comes last.
 - [x] B. **Tin Pipe:** shares items out evenly.
-- [ ] C. **Bartering:** gold for piglins by pipe, so that a factory in the Nether makes sense.
-- [ ] D. **Coupling Rail:** couples and uncouples carts on the way.
+- [x] C. **Bartering:** the Trading Post gives gold to piglins, so that a factory in the Nether makes sense.
+- D. Coupling Rail: dropped. Loading stations empty a train where it stands, and there is enough about trains.
 - [ ] E. **The storage from afar:** its screen where you build, with something from the End.
 - [ ] F. A use for what has only one: helium, tar, creosote, Moon Rock.
 

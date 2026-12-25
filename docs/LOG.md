@@ -1039,3 +1039,8 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** shares items out evenly among all its other sides, for rows of furnaces, coke ovens or boilers.
 - **How to get it:** tin and glass, 8 at a time.
 - **Tried in the game:** 30 raw iron out of a hopper went to three furnaces, 10 to each. Not yet: a whole row with an extractor pipe.
+
+### Bartering with piglins
+- **What:** a Trading Post in the Nether gives gold to the piglins around it and keeps what they give.
+- **How to get it:** the Trading Post as before. Click a blue slot with a Gold Ingot.
+- **Tried in the game:** five piglins, 10 ingots gone, 7 kinds of goods in the post. Not yet: in a real Nether with pipes.
