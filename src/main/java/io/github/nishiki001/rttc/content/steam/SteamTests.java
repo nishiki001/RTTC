@@ -456,6 +456,61 @@ public final class SteamTests {
         });
     }
 
+    /** A pool that is deeper away from the hose, with kelp, a slab and a lily pad in it. All of it goes, and stays away. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void pumpDrainsAPool(GameTestHelper h) {
+        BlockPos pump = new BlockPos(2, 5, 3), motor = pump.south(), slab = new BlockPos(3, 3, 3);
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 6, 3, 5)) {
+            boolean inside = pos.getY() > (pos.getX() < 4 ? 2 : 1) && pos.getX() > 1 && pos.getX() < 6 && pos.getZ() > 1 && pos.getZ() < 5;
+            h.setBlock(pos, inside ? Blocks.WATER : Blocks.STONE);
+        }
+        h.setBlock(slab, Blocks.STONE_SLAB.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
+        h.setBlock(new BlockPos(5, 2, 3), Blocks.KELP);
+        h.setBlock(new BlockPos(4, 4, 2), Blocks.LILY_PAD);
+        h.setBlock(pump, ModBlocks.PUMP.get());
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        MotorBlockEntity power = h.getBlockEntity(motor);
+        h.onEachTick(() -> power.energy.set(power.energy.capacity()));
+        PumpBlockEntity pumping = h.getBlockEntity(pump);
+        h.runAfterDelay(30, () -> {
+            h.assertBlockPresent(Blocks.WATER, new BlockPos(2, 3, 3));
+            pumping.change();
+        });
+        h.runAfterDelay(300, () -> {
+            for (BlockPos pos : BlockPos.betweenClosed(2, 2, 2, 5, 4, 4)) {
+                h.assertTrue(h.getBlockState(pos).getFluidState().isEmpty() && !h.getBlockState(pos).is(Blocks.LILY_PAD), "should be dry at " + pos);
+            }
+            h.assertBlockPresent(Blocks.STONE_SLAB, slab);
+            h.assertTrue(status(h, pump).equals("message.rttc.pump.dry") && pumping.demand() == 0, "should be done, says " + status(h, pump));
+            h.succeed();
+        });
+    }
+
+    /** It leaves alone what goes on too far, notices a leak, and asks before it takes something. */
+    @GameTest(template = EMPTY)
+    public static void drainageStopsAtTheSea(GameTestHelper h) {
+        BlockPos.betweenClosed(0, 1, 2, 7, 3, 4).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        BlockPos.betweenClosed(1, 2, 3, 6, 2, 3).forEach(pos -> h.setBlock(pos, Blocks.WATER));
+        BlockPos start = h.absolutePos(new BlockPos(1, 2, 3)), wall = new BlockPos(4, 2, 3);
+        h.assertTrue(new Drainage(4, 100).look(h.getLevel(), start) == Drainage.Found.OPEN, "goes on for 5 blocks");
+        h.assertTrue(new Drainage(5, 5).look(h.getLevel(), start) == Drainage.Found.OPEN, "6 blocks of water");
+        h.setBlock(wall, Blocks.STONE);
+        Drainage drainage = new Drainage(4, 100);
+        h.assertTrue(drainage.look(h.getLevel(), start) == Drainage.Found.WATER && drainage.left() == 3, "closed off now, found " + drainage.left());
+        Consumer<BlockEvent.BreakEvent> guard = event -> event.setCanceled(true);
+        NeoForge.EVENT_BUS.addListener(guard);
+        int refused = drainage.take(h.getLevel(), 10);
+        NeoForge.EVENT_BUS.unregister(guard);
+        h.assertTrue(refused == -1 && drainage.look(h.getLevel(), start) == Drainage.Found.WATER, "nobody lets it");
+        h.assertTrue(drainage.take(h.getLevel(), 2) == 2 && drainage.take(h.getLevel(), 10) == 1, "three blocks");
+        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(wall.east())).is(Blocks.WATER), "not behind the wall");
+        h.setBlock(wall, Blocks.WATER);
+        h.setBlock(wall.west(), Blocks.WATER);
+        h.assertTrue(new Drainage(1, 100).look(h.getLevel(), null) == Drainage.Found.NOTHING, "nothing known");
+        h.assertTrue(drainage.look(h.getLevel(), null) == Drainage.Found.WATER && drainage.left() >= 4, "it has come back");
+        h.succeed();
+    }
+
     /** Where nobody may break blocks it stops, asks once in a while, and goes on when it may. */
     @GameTest(template = EMPTY, timeoutTicks = 400)
     public static void pumpRespectsProtection(GameTestHelper h) {

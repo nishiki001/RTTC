@@ -213,6 +213,18 @@ isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 The water may also be deeper down: the pump lowers a **hose** through the air below it, up to 128 blocks. It pumps other liquids too, like lava or [oil](Oil.md), but **those it takes away**, block after block, up to 32
 blocks to each side: a bucket a second at 1 rad/s.
 
+### Draining
+
+![The water sinks in a glass room at the bottom of a lake, and then it is dry](images/drain.png)
+
+Nothing else takes water away for good. **Drain It Dry** on the pump's screen does: 4 blocks a second at 1 rad/s, from the top down, with all kelp and seagrass in it. Fences and slabs that stand in the water stay.
+
+- **A flooded cave or mine:** close it off from other water, and put the pump over it.
+- **A room under water:** build walls, a floor and a roof, leave a hole in the roof and put the pump into it.
+- **The water must be closed in.** If it goes on for more than 32 blocks to a side, or is more than 16,000 blocks, the pump says so and takes nothing. So it never empties the sea by mistake.
+- It gives the water to what stands next to it. What has no room there is gone, so it needs no tank.
+- If water comes back in through a hole, it notices and starts again.
+
 ## Flood Gate
 
 | | | |

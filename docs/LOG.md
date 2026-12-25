@@ -890,3 +890,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it splits books with several enchantments, and works with pipes, so a monster farm can feed it.
 - **How to get it:** an enchanting table, a diamond, circuits and steel plates.
 - **Tried in the game:** lifted two enchantments off a bow on its screen. Not yet: a real cable and pipes on it, and enchanting with the gear of other mods.
+
+### Draining
+- **What:** a button on the pump that takes water away for good. With it you can win back a flooded cave or mine, or build a room at the bottom of the sea.
+- **Also:** it refuses the open sea, notices leaks, and leaves slabs and fences standing.
+- **How to get it:** every pump can do it.
+- **Tried in the game:** drained a glass room of 7 by 7 by 5 under water: no block of water was left, and none came back. Not yet: a real cave with an uneven roof, and a leak while it runs.

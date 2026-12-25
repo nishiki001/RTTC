@@ -53,6 +53,9 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     /** How deep the hose goes, how far to the sides it gets liquids, and how many blocks it looks at for that. */
     public static final int HOSE = 128, REACH = 32, MOST = 4096;
 
+    /** How far to the sides water may go on that it drains, how many blocks it may be, and how many it takes each time at 1 rad/s. */
+    static final int DRAIN_REACH = 32, MOST_DRAINED = 16384, DRAINED = 2;
+
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     /** Blocks to take, the next one last. Found again when it is empty. */
     private final LongArrayList sources = new LongArrayList();
@@ -63,6 +66,9 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     private long lastTick, forbiddenUntil;
     private boolean allowed = true; // to take any of the sources it has listed
     private Fluid listed = Fluids.EMPTY; // what the sources are
+    /** Whether it takes water away for good instead of only pumping some. */
+    private boolean draining, open;
+    private final Drainage drainage = new Drainage(DRAIN_REACH, MOST_DRAINED);
 
     public PumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PUMP.get(), pos, state);
@@ -76,7 +82,7 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     @Nullable
     @Override
     public Component problem() {
-        return isForbidden() ? Component.translatable("message.rttc.pump.forbidden") : !this.liquid ? Component.translatable("message.rttc.pump.no_water") : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+        return isForbidden() ? Component.translatable("message.rttc.pump." + (this.draining && this.open ? "open" : "forbidden")) : !this.liquid ? Component.translatable("message.rttc.pump." + (this.draining ? "dry" : "no_water")) : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
     }
 
     /** How much it pumps. */
@@ -85,7 +91,8 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     public Component details() {
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
         int speed = network == null ? 0 : network.speed();
-        return speed == 0 ? null : Component.translatable("message.rttc.pump.running", STROKE * speed * 20 / INTERVAL, this.hose);
+        return speed == 0 ? null : this.draining ? Component.translatable("message.rttc.pump.draining", DRAINED * speed * 20 / INTERVAL, this.drainage.left())
+                : Component.translatable("message.rttc.pump.running", STROKE * speed * 20 / INTERVAL, this.hose);
     }
 
     private boolean isForbidden() {
@@ -103,6 +110,10 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
             return;
         }
         BlockPos end = lower(level);
+        if (this.draining) {
+            drain(level, end);
+            return;
+        }
         Fluid below = end == null ? Fluids.EMPTY : level.getFluidState(end).getType();
         if (below != this.listed) { // or nothing is left
             this.listed = below;
@@ -133,6 +144,47 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
             level.blockEntityChanged(this.worldPosition);
         }
         level.playSound(null, this.worldPosition, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.1F, 0.7F);
+    }
+
+    /** The button. */
+    void change() {
+        this.draining = !this.draining;
+        this.liquid = false;
+        this.forbiddenUntil = 0;
+        this.sources.clear();
+        this.drainage.restart(null);
+        setChanged();
+    }
+
+    /** What stands next to it gets the water. What has no room there is gone. */
+    private void drain(ServerLevel level, @Nullable BlockPos end) {
+        if (isForbidden()) {
+            return;
+        }
+        boolean asked = this.liquid && this.room; // else its need isn't in the network's sum yet
+        Drainage.Found found = this.drainage.look(level, end);
+        this.liquid = found == Drainage.Found.WATER;
+        this.room = true;
+        this.open = found == Drainage.Found.OPEN;
+        if (this.open) {
+            this.forbiddenUntil = this.lastTick + REST;
+        }
+        KineticNetwork network = asked && this.liquid ? KineticNetworks.at(level, this.worldPosition) : null;
+        int speed = network == null ? 0 : network.speed();
+        if (speed == 0) {
+            return;
+        }
+        int blocks = this.drainage.take(level, DRAINED * speed);
+        if (blocks < 0) {
+            this.forbiddenUntil = this.lastTick + REST;
+            return;
+        }
+        IFluidHandler tank = findRoom(level, Fluids.WATER);
+        if (tank != null && blocks > 0) {
+            tank.fill(new FluidStack(Fluids.WATER, blocks * FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE);
+        }
+        level.blockEntityChanged(this.worldPosition);
+        level.playSound(null, this.worldPosition, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.2F, 0.6F);
     }
 
     /** Returns the source at the end of the hose, or null if it ends on something else. */
@@ -238,6 +290,10 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("drawn", this.drawn.saveOptional(registries));
+        tag.putBoolean("draining", this.draining);
+        if (this.drainage.deepest() != null) {
+            tag.putLong("deepest", this.drainage.deepest().asLong());
+        }
     }
 
     @Override
@@ -245,6 +301,8 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
         super.loadAdditional(tag, registries);
         this.drawn = FluidStack.parseOptional(registries, tag.getCompound("drawn"));
         this.hose = tag.getInt("hose");
+        this.draining = tag.getBoolean("draining");
+        this.drainage.restart(tag.contains("deepest") ? BlockPos.of(tag.getLong("deepest")) : null);
     }
 
     @Override
@@ -261,6 +319,6 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
 
     @Override
     public void panel(Panel panel) {
-        panel.shaft(this);
+        panel.shaft(this).button(() -> Component.translatable("gui.rttc.pump." + (this.draining ? "pump" : "drain")), player -> change());
     }
 }

@@ -1370,7 +1370,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.flood_gate", "Pours what pipes bring into the hole below it, block after block from the bottom up, 16 blocks to each side. A redstone signal shuts it.");
         add("jei.rttc.level_crossing", "Lowers its arm, blinks and rings while it gets a redstone signal and 3 seconds longer. Put Detector Rails on the track before it. The arm reaches away from you when you place it.");
         add("jei.rttc.launch_pad", "Throws whoever and whatever comes onto it the way its arrow points. Right-click it with an empty hand to set how far. Sneak to walk over it; a redstone signal stops it.");
-        add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s.");
+        add("jei.rttc.pump", "Lowers a hose through the air below it, up to 128 blocks deep, and pumps what it finds there into what stands next to it or on top. Water isn't used up. Oil and lava are: a bucket a second at 1 rad/s. A button makes it drain water that is closed in: a flooded cave, or a room at the bottom of the sea.");
         add("item.rttc.ore_scanner", "Ore Scanner");
         add("item.rttc.ore_scanner.title", "In the 3×3 chunks around you:");
         add("item.rttc.ore_scanner.nothing", "No ores in the 3×3 chunks around you");
@@ -2233,6 +2233,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
         add("message.rttc.pump.forbidden", "It isn't allowed to take blocks away here");
         add("message.rttc.pump.no_room", "Nothing next to it has room for more");
+        add("message.rttc.pump.draining", "Draining %s blocks a second, %s left");
+        add("message.rttc.pump.dry", "No water below it to drain");
+        add("message.rttc.pump.open", "The water goes on too far. Close it off first");
+        add("gui.rttc.pump.drain", "Drain It Dry");
+        add("gui.rttc.pump.pump", "Only Pump");
         add("message.rttc.drill.depth", "%s blocks deep, %s ores so far");
         add("message.rttc.drill.done", "Finished at %s blocks deep, with %s ores. Take it down and build it somewhere else");
         add("gui.rttc.hearth.steam", "Steam blows into the fire");
