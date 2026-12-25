@@ -7,6 +7,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from stock_screen import stock_screen
+
 OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures"
 art = zipfile.ZipFile(sys.argv[1])
 planks = Image.open(io.BytesIO(art.read("assets/minecraft/textures/block/oak_planks.png"))).convert("RGBA").crop((0, 0, 16, 16))
@@ -47,46 +49,7 @@ front.save(OUT / "block/store_desk_front.png", optimize=True)
 
 # the screen: the same planks as the automatic workbench
 average = tuple(sum(p[c] for p in planks.get_flattened_data()) // 256 for c in range(3))
-plate = Image.blend(planks, Image.new("RGBA", (16, 16), (*average, 255)), 0.6)
-W, H, LEFT, LOW = 254, 204, 69, 109  # below LOW the left part is missing
-gui = Image.new("RGBA", (256, 256))
-for y in range(H):
-    for x in range(0 if y < LOW else LEFT, W):
-        gui.putpixel((x, y), plate.getpixel((x % 16, y % 16)))
-d = ImageDraw.Draw(gui)
-edge = [(0, 0), (W - 1, 0), (W - 1, H - 1), (LEFT, H - 1), (LEFT, LOW - 1), (0, LOW - 1), (0, 0)]
-d.line(edge, fill=DARKER)
-d.line([(W - 2, 1), (W - 2, H - 2), (LEFT + 1, H - 2)], fill=DARK)
-d.line([(LEFT, LOW - 2), (1, LOW - 2)], fill=DARK)
-d.line([(W - 3, 1), (1, 1), (1, LOW - 3)], fill=LIGHT)
-d.line([(LEFT + 1, LOW - 1), (LEFT + 1, H - 3)], fill=LIGHT)
-for p in ((0, 0), (W - 1, 0), (W - 1, H - 1), (LEFT, H - 1), (0, LOW - 1)):
-    gui.putpixel(p, (0, 0, 0, 0))
-
-
-def slot(x, y, width=18, height=18):
-    d.rectangle((x, y, x + width - 1, y + height - 1), fill=SLOT)
-    d.line((x, y, x + width - 2, y), fill=DARKER)
-    d.line((x, y, x, y + height - 2), fill=DARKER)
-    d.line((x + width - 1, y + 1, x + width - 1, y + height - 1), fill=LIGHT)
-    d.line((x + 1, y + height - 1, x + width - 1, y + height - 1), fill=LIGHT)
-
-
-for i in range(9):
-    slot(8 + i % 3 * 18, 18 + i // 3 * 18)
-slot(22, 80, 26, 26)
-d.line((34, 74, 34, 77), fill=DARKER)
-d.line((35, 74, 35, 77), fill=DARKER)
-d.line((32, 77, 37, 77), fill=DARKER)
-d.line((33, 78, 36, 78), fill=DARKER)
-for i in range(45):
-    slot(76 + i % 9 * 18, 18 + i // 9 * 18)
-slot(76 + 9 * 18, 18, 9, 90)
-for i in range(27):
-    slot(76 + i % 9 * 18, 121 + i // 9 * 18)
-for i in range(9):
-    slot(76 + i * 18, 179)
-gui.save(OUT / "gui/store_desk.png", optimize=True)
+stock_screen("store_desk", Image.blend(planks, Image.new("RGBA", (16, 16), (*average, 255)), 0.6), LIGHT, DARK, DARKER, SLOT)
 
 COPPER, COPPER_DARK = (206, 118, 78), (138, 70, 42)
 

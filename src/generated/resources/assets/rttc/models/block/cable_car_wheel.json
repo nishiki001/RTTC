@@ -4,7 +4,7 @@
     {
       "faces": {
         "down": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -13,7 +13,7 @@
           ]
         },
         "east": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -22,7 +22,7 @@
           ]
         },
         "north": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -31,7 +31,7 @@
           ]
         },
         "south": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -40,7 +40,7 @@
           ]
         },
         "up": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -49,7 +49,7 @@
           ]
         },
         "west": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -72,7 +72,7 @@
     {
       "faces": {
         "down": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -81,7 +81,7 @@
           ]
         },
         "east": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -90,7 +90,7 @@
           ]
         },
         "north": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -99,7 +99,7 @@
           ]
         },
         "south": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -108,7 +108,7 @@
           ]
         },
         "up": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -117,7 +117,7 @@
           ]
         },
         "west": {
-          "texture": "#red",
+          "texture": "#metal",
           "uv": [
             0.0,
             0.0,
@@ -757,7 +757,6 @@
   "textures": {
     "iron": "minecraft:block/iron_block",
     "metal": "rttc:block/steel_block",
-    "particle": "#metal",
-    "red": "minecraft:block/red_wool"
+    "particle": "#metal"
   }
 }

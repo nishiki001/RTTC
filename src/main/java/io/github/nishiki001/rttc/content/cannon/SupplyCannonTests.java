@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.cannon;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -11,6 +12,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -97,6 +100,60 @@ public final class SupplyCannonTests {
             BlockPos.betweenClosed(AT.offset(-2, 0, 0), AT.offset(2, SupplyCannonBlock.MUZZLE, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
             h.setBlock(GROUND, Blocks.AIR);
         }).thenSucceed();
+    }
+
+    /** Without a flare: not on itself, not outside of the world, and then to where nobody is, on top of what stands there. */
+    @GameTest(template = "empty", batch = "supply_cannon_place", timeoutTicks = 600)
+    public static void cannonShootsToAPlace(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ElectricTests.build(h, AT, ModBlocks.SUPPLY_CANNON.get());
+        SupplyCannonBlockEntity cannon = h.getBlockEntity(AT);
+        BlockPos at = h.absolutePos(AT), far = new BlockPos((at.getX() >> 4 << 4) + 1544, 0, (at.getZ() >> 4 << 4) + 8);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(Vec3.atCenterOf(at.north(2)));
+        PanelMenu menu = new PanelMenu(1, player.getInventory(), cannon);
+        cannon.items.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 40));
+        cannon.energy.set(SupplyCannonBlockEntity.SHOT);
+        level.getChunk(far.getX() >> 4, far.getZ() >> 4);
+        BlockPos ground = far.atY(level.getHeight(Heightmap.Types.MOTION_BLOCKING, far.getX(), far.getZ()));
+        level.setBlockAndUpdate(ground, Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(ground.above(), Blocks.RAIL.defaultBlockState());
+        h.startSequence().thenIdle(2).thenExecute(() -> {
+            shoot(player, menu, at.getX(), at.getZ());
+            shoot(player, menu, 40_000_000, at.getZ());
+            h.assertTrue(cannon.items.getStackInSlot(0).getCount() == 40 && cannon.energy.energy() == SupplyCannonBlockEntity.SHOT, "keeps its load");
+        }).thenWaitUntil(() -> h.assertFalse(level.hasChunk(far.getX() >> 4, far.getZ() >> 4), "nobody holds that chunk")).thenExecute(() -> {
+            shoot(player, menu, far.getX(), far.getZ());
+            h.assertTrue(cannon.items.getStackInSlot(0).isEmpty() && cannon.energy.energy() == 0, "is empty now");
+            BlockPos landed = ground.above(2);
+            h.assertTrue(level.getBlockState(landed).is(ModBlocks.SUPPLY_POD) && level.getBlockState(landed).getValue(SupplyPodBlock.LANDED), "is there at once, above the rail");
+            h.assertTrue(((SupplyPodBlockEntity) level.getBlockEntity(landed)).items.getStackInSlot(0).getCount() == 40, "with all of it");
+            h.assertTrue(level.getBlockState(ground.above()).is(Blocks.RAIL), "the rail is still there");
+            ((SupplyPodBlockEntity) level.getBlockEntity(landed)).items.setStackInSlot(0, ItemStack.EMPTY);
+            for (int y = 2; y >= 0; y--) {
+                level.setBlockAndUpdate(ground.above(y), Blocks.AIR.defaultBlockState());
+            }
+            cannon.items.setStackInSlot(3, new ItemStack(Items.DIAMOND, 7));
+            cannon.energy.set(SupplyCannonBlockEntity.SHOT);
+            h.setBlock(GROUND, Blocks.STONE);
+            shoot(player, menu, h.absolutePos(GROUND).getX(), h.absolutePos(GROUND).getZ());
+            h.assertBlockProperty(FLARE, SupplyPodBlock.LANDED, false);
+        }).thenWaitUntil(() -> h.assertBlockProperty(FLARE, SupplyPodBlock.LANDED, true)).thenExecute(() -> {
+            SupplyPodBlockEntity pod = h.getBlockEntity(FLARE);
+            h.assertTrue(pod.items.getStackInSlot(3).getCount() == 7, "and the near one lands");
+            pod.items.setStackInSlot(3, ItemStack.EMPTY);
+            h.setBlock(FLARE, Blocks.AIR);
+            h.setBlock(GROUND, Blocks.AIR);
+            BlockPos.betweenClosed(AT.offset(-2, 0, 0), AT.offset(2, SupplyCannonBlock.MUZZLE, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            player.discard();
+        }).thenSucceed();
+    }
+
+    private static void shoot(ServerPlayer player, PanelMenu menu, int x, int z) {
+        menu.setNumber(player, 0, x);
+        menu.setNumber(player, 1, z);
+        menu.clickMenuButton(player, 0);
     }
 
     /** From over 1000 blocks away, across a chunk border, with nobody near it. */

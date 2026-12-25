@@ -38,6 +38,9 @@ public abstract class Locomotive extends PaintedCart {
     private static final EntityDataAccessor<Boolean> RUNNING = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.BOOLEAN);
     /** Whether it pulled in the last second. */
     private static final EntityDataAccessor<Boolean> PULLING = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.BOOLEAN);
+    private static final double FASTER = 1.5;
+    /** Less than a block in a tick, or it would jump over stations and signals. */
+    private static final double MOST = 0.95;
     private static final double SEAT_BACK = 0.3, SEAT_HEIGHT = 0.25;
 
     private long lastPull = -1;
@@ -50,6 +53,11 @@ public abstract class Locomotive extends PaintedCart {
 
     protected Locomotive(EntityType<?> type, Level level) {
         super(type, level);
+    }
+
+    /** The most of one that is faster than a steam engine. */
+    protected final double fast() {
+        return Math.min(MOST, super.getMaxSpeedWithRail() * FASTER);
     }
 
     /** Whether it could pull for another tick. */

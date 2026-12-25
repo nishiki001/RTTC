@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.desk;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.machine.TurnableBlock;
 import javax.annotation.Nullable;
+import io.github.nishiki001.rttc.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -50,6 +51,6 @@ public class StoreDeskBlock extends TurnableBlock implements Stock.Keeper {
     @Nullable
     @Override
     protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(id, inventory, Stock.Source.at(level, pos)), getName());
+        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(ModMenus.STORE_DESK.get(), id, inventory, Stock.Source.at(level, pos)), getName());
     }
 }

@@ -21,9 +21,6 @@ import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 /** Needs only diesel, and is faster. */
 public class DieselLocomotive extends Locomotive {
     public static final int BUCKETS = 16;
-    private static final double FASTER = 1.5;
-    /** Less than a block in a tick, or it would jump over stations and signals. */
-    private static final double MOST = 0.95;
     private static final int KNOCK_INTERVAL = 4;
 
     private final DieselTank tank = new DieselTank(BUCKETS);
@@ -35,7 +32,7 @@ public class DieselLocomotive extends Locomotive {
 
     @Override
     public double getMaxSpeedWithRail() {
-        return Math.min(MOST, super.getMaxSpeedWithRail() * FASTER);
+        return fast();
     }
 
     @Override

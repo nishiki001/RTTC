@@ -1182,3 +1182,16 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** Carrier Frames slide only along this bar now, and stop where it ends. The motor sits at its side.
 - **How to get it:** Steel Plates and Treated Planks make 16.
 - **Tried in the game:** a gate that stops by itself, and a harvester along a field.
+
+### Superconducting Locomotive
+- **What:** the only one that glides over Maglev Rails, with ordinary carts behind it. A Maglev Feeder below any rail charges it.
+- **How to get it:** Titanium Plates, Superconducting Cables, a Superconducting Winding, a Circuit and a Minecart.
+- **Tried in the game:** a train with three carts glides over a valley and brakes at the end.
+
+### What else changed after the review
+- **Quantum Storage:** new blocks of titanium with violet and cyan lights, and a screen in the same colours instead of the wooden one.
+- **Inclined Belt:** starts and ends exactly at the top of a flat belt, which now lies on the same height.
+- **Wind Turbine:** half as strong, 5000 Nm at best.
+- **Supply Cannon:** type in X and Z and shoot there without a flare.
+- **Rock Drill and Electric Drill:** sneak and right-click for 3 x 3.
+- **Looks:** paler acid in the Leaching Plant, peat like dark dirt, no red on the wheel of the Cable Car.

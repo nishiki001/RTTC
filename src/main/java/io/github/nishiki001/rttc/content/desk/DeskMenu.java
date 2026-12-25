@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.desk;
 
 import io.github.nishiki001.rttc.machine.MachineMenu;
-import io.github.nishiki001.rttc.registry.ModMenus;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -20,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.ResultSlot;
@@ -67,12 +67,9 @@ public class DeskMenu extends MachineMenu {
     private int untilLook;
     private int updates;
 
-    public DeskMenu(int containerId, Inventory inventory) {
-        this(containerId, inventory, null);
-    }
-
-    public DeskMenu(int containerId, Inventory inventory, @Nullable Stock.Source source) {
-        super(ModMenus.STORE_DESK.get(), containerId);
+    /** The type decides how the screen looks. */
+    public DeskMenu(MenuType<?> type, int containerId, Inventory inventory, @Nullable Stock.Source source) {
+        super(type, containerId);
         this.source = source;
         this.player = inventory.player;
         for (int i = 0; i < GRID; i++) {

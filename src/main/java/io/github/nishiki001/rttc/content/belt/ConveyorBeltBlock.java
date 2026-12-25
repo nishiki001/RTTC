@@ -2,8 +2,6 @@ package io.github.nishiki001.rttc.content.belt;
 
 import io.github.nishiki001.rttc.kinetic.KineticBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
-import java.util.List;
-import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -107,20 +105,6 @@ public class ConveyorBeltBlock extends KineticBlock {
     static void push(Level level, BlockPos ground, Direction ahead, double speed, Entity entity) {
         double push = speed / (kept(level, ground, entity) * DRAG) - speed;
         entity.setDeltaMovement(entity.getDeltaMovement().add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
-    }
-
-    /** The end of the slope that runs down to it. */
-    @Override
-    public List<BlockPos> farParts(BlockPos pos, BlockState state, Function<BlockPos, BlockState> loaded) {
-        Direction uphill = state.getValue(FACING).getOpposite();
-        BlockPos slope = InclinedBeltBlock.above(pos, uphill);
-        BlockState there = loaded.apply(slope);
-        return there == null || there.getBlock() instanceof InclinedBeltBlock && there.getValue(InclinedBeltBlock.FACING) == uphill ? List.of(slope) : List.of();
-    }
-
-    @Override
-    public boolean linksLike(BlockState state, BlockState other) {
-        return state.getValue(FACING) == other.getValue(FACING);
     }
 
     /** Returns whether there is an inventory at all. */

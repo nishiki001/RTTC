@@ -7,15 +7,15 @@ import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Lies below a Maglev Rail and charges the trains that come over it. They ask; it does nothing by itself. */
+/** Lies below a rail and charges the locomotives that come over it. They ask; it does nothing by itself. */
 public class MaglevFeederBlockEntity extends ElectricBlockEntity implements Described {
-    /** Enough for two trains, one after the other. */
-    static final int CAPACITY = 2 * Maglev.RANGE * Maglev.JOULES;
+    /** Enough for two locomotives, one after the other. */
+    static final int CAPACITY = 2 * SuperconductingLocomotive.CAPACITY;
     /** With this it is full again in 51 seconds. */
     static final int WATTS = 20_000;
 
@@ -38,7 +38,7 @@ public class MaglevFeederBlockEntity extends ElectricBlockEntity implements Desc
 
     @Override
     public Component describe() {
-        return !this.level.getBlockState(this.worldPosition.above()).is(ModBlocks.MAGLEV_RAIL) ? Component.translatable("message.rttc.maglev_feeder.no_rail")
-                : Component.translatable("message.rttc.maglev_feeder.holds", (int) (this.energy.energy() / Maglev.JOULES));
+        return !BaseRailBlock.isRail(this.level, this.worldPosition.above()) ? Component.translatable("message.rttc.maglev_feeder.no_rail")
+                : Component.translatable("message.rttc.maglev_feeder.holds", (int) (this.energy.energy() / 1000), SuperconductingLocomotive.CAPACITY / 1000);
     }
 }

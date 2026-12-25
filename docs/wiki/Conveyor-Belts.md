@@ -28,9 +28,9 @@ Belts are for looks and for big streams: items lie in the open, where anybody ca
 
 1. Look the way it should go up, and place the first one.
 2. Click it with the next one: the slope **gets longer at its upper end** by itself. Sneak to place one against the side instead.
-3. Lead a flat belt to its lower end, and go on with a flat belt, a chest or the floor **at the height of the last inclined belt**.
+3. Lead a flat belt to its lower end **on the same height**, and go on with a flat belt, a chest or the floor at the height of the last inclined belt. Next to a flat belt the slope **starts or ends at the top of that**, without a step.
 
-- **Sneak and right-click with an empty hand**, and the whole slope runs the other way. What comes down falls onto a belt one block **below** the first inclined one.
+- **Sneak and right-click with an empty hand**, and the whole slope runs the other way. What comes down goes on with the flat belt at its lower end.
 - Power goes up the slope from belt to belt, also to a flat belt that carries things away at its lower end. Each needs 10 Nm, and they are as fast as flat belts.
 - Put two or three side by side for a wide escalator. Walk on it and you are faster, sneak and you stand still.
 - An animal that arrives at a floor stays at its edge. End the slope on a flat belt if animals ride on it.

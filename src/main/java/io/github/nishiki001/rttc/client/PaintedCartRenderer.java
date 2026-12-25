@@ -32,7 +32,7 @@ class PaintedCartRenderer<T extends PaintedCart> extends EntityRenderer<T> {
         }
     }
 
-    static final Parts STEAM = Parts.of("locomotive"), DIESEL = Parts.of("diesel_locomotive"), BORE = Parts.of("tunnel_bore"), CARRIAGE = Parts.of("passenger_carriage"), HANDCAR = Parts.of("handcar"), SNOW_PLOUGH = Parts.of("snow_plough");
+    static final Parts STEAM = Parts.of("locomotive"), DIESEL = Parts.of("diesel_locomotive"), SUPERCONDUCTING = Parts.of("superconducting_locomotive"), BORE = Parts.of("tunnel_bore"), CARRIAGE = Parts.of("passenger_carriage"), HANDCAR = Parts.of("handcar"), SNOW_PLOUGH = Parts.of("snow_plough");
     private final Parts parts;
 
     PaintedCartRenderer(EntityRendererProvider.Context context, Parts parts) {

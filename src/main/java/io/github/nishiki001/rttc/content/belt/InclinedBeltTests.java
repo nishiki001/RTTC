@@ -104,10 +104,10 @@ public final class InclinedBeltTests {
         }).thenSucceed();
     }
 
-    /** Sneaking turns the whole slope around, and it gives what comes down to the belt below, which also turns it. */
+    /** Sneaking turns the whole slope around, and it gives what comes down to the flat belt at its foot, which also turns it. */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void slopeRunsDown(GameTestHelper h) {
-        BlockPos chest = new BlockPos(1, 2, 2), out = chest.east(), start = out.east().above();
+        BlockPos chest = new BlockPos(1, 2, 2), out = chest.east(), start = out.east();
         BlockPos top = slope(h, start, 3);
         belt(h, out, Direction.WEST);
         h.setBlock(chest, Blocks.CHEST);
@@ -137,6 +137,25 @@ public final class InclinedBeltTests {
                 .thenWaitUntil(() -> h.assertTrue(chest.getItem(0).getCount() == 64, "should fill the chest"))
                 .thenExecuteAfter(40, () -> h.assertTrue(item[0].isAlive() && item[0].getItem().getCount() == 6 && item[0].blockPosition().equals(h.absolutePos(top)),
                         "6 should wait, " + item[0].getItem() + " is at " + h.relativeVec(item[0].position()))).thenSucceed();
+    }
+
+    /** It fits itself to the flat belts at its ends, and only to those. Items go over both seams. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void slopeEndsAtFlatBelts(GameTestHelper h) {
+        BlockPos before = new BlockPos(1, 2, 2), foot = before.east(), top = slope(h, foot, 3), after = top.east(), chest = after.east();
+        h.assertBlockProperty(foot, InclinedBeltBlock.PART, InclinedBeltBlock.Part.MIDDLE);
+        belt(h, before, Direction.EAST);
+        belt(h, after, Direction.EAST);
+        h.assertBlockProperty(foot, InclinedBeltBlock.PART, InclinedBeltBlock.Part.FOOT);
+        h.assertBlockProperty(foot.east().above(), InclinedBeltBlock.PART, InclinedBeltBlock.Part.MIDDLE);
+        h.assertBlockProperty(top, InclinedBeltBlock.PART, InclinedBeltBlock.Part.TOP);
+        h.setBlock(before, Blocks.AIR);
+        h.assertBlockProperty(foot, InclinedBeltBlock.PART, InclinedBeltBlock.Part.MIDDLE);
+        belt(h, before, Direction.EAST);
+        h.setBlock(chest, Blocks.CHEST);
+        TestPower.turn(h, before);
+        h.startSequence().thenWaitUntil(() -> h.assertBlockProperty(after, KineticPart.TURNING, true)).thenExecute(() -> drop(h, before, 20))
+                .thenWaitUntil(() -> h.assertTrue(inside(h, chest) == 20, "should arrive")).thenSucceed();
     }
 
     /** An escalator for whoever stands on it. */

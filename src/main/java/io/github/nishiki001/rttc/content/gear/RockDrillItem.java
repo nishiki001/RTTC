@@ -25,7 +25,7 @@ public class RockDrillItem extends PoweredToolItem {
 
     public RockDrillItem(Properties properties) {
         super(new Tool(List.of(Tool.Rule.deniesDrops(BlockTags.INCORRECT_FOR_IRON_TOOL),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), properties);
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), true, properties);
     }
 
     public static ItemTank tank(ItemStack drill) {
@@ -62,6 +62,7 @@ public class RockDrillItem extends PoweredToolItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.rttc.rock_drill", steam(stack), CAPACITY).withStyle(ChatFormatting.GRAY));
+        super.appendHoverText(stack, context, lines, flag);
     }
 
     @Override

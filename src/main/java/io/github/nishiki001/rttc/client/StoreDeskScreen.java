@@ -20,36 +20,44 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** The stock by name, with a search, and a crafting grid at its left. The server does what is clicked. Drawn by scripts/art/desk.py. */
+/** The stock by name, with a search, and a crafting grid at its left. The server does what is clicked. Drawn by scripts/art/stock_screen.py. */
 public class StoreDeskScreen extends MachineScreen<DeskMenu> {
-    private static final ResourceLocation TEXTURE = RTTC.id("textures/gui/store_desk.png");
     private static final WidgetSprites CLEAR = new WidgetSprites(RTTC.id("workbench/clear"), RTTC.id("workbench/clear_highlighted"));
     private static final int COLUMNS = 9, ROWS = 5, CELL = 18;
     private static final int BAR_X = DeskMenu.STOCK_X + COLUMNS * CELL + 1, BAR_WIDTH = 6, HANDLE = 15;
-    private static final int LIGHT = 0xFFDEBE82, DARK = 0xFF34260F;
 
     /** What there is to say about an order, below the grid. */
     private static final int NOTE_Y = 122, NOTE_WIDTH = 72, NOTE_HEIGHT = 82, GREEN = 0xFF55FF55, YELLOW = 0xFFFFE14D;
 
+    private final int light, dark;
     private EditBox search;
     private Button cancel;
     private List<Integer> shown = List.of();
     private int row, updates = -1;
     private boolean dragging;
 
-    public StoreDeskScreen(DeskMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, TEXTURE);
+    private StoreDeskScreen(DeskMenu menu, Inventory inventory, Component title, String texture, int light, int dark) {
+        super(menu, inventory, title, RTTC.id("textures/gui/" + texture + ".png"));
+        this.light = light;
+        this.dark = dark;
         this.imageWidth = 254;
         this.imageHeight = 204;
         this.inventoryLabelX = DeskMenu.STOCK_X;
         this.inventoryLabelY = 111;
+    }
+
+    static StoreDeskScreen wooden(DeskMenu menu, Inventory inventory, Component title) {
+        return new StoreDeskScreen(menu, inventory, title, "store_desk", 0xFFDEBE82, 0xFF34260F);
+    }
+
+    static StoreDeskScreen titanium(DeskMenu menu, Inventory inventory, Component title) {
+        return new StoreDeskScreen(menu, inventory, title, "quantum_storage", OrderScreen.LIGHT, OrderScreen.DARK);
     }
 
     @Override
@@ -138,14 +146,14 @@ public class StoreDeskScreen extends MachineScreen<DeskMenu> {
         }
         if (this.menu.orderText() != null) {
             int x = this.leftPos, y = this.topPos + NOTE_Y;
-            g.fill(x, y, x + NOTE_WIDTH, y + NOTE_HEIGHT, DARK);
-            g.fill(x + 1, y + 1, x + NOTE_WIDTH - 1, y + NOTE_HEIGHT - 1, LIGHT);
-            g.drawWordWrap(this.font, this.menu.orderText(), x + 4, y + 4, NOTE_WIDTH - 6, DARK);
+            g.fill(x, y, x + NOTE_WIDTH, y + NOTE_HEIGHT, this.dark);
+            g.fill(x + 1, y + 1, x + NOTE_WIDTH - 1, y + NOTE_HEIGHT - 1, this.light);
+            g.drawWordWrap(this.font, this.menu.orderText(), x + 4, y + 4, NOTE_WIDTH - 6, this.dark);
         }
         this.cancel.visible = this.menu.isOrderRunning();
         int handle = this.topPos + DeskMenu.STOCK_Y + (lastRow() == 0 ? 0 : this.row * (ROWS * CELL - 2 - HANDLE) / lastRow());
-        g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH, handle + HANDLE, DARK);
-        g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH - 1, handle + HANDLE - 1, LIGHT);
+        g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH, handle + HANDLE, this.dark);
+        g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH - 1, handle + HANDLE - 1, this.light);
         int hovered = cellAt(mouseX, mouseY);
         if (hovered >= 0) {
             renderSlotHighlight(g, left + hovered % COLUMNS * CELL, top + hovered / COLUMNS * CELL, 0);

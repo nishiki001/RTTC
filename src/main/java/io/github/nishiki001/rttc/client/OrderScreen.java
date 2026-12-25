@@ -14,7 +14,9 @@ import org.lwjgl.glfw.GLFW;
 
 /** Asks how many of something to make once, or always to have, and goes back to the stock. */
 final class OrderScreen extends Screen {
-    private static final int WIDTH = 176, HEIGHT = 92, PLAIN = 0xFFC6A46A, LIGHT = 0xFFDEBE82, DARK = 0xFF34260F;
+    private static final int WIDTH = 176, HEIGHT = 92, PLAIN = 0xFFAEA8C4;
+    /** The titanium of the Quantum Storage. */
+    static final int LIGHT = 0xFFE4E0F2, DARK = 0xFF302C3E;
     private static final int[] STEPS = {1, 10, 64};
 
     @FunctionalInterface

@@ -619,14 +619,14 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - [x] F. **Smokestack** (5): decoration only, saves no coal
 - [x] G. **Forklift** (113) becomes an item that carries a chest and slows you down
 - [x] H. **Carrier Frames** (49) slide along a fixed bar only
-- [ ] I. **Maglev** (93) needs a superconducting locomotive
-- [ ] J. **QSD** (36): new block textures, and a screen that isn't wooden
-- [ ] K. **Inclined belt** (45): meets the flat belt at its foot without a gap
-- [ ] L. **Looks:** leaching plant less yellow (18), peat like dark dirt (72), no red on the cable car's wheel (120)
-- [ ] M. **Wind turbine** (10): less power
+- [x] I. **Maglev** (93) needs a superconducting locomotive
+- [x] J. **QSD** (36): new block textures, and a screen that isn't wooden
+- [x] K. **Inclined belt** (45): meets the flat belt at its foot without a gap
+- [x] L. **Looks:** leaching plant less yellow (18), peat like dark dirt (72), no red on the cable car's wheel (120)
+- [x] M. **Wind turbine** (10): less power
 - [x] N. **Supply Link** (38) goes, its job stays in the Storage Tablet
-- [ ] O. **Supply Cannon** (55): a place can be chosen
-- [ ] P. Drills mine 3x3 (asked for instead of the bulldozer)
+- [x] O. **Supply Cannon** (55): a place can be chosen
+- [x] P. Drills mine 3x3 (asked for instead of the bulldozer)
 - Open: weight drum (3), solar tower (11), salt flats (20), micro black hole (30), small teleporter next to the warp gate (88), airship (119)
 - Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
 

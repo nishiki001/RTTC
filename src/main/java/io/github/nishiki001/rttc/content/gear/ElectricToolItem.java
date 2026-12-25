@@ -15,13 +15,17 @@ public class ElectricToolItem extends PoweredToolItem implements EnergyItem {
     protected static final float SPEED = 12;
 
     protected ElectricToolItem(Tool tool, Properties properties) {
-        super(tool, properties);
+        this(tool, false, properties);
+    }
+
+    private ElectricToolItem(Tool tool, boolean drill, Properties properties) {
+        super(tool, drill, properties);
     }
 
     /** Pickaxe and shovel in one, as good as diamond and faster. */
     public static ElectricToolItem drill(Properties properties) {
         return new ElectricToolItem(new Tool(List.of(Tool.Rule.deniesDrops(BlockTags.INCORRECT_FOR_DIAMOND_TOOL), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), properties);
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), true, properties);
     }
 
     @Override
@@ -52,5 +56,6 @@ public class ElectricToolItem extends PoweredToolItem implements EnergyItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(EnergyItem.describe(stack));
+        super.appendHoverText(stack, context, lines, flag);
     }
 }

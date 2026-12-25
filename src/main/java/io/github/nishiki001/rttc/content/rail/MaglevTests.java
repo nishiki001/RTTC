@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
@@ -31,10 +32,12 @@ public final class MaglevTests {
     private static final String EMPTY = "empty";
     /** The track: maglev up to END, then a curve, and a station at its other end. */
     private static final int END = 300, SOUTH = 6, CARTS = 4, HIGH = 60, STILL = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    /** In J, enough for the wheels, and not to glide. */
+    private static final double LITTLE = 50_000;
 
     private MaglevTests() {}
 
-    /** One line with a diesel train on it, and what was seen while it drove. */
+    /** One line with a train on it, and what was seen while it drove. */
     private static final class Line {
         final GameTestHelper h;
         final ServerLevel level;
@@ -52,7 +55,7 @@ public final class MaglevTests {
             this.chunks.forEach(c -> this.level.setChunkForced(c.x, c.z, true));
         }
 
-        void build(double joules) {
+        void build(double joules, EntityType<? extends Locomotive> locomotive) {
             for (int x = 0; x < END; x++) {
                 rail(this.start.east(x), ModBlocks.MAGLEV_RAIL.get().defaultBlockState().setValue(StraightRailBlock.SHAPE, RailShape.EAST_WEST));
             }
@@ -65,7 +68,7 @@ public final class MaglevTests {
                 feeder(x).energy.set(joules);
             }
             for (int i = 0; i < CARTS; i++) {
-                AbstractMinecart cart = i == 0 ? ModEntities.DIESEL_LOCOMOTIVE.get().create(this.level) : EntityType.CHEST_MINECART.create(this.level);
+                AbstractMinecart cart = i == 0 ? locomotive.create(this.level) : EntityType.CHEST_MINECART.create(this.level);
                 add(cart, 7.5 - 1.6 * i);
                 this.train.add(cart);
             }
@@ -87,9 +90,14 @@ public final class MaglevTests {
 
         void depart() {
             this.train.subList(1, CARTS).reversed().forEach(cart -> TrainTests.couple(this.h, cart));
-            DieselLocomotive engine = (DieselLocomotive) this.train.getFirst();
-            engine.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
-            engine.start(-90);
+            if (this.train.getFirst() instanceof DieselLocomotive diesel) {
+                diesel.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+            } else {
+                CompoundTag tag = new CompoundTag();
+                tag.putDouble("energy", LITTLE);
+                ((SuperconductingLocomotive) this.train.getFirst()).readAdditionalSaveData(tag);
+            }
+            ((Locomotive) this.train.getFirst()).start(-90);
         }
 
         void watch() {
@@ -111,13 +119,13 @@ public final class MaglevTests {
         }
     }
 
-    private static void run(GameTestHelper h, int z, double joules, Consumer<Line> before, Consumer<Line> until) {
+    private static void run(GameTestHelper h, int z, double joules, EntityType<? extends Locomotive> locomotive, Consumer<Line> before, Consumer<Line> until) {
         Line line = new Line(h, z);
         h.onEachTick(line::watch);
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(line.chunks.stream().allMatch(c -> line.level.getChunkSource().getChunkNow(c.x, c.z) != null && line.level.areEntitiesLoaded(c.toLong())), "loads"))
                 .thenExecute(() -> {
-                    line.build(joules);
+                    line.build(joules, locomotive);
                     before.accept(line);
                 })
                 .thenWaitUntil(() -> h.assertTrue(line.train.stream().allMatch(cart -> line.level.getEntity(cart.getUUID()) == cart), "all are there"))
@@ -135,19 +143,31 @@ public final class MaglevTests {
     /** Forty blocks a second, all carts stay together, and it is slow enough again for the curve and the station. */
     @GameTest(template = EMPTY, batch = "maglev", timeoutTicks = 8000)
     public static void maglevGlidesAndBrakes(GameTestHelper h) {
-        run(h, 9000, MaglevFeederBlockEntity.CAPACITY, line -> {}, line -> {
+        run(h, 9000, MaglevFeederBlockEntity.CAPACITY, ModEntities.SUPERCONDUCTING_LOCOMOTIVE.get(), line -> {}, line -> {
             atStation(line);
             h.assertTrue(line.fastest > 1.95 && line.fastest < 2.05, "should do 2 blocks a tick, but did " + line.fastest);
             h.assertTrue(line.longest < 1.6 * (CARTS - 1) + 0.5, "should stay together, but was as long as " + line.longest);
             double used = 2 * MaglevFeederBlockEntity.CAPACITY - line.feeder(10).energy.energy() - line.feeder(200).energy.energy();
-            h.assertTrue(used >= Maglev.RANGE * Maglev.JOULES && used < 2 * Maglev.RANGE * Maglev.JOULES, "used " + used + " J");
+            double left = ((SuperconductingLocomotive) line.train.getFirst()).energy();
+            h.assertTrue(left > SuperconductingLocomotive.CAPACITY / 2.0, "charged on the way, but has " + left + " J");
+            double each = (LITTLE + used - left) / END;
+            h.assertTrue(each > 500 && each < 1200, "400 blocks with a full charge, but used " + each + " J for each");
         });
     }
 
-    /** Without power the track is no better than steel. */
+    /** Every other train drives there as on steel, and takes no power. */
+    @GameTest(template = EMPTY, batch = "maglev_diesel", timeoutTicks = 8000)
+    public static void othersDontGlide(GameTestHelper h) {
+        run(h, 9300, MaglevFeederBlockEntity.CAPACITY, ModEntities.DIESEL_LOCOMOTIVE.get(), line -> {}, line -> {
+            atStation(line);
+            h.assertTrue(line.fastest < 1.01 && line.feeder(10).energy.energy() == MaglevFeederBlockEntity.CAPACITY, "should be as fast as on steel, but did " + line.fastest);
+        });
+    }
+
+    /** Without power the track is no better than steel, and what is left is enough for the wheels. */
     @GameTest(template = EMPTY, batch = "maglev_no_power", timeoutTicks = 8000)
     public static void maglevNeedsPower(GameTestHelper h) {
-        run(h, 9100, 0, line -> {}, line -> {
+        run(h, 9100, 0, ModEntities.SUPERCONDUCTING_LOCOMOTIVE.get(), line -> {}, line -> {
             atStation(line);
             h.assertTrue(line.fastest > 0.7 && line.fastest < 1.01, "should be as fast as on steel, but did " + line.fastest);
         });
@@ -158,7 +178,7 @@ public final class MaglevTests {
     public static void maglevStopsBehindCart(GameTestHelper h) {
         AbstractMinecart[] lost = new AbstractMinecart[1];
         int[] ticks = new int[1];
-        run(h, 9200, MaglevFeederBlockEntity.CAPACITY, line -> line.add(lost[0] = EntityType.MINECART.create(h.getLevel()), 150), line -> {
+        run(h, 9200, MaglevFeederBlockEntity.CAPACITY, ModEntities.SUPERCONDUCTING_LOCOMOTIVE.get(), line -> line.add(lost[0] = EntityType.MINECART.create(h.getLevel()), 150), line -> {
             h.assertTrue(line.train.getFirst().getX() < lost[0].getX(), "should stay behind it");
             h.assertTrue(++ticks[0] > 400, "drives on");
             h.assertTrue(line.fastest > 1.5, "should have been fast before, but did " + line.fastest);

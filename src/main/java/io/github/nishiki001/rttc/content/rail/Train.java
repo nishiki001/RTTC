@@ -177,7 +177,7 @@ final class Train {
             moved = 0;
         }
         this.speed = Math.abs(speed);
-        this.glided = this.maglev.move(this.carts, this.ahead, this.speed, this.driven);
+        this.glided = this.maglev.move(this.carts, this.ahead, this.speed, this.driven ? glider() : null);
         if (this.glided > 0) {
             first.setPos(first.position().add(this.ahead.scale(this.glided)));
             this.way.addFirst(first.position());
@@ -321,6 +321,17 @@ final class Train {
     private Locomotive pilot() {
         for (AbstractMinecart cart : this.carts) {
             if (cart instanceof Locomotive engine && engine.isRunning() && engine.nextStop() != null) {
+                return engine;
+            }
+        }
+        return null;
+    }
+
+    /** The locomotive that can glide just now. */
+    @Nullable
+    private SuperconductingLocomotive glider() {
+        for (AbstractMinecart cart : this.carts) {
+            if (cart instanceof SuperconductingLocomotive engine && engine.canGlide()) {
                 return engine;
             }
         }

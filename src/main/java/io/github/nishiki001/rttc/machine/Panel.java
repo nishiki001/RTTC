@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
@@ -41,6 +43,8 @@ public final class Panel {
 
     record Button(Supplier<Component> text, Consumer<ServerPlayer> press) {}
 
+    record Number(Component label, IntSupplier value, IntConsumer set) {}
+
     /** How many a graph shows, one in each column of pixels. */
     public static final int SAMPLES = 64;
 
@@ -49,6 +53,7 @@ public final class Panel {
     final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
     final List<Place> pictures = new ArrayList<>();
     final List<Button> buttons = new ArrayList<>();
+    final List<Number> numbers = new ArrayList<>();
     @Nullable
     Component picturesText;
     @Nullable
@@ -160,6 +165,12 @@ public final class Panel {
 
     public Panel button(Supplier<Component> text, Consumer<ServerPlayer> press) {
         this.buttons.add(new Button(text, press));
+        return this;
+    }
+
+    /** A whole number that the player types. All are beside each other, above the buttons. The machine has to check what it gets. */
+    public Panel number(String key, IntSupplier value, IntConsumer set) {
+        this.numbers.add(new Number(Component.translatable(key), value, set));
         return this;
     }
 

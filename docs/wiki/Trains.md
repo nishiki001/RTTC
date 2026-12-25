@@ -285,7 +285,15 @@ them by themselves. 16 rails from 6 Steel Ingots and Treated Planks. Much later 
 
 ![A train on a Maglev line across a valley](images/maglev.png)
 
-**The fastest train there is: 40 blocks a second.** Every locomotive and every cart can go there, so your old train only needs a new track.
+**The fastest train there is: 40 blocks a second.** It needs a special track, a special locomotive, and a lot of power. The carts behind it are the ones you have.
+
+**Superconducting Locomotive**
+
+| | | |
+|---|---|---|
+| Titanium Plate | Titanium Plate | Circuit |
+| Superconducting Cable | Superconducting Winding | Superconducting Cable |
+| Titanium Plate | Minecart | Titanium Plate |
 
 **6 Maglev Rails**
 
@@ -304,12 +312,15 @@ them by themselves. 16 rails from 6 Steel Ingots and Treated Planks. Much later 
 | Steel Plate | Superconducting Cable | Steel Plate |
 
 1. Lay **Maglev Rails** on the level, straight parts of a long line. Curves, slopes, stations and signals stay as they are.
-2. Put a **Maglev Feeder** right **below the track**, where the train begins, and give it **1000 V**. The train is charged as it comes over it, for **256 blocks**. Then it needs the next one.
+2. Put a **Maglev Feeder** right **below the track** at the station where the train waits, and give it **1000 V**. It works below every kind of rail, and charges the locomotive while it stands there or comes by.
+3. Put a **Superconducting Locomotive** on it, and start it like any other. It takes a [schedule](#schedules), too.
 
+- A full charge is **512 kJ** and lasts for **over 400 blocks** at full speed. On a longer line, put another feeder every 300 blocks or so. Sneak and right-click the locomotive to see how full it is.
 - The train speeds up over about 50 blocks, and **brakes by itself** over as many before the Maglev Rails end. So it is worth it from about 200 blocks on.
-- It still needs a locomotive that runs, and that burns as much fuel as elsewhere.
-- Each block takes 2 kJ. A feeder holds enough for two trains and is full again after 51 seconds with 20 kW. Right-click it to see for how far it can charge one.
-- Without power, the track is as good as steel rails.
+- **On all other rails** it drives on its wheels, as fast as a [diesel locomotive](#diesel-locomotive), for about ten minutes with one charge. It always keeps the last tenth of its power for that, to get to the next feeder.
+- A [Battery](Gear.md#battery) helps if it stands somewhere without power: right-click the locomotive with it.
+- **Other trains** drive over Maglev Rails as over steel rails.
+- A feeder holds enough for two locomotives and is full again after 51 seconds with 20 kW.
 - It stops behind a cart that stands on the track, but the best way to keep trains apart are [signals](#signal-rail).
 
 ## Routing Rail

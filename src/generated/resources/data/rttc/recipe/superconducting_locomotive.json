@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "W": {
+      "item": "rttc:superconducting_winding"
+    },
+    "X": {
+      "item": "rttc:superconducting_cable"
+    }
+  },
+  "pattern": [
+    "TTC",
+    "XWX",
+    "TMT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:superconducting_locomotive"
+  }
+}

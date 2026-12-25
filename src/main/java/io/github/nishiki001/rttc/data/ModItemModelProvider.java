@@ -115,6 +115,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DIVING_HELMET.get());
         basicItem(ModItems.LOCOMOTIVE.get());
         basicItem(ModItems.DIESEL_LOCOMOTIVE.get());
+        basicItem(ModItems.SUPERCONDUCTING_LOCOMOTIVE.get());
         basicItem(ModItems.TANK_CART.get());
         basicItem(ModItems.PASSENGER_CARRIAGE.get());
         basicItem(ModItems.SNOW_PLOUGH.get());

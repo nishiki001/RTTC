@@ -127,6 +127,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.neoforged.neoforge.common.util.TransformationHelper;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -204,6 +205,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation desk = modLoc("block/store_desk_side");
         ModelFile deskModel = models().cube("store_desk", mcLoc("block/oak_planks"), modLoc("block/store_desk_top"), modLoc("block/store_desk_front"), desk, desk, desk).texture("particle", desk);
         horizontalBlock(ModBlocks.STORE_DESK.get(), state -> deskModel);
+        ResourceLocation quantum = modLoc("block/quantum_casing");
+        ModelFile quantumOff = models().orientable("quantum_storage", quantum, modLoc("block/quantum_storage_front"), quantum), quantumOn = models().orientable("quantum_storage_on", quantum, modLoc("block/quantum_storage_front_on"), quantum);
+        horizontalBlock(ModBlocks.QUANTUM_STORAGE.get(), state -> state.getValue(BlockStateProperties.LIT) ? quantumOn : quantumOff);
         List.of(ModBlocks.STORAGE_INTERFACE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT).forEach(block -> simpleBlock(block.get()));
         BlockModelBuilder cableMiddle = part("storage_cable", "storage_cable"), cableArm = part("storage_cable_arm", "storage_cable"), cableItem = part("storage_cable_item", "storage_cable");
         box(cableMiddle, "#metal", 6, 6, 6, 10, 10, 10);
@@ -294,7 +298,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.SOLAR_TOWER, ModBlocks.GEOTHERMAL_WELL)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.SOLAR_TOWER, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -314,6 +318,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         actuator();
         locomotive();
         dieselLocomotive();
+        superconductingLocomotive();
         passengerCarriage();
         handcar();
         snowPlough();
@@ -983,22 +988,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
         String[] speeds = {"", "_slow", "_medium", "_fast"};
         horizontalBlock(ModBlocks.INCLINED_BELT.get(), state -> {
             String speed = state.getValue(KineticPart.TURNING) ? speeds[Math.min(3, state.getValue(KineticPart.SPEED))] : "";
-            return inclinedBelt("inclined_belt" + speed, "conveyor_belt_top" + speed, state.getValue(InclinedBeltBlock.DOWN));
+            return inclinedBelt("inclined_belt" + speed, "conveyor_belt_top" + speed, state.getValue(InclinedBeltBlock.DOWN), state.getValue(InclinedBeltBlock.PART));
         });
     }
 
-    /** One plank of belt at 45 degrees, a bit longer than the block, as {@code rescale} makes it. */
-    private ModelFile inclinedBelt(String name, String top, boolean down) {
-        return models().withExistingParent(down ? name + "_down" : name, mcLoc("block/block"))
-                .texture("particle", modLoc("block/treated_planks")).texture("top", modLoc("block/" + top)).texture("side", modLoc("block/conveyor_belt_side"))
+    /** One plank of belt that lies on the slope, from edge to edge of the block. Vanilla's elements can only turn by 45 degrees, and the ends rise less. */
+    private ModelFile inclinedBelt(String name, String top, boolean down, InclinedBeltBlock.Part part) {
+        double over = 1 / 16.0, from = part == InclinedBeltBlock.Part.FOOT ? part.from : part.from + over, to = part == InclinedBeltBlock.Part.TOP ? part.to : part.to + over;
+        double length = Math.sqrt(1 + (to - from) * (to - from));
+        BlockModelBuilder model = models().withExistingParent(name + (part == InclinedBeltBlock.Part.MIDDLE ? "" : "_" + part.getSerializedName()) + (down ? "_down" : ""), mcLoc("block/block"));
+        return model.texture("particle", modLoc("block/treated_planks")).texture("top", modLoc("block/" + top)).texture("side", modLoc("block/conveyor_belt_side"))
                 .texture("end", modLoc("block/conveyor_belt_end"))
-                .element().from(0, 5, 0).to(16, 8.7F, 16).rotation().origin(8, 8, 8).axis(Direction.Axis.X).angle(45).rescale(true).end().allFaces((face, builder) -> {
+                .element().from(0, 4.3F, 0).to(16, 8, 16).allFaces((face, builder) -> {
                     switch (face.getAxis()) {
                         case Y -> builder.texture("#top").uvs(0, 0, 16, 16).rotation(down ? ModelBuilder.FaceRotation.UPSIDE_DOWN : ModelBuilder.FaceRotation.ZERO);
                         case X -> builder.texture("#side").uvs(0, 8, 16, 12);
                         case Z -> builder.texture("#end").uvs(0, 8, 16, 12);
                     }
                 }).end()
+                .rootTransforms().origin(TransformationHelper.TransformOrigin.CENTER).scale(1, 1, (float) length).rotation((float) Math.toDegrees(Math.atan(to - from)), 0, 0, true)
+                .translation(0, (float) ((from + to) / 2 - 0.5), 0).end()
                 .transforms().transform(ItemDisplayContext.GUI).rotation(30, 135, 0).scale(0.55F).end().end();
     }
 
@@ -2594,6 +2603,31 @@ public class ModBlockStateProvider extends BlockStateProvider {
         paintedCart("diesel_locomotive_painted", "machine_casing");
     }
 
+    /** A cabin with a nose in three steps, and its coils along the sides. */
+    private void superconductingLocomotive() {
+        BlockModelBuilder model = part("superconducting_locomotive", "superconducting_paint").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
+                .texture("glass", mcLoc("block/black_concrete")).texture("coil", mcLoc("block/copper_block")).texture("lamp", mcLoc("block/glowstone")).texture("white", mcLoc("block/iron_block"));
+        cartFrame(model);
+        for (float x : new float[] {-0.1F, 14.6F}) {
+            largeBox(model, "#coil", x, 5, -1, x + 1.5F, 7, 5);
+            largeBox(model, "#coil", x, 5, 6, x + 1.5F, 7, 12);
+        }
+        largeBox(model, "#white", 2, 12, -1, 14, 13.5F, 2);
+        largeBox(model, "#white", 2, 12, 2, 14, 15.5F, 4);
+        largeBox(model, "#glass", 3, 13.5F, 1.8F, 13, 15, 2);
+        largeBox(model, "#white", 2, 12, 4, 14, 18, 11);
+        largeBox(model, "#glass", 3, 15.5F, 3.8F, 13, 17.2F, 4);
+        for (float x : new float[] {1.9F, 13.9F}) {
+            largeBox(model, "#glass", x, 15, 5.5F, x + 0.2F, 17, 10);
+        }
+        for (int x : new int[] {3, 11}) {
+            largeBox(model, "#lamp", x, 6, -2.2F, x + 2, 8, -2);
+        }
+        largeBox(model, "#dark", 4, 12, 12, 12, 12.1F, 17);
+        cartBody(part("superconducting_locomotive_body", "superconducting_paint"));
+        paintedCart("superconducting_locomotive_painted", "superconducting_paint");
+    }
+
     private void passengerCarriage() {
         carriage("passenger_carriage");
     }
@@ -3410,9 +3444,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(arm, "#iron", -16, 14, 4, -14, 16, 12);
         largeBox(arm, "#iron", 30, 14, 4, 32, 16, 12);
         box(part("steel_rope", "steel_block"), "#metal", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
-        BlockModelBuilder wheel = part("cable_car_wheel", "steel_block").texture("iron", mcLoc("block/iron_block")).texture("red", mcLoc("block/red_wool"));
-        largeBox(wheel, "#red", -14, 13.5F, 7, 30, 15.5F, 9);
-        largeBox(wheel, "#red", 7, 13.5F, -14, 9, 15.5F, 30);
+        BlockModelBuilder wheel = part("cable_car_wheel", "steel_block").texture("iron", mcLoc("block/iron_block"));
+        largeBox(wheel, "#metal", -14, 13.5F, 7, 30, 15.5F, 9);
+        largeBox(wheel, "#metal", 7, 13.5F, -14, 9, 15.5F, 30);
         for (int angle : new int[] {0, 45}) { // the rim, with eight sides
             for (float[] side : new float[][] {{-16, -1.5F, -13.5F, 17.5F}, {29.5F, -1.5F, 32, 17.5F}, {-1.5F, -16, 17.5F, -13.5F}, {-1.5F, 29.5F, 17.5F, 32}}) {
                 wheel.element().from(side[0], 13, side[1]).to(side[2], 16, side[3]).rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(angle).end()

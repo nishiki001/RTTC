@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** The same wind and speed as a windmill, so both can push the same shafts. In a thunderstorm it brakes instead of breaking something. */
 public class WindTurbineBlockEntity extends LargeRotorBlockEntity {
     /** In Nm, in clear weather, with nothing that takes any of it away. */
-    public static final int POWER = 10_000;
+    public static final int POWER = 5000;
     private static final int WIND_INTERVAL = 100;
 
     private WindRotor.State state = WindRotor.State.RUNNING;

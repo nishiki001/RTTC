@@ -1,243 +1,723 @@
 {
   "variants": {
-    "down=false,facing=east,speed=1,turning=false": {
+    "down=false,facing=east,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 90
+    },
+    "down=false,facing=east,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 90
     },
-    "down=false,facing=east,speed=1,turning=true": {
+    "down=false,facing=east,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow",
       "y": 90
     },
-    "down=false,facing=east,speed=2,turning=false": {
+    "down=false,facing=east,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 90
     },
-    "down=false,facing=east,speed=2,turning=true": {
+    "down=false,facing=east,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium",
       "y": 90
     },
-    "down=false,facing=east,speed=3,turning=false": {
+    "down=false,facing=east,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 90
     },
-    "down=false,facing=east,speed=3,turning=true": {
+    "down=false,facing=east,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 90
     },
-    "down=false,facing=east,speed=4,turning=false": {
+    "down=false,facing=east,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 90
     },
-    "down=false,facing=east,speed=4,turning=true": {
+    "down=false,facing=east,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 90
     },
-    "down=false,facing=north,speed=1,turning=false": {
+    "down=false,facing=east,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 90
+    },
+    "down=false,facing=east,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 90
+    },
+    "down=false,facing=north,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot"
+    },
+    "down=false,facing=north,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot"
+    },
+    "down=false,facing=north,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot"
+    },
+    "down=false,facing=north,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot"
+    },
+    "down=false,facing=north,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot"
+    },
+    "down=false,facing=north,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot"
+    },
+    "down=false,facing=north,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot"
+    },
+    "down=false,facing=north,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot"
+    },
+    "down=false,facing=north,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt"
     },
-    "down=false,facing=north,speed=1,turning=true": {
+    "down=false,facing=north,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow"
     },
-    "down=false,facing=north,speed=2,turning=false": {
+    "down=false,facing=north,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt"
     },
-    "down=false,facing=north,speed=2,turning=true": {
+    "down=false,facing=north,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium"
     },
-    "down=false,facing=north,speed=3,turning=false": {
+    "down=false,facing=north,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt"
     },
-    "down=false,facing=north,speed=3,turning=true": {
+    "down=false,facing=north,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast"
     },
-    "down=false,facing=north,speed=4,turning=false": {
+    "down=false,facing=north,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt"
     },
-    "down=false,facing=north,speed=4,turning=true": {
+    "down=false,facing=north,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast"
     },
-    "down=false,facing=south,speed=1,turning=false": {
+    "down=false,facing=north,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top"
+    },
+    "down=false,facing=north,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top"
+    },
+    "down=false,facing=north,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top"
+    },
+    "down=false,facing=north,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top"
+    },
+    "down=false,facing=north,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top"
+    },
+    "down=false,facing=north,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top"
+    },
+    "down=false,facing=north,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top"
+    },
+    "down=false,facing=north,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top"
+    },
+    "down=false,facing=south,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 180
+    },
+    "down=false,facing=south,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 180
     },
-    "down=false,facing=south,speed=1,turning=true": {
+    "down=false,facing=south,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow",
       "y": 180
     },
-    "down=false,facing=south,speed=2,turning=false": {
+    "down=false,facing=south,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 180
     },
-    "down=false,facing=south,speed=2,turning=true": {
+    "down=false,facing=south,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium",
       "y": 180
     },
-    "down=false,facing=south,speed=3,turning=false": {
+    "down=false,facing=south,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 180
     },
-    "down=false,facing=south,speed=3,turning=true": {
+    "down=false,facing=south,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 180
     },
-    "down=false,facing=south,speed=4,turning=false": {
+    "down=false,facing=south,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 180
     },
-    "down=false,facing=south,speed=4,turning=true": {
+    "down=false,facing=south,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 180
     },
-    "down=false,facing=west,speed=1,turning=false": {
+    "down=false,facing=south,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 180
+    },
+    "down=false,facing=south,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 180
+    },
+    "down=false,facing=west,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot",
+      "y": 270
+    },
+    "down=false,facing=west,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 270
     },
-    "down=false,facing=west,speed=1,turning=true": {
+    "down=false,facing=west,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow",
       "y": 270
     },
-    "down=false,facing=west,speed=2,turning=false": {
+    "down=false,facing=west,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 270
     },
-    "down=false,facing=west,speed=2,turning=true": {
+    "down=false,facing=west,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium",
       "y": 270
     },
-    "down=false,facing=west,speed=3,turning=false": {
+    "down=false,facing=west,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 270
     },
-    "down=false,facing=west,speed=3,turning=true": {
+    "down=false,facing=west,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 270
     },
-    "down=false,facing=west,speed=4,turning=false": {
+    "down=false,facing=west,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt",
       "y": 270
     },
-    "down=false,facing=west,speed=4,turning=true": {
+    "down=false,facing=west,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast",
       "y": 270
     },
-    "down=true,facing=east,speed=1,turning=false": {
+    "down=false,facing=west,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top",
+      "y": 270
+    },
+    "down=false,facing=west,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top",
+      "y": 270
+    },
+    "down=true,facing=east,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 90
     },
-    "down=true,facing=east,speed=1,turning=true": {
+    "down=true,facing=east,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow_down",
       "y": 90
     },
-    "down=true,facing=east,speed=2,turning=false": {
+    "down=true,facing=east,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 90
     },
-    "down=true,facing=east,speed=2,turning=true": {
+    "down=true,facing=east,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium_down",
       "y": 90
     },
-    "down=true,facing=east,speed=3,turning=false": {
+    "down=true,facing=east,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 90
     },
-    "down=true,facing=east,speed=3,turning=true": {
+    "down=true,facing=east,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
       "y": 90
     },
-    "down=true,facing=east,speed=4,turning=false": {
+    "down=true,facing=east,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 90
     },
-    "down=true,facing=east,speed=4,turning=true": {
+    "down=true,facing=east,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
       "y": 90
     },
-    "down=true,facing=north,speed=1,turning=false": {
+    "down=true,facing=east,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 90
+    },
+    "down=true,facing=east,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
+      "y": 90
+    },
+    "down=true,facing=north,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down"
+    },
+    "down=true,facing=north,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down"
+    },
+    "down=true,facing=north,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt_down"
     },
-    "down=true,facing=north,speed=1,turning=true": {
+    "down=true,facing=north,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow_down"
     },
-    "down=true,facing=north,speed=2,turning=false": {
+    "down=true,facing=north,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt_down"
     },
-    "down=true,facing=north,speed=2,turning=true": {
+    "down=true,facing=north,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium_down"
     },
-    "down=true,facing=north,speed=3,turning=false": {
+    "down=true,facing=north,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt_down"
     },
-    "down=true,facing=north,speed=3,turning=true": {
+    "down=true,facing=north,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down"
     },
-    "down=true,facing=north,speed=4,turning=false": {
+    "down=true,facing=north,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt_down"
     },
-    "down=true,facing=north,speed=4,turning=true": {
+    "down=true,facing=north,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down"
     },
-    "down=true,facing=south,speed=1,turning=false": {
+    "down=true,facing=north,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down"
+    },
+    "down=true,facing=north,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top_down"
+    },
+    "down=true,facing=north,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down"
+    },
+    "down=true,facing=north,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top_down"
+    },
+    "down=true,facing=north,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down"
+    },
+    "down=true,facing=north,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down"
+    },
+    "down=true,facing=north,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down"
+    },
+    "down=true,facing=north,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down"
+    },
+    "down=true,facing=south,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 180
     },
-    "down=true,facing=south,speed=1,turning=true": {
+    "down=true,facing=south,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow_down",
       "y": 180
     },
-    "down=true,facing=south,speed=2,turning=false": {
+    "down=true,facing=south,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 180
     },
-    "down=true,facing=south,speed=2,turning=true": {
+    "down=true,facing=south,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium_down",
       "y": 180
     },
-    "down=true,facing=south,speed=3,turning=false": {
+    "down=true,facing=south,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 180
     },
-    "down=true,facing=south,speed=3,turning=true": {
+    "down=true,facing=south,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
       "y": 180
     },
-    "down=true,facing=south,speed=4,turning=false": {
+    "down=true,facing=south,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 180
     },
-    "down=true,facing=south,speed=4,turning=true": {
+    "down=true,facing=south,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
       "y": 180
     },
-    "down=true,facing=west,speed=1,turning=false": {
+    "down=true,facing=south,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 180
+    },
+    "down=true,facing=south,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
+      "y": 180
+    },
+    "down=true,facing=west,part=foot,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=foot,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_foot_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=middle,speed=1,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 270
     },
-    "down=true,facing=west,speed=1,turning=true": {
+    "down=true,facing=west,part=middle,speed=1,turning=true": {
       "model": "rttc:block/inclined_belt_slow_down",
       "y": 270
     },
-    "down=true,facing=west,speed=2,turning=false": {
+    "down=true,facing=west,part=middle,speed=2,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 270
     },
-    "down=true,facing=west,speed=2,turning=true": {
+    "down=true,facing=west,part=middle,speed=2,turning=true": {
       "model": "rttc:block/inclined_belt_medium_down",
       "y": 270
     },
-    "down=true,facing=west,speed=3,turning=false": {
+    "down=true,facing=west,part=middle,speed=3,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 270
     },
-    "down=true,facing=west,speed=3,turning=true": {
+    "down=true,facing=west,part=middle,speed=3,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
       "y": 270
     },
-    "down=true,facing=west,speed=4,turning=false": {
+    "down=true,facing=west,part=middle,speed=4,turning=false": {
       "model": "rttc:block/inclined_belt_down",
       "y": 270
     },
-    "down=true,facing=west,speed=4,turning=true": {
+    "down=true,facing=west,part=middle,speed=4,turning=true": {
       "model": "rttc:block/inclined_belt_fast_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=1,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=1,turning=true": {
+      "model": "rttc:block/inclined_belt_slow_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=2,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=2,turning=true": {
+      "model": "rttc:block/inclined_belt_medium_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=3,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=3,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=4,turning=false": {
+      "model": "rttc:block/inclined_belt_top_down",
+      "y": 270
+    },
+    "down=true,facing=west,part=top,speed=4,turning=true": {
+      "model": "rttc:block/inclined_belt_fast_top_down",
       "y": 270
     }
   }

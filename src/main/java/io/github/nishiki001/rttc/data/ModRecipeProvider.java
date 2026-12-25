@@ -1129,6 +1129,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("RRR").pattern("XXX").pattern("RRR")
                 .define('R', ModItems.STEEL_RAIL).define('X', ModItems.SUPERCONDUCTING_CABLE)
                 .unlockedBy("has_superconducting_cable", has(ModItems.SUPERCONDUCTING_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.SUPERCONDUCTING_LOCOMOTIVE)
+                .pattern("TTC").pattern("XWX").pattern("TMT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT).define('X', ModItems.SUPERCONDUCTING_CABLE).define('W', ModBlocks.SUPERCONDUCTING_WINDING).define('M', Items.MINECART)
+                .unlockedBy("has_superconducting_cable", has(ModItems.SUPERCONDUCTING_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAGLEV_FEEDER)
                 .pattern("SXS").pattern("KMK").pattern("SXS")
                 .define('S', ModTags.STEEL_PLATES).define('X', ModItems.SUPERCONDUCTING_CABLE).define('K', ModItems.COPPER_COIL).define('M', ModItems.MACHINE_CASING)

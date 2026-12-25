@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** What a {@link PanelMenu} shows at the moment. Levels are in pixels. */
-public record PanelPayload(int containerId, Component status, List<Gauge> gauges, List<Graph> graphs, int progress, List<Component> buttons) implements CustomPacketPayload {
+public record PanelPayload(int containerId, Component status, List<Gauge> gauges, List<Graph> graphs, int progress, List<Component> buttons, List<Integer> numbers) implements CustomPacketPayload {
     /** data colours a potion. Not a FluidStack, because two of the same aren't equal, and then it would be sent all the time. */
     public record Gauge(Panel.Look look, Holder<Fluid> fluid, DataComponentPatch data, int level, Component text) {
         private static final StreamCodec<RegistryFriendlyByteBuf, Gauge> CODEC = StreamCodec.composite(NeoForgeStreamCodecs.enumCodec(Panel.Look.class), Gauge::look,
@@ -44,10 +44,22 @@ public record PanelPayload(int containerId, Component status, List<Gauge> gauges
         private static final StreamCodec<ByteBuf, Line> CODEC = StreamCodec.composite(ByteBufCodecs.INT, Line::color, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), Line::heights, Line::new);
     }
 
+    /** The player has typed a number. */
+    public record Typed(int containerId, int number, int value) implements CustomPacketPayload {
+        public static final Type<Typed> TYPE = new Type<>(RTTC.id("panel_number"));
+        private static final StreamCodec<ByteBuf, Typed> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Typed::containerId, ByteBufCodecs.VAR_INT, Typed::number, ByteBufCodecs.INT, Typed::value, Typed::new);
+
+        @Override
+        public Type<Typed> type() {
+            return TYPE;
+        }
+    }
+
     public static final Type<PanelPayload> TYPE = new Type<>(RTTC.id("panel"));
     private static final StreamCodec<RegistryFriendlyByteBuf, List<Gauge>> GAUGES = Gauge.CODEC.apply(ByteBufCodecs.list());
     private static final StreamCodec<RegistryFriendlyByteBuf, List<Graph>> GRAPHS = Graph.CODEC.apply(ByteBufCodecs.list());
     private static final StreamCodec<RegistryFriendlyByteBuf, List<Component>> TEXTS = ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list());
+    private static final StreamCodec<ByteBuf, List<Integer>> NUMBERS = ByteBufCodecs.INT.apply(ByteBufCodecs.list());
     /** By hand, because composite only takes six parts. */
     static final StreamCodec<RegistryFriendlyByteBuf, PanelPayload> CODEC = StreamCodec.of((buffer, panel) -> {
         buffer.writeVarInt(panel.containerId);
@@ -56,13 +68,18 @@ public record PanelPayload(int containerId, Component status, List<Gauge> gauges
         GRAPHS.encode(buffer, panel.graphs);
         buffer.writeVarInt(panel.progress);
         TEXTS.encode(buffer, panel.buttons);
+        NUMBERS.encode(buffer, panel.numbers);
     }, buffer -> new PanelPayload(buffer.readVarInt(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buffer), GAUGES.decode(buffer), GRAPHS.decode(buffer), buffer.readVarInt(),
-            TEXTS.decode(buffer)));
+            TEXTS.decode(buffer), NUMBERS.decode(buffer)));
 
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(TYPE, CODEC, (payload, context) -> {
             if (context.player().containerMenu instanceof PanelMenu menu && menu.containerId == payload.containerId) {
                 menu.show(payload);
+            }
+        }).playToServer(Typed.TYPE, Typed.CODEC, (typed, context) -> {
+            if (context.player().containerMenu instanceof PanelMenu menu && menu.containerId == typed.containerId) {
+                menu.setNumber(context.player(), typed.number, typed.value);
             }
         });
     }

@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.client;
 
-import net.minecraft.util.Mth;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.PanelMenu;
@@ -9,16 +8,20 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /** Of every {@link io.github.nishiki001.rttc.machine.Panelled} machine. Drawn from parts, by scripts/art/electric.py. */
 public class PanelScreen extends MachineScreen<PanelMenu> {
@@ -29,9 +32,12 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     private static final int MARK = 0xFFF0D060, GRID = 10, GRID_COLOR = 0xFF2E343E;
     private static final int PICTURE = 0x503070C0;
     private static final float SMALL = 0.75F;
-    private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18;
+    private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18, NUMBER_H = 16, DIGITS = 8;
 
     private final List<Button> buttons = new ArrayList<>();
+    private final List<EditBox> numbers = new ArrayList<>();
+    /** What the server knows, or null before it has told. */
+    private Integer[] known;
 
     public PanelScreen(PanelMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, BACKGROUND);
@@ -49,11 +55,59 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
             this.buttons.add(addRenderableWidget(Button.builder(Component.empty(), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id))
                     .bounds(this.leftPos + MARGIN + i % columns * width, this.topPos + this.menu.buttonsY() + i / columns * PanelMenu.BUTTONS, width - 2, BUTTON_H).build()));
         }
+        addNumbers();
+    }
+
+    private int numberX(int number) {
+        return MARGIN + number * (this.imageWidth - 2 * MARGIN + 2) / Math.max(1, this.menu.numbers);
+    }
+
+    private void addNumbers() {
+        this.numbers.clear();
+        this.known = new Integer[this.menu.numbers];
+        for (int i = 0; i < this.menu.numbers; i++) {
+            int id = i, left = numberX(i) + this.font.width(this.menu.numberLabel(i)) + 4;
+            EditBox box = new EditBox(this.font, this.leftPos + left, this.topPos + this.menu.numbersY() + 1, numberX(i + 1) - 4 - left, NUMBER_H, this.menu.numberLabel(i));
+            box.setFilter(text -> text.matches("-?\\d{0," + DIGITS + "}"));
+            box.setResponder(text -> typed(id, text));
+            this.numbers.add(addRenderableWidget(box));
+        }
+    }
+
+    private void typed(int number, String text) {
+        if (this.known[number] == null || text.isEmpty() || text.equals("-") || Integer.parseInt(text) == this.known[number]) {
+            return;
+        }
+        this.known[number] = Integer.parseInt(text);
+        PacketDistributor.sendToServer(new PanelPayload.Typed(this.menu.containerId, number, this.known[number]));
+    }
+
+    /** Never while the player types, because the answer comes later. */
+    private void showNumbers(PanelPayload shown) {
+        for (int i = 0; i < this.numbers.size(); i++) {
+            if (!shown.numbers().get(i).equals(this.known[i]) && !(this.numbers.get(i).isFocused() && this.known[i] != null)) {
+                this.known[i] = shown.numbers().get(i);
+                this.numbers.get(i).setValue(this.known[i].toString());
+            }
+        }
+    }
+
+    /** Or a digit would swap items, and a letter close the screen. */
+    @Override
+    public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB && getFocused() instanceof EditBox box && box.canConsumeInput()) {
+            box.keyPressed(key, scanCode, modifiers);
+            return true;
+        }
+        return super.keyPressed(key, scanCode, modifiers);
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         PanelPayload shown = this.menu.shown();
+        if (shown != null) {
+            showNumbers(shown);
+        }
         for (int i = 0; shown != null && i < this.buttons.size(); i++) {
             this.buttons.get(i).setMessage(shown.buttons().get(i));
         }
@@ -162,6 +216,9 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
+        for (int i = 0; i < this.menu.numbers; i++) {
+            g.drawString(this.font, this.menu.numberLabel(i), numberX(i), this.menu.numbersY() + 5, TITLE, false);
+        }
         if (this.menu.shown() != null) {
             List<FormattedCharSequence> lines = this.font.split(this.menu.shown().status(), this.imageWidth - 2 * MARGIN);
             for (int i = 0; i < Math.min(LINES, lines.size()); i++) {

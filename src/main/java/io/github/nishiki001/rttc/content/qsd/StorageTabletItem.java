@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import io.github.nishiki001.rttc.registry.ModMenus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
@@ -89,7 +90,7 @@ public class StorageTabletItem extends ChargedItem {
                 EnergyItem.drain(stack, OPENING);
             }
             UUID id = stack.get(ModDataComponents.STORE);
-            player.openMenu(new SimpleMenuProvider((menu, inventory, user) -> new DeskMenu(menu, inventory, new Held(id, hand)), stack.getHoverName()));
+            player.openMenu(new SimpleMenuProvider((menu, inventory, user) -> new DeskMenu(ModMenus.QUANTUM_STORAGE.get(), menu, inventory, new Held(id, hand)), stack.getHoverName()));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

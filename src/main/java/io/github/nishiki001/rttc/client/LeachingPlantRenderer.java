@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
 
 /** The acid behind the glass, and the rake that turns in it. */
 final class LeachingPlantRenderer extends MovingPartRenderer<LeachingPlantBlockEntity> {
-    private static final int ACID = 0xD6DC3C, WHITE = 0xFFFFFF, STEEL = 0x9098A4;
+    private static final int ACID = 0xA9B08A, WHITE = 0xFFFFFF, STEEL = 0x9098A4;
     /** In blocks: from the floor up to the rim, how high the acid is when the basin is full, and how far it stays away from the glass. */
     private static final double RIM = 2, FULL = 1.8, GAP = 0.02;
     /** From the middle: the basin where it is widest and where it is narrow. */

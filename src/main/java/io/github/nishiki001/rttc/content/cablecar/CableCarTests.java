@@ -98,18 +98,14 @@ public final class CableCarTests {
             }
             h.assertFalse(car.board(cows[4]), "but not for a fifth");
             h.assertTrue(station.demand() == CableCarStationBlockEntity.POWER, "needs power now");
-            h.runAfterDelay(CableCar.WAIT + 14, () -> {
-                h.assertTrue(h.relativeVec(car.position()).y > START.getY() - 0.5 && station.waiting() != car, "on its way up, is at " + h.relativeVec(car.position()));
-            });
-            h.runAfterDelay(CableCar.WAIT + 60, () -> h.succeedWhen(() -> {
+            h.startSequence().thenWaitUntil(() -> h.assertTrue(h.relativeVec(car.position()).y > START.getY() - 0.5 && station.waiting() != car, "should go up, is at " + h.relativeVec(car.position()))).thenWaitUntil(() -> {
                 h.assertTrue(car.isRemoved() && !cows[0].isPassenger(), "should have arrived, is at " + h.relativeVec(car.position()));
                 for (int i = 0; i < 4; i++) {
                     Vec3 place = h.relativeVec(cows[i].position());
                     h.assertTrue(place.distanceTo(END.below(2).getBottomCenter()) < 5 && cows[i].getHealth() == cows[i].getMaxHealth(), "cow " + i + " should be there, is at " + place);
                 }
                 h.assertTrue(station.demand() == 0 && station.waiting() != null, "rests again, with a new one");
-                clear(h);
-            }));
+            }).thenExecute(() -> clear(h)).thenSucceed();
         });
     }
 

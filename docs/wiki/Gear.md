@@ -164,6 +164,8 @@ A pickaxe and shovel in one, faster than diamond, and it never breaks. It digs w
 
 It runs on steam: right-click a [boiler](Steam.md) that has pressure. A full drill holds 4000 mB, enough for **400 blocks**. Without steam it is no better than your hand.
 
+**3 x 3:** sneak and right-click, and it digs nine blocks at once, half as fast. Each of them costs steam. Only what it can dig, nothing much harder than the block in the middle, and never a chest or a machine. Sneak while you dig for just one. The [Electric Drill](#electric-drill) does the same.
+
 ## Steam Whistle
 
 Put it on top of a boiler or a fluid pipe with steam. Right-click it or give it a redstone signal to blow it; you can hear it 96 blocks away. Sneak and right-click to tune it: there are
@@ -194,7 +196,7 @@ carries electricity to a place without cables.
 
 ## Electric Drill
 
-Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. A full one holds 50 kJ, enough for **500 blocks**.
+Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. A full one holds 50 kJ, enough for **500 blocks**. It also digs [3 x 3](#rock-drill).
 
 ## Chainsaw
 

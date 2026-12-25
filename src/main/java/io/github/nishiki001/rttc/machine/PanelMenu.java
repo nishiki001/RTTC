@@ -28,7 +28,7 @@ public final class PanelMenu extends MachineMenu {
 
     /** Wider than WIDTH if it shows a lot. */
     public final int imageWidth;
-    public final int gauges, graphs, buttons, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
+    public final int gauges, graphs, buttons, numbers, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
     private final BlockEntity machine;
     private final Player player;
     private final Panel panel = new Panel();
@@ -48,6 +48,7 @@ public final class PanelMenu extends MachineMenu {
         this.gauges = this.panel.gauges.size();
         this.graphs = this.panel.graphs.size();
         this.buttons = this.panel.buttons.size();
+        this.numbers = this.panel.numbers.size();
         int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = columns(this.panel.pictures), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
         int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + (pictures > 0 ? 18 * pictures + GAP : 0);
         int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
@@ -64,7 +65,7 @@ public final class PanelMenu extends MachineMenu {
         this.firstPicture = this.slots.size();
         addPlaces(this.panel.pictures, copies, client, false, x + arrow + 18 * out + (out > 0 ? GAP : 0));
         this.ownSlots = this.slots.size();
-        this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * buttonRows() + PLAYER;
+        this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * (buttonRows() + (this.numbers > 0 ? 1 : 0)) + PLAYER;
         addPlayerSlots(inventory, this.panel.inputs.size(), 8 + (this.imageWidth - WIDTH) / 2, this.imageHeight - 82);
     }
 
@@ -114,6 +115,22 @@ public final class PanelMenu extends MachineMenu {
         return this.imageHeight - PLAYER - BUTTONS * buttonRows();
     }
 
+    /** The row above the buttons. */
+    public int numbersY() {
+        return buttonsY() - BUTTONS;
+    }
+
+    public Component numberLabel(int number) {
+        return this.panel.numbers.get(number).label();
+    }
+
+    /** On the server. */
+    public void setNumber(Player player, int number, int value) {
+        if (number >= 0 && number < this.numbers && stillValid(player)) {
+            this.panel.numbers.get(number).set().accept(value);
+        }
+    }
+
     /** With more than fit beside each other, they are spread over several rows. */
     public int buttonRows() {
         return Mth.positiveCeilDiv(this.buttons, BUTTONS_IN_ROW);
@@ -134,7 +151,8 @@ public final class PanelMenu extends MachineMenu {
                 this.panel.gauges.stream().map(g -> new PanelPayload.Gauge(g.look(), g.fluid().get(), steps(g.level().getAsDouble(), GAUGE_H), g.text().get())).toList(),
                 this.panel.graphs.stream().map(Supplier::get).map(g -> new PanelPayload.Graph(g.value(), g.text(), g.mark() < 0 ? -1 : steps(g.mark(), GAUGE_H),
                         g.lines().stream().map(l -> new PanelPayload.Line(l.color(), Arrays.stream(l.heights()).mapToObj(v -> steps(v, GAUGE_H)).toList())).toList())).toList(),
-                this.panel.progress == null ? 0 : steps(this.panel.progress.getAsDouble(), ARROW_W), this.panel.buttons.stream().map(b -> b.text().get()).toList());
+                this.panel.progress == null ? 0 : steps(this.panel.progress.getAsDouble(), ARROW_W), this.panel.buttons.stream().map(b -> b.text().get()).toList(),
+                this.panel.numbers.stream().map(n -> n.value().getAsInt()).toList());
     }
 
     /** In pixels, so that it isn't sent for a change that nobody can see. */

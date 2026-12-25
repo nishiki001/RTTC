@@ -62,22 +62,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -128,22 +118,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -194,22 +174,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -260,22 +230,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -326,22 +286,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -392,22 +342,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -458,22 +398,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -524,22 +454,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -590,22 +510,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -656,22 +566,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -722,22 +622,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -788,22 +678,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -854,22 +734,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -920,22 +790,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -986,22 +846,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     },
@@ -1052,22 +902,12 @@
       },
       "from": [
         0,
-        5,
+        4.3,
         0
       ],
-      "rotation": {
-        "angle": 45.0,
-        "axis": "x",
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "rescale": true
-      },
       "to": [
         16,
-        8.7,
+        8,
         16
       ]
     }
@@ -1077,5 +917,24 @@
     "particle": "rttc:block/treated_planks",
     "side": "rttc:block/conveyor_belt_side",
     "top": "rttc:block/conveyor_belt_top"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": [
+      0.38268346,
+      0.0,
+      0.0,
+      0.9238795
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.4142135
+    ],
+    "translation": [
+      0.0,
+      0.0625,
+      0.0
+    ]
   }
 }

@@ -4,12 +4,14 @@ import io.github.nishiki001.rttc.kinetic.KineticBlock;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -17,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -35,12 +39,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A {@link ConveyorBeltBlock} that rises by one block, up or down. The next one of a slope lies diagonally above it. Whoever stands on it climbs steps
- * so low that nobody notices them; items can't climb, so they are guided along the slope.
+ * so low that nobody notices them; items can't climb, so they are guided along the slope. Where a flat belt lies before or behind it, it rises only by
+ * half, from or to the top of that.
  */
 public class InclinedBeltBlock extends KineticBlock {
     /** Uphill, whichever way it runs. */
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty DOWN = BooleanProperty.create("down");
+    public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     /** The most of a slope that is turned around at once, each way. */
     private static final int LONGEST = 64;
     private static final int STEPS = 8;
@@ -53,33 +59,61 @@ public class InclinedBeltBlock extends KineticBlock {
     /** Of an item: its gravity, what the air leaves of its speed in a tick, and how fast it gets back to the slope. */
     private static final double GRAVITY = 0.04, AIR = 0.98, STRAIGHTEN = 0.25;
     private static final VoxelShape FLOOR = Block.box(0, 0, 0, 16, 1, 16);
-    private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
+    private static final Map<Part, Map<Direction, VoxelShape>> SHAPES = new EnumMap<>(Part.class);
+
+    /** How high a belt starts and ends, in blocks. */
+    public enum Part implements StringRepresentable {
+        MIDDLE(0, 1), FOOT(0.5, 1), TOP(0, 0.5);
+
+        public final double from, to;
+
+        Part(double from, double to) {
+            this.from = from;
+            this.to = to;
+        }
+
+        /** along goes from 0 to 1, uphill. */
+        double height(double along) {
+            return this.from + (this.to - this.from) * along;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
 
     static {
-        for (Direction facing : Direction.Plane.HORIZONTAL) {
-            VoxelShape shape = Shapes.empty();
-            for (int step = 0; step < STEPS; step++) {
-                double from = 16.0 * step / STEPS, top = from + 1;
-                shape = Shapes.or(shape, switch (facing) {
-                    case NORTH -> Block.box(0, 0, 0, 16, top, 16 - from);
-                    case SOUTH -> Block.box(0, 0, from, 16, top, 16);
-                    case WEST -> Block.box(0, 0, 0, 16 - from, top, 16);
-                    default -> Block.box(from, 0, 0, 16, top, 16);
-                });
-            }
-            SHAPES.put(facing, shape);
+        for (Part part : Part.values()) {
+            Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+            Direction.Plane.HORIZONTAL.forEach(facing -> shapes.put(facing, shape(part, facing)));
+            SHAPES.put(part, shapes);
         }
+    }
+
+    private static VoxelShape shape(Part part, Direction facing) {
+        VoxelShape shape = Shapes.empty();
+        for (int step = 0; step < STEPS; step++) {
+            double from = 16.0 * step / STEPS, top = 16 * part.height((double) step / STEPS) + 1;
+            shape = Shapes.or(shape, switch (facing) {
+                case NORTH -> Block.box(0, 0, 0, 16, top, 16 - from);
+                case SOUTH -> Block.box(0, 0, from, 16, top, 16);
+                case WEST -> Block.box(0, 0, 0, 16 - from, top, 16);
+                default -> Block.box(from, 0, 0, 16, top, 16);
+            });
+        }
+        return shape;
     }
 
     public InclinedBeltBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOWN, false).setValue(SPEED, 1));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOWN, false).setValue(PART, Part.MIDDLE).setValue(SPEED, 1));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, DOWN, SPEED);
+        builder.add(FACING, DOWN, PART, SPEED);
     }
 
     @Override
@@ -104,7 +138,7 @@ public class InclinedBeltBlock extends KineticBlock {
         return state.is(this) && state.getValue(FACING) == facing;
     }
 
-    /** The rest of the slope, and the belt that it runs down to. */
+    /** The rest of the slope. */
     @Override
     public List<BlockPos> farParts(BlockPos pos, BlockState state, Function<BlockPos, BlockState> loaded) {
         Direction facing = state.getValue(FACING);
@@ -114,7 +148,7 @@ public class InclinedBeltBlock extends KineticBlock {
         if (up == null || isSlope(up, facing)) {
             parts.add(above);
         }
-        if (down == null || isSlope(down, facing) || down.getBlock() instanceof ConveyorBeltBlock && down.getValue(ConveyorBeltBlock.FACING) == facing.getOpposite()) {
+        if (down == null || isSlope(down, facing)) {
             parts.add(below);
         }
         return parts;
@@ -131,15 +165,31 @@ public class InclinedBeltBlock extends KineticBlock {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             BlockState below = context.getLevel().getBlockState(below(context.getClickedPos(), facing));
             if (isSlope(below, facing)) {
-                return defaultBlockState().setValue(FACING, facing).setValue(DOWN, below.getValue(DOWN));
+                return fitted(defaultBlockState().setValue(FACING, facing).setValue(DOWN, below.getValue(DOWN)), context.getLevel(), context.getClickedPos());
             }
         }
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
+        return fitted(defaultBlockState().setValue(FACING, context.getHorizontalDirection()), context.getLevel(), context.getClickedPos());
+    }
+
+    /** To the flat belts at its ends. */
+    private static BlockState fitted(BlockState state, BlockGetter level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        return state.setValue(PART, isFlat(level, pos.relative(facing, -1)) ? Part.FOOT : isFlat(level, pos.relative(facing)) ? Part.TOP : Part.MIDDLE);
+    }
+
+    private static boolean isFlat(BlockGetter level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof ConveyorBeltBlock;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+        BlockState updated = super.updateShape(state, side, neighbour, level, pos, neighbourPos);
+        return updated.is(this) && side.getAxis() == state.getValue(FACING).getAxis() ? fitted(updated, level, pos) : updated;
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES.get(state.getValue(FACING));
+        return SHAPES.get(state.getValue(PART)).get(state.getValue(FACING));
     }
 
     @Override
@@ -159,7 +209,7 @@ public class InclinedBeltBlock extends KineticBlock {
         double speed = ConveyorBeltBlock.SPEED_PER_RAD * state.getValue(SPEED);
         if (entity instanceof ItemEntity item) {
             if (pos.equals(item.blockPosition())) {
-                guide(level, pos, uphill, ahead, speed, item);
+                guide(level, pos, state.getValue(PART), uphill, ahead, speed, item);
             }
         } else if (entity.onGround() && carries(level, pos, uphill, entity)) {
             ConveyorBeltBlock.push(level, BlockPos.containing(entity.position().add(0, -0.5, 0)), ahead, speed, entity);
@@ -173,10 +223,10 @@ public class InclinedBeltBlock extends KineticBlock {
                 && !(entity.getBoundingBox().intersects(new AABB(above)) && isSlope(level.getBlockState(above), uphill));
     }
 
-    private void guide(Level level, BlockPos pos, Direction uphill, Direction ahead, double speed, ItemEntity item) {
+    private void guide(Level level, BlockPos pos, Part part, Direction uphill, Direction ahead, double speed, ItemEntity item) {
         Vec3 fromMiddle = item.position().subtract(Vec3.atBottomCenterOf(pos));
         double along = fromMiddle.x * uphill.getStepX() + fromMiddle.z * uphill.getStepZ() + 0.5; // from 0 to 1
-        double height = along + (ahead == uphill ? speed : -speed) + OVER;
+        double height = part.height(along + (ahead == uphill ? speed : -speed)) + OVER;
         double gone = ahead == uphill ? along : 1 - along;
         if (gone > AT_END && !isSlope(level.getBlockState(ahead == uphill ? above(pos, uphill) : below(pos, uphill)), uphill)) {
             BlockPos next = pos.relative(ahead);

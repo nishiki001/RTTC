@@ -284,6 +284,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEAM_CANNON.get());
                         out.accept(ModItems.LOCOMOTIVE.get());
                         out.accept(ModItems.DIESEL_LOCOMOTIVE.get());
+                        out.accept(ModItems.SUPERCONDUCTING_LOCOMOTIVE.get());
                         out.accept(ModItems.COPPER_COIL.get());
                         out.accept(ModItems.CIRCUIT.get());
                         out.accept(ModItems.MACHINE_CASING.get());

@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.compat.jei;
 
 import io.github.nishiki001.rttc.content.desk.DeskMenu;
 import io.github.nishiki001.rttc.content.desk.DeskPayloads;
-import io.github.nishiki001.rttc.registry.ModMenus;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -26,9 +25,11 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Lets the server lay out the recipe from the stores, which JEI knows nothing of. */
 final class DeskTransfer implements IRecipeTransferHandler<DeskMenu, RecipeHolder<CraftingRecipe>> {
     private final IRecipeTransferHandlerHelper helper;
+    private final MenuType<DeskMenu> type;
 
-    DeskTransfer(IRecipeTransferHandlerHelper helper) {
+    DeskTransfer(IRecipeTransferHandlerHelper helper, MenuType<DeskMenu> type) {
         this.helper = helper;
+        this.type = type;
     }
 
     @Override
@@ -38,7 +39,7 @@ final class DeskTransfer implements IRecipeTransferHandler<DeskMenu, RecipeHolde
 
     @Override
     public Optional<MenuType<DeskMenu>> getMenuType() {
-        return Optional.of(ModMenus.STORE_DESK.get());
+        return Optional.of(this.type);
     }
 
     @Override

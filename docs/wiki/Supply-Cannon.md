@@ -1,6 +1,6 @@
 # Supply Cannon
 
-**Building far away and out of iron?** Light a flare, and six seconds later the cannon at home has shot you up to nine stacks, however far away you are.
+**Building far away and out of iron?** Light a flare or type in a place, and six seconds later the cannon at home has shot you up to nine stacks, however far away you are.
 
 ![The cannon shoots](images/supply_cannon.png)
 
@@ -31,6 +31,12 @@ When it is loaded and charged, rings of light climb around the coils.
 3. Stand back. The pod comes down on the flare.
 
 Can't the cannon shoot? Then the flare stays in your hand and tells you why.
+
+## Shooting without a Flare
+
+![Type in where it should go](images/supply_cannon_screen.png)
+
+Type **X and Z** on the screen of the cannon and press **Shoot at X, Z**. It needs no flare, and nobody has to be there: the pod waits on top of whatever is at that place, on a roof or a tree too. F3 shows where you stand.
 
 ![The pod has landed](images/supply_pod.png)
 

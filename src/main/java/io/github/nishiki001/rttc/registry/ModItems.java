@@ -597,6 +597,7 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> NUCLEAR = List.of(RAW_URANIUM, CRUSHED_URANIUM, URANIUM_INGOT, EMPTY_FUEL_ROD, FUEL_ROD, COOLANT_CHANNEL, NEUTRON_REFLECTOR, BRONZE_ROTOR, STEEL_ROTOR, TITANIUM_ROTOR);
     public static final DeferredItem<CartItem> TUNNEL_BORE = ModRegistries.ITEMS.registerItem("tunnel_bore", p -> new CartItem(ModEntities.TUNNEL_BORE, p));
     public static final DeferredItem<CartItem> LOCOMOTIVE = ModRegistries.ITEMS.registerItem("locomotive", p -> new CartItem(ModEntities.LOCOMOTIVE, p));
+    public static final DeferredItem<CartItem> SUPERCONDUCTING_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("superconducting_locomotive", p -> new CartItem(ModEntities.SUPERCONDUCTING_LOCOMOTIVE, p));
     public static final DeferredItem<CartItem> DIESEL_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("diesel_locomotive", p -> new CartItem(ModEntities.DIESEL_LOCOMOTIVE, p));
 
     /** Ground bark; turns rotten flesh into leather. */

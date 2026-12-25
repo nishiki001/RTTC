@@ -1,9 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.registries.DeferredItem;
 import com.mojang.authlib.GameProfile;
-import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -12,6 +9,7 @@ import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlock;
 import io.github.nishiki001.rttc.content.steam.WhistleBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -70,6 +68,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
@@ -83,6 +82,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
 
 /** Backpack, diving helmet, rock drill and steam whistle. */
@@ -207,6 +207,63 @@ public final class GearTests {
         h.assertTrue(drill.isCorrectToolForDrops(obsidian), "is as good as diamond");
         drill.getItem().mineBlock(drill, h.getLevel(), obsidian, h.absolutePos(BlockPos.ZERO), player);
         h.assertTrue(EnergyItem.energy(drill) == ElectricToolItem.CAPACITY - ElectricToolItem.PER_BLOCK, "a block costs energy");
+        h.succeed();
+    }
+
+    /** A wall of stone with other things in it, seen from the south. */
+    private static ServerPlayer wall(GameTestHelper h, ItemStack drill) {
+        BlockPos.betweenClosed(new BlockPos(2, 2, 2), new BlockPos(4, 4, 3)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        h.setBlock(new BlockPos(2, 2, 3), Blocks.OBSIDIAN);
+        h.setBlock(new BlockPos(4, 2, 3), Blocks.FURNACE);
+        h.setBlock(new BlockPos(2, 4, 3), Blocks.OAK_PLANKS);
+        ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "miner"));
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(3.5, 2, 6)));
+        player.setYRot(180);
+        player.setXRot(0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, drill);
+        player.setShiftKeyDown(true);
+        drill.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(false);
+        return player;
+    }
+
+    /** Nine at once, but nothing much harder, nothing with something inside and no wood, and all of it is paid for. */
+    @GameTest(template = EMPTY)
+    public static void drillDigsThreeByThree(GameTestHelper h) {
+        ItemStack drill = new ItemStack(ModItems.ELECTRIC_DRILL.get());
+        EnergyItem.full(drill);
+        ServerPlayer player = wall(h, drill);
+        h.assertTrue(drill.getDestroySpeed(Blocks.STONE.defaultBlockState()) == ElectricToolItem.SPEED / 2, "should be slower");
+        player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
+        h.assertBlockPresent(Blocks.OBSIDIAN, new BlockPos(2, 2, 3));
+        h.assertBlockPresent(Blocks.FURNACE, new BlockPos(4, 2, 3));
+        h.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(2, 4, 3));
+        for (BlockPos gone : new BlockPos[] {new BlockPos(3, 2, 3), new BlockPos(2, 3, 3), new BlockPos(3, 3, 3), new BlockPos(4, 3, 3), new BlockPos(3, 4, 3), new BlockPos(4, 4, 3)}) {
+            h.assertBlockPresent(Blocks.AIR, gone);
+        }
+        BlockPos.betweenClosed(new BlockPos(2, 2, 2), new BlockPos(4, 4, 2)).forEach(pos -> h.assertBlockPresent(Blocks.STONE, pos));
+        h.assertTrue(EnergyItem.energy(drill) == ElectricToolItem.CAPACITY - 6 * ElectricToolItem.PER_BLOCK, "each of the six costs energy");
+        h.succeed();
+    }
+
+    /** When it runs empty it stops, and sneaking digs just one. */
+    @GameTest(template = EMPTY)
+    public static void drillStopsWhenEmptyOrSneaking(GameTestHelper h) {
+        ItemStack drill = new ItemStack(ModItems.ROCK_DRILL.get());
+        RockDrillItem.tank(drill).fill(new FluidStack(ModFluids.STEAM, 4 * RockDrillItem.PER_BLOCK), IFluidHandler.FluidAction.EXECUTE);
+        ServerPlayer player = wall(h, drill);
+        player.setShiftKeyDown(true);
+        player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
+        h.assertTrue(RockDrillItem.steam(drill) == 3 * RockDrillItem.PER_BLOCK, "just one while sneaking");
+        player.setShiftKeyDown(false);
+        player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 2)));
+        h.assertTrue(RockDrillItem.steam(drill) == 0, "uses it up");
+        int left = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(2, 2, 2), new BlockPos(4, 4, 2))) {
+            left += h.getBlockState(pos).is(Blocks.STONE) ? 1 : 0;
+        }
+        h.assertTrue(left == 6, "steam for three, but " + left + " of 9 are left");
         h.succeed();
     }
 

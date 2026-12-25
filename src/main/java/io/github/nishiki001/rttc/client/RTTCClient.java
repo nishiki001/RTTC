@@ -90,7 +90,8 @@ public final class RTTCClient {
             e.register(ModMenus.STEP_CONTROLLER.get(), StepControllerScreen::new);
             e.register(ModMenus.ARCADE.get(), ArcadeScreen::new);
             e.register(ModMenus.RAIL_MAP.get(), RailMapScreen::new);
-            e.register(ModMenus.STORE_DESK.get(), StoreDeskScreen::new);
+            e.register(ModMenus.STORE_DESK.get(), StoreDeskScreen::wooden);
+            e.register(ModMenus.QUANTUM_STORAGE.get(), StoreDeskScreen::titanium);
             e.register(ModMenus.SCHEDULE.get(), ScheduleScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
@@ -164,6 +165,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.BUMPER_CAR.get(), BumperCarRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.STEAM));
+            e.registerEntityRenderer(ModEntities.SUPERCONDUCTING_LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.SUPERCONDUCTING));
             e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.DIESEL));
             e.registerEntityRenderer(ModEntities.PASSENGER_CARRIAGE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.CARRIAGE));
             e.registerEntityRenderer(ModEntities.SNOW_PLOUGH.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.SNOW_PLOUGH));
@@ -311,6 +313,7 @@ public final class RTTCClient {
             e.register(TunnelBoreRenderer.HEAD);
             PaintedCartRenderer.STEAM.register(e);
             PaintedCartRenderer.DIESEL.register(e);
+            PaintedCartRenderer.SUPERCONDUCTING.register(e);
             PaintedCartRenderer.BORE.register(e);
             PaintedCartRenderer.CARRIAGE.register(e);
             PaintedCartRenderer.HANDCAR.register(e);

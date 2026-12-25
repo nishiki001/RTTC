@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:maglev_rail",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:superconducting_locomotive"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.superconducting_locomotive.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:superconducting_locomotive"
+    },
+    "title": {
+      "translate": "advancements.rttc.superconducting_locomotive.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
