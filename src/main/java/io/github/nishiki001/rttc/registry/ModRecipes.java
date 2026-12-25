@@ -17,6 +17,7 @@ import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
+import io.github.nishiki001.rttc.content.saucer.TradingRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
@@ -107,6 +108,10 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PrintingRecipe>> PRINTING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("printing", () -> new Serializer<>(PrintingRecipe::new));
 
+    public static final DeferredHolder<RecipeType<?>, RecipeType<TradingRecipe>> TRADING =
+            ModRegistries.RECIPE_TYPES.register("trading", () -> RecipeType.simple(RTTC.id("trading")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<TradingRecipe>> TRADING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("trading", () -> new Serializer<>(TradingRecipe::new));
     public static final DeferredHolder<RecipeType<?>, RecipeType<CollidingRecipe>> COLLIDING =
             ModRegistries.RECIPE_TYPES.register("colliding", () -> RecipeType.simple(RTTC.id("colliding")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CollidingRecipe>> COLLIDING_SERIALIZER =

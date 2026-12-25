@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:pumpkin_pie"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond"
+  }
+}

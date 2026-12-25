@@ -1,15 +1,25 @@
 package io.github.nishiki001.rttc.client;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-/** Shapes of plain light, for a buffer of {@link net.minecraft.client.renderer.RenderType#lightning}. Colours are ARGB. */
-final class Glow {
-    private Glow() {}
+/** Shapes of plain light, for a buffer of {@link #CLEAR} or {@link RenderType#lightning}. Colours are ARGB. */
+final class Glow extends RenderStateShard {
+    /** Like lightning, but it doesn't hide what is drawn after it inside or behind it, and the haze in the distance doesn't swallow it. */
+    static final RenderType CLEAR = RenderType.create("rttc_glow", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, RenderType.TRANSIENT_BUFFER_SIZE,
+            RenderType.CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(LIGHTNING_TRANSPARENCY).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+
+    private Glow() {
+        super(null, null, null);
+    }
 
     /** The four sides of an upright column around the origin, width from there to each side. */
     static void column(float bottom, float top, float width, int color, PoseStack pose, VertexConsumer light) {

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:golden_carrot"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:experience_bottle"
+  }
+}

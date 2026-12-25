@@ -26,8 +26,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /**
@@ -48,8 +50,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     private final int watts;
     /** What goes in, then what comes out. */
     public final ItemStackHandler items;
-    protected final RangedWrapper outputs;
-    protected final TakeOnly outlet;
+    protected final IItemHandlerModifiable outputs, outlet;
     /** For pipes: in at the first slots, out at the others. */
     protected final IItemHandler hatch;
     /** Whether its slots and tanks have to be looked at again. */
@@ -85,8 +86,8 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
                 setChanged();
             }
         };
-        this.outputs = new RangedWrapper(this.items, inputs, slots);
-        this.outlet = new TakeOnly(this.items, inputs, slots);
+        this.outputs = outputs == 0 ? (IItemHandlerModifiable) EmptyItemHandler.INSTANCE : new RangedWrapper(this.items, inputs, slots);
+        this.outlet = outputs == 0 ? this.outputs : new TakeOnly(this.items, inputs, slots);
         this.hatch = new CombinedInvWrapper(new RangedWrapper(this.items, 0, inputs) {
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {

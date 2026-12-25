@@ -46,6 +46,7 @@ import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.road.Trailer;
 import io.github.nishiki001.rttc.content.satellite.SatelliteBeam;
 import io.github.nishiki001.rttc.content.satellite.SatelliteRocket;
+import io.github.nishiki001.rttc.content.saucer.Saucer;
 import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
 import io.github.nishiki001.rttc.content.weather.WeatherRocket;
@@ -128,6 +129,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<SatelliteRocket>of(SatelliteRocket::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(10).updateInterval(5).build("satellite_rocket"));
     public static final DeferredHolder<EntityType<?>, EntityType<SatelliteBeam>> SATELLITE_BEAM = ModRegistries.ENTITY_TYPES.register("satellite_beam",
             () -> EntityType.Builder.<SatelliteBeam>of(SatelliteBeam::new, MobCategory.MISC).sized(0.5F, 0.5F).noSave().noSummon().fireImmune().clientTrackingRange(32).updateInterval(20).build("satellite_beam"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Saucer>> SAUCER = ModRegistries.ENTITY_TYPES.register("saucer",
+            () -> EntityType.Builder.<Saucer>of(Saucer::new, MobCategory.MISC).sized(Saucer.WIDTH, Saucer.HEIGHT).fireImmune().clientTrackingRange(16).updateInterval(20).build("saucer"));
     public static final DeferredHolder<EntityType<?>, EntityType<WeatherRocket>> WEATHER_ROCKET = ModRegistries.ENTITY_TYPES.register("weather_rocket",
             () -> EntityType.Builder.<WeatherRocket>of(WeatherRocket::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(10).updateInterval(5).build("weather_rocket"));
 

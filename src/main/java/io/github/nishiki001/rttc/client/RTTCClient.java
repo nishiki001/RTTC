@@ -97,6 +97,7 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
             e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
+            e.registerEntityRenderer(ModEntities.SAUCER.get(), SaucerRenderer::new);
             e.registerEntityRenderer(ModEntities.SATELLITE_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.SATELLITE_BEAM.get(), SatelliteBeamRenderer::new);
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
@@ -199,6 +200,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PARTICLE_COLLIDER.get(), ParticleColliderRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ELECTROLYSIS_HALL.get(), ElectrolysisHallRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.RADIO_TELESCOPE.get(), RadioTelescopeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_CANNON.get(), SupplyCannonRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_POD.get(), SupplyPodRenderer::new);

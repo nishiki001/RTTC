@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:honey_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_crystal"
+  }
+}

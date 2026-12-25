@@ -515,6 +515,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] XX. **Theremin:** an instrument played without touching it.
 - [x] YY. **Vault Door:** a round steel door of 3 by 3 blocks, for the keypad.
 - [x] ZZ. **Motorbike:** faster than the car, and it jumps off ramps.
+- [x] AAA. **Radio Telescope:** a huge dish sends a golden record to the stars, and a flying saucer comes to trade.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

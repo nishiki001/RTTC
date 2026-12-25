@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:cake"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:star_crystal"
+  }
+}

@@ -1,14 +1,11 @@
 package io.github.nishiki001.rttc.client;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.util.FastColor;
@@ -50,7 +47,7 @@ final class LighthouseRenderer implements BlockEntityRenderer<LighthouseBlockEnt
             pose.translate(before.x, before.y, before.z);
             pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
             float size = (float) (1 + far * GLARE);
-            VertexConsumer flash = buffers.getBuffer(Type.FLASH);
+            VertexConsumer flash = buffers.getBuffer(Glow.CLEAR);
             for (int i = 1; i <= 3; i++) {
                 square(flash, pose.last().pose(), size * i / 3, red, green, blue, glare * 0.4F);
             }
@@ -85,15 +82,5 @@ final class LighthouseRenderer implements BlockEntityRenderer<LighthouseBlockEnt
     @Override
     public AABB getRenderBoundingBox(LighthouseBlockEntity lamp) {
         return new AABB(lamp.getBlockPos()).inflate(LENGTH, END, LENGTH);
-    }
-
-    private abstract static class Type extends RenderStateShard {
-        /** Like lightning, but the haze in the distance doesn't swallow it: that is where one needs it. */
-        static final RenderType FLASH = RenderType.create("rttc_flash", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, RenderType.TRANSIENT_BUFFER_SIZE,
-                RenderType.CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(LIGHTNING_TRANSPARENCY).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
-
-        private Type() {
-            super(null, null, null);
-        }
     }
 }

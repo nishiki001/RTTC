@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:painting"
+  },
+  "result": {
+    "count": 2,
+    "id": "minecraft:ender_pearl"
+  }
+}

@@ -72,6 +72,7 @@
 - [To the Moon](Moon.md)
 - [Mars](Mars.md)
 - [Asteroid Belt](Asteroid-Belt.md)
+- [Radio Telescope](Radio-Telescope.md)
 
 ## You and your base
 

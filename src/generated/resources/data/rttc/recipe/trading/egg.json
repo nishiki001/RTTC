@@ -1,0 +1,10 @@
+{
+  "type": "rttc:trading",
+  "ingredient": {
+    "item": "minecraft:egg"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:echo_shard"
+  }
+}

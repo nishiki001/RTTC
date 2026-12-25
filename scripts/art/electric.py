@@ -1865,6 +1865,30 @@ for y in range(16):
 save(unit, "storage_unit")
 front("particle_collider_front", collider(False))
 front("particle_collider_front_on", collider(True))
+
+
+def dish(lit):
+    """A small dish on a dark screen, and waves that go out from it while it sends."""
+    rows = ["..............",
+            ".........1....",
+            "......1...1...",
+            ".w.....1..1...",
+            ".ww.....1..1..",
+            ".www..r.1..1..",
+            "..www.r..1.1..",
+            "..wwwr...1.1..",
+            "...www...1....",
+            "...wwwww......",
+            "....w.wwww....",
+            "....i.........",
+            "...iii........",
+            ".............."]
+    colours = {"w": (226, 228, 232), "i": (120, 124, 132), "r": (206, 48, 40), "1": (110, 255, 150) if lit else (30, 62, 42)}
+    return lambda x, y: colours.get(rows[y - 1][x - 1], (14, 20, 18)) if 2 <= x <= 13 and 2 <= y <= 13 else None
+
+
+front("radio_telescope_front", dish(False))
+front("radio_telescope_front_on", dish(True))
 front("warp_gate_front", warp_gate(False))
 front("warp_gate_front_on", warp_gate(True))
 front("core_laser_front", core(False))

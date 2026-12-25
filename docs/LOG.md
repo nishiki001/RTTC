@@ -803,3 +803,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it jumps where a ramp of stairs or slabs ends, and lands softly from up to 10 blocks.
 - **How to get it:** a bicycle, steel plates, a piston, leather and coal blocks. It burns diesel.
 - **Tried in the game:** ridden along a road at full speed, up a ramp of stairs and far through the air. Not yet: two people on it, a slow connection, and a race against the car.
+
+### Radio Telescope
+- **What:** a tower with a dish of 16 blocks. It sends a golden record to the stars, and a flying saucer comes to trade.
+- **Also:** its beam lifts what they want: cakes, honey, paintings, and cows. Players can float in it.
+- **How to get it:** late: a star crystal from the asteroid belt, and 100 kW for 2 minutes a visit.
+- **Tried in the game:** built it, sent a record, saw the saucer come, a cow and cakes go up and the pay come down, and floated in the beam. Not yet: hearing it, several players in the beam, and a visit on the Moon.

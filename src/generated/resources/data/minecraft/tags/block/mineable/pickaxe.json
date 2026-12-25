@@ -265,6 +265,7 @@
     "rttc:warp_gate",
     "rttc:arc_furnace",
     "rttc:particle_collider",
+    "rttc:radio_telescope",
     "rttc:electrolysis_hall",
     "rttc:space_elevator",
     "rttc:orbital_dock",

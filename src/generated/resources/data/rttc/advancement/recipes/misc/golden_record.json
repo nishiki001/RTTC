@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_telescope": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:radio_telescope"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:golden_record"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_telescope"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:golden_record"
+    ]
+  }
+}

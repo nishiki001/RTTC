@@ -1917,6 +1917,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terminal_machine.no_terminal", "Needs a Bank Terminal in its floor");
         add("message.rttc.terminal_machine.no_power", "Needs power");
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
+        add("block.rttc.radio_telescope", "Radio Telescope");
+        add("jei.rttc.radio_telescope", "Sends a Golden Record to the stars, for 12 MJ. Then a flying saucer comes, 14 blocks in front of the controller. Throw things into its beam, and it pays for them. It also likes cows. The dish needs the open sky. Power and records go in at the lowest layer.");
+        add("jei.rttc.trading", "Throw it into the beam of the saucer that the telescope calls");
+        add("message.rttc.radio_telescope.empty", "Needs a Golden Record");
+        add("message.rttc.radio_telescope.no_sky", "Something is in the way: the dish needs the open sky");
+        add("message.rttc.radio_telescope.visited", "The visitors are still here");
+        add("message.rttc.radio_telescope.running", "Sending with %s kW");
+        add("item.rttc.golden_record", "Golden Record");
+        add("jei.rttc.golden_record", "Music and greetings from your world. Put it into a Radio Telescope, and somebody will hear it.");
+        add("entity.rttc.saucer", "Flying Saucer");
         add("block.rttc.particle_collider", "Particle Collider");
         add("jei.rttc.particle_collider", "Two beams race around a ring in opposite directions, faster and faster, and crash into each other in the detector. Something else comes out, for 100 MJ each time. Power and items go in at the lowest layer.");
         add("message.rttc.particle_collider.empty", "Needs something to crash, like a Block of Iron");

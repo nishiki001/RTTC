@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.rail.TankCart;
+import io.github.nishiki001.rttc.content.saucer.TradingRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
@@ -1300,6 +1301,13 @@ public class ModRecipeProvider extends RecipeProvider {
         Map.of(Items.IRON_BLOCK, ModItems.BLACK_HOLE, Items.GOLD_BLOCK, Items.NETHERITE_SCRAP, Items.AMETHYST_BLOCK, Items.ECHO_SHARD, Items.SEA_LANTERN, Items.HEART_OF_THE_SEA, ModItems.MOON_CRYSTAL, ModItems.STAR_CRYSTAL)
                 .forEach((from, to) -> new SingleItemRecipeBuilder(RecipeCategory.MISC, CollidingRecipe::new, Ingredient.of(from), to, 1)
                         .unlockedBy("has_item", has(from)).save(output, RTTC.id("colliding/" + getItemName(to))));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.RADIO_TELESCOPE).pattern("III").pattern("CKC").pattern("SMS").define('I', Items.IRON_BLOCK).define('C', ModItems.CIRCUIT)
+                .define('K', ModItems.STAR_CRYSTAL).define('S', ModTags.STEEL_PLATES).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GOLDEN_RECORD).pattern(" G ").pattern("GNG").pattern(" G ").define('G', Tags.Items.INGOTS_GOLD).define('N', Items.NOTE_BLOCK)
+                .unlockedBy("has_telescope", has(ModBlocks.RADIO_TELESCOPE)).save(output);
+        Map.of(Items.CAKE, new ItemStack(ModItems.STAR_CRYSTAL.get()), Items.HONEY_BOTTLE, new ItemStack(ModItems.MOON_CRYSTAL.get()), Items.PUMPKIN_PIE, new ItemStack(Items.DIAMOND),
+                Items.PAINTING, new ItemStack(Items.ENDER_PEARL, 2), Items.GOLDEN_CARROT, new ItemStack(Items.EXPERIENCE_BOTTLE, 4), Items.EGG, new ItemStack(Items.ECHO_SHARD))
+                .forEach((from, to) -> output.accept(RTTC.id("trading/" + getItemName(from)), new TradingRecipe("", Ingredient.of(from), to), null));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WARP_GATE).pattern("SXS").pattern("CTC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ORBITAL_DOCK).pattern("SKS").pattern("CMC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)
