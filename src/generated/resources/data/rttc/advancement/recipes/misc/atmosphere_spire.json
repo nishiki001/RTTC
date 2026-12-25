@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_star_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:star_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:atmosphere_spire"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_star_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:atmosphere_spire"
+    ]
+  }
+}

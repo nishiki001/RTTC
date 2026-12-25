@@ -121,6 +121,7 @@ import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
 import io.github.nishiki001.rttc.content.logic.HourglassBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
+import io.github.nishiki001.rttc.content.moon.AtmosphereSpireBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
@@ -392,6 +393,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RadioTelescopeBlockEntity::new, ModBlocks.RADIO_TELESCOPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingPlantBlockEntity>> LEACHING_PLANT = ModRegistries.BLOCK_ENTITY_TYPES.register("leaching_plant",
             () -> BlockEntityType.Builder.of(LeachingPlantBlockEntity::new, ModBlocks.LEACHING_PLANT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AtmosphereSpireBlockEntity>> ATMOSPHERE_SPIRE = ModRegistries.BLOCK_ENTITY_TYPES.register("atmosphere_spire",
+            () -> BlockEntityType.Builder.of(AtmosphereSpireBlockEntity::new, ModBlocks.ATMOSPHERE_SPIRE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AsteroidCatcherBlockEntity>> ASTEROID_CATCHER = ModRegistries.BLOCK_ENTITY_TYPES.register("asteroid_catcher",
             () -> BlockEntityType.Builder.of(AsteroidCatcherBlockEntity::new, ModBlocks.ASTEROID_CATCHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",

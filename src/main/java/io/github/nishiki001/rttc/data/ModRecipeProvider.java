@@ -1381,6 +1381,8 @@ public class ModRecipeProvider extends RecipeProvider {
         Map.of(Items.CAKE, new ItemStack(ModItems.STAR_CRYSTAL.get()), Items.HONEY_BOTTLE, new ItemStack(ModItems.MOON_CRYSTAL.get()), Items.PUMPKIN_PIE, new ItemStack(Items.DIAMOND),
                 Items.PAINTING, new ItemStack(Items.ENDER_PEARL, 2), Items.GOLDEN_CARROT, new ItemStack(Items.EXPERIENCE_BOTTLE, 4), Items.EGG, new ItemStack(Items.ECHO_SHARD))
                 .forEach((from, to) -> output.accept(RTTC.id("trading/" + getItemName(from)), new TradingRecipe("", Ingredient.of(from), to), null));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ATMOSPHERE_SPIRE).pattern("SXS").pattern("CLC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
+                .define('C', ModItems.CIRCUIT).define('L', ModItems.LIFE_SUPPORT).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WARP_GATE).pattern("SXS").pattern("CTC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ORBITAL_DOCK).pattern("SKS").pattern("CMC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)

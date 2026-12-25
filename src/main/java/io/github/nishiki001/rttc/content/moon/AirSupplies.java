@@ -14,8 +14,8 @@ import net.minecraft.world.phys.Vec3;
 public final class AirSupplies {
     private static final int LASTS = 50;
 
-    /** Until when, in game time; with a room, or null for the usual radius. */
-    private record Supply(long until, @Nullable LongSet room) {}
+    /** Until when, in game time; in a room, or if that is null, in a radius. */
+    private record Supply(long until, @Nullable LongSet room, int radius) {}
 
     private final Map<BlockPos, Supply> supplies = new HashMap<>();
 
@@ -24,12 +24,20 @@ public final class AirSupplies {
     }
 
     void supply(BlockPos from, long now) {
-        supply(from, null, now);
+        supply(from, AuraBlockEntity.RADIUS, now);
     }
 
-    void supply(BlockPos from, @Nullable LongSet room, long now) {
+    void supply(BlockPos from, int radius, long now) {
+        add(from, new Supply(now + LASTS, null, radius), now);
+    }
+
+    void supply(BlockPos from, LongSet room, long now) {
+        add(from, new Supply(now + LASTS, room, 0), now);
+    }
+
+    private void add(BlockPos from, Supply added, long now) {
         this.supplies.values().removeIf(supply -> supply.until < now);
-        this.supplies.put(from.immutable(), new Supply(now + LASTS, room));
+        this.supplies.put(from.immutable(), added);
     }
 
     void remove(BlockPos from) {
@@ -43,7 +51,7 @@ public final class AirSupplies {
             if (supply.until < now) {
                 continue;
             }
-            if (supply.room != null ? supply.room.contains(at) : entry.getKey().distToCenterSqr(eyes) <= AuraBlockEntity.RADIUS * AuraBlockEntity.RADIUS) {
+            if (supply.room != null ? supply.room.contains(at) : entry.getKey().distToCenterSqr(eyes) <= supply.radius * supply.radius) {
                 return true;
             }
         }

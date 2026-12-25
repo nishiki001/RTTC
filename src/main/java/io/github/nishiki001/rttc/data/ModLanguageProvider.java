@@ -2065,6 +2065,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.leaching_plant.no_sulphur", "Needs sulphur for its acid");
         add("message.rttc.leaching_plant.running", "Leaching with %s kW");
         add("gui.rttc.leaching_plant.acid", "Acid: %s / %s mB");
+        add("block.rttc.atmosphere_spire", "Atmosphere Spire");
+        add("message.rttc.atmosphere_spire.up", "Air for %s blocks around. Reserve: %s s");
+        add("message.rttc.atmosphere_spire.no_oxygen", "Needs oxygen through a Fluid Hatch");
+        add("message.rttc.atmosphere_spire.running", "Building up the dome with %s kW");
+        add("gui.rttc.atmosphere_spire.reserve", "Reserve: %s of %s s");
+        add("jei.rttc.atmosphere_spire", "Holds a dome of air for 48 blocks around it, on the Moon, on Mars, in the Asteroid Belt and under water. No walls needed: walk, build and farm below it without a suit. 200 kW through a Bank Terminal and 100 mB of oxygen a second through a Fluid Hatch. A redstone signal stops it.");
         add("block.rttc.asteroid_catcher", "Asteroid Catcher");
         add("jei.rttc.asteroid_catcher", "Pulls rocks out of the dark and grinds them up. It only works in the Asteroid Belt, below a free sky. A button chooses between metal, ice and star crystals. Needs 100 kW through a Bank Terminal.");
         add("message.rttc.asteroid_catcher.elsewhere", "There are only enough rocks in the Asteroid Belt");

@@ -187,6 +187,7 @@
     "rttc:particle_collider",
     "rttc:radio_telescope",
     "rttc:leaching_plant",
+    "rttc:atmosphere_spire",
     "rttc:asteroid_catcher",
     "rttc:electrolysis_hall",
     "rttc:matter_fabricator",

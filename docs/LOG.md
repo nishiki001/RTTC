@@ -974,3 +974,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** a use for all the dirt out of a quarry. Fixed: the Slime Bulb could not be found in Classic worlds, because only vanilla's own swamps counted.
 - **How to get it:** a shovel and a swamp.
 - **Tried in the game:** a Classic swamp of 26 chunks had 11 patches; a row of peat dried, and a flooded field grew. Not yet: a swamp in a normal world, a locomotive on peat.
+
+### Atmosphere Spire
+- **What:** a 13 blocks high tower that holds a dome of air 48 blocks around it, on the Moon, on Mars, in the Asteroid Belt or under water. No walls, no roof, no suit.
+- **Also:** it keeps a minute of air in reserve, so that nobody dies because a cable broke.
+- **How to get it:** Star Crystals from the Asteroid Belt, titanium shells and fusion coils; 200 kW and 100 mB of oxygen a second.
+- **Tried in the game:** a garden with trees and a house below a dome on the Moon. Not yet: living there in survival, with real cables and pipes, on the floor of the sea.

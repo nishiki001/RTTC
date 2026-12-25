@@ -544,9 +544,13 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] R. **Thermopile:** a little power for ever between something hot and something cold.
 - [x] S. **Weight Drum and Escapement:** storage for shafts, a heavy weight in a deep shaft.
 - [x] T. **Gas in caves:** seams deep in caves that can be capped, a safety lamp that warns of them, and a flash for who carries a torch.
-- [ ] U. **Void Siphon:** in the outer End, for Dragon's Breath.
 - [x] V. **Melter:** ice to water, stone to lava, by pipe. The opposite of the Freezer.
 - [x] W. **Peat:** in the ground of swamps; dries in the sun to a fuel like coal, and grows in flooded dirt.
+- [x] X. **Atmosphere Spire:** a dome of air under the open sky, for colonies on the Moon and Mars.
+- [ ] Y. **Stasis Capsule:** carries one animal or villager, also through a warp gate.
+- [ ] Z. **Swapping tool:** replaces walls in place, without letting air out or water in.
+- [ ] AA. **Selective gate:** lets only players, animals, young ones, monsters or items through.
+- [ ] AB. **Relay:** the six sides of a machine again, up to 16 blocks away.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

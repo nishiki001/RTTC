@@ -207,6 +207,32 @@ Fills a **closed room** of up to 4096 blocks with air, on the Moon and under wat
 - Standing in its air also refills a worn [Eclipse Chestplate](Gear.md#eclipse-suit) at 20 mB a second from the vent's tank.
 - Right-click it to see how many blocks it fills, or where a leak is open to the sky.
 
+### Atmosphere Spire
+
+![A dome of air on the Moon with a garden below it](images/atmosphere_spire.png)
+
+![Atmosphere Spire](images/structures/atmosphere_spire.png)
+
+**Air under the open sky.** The Spire holds a dome of air **48 blocks around it**: no walls, no roof, no suit. Below it you build a whole town, a launch pad or an orchard, on the Moon, on Mars, in the [Asteroid Belt](Asteroid-Belt.md), and also on the floor of the sea.
+
+| | | |
+|---|---|---|
+| Titanium Shell | Star Crystal | Titanium Shell |
+| Circuit | Life Support | Circuit |
+| Titanium Shell | Star Crystal | Titanium Shell |
+
+For the tower, which is 13 blocks high:
+
+- 59 Titanium Shells, 28 Fusion Coils, 21 Blocks of Iron and a Sea Lantern
+- 15 Machine Casings, among them at least a [Bank Terminal](Lightning.md#bank-terminal) and a Fluid Hatch
+
+It needs **200 kW** and **100 mB of oxygen a second**, and up to twice as much while it builds up its reserve.
+
+- The dome goes up after about 10 seconds. It keeps **a minute of air in reserve**: when power or oxygen fail, look at its screen and hurry.
+- Crops and trees grow below it as at home. It runs whether somebody is there or not, as long as the place is loaded.
+- A **redstone signal** switches it off.
+- One [Electrolyzer](Electricity.md#machines) makes just the oxygen that it needs, an [Electrolysis Hall](Electricity.md#electrolysis-hall) enough for 20 of them. For a small base, an [oxygen vent](#oxygen-vent) in a closed room is far cheaper.
+
 ### Moon Field
 
 | | | |

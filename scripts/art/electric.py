@@ -806,6 +806,12 @@ for y in range(16):
         line = x == y or x == 15 - y  # diamonds
         field.putpixel((x, y), (150, 205, 255, 200) if line else (70, 130, 240, 40))
 save(field, "force_field")
+dome = Image.new("RGBA", (32, 32))
+for dome_x in range(32):
+    for dome_y in range(32):
+        rib = dome_x in (0, 31) or dome_y in (0, 31)
+        dome.putpixel((dome_x, dome_y), (190, 236, 255, 200) if rib else (120, 196, 255, 54 + (dome_x * 7 + dome_y * 3) % 5 * 3))
+save(dome, "air_dome")
 
 lamp = Image.new("RGBA", (16, 16))
 for lit in (False, True):
@@ -1579,6 +1585,26 @@ def leaching(lit):
 
 front("leaching_plant_front", leaching(False))
 front("leaching_plant_front_on", leaching(True))
+
+
+def spire(lit):
+    """The tower below its dome."""
+    def pixel(x, y):
+        if not (1 <= x <= 14 and 2 <= y <= 13):
+            return None
+        if y == 13:
+            return shade(TITANIUM, 0.6)
+        away = ((x - 7.5) ** 2 + (y - 12.5) ** 2) ** 0.5
+        if 5.6 < away < 6.7 or y == 12 and away < 6.7:
+            return ((150, 226, 255) if (x + y) % 3 else (222, 248, 255)) if lit else (62, 84, 100)
+        if x in (7, 8) and y > 7 or y == 9 and 5 < x < 10:
+            return shade(TITANIUM, 0.95 if x < 8 else 0.7)
+        return (24, 44, 74) if lit and away < 6 else (12, 14, 24)
+    return pixel
+
+
+front("atmosphere_spire_front", spire(False))
+front("atmosphere_spire_front_on", spire(True))
 
 
 def catcher(lit):
