@@ -833,3 +833,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** jump to make it hop, and drive over parked cars.
 - **How to get it:** a road car, a diesel engine, steel plates and blocks of coal.
 - **Tried in the game:** drove over four parked cars and through a hedge and a fence, and hopped. Not yet: two people in it, real hills, and a slow connection.
+
+### Hourglass
+- **What:** turn it over, and when the sand is through it gives a redstone signal. From 10 seconds to 20 minutes.
+- **Also:** a pulse from behind turns it, so it can wait for you, and a comparator sees how much is left.
+- **How to get it:** planks, glass and sand.
+- **Tried in the game:** turned three of them by hand; the lamp went on when the sand was through. Not yet: one that runs for 20 minutes in unloaded land.

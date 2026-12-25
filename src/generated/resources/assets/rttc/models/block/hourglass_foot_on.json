@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "north": {
+          "texture": "#dark"
+        },
+        "south": {
+          "texture": "#dark"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#light"
+        },
+        "east": {
+          "texture": "#light"
+        },
+        "north": {
+          "texture": "#light"
+        },
+        "south": {
+          "texture": "#light"
+        },
+        "up": {
+          "texture": "#light"
+        },
+        "west": {
+          "texture": "#light"
+        }
+      },
+      "from": [
+        6.5,
+        0.2,
+        2.5
+      ],
+      "to": [
+        9.5,
+        1.4,
+        4
+      ]
+    }
+  ],
+  "textures": {
+    "dark": "minecraft:block/spruce_planks",
+    "glass": "minecraft:block/glass",
+    "light": "minecraft:block/redstone_block",
+    "metal": "minecraft:block/oak_planks",
+    "particle": "#metal",
+    "sand": "minecraft:block/sand"
+  }
+}

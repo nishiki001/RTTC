@@ -279,6 +279,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.VAULT_DOOR.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(VaultDoorBlock.PART, VaultDoorBlock.MIDDLE)))))));
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
+        dropSelf(ModBlocks.HOURGLASS.get());
         dropSelf(ModBlocks.GARLAND_HOOK.get());
         dropSelf(ModBlocks.ZIP_POST.get());
         dropSelf(ModBlocks.TELEGRAPH.get());

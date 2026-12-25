@@ -44,6 +44,24 @@ count. Its answer comes after a tenth of a second.
 
 **Sneak and right-click** to set the time: 0.1, 0.5, 1 or 5 seconds for a pulse; 0.5, 1, 5 or 30 seconds from one clock pulse to the next.
 
+## Hourglass
+
+![One is running, the other is through and has lit the lamp](images/hourglass.png)
+
+| | | |
+|---|---|---|
+| Oak Planks | Glass | Oak Planks |
+| | Sand | |
+| Oak Planks | Glass | Oak Planks |
+
+**For long waits, and for boiling eggs.** Any planks will do. It needs no power and no metal.
+
+- **Right-click it** to turn it over. When the sand has run through, it gives a **redstone signal to the front**, away from you as you placed it, until it is turned again.
+- **A redstone pulse from behind** turns it, too. So a button and an hourglass open a door ten minutes later, and an hourglass that is wired back to itself is a slow clock.
+- **Sneak and right-click** for more sand: 10 seconds, 30 seconds, 1, 5, 10 or 20 minutes, and then from the beginning. 20 minutes are one day.
+- If you turn it early, only the sand that has already run down runs back.
+- A **comparator** sees how much sand is still at the top. The sand also runs while you are far away.
+
 ## Ideas
 
 - A clock set to 5 seconds before a [steam cannon](Steam.md#steam-cannon) keeps it firing.

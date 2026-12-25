@@ -569,6 +569,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LAND_MINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAND_MINE);
     public static final List<DeferredItem<BlockItem>> REDSTONE_CABLES = ModBlocks.REDSTONE_CABLES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> LOGIC_PLATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOGIC_PLATE);
+    public static final DeferredItem<BlockItem> HOURGLASS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HOURGLASS);
     public static final DeferredItem<DisplayBoardItem> DISPLAY_BOARD = ModRegistries.ITEMS.registerItem("display_board", DisplayBoardItem::new);
     public static final DeferredItem<BlockItem> MAP_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAP_BOARD);
     public static final DeferredItem<BlockItem> NOTICE_BOARD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NOTICE_BOARD);

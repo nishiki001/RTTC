@@ -690,6 +690,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.hang_glider", "Hold it while you fall");
         add("item.rttc.pogo_stick", "Pogo Stick");
         add("block.rttc.wind_chimes", "Wind Chimes");
+        add("block.rttc.hourglass", "Hourglass");
+        add("message.rttc.hourglass.left", "%s of %s left");
+        add("message.rttc.hourglass.still", "Sand for %s");
+        add("message.rttc.hourglass.seconds", "%s s");
+        add("message.rttc.hourglass.minutes", "%s min");
+        add("message.rttc.hourglass.both", "%s min %s s");
+        add("jei.rttc.hourglass", "Right-click it, or give it a redstone pulse from behind, to turn it over. When the sand has run through, it gives a redstone signal to the front until it is turned again. Sneak and right-click for more sand: from 10 seconds to 20 minutes. A comparator sees how much is left.");
         add("jei.rttc.wind_chimes", "Hang them under a roof with open sky beside them. They play softly in the wind, and a lot more in a storm. A click or an arrow rings them, too.");
         add("tooltip.rttc.pogo_stick", "Hold it and jump");
         add("jei.rttc.pogo_stick", "Hold it in either hand and jump. Keep the jump key down, and every bounce is higher than the last, up to 7 blocks. Sneak to stop. Falls of up to 15 blocks don't hurt.");

@@ -233,6 +233,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.FLUID_EXTRACTOR_PIPE.get(), FluidPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SHEARER.get(), ShearerRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PRINTING_PRESS.get(), PrintingPressRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.HOURGLASS.get(), HourglassRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_CHIMES.get(), WindChimesRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CENTRIFUGE.get(), CentrifugeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.METAL_CHEST.get(), MetalChestRenderer::new);
@@ -310,6 +311,9 @@ public final class RTTCClient {
             e.register(FanRenderer.BLADES);
             e.register(CentrifugeRenderer.FRAME);
             e.register(WindChimesRenderer.PIPE);
+            e.register(HourglassRenderer.GLASS);
+            e.register(HourglassRenderer.FOOT);
+            e.register(HourglassRenderer.FOOT_LIT);
             e.register(PrintingPressRenderer.ROLLER);
             e.register(SentryGunRenderer.GUN);
             e.register(TunnelBoreRenderer.HEAD);

@@ -307,6 +307,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.APIARY.get());
         withExistingParent("centrifuge", modLoc("block/centrifuge_with_frames"));
         withExistingParent("wind_chimes", modLoc("block/wind_chimes_whole"));
+        withExistingParent("hourglass", modLoc("block/hourglass"));
         withExistingParent("printing_press", modLoc("block/printing_press_with_rollers"));
         basicItem(ModItems.NEWSPAPER.get());
         withExistingParent("bee_tower", modLoc("block/bee_tower_whole"));

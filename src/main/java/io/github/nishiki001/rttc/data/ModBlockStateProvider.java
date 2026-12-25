@@ -1573,6 +1573,41 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    /** The renderer draws its parts; the whole one is the item. */
+    private void hourglass() {
+        BlockModelBuilder whole = hourglassPart("hourglass");
+        hourglassFoot(whole);
+        box(whole, "#sand", 5.6F, 9, 5.6F, 10.4F, 11, 10.4F);
+        box(whole, "#sand", 5.6F, 2.6F, 5.6F, 10.4F, 5, 10.4F);
+        hourglassBody(whole);
+        simpleBlock(ModBlocks.HOURGLASS.get(), whole);
+        hourglassBody(hourglassPart("hourglass_glass"));
+        hourglassFoot(hourglassPart("hourglass_foot"));
+        hourglassFoot(hourglassPart("hourglass_foot_on").texture("light", mcLoc("block/redstone_block")));
+    }
+
+    private BlockModelBuilder hourglassPart(String name) {
+        return part(name, "steel_block").texture("metal", mcLoc("block/oak_planks")).texture("dark", mcLoc("block/spruce_planks")).texture("glass", mcLoc("block/glass")).texture("sand", mcLoc("block/sand"))
+                .texture("light", mcLoc("block/coal_block"));
+    }
+
+    private void hourglassFoot(BlockModelBuilder model) {
+        box(model, "#dark", 3, 0, 3, 13, 1, 13);
+        box(model, "#light", 6.5F, 0.2F, 2.5F, 9.5F, 1.4F, 4); // where the signal comes out
+    }
+
+    private void hourglassBody(BlockModelBuilder model) {
+        box(model, "#metal", 3.5F, 1, 3.5F, 12.5F, 2.5F, 12.5F);
+        box(model, "#metal", 3.5F, 13.5F, 3.5F, 12.5F, 15, 12.5F);
+        for (float x : new float[] {4, 11}) {
+            for (float z : new float[] {4, 11}) {
+                box(model, "#dark", x, 2.5F, z, x + 1, 13.5F, z + 1);
+            }
+        }
+        box(model, "#glass", 5.2F, 2.5F, 5.2F, 10.8F, 7, 10.8F);
+        box(model, "#glass", 5.2F, 9, 5.2F, 10.8F, 13.5F, 10.8F);
+    }
+
     /** The board that the pipes hang on, and the clapper in their middle. */
     private BlockModelBuilder chimesTop(String name) {
         BlockModelBuilder top = part(name, "steel_block").texture("metal", mcLoc("block/copper_block")).texture("string", mcLoc("block/white_wool")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"));
@@ -2391,6 +2426,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** Two halves of cloth on a frame; its middle hangs above the player. */
     private void hangGlider() {
+        hourglass();
         BlockModelBuilder chimes = chimesTop("wind_chimes"), whole = chimesTop("wind_chimes_whole"); // an item has no renderer
         simpleBlock(ModBlocks.WIND_CHIMES.get(), chimes);
         int[][] pipes = {{7, 10, 2}, {10, 9, 3}, {10, 6, 4}, {7, 5, 5}, {5, 6, 6}, {5, 9, 7}};

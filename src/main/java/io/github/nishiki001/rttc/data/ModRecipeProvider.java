@@ -1361,6 +1361,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('B', Tags.Items.DYES_BLUE).define('P', Tags.Items.DYES_PINK).define('L', Items.REDSTONE_LAMP).unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.THEREMIN).pattern("C C").pattern("PNP").pattern("PRP").define('P', ItemTags.PLANKS).define('C', Tags.Items.INGOTS_COPPER)
                 .define('N', Items.NOTE_BLOCK).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_note_block", has(Items.NOTE_BLOCK)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.HOURGLASS).pattern("PGP").pattern(" S ").pattern("PGP").define('P', ItemTags.PLANKS).define('G', Items.GLASS)
+                .define('S', ItemTags.SAND).unlockedBy("has_glass", has(Items.GLASS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WIND_CHIMES).pattern(" S ").pattern("PPP").pattern("CSC").define('S', Tags.Items.STRINGS).define('P', ItemTags.PLANKS)
                 .define('C', Tags.Items.INGOTS_COPPER).unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.POGO_STICK).pattern("SSS").pattern(" I ").pattern(" B ").define('S', Tags.Items.RODS_WOODEN).define('I', Tags.Items.INGOTS_IRON)

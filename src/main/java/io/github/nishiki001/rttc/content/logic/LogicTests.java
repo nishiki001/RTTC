@@ -2,11 +2,14 @@ package io.github.nishiki001.rttc.content.logic;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
@@ -170,5 +173,34 @@ public final class LogicTests {
         h.setBlock(BACK, Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.SOUTH));
         h.startSequence().thenExecuteAfter(10, () -> h.setBlock(POS, h.getBlockState(POS).setValue(LogicPlateBlock.POWERED, false).setValue(LogicPlateBlock.INPUT, false)))
                 .thenExecuteAfter(WAIT, () -> h.setBlock(BACK.south(), Blocks.STONE)).thenExecuteAfter(10, () -> h.assertTrue(isOn(h), "should have seen the pulse")).thenSucceed();
+    }
+
+    /** A pulse from behind turns it, the signal comes when the sand is through and only at the front, and turning it early sends back what has run down. */
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void hourglassRunsThrough(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3), front = at.south(), behind = at.north(), beside = at.east();
+        h.setBlock(at, ModBlocks.HOURGLASS.get().defaultBlockState().setValue(HourglassBlock.FACING, h.getTestRotation().rotate(Direction.SOUTH)));
+        for (BlockPos lamp : List.of(front, beside)) {
+            h.setBlock(lamp, Blocks.REDSTONE_LAMP);
+        }
+        HourglassBlockEntity glass = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setShiftKeyDown(true);
+        for (int i = 0; i < HourglassBlockEntity.SECONDS.length - 1; i++) {
+            h.useBlock(at, player);
+        }
+        player.setShiftKeyDown(false);
+        h.assertTrue(!glass.isRunning() && glass.signal() == 0, "all of it is at the bottom");
+        h.startSequence().thenIdle(2).thenExecute(() -> h.setBlock(behind, Blocks.REDSTONE_BLOCK)).thenExecuteAfter(60, () -> {
+            h.assertTrue(glass.left() > 135 && glass.left() < 145 && glass.signal() == 11, "10 seconds, left " + glass.left());
+            h.assertBlockProperty(front, RedstoneLampBlock.LIT, false);
+            h.useBlock(at, player);
+            h.assertTrue(glass.left() > 55 && glass.left() < 65, "what ran down runs back, left " + glass.left());
+        }).thenExecuteAfter(50, () -> h.assertBlockProperty(front, RedstoneLampBlock.LIT, false)).thenExecuteAfter(15, () -> {
+            h.assertBlockProperty(front, RedstoneLampBlock.LIT, true);
+            h.assertBlockProperty(beside, RedstoneLampBlock.LIT, false);
+            h.useBlock(at, player);
+            h.assertTrue(glass.left() == 200, "all of it again");
+        }).thenExecuteAfter(10, () -> h.assertBlockProperty(front, RedstoneLampBlock.LIT, false)).thenExecuteAfter(195, () -> h.assertBlockProperty(front, RedstoneLampBlock.LIT, true)).thenSucceed();
     }
 }

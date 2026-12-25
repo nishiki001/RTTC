@@ -113,6 +113,7 @@ import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
+import io.github.nishiki001.rttc.content.logic.HourglassBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
@@ -304,6 +305,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HiveBlockEntity::new, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrintingPressBlockEntity>> PRINTING_PRESS = ModRegistries.BLOCK_ENTITY_TYPES.register("printing_press",
             () -> BlockEntityType.Builder.of(PrintingPressBlockEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HourglassBlockEntity>> HOURGLASS = ModRegistries.BLOCK_ENTITY_TYPES.register("hourglass",
+            () -> BlockEntityType.Builder.of(HourglassBlockEntity::new, ModBlocks.HOURGLASS.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindChimesBlockEntity>> WIND_CHIMES = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_chimes",
             () -> BlockEntityType.Builder.of(WindChimesBlockEntity::new, ModBlocks.WIND_CHIMES.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = ModRegistries.BLOCK_ENTITY_TYPES.register("centrifuge",
