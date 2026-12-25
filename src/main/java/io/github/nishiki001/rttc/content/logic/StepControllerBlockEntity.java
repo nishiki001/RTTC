@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.logic;
 
+import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
@@ -102,7 +103,8 @@ public class StepControllerBlockEntity extends BlockEntity implements MenuProvid
     }
 
     private boolean hears(ServerLevel level, Direction side) {
-        return level.hasSignal(this.worldPosition.relative(side), side);
+        BlockPos from = this.worldPosition.relative(side);
+        return BlockNetworks.loadedChunk(level, from) != null && level.hasSignal(from, side);
     }
 
     @Override

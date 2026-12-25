@@ -57,6 +57,10 @@ public class WatcherBlockEntity extends BlockEntity implements Panelled, Describ
         if (picture.isEmpty()) {
             return !state.isAir() && (!this.ripe || isRipe(state));
         }
+        IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        if (items != null && this.amount > 0) {
+            return holds(items, picture); // so many barrels in a barrel
+        }
         if (!state.isAir() && state.getCloneItemStack(new BlockHitResult(Vec3.atCenterOf(pos), side, pos, false), level, pos, FakePlayerFactory.getMinecraft(level)).is(picture.getItem())) {
             return !this.ripe || isRipe(state);
         }
@@ -64,7 +68,7 @@ public class WatcherBlockEntity extends BlockEntity implements Panelled, Describ
         if (!liquid.isEmpty()) {
             return level.getFluidState(pos).isSourceOfType(liquid.getFluid()) || holds(level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side), liquid);
         }
-        return holds(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side), picture);
+        return holds(items, picture);
     }
 
     private boolean holds(@Nullable IFluidHandler tanks, FluidStack liquid) {

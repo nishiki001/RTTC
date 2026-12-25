@@ -125,6 +125,9 @@ final class Carried {
                     frames.add(pos);
                 }
                 BlockPos other = otherHalf(pos, state);
+                if (other != null && BlockNetworks.loadedChunk(level, other) == null) {
+                    return new Obstacle(Problem.NOT_LOADED, null);
+                }
                 if (other != null && level.getBlockState(other).is(state.getBlock())) {
                     this.blocks.add(other);
                 }
@@ -218,25 +221,28 @@ final class Carried {
             }
         });
         ticks.forEach(tick -> level.getBlockTicks().schedule(new ScheduledTick<>(tick.type(), tick.pos().relative(this.way), tick.triggerTick(), tick.priority(), tick.subTickOrder())));
-        SlidePayload.send(level, this.blocks.iterator().next(), this.way, this.blocks);
-        tellNeighbours(level, states);
-        riders.forEach(this::carry);
-    }
-
-    /** A block may tell its neighbours that it is there, and dust without its frame would fall off. So none of them speaks before all are placed. */
-    private static void place(ServerLevel level, Map<BlockPos, BlockState> states) {
-        boolean before = level.captureBlockSnapshots;
-        level.captureBlockSnapshots = true;
-        int captured = level.capturedBlockSnapshots.size();
-        states.forEach((to, state) -> level.setBlock(to, state, QUIET));
-        level.captureBlockSnapshots = before;
-        level.capturedBlockSnapshots.subList(captured, level.capturedBlockSnapshots.size()).clear();
         states.forEach((to, state) -> {
             level.markAndNotifyBlock(to, level.getChunkAt(to), Blocks.AIR.defaultBlockState(), state, QUIET, Block.UPDATE_LIMIT);
             if (level.getBlockState(to) == state) {
                 state.onPlace(level, to, Blocks.AIR.defaultBlockState(), true);
             }
         });
+        SlidePayload.send(level, this.blocks.iterator().next(), this.way, this.blocks);
+        tellNeighbours(level, states);
+        riders.forEach(this::carry);
+    }
+
+    /** A block may tell its neighbours that it is there, and dust without its frame would fall off. So none of them speaks here, before all are placed and have their contents. */
+    private static void place(ServerLevel level, Map<BlockPos, BlockState> states) {
+        boolean before = level.captureBlockSnapshots;
+        level.captureBlockSnapshots = true;
+        int captured = level.capturedBlockSnapshots.size();
+        try {
+            states.forEach((to, state) -> level.setBlock(to, state, QUIET));
+        } finally {
+            level.captureBlockSnapshots = before;
+            level.capturedBlockSnapshots.subList(captured, level.capturedBlockSnapshots.size()).clear();
+        }
     }
 
     /** Sends the real blocks to everybody, when they have arrived on the screens. */
@@ -267,6 +273,7 @@ final class Carried {
             if (!states.containsKey(pos)) {
                 level.getBlockState(pos).updateNeighbourShapes(level, pos, Block.UPDATE_CLIENTS);
                 level.updateNeighborsAt(pos, states.get(pos.relative(this.way)).getBlock());
+                level.updateNeighbourForOutputSignal(pos, states.get(pos.relative(this.way)).getBlock());
             }
         }
         for (Map.Entry<BlockPos, BlockState> entry : states.entrySet()) {
@@ -280,6 +287,7 @@ final class Carried {
             now.updateNeighbourShapes(level, to, Block.UPDATE_CLIENTS);
             level.updateNeighborsAt(to, now.getBlock());
             level.neighborChanged(to, now.getBlock(), to);
+            level.updateNeighbourForOutputSignal(to, now.getBlock());
         }
     }
 

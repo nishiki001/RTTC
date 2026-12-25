@@ -17,6 +17,10 @@
     "rttc:light_bridge",
     "rttc:air_curtain",
     "rttc:landmark",
+    "rttc:vault_door",
+    "rttc:export_port",
+    "rttc:bank_terminal",
+    "rttc:power_terminal",
     "rttc:energy_hatch",
     "rttc:fluid_hatch",
     "rttc:item_hatch"

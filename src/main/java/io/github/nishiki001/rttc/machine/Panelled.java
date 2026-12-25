@@ -1,12 +1,13 @@
 package io.github.nishiki001.rttc.machine;
 
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.protocol.Packet;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockFeedback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -29,8 +30,11 @@ public interface Panelled {
                 return InteractionResult.CONSUME;
             }
             Packet<?> now = level.getBlockEntity(pos).getUpdatePacket();
-            if (now != null && player instanceof ServerPlayer user) {
-                user.connection.send(now); // a change of this tick would come after the screen, and what it shows can depend on it
+            if (player instanceof ServerPlayer user) {
+                user.connection.send(new ClientboundBlockUpdatePacket(level, pos)); // a carrier frame may still slide it there on the screen
+                if (now != null) {
+                    user.connection.send(now); // a change of this tick would come after the screen, and what it shows can depend on it
+                }
             }
             player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PanelMenu(id, inventory, level.getBlockEntity(pos)), state.getBlock().getName()), pos);
         }

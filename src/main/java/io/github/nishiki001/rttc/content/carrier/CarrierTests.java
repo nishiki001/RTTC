@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.ComparatorBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
@@ -172,6 +173,28 @@ public final class CarrierTests {
         }
         h.assertTrue(h.getEntities(EntityType.ITEM).isEmpty(), "nothing drops");
         h.succeed();
+    }
+
+    /** A comparator that stands still sees a full barrel come, and go. */
+    @GameTest(template = EMPTY, batch = "carrier_comparator")
+    public static void comparatorsNoticeWhatPasses(GameTestHelper h) {
+        motor(h);
+        BlockPos barrel = FRAME.south(), comparator = barrel.south().east();
+        h.setBlock(barrel, Blocks.BARREL);
+        for (int slot = 0; slot < 27; slot++) {
+            h.<BarrelBlockEntity>getBlockEntity(barrel).setItem(slot, new ItemStack(Items.STICK, 64));
+        }
+        h.setBlock(comparator.below(), Blocks.STONE);
+        h.setBlock(comparator, Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING, Direction.NORTH));
+        h.assertTrue(step(h, MOTOR), "a step");
+        h.runAfterDelay(5, () -> {
+            h.assertBlockProperty(comparator, ComparatorBlock.POWERED, true);
+            h.assertTrue(step(h, MOTOR.east()), "one more");
+        });
+        h.runAfterDelay(10, () -> {
+            h.assertBlockProperty(comparator, ComparatorBlock.POWERED, false);
+            h.succeed();
+        });
     }
 
     /** Every block there is, also those of later: it is carried as it was, with what is in it, or it refuses. Nothing drops, and nothing breaks. */
