@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "rttc:tar_bucket"
+    },
+    "S": {
+      "item": "rttc:saltpetre"
+    },
+    "T": {
+      "item": "rttc:industrial_tnt"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SCS",
+    "TST"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:sealed_charge"
+  }
+}

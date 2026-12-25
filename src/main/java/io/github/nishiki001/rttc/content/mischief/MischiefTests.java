@@ -99,6 +99,42 @@ public final class MischiefTests {
             h.succeed();
         });
     }
+    /** In a pool in the rock: industrial TNT does nothing, a sealed charge digs a hole, and the water stays. */
+    @GameTest(template = EMPTY, batch = "sealed_charge", timeoutTicks = 300)
+    public static void sealedChargeWorksUnderWater(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos middle = h.absolutePos(new BlockPos(3, 0, 3)).atY(HIGH);
+        Iterable<BlockPos> area = BlockPos.betweenClosed(middle.offset(-9, -9, -9), middle.offset(9, 9, 9)), pool = BlockPos.betweenClosed(middle.offset(-1, -1, -1), middle.offset(1, 1, 1));
+        area.forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
+        pool.forEach(pos -> level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS));
+        BlockPos obsidian = middle.east(2);
+        level.setBlockAndUpdate(obsidian, Blocks.OBSIDIAN.defaultBlockState());
+        ModBlocks.INDUSTRIAL_TNT.get().light(level, middle, null, 5);
+        h.startSequence().thenExecuteAfter(20, () -> {
+            h.assertTrue(broken(level, area) == 27 + 1, "TNT does nothing under water");
+            ModBlocks.SEALED_CHARGE.get().light(level, middle, null, 5);
+        }).thenExecuteAfter(20, () -> {
+            int gone = broken(level, area) - 28, water = 0;
+            for (BlockPos pos : pool) {
+                water += level.getFluidState(pos).isSource() ? 1 : 0;
+            }
+            boolean holds = level.getBlockState(obsidian).is(Blocks.OBSIDIAN);
+            int drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(middle).inflate(12)).stream().mapToInt(item -> item.getItem().getCount()).sum();
+            area.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+            level.getEntities(null, new AABB(middle).inflate(16)).forEach(Entity::discard);
+            h.assertTrue(gone > 150 && gone < 1200, "should dig a hole, but broke " + gone);
+            h.assertTrue(water == 27 && holds && drops == gone, water + " of 27 water left, obsidian " + holds + ", " + drops + " drops of " + gone);
+        }).thenSucceed();
+    }
+
+    private static int broken(ServerLevel level, Iterable<BlockPos> area) {
+        int gone = 0;
+        for (BlockPos pos : area) {
+            gone += level.getBlockState(pos).is(Blocks.STONE) ? 0 : 1;
+        }
+        return gone;
+    }
+
 
     /** A straight shaft through stone and obsidian, down to reinforced stone. What was ore lies at the bottom as ingots. */
     @GameTest(template = EMPTY, batch = "thermite", timeoutTicks = 400)

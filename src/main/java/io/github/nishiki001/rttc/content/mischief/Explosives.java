@@ -22,8 +22,10 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
@@ -39,11 +41,33 @@ public final class Explosives {
         }
     };
 
+    /** Liquids are as hard as obsidian for an explosion. These don't notice them, and leave them where they are. */
+    private static final ExplosionDamageCalculator SUBMERGED = new ExplosionDamageCalculator() {
+        @Override
+        public Optional<Float> getBlockExplosionResistance(Explosion explosion, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
+            return state.getBlock() instanceof LiquidBlock ? Optional.empty() : MINING.getBlockExplosionResistance(explosion, level, pos, state, Fluids.EMPTY.defaultFluidState());
+        }
+
+        @Override
+        public boolean shouldBlockExplode(Explosion explosion, BlockGetter level, BlockPos pos, BlockState state, float power) {
+            return !(state.getBlock() instanceof LiquidBlock);
+        }
+    };
+
     private Explosives() {}
 
     /** Everything it breaks drops. */
     static void mine(Entity charge, float power) {
-        charge.level().explode(charge, Explosion.getDefaultDamageSource(charge.level(), charge), MINING, charge.getX(), charge.getY(0.5), charge.getZ(), power, false,
+        explode(charge, power, MINING);
+    }
+
+    /** The same through water and lava. */
+    static void mineSubmerged(Entity charge, float power) {
+        explode(charge, power, SUBMERGED);
+    }
+
+    private static void explode(Entity charge, float power, ExplosionDamageCalculator calculator) {
+        charge.level().explode(charge, Explosion.getDefaultDamageSource(charge.level(), charge), calculator, charge.getX(), charge.getY(0.5), charge.getZ(), power, false,
                 ServerSettings.BLASTS_BREAK_BLOCKS.get() ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
     }
 

@@ -181,6 +181,7 @@ import io.github.nishiki001.rttc.content.logic.HourglassBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.mischief.IndustrialTntBlock;
 import io.github.nishiki001.rttc.content.mischief.NukeBlock;
+import io.github.nishiki001.rttc.content.mischief.SealedChargeBlock;
 import io.github.nishiki001.rttc.content.mischief.ThermiteBlock;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlock;
 import io.github.nishiki001.rttc.content.moon.AtmosphereSpireBlock;
@@ -746,6 +747,8 @@ public final class ModBlocks {
             () -> new WorldAnchorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).strength(20, 1200).pushReaction(PushReaction.BLOCK).lightLevel(s -> s.getValue(WorldAnchorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<ThermiteBlock> THERMITE = ModRegistries.BLOCKS.register("thermite",
             () -> new ThermiteBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TNT).mapColor(MapColor.METAL)));
+    public static final DeferredBlock<SealedChargeBlock> SEALED_CHARGE = ModRegistries.BLOCKS.register("sealed_charge",
+            () -> new SealedChargeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TNT).mapColor(MapColor.COLOR_BLACK)));
     public static final DeferredBlock<IndustrialTntBlock> INDUSTRIAL_TNT = ModRegistries.BLOCKS.register("industrial_tnt",
             () -> new IndustrialTntBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TNT).mapColor(MapColor.COLOR_YELLOW)));
     public static final DeferredBlock<NukeBlock> NUKE = ModRegistries.BLOCKS.register("nuke",

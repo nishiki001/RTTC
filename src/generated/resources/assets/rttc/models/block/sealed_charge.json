@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/sealed_charge_bottom",
+    "side": "rttc:block/sealed_charge_side",
+    "top": "rttc:block/sealed_charge_top"
+  }
+}

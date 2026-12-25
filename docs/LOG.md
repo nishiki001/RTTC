@@ -1080,3 +1080,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** you may cut it at any time, but halfway it is only worth a quarter. A good use for Moon Rock and brine.
 - **How to get it:** two Moon Crystals, steel and circuits; then casings and glass, 50 kW, Moon Rock and brine.
 - **Tried in the game:** three vats with crystals of three sizes, the brine, and the screen with its button. Not yet: a whole crystal grown by real power through a cable.
+
+### Sealed Charge
+- **What:** TNT dipped in tar that works under water and lava, where all other explosives do nothing. The water stays, and everything drops.
+- **Also:** lava doesn't light it. A use for tar and saltpetre.
+- **How to get it:** Industrial TNT, a tar bucket and saltpetre make 4.
+- **Tried in the game:** in a basin with 4 blocks of water over stone and ores: a hole 8 blocks wide and 3 deep, full of water. Not yet: in a lake of lava.

@@ -573,6 +573,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         heliostat();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
+        simpleBlock(ModBlocks.SEALED_CHARGE.get(), models().cubeBottomTop("sealed_charge", modLoc("block/sealed_charge_side"), modLoc("block/sealed_charge_bottom"), modLoc("block/sealed_charge_top")));
         simpleBlock(ModBlocks.THERMITE.get(), models().cubeBottomTop("thermite", modLoc("block/thermite_side"), modLoc("block/thermite_bottom"), modLoc("block/thermite_top")));
         simpleBlock(ModBlocks.NUKE.get(), models().cubeBottomTop("nuke", modLoc("block/nuke_side"), modLoc("block/machine_casing"), modLoc("block/nuke_top")));
         simpleBlock(ModBlocks.REINFORCED_GLASS.get(), models().cubeAll("reinforced_glass", modLoc("block/reinforced_glass")).renderType("cutout"));

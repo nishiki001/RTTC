@@ -34,6 +34,25 @@ It doesn't explode. Two seconds after you light it, it starts to melt the ground
 
 Looks like yellow TNT and works like it, but makes a hole about 9 blocks wide in stone, and everything it breaks drops. 8 TNT around a [Creosote](Coke-and-Steel.md) Bucket make 8.
 
+## Sealed Charge
+
+![A hole in the ground of a lake](images/sealed_charge.png)
+
+**The only explosive that works under water and lava.** All others break nothing there, because a liquid swallows the blast.
+
+**4 Sealed Charges**
+
+| | | |
+|---|---|---|
+| Industrial TNT | Saltpetre | Industrial TNT |
+| Saltpetre | Tar Bucket | Saltpetre |
+| Industrial TNT | Saltpetre | Industrial TNT |
+
+- As strong as Industrial TNT, and **everything it breaks drops**. The water or lava stays and flows into the hole.
+- For ores below the sea, a deep harbour, or the bottom of a lake of lava. Lava next to it **doesn't light it**, so you can lay a row of them there. What drops into lava still burns.
+- Light it with redstone, a dispenser or flint and steel, as always. That works under water too.
+- [Tar](Oil.md) is the lowest product of a distillation tower, and [Saltpetre](Bees.md) comes from Dune Bees.
+
 ## Nuke
 
 | | | |

@@ -564,6 +564,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_aluminium", has(ModTags.ALUMINIUM_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.INDUSTRIAL_TNT, 8)
                 .pattern("TTT").pattern("TCT").pattern("TTT").define('T', Items.TNT).define('C', ModFluids.CREOSOTE.bucket).unlockedBy("has_creosote", has(ModFluids.CREOSOTE.bucket)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.SEALED_CHARGE, 4).pattern("TST").pattern("SCS").pattern("TST").define('T', ModBlocks.INDUSTRIAL_TNT).define('S', ModItems.SALTPETRE)
+                .define('C', ModFluids.TAR.bucket).unlockedBy("has_tar", has(ModFluids.TAR.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.NUKE)
                 .pattern("UTU").pattern("CMC").pattern("UTU").define('U', ModTags.URANIUM_INGOTS).define('T', ModBlocks.INDUSTRIAL_TNT).define('C', ModItems.CIRCUIT).define('M', ModItems.MACHINE_CASING)
                 .unlockedBy("has_uranium", has(ModTags.URANIUM_INGOTS)).save(output);

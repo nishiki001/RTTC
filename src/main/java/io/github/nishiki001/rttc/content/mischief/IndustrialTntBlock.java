@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** For mining: a hole about 9 blocks wide. */
 public class IndustrialTntBlock extends ChargeBlock {
     private static final int FUSE = 80;
-    private static final float POWER = 5;
+    static final float POWER = 5;
 
     public IndustrialTntBlock(Properties properties) {
         super(properties, FUSE);

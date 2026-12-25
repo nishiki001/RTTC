@@ -1550,6 +1550,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.sticky_dynamite", "Sticky Dynamite");
         add("entity.rttc.dynamite", "Dynamite");
         add("block.rttc.industrial_tnt", "Industrial TNT");
+        add("block.rttc.sealed_charge", "Sealed Charge");
         add("block.rttc.thermite", "Thermite Charge");
         add("block.rttc.nuke", "Nuke");
         add("block.rttc.steel_beam", "Steel Beam");
@@ -1907,6 +1908,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.dynamite", "Throw it: it goes off after 3 seconds and makes a hole about 5 blocks wide, also in stone. Everything it breaks drops.");
         add("jei.rttc.sticky_dynamite", "Dynamite that stays where it hits something.");
         add("jei.rttc.industrial_tnt", "Makes a hole about 9 blocks wide, also in stone, where TNT is weak. Everything it breaks drops.");
+        add("jei.rttc.sealed_charge", "Industrial TNT that also works under water and lava, where all other explosives break nothing. The water stays, and everything it breaks drops.");
         add("jei.rttc.thermite", "Light it like TNT and step back. It doesn't explode, but melts a shaft 3 blocks wide and about 25 deep, through obsidian as well. The ores that it meets lie at the bottom as ingots. Bedrock and reinforced stone hold.");
         add("jei.rttc.nuke", "20 seconds after it was lit, everything within about 50 blocks of stone is gone, and nothing drops. Obsidian, reinforced stone and force fields hold. Changed your mind? Right-click it with shears.");
         add("block.rttc.oil", "Oil");
