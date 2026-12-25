@@ -171,6 +171,7 @@
     "rttc:arc_furnace",
     "rttc:particle_collider",
     "rttc:radio_telescope",
+    "rttc:leaching_plant",
     "rttc:electrolysis_hall",
     "rttc:matter_fabricator",
     "rttc:supply_cannon",

@@ -105,6 +105,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.SMELTS_TO_GLASS).add(ModItems.MOON_DUST.get(), ModItems.MARS_DUST.get());
         copy(Tags.Blocks.ORES, Tags.Items.ORES);
         copy(Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE);
+        copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
         copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
         tag(ModTags.RAW_TIN).add(ModItems.RAW_TIN.get());
         tag(ModTags.RAW_URANIUM).add(ModItems.RAW_URANIUM.get());

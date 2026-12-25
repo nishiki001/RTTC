@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
+import io.github.nishiki001.rttc.content.leaching.LeachingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
@@ -196,6 +197,12 @@ public class ModRecipeProvider extends RecipeProvider {
         }
         smelting(output, ModItems.CRUSHED_COPPER, Items.COPPER_INGOT, 0.7F); // iron is for the bloomery
         smelting(output, ModItems.CRUSHED_GOLD, Items.GOLD_INGOT, 1);
+        leaching(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
+        leaching(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
+        leaching(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
+        leaching(output, ModTags.RAW_TIN, ModItems.CRUSHED_TIN);
+        leaching(output, ModTags.RAW_URANIUM, ModItems.CRUSHED_URANIUM);
+        leaching(output, ModTags.RAW_NIOBIUM, ModItems.CRUSHED_NIOBIUM);
         stamping(output, Tags.Items.RAW_MATERIALS_IRON, ModItems.CRUSHED_IRON);
         stamping(output, Tags.Items.RAW_MATERIALS_COPPER, ModItems.CRUSHED_COPPER);
         stamping(output, Tags.Items.RAW_MATERIALS_GOLD, ModItems.CRUSHED_GOLD);
@@ -400,6 +407,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result).pattern(pattern[0]).pattern(pattern[1]).pattern(pattern[2])
                 .define('N', ModTags.NIOBIUM_PLATES).define('M', ModItems.MOON_CRYSTAL).define('E', eclipse).define('G', gear)
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+    }
+
+    /** 3 crushed ores from one raw one, but never the rare metals that a macerator finds. */
+    private static void leaching(RecipeOutput output, TagKey<Item> raw, ItemLike crushed) {
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, LeachingRecipe::new, Ingredient.of(raw), crushed, 3)
+                .unlockedBy("has_ore", has(raw)).save(output, RTTC.id("leaching/" + getItemName(crushed)));
     }
 
     /** 3 crushed ores from {@link StampingRecipe#INPUTS} raw ones. */
@@ -887,6 +900,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LEACHING_PLANT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('A', ModBlocks.MACERATOR).define('M', ModItems.MACHINE_CASING).unlockedBy("has_macerator", has(ModBlocks.MACERATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYSIS_HALL).pattern("TCT").pattern("EME").pattern("TCT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTROLYZER).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electrolyzer", has(ModBlocks.ELECTROLYZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
@@ -1479,6 +1494,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_honey", has(ModItems.HONEY)).save(output, RTTC.id("honey_bottle"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 3).requires(ModItems.SALTPETRE, 2).requires(ItemTags.COALS)
                 .unlockedBy("has_saltpetre", has(ModItems.SALTPETRE)).save(output, RTTC.id("gunpowder"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 4).requires(ModItems.SALTPETRE).requires(ModItems.SULPHUR).requires(ItemTags.COALS)
+                .unlockedBy("has_sulphur", has(ModItems.SULPHUR)).save(output, RTTC.id("gunpowder_from_sulphur"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, Items.STICKY_PISTON).requires(Items.PISTON).requires(ModItems.BEE_GLUE)
                 .unlockedBy("has_glue", has(ModItems.BEE_GLUE)).save(output, RTTC.id("sticky_piston"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModItems.INSULATED_COPPER_CABLE, 6).requires(ModItems.COPPER_CABLE, 6).requires(ModItems.BEE_GLUE, 2)

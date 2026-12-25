@@ -260,6 +260,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.HONEY.get());
                         out.accept(ModItems.BEE_GLUE.get());
                         out.accept(ModItems.SALTPETRE.get());
+                        out.accept(ModItems.SULPHUR_ORE.get());
+                        out.accept(ModItems.SULPHUR.get());
                         out.accept(ModItems.POLLEN.get());
                         out.accept(ModItems.ROYAL_JELLY.get());
                         out.accept(ModItems.FLOOD_GATE.get());

@@ -160,6 +160,7 @@ import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
 import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
+import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lift.WinchBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
@@ -347,6 +348,9 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_URANIUM_ORE = ModRegistries.BLOCKS.register("deepslate_uranium_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)));
+    /** In the Nether, most of it near the lava. */
+    public static final DeferredBlock<Block> SULPHUR_ORE = ModRegistries.BLOCKS.register("sulphur_ore",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE)));
     /** Fired adobe: the walls of a bloomery or crucible. */
     public static final DeferredBlock<Block> ADOBE_BRICKS = ModRegistries.BLOCKS.register("adobe_bricks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.SAND)));
@@ -692,6 +696,7 @@ public final class ModBlocks {
             () -> new ParticleColliderBlock(electricMachine().lightLevel(s -> s.getValue(ParticleColliderBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<RadioTelescopeBlock> RADIO_TELESCOPE = ModRegistries.BLOCKS.register("radio_telescope",
             () -> new RadioTelescopeBlock(electricMachine().lightLevel(s -> s.getValue(RadioTelescopeBlock.LIT) ? 10 : 0)));
+    public static final DeferredBlock<LeachingPlantBlock> LEACHING_PLANT = ModRegistries.BLOCKS.register("leaching_plant", () -> new LeachingPlantBlock(electricMachine()));
     public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
             () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));
 

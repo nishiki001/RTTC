@@ -1440,6 +1440,26 @@ def hall(lit):
     return pixel
 
 
+def leaching(lit):
+    """The basin from above: acid, and the arm of the rake across it."""
+    def pixel(x, y):
+        away = (x - 7.5) ** 2 + (y - 7.5) ** 2
+        if away > 42:
+            return None
+        if away > 28:
+            return shade(TITANIUM, 0.85 if x + y < 15 else 0.45)
+        if away < 3:
+            return (40, 42, 48)
+        if abs(x - y) < 1 or abs(x - y) == 1 and away < 12:
+            return (150, 154, 164)
+        if lit and (x * 3 + y * 5) % 7 == 0:
+            return (252, 250, 190)
+        return (214, 220, 60) if lit else (112, 116, 42)
+    return pixel
+
+
+front("leaching_plant_front", leaching(False))
+front("leaching_plant_front_on", leaching(True))
 front("electrolysis_hall_front", hall(False))
 front("electrolysis_hall_front_on", hall(True))
 

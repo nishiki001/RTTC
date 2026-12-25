@@ -252,6 +252,8 @@ public final class ModItems {
     public static final DeferredItem<Item> HONEY = ModRegistries.ITEMS.registerSimpleItem("honey", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).fast().build()));
     public static final DeferredItem<Item> BEE_GLUE = ModRegistries.ITEMS.registerSimpleItem("bee_glue");
     public static final DeferredItem<Item> SALTPETRE = ModRegistries.ITEMS.registerSimpleItem("saltpetre");
+    public static final DeferredItem<Item> SULPHUR = ModRegistries.ITEMS.registerSimpleItem("sulphur");
+    public static final DeferredItem<BlockItem> SULPHUR_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_ORE);
     public static final DeferredItem<PollenItem> POLLEN = ModRegistries.ITEMS.registerItem("pollen", PollenItem::new);
     /** Those of meadow bees are vanilla's. */
     public static final Map<BeeBreed, DeferredItem<Item>> COMBS = combs();
@@ -625,7 +627,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     public static final DeferredItem<BlockItem> WATER_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_TOWER);
     /** The controller first. */
-    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.LEACHING_PLANT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<SupplyFlareItem> SUPPLY_FLARE = ModRegistries.ITEMS.register("supply_flare", () -> new SupplyFlareItem(ModBlocks.SUPPLY_POD.get(), new Item.Properties().stacksTo(16)));
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)

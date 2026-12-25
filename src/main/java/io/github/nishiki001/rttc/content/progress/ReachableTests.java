@@ -94,6 +94,8 @@ public final class ReachableTests {
         step(List.of(), (Object[]) vanilla(FOUND));
         step(List.of(), ModItems.FLAX_SEEDS, ModItems.MAIZE, ModItems.RICE, ModItems.RAPESEED, ModItems.SLIME_BULB, ModItems.MOONBELL, ModItems.TEA_LEAVES, ModItems.COFFEE_BEANS, ModItems.RAW_TIN, Fluids.WATER);
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
+        step(List.of(Items.NETHERRACK), ModItems.SULPHUR);
+        step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
         for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "niobium_ore", "star_crystal_ore")) {
             Object from = ore.startsWith("moon") ? MOON : ore.startsWith("niobium") ? MARS : ore.startsWith("star") ? BELT : ore.startsWith("deepslate") ? "only in a normal world" : Fluids.WATER;
@@ -198,6 +200,7 @@ public final class ReachableTests {
         machines.put(ModRecipes.MILLING.get(), List.of(ModBlocks.MILLSTONE));
         machines.put(ModRecipes.TANNING.get(), List.of(ModBlocks.AGITATED_VAT));
         machines.put(ModRecipes.HAMMERING.get(), List.of(built(ModBlocks.TRIP_HAMMER.get())));
+        machines.put(ModRecipes.LEACHING.get(), List.of(built(ModBlocks.LEACHING_PLANT.get())));
         machines.put(ModRecipes.STAMPING.get(), List.of(built(ModBlocks.STAMP_MILL.get())));
         machines.put(ModRecipes.ALLOYING.get(), List.of(built(ModBlocks.CRUCIBLE.get())));
         machines.put(ModRecipes.COKING.get(), List.of(built(ModBlocks.COKE_OVEN.get())));

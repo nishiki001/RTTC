@@ -179,6 +179,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             dropSelf(block.get());
         }
         add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
+        add(ModBlocks.SULPHUR_ORE.get(), block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(ModItems.SULPHUR.get())
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
         add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
         dropSelf(ModBlocks.MOON_DUST.get());
         dropSelf(ModBlocks.ASTEROID_STONE.get());
@@ -346,6 +348,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WARP_GATE.get());
         dropSelf(ModBlocks.ARC_FURNACE.get());
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
+        dropSelf(ModBlocks.LEACHING_PLANT.get());
         dropSelf(ModBlocks.RADIO_TELESCOPE.get());
         dropSelf(ModBlocks.PARTICLE_COLLIDER.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());

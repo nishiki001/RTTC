@@ -839,3 +839,12 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a pulse from behind turns it, so it can wait for you, and a comparator sees how much is left.
 - **How to get it:** planks, glass and sand.
 - **Tried in the game:** turned three of them by hand; the lamp went on when the sand was through. Not yet: one that runs for 20 minutes in unloaded land.
+
+## Round R29: functional things
+Since Anton asked for machines, biomes, materials and mechanics instead of vehicles and toys.
+
+### Sulphur and the Leaching Plant
+- **What:** a new ore in the Nether, and a large round basin where acid gets three crushed ores out of each raw one.
+- **Also:** gunpowder from sulphur, saltpetre and coal.
+- **How to get it:** two macerators, circuits and steel plates for the controller; machine casings, glass and smooth stone for the rest.
+- **Tried in the game:** a whole plant running, its screen, and the ore in a real Nether (about 30 blocks a chunk). Not yet: fed by a real quarry and pipes.

@@ -1,0 +1,10 @@
+{
+  "type": "rttc:leaching",
+  "ingredient": {
+    "tag": "c:raw_materials/uranium"
+  },
+  "result": {
+    "count": 3,
+    "id": "rttc:crushed_uranium"
+  }
+}

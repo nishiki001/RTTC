@@ -1938,6 +1938,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terminal_machine.no_terminal", "Needs a Bank Terminal in its floor");
         add("message.rttc.terminal_machine.no_power", "Needs power");
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
+        add("block.rttc.leaching_plant", "Leaching Plant");
+        add("block.rttc.sulphur_ore", "Sulphur Ore");
+        add("item.rttc.sulphur", "Sulphur");
+        add("jei.rttc.sulphur", "From Sulphur Ore in the Nether, most of it near the lava. A Leaching Plant makes acid of it, and with saltpetre and coal it becomes gunpowder.");
+        add("jei.rttc.leaching_plant", "Makes 3 crushed ores out of every raw one, one a second with 20 kW. It needs water and sulphur: one sulphur and one bucket make acid for 4 ores. It never finds cobalt or neodymium; only a macerator does.");
+        add("message.rttc.leaching_plant.empty", "Needs raw ore");
+        add("message.rttc.leaching_plant.no_water", "Needs water for its acid");
+        add("message.rttc.leaching_plant.no_sulphur", "Needs sulphur for its acid");
+        add("message.rttc.leaching_plant.running", "Leaching with %s kW");
+        add("gui.rttc.leaching_plant.acid", "Acid: %s / %s mB");
         add("block.rttc.radio_telescope", "Radio Telescope");
         add("jei.rttc.radio_telescope", "Sends a Golden Record to the stars, for 12 MJ. Then a flying saucer comes, 14 blocks in front of the controller. Throw things into its beam, and it pays for them. It also likes cows. The dish needs the open sky. Power and records go in at the lowest layer.");
         add("jei.rttc.trading", "Throw it into the beam of the saucer that the telescope calls");

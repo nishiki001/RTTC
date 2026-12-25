@@ -72,7 +72,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
         this.items = new ItemStackHandler(slots) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
-                return slot >= inputs || accepts(stack);
+                return slot >= inputs || accepts(slot, stack);
             }
 
             @Override
@@ -94,6 +94,16 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
                 return ItemStack.EMPTY;
             }
         }, this.outlet);
+    }
+
+    /** Whether its shape was complete when it last looked. */
+    protected final boolean isWhole() {
+        return this.whole;
+    }
+
+    /** Whether this can go in there, for one whose slots are for different things. */
+    protected boolean accepts(int slot, ItemStack stack) {
+        return accepts(stack);
     }
 
     /** Whether this can go in. */

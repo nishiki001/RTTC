@@ -522,6 +522,14 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] EEE. **Monster Truck:** no road needed; climbs two blocks and flattens plants, fences and monsters.
 - [x] FFF. **Hourglass:** a timer for the early game, from 10 seconds to 20 minutes.
 
+### R29 Functional things (Anton, 2026-12-25)
+"Refrain from adding more vehicles and redundant things such as tractors, and focus on functional things instead (machines, biomes, materials, new gameplay mechanics)." Each one must let the player do something that nothing else does.
+- [x] A. **Sulphur:** a yellow ore in the Nether, for acid and gunpowder.
+- [x] B. **Leaching Plant:** a large machine that gets three ingots out of an ore with acid, instead of two.
+- [ ] C. **Mars has regions:** volcanic highlands and polar ice beside the desert, each with a reason to go there.
+- [ ] D. **Hot springs:** a little steam without fuel, long before the Geothermal Well.
+- [ ] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

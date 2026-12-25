@@ -267,6 +267,8 @@
     "rttc:particle_collider",
     "rttc:radio_telescope",
     "rttc:electrolysis_hall",
+    "rttc:leaching_plant",
+    "rttc:sulphur_ore",
     "rttc:space_elevator",
     "rttc:orbital_dock",
     "rttc:supply_cannon",
