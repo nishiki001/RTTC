@@ -219,6 +219,23 @@ For everything around the house. It seats one and burns diesel like the car.
 - It climbs single blocks like the car. If it gets stuck and the car drives on, the hitch gives way.
 - It can be dyed and picked up like the car; what is in it falls out.
 
+## Caravan
+
+![A caravan beside a campfire](images/caravan.png)
+
+| | | |
+|---|---|---|
+| Oak Planks | Oak Planks | Oak Planks |
+| Glass Pane | White Bed | Glass Pane |
+| Oak Planks | Trailer | Oak Planks |
+
+**Take your bed with you.** Any planks and any bed will do. It is hitched, dyed and picked up like the [trailer](#trailer).
+
+- **Right-click it at night to sleep in it.** Two people have room, and there is light in the windows while somebody is inside. In the morning you stand beside the door.
+- As with a sleeping bag, you still come back to **your bed at home** when you die. It doesn't work in the Nether, the End or on other worlds, and not while monsters are near.
+- **Right-click it from behind** to open the cupboard, with 54 slots.
+- If somebody drives off with it, you wake up.
+
 ## Fuel Pump
 
 | | | |

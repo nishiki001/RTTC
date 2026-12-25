@@ -24,6 +24,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.DyeColor;
@@ -999,5 +1000,44 @@ public final class RoadTests {
         h.getLevel().getServer().getPlayerList().remove(driver);
         tractor.discard();
         h.succeed();
+    }
+
+    /** By day nobody can sleep in it, at night one can, without a new home. In the morning, or when it drives off, one stands beside it. */
+    @GameTest(template = "empty", batch = "caravan")
+    public static void caravanIsForSleeping(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        Caravan caravan = VehicleItem.at(ModEntities.CARAVAN.get(), h.getLevel(), h.absoluteVec(new Vec3(4.5, 2, 4.5)), 0);
+        h.getLevel().addFreshEntity(caravan);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setPos(caravan.position().add(1.5, 0, 0));
+        long before = h.getLevel().getDayTime();
+        h.setDayTime(6000);
+        h.startSequence().thenExecuteAfter(2, () -> {
+            h.assertTrue(caravan.sleep(player) != null && !player.isSleeping(), "not by day");
+            h.setDayTime(18000);
+        }).thenExecuteAfter(2, () -> {
+            Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(1.5, 2, 1.5));
+            h.assertTrue(caravan.isDangerous(player), "not with a zombie there");
+            zombie.discard();
+            h.assertTrue(!caravan.isDangerous(player), "now it is safe");
+            h.assertTrue(caravan.sleep(player) == null && player.isSleeping(), "good night");
+            h.assertTrue(player.getRespawnPosition() == null, "home is somewhere else");
+        }).thenExecuteAfter(10, () -> {
+            player.doTick(); // nobody else does that for a mock player
+            h.assertTrue(player.isSleeping() && caravan.isOccupied(), "still asleep");
+            player.stopSleepInBed(false, true);
+        }).thenExecuteAfter(2, () -> {
+            h.assertTrue(!player.isSleeping() && !caravan.isOccupied() && !player.getBoundingBox().intersects(caravan.getBoundingBox()), "stands beside it, at " + player.position().subtract(caravan.position()));
+            h.assertTrue(caravan.sleep(player) == null, "once more");
+            caravan.setPos(caravan.position().add(0, 0, -2));
+            player.doTick();
+            h.assertTrue(!player.isSleeping(), "it has driven off");
+        }).thenExecuteAfter(2, () -> {
+            h.assertTrue(!caravan.isOccupied(), "nobody in it");
+            h.getLevel().setDayTime(before);
+            player.disconnect();
+            h.getLevel().getServer().getPlayerList().remove(player);
+            caravan.discard();
+        }).thenSucceed();
     }
 }

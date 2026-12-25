@@ -815,3 +815,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** over a ripe field it brings in the harvest and sows the same crop again.
 - **How to get it:** as soon as you have diesel: steel plates, a piston, an iron hoe, leather and coal blocks.
 - **Tried in the game:** ploughed a meadow and brought in a field of wheat, which was sown again behind it. Not yet: hills, a trailer behind it, and a slow connection.
+
+### Caravan
+- **What:** a trailer to sleep in, wherever you are, for two.
+- **Also:** a cupboard with 54 slots at the back, and light in the windows while somebody sleeps.
+- **How to get it:** a trailer, planks, glass panes and a bed.
+- **Tried in the game:** hitched it, slept in it, woke up beside the door and drove on. Not yet: two people in it, and a real night that passes.

@@ -13,6 +13,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -35,15 +36,16 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     /** So many eighths of its slots are in use. */
     private static final EntityDataAccessor<Integer> LOAD = SynchedEntityData.defineId(Trailer.class, EntityDataSerializers.INT);
     private static final int SLOTS = 54, NONE = -1;
-    /** From its middle to the hook that pulls it, and to its own; from how far away it can be hitched, and when the hitch gives way. */
-    static final double BAR = 1.5;
-    private static final double BACK = 1, REACH = 2.5, LOST = 4;
+    private static final double BAR = 1.5, BACK = 1;
+    /** From how far away it can be hitched, and how much further than its bar is long the hook may be. */
+    private static final double REACH = 2.5, LOST = 2.5;
     /** Degrees that it folds at most, so that one can drive backwards. */
     private static final float FOLD = 70;
     private static final double GRAVITY = 0.08, AIR = 0.98, ROLL = 0.8, RADIUS = 0.3;
 
     public final CargoHold cargo = new CargoHold(this, SLOTS);
-    private final Hitch hitch = new Hitch(this, BACK);
+    private final Hitch hitch;
+    private final double bar;
     /** Kept while the car isn't loaded. Only on the server. */
     @Nullable
     private UUID towerId;
@@ -52,7 +54,14 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     private float wheels, oldWheels;
 
     public Trailer(EntityType<? extends Trailer> type, Level level) {
+        this(type, level, BAR, BACK);
+    }
+
+    /** From its middle to the hook that pulls it, and to its own. */
+    protected Trailer(EntityType<? extends Trailer> type, Level level, double bar, double back) {
         super(type, level);
+        this.bar = bar;
+        this.hitch = new Hitch(this, back);
         this.cargo.addListener(c -> showLoad());
     }
 
@@ -65,6 +74,10 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     @Override
     public Hitch hitch() {
         return this.hitch;
+    }
+
+    final double bar() {
+        return this.bar;
     }
 
     /** What pulls it, or null; also if that isn't loaded. */
@@ -146,9 +159,9 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
     /** Its bar stays on the hook, and the rest comes after, as behind a real car. */
     private void follow(Hitch tower) {
         Vec3 hook = tower.place(), away = position().subtract(hook);
-        if (away.length() > LOST) { // it is stuck, or the car is somewhere else now
+        if (away.length() > this.bar + LOST) { // it is stuck, or the car is somewhere else now
             if (level().isClientSide) {
-                setPos(hook.subtract(heading().scale(BAR))); // the server decides whether it is lost
+                setPos(hook.subtract(heading().scale(this.bar))); // the server decides whether it is lost
             } else {
                 setTower(null);
                 playSound(SoundEvents.CHAIN_BREAK, 1, 0.8F);
@@ -157,7 +170,7 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
         }
         float ahead = away.horizontalDistanceSqr() < 1e-6 ? tower.vehicle.getYRot() : (float) (Mth.atan2(away.x, -away.z) * Mth.RAD_TO_DEG);
         float yaw = tower.vehicle.getYRot() + Mth.clamp(Mth.wrapDegrees(ahead - tower.vehicle.getYRot()), -FOLD, FOLD);
-        Vec3 way = hook.subtract(Vec3.directionFromRotation(0, yaw).scale(BAR)).subtract(position());
+        Vec3 way = hook.subtract(Vec3.directionFromRotation(0, yaw).scale(this.bar)).subtract(position());
         setYRot(yaw);
         setDeltaMovement(way.x, (getDeltaMovement().y - GRAVITY) * AIR, way.z);
         move(MoverType.SELF, getDeltaMovement());
@@ -174,10 +187,15 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
             if (player.isSecondaryUseActive()) {
                 player.displayClientMessage(Component.translatable("message.rttc.trailer." + toggle()), true);
             } else {
-                player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.sixRows(id, inventory, this.cargo), getDisplayName()));
+                use((ServerPlayer) player);
             }
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** Somebody clicks it, on the server. */
+    protected void use(ServerPlayer player) {
+        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.sixRows(id, inventory, this.cargo), getDisplayName()));
     }
 
     /** What has happened, as the end of a message. */
@@ -187,9 +205,9 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
             playSound(SoundEvents.CHAIN_BREAK, 1, 1);
             return "off";
         }
-        Vec3 bar = position().add(heading().scale(BAR));
-        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(BAR + REACH + 2), other -> !(other instanceof Hovercraft || other instanceof Flyer) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
-                .filter(other -> other.isFree() && !pulls(other) && other.place().closerThan(bar, REACH)).min(Comparator.comparingDouble(other -> other.place().distanceToSqr(bar))).orElse(null);
+        Vec3 front = position().add(heading().scale(this.bar));
+        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(this.bar + REACH + 2), other -> !(other instanceof Hovercraft || other instanceof Flyer) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
+                .filter(other -> other.isFree() && !pulls(other) && other.place().closerThan(front, REACH)).min(Comparator.comparingDouble(other -> other.place().distanceToSqr(front))).orElse(null);
         if (nearest == null) {
             return "none";
         }

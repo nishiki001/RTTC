@@ -37,6 +37,7 @@ import io.github.nishiki001.rttc.content.rail.SteamLocomotive;
 import io.github.nishiki001.rttc.content.rail.TankCart;
 import io.github.nishiki001.rttc.content.rail.TunnelBore;
 import io.github.nishiki001.rttc.content.road.Bulldozer;
+import io.github.nishiki001.rttc.content.road.Caravan;
 import io.github.nishiki001.rttc.content.road.FireEngine;
 import io.github.nishiki001.rttc.content.road.Helicopter;
 import io.github.nishiki001.rttc.content.road.Hovercraft;
@@ -116,6 +117,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<Forklift>of(Forklift::new, MobCategory.MISC).sized(Forklift.WIDTH, Forklift.HEIGHT).clientTrackingRange(10).build("forklift"));
     public static final DeferredHolder<EntityType<?>, EntityType<Mower>> MOWER = ModRegistries.ENTITY_TYPES.register("mower",
             () -> EntityType.Builder.<Mower>of(Mower::new, MobCategory.MISC).sized(Mower.WIDTH, Mower.HEIGHT).clientTrackingRange(10).build("mower"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Caravan>> CARAVAN = ModRegistries.ENTITY_TYPES.register("caravan",
+            () -> EntityType.Builder.<Caravan>of(Caravan::new, MobCategory.MISC).sized(Caravan.WIDTH, Caravan.HEIGHT).clientTrackingRange(10).build("caravan"));
     public static final DeferredHolder<EntityType<?>, EntityType<Trailer>> TRAILER = ModRegistries.ENTITY_TYPES.register("trailer",
             () -> EntityType.Builder.<Trailer>of(Trailer::new, MobCategory.MISC).sized(Trailer.WIDTH, Trailer.HEIGHT).clientTrackingRange(10).build("trailer"));
     public static final DeferredHolder<EntityType<?>, EntityType<Sledge>> SLEDGE = ModRegistries.ENTITY_TYPES.register("sledge",

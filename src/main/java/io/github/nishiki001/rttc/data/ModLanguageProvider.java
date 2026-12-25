@@ -921,6 +921,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.tractor.up", "Plough up");
         add("item.rttc.trailer", "Trailer");
         add("entity.rttc.trailer", "Trailer");
+        add("item.rttc.caravan", "Caravan");
+        add("entity.rttc.caravan", "Caravan");
+        add("jei.rttc.caravan", "A trailer to live in. Sneak and right-click to hitch it to a car. Right-click it at night to sleep, wherever you are: two people have room, and you still come back to your bed at home. The cupboard is at the back, with 54 slots.");
         add("message.rttc.trailer.on", "Hitched");
         add("message.rttc.trailer.off", "Unhitched");
         add("message.rttc.trailer.none", "There is no hook near its bar");

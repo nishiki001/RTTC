@@ -319,6 +319,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("flamethrower", "asphalt", ModItems.FLAMETHROWER, has(ModItems.FLAMETHROWER), "Playing With Fire", "Make a flamethrower"),
                 task("forklift", "asphalt", ModItems.FORKLIFT, has(ModItems.FORKLIFT), "Heavy Lifting", "Build a forklift"),
                 task("trailer", "asphalt", ModItems.TRAILER, has(ModItems.TRAILER), "Moving House", "Build a trailer for your car"),
+                task("caravan", "trailer", ModItems.CARAVAN, has(ModItems.CARAVAN), "Home Is Where You Park It", "Build a caravan"),
                 task("moon_panel", "moon", ModItems.MOON_PANEL, placed(ModBlocks.MOON_PANEL.get()), "Night Shift", "Make power out of moonlight"),
                 task("weather_station", "plate", ModItems.WEATHER_STATION, placed(ModBlocks.WEATHER_STATION.get()), "Partly Cloudy", "Put up a weather station"),
                 task("lightning_tower", "weather_station", ModItems.LIGHTNING_TOWER, placed(ModBlocks.LIGHTNING_TOWER.get()), "1.21 Gigawatts", "Put up the foot of a lightning tower"),

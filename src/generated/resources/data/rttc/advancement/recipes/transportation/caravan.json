@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:caravan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_trailer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:trailer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_trailer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:caravan"
+    ]
+  }
+}

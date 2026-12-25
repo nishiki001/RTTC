@@ -42,6 +42,7 @@ import io.github.nishiki001.rttc.content.rail.Locomotive;
 import io.github.nishiki001.rttc.content.rail.MapMenu;
 import io.github.nishiki001.rttc.content.rail.ScheduleMenu;
 import io.github.nishiki001.rttc.content.rail.Trains;
+import io.github.nishiki001.rttc.content.road.Caravan;
 import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
@@ -124,6 +125,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(SleepingBagBlock::onSetSpawn);
         NeoForge.EVENT_BUS.addListener(HammockBlock::onSleep);
         NeoForge.EVENT_BUS.addListener(HammockBlock::onSleepOn);
+        NeoForge.EVENT_BUS.addListener(Caravan::onSleepOn);
         NeoForge.EVENT_BUS.addListener(HammockBlock::onSlept);
         NeoForge.EVENT_BUS.addListener(JetpackItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ElectricGear::onAttributes);

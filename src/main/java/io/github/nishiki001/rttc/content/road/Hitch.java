@@ -37,7 +37,7 @@ public final class Hitch {
     public static List<Towed> towedBy(Entity vehicle) {
         List<Towed> trailers = new ArrayList<>();
         for (Entity at = vehicle; at instanceof Owner owner && !owner.hitch().isFree(); at = owner.hitch().trailer) {
-            trailers.add(new Towed(owner.hitch().trailer, owner.hitch().back + Trailer.BAR));
+            trailers.add(new Towed(owner.hitch().trailer, owner.hitch().back + owner.hitch().trailer.bar()));
         }
         return trailers;
     }
