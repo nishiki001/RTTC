@@ -563,7 +563,7 @@ The next round of functional things. Six ideas from Gemini's advice, four taken;
 ### R31 The middle of the game (2026-12-25)
 Space got a lot lately, so this round is for steam, steel, the first electricity, the Nether and the End.
 - [x] A. **Fluid Valve:** opens, shuts, one way, and an overflow that comes last.
-- [ ] B. **Distributor Pipe:** shares items out evenly.
+- [x] B. **Tin Pipe:** shares items out evenly.
 - [ ] C. **Bartering:** gold for piglins by pipe, so that a factory in the Nether makes sense.
 - [ ] D. **Coupling Rail:** couples and uncouples carts on the way.
 - [ ] E. **The storage from afar:** its screen where you build, with something from the End.

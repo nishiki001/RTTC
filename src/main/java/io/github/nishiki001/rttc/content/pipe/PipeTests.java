@@ -441,4 +441,29 @@ public final class PipeTests {
         h.assertTrue(menu.getCarried().isEmpty() && pipe.wanted.isEmpty(), "an empty hand clears it");
         h.succeed();
     }
+
+    /** Stacks and single items, and a full side gets nothing while the others get its share. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void tinPipesShareEvenly(GameTestHelper h) {
+        ItemPipeBlockEntity pipe = cross(h, PipeMaterial.TIN);
+        put(pipe, Direction.UP, new ItemStack(Items.APPLE, 41));
+        for (int i = 0; i < 3; i++) {
+            put(pipe, Direction.UP, new ItemStack(Items.APPLE));
+        }
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(pipe.items().isEmpty(), "all gone")).thenExecute(() -> {
+            Direction.Plane.HORIZONTAL.forEach(side -> h.assertTrue(apples(h, side) == 11, side + " got " + apples(h, side)));
+            for (int slot = 0; slot < 27; slot++) {
+                container(h, MIDDLE.north()).setItem(slot, new ItemStack(Items.DIRT, 64));
+            }
+            put(pipe, Direction.UP, new ItemStack(Items.APPLE, 15));
+        }).thenWaitUntil(() -> h.assertTrue(pipe.items().isEmpty(), "all gone")).thenExecute(() -> {
+            for (Direction side : new Direction[] {Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+                h.assertTrue(apples(h, side) == 16, side + " got " + apples(h, side));
+            }
+        }).thenSucceed();
+    }
+
+    private static int apples(GameTestHelper h, Direction side) {
+        return container(h, MIDDLE.relative(side)).countItem(Items.APPLE);
+    }
 }

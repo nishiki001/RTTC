@@ -10,6 +10,8 @@ public enum PipeMaterial {
     GOLD("golden_pipe", 5),
     /** Sends items where the player wants them, see {@link SortingPipeBlock}. */
     DIAMOND("diamond_pipe", 2),
+    /** Shares out evenly what comes in. */
+    TIN("tin_pipe", 2),
     /** Takes items out of inventories, see {@link ExtractorPipeBlock}. */
     WOOD("wooden_pipe", 2);
 

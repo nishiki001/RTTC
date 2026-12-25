@@ -43,6 +43,8 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
 
     protected final Neighbours<IItemHandler> inventories = new Neighbours<>(this, Capabilities.ItemHandler.BLOCK);
     private final List<PipeItem> items = new ArrayList<>();
+    /** Of a tin pipe: where the one left over goes next, as a number of a side. */
+    private int next;
     private boolean changed;
     private long lastTick;
     @Nullable
@@ -137,7 +139,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
             if (item.to == null && !every(level, RETRY_INTERVAL)) {
                 return;
             }
-            if (item.to == null || !takes(level, item.to, item.stack)) { // things may have changed since it came in
+            if (!(sharesOut() && share(level, item)) && (item.to == null || !takes(level, item.to, item.stack))) { // things may have changed since it came in
                 Direction way = findWay(level, item, every(level, RETRY_INTERVAL << Math.min(item.turns, MAX_BACKOFF)));
                 this.changed |= way != item.to;
                 item.to = way;
@@ -173,6 +175,42 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         item.progress = 0;
         item.to = findWay(level, item, false);
         this.items.add(item);
+    }
+
+    private boolean sharesOut() {
+        return ((ItemPipeBlock) getBlockState().getBlock()).material == PipeMaterial.TIN;
+    }
+
+    /** Splits it into equal parts for all other sides that take it, inventories and pipes alike. What is left over goes round. Returns whether there is such a side. */
+    private boolean share(ServerLevel level, PipeItem item) {
+        Direction[] sides = Direction.values();
+        List<Direction> ways = new ArrayList<>(sides.length);
+        for (int i = 0; i < sides.length; i++) {
+            Direction side = sides[(this.next + i) % sides.length];
+            if (side != item.from && takes(level, side, item.stack)) {
+                ways.add(side);
+            }
+        }
+        if (ways.isEmpty()) {
+            return false;
+        }
+        ItemStack all = item.stack;
+        int each = all.getCount() / ways.size(), over = all.getCount() % ways.size();
+        for (int i = 0; i < ways.size() && (each > 0 || i < over); i++) {
+            PipeItem part = i == 0 ? item : new PipeItem(all, item.from, item.turns);
+            part.stack = all.copyWithCount(each + (i < over ? 1 : 0));
+            part.to = ways.get(i);
+            if (i > 0) {
+                part.progress = PipeItem.MIDDLE;
+                part.advance(speed()); // on its way, or it would be split again
+                this.items.add(part);
+            }
+        }
+        if (over > 0) {
+            this.next = (ways.get(over - 1).ordinal() + 1) % sides.length;
+        }
+        this.changed = true;
+        return true;
     }
 
     /** One of the inventories that have room for some of it, or else one of the pipes. Back only if there is nothing else, into a pipe if allowed. */
@@ -275,6 +313,9 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         saveItems(tag, registries);
+        if (this.next != 0) {
+            tag.putInt("next", this.next);
+        }
     }
 
     private void saveItems(CompoundTag tag, HolderLookup.Provider registries) {
@@ -286,6 +327,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.next = tag.getInt("next");
         this.items.clear();
         for (Tag entry : tag.getList("items", Tag.TAG_COMPOUND)) {
             CompoundTag item = (CompoundTag) entry;

@@ -9,6 +9,7 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 | **Bronze Pipe** | Carries items 2 blocks a second |
 | **Golden Pipe** | Carries items 5 blocks a second |
 | **Iron Pipe** | One way: items only leave at its **solid end**. Right-click it with an empty hand to turn it |
+| **Tin Pipe** | [Shares out evenly](#sharing-out) |
 | **Diamond Pipe** | [Sorts](#sorting) |
 | **Extractor Pipe** | [Takes items out](#taking-things-out) of a chest or machine. Made of wood |
 
@@ -68,6 +69,16 @@ Don't let any pipe but the Extractor Pipe touch the chest you take from, or item
 ## How much goes through
 
 Put a [gauge](Gauge.md) on a pipe, or link a [display board](Control-Room.md#display-board) to it: it shows how many **items a minute** went through. It counts from the moment it is there. A full gauge is 1200 items a minute.
+
+## Sharing out
+
+![One line of ore for three furnaces](images/tin_pipe.png)
+
+Other pipes fill the first chest before the next one gets anything. A **Tin Pipe** splits what comes in into **equal parts for all its other sides**, pipes and inventories alike. So a row of furnaces, coke ovens or boilers gets its coal at the same time.
+
+- A single item goes to one side after the other.
+- A side that is full gets nothing, and the others share its part.
+- For a row of machines, put a Tin Pipe behind each. The first one keeps a part and hands on the rest, so fewer reach the end. With **one Tin Pipe in the middle** and a line to each machine, everybody gets the same.
 
 ## Sorting
 

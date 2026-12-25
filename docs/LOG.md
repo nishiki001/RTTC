@@ -1034,3 +1034,8 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** sneak and right-click for overflow: only what nobody before it wants.
 - **How to get it:** a fluid pipe, two copper plates and a lever.
 - **Tried in the game:** three lines side by side, and one valve shut by a real click. Not yet: a whole boiler house with it.
+
+### Tin Pipe
+- **What:** shares items out evenly among all its other sides, for rows of furnaces, coke ovens or boilers.
+- **How to get it:** tin and glass, 8 at a time.
+- **Tried in the game:** 30 raw iron out of a hopper went to three furnaces, 10 to each. Not yet: a whole row with an extractor pipe.

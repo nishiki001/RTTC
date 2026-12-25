@@ -2347,6 +2347,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.stone_pipe", "Stone Pipe");
         add("block.rttc.item_pipe", "Bronze Pipe");
         add("block.rttc.iron_pipe", "Iron Pipe");
+        add("block.rttc.tin_pipe", "Tin Pipe");
         add("block.rttc.golden_pipe", "Golden Pipe");
         add("block.rttc.diamond_pipe", "Diamond Pipe");
         add("block.rttc.mechanical_actuator", "Mechanical Actuator");
@@ -2373,6 +2374,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.stone_pipe", "Carries items into the first inventory with room, 1 block a second. Hoppers and mechanical actuators push into it. Doesn't connect to bronze pipes.");
         add("jei.rttc.item_pipe", "Carries items into the first inventory with room, 2 blocks a second. Doesn't connect to stone pipes.");
         add("jei.rttc.iron_pipe", "Items only leave at its solid end. Right-click with an empty hand to turn it.");
+        add("jei.rttc.tin_pipe", "Shares out evenly: what comes in is split among all other sides that take it, pipes and inventories alike. For several furnaces or machines next to each other.");
         add("jei.rttc.golden_pipe", "Carries items 5 blocks a second.");
         add("jei.rttc.diamond_pipe", "Sorts. Right-click it: what you put in the row of a colour goes to the side of that colour and nowhere else. Everything else goes to the sides whose rows are empty.");
         add("jei.rttc.mechanical_actuator", "Drives the extractor pipe at its mouth. Without one it takes items and fluids out of what its mouth touches and pushes them out at the other end. Needs a shaft. Sneak and right-click with an empty hand to choose the force: twice the power moves twice as much. A redstone signal stops it.");

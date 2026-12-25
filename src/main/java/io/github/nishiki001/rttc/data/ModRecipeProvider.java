@@ -292,6 +292,7 @@ public class ModRecipeProvider extends RecipeProvider {
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.IRON), ModTags.IRON_PLATES);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.GOLD), Tags.Items.INGOTS_GOLD);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND);
+        pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.TIN), ModTags.TIN_INGOTS);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD), ItemTags.PLANKS);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_PIPE, 8).pattern(" W ").pattern("PGP")
                 .define('W', ModItems.BEESWAX).define('P', ModTags.COPPER_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
